@@ -1150,6 +1150,7 @@ function setLang(lang, manual) {
   if (manual) {
     try { sessionStorage.setItem('regent_lang', lang); } catch (e) {}
   }
+  if (typeof renderNews === 'function') renderNews();
   updateNewsMoreBtn();
   document.title = lang === 'th' ? 'Regent International · พันธมิตรธุรกิจเกาหลี–ไทย' : (lang === 'en' ? 'Regent International · Korea–Thailand Business Partner' : 'Regent International · 태국 진출 파트너');
 }
