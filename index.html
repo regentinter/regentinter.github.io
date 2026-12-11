@@ -1,0 +1,579 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<title>Regent International · 태국 진출 파트너</title>
+<style>
+  :root {
+    --bg: #ffffff;
+    --surface: #f7f7f7;
+    --ink: #000000;
+    --muted: #555555;
+    --line: #e5e7eb;
+    --dark: #f4f6fa;
+    --dark-ink: #000000;
+    --accent: #1428a0;
+  }
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: Pretendard, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+    background: var(--bg);
+    color: var(--ink);
+    line-height: 1.6;
+    padding-bottom: env(safe-area-inset-bottom);
+  }
+  .wrap { max-width: 1120px; margin: 0 auto; padding: 0 22px; }
+
+  /* Header — F&F minimal editorial bar */
+  header {
+    position: sticky; top: 0; z-index: 30;
+    background: rgba(255,255,255,0.96);
+    backdrop-filter: blur(10px);
+    border-bottom: 1px solid var(--line);
+  }
+  .nav {
+    display: flex; align-items: center; justify-content: space-between;
+    height: 64px; gap: 16px;
+  }
+  .brand img { height: 32px; width: auto; display: block; }
+  .nav-links {
+    display: flex; gap: 22px; align-items: center;
+  }
+  .nav-links a {
+    text-decoration: none; color: var(--ink); font-size: 12px;
+    font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
+  }
+  .nav-links a:hover { opacity: 0.55; }
+  @media (max-width: 680px) {
+    .nav { flex-wrap: wrap; height: auto; padding: 10px 0; }
+    .nav-links { order: 3; width: 100%; overflow-x: auto; padding-top: 8px; border-top: 1px solid var(--line); gap: 16px; }
+  }
+
+  .lang-switch {
+    display: inline-flex; border: 1px solid #0a0a0a;
+  }
+  .lang-btn {
+    border: 0; background: #fff; color: #0a0a0a;
+    padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+    letter-spacing: 0.04em;
+  }
+  .lang-btn.active { background: #0a0a0a; color: #fff; }
+
+  /* Hero — Bright Samsung Electronics Style */
+  .hero {
+    background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
+    color: #000000;
+    padding: 58px 0 48px;
+    border-bottom: 1px solid var(--line);
+  }
+  .eyebrow {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #1428a0; margin-bottom: 14px;
+  }
+  h1 {
+    font-size: clamp(28px, 5vw, 48px);
+    line-height: 1.18; letter-spacing: -0.03em; font-weight: 900;
+    margin-bottom: 16px; color: #000000;
+  }
+  .hero-sub {
+    font-size: 15px; color: #475569; max-width: 660px; margin-bottom: 26px;
+  }
+  .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
+  .btn-w {
+    display: inline-block; text-decoration: none; border-radius: 999px;
+    background: #1428a0; color: #ffffff; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.04em; padding: 12px 24px; border: 1px solid #1428a0;
+  }
+  .btn-o {
+    display: inline-block; text-decoration: none; border-radius: 999px;
+    background: #ffffff; color: #000000; font-size: 12px; font-weight: 800;
+    letter-spacing: 0.04em; padding: 12px 24px; border: 1px solid #cbd5e1;
+  }
+  .quote-strip {
+    margin-top: 34px; padding-top: 22px;
+    border-top: 1px solid #dbe4f3;
+    display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: end;
+  }
+  @media (max-width: 720px) { .quote-strip { grid-template-columns: 1fr; } }
+  .quote-en {
+    font-family: "Bodoni Moda", Georgia, serif;
+    font-size: clamp(16px, 2.3vw, 20px);
+    font-style: italic; color: #1428a0; line-height: 1.4;
+  }
+  .stats-3 {
+    display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
+    border-left: 1px solid #dbe4f3; padding-left: 20px;
+  }
+  @media (max-width: 720px) { .stats-3 { border-left: 0; padding-left: 0; } }
+  .st-num { font-size: 20px; font-weight: 900; color: #000000; letter-spacing: -0.02em; }
+  .st-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; letter-spacing: 0.05em; }
+
+  /* Sections */
+  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section.alt { background: var(--surface); }
+  section.dark { background: #f4f6fa; color: #000000; border-bottom: 1px solid var(--line); }
+  .sec-head {
+    display: flex; align-items: baseline; justify-content: space-between;
+    gap: 12px; margin-bottom: 26px; flex-wrap: wrap;
+  }
+  .sec-kicker {
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
+    text-transform: uppercase; color: #1428a0;
+  }
+  section.dark .sec-kicker { color: #1428a0; }
+  h2 {
+    font-size: clamp(22px, 3.2vw, 32px);
+    font-weight: 900; letter-spacing: -0.025em;
+  }
+
+  /* About tabs — F&F underline editorial bar */
+  .about-tabs {
+    display: flex; gap: 20px; border-bottom: 1px solid var(--line);
+    margin-bottom: 24px; overflow-x: auto;
+  }
+  .about-tab {
+    border: 0; background: transparent; color: var(--muted);
+    padding: 10px 0; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
+  }
+  .about-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+  .about-panel { display: none; }
+  .about-panel.active { display: block; }
+
+  .ci-box {
+    display: grid; grid-template-columns: 180px 1fr; gap: 24px; align-items: center;
+    padding: 24px; border: 1px solid var(--line); background: #fff;
+  }
+  @media (max-width: 600px) { .ci-box { grid-template-columns: 1fr; text-align: center; } }
+
+  /* Partners grid */
+  .partner-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
+  @media (max-width: 720px) { .partner-cols { grid-template-columns: 1fr; } }
+  .p-group { border: 1px solid var(--line); background: #fff; padding: 20px; }
+  .p-group h4 {
+    font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
+  }
+  .p-item { padding: 7px 0; font-size: 13px; border-bottom: 1px solid #f0f0f0; }
+  .p-item:last-child { border-bottom: 0; }
+  .p-item strong { display: block; font-size: 13.5px; }
+  .p-item span { font-size: 12px; color: var(--muted); }
+
+  /* Business 4-pillar hairline grid */
+  .biz-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr);
+    border-top: 1px solid var(--line); border-left: 1px solid var(--line);
+  }
+  @media (max-width: 720px) { .biz-grid { grid-template-columns: 1fr; } }
+  .biz-cell {
+    padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
+    background: #fff;
+  }
+  .biz-num {
+    font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--muted);
+    margin-bottom: 10px;
+  }
+  .biz-cell h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
+  .biz-cell p { font-size: 13.5px; color: var(--muted); }
+
+  /* Dr. Pop editorial split */
+  .doc-split {
+    display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
+  }
+  @media (max-width: 720px) { .doc-split { grid-template-columns: 1fr; } }
+  .doc-photo {
+    width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px;
+    border: 1px solid #e2e8f0;
+  }
+  .doc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
+  .doc-tag {
+    border: 1px solid #cbd5e1; background: #fff; padding: 4px 10px; border-radius: 999px;
+    font-size: 11px; font-weight: 700; color: #1428a0;
+  }
+
+  /* News 3-col editorial cards */
+  .news-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+  @media (max-width: 760px) { .news-grid { grid-template-columns: 1fr; } }
+  .news-card {
+    border: 1px solid var(--line); background: #fff; padding: 20px;
+    display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
+  }
+  .news-date { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+  .news-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
+  .news-desc { font-size: 13px; color: var(--muted); }
+
+  /* Footer */
+  footer {
+    background: #0a0a0a; color: #d4d4d4; padding: 48px 0 36px;
+  }
+  .foot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
+  @media (max-width: 680px) { .foot-grid { grid-template-columns: 1fr; } }
+  .foot-box h4 {
+    color: #fff; font-size: 12px; font-weight: 900; letter-spacing: 0.1em;
+    text-transform: uppercase; margin-bottom: 10px;
+  }
+  .foot-box p { font-size: 13px; color: #a3a3a3; line-height: 1.7; }
+  .sns-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
+  .sns-pill {
+    text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.28);
+    padding: 6px 12px; font-size: 11px; font-weight: 700;
+  }
+  .copy {
+    margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
+    font-size: 11px; color: #737373; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+  }
+  [data-lang="en"] { display: none; }
+  body.en [data-lang="ko"] { display: none; }
+  body.en [data-lang="en"] { display: block; }
+  body.en span[data-lang="en"] { display: inline; }
+  span[data-lang="ko"] { display: inline; }
+  body.en span[data-lang="ko"] { display: none; }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap nav">
+    <div class="brand">
+      <img src="regent-logo.png" alt="REGENT INTERNATIONAL">
+    </div>
+    <nav class="nav-links">
+      <a href="#about">ABOUT</a>
+      <a href="#business">BUSINESS</a>
+      <a href="#medical">MEDICAL</a>
+      <a href="#news">NEWS</a>
+      <a href="#contact">CONTACT</a>
+    </nav>
+    <div class="lang-switch">
+      <button class="lang-btn active" onclick="setLang('ko', this)">KR</button>
+      <button class="lang-btn" onclick="setLang('en', this)">EN</button>
+    </div>
+  </div>
+</header>
+
+<div class="hero">
+  <div class="wrap">
+    <div class="eyebrow">GLOBAL TRADE &amp; CROSS-BORDER PARTNER · SEOUL — BANGKOK</div>
+    <h1>
+      <span data-lang="ko">한국과 태국을 잇는<br>가장 현실적인 비즈니스 파트너</span>
+      <span data-lang="en">THE MOST PRACTICAL<br>KOREA–THAILAND TRADE PARTNER</span>
+    </h1>
+    <p class="hero-sub">
+      <span data-lang="ko">리젠트인터내셔널은 2009년 설립 이후 한국 본사와 태국 방콕 직영 법인을 기반으로 수출입·인허가·유통·마케팅과 K-뷰티·의료·K-컬처 분야의 태국 진출 전 과정을 대행합니다.</span>
+      <span data-lang="en">Since 2009, Regent International connects Seoul and Bangkok through a direct subsidiary—executing import/export, Thai FDA licensing, distribution, and local marketing end-to-end.</span>
+    </p>
+    <div class="hero-actions">
+      <a class="btn-w" href="#business"><span data-lang="ko">사업 영역 보기</span><span data-lang="en">OUR BUSINESS</span></a>
+      <a class="btn-o" href="#contact"><span data-lang="ko">협업 문의</span><span data-lang="en">CONTACT US</span></a>
+    </div>
+
+    <div class="quote-strip">
+      <div class="quote-en">“Innovation for a better life is not always from New &amp; forward, but also sometimes from detail and inside.”</div>
+      <div class="stats-3">
+        <div><div class="st-num">2009</div><div class="st-lbl">Korea HQ</div></div>
+        <div><div class="st-num">2019</div><div class="st-lbl">Bangkok Sub</div></div>
+        <div><div class="st-num">A to Z</div><div class="st-lbl">Execution</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<section id="about" class="alt">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">01 · ABOUT REGENT</div>
+        <h2><span data-lang="ko">리젠트 인터내셔널</span><span data-lang="en">REGENT INTERNATIONAL</span></h2>
+      </div>
+    </div>
+
+    <div class="about-tabs">
+      <button class="about-tab active" onclick="showAbout('style', this)">REGENT STYLE</button>
+      <button class="about-tab" onclick="showAbout('greeting', this)">GREETING</button>
+      <button class="about-tab" onclick="showAbout('ci', this)">CI</button>
+      <button class="about-tab" onclick="showAbout('partners', this)">PARTNERS</button>
+      <button class="about-tab" onclick="showAbout('contact-tab', this)">CONTACT</button>
+    </div>
+
+    <div class="about-panel active" id="about-style">
+      <h3 style="font-size:18px;font-weight:800;margin-bottom:10px;">
+        <span data-lang="ko">리젠트만의 철학과 실행력, Regent Style</span>
+        <span data-lang="en">The Spirit &amp; Execution of Regent Style</span>
+      </h3>
+      <p style="font-size:14px;color:var(--muted);max-width:780px;" data-lang="ko"><strong>Regent Style</strong>은 리젠트가 지향하는 철학과 미래 비전, 그리고 한국과 태국 현장에서 다져온 독자적인 무역·사업 역량을 통틀어 일컫는 말입니다. 단순히 물건만 오가는 무역상을 넘어 고객사의 현지 지사처럼 인허가·유통·마케팅의 작은 디테일까지 챙기는 실행력이 바로 Regent Style입니다.</p>
+      <p style="font-size:14px;color:var(--muted);max-width:780px;" data-lang="en"><strong>Regent Style</strong> defines our philosophy, vision, and proprietary Korea–Thailand capabilities—acting as your local team across licensing, distribution, and marketing.</p>
+    </div>
+
+    <div class="about-panel" id="about-greeting">
+      <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;">
+        <img src="ceo-greeting.jpg" alt="CEO Greeting" style="width:100%;border-radius:14px;border:1px solid #e2e8f0;display:block;">
+        <div>
+          <h3 style="font-size:18px;font-weight:800;margin-bottom:10px;"><span data-lang="ko">대표이사 인사말</span><span data-lang="en">CEO Greeting</span></h3>
+          <p style="font-size:14px;color:var(--muted);" data-lang="ko">아세안의 중심 태국은 K-뷰티·의료·라이프스타일 수요가 가장 빠르게 성장하는 시장이지만, 언어와 인허가·유통 구조의 벽으로 많은 한국 기업이 어려움을 겪습니다. 리젠트인터내셔널은 방콕 직영 법인과 현지 전문 인력을 통해 가장 빠르고 안전한 태국 안착을 돕겠습니다.</p>
+          <p style="font-size:14px;color:var(--muted);" data-lang="en">Thailand is ASEAN’s fastest-growing hub for Korean beauty, medical, and lifestyle brands. With our Bangkok subsidiary and local specialists, Regent International delivers a reliable bridge from Seoul to Bangkok.</p>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-panel" id="about-ci">
+      <div class="ci-box" style="grid-template-columns:1fr;gap:18px;">
+        <div>
+          <h3 style="font-size:17px;font-weight:800;margin-bottom:6px;">Regent International Official CI</h3>
+          <p style="font-size:13.5px;color:var(--muted);" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 공식 CI입니다.</p>
+          <p style="font-size:13.5px;color:var(--muted);" data-lang="en">Official Regent International CI featuring our minimalist elephant symbol of wisdom and trust bridging Korea and Thailand.</p>
+        </div>
+        <div style="display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;">
+          <img src="regent-v-white.jpg" alt="Regent Vertical White" style="width:100%;border:1px solid #e5e7eb;background:#fff;">
+          <img src="regent-h-white.jpg" alt="Regent Horizontal White" style="width:100%;max-width:360px;border:1px solid #e5e7eb;background:#fff;">
+        </div>
+              <div style="border-top:1px solid #e5e7eb;padding-top:16px;margin-top:4px;">
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#1428a0;margin-bottom:10px;">BI · BRAND IMAGE (iam REGENT)</div>
+          <div style="display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;">
+            <img src="iamregent-v.jpg" alt="iam REGENT Vertical" style="width:100%;border:1px solid #e5e7eb;background:#fff;">
+            <img src="iamregent-h.png" alt="iam REGENT Horizontal" style="width:100%;max-width:340px;border:1px solid #e5e7eb;background:#fff;padding:12px;">
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-panel" id="about-partners">
+      <div class="partner-cols">
+        <div class="p-group">
+          <h4>🇰🇷 KOREA PARTNERS</h4>
+          <div class="p-item"><strong>코스맥스엔비티 (COSMAX NBT)</strong><span>건강기능식품 · 이너뷰티 제조</span></div>
+          <div class="p-item"><strong>제론셀베인 · 닥터킨베인 (김덕규 원장)</strong><span>PDRN·PN 바이오 의약품 · 코스메슈티컬 · 피부과</span></div>
+          <div class="p-item"><strong>쥬얼리성형외과 · 메디주얼리 (신용원 원장)</strong><span>성형외과 · 닥터 코스메틱</span></div>
+          <div class="p-item"><strong>닥터필 · 메디콘 · 제로원</strong><span>의료기기 · 에스테틱 · 기능성 코스메슈티컬</span></div>
+          <div class="p-item"><strong>메이크스타 (MAKESTAR) · 조이댄스</strong><span>K-POP 팬덤 플랫폼 · 글로벌 트레이닝</span></div>
+          <div class="p-item"><strong>로피 (LOPI) · 모던필라테스</strong><span>라이프스타일 · 웰니스 교육</span></div>
+        </div>
+        <div class="p-group">
+          <h4>🇹🇭 THAILAND PARTNERS</h4>
+          <div class="p-item"><strong>ASLS Thailand · 매파루앙 대학교</strong><span>미용의학 학술 · 의료진 네트워크</span></div>
+          <div class="p-item"><strong>논타부리 유나이티드 FC</strong><span>태국 스포츠 · 브랜드 스폰서십</span></div>
+          <div class="p-item"><strong>방콕 주요 에스테틱 클리닉 · 유통사</strong><span>병원 납품 및 온·오프라인 리테일</span></div>
+        </div>
+      </div>
+    </div>
+
+    <div class="about-panel" id="about-contact-tab">
+      <div class="p-group">
+        <h4>DIRECT CONTACT</h4>
+        <div class="p-item"><strong>E-mail</strong><span>info@regentinter.com</span></div>
+        <div class="p-item"><strong>Bangkok Office</strong><span>382 Nice Building 1, 4F (4C), Ratchadaphisek Rd., Huai Kwang, Bangkok 10310</span></div>
+        <div class="p-item"><strong>Thailand Tel</strong><span>063-124-0045 / 095-541-9006</span></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="business">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">02 · CORE BUSINESS</div>
+        <h2><span data-lang="ko">사업 영역</span><span data-lang="en">CORE CAPABILITIES</span></h2>
+      </div>
+    </div>
+    <div class="biz-grid">
+      <div class="biz-cell">
+        <div class="biz-num">01</div>
+        <h3><span data-lang="ko">수출입 · 무역 대행</span><span data-lang="en">Cross-Border Trade</span></h3>
+        <p><span data-lang="ko">한국 본사와 방콕 법인 간 직영 수출입 통관, 물류, 대금 정산 및 바이어 매칭 전 과정을 원스톱으로 처리합니다.</span><span data-lang="en">End-to-end export/import, customs clearance, logistics, and B2B buyer matching between Seoul and Bangkok.</span></p>
+      </div>
+      <div class="biz-cell">
+        <div class="biz-num">02</div>
+        <h3><span data-lang="ko">태국 식약청(FDA) 인허가</span><span data-lang="en">Thai FDA Licensing</span></h3>
+        <p><span data-lang="ko">화장품 신고(Notification)부터 의료기기·식품 수입 허가(Orr.7) 및 태국어 라벨링 검수까지 현지 전문팀이 수행합니다.</span><span data-lang="en">Cosmetic notifications, medical device &amp; food import licenses (Orr.7), and Thai labeling compliance.</span></p>
+      </div>
+      <div class="biz-cell">
+        <div class="biz-num">03</div>
+        <h3><span data-lang="ko">K-뷰티 · 의료 네트워크 유통</span><span data-lang="en">Medical &amp; K-Beauty</span></h3>
+        <p><span data-lang="ko">태국 주요 피부과·성형외과 클리닉 납품과 Shopee · TikTok Shop 등 온라인 커머스 입점 및 운영을 대행합니다.</span><span data-lang="en">Direct supply to Bangkok aesthetic clinics alongside Shopee &amp; TikTok Shop Thailand commerce operations.</span></p>
+      </div>
+      <div class="biz-cell">
+        <div class="biz-num">04</div>
+        <h3><span data-lang="ko">닥터 브랜드 상호 마케팅 · K-컬처</span><span data-lang="en">Doctor-Brand Cross-Marketing &amp; K-Culture</span></h3>
+        <p><span data-lang="ko">‘한국 의사가 만들고 한국 병원에서 사용하는 제품’이라는 신뢰를 기반으로 제품·의사·병원을 동시에 홍보해, 브랜드 매출 증대와 외국인 환자 유치를 함께 실현합니다.</span><span data-lang="en">3-way cross-marketing that promotes Korean doctor-created products, physicians, and clinics together—driving both product sales and medical tourism.</span></p>
+      </div>
+    </div>
+
+    <div style="margin-top:34px;border:1px solid #dbe4f3;background:#f8faff;border-radius:16px;padding:28px;">
+      <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
+        <div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#1428a0;">DETAILED WORKFLOW · 자세한 설명</div>
+          <h3 style="font-size:20px;font-weight:900;margin-top:4px;">
+            <span data-lang="ko">병원 · 의사 · 제품 3-Way 상호 마케팅 One-Stop Flow</span>
+            <span data-lang="en">3-Way Doctor · Clinic · Product Cross-Marketing Flow</span>
+          </h3>
+        </div>
+        <span style="font-size:11px;font-weight:800;background:#1428a0;color:#fff;padding:5px 12px;border-radius:999px;">BUSINESS SYNERGY</span>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
+          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 01 · FOUNDATION</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">제품 + 병원/의사 매칭 &amp; 번역</span><span data-lang="en">Product &amp; Clinic Matching</span></div>
+          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">한국 의사가 개발·사용하는 스킨부스터·화장품과 한국 성형외과/피부과 자료를 태국어로 번역·소개서 제작</span><span data-lang="en">Thai localization &amp; pitch decks for doctor-developed products and Korean partner clinics.</span></p>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
+          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 02 · LICENSING &amp; SHOOT</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">태국 FDA 등록 · 현지 홍보 촬영</span><span data-lang="en">Thai FDA &amp; Content Shoot</span></div>
+          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">태국 식약청(FDA) 등록 및 수입자 지정과 동시에 셀럽·의료진 참여 병원 홍보 콘텐츠 촬영</span><span data-lang="en">Thai FDA licensing alongside celebrity &amp; physician filming at partner clinics.</span></p>
+        </div>
+        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
+          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 03 · 3-WAY SNS &amp; SEMINAR</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">공동 SNS 브랜딩 · 의사 세미나</span><span data-lang="en">Joint SNS &amp; Key Doctor Seminar</span></div>
+          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">Facebook·IG·TikTok 인플루언서·태국 의사 리뷰 및 Key Doctor 세미나·MOU·환자 응대 운영</span><span data-lang="en">Influencer &amp; Thai physician reviews, Key Doctor seminars, and patient concierge.</span></p>
+        </div>
+        <div style="background:#1428a0;color:#fff;border-radius:12px;padding:18px;">
+          <div style="font-size:11px;font-weight:900;color:#93c5fd;margin-bottom:6px;">STEP 04 · DUAL GROWTH</div>
+          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">매출 증대 + 외국인 환자 유치</span><span data-lang="en">Sales Growth + Medical Tourism</span></div>
+          <p style="font-size:12.5px;color:#dbeafe;"><span data-lang="ko">온·오프라인 제품 판매 및 유통 파트너 확장과 함께 한국 병원 컨설팅·환자 유치 동시 달성</span><span data-lang="en">Simultaneous product distribution growth and inbound medical tourism to Korea.</span></p>
+        </div>
+      </div>
+
+      <div style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #dbe4f3;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
+        <span style="background:#eff6ff;color:#1428a0;padding:5px 12px;border-radius:8px;">🏥 한국 병원 · 의사</span>
+        <span style="color:#1428a0;">+</span>
+        <span style="background:#eff6ff;color:#1428a0;padding:5px 12px;border-radius:8px;">🧴 의사가 만든 제품</span>
+        <span style="color:#1428a0;">→</span>
+        <span style="background:#eff6ff;color:#1428a0;padding:5px 12px;border-radius:8px;">📱 태국 SNS · 인플루언서 · 의료진 리뷰</span>
+        <span style="color:#1428a0;">→</span>
+        <span style="background:#1428a0;color:#fff;padding:5px 12px;border-radius:8px;">✨ 브랜드 매출 증대 &amp; 외국인 환자 유치</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="medical" class="dark">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">03 · MEDICAL ADVISORY</div>
+        <h2><span data-lang="ko">태국 의료 자문 · Dr. Pop</span><span data-lang="en">THAILAND MEDICAL DIRECTOR</span></h2>
+      </div>
+    </div>
+    <div class="doc-split">
+      <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok">
+      <div>
+        <h3 style="font-size:22px;font-weight:900;margin-bottom:6px;">Dr. Kasadith Prapayasatok (Dr. Pop)</h3>
+        <p style="font-size:13.5px;color:#475569;margin-bottom:14px;">Medical Director · Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
+        <p style="font-size:14px;color:#334155;" data-lang="ko">방콕 현지 에스테틱 및 항노화 분야의 저명한 전문의로서, 리젠트인터내셔널의 태국 의료기기·코스메슈티컬 임상 자문과 현지 의사 네트워크(ASLS 등) 학술 교류를 총괄하고 있습니다.</p>
+        <p style="font-size:14px;color:#334155;" data-lang="en">A leading aesthetic and anti-aging physician in Bangkok, Dr. Pop oversees clinical advisory for Korean medical devices and academic exchange across Thailand’s aesthetic medicine network.</p>
+        <div class="doc-tags">
+          <span class="doc-tag">ASLS Thailand Faculty</span>
+          <span class="doc-tag">Clinical Advisory</span>
+          <span class="doc-tag">Bangkok Network</span>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="news">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker">04 · NEWS &amp; INSIGHTS (47)</div>
+        <h2><span data-lang="ko">전체 소식 및 아카이브</span><span data-lang="en">ALL NEWS &amp; ARCHIVE</span></h2>
+      </div>
+      <div style="display:flex;gap:6px;flex-wrap:wrap;" id="news-filters">
+        <button class="lang-btn active" onclick="filterNews('all', this)">ALL (47)</button>
+        <button class="lang-btn" onclick="filterNews('2025', this)">2025</button>
+        <button class="lang-btn" onclick="filterNews('2024', this)">2024</button>
+        <button class="lang-btn" onclick="filterNews('old', this)">~2023</button>
+      </div>
+    </div>
+    <div class="news-grid" id="news-grid"></div>
+    <div style="text-align:center;margin-top:22px;">
+      <button class="btn-o" id="news-more-btn" onclick="toggleAllNews()" style="cursor:pointer;">전체 47건 모두 보기</button>
+    </div>
+  </div>
+</section>
+
+<footer id="contact">
+  <div class="wrap">
+    <div style="margin-bottom:24px;">
+      <img src="regent-h-black.jpg" alt="REGENT INTERNATIONAL" style="height:40px;width:auto;display:block;">
+    </div>
+    <div class="foot-grid">
+      <div class="foot-box">
+        <h4>KOREA HQ · 리젠트인터내셔널</h4>
+        <p>서울특별시 (한국 본사)<br>E-mail: info@regentinter.com</p>
+      </div>
+      <div class="foot-box">
+        <h4>THAILAND OFFICE · 방콕 직영 법인</h4>
+        <p>382 Nice Building 1, 4F (4C), Ratchadaphisek Rd., Sam Sen Nok, Huai Kwang, Bangkok 10310<br>Tel: 063-124-0045 / 095-541-9006</p>
+        <div class="sns-row">
+          <a class="sns-pill" href="https://line.me/R/ti/p/@741sgnwl" target="_blank">LINE @741sgnwl</a>
+          <a class="sns-pill" href="https://www.youtube.com/@RegentInternationalThailand" target="_blank">YOUTUBE</a>
+          <a class="sns-pill" href="https://www.facebook.com/Regentinternationalth" target="_blank">FACEBOOK</a>
+        </div>
+      </div>
+    </div>
+    <div class="copy">
+      <span>© REGENT INTERNATIONAL. ALL RIGHTS RESERVED.</span>
+      <span>SEOUL · BANGKOK</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+function setLang(l, btn) {
+  document.body.classList.toggle('en', l === 'en');
+  document.querySelectorAll('.lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+function showAbout(id, btn) {
+  document.querySelectorAll('.about-panel').forEach(p => p.classList.remove('active'));
+  document.querySelectorAll('.about-tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('about-' + id).classList.add('active');
+  btn.classList.add('active');
+}
+
+const NEWS_ITEMS = [{"id": "26820", "date": "2025-06-25", "title": "Cosmoprof CBE ASEAN 2025", "img": "news/26820.jpg", "count": 2}, {"id": "26819", "date": "2025-02-24", "title": "รีเจ้นท์ x MODERN Pilates International", "img": "news/26819.jpg", "count": 3}, {"id": "26800", "date": "2024-10-28", "title": "INTERNATIONAL CONGRESS OF ASLS & PERDWERI BANTEN", "img": "news/26800.jpg", "count": 1}, {"id": "26799", "date": "2024-10-08", "title": "เทคโนโลยี PRISM", "img": "news/26799.jpg", "count": 1}, {"id": "26797", "date": "2024-07-10", "title": "Zerone Cellvane + Keimyung Univ + KBSI", "img": "news/26797.jpg", "count": 1}, {"id": "26796", "date": "2024-07-10", "title": "Zerone Callvane + Dongbang Medical", "img": "news/26796.jpg", "count": 1}, {"id": "26795", "date": "2024-07-10", "title": "Dr. Kim Duk-gyu - Hue Central Hospital", "img": "news/26795.jpg", "count": 6}, {"id": "26794", "date": "2024-07-10", "title": "Zerone Cellvane - Chengdu Tsuruidi MOU", "img": "news/26794.jpg", "count": 1}, {"id": "26793", "date": "2024-06-28", "title": "Korea Best Brand Awards 19회", "img": "news/26793.jpg", "count": 1}, {"id": "26792", "date": "2024-06-27", "title": "ASLS BANGKOK 2024", "img": "news/26792.jpg", "count": 1}, {"id": "26790", "date": "2024-06-05", "title": "GAMEX 2023 Cellvane", "img": "news/26790.jpg", "count": 1}, {"id": "26781", "date": "2024-03-25", "title": "Regent Tour launch", "img": "news/26781.jpg", "count": 7}, {"id": "26780", "date": "2024-03-23", "title": "Y series export to Korea", "img": "news/26780.jpg", "count": 3}, {"id": "26779", "date": "2024-03-22", "title": "Regent + KT package", "img": "news/26779.jpg", "count": 1}, {"id": "26778", "date": "2024-03-13", "title": "Zerone Cellvane + Cosmax NBT MOU", "img": "news/26778.jpg", "count": 1}, {"id": "26765", "date": "2024-02-13", "title": "Mae Fah Luang Univ visit", "img": "news/26765.jpg", "count": 16}, {"id": "26740", "date": "2024-01-27", "title": "Nontaburi United sponsor", "img": "news/26740.jpg", "count": 5}, {"id": "26718", "date": "2023-11-29", "title": "Zerone Cellvane Daejeon award", "img": "news/26718.jpg", "count": 4}, {"id": "26702", "date": "2023-11-03", "title": "Apollo Tyre ABC 2023", "img": "news/26702.jpg", "count": 9}, {"id": "26701", "date": "2023-11-03", "title": "MyDO Hydrogen Essence (private)", "img": "news/26701.jpg", "count": 1}, {"id": "26697", "date": "2023-10-31", "title": "Susie Hello Hi List Glamour Nature", "img": "news/26697.jpg", "count": 4}, {"id": "26695", "date": "2023-10-25", "title": "Regent + AAA Anti-Aging Asia (private)", "img": "news/26695.jpg", "count": 2}, {"id": "26651", "date": "2023-10-14", "title": "Hi-So Susie x Dr.Kinvane", "img": "news/26651.jpg", "count": 4}, {"id": "26546", "date": "2023-09-18", "title": "Thai-Korea student program 1st", "img": "news/26546.jpg", "count": 13}, {"id": "26515", "date": "2023-09-09", "title": "Cosmoprof CBE ASEAN 2023 MEDI JEWELRY", "img": "news/26515.jpg", "count": 3}, {"id": "25960", "date": "2023-07-28", "title": "Dr. Kim Duk-gyu profile", "img": "news/25960.jpg", "count": 5}, {"id": "25956", "date": "2023-07-26", "title": "Hi-So Susie (private)", "img": "news/25956.jpg", "count": 2}, {"id": "25822", "date": "2023-07-14", "title": "Rejuran competitor news", "img": "news/25822.jpg", "count": 1}, {"id": "25821", "date": "2023-07-13", "title": "Y Moment Project Lineup 2023", "img": "news/25821.jpg", "count": 1}, {"id": "25820", "date": "2023-07-13", "title": "MAKESTAR meeting (private)", "img": "news/25820.jpg", "count": 1}, {"id": "25819", "date": "2023-07-13", "title": "Hashtax / Climix", "img": "news/25819.jpg", "count": 1}, {"id": "25812", "date": "2023-07-11", "title": "Dr.Pop 6 research", "img": "news/25812.jpg", "count": 2}, {"id": "25807", "date": "2023-07-11", "title": "Dr.Pop 5 career", "img": "news/25807.jpg", "count": 3}, {"id": "25806", "date": "2023-07-11", "title": "Dr.Pop 4 memberships", "img": "news/25806.jpg", "count": 3}, {"id": "25805", "date": "2023-07-11", "title": "Dr.Pop 3 education", "img": "news/25805.jpg", "count": 1}, {"id": "25804", "date": "2023-07-11", "title": "Dr.Pop 2 achievements", "img": "news/25804.jpg", "count": 4}, {"id": "25803", "date": "2023-07-11", "title": "Dr.Pop 1 profile", "img": "news/25803.jpg", "count": 3}, {"id": "25294", "date": "2023-05-18", "title": "Regent x MAKESTAR (private)", "img": "news/25294.jpg", "count": 2}, {"id": "25228", "date": "2023-05-08", "title": "Valentine promotion", "img": "news/25228.jpg", "count": 1}, {"id": "25227", "date": "2023-05-08", "title": "Tinn Temjai series production", "img": "news/25227.jpg", "count": 2}, {"id": "25226", "date": "2023-05-08", "title": "Songkran 2566 greeting", "img": "news/25226.jpg", "count": 2}, {"id": "25225", "date": "2023-05-08", "title": "Goodreview DR.KINVANE promo", "img": "news/25225.jpg", "count": 2}, {"id": "25224", "date": "2023-05-08", "title": "Regent After Party", "img": "news/25224.jpg", "count": 3}, {"id": "25208", "date": "2023-05-06", "title": "Regent x K-Beauty MOU", "img": "news/25208.jpg", "count": 2}, {"id": "25207", "date": "2023-05-06", "title": "Thailand ASEAN beauty host", "img": "news/25207.jpg", "count": 2}, {"id": "25139", "date": "2023-04-25", "title": "JKN18", "img": "news/25139.jpg", "count": 3}, {"id": "25138", "date": "2023-04-25", "title": "Ai Long Nhai", "img": "news/25138.jpg", "count": 6}];
+let currentFilter = 'all';
+let showAll = false;
+function renderNews() {
+  const filtered = NEWS_ITEMS.filter(n => {
+    if (currentFilter === 'all') return true;
+    if (currentFilter === 'old') return n.date < '2024-01-01';
+    return n.date.startsWith(currentFilter);
+  });
+  const list = showAll ? filtered : filtered.slice(0, 6);
+  const grid = document.getElementById('news-grid');
+  grid.innerHTML = list.map(n => `
+    <div class="news-card" style="padding:0;overflow:hidden;">
+      <img src="${n.img}" alt="${n.title.replace(/"/g,'')}" style="width:100%;aspect-ratio:16/10;object-fit:cover;display:block;border-bottom:1px solid var(--line);">
+      <div style="padding:16px;">
+        <div class="news-date">${n.date}${n.count > 1 ? ' · ' + n.count + ' PHOTOS' : ''}</div>
+        <div class="news-title" style="margin-top:6px;">${n.title}</div>
+      </div>
+    </div>
+  `).join('');
+  const btn = document.getElementById('news-more-btn');
+  if (filtered.length <= 6) btn.style.display = 'none';
+  else {
+    btn.style.display = 'inline-block';
+    btn.textContent = showAll ? '접기 (최신 6건만 보기)' : `전체 ${filtered.length}건 모두 보기`;
+  }
+}
+function filterNews(f, btn) {
+  currentFilter = f;
+  showAll = false;
+  document.querySelectorAll('#news-filters .lang-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+  renderNews();
+}
+function toggleAllNews() {
+  showAll = !showAll;
+  renderNews();
+}
+renderNews();
+
+</script>
+</body>
+</html>
