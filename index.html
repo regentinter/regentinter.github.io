@@ -527,7 +527,7 @@
         </p>
         <div class="hero-actions">
           <a class="btn-w" href="#about" onclick="activateVMenu(2);showAbout('style', document.querySelector('.about-tab'))"><span data-lang="ko">REGENT STYLE 보기</span><span data-lang="en">REGENT STYLE</span><span data-lang="th">รู้จัก REGENT STYLE</span></a>
-          <a class="btn-o" href="#about" onclick="activateVMenu(2);showAbout('history', document.querySelectorAll('.about-tab')[2])"><span data-lang="ko">연혁 보기</span><span data-lang="en">OUR HISTORY</span><span data-lang="th">ประวัติของเรา</span></a>
+          <a class="btn-o" href="#about" onclick="activateVMenu(2);showAbout('history', document.querySelectorAll('.about-tab')[3])"><span data-lang="ko">연혁 보기</span><span data-lang="en">OUR HISTORY</span><span data-lang="th">ประวัติของเรา</span></a>
         </div>
         <div class="hero-controls">
           <button class="hero-arrow" onclick="moveSlide(-1)" aria-label="Previous slide">&#8249;</button>
@@ -834,6 +834,7 @@
     <div class="about-tabs">
       <button class="about-tab active" onclick="showAbout('style', this)">REGENT STYLE</button>
       <button class="about-tab" onclick="showAbout('greeting', this)">GREETING</button>
+      <button class="about-tab" onclick="showAbout('advisory', this)">MEDICAL ADVISORY</button>
       <button class="about-tab" onclick="showAbout('history', this)">HISTORY</button>
       <button class="about-tab" onclick="showAbout('ci', this)">CI</button>
       <button class="about-tab" onclick="showAbout('partners', this)">PARTNERS</button>
@@ -897,23 +898,60 @@
           <p style="font-size:14px;color:var(--muted);" data-lang="th">เรามุ่งมั่นเป็นพันธมิตรที่เชื่อถือได้สำหรับคลินิกและผู้ประกอบการไทยที่ต้องการนำเข้าสินค้าและนวัตกรรมจากเกาหลีอย่างถูกต้อง รวดเร็ว และยั่งยืน</p>
         </div>
       </div>
+    </div>
 
-      <div style="margin-top:28px;padding-top:28px;border-top:1px solid #e2e8f0;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--accent);margin-bottom:12px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL DIRECTOR</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
+    <div class="about-panel" id="about-advisory">
+      <div style="background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;">
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL DIRECTOR</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
         <div class="doc-split" style="grid-template-columns:220px 1fr;gap:24px;">
           <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok" style="border-radius:14px;border:1px solid #e2e8f0;">
           <div>
-            <h3 style="font-size:19px;font-weight:900;margin-bottom:4px;">Dr. Kasadith Prapayasatok (Dr. Pop)</h3>
-            <p style="font-size:13px;color:#475569;margin-bottom:12px;">Medical Director · Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
-            <p style="font-size:14px;color:var(--muted);" data-lang="ko">방콕 현지 에스테틱 및 항노화 분야의 저명한 전문의로서, 리젠트인터내셔널의 태국 의료기기·코스메슈티컬 임상 자문과 현지 의사 네트워크(ASLS 등) 학술 교류를 총괄하고 있습니다.</p>
-            <p style="font-size:14px;color:var(--muted);" data-lang="en">A leading aesthetic and anti-aging physician in Bangkok, Dr. Pop oversees clinical advisory for Korean medical devices and academic exchange across Thailand’s aesthetic medicine network.</p>
-            <p style="font-size:14px;color:var(--muted);" data-lang="th">แพทย์ผู้เชี่ยวชาญด้านความงามและเวชศาสตร์ชะลอวัยในกรุงเทพฯ ผู้ดูแลการให้คำปรึกษาทางคลินิกและการแลกเปลี่ยนวิชาการทางการแพทย์ระหว่างไทยและเกาหลี</p>
-            <div class="doc-tags" style="margin-top:12px;">
+            <h3 style="font-size:21px;font-weight:900;margin-bottom:4px;color:var(--navy);">Dr. Kasadith Prapayasatok (Dr. Pop · นพ. กษิดิศ ประภายสาธก)</h3>
+            <p style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:700;">Medical Director · Dermatologist, Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
+            <p style="font-size:14px;color:var(--muted);line-height:1.7;" data-lang="ko">방콕 현지 피부과·에스테틱 및 항노화 의학 분야의 저명한 전문의로서, “Inside Out &amp; Outside In” 통합의학 철학을 바탕으로 30년 이상 안면 리모델링과 18년 이상 항노화 임상을 이끌어 왔습니다. 리젠트인터내셔널의 태국 의료기기·의약품·코스메슈티컬 임상 자문과 ASLS 등 태국 의료진 네트워크 학술 교류를 총괄합니다.</p>
+            <p style="font-size:14px;color:var(--muted);line-height:1.7;" data-lang="en">A distinguished Bangkok dermatologist and anti-aging specialist with over 30 years in facial aesthetic remodeling and 18+ years in integrative anti-aging medicine (“Inside Out &amp; Outside In”). Dr. Pop oversees clinical advisory for Korean medical devices, pharmaceuticals, and physician network exchange in Thailand.</p>
+            <p style="font-size:14px;color:var(--muted);line-height:1.7;" data-lang="th">แพทย์ผู้เชี่ยวชาญด้านผิวหนัง ความงาม และเวชศาสตร์ชะลอวัยในกรุงเทพฯ ผู้ยึดหลักการแพทย์บูรณาการ “Inside Out &amp; Outside In” มีประสบการณ์กว่า 30 ปีด้านการออกแบบรูปหน้าและกว่า 18 ปีด้านเวชศาสตร์ชะลอวัย ดูแลการให้คำปรึกษาทางคลินิกและการแลกเปลี่ยนวิชาการระหว่างแพทย์ไทยและเกาหลีร่วมกับ Regent International</p>
+            <div class="doc-tags" style="margin-top:14px;">
+              <span class="doc-tag">Inside Out &amp; Outside In</span>
               <span class="doc-tag">ASLS Thailand Faculty</span>
-              <span class="doc-tag">Clinical Advisory</span>
-              <span class="doc-tag">Bangkok Network</span>
+              <span class="doc-tag">Clinical &amp; R&amp;D Advisory</span>
+              <span class="doc-tag">30+ Yrs Aesthetic Medicine</span>
             </div>
           </div>
+        </div>
+      </div>
+
+      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
+        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">임상 전문 분야 &amp; 장비 시술</span><span data-lang="en">Aesthetic &amp; Anti-Aging Practice</span><span data-lang="th">ความเชี่ยวชาญทางคลินิก</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="ko">• 보톡스·필러·메조테라피 기반 안면 리모델링 30년 이상<br>• Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF 등 고도 레이저·에너지 시술<br>• 킬레이션·세포치료·통합 웰니스 항노화 18년 이상<br>• Pan-Rajdhevee 그룹 의사·간호사 교육 총괄 20년 이상</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="en">• 30+ years in Botox, dermal fillers, and mesotherapy facial design<br>• Advanced laser &amp; energy devices (Ulthera/HIFU, Thermage, RF, IPL)<br>• 18+ years in chelation, cell therapy &amp; integrative anti-aging<br>• 20+ years training physicians &amp; staff at Pan-Rajdhevee Group</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="th">• ประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้าด้วยโบท็อกซ์ ฟิลเลอร์ และเมโสเทอราพี<br>• เชี่ยวชาญเลเซอร์และเทคโนโลยีความงาม (Ulthera/HIFU, Thermage, RF, IPL)<br>• เวชศาสตร์ชะลอวัย คีเลชั่น และเซลล์บำบัดกว่า 18 ปี<br>• ผู้จัดการฝึกอบรมแพทย์กลุ่ม Pan-Rajdhevee กว่า 20 ปี</p>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">의학 학력 · 국제 수련</span><span data-lang="en">Academic &amp; Global Training</span><span data-lang="th">ประวัติการศึกษาและการฝึกอบรมสากล</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="ko">• 치앙마이대학교 의과대학(MD) 및 산부인과 레지던트<br>• 방콕 Lion Supannahong 피부과 전문 수련<br>• 미국 Mount Sinai(마이애미) 피부외과·NY/FL 미용 수련<br>• 영국 Swansea Univ. 레이저 · 네덜란드 Velthius 연부조직 증대술<br>• 방콕 국제 킬레이션·줄기세포·세포치료 학회 수료</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="en">• M.D., Faculty of Medicine, Chiang Mai University<br>• Dermatology Residency, Lion Supannahong Institute, Bangkok<br>• Dermatosurgery, Mount Sinai Medical Institute (Miami) &amp; NY/FL<br>• Laser Training, Swansea Univ. (UK) &amp; Velthius Inst. (Netherlands)<br>• Chelation &amp; Cell Therapy Medical Councils, Bangkok</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="th">• แพทยศาสตรบัณฑิต มหาวิทยาลัยเชียงใหม่<br>• แพทย์ประจำบ้านตจวิทยา สถาบัน Lion Supannahong กรุงเทพฯ<br>• ศัลยกรรมผิวหนัง Mount Sinai (ไมอามี) และสถาบันในนิวยอร์ก–ฟลอริดา<br>• ฝึกอบรมเลเซอร์ ม. Swansea (สหราชอาณาจักร) และ Velthius (เนเธอร์แลนด์)<br>• วุฒิบัตรคีเลชั่นและเซลล์บำบัด กรุงเทพฯ</p>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">주요 경력 · 산업 리더십</span><span data-lang="en">Executive &amp; Clinical Career</span><span data-lang="th">ประสบการณ์การทำงานและความเป็นผู้นำ</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="ko">• 1998년 태국 최초 미용 보툴리눔 톡신 시술 도입<br>• 1997–2015 Rajdhevee · Pan Clinic 진료 및 R&amp;D 총괄<br>• 1999–2002 PanDerma(싱가포르) 총괄매니저<br>• 2014–현재 POP HEALTH 설립 · Thai Fenix Trading CEO</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="en">• 1998: Pioneered aesthetic Botulinum Toxin in Thailand<br>• 1997–2015: Dermatologist, Trainer &amp; R&amp;D, Pan-Rajdhevee Group<br>• 1999–2002: General Manager, PanDerma (Singapore)<br>• 2014–Present: Founder of POP HEALTH &amp; CEO of Thai Fenix Trading</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="th">• พ.ศ. 2541: ผู้บุกเบิกการใช้ Botulinum Toxin เพื่อความงามรายแรกในไทย<br>• พ.ศ. 2540–2558: แพทย์ผิวหนังและหัวหน้าทีม R&amp;D กลุ่ม Pan-Rajdhevee<br>• พ.ศ. 2542–2545: ผู้จัดการทั่วไป PanDerma (สิงคโปร์)<br>• พ.ศ. 2557–ปัจจุบัน: ผู้ก่อตั้ง POP HEALTH และ CEO บริษัท Thai Fenix Trading</p>
+        </div>
+
+        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
+          <div style="font-size:15px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">학회 회원 · 공동 연구</span><span data-lang="en">Societies &amp; Medical Research</span><span data-lang="th">สมาชิกสมาคมและงานวิจัย</span></div>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="ko">• 태국 의사협회·피부과학회, 미국 항노화의학회·피부외과학회 정회원<br>• Johns Hopkins · Mahidol 대학교 줄기세포·미토콘드리아 기능 공동 연구<br>• 치앙마이대학교 Oxyresveratrol 세포 연구 및 다층 리포좀 R&amp;D<br>• AI 디지털 헬스 및 한–태 임상 자문 협력</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="en">• Member: Medical &amp; Dermatology Councils of Thailand, American Antiaging Medicine, Dermatosurgery Council (USA)<br>• Joint Stem Cell &amp; Mitochondria Research (Johns Hopkins · Mahidol Univ.)<br>• Oxyresveratrol &amp; multi-layer liposome (Nuencap) R&amp;D (Chiang Mai Univ.)</p>
+          <p style="font-size:13px;color:var(--muted);line-height:1.65;" data-lang="th">• สมาชิกแพทยสภา สมาคมตจวิทยาแห่งประเทศไทย และ American Antiaging Medicine<br>• งานวิจัยร่วมด้านสเต็มเซลล์และไมโทคอนเดรีย (Johns Hopkins · ม.มหิดล)<br>• วิจัยสาร Oxyresveratrol และเทคโนโลยีไลโปโซม Nuencap (ม.เชียงใหม่)</p>
         </div>
       </div>
     </div>
