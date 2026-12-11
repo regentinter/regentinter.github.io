@@ -100,7 +100,7 @@
   }
   .hero-inner {
     position: relative; z-index: 2; width: 100%;
-    display: grid; grid-template-columns: 1.35fr 0.85fr; gap: 32px; align-items: end;
+    display: block; max-width: 780px;
   }
   @media (max-width: 860px) {
     .hero-slider, .hero-slide.active { min-height: 480px; }
@@ -454,22 +454,8 @@
           <button class="hero-arrow" onclick="moveSlide(1)" aria-label="Next slide">&#8250;</button>
         </div>
       </div>
-      <div class="highlight-card">
-        <div class="hl-head"><span>Today's Highlight</span><span>2009 — 2026</span></div>
-        <a class="hl-body" href="#news">
-          <img src="news/30750.jpg" alt="Latest Regent News">
-          <div>
-            <div class="hl-title"><span data-lang="ko">리젠트인터내셔널 주요 소식 &amp; 태국 현장 아카이브 (47건)</span><span data-lang="en">Regent International News &amp; Thailand Field Archive (47)</span><span data-lang="th">ข่าวสารและกิจกรรม Regent International ทั้งหมด (47)</span></div>
-            <div class="hl-date">2025.03 · BANGKOK / SEOUL</div>
-          </div>
-        </a>
-        <div class="hl-links">
-          <a href="https://line.me/R/ti/p/@741sgnwl" target="_blank">LINE @741sgnwl &#8599;</a>
-          <a href="https://www.youtube.com/@RegentInternationalThailand" target="_blank">YouTube &#8599;</a>
-          <a href="https://www.facebook.com/Regentinternationalth" target="_blank">Facebook &#8599;</a>
-        </div>
-      </div>
     </div>
+  </div>
   </div>
 
   <div class="hero-slide" data-slide="1">
@@ -499,13 +485,8 @@
           <button class="hero-arrow" onclick="moveSlide(1)" aria-label="Next slide">&#8250;</button>
         </div>
       </div>
-      <div class="highlight-card">
-        <div class="hl-head"><span>PHILOSOPHY IN NUMBERS</span><span>A to Z</span></div>
-        <div style="display:grid;grid-template-columns:repeat(3,1fr);gap:12px;">
-          <div><div class="st-num">2009</div><div class="st-lbl">Korea HQ</div></div>
-          <div><div class="st-num">2019</div><div class="st-lbl">Bangkok Sub</div></div>
-          <div><div class="st-num">A to Z</div><div class="st-lbl">Execution</div></div>
-        </div>
+    </div>
+  </div>
         <div class="hl-links">
           <a href="#about" onclick="activateVMenu(2)">About Regent &#8594;</a>
           <a href="#business" onclick="activateVMenu(1)">Core Business &#8594;</a>
@@ -544,20 +525,8 @@
           <button class="hero-arrow" onclick="moveSlide(1)" aria-label="Next slide">&#8250;</button>
         </div>
       </div>
-      <div class="highlight-card">
-        <div class="hl-head"><span>MEDICAL ADVISORY</span><span>BANGKOK</span></div>
-        <a class="hl-body" href="#about" onclick="activateVMenu(2);showAbout('greeting', document.querySelectorAll('.about-tab')[1])">
-          <img src="dr-pop.png" alt="Dr. Pop">
-          <div>
-            <div class="hl-title">Dr. Kasadith Prapayasatok (Dr. Pop)</div>
-            <div class="hl-date">ASLS Thailand Faculty · Clinical Advisory</div>
-          </div>
-        </a>
-        <div class="hl-links">
-          <a href="#business" onclick="activateVMenu(1)">Thai FDA &amp; Clinics &#8594;</a>
-        </div>
-      </div>
     </div>
+  </div>
   </div>
 
   <div class="hero-slide" data-slide="3">
@@ -590,16 +559,8 @@
           <button class="hero-arrow" onclick="moveSlide(1)" aria-label="Next slide">&#8250;</button>
         </div>
       </div>
-      <div class="highlight-card">
-        <div class="hl-head"><span>DIRECT OFFICES</span><span>KR · TH</span></div>
-        <div style="font-size:12.5px;color:#e2e8f0;line-height:1.6;">
-          서울 본사 · 방콕 직영 법인<br>382 Nice Building 1, 4F (4C), Bangkok
-        </div>
-        <div class="hl-links">
-          <a href="#contact" onclick="activateVMenu(3)">Contact Bangkok &amp; Seoul &#8594;</a>
-        </div>
-      </div>
     </div>
+  </div>
   </div>
 </div>
 
