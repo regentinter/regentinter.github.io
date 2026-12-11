@@ -1,0 +1,3 @@
+User-agent: *
+Allow: /
+Sitemap: https://regentinter.com/sitemap.xml
