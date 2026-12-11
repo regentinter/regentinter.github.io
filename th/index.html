@@ -9,12 +9,16 @@
 <style>
   :root {
     --bg: #ffffff;
-    --surface: #f7f7f7;
-    --ink: #000000;
-    --muted: #555555;
-    --line: #e5e7eb;
-    --dark: #f4f6fa;
-    --dark-ink: #000000;
+    --surface: #faf8f4;
+    --ink: #0b192c;
+    --muted: #525b6c;
+    --line: #e6dfd3;
+    --dark: #0b192c;
+    --dark-ink: #ffffff;
+    --accent: #b88c3e;
+    --navy: #0b192c;
+    --gold: #b88c3e;
+    --gold-light: #d4af6a;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -45,58 +49,61 @@
     .nav-links { order: 3; width: 100%; overflow-x: auto; padding-top: 8px; border-top: 1px solid var(--line); gap: 16px; }
   }
 
-  .lang-switch { display: inline-flex; border: 1px solid #0a0a0a; }
+  .lang-switch { display: inline-flex; border: 1px solid var(--navy); }
   .lang-btn {
-    border: 0; background: #fff; color: #0a0a0a;
+    border: 0; background: #fff; color: var(--navy);
     padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
   }
-  .lang-btn.active { background: #0a0a0a; color: #fff; }
+  .lang-btn.active { background: var(--navy); color: #fff; }
 
   .hero {
-    background: linear-gradient(135deg, #ffffff 0%, #f0f5ff 100%);
-    color: #000000; padding: 58px 0 48px; border-bottom: 1px solid var(--line);
+    background: linear-gradient(135deg, #0b192c 0%, #13294b 58%, #1a365d 100%);
+    color: #ffffff; padding: 64px 0 52px; border-bottom: 3px solid var(--gold);
   }
   .eyebrow {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.14em;
-    text-transform: uppercase; color: #1428a0; margin-bottom: 14px;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px;
   }
   h1 {
     font-size: clamp(27px, 4.8vw, 48px);
-    line-height: 1.2; letter-spacing: -0.025em; font-weight: 900; margin-bottom: 16px; color: #000000;
+    line-height: 1.2; letter-spacing: -0.025em; font-weight: 900; margin-bottom: 16px; color: #ffffff;
   }
-  .hero-sub { font-size: 15px; color: #475569; max-width: 660px; margin-bottom: 26px; }
+  .hero-sub { font-size: 15px; color: #cbd5e1; max-width: 660px; margin-bottom: 28px; }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-w {
-    display: inline-block; text-decoration: none; background: #1428a0; color: #ffffff; border-radius: 999px;
-    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 12px 24px; border: 1px solid #1428a0;
+    display: inline-block; text-decoration: none; background: var(--gold-light); color: #0b192c; border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.05em; padding: 12px 26px; border: 1px solid var(--gold-light);
   }
   .btn-o {
-    display: inline-block; text-decoration: none; background: #ffffff; color: #000000; border-radius: 999px;
-    font-size: 12px; font-weight: 800; letter-spacing: 0.04em; padding: 12px 24px; border: 1px solid #cbd5e1;
+    display: inline-block; text-decoration: none; background: #ffffff; color: var(--navy); border-radius: 999px;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.05em; padding: 12px 26px; border: 1px solid var(--line);
+  }
+  .hero .btn-o {
+    background: transparent; color: #ffffff; border-color: rgba(212,175,106,0.55);
   }
   .quote-strip {
-    margin-top: 34px; padding-top: 22px; border-top: 1px solid #dbe4f3;
+    margin-top: 36px; padding-top: 24px; border-top: 1px solid rgba(212,175,106,0.28);
     display: grid; grid-template-columns: 1.4fr 1fr; gap: 24px; align-items: end;
   }
   @media (max-width: 720px) { .quote-strip { grid-template-columns: 1fr; } }
   .quote-en {
     font-family: "Bodoni Moda", Georgia, serif;
-    font-size: clamp(16px, 2.3vw, 20px); font-style: italic; color: #1428a0;
+    font-size: clamp(16px, 2.3vw, 20px); font-style: italic; color: #e8cfa0;
   }
   .stats-3 {
     display: grid; grid-template-columns: repeat(3, 1fr); gap: 12px;
-    border-left: 1px solid #dbe4f3; padding-left: 20px;
+    border-left: 1px solid rgba(212,175,106,0.28); padding-left: 20px;
   }
   @media (max-width: 720px) { .stats-3 { border-left: 0; padding-left: 0; } }
-  .st-num { font-size: 20px; font-weight: 900; color: #000000; }
-  .st-lbl { font-size: 11px; color: #64748b; text-transform: uppercase; }
+  .st-num { font-size: 20px; font-weight: 900; color: #ffffff; }
+  .st-lbl { font-size: 11px; color: #94a3b8; text-transform: uppercase; }
 
-  section { padding: 56px 0; border-bottom: 1px solid var(--line); }
+  section { padding: 58px 0; border-bottom: 1px solid var(--line); }
   section.alt { background: var(--surface); }
-  section.dark { background: #f4f6fa; color: #000000; border-bottom: 1px solid var(--line); }
-  .sec-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.14em; text-transform: uppercase; color: #1428a0; }
-  section.dark .sec-kicker { color: #1428a0; }
-  h2 { font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 24px; }
+  section.dark { background: var(--surface); color: var(--ink); border-bottom: 1px solid var(--line); }
+  .sec-kicker { font-size: 11px; font-weight: 800; letter-spacing: 0.16em; text-transform: uppercase; color: var(--gold); }
+  section.dark .sec-kicker { color: var(--gold); }
+  h2 { font-size: clamp(22px, 3.2vw, 32px); font-weight: 900; letter-spacing: -0.02em; margin-bottom: 24px; color: var(--navy); }
 
   .about-tabs { display: flex; gap: 20px; border-bottom: 1px solid var(--line); margin-bottom: 24px; overflow-x: auto; }
   .about-tab {
@@ -104,7 +111,7 @@
     padding: 10px 0; font-size: 13px; font-weight: 800; cursor: pointer;
     border-bottom: 2px solid transparent; white-space: nowrap;
   }
-  .about-tab.active { color: var(--ink); border-bottom-color: var(--ink); }
+  .about-tab.active { color: var(--navy); border-bottom-color: var(--gold); }
   .about-panel { display: none; }
   .about-panel.active { display: block; }
 
@@ -132,7 +139,7 @@
   }
   @media (max-width: 720px) { .biz-grid { grid-template-columns: 1fr; } }
   .biz-cell { padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); background: #fff; }
-  .biz-num { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--muted); margin-bottom: 10px; }
+  .biz-num { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 10px; }
   .biz-cell h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
   .biz-cell p { font-size: 13.5px; color: var(--muted); }
 
@@ -147,13 +154,13 @@
   .news-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
   .news-desc { font-size: 13px; color: var(--muted); }
 
-  footer { background: #0a0a0a; color: #d4d4d4; padding: 48px 0 36px; }
+  footer { background: #0b192c; color: #cbd5e1; padding: 52px 0 38px; border-top: 3px solid var(--gold); }
   .foot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
   @media (max-width: 680px) { .foot-grid { grid-template-columns: 1fr; } }
-  .foot-box h4 { color: #fff; font-size: 12px; font-weight: 900; letter-spacing: 0.1em; margin-bottom: 10px; }
-  .foot-box p { font-size: 13px; color: #a3a3a3; line-height: 1.7; }
+  .foot-box h4 { color: var(--gold-light); font-size: 12px; font-weight: 900; letter-spacing: 0.12em; margin-bottom: 10px; }
+  .foot-box p { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
   .sns-row { display: flex; gap: 8px; flex-wrap: wrap; margin-top: 12px; }
-  .sns-pill { text-decoration: none; color: #fff; border: 1px solid rgba(255,255,255,0.28); padding: 6px 12px; font-size: 11px; font-weight: 700; }
+  .sns-pill { text-decoration: none; color: #fff; border: 1px solid rgba(212,175,106,0.45); padding: 6px 12px; font-size: 11px; font-weight: 700; }
   .copy { margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14); font-size: 11px; color: #737373; display: flex; justify-content: space-between; flex-wrap: wrap; }
 
   [data-lang="en"] { display: none; }
@@ -261,7 +268,7 @@
           <img src="regent-h-white.jpg" alt="Regent Horizontal White" style="width:100%;max-width:360px;border:1px solid #e5e7eb;background:#fff;">
         </div>
               <div style="border-top:1px solid #e5e7eb;padding-top:16px;margin-top:4px;">
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#1428a0;margin-bottom:10px;">BI · BRAND IMAGE (iam REGENT)</div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.08em;color:#0b192c;margin-bottom:10px;">BI · BRAND IMAGE (iam REGENT)</div>
           <div style="display:grid;grid-template-columns:140px 1fr;gap:16px;align-items:center;">
             <img src="iamregent-v.jpg" alt="iam REGENT Vertical" style="width:100%;border:1px solid #e5e7eb;background:#fff;">
             <img src="iamregent-h.png" alt="iam REGENT Horizontal" style="width:100%;max-width:340px;border:1px solid #e5e7eb;background:#fff;padding:12px;">
@@ -318,38 +325,38 @@
       </div>
     </div>
 
-    <div style="margin-top:34px;border:1px solid #dbe4f3;background:#f8faff;border-radius:16px;padding:28px;">
+    <div style="margin-top:34px;border:1px solid #e6dfd3;background:#faf8f4;border-radius:16px;padding:28px;">
       <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:8px;margin-bottom:20px;">
         <div>
-          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#1428a0;">DETAILED WORKFLOW · ขั้นตอนการทำงาน</div>
+          <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:#0b192c;">DETAILED WORKFLOW · ขั้นตอนการทำงาน</div>
           <h3 style="font-size:20px;font-weight:900;margin-top:4px;">
             <span data-lang="th">One-Stop Cross-Marketing: คลินิก · แพทย์ · ผลิตภัณฑ์เกาหลี</span>
             <span data-lang="en">3-Way Doctor · Clinic · Product Cross-Marketing Flow</span>
           </h3>
         </div>
-        <span style="font-size:11px;font-weight:800;background:#1428a0;color:#fff;padding:5px 12px;border-radius:999px;">BUSINESS SYNERGY</span>
+        <span style="font-size:11px;font-weight:800;background:#0b192c;color:#fff;padding:5px 12px;border-radius:999px;">BUSINESS SYNERGY</span>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
         <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 01 · FOUNDATION</div>
+          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 01 · FOUNDATION</div>
           <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="th">จับคู่ผลิตภัณฑ์และคลินิกเกาหลี</span><span data-lang="en">Product &amp; Clinic Matching</span></div>
           <p style="font-size:12.5px;color:#475569;"><span data-lang="th">แปลข้อมูลและจัดทำโปรไฟล์ผลิตภัณฑ์ที่พัฒนาโดยแพทย์เกาหลีพร้อมคลินิกพันธมิตร</span><span data-lang="en">Thai localization &amp; pitch decks for doctor-developed products and Korean clinics.</span></p>
         </div>
         <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 02 · LICENSING &amp; SHOOT</div>
+          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 02 · LICENSING &amp; SHOOT</div>
           <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="th">ขึ้นทะเบียน อย. ไทย · ถ่ายทำสื่อ</span><span data-lang="en">Thai FDA &amp; Content Shoot</span></div>
           <p style="font-size:12.5px;color:#475569;"><span data-lang="th">ดำเนินการจดแจ้ง อย. ไทย ควบคู่การถ่ายทำคอนเทนต์ร่วมกับแพทย์และอินฟลูเอนเซอร์</span><span data-lang="en">Thai FDA licensing alongside celebrity &amp; physician filming at partner clinics.</span></p>
         </div>
         <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#1428a0;margin-bottom:6px;">STEP 03 · 3-WAY SNS &amp; SEMINAR</div>
+          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 03 · 3-WAY SNS &amp; SEMINAR</div>
           <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="th">การตลาด SNS · สัมมนาแพทย์</span><span data-lang="en">Joint SNS &amp; Key Doctor Seminar</span></div>
           <p style="font-size:12.5px;color:#475569;"><span data-lang="th">โปรโมตผ่าน Facebook·IG·TikTok รีวิวโดยแพทย์ไทย งานสัมมนา MOU และดูแลลูกค้า</span><span data-lang="en">Influencer &amp; Thai physician reviews, Key Doctor seminars, and patient concierge.</span></p>
         </div>
-        <div style="background:#1428a0;color:#fff;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#93c5fd;margin-bottom:6px;">STEP 04 · DUAL GROWTH</div>
+        <div style="background:#0b192c;color:#fff;border-radius:12px;padding:18px;">
+          <div style="font-size:11px;font-weight:900;color:#d4af6a;margin-bottom:6px;">STEP 04 · DUAL GROWTH</div>
           <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="th">เพิ่มยอดขาย + ดึงดูดผู้ป่วยต่างชาติ</span><span data-lang="en">Sales Growth + Medical Tourism</span></div>
-          <p style="font-size:12.5px;color:#dbeafe;"><span data-lang="th">ขยายช่องทางจำหน่ายสินค้าในไทยพร้อมส่งต่อผู้รับบริการปรึกษาศัลยกรรมสู่เกาหลี</span><span data-lang="en">Simultaneous product distribution growth and inbound medical tourism to Korea.</span></p>
+          <p style="font-size:12.5px;color:#e2e8f0;"><span data-lang="th">ขยายช่องทางจำหน่ายสินค้าในไทยพร้อมส่งต่อผู้รับบริการปรึกษาศัลยกรรมสู่เกาหลี</span><span data-lang="en">Simultaneous product distribution growth and inbound medical tourism to Korea.</span></p>
         </div>
       </div>
     </div>
