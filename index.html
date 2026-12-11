@@ -175,6 +175,10 @@
     border-top: 1px solid var(--line); border-left: 1px solid var(--line);
   }
   @media (max-width: 720px) { .biz-grid { grid-template-columns: 1fr; } }
+  .step-grid {
+    display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px;
+  }
+  @media (max-width: 680px) { .step-grid { grid-template-columns: 1fr; } }
   .biz-cell {
     padding: 26px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line);
     background: #fff;
@@ -446,26 +450,26 @@
         <span style="font-size:11px;font-weight:800;background:#0b192c;color:#fff;padding:5px 12px;border-radius:999px;">BUSINESS SYNERGY</span>
       </div>
 
-      <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:14px;">
-        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 01 · FOUNDATION</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">제품 + 병원/의사 매칭 &amp; 번역</span><span data-lang="en">Product &amp; Clinic Matching</span><span data-lang="th">จับคู่ผลิตภัณฑ์และคลินิกเกาหลี</span></div>
-          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">한국 의사가 개발·사용하는 스킨부스터·화장품과 한국 성형외과/피부과 자료를 태국어로 번역·소개서 제작</span><span data-lang="en">Thai localization &amp; pitch decks for doctor-developed products and Korean partner clinics.</span><span data-lang="th">แปลข้อมูลและจัดทำโปรไฟล์ผลิตภัณฑ์ที่พัฒนาโดยแพทย์เกาหลีพร้อมคลินิกพันธมิตร</span></p>
+      <div class="step-grid">
+        <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#b88c3e;margin-bottom:8px;">STEP 01 · FOUNDATION</div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:8px;color:#0b192c;"><span data-lang="ko">제품 + 병원/의사 매칭 &amp; 번역</span><span data-lang="en">Product &amp; Clinic Matching</span><span data-lang="th">จับคู่ผลิตภัณฑ์และคลินิกเกาหลี</span></div>
+          <p style="font-size:13.5px;color:#525b6c;line-height:1.65;"><span data-lang="ko">한국 의사가 개발·사용하는 스킨부스터·화장품과 한국 성형외과/피부과 자료를 태국어로 번역·소개서 제작</span><span data-lang="en">Thai localization &amp; pitch decks for doctor-developed products and Korean partner clinics.</span><span data-lang="th">แปลข้อมูลและจัดทำโปรไฟล์ผลิตภัณฑ์ที่พัฒนาโดยแพทย์เกาหลีพร้อมคลินิกพันธมิตร</span></p>
         </div>
-        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 02 · LICENSING &amp; SHOOT</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">태국 FDA 등록 · 현지 홍보 촬영</span><span data-lang="en">Thai FDA &amp; Content Shoot</span><span data-lang="th">ขึ้นทะเบียน อย. ไทย · ถ่ายทำสื่อ</span></div>
-          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">태국 식약청(FDA) 등록 및 수입자 지정과 동시에 셀럽·의료진 참여 병원 홍보 콘텐츠 촬영</span><span data-lang="en">Thai FDA licensing alongside celebrity &amp; physician filming at partner clinics.</span><span data-lang="th">ดำเนินการจดแจ้ง อย. ไทย ควบคู่การถ่ายทำคอนเทนต์ร่วมกับแพทย์และอินฟลูเอนเซอร์</span></p>
+        <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#b88c3e;margin-bottom:8px;">STEP 02 · LICENSING &amp; SHOOT</div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:8px;color:#0b192c;"><span data-lang="ko">태국 FDA 등록 · 현지 홍보 촬영</span><span data-lang="en">Thai FDA &amp; Content Shoot</span><span data-lang="th">ขึ้นทะเบียน อย. ไทย · ถ่ายทำสื่อ</span></div>
+          <p style="font-size:13.5px;color:#525b6c;line-height:1.65;"><span data-lang="ko">태국 식약청(FDA) 등록 및 수입자 지정과 동시에 셀럽·의료진 참여 병원 홍보 콘텐츠 촬영</span><span data-lang="en">Thai FDA licensing alongside celebrity &amp; physician filming at partner clinics.</span><span data-lang="th">ดำเนินการจดแจ้ง อย. ไทย ควบคู่การถ่ายทำคอนเทนต์ร่วมกับแพทย์และอินฟลูเอนเซอร์</span></p>
         </div>
-        <div style="background:#fff;border:1px solid #e2e8f0;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#0b192c;margin-bottom:6px;">STEP 03 · 3-WAY SNS &amp; SEMINAR</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">공동 SNS 브랜딩 · 의사 세미나</span><span data-lang="en">Joint SNS &amp; Key Doctor Seminar</span><span data-lang="th">การตลาด SNS · Key Doctor</span></div>
-          <p style="font-size:12.5px;color:#475569;"><span data-lang="ko">Facebook·IG·TikTok 인플루언서·태국 의사 리뷰 및 Key Doctor 세미나·MOU·환자 응대 운영</span><span data-lang="en">Influencer &amp; Thai physician reviews, Key Doctor seminars, and patient concierge.</span><span data-lang="th">โปรโมตผ่าน Facebook·IG·TikTok รีวิวโดยแพทย์ไทย งานสัมมนา MOU และดูแลลูกค้า</span></p>
+        <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#b88c3e;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; SEMINAR</div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:8px;color:#0b192c;"><span data-lang="ko">공동 SNS 브랜딩 · 의사 세미나</span><span data-lang="en">Joint SNS &amp; Key Doctor Seminar</span><span data-lang="th">การตลาด SNS · Key Doctor</span></div>
+          <p style="font-size:13.5px;color:#525b6c;line-height:1.65;"><span data-lang="ko">Facebook·IG·TikTok 인플루언서·태국 의사 리뷰 및 Key Doctor 세미나·MOU·환자 응대 운영</span><span data-lang="en">Influencer &amp; Thai physician reviews, Key Doctor seminars, and patient concierge.</span><span data-lang="th">โปรโมตผ่าน Facebook·IG·TikTok รีวิวโดยแพทย์ไทย งานสัมมนา MOU และดูแลลูกค้า</span></p>
         </div>
-        <div style="background:#0b192c;color:#fff;border-radius:12px;padding:18px;">
-          <div style="font-size:11px;font-weight:900;color:#d4af6a;margin-bottom:6px;">STEP 04 · DUAL GROWTH</div>
-          <div style="font-size:15px;font-weight:800;margin-bottom:6px;"><span data-lang="ko">매출 증대 + 외국인 환자 유치</span><span data-lang="en">Sales Growth + Medical Tourism</span><span data-lang="th">เพิ่มยอดขาย + ดึงดูดผู้ป่วยต่างชาติ</span></div>
-          <p style="font-size:12.5px;color:#e2e8f0;"><span data-lang="ko">온·오프라인 제품 판매 및 유통 파트너 확장과 함께 한국 병원 컨설팅·환자 유치 동시 달성</span><span data-lang="en">Simultaneous product distribution growth and inbound medical tourism to Korea.</span><span data-lang="th">ขยายช่องทางจำหน่ายสินค้าในไทยพร้อมส่งต่อผู้รับบริการปรึกษาศัลยกรรมสู่เกาหลี</span></p>
+        <div style="background:#0b192c;color:#fff;border-radius:14px;padding:24px 26px;">
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.08em;color:#d4af6a;margin-bottom:8px;">STEP 04 · DUAL GROWTH</div>
+          <div style="font-size:16px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">매출 증대 + 외국인 환자 유치</span><span data-lang="en">Sales Growth + Medical Tourism</span><span data-lang="th">เพิ่มยอดขาย + ดึงดูดผู้ป่วยต่างชาติ</span></div>
+          <p style="font-size:13.5px;color:#cbd5e1;line-height:1.65;"><span data-lang="ko">온·오프라인 제품 판매 및 유통 파트너 확장과 함께 한국 병원 컨설팅·환자 유치 동시 달성</span><span data-lang="en">Simultaneous product distribution growth and inbound medical tourism to Korea.</span><span data-lang="th">ขยายช่องทางจำหน่ายสินค้าในไทยพร้อมส่งต่อผู้รับบริการปรึกษาศัลยกรรมสู่เกาหลี</span></p>
         </div>
       </div>
 
