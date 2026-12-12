@@ -237,9 +237,15 @@
     filter: brightness(1.03) saturate(1.06);
     transform: scale(1);
   }
+  .vpanel:nth-child(odd) .vpanel-bg {
+    filter: brightness(0.90) contrast(1.10) saturate(1.15);
+  }
+  .vpanel:nth-child(odd).active .vpanel-bg {
+    filter: brightness(0.94) contrast(1.08) saturate(1.15);
+  }
   .vpanel-scrim {
     position: absolute; inset: 0;
-    background: linear-gradient(180deg, rgba(255,255,255,0.68) 0%, rgba(255,255,255,0.12) 45%, rgba(255,255,255,0.78) 100%);
+    background: linear-gradient(180deg, rgba(255,255,255,0.44) 0%, rgba(255,255,255,0.0) 42%, rgba(255,255,255,0.54) 100%);
   }
   .vpanel:nth-child(even) { color: #ffffff; }
   .vpanel:nth-child(even) .vpanel-scrim {
@@ -653,7 +659,7 @@
     </div>
 
     <div class="vpanel" onclick="activateVMenu(1)">
-      <div class="vpanel-bg" style="background-image:url('assets/menu-business.jpg?v=3');"></div>
+      <div class="vpanel-bg" style="background-image:url('assets/menu-business.jpg?v=4');"></div>
       <div class="vpanel-scrim"></div>
       <div class="vpanel-top">
         <div class="vpanel-num">02 · MENU</div>
@@ -673,7 +679,7 @@
     </div>
 
     <div class="vpanel" onclick="activateVMenu(2)">
-      <div class="vpanel-bg" style="background-image:url('assets/menu-about.jpg?v=2');"></div>
+      <div class="vpanel-bg" style="background-image:url('assets/menu-about.jpg?v=4');"></div>
       <div class="vpanel-scrim"></div>
       <div class="vpanel-top">
         <div class="vpanel-num">03 · MENU</div>
