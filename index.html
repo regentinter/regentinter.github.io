@@ -56,10 +56,10 @@
     .brand img { height: 38px; }
   }
   .nav-links {
-    display: flex; gap: 22px; align-items: center;
+    display: flex; gap: 26px; align-items: center;
   }
   .nav-links a {
-    text-decoration: none; color: var(--ink); font-size: 12px;
+    text-decoration: none; color: var(--ink); font-size: 15px;
     font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
   }
   .nav-links a:hover { opacity: 0.55; }
@@ -238,10 +238,10 @@
     margin-bottom: 6px;
   }
   .vpanel-title {
-    font-size: 18px; font-weight: 900; letter-spacing: 0.04em; color: #0b192c;
+    font-size: clamp(22px, 2.1vw, 26px); font-weight: 900; letter-spacing: 0.04em; color: #0b192c;
     white-space: nowrap;
   }
-  .vpanel.active .vpanel-title { font-size: clamp(24px, 2.8vw, 32px); }
+  .vpanel.active .vpanel-title { font-size: clamp(28px, 3.2vw, 38px); }
   .vpanel-sub {
     font-size: 12px; font-weight: 600; color: #334155; margin-top: 4px; opacity: 1;
   }
