@@ -469,7 +469,15 @@
   #business { background: #eef2f7; }
   #special-project { background: #ffffff; }
   #about { background: #eef2f7; }
-  #recruit-collab { background: #ffffff; }
+  #recruit-collab { background: #ffffff; display: none; }
+  #recruit-collab.open { display: block; }
+  body.lang-ko #nav-recruit-collab { display: none; }
+  body.lang-ko #recruit-collab { display: none !important; }
+  .rc-close-btn {
+    padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
+    background: #fff; color: #1d3c6a; font-size: 13px; font-weight: 800; cursor: pointer;
+  }
+  .rc-close-btn:hover { background: #eef2f7; }
   .rc-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
   .rc-tab {
     padding: 10px 20px; border-radius: 999px; border: 1.5px solid #cbd5e1;
@@ -508,7 +516,7 @@
       <a href="#business" onclick="activateVMenu(1)">BUSINESS</a>
       <a href="#about" onclick="activateVMenu(2)">ABOUT</a>
       <a href="#contact" onclick="activateVMenu(3)">CONTACT</a>
-      <a href="#recruit-collab">RECRUIT &amp; COLLAB</a>
+      <a href="#recruit-collab" id="nav-recruit-collab" onclick="openRecruitCollab();return false;">RECRUIT &amp; COLLAB</a>
     </nav>
     <div class="lang-switch">
       <button class="lang-btn" data-lang-btn="th" onclick="setLang('th', true)">TH</button>
@@ -1146,20 +1154,21 @@
       <div>
         <div class="sec-kicker">05 · COLLABORATION &amp; RECRUIT</div>
         <h2>
-          <span data-lang="ko">사업 협업 및 태국 법인 채용</span>
           <span data-lang="en">BIZ COLLABORATION &amp; RECRUIT (THAILAND)</span>
           <span data-lang="th">ความร่วมมือทางธุรกิจและร่วมงานกับเรา</span>
         </h2>
       </div>
+      <button type="button" class="rc-close-btn" onclick="closeRecruitCollab()">
+        <span data-lang="en">✕ Close</span>
+        <span data-lang="th">✕ ปิด</span>
+      </button>
     </div>
     <div class="rc-tabs">
       <button class="rc-tab active" onclick="switchRcTab('collab', this)">
-        <span data-lang="ko">BIZ COLLABORATION (사업 협업)</span>
         <span data-lang="en">BIZ COLLABORATION</span>
         <span data-lang="th">BIZ COLLABORATION (ร่วมธุรกิจ)</span>
       </button>
       <button class="rc-tab" onclick="switchRcTab('recruit', this)">
-        <span data-lang="ko">RECRUIT (태국 법인 전용 채용)</span>
         <span data-lang="en">RECRUIT (THAILAND ONLY)</span>
         <span data-lang="th">RECRUIT (สมัครงาน - เฉพาะประเทศไทย)</span>
       </button>
@@ -1167,45 +1176,43 @@
 
     <div class="rc-panel active" id="rc-collab">
       <p style="font-size:15px;color:var(--muted);margin-bottom:20px;line-height:1.7;">
-        <span data-lang="ko">한–태 수출입, K-뷰티·메디컬 유통, 태국 FDA 인허가, K-POP·엔터테인먼트 협업 문의를 남겨 주시면 담당자가 검토 후 회신드립니다.</span>
         <span data-lang="en">Submit your business partnership inquiry for Korea–Thailand trade, K-Beauty &amp; medical distribution, Thai FDA licensing, or K-Culture collaboration.</span>
         <span data-lang="th">กรอกข้อมูลเพื่อเสนอความร่วมมือทางธุรกิจกับ Regent International ทีมงานจะติดต่อกลับโดยเร็วที่สุด</span>
       </p>
       <form onsubmit="submitRcMail(event, 'collab')">
         <div class="rc-grid">
-          <div class="rc-field"><label>Name / ชื่อ *</label><input name="name" required></div>
-          <div class="rc-field"><label>Last name / นามสกุล *</label><input name="last_name" required></div>
-          <div class="rc-field"><label>Company name / ชื่อบริษัท *</label><input name="company" required></div>
-          <div class="rc-field"><label>Address / ที่อยู่ *</label><input name="address" required></div>
-          <div class="rc-field"><label>Email *</label><input type="email" name="email" required></div>
-          <div class="rc-field"><label>Phone *</label><input name="phone" required></div>
+          <div class="rc-field"><label><span data-lang="en">Name *</span><span data-lang="th">ชื่อ *</span></label><input name="name" required></div>
+          <div class="rc-field"><label><span data-lang="en">Last name *</span><span data-lang="th">นามสกุล *</span></label><input name="last_name" required></div>
+          <div class="rc-field"><label><span data-lang="en">Company name *</span><span data-lang="th">ชื่อบริษัท *</span></label><input name="company" required></div>
+          <div class="rc-field"><label><span data-lang="en">Address *</span><span data-lang="th">ที่อยู่ *</span></label><input name="address" required></div>
+          <div class="rc-field"><label><span data-lang="en">Email *</span><span data-lang="th">อีเมล *</span></label><input type="email" name="email" required></div>
+          <div class="rc-field"><label><span data-lang="en">Phone *</span><span data-lang="th">เบอร์โทร *</span></label><input name="phone" required></div>
           <div class="rc-field">
-            <label>Interested in business models / สนใจโมเดลธุรกิจ *</label>
+            <label><span data-lang="en">Interested in business models *</span><span data-lang="th">สนใจโมเดลธุรกิจ *</span></label>
             <select name="model" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="K-Beauty &amp; Cosmeceuticals">K-Beauty &amp; Cosmeceuticals</option>
-              <option value="Medical Aesthetic &amp; 3-Way Marketing">Medical Aesthetic &amp; 3-Way Marketing</option>
-              <option value="Thai FDA Licensing &amp; Import/Export">Thai FDA Licensing &amp; Import/Export</option>
-              <option value="K-Pop &amp; Entertainment">K-Pop &amp; Entertainment</option>
-              <option value="Sports &amp; Brand Sponsorship">Sports &amp; Brand Sponsorship</option>
-              <option value="OEM / Retail Distribution">OEM / Retail Distribution</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="K-Beauty &amp; Cosmeceuticals" data-en="K-Beauty &amp; Cosmeceuticals" data-th="K-Beauty และเวชสำอาง">K-Beauty &amp; Cosmeceuticals</option>
+              <option value="Medical Aesthetic &amp; 3-Way Marketing" data-en="Medical Aesthetic &amp; 3-Way Marketing" data-th="คลินิกความงามและการตลาด 3-Way">Medical Aesthetic &amp; 3-Way Marketing</option>
+              <option value="Thai FDA Licensing &amp; Import/Export" data-en="Thai FDA Licensing &amp; Import/Export" data-th="จดแจ้ง อย. ไทย และนำเข้า-ส่งออก">Thai FDA Licensing &amp; Import/Export</option>
+              <option value="K-Pop &amp; Entertainment" data-en="K-Pop &amp; Entertainment" data-th="K-Pop และบันเทิง">K-Pop &amp; Entertainment</option>
+              <option value="Sports &amp; Brand Sponsorship" data-en="Sports &amp; Brand Sponsorship" data-th="กีฬาและผู้สนับสนุนแบรนด์">Sports &amp; Brand Sponsorship</option>
+              <option value="OEM / Retail Distribution" data-en="OEM / Retail Distribution" data-th="OEM / ช่องทางจัดจำหน่าย">OEM / Retail Distribution</option>
             </select>
           </div>
           <div class="rc-field">
-            <label>Type of business / ลักษณะของธุรกิจ *</label>
+            <label><span data-lang="en">Type of business *</span><span data-lang="th">ลักษณะของธุรกิจ *</span></label>
             <select name="biz_type" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="Shop / ร้านค้า">Shop / ร้านค้า</option>
-              <option value="Academy / สถาบันการศึกษา">Academy / สถาบันการศึกษา</option>
-              <option value="Clinic / Hospital">Clinic / Hospital</option>
-              <option value="Brand / Manufacturer">Brand / Manufacturer</option>
-              <option value="Distributor / Agency">Distributor / Agency</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="Shop" data-en="Shop" data-th="ร้านค้า">Shop</option>
+              <option value="Academy" data-en="Academy" data-th="สถาบันการศึกษา">Academy</option>
+              <option value="Clinic / Hospital" data-en="Clinic / Hospital" data-th="คลินิก / โรงพยาบาล">Clinic / Hospital</option>
+              <option value="Brand / Manufacturer" data-en="Brand / Manufacturer" data-th="แบรนด์ / ผู้ผลิต">Brand / Manufacturer</option>
+              <option value="Distributor / Agency" data-en="Distributor / Agency" data-th="ตัวแทนจำหน่าย / เอเจนซี่">Distributor / Agency</option>
             </select>
           </div>
-          <div class="rc-field full"><label>More details / รายละเอียดเพิ่มเติม *</label><textarea name="details" required></textarea></div>
+          <div class="rc-field full"><label><span data-lang="en">More details *</span><span data-lang="th">รายละเอียดเพิ่มเติม *</span></label><textarea name="details" required></textarea></div>
         </div>
         <button type="submit" class="rc-submit">
-          <span data-lang="ko">협업 문의 보내기 (info@regentinter.com)</span>
           <span data-lang="en">Submit Collaboration Inquiry</span>
           <span data-lang="th">ส่งข้อมูลความร่วมมือทางธุรกิจ</span>
         </button>
@@ -1214,79 +1221,86 @@
 
     <div class="rc-panel" id="rc-recruit">
       <div style="background:#f1f5f9;border-left:4px solid #c59b27;padding:14px 16px;border-radius:8px;margin-bottom:20px;">
-        <strong style="color:#1d3c6a;font-size:15px;">Application Form — Regent International Thailand (Thailand Only)</strong>
+        <strong style="color:#1d3c6a;font-size:15px;">
+          <span data-lang="en">Application Form — Regent International Thailand (Thailand Only)</span>
+          <span data-lang="th">ใบสมัครงาน — Regent International Thailand (เฉพาะประเทศไทยเท่านั้น)</span>
+        </strong>
         <p style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6;">
-          <span data-lang="ko">채용은 태국 방콕 현지 법인(382 Nice 1 Building, 4F 4C, Ratchadapisek Rd., Samsennok, Huai Khwang, Bangkok 10310) 근무 기준으로만 진행됩니다.</span>
           <span data-lang="en">Recruiting is exclusively for our Thailand office (382 Nice 1 Building, 4F 4C, Ratchadapisek Rd., Samsennok, Huai Khwang, Bangkok 10310).</span>
           <span data-lang="th">เปิดรับสมัครเฉพาะสำนักงานประเทศไทยเท่านั้น (382 อาคารไนซ์ 1 ชั้น 4 ห้อง 4C ถ.รัชดาภิเษก แขวงสามเสนนอก เขตห้วยขวาง กรุงเทพฯ 10310)</span>
         </p>
       </div>
       <form onsubmit="submitRcMail(event, 'recruit')">
         <div class="rc-grid">
-          <div class="rc-field"><label>Position of Interest / ตำแหน่งที่สนใจ *</label><input name="position" required></div>
-          <div class="rc-field"><label>Expected Salary / เงินเดือนที่คาดหวัง *</label><input name="salary" required></div>
-          <div class="rc-field"><label>Name - Last name / ชื่อ-สกุล *</label><input name="fullname" required></div>
+          <div class="rc-field"><label><span data-lang="en">Position of Interest *</span><span data-lang="th">ตำแหน่งที่สนใจ *</span></label><input name="position" required></div>
+          <div class="rc-field"><label><span data-lang="en">Expected Salary *</span><span data-lang="th">เงินเดือนที่คาดหวัง *</span></label><input name="salary" required></div>
+          <div class="rc-field"><label><span data-lang="en">Name - Last name *</span><span data-lang="th">ชื่อ-สกุล *</span></label><input name="fullname" required></div>
           <div class="rc-field">
-            <label>Gender / เพศ *</label>
+            <label><span data-lang="en">Gender *</span><span data-lang="th">เพศ *</span></label>
             <select name="gender" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="Male - ชาย">Male - ชาย</option>
-              <option value="Female - หญิง">Female - หญิง</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="Male" data-en="Male" data-th="ชาย">Male</option>
+              <option value="Female" data-en="Female" data-th="หญิง">Female</option>
             </select>
           </div>
-          <div class="rc-field"><label>Date of Birth / วันเกิด *</label><input type="date" name="dob" required></div>
-          <div class="rc-field"><label>Nationality *</label><input name="nationality" required></div>
+          <div class="rc-field"><label><span data-lang="en">Date of Birth *</span><span data-lang="th">วันเกิด *</span></label><input type="date" name="dob" required></div>
+          <div class="rc-field"><label><span data-lang="en">Nationality *</span><span data-lang="th">สัญชาติ *</span></label><input name="nationality" required></div>
           <div class="rc-field">
-            <label>Religion / ศาสนา *</label>
+            <label><span data-lang="en">Religion *</span><span data-lang="th">ศาสนา *</span></label>
             <select name="religion" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="Buddhism / พุทธ">Buddhism / พุทธ</option>
-              <option value="Christianity / คริสต์">Christianity / คริสต์</option>
-              <option value="Islam / อิสลาม">Islam / อิสลาม</option>
-              <option value="Hinduism / ฮินดู">Hinduism / ฮินดู</option>
-              <option value="Sikhism / ศิก">Sikhism / ศิก</option>
-              <option value="No Religion / ไม่มีศาสนา">No Religion / ไม่มีศาสนา</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="Buddhism" data-en="Buddhism" data-th="พุทธ">Buddhism</option>
+              <option value="Christianity" data-en="Christianity" data-th="คริสต์">Christianity</option>
+              <option value="Islam" data-en="Islam" data-th="อิสลาม">Islam</option>
+              <option value="Hinduism" data-en="Hinduism" data-th="ฮินดู">Hinduism</option>
+              <option value="Sikhism" data-en="Sikhism" data-th="ซิกข์">Sikhism</option>
+              <option value="No Religion" data-en="No Religion" data-th="ไม่มีศาสนา">No Religion</option>
             </select>
           </div>
-          <div class="rc-field"><label>Address / ที่อยู่ *</label><input name="address" required></div>
-          <div class="rc-field"><label>Email / อีเมล์ *</label><input type="email" name="email" required></div>
-          <div class="rc-field"><label>Phone / เบอร์โทร *</label><input name="phone" required></div>
-          <div class="rc-field"><label>ID LINE *</label><input name="line_id" required></div>
-          <div class="rc-field"><label>FACEBOOK *</label><input name="facebook" required></div>
+          <div class="rc-field"><label><span data-lang="en">Address *</span><span data-lang="th">ที่อยู่ *</span></label><input name="address" required></div>
+          <div class="rc-field"><label><span data-lang="en">Email *</span><span data-lang="th">อีเมล *</span></label><input type="email" name="email" required></div>
+          <div class="rc-field"><label><span data-lang="en">Phone *</span><span data-lang="th">เบอร์โทร *</span></label><input name="phone" required></div>
+          <div class="rc-field"><label><span data-lang="en">ID LINE *</span><span data-lang="th">ID LINE *</span></label><input name="line_id" required></div>
+          <div class="rc-field"><label><span data-lang="en">FACEBOOK *</span><span data-lang="th">FACEBOOK *</span></label><input name="facebook" required></div>
           <div class="rc-field">
-            <label>Education / ระดับการศึกษา *</label>
+            <label><span data-lang="en">Education *</span><span data-lang="th">ระดับการศึกษา *</span></label>
             <select name="education" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="Senior High School Education / มัธยมปลาย">Senior High School Education / มัธยมปลาย</option>
-              <option value="Vocational certificate / ปวช.">Vocational certificate / ปวช.</option>
-              <option value="High vocational certificate / ปวส.">High vocational certificate / ปวส.</option>
-              <option value="Bachelor's Degree / ปริญญาตรี">Bachelor's Degree / ปริญญาตรี</option>
-              <option value="Master's Degree / ปริญญาโท">Master's Degree / ปริญญาโท</option>
-              <option value="Doctorate Degree / ปริญญาเอก">Doctorate Degree / ปริญญาเอก</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="Senior High School Education" data-en="Senior High School Education" data-th="มัธยมปลาย">Senior High School Education</option>
+              <option value="Vocational certificate" data-en="Vocational certificate" data-th="ปวช.">Vocational certificate</option>
+              <option value="High vocational certificate" data-en="High vocational certificate" data-th="ปวส.">High vocational certificate</option>
+              <option value="Bachelor's Degree" data-en="Bachelor's Degree" data-th="ปริญญาตรี">Bachelor's Degree</option>
+              <option value="Master's Degree" data-en="Master's Degree" data-th="ปริญญาโท">Master's Degree</option>
+              <option value="Doctorate Degree" data-en="Doctorate Degree" data-th="ปริญญาเอก">Doctorate Degree</option>
             </select>
           </div>
-          <div class="rc-field"><label>Institution Name / ชื่อสถาบัน *</label><input name="institution" required></div>
-          <div class="rc-field"><label>Major / Field of Study / สาขา/วิชา *</label><input name="major" required></div>
-          <div class="rc-field"><label>Graduation Year / ปีสำเร็จการศึกษา *</label><input name="grad_year" required></div>
-          <div class="rc-field full"><label>Professional Experience / ประวัติการทำงาน ล่าสุด *</label><input name="latest_exp" required></div>
-          <div class="rc-field full"><label>Work Experience / ประสบการณ์การทำงาน *</label><textarea name="work_exp" required></textarea></div>
-          <div class="rc-field"><label>Languages Spoken / ภาษาที่สามารถพูดได้</label><input name="languages"></div>
+          <div class="rc-field"><label><span data-lang="en">Institution Name *</span><span data-lang="th">ชื่อสถาบัน *</span></label><input name="institution" required></div>
+          <div class="rc-field"><label><span data-lang="en">Major / Field of Study *</span><span data-lang="th">สาขา/วิชา *</span></label><input name="major" required></div>
+          <div class="rc-field"><label><span data-lang="en">Graduation Year *</span><span data-lang="th">ปีสำเร็จการศึกษา *</span></label><input name="grad_year" required></div>
+          <div class="rc-field full"><label><span data-lang="en">Latest Professional Experience *</span><span data-lang="th">ประวัติการทำงานล่าสุด *</span></label><input name="latest_exp" required></div>
+          <div class="rc-field full"><label><span data-lang="en">Work Experience *</span><span data-lang="th">ประสบการณ์การทำงาน *</span></label><textarea name="work_exp" required></textarea></div>
+          <div class="rc-field"><label><span data-lang="en">Languages Spoken</span><span data-lang="th">ภาษาที่สามารถพูดได้</span></label><input name="languages"></div>
           <div class="rc-field">
-            <label>References / บุคคลอ้างอิง *</label>
+            <label><span data-lang="en">References *</span><span data-lang="th">บุคคลอ้างอิง *</span></label>
             <select name="reference_status" required>
-              <option value="" disabled selected>Choose / กรุณาเลือก</option>
-              <option value="Employed / เป็นพนักงาน">Employed / เป็นพนักงาน</option>
-              <option value="Not employed / ไม่ได้เป็นพนักงาน">Not employed / ไม่ได้เป็นพนักงาน</option>
+              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
+              <option value="Employed" data-en="Employed" data-th="เป็นพนักงาน">Employed</option>
+              <option value="Not employed" data-en="Not employed" data-th="ไม่ได้เป็นพนักงาน">Not employed</option>
             </select>
           </div>
-          <div class="rc-field full"><label>Employed Name / ชื่อพนักงาน (If applicable)</label><input name="reference_name"></div>
+          <div class="rc-field full"><label><span data-lang="en">Employee Name (If applicable)</span><span data-lang="th">ชื่อพนักงาน (ถ้ามี)</span></label><input name="reference_name"></div>
           <div class="rc-field full" style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:14px;">
-            <span style="font-size:13.5px;color:#1d3c6a;font-weight:700;">Required Attachments / เอกสารแนบ (โปรดแนบในอีเมลเมื่อกดส่ง):</span>
-            <span style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6;">• Current Photo (.jpg/.png, max 5MB) · Certifications (.jpg/.png/.pdf, max 5MB) · RESUME (.jpg/.pdf, max 10MB) · Other Supporting Documents (optional)</span>
+            <span style="font-size:13.5px;color:#1d3c6a;font-weight:700;">
+              <span data-lang="en">Required Attachments (Please attach in your email before sending):</span>
+              <span data-lang="th">เอกสารแนบ (โปรดแนบในอีเมลเมื่อกดส่ง):</span>
+            </span>
+            <span style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6;">
+              <span data-lang="en">• Current Photo (.jpg/.png, max 5MB) · Certifications (.jpg/.png/.pdf, max 5MB) · RESUME (.jpg/.pdf, max 10MB) · Other Supporting Documents (optional)</span>
+              <span data-lang="th">• รูปถ่ายปัจจุบัน (.jpg/.png, ไม่เกิน 5MB) · ใบรับรองต่างๆ (.jpg/.png/.pdf, ไม่เกิน 5MB) · RESUME (.jpg/.pdf, ไม่เกิน 10MB) · เอกสารอื่นๆ (ถ้ามี)</span>
+            </span>
           </div>
         </div>
         <button type="submit" class="rc-submit">
-          <span data-lang="ko">태국 법인 입사 지원하기 (info@regentinter.com)</span>
           <span data-lang="en">Submit Application (Thailand Office)</span>
           <span data-lang="th">ส่งใบสมัครงาน (เฉพาะประเทศไทย)</span>
         </button>
@@ -1298,7 +1312,7 @@
 <footer id="contact">
   <div class="wrap">
     <div style="margin-bottom:24px;">
-      <img src="regent-h-black.jpg" alt="REGENT INTERNATIONAL" style="height:40px;width:auto;display:block;">
+      <img src="regent-logo-gold.png" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
     </div>
     <div class="foot-grid">
       <div class="foot-box">
@@ -1372,6 +1386,10 @@ function setLang(lang, manual) {
   }
   if (typeof renderNews === 'function') renderNews();
   updateNewsMoreBtn();
+  if (lang === 'ko' && typeof closeRecruitCollab === 'function') closeRecruitCollab();
+  document.querySelectorAll('#recruit-collab select option[data-en]').forEach(opt => {
+    opt.textContent = opt.getAttribute(lang === 'th' ? 'data-th' : 'data-en') || opt.textContent;
+  });
   document.title = lang === 'th' ? 'Regent International · พันธมิตรธุรกิจเกาหลี–ไทย' : (lang === 'en' ? 'Regent International · Korea–Thailand Business Partner' : 'Regent International · 태국 진출 파트너');
 }
 function updateNewsMoreBtn() {
@@ -1526,6 +1544,17 @@ function stepNewsModal(delta) {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeNewsModal();
 });
+function openRecruitCollab() {
+  if (currentLang === 'ko') return;
+  const sec = document.getElementById('recruit-collab');
+  if (!sec) return;
+  sec.classList.add('open');
+  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+function closeRecruitCollab() {
+  const sec = document.getElementById('recruit-collab');
+  if (sec) sec.classList.remove('open');
+}
 function switchRcTab(tab, btn) {
   document.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.rc-panel').forEach(p => p.classList.remove('active'));
