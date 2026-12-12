@@ -472,8 +472,8 @@
   #about { background: #eef2f7; }
   #recruit-collab { background: #ffffff; display: none; }
   #recruit-collab.open { display: block; }
-  body.lang-ko #nav-recruit-collab { display: none; }
-  body.lang-ko #recruit-collab { display: none !important; }
+  body.lang-ko #recruit-collab .rc-tabs { display: none; }
+  body.lang-ko #rc-recruit { display: none !important; }
   .rc-close-btn {
     padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
     background: #fff; color: #1d3c6a; font-size: 13px; font-weight: 800; cursor: pointer;
@@ -517,7 +517,7 @@
       <a href="#business" onclick="activateVMenu(1)">BUSINESS</a>
       <a href="#about" onclick="activateVMenu(2)">ABOUT</a>
       <a href="#contact" onclick="activateVMenu(3)">CONTACT</a>
-      <a href="#recruit-collab" id="nav-recruit-collab" onclick="openRecruitCollab();return false;">RECRUIT &amp; COLLAB</a>
+      <a href="#recruit-collab" id="nav-recruit-collab" onclick="openRecruitCollab();return false;"><span data-lang="ko">COLLAB</span><span data-lang="en">RECRUIT &amp; COLLAB</span><span data-lang="th">RECRUIT &amp; COLLAB</span></a>
     </nav>
     <div class="lang-switch">
       <button class="lang-btn" data-lang-btn="th" onclick="setLang('th', true)">TH</button>
@@ -1153,13 +1153,19 @@
   <div class="wrap">
     <div class="sec-head">
       <div>
-        <div class="sec-kicker">05 · COLLABORATION &amp; RECRUIT</div>
+        <div class="sec-kicker">
+          <span data-lang="ko">05 · 사업 협업 문의</span>
+          <span data-lang="en">05 · COLLABORATION &amp; RECRUIT</span>
+          <span data-lang="th">05 · COLLABORATION &amp; RECRUIT</span>
+        </div>
         <h2>
+          <span data-lang="ko">사업 협업 문의</span>
           <span data-lang="en">BIZ COLLABORATION &amp; RECRUIT (THAILAND)</span>
           <span data-lang="th">ความร่วมมือทางธุรกิจและร่วมงานกับเรา</span>
         </h2>
       </div>
       <button type="button" class="rc-close-btn" onclick="closeRecruitCollab()">
+        <span data-lang="ko">✕ 닫기</span>
         <span data-lang="en">✕ Close</span>
         <span data-lang="th">✕ ปิด</span>
       </button>
@@ -1177,43 +1183,45 @@
 
     <div class="rc-panel active" id="rc-collab">
       <p style="font-size:15px;color:var(--muted);margin-bottom:20px;line-height:1.7;">
+        <span data-lang="ko">한–태 수출입, K-뷰티·메디컬 유통, 태국 식약청(FDA) 인허가, K-컬처 협업 문의를 남겨 주시면 담당자가 검토 후 회신드립니다.</span>
         <span data-lang="en">Submit your business partnership inquiry for Korea–Thailand trade, K-Beauty &amp; medical distribution, Thai FDA licensing, or K-Culture collaboration.</span>
         <span data-lang="th">กรอกข้อมูลเพื่อเสนอความร่วมมือทางธุรกิจกับ Regent International ทีมงานจะติดต่อกลับโดยเร็วที่สุด</span>
       </p>
       <form onsubmit="submitRcMail(event, 'collab')">
         <div class="rc-grid">
-          <div class="rc-field"><label><span data-lang="en">Name *</span><span data-lang="th">ชื่อ *</span></label><input name="name" required></div>
-          <div class="rc-field"><label><span data-lang="en">Last name *</span><span data-lang="th">นามสกุล *</span></label><input name="last_name" required></div>
-          <div class="rc-field"><label><span data-lang="en">Company name *</span><span data-lang="th">ชื่อบริษัท *</span></label><input name="company" required></div>
-          <div class="rc-field"><label><span data-lang="en">Address *</span><span data-lang="th">ที่อยู่ *</span></label><input name="address" required></div>
-          <div class="rc-field"><label><span data-lang="en">Email *</span><span data-lang="th">อีเมล *</span></label><input type="email" name="email" required></div>
-          <div class="rc-field"><label><span data-lang="en">Phone *</span><span data-lang="th">เบอร์โทร *</span></label><input name="phone" required></div>
+          <div class="rc-field"><label><span data-lang="ko">이름 *</span><span data-lang="en">Name *</span><span data-lang="th">ชื่อ *</span></label><input name="name" required></div>
+          <div class="rc-field"><label><span data-lang="ko">성 *</span><span data-lang="en">Last name *</span><span data-lang="th">นามสกุล *</span></label><input name="last_name" required></div>
+          <div class="rc-field"><label><span data-lang="ko">회사명 *</span><span data-lang="en">Company name *</span><span data-lang="th">ชื่อบริษัท *</span></label><input name="company" required></div>
+          <div class="rc-field"><label><span data-lang="ko">주소 *</span><span data-lang="en">Address *</span><span data-lang="th">ที่อยู่ *</span></label><input name="address" required></div>
+          <div class="rc-field"><label><span data-lang="ko">이메일 *</span><span data-lang="en">Email *</span><span data-lang="th">อีเมล *</span></label><input type="email" name="email" required></div>
+          <div class="rc-field"><label><span data-lang="ko">연락처 *</span><span data-lang="en">Phone *</span><span data-lang="th">เบอร์โทร *</span></label><input name="phone" required></div>
           <div class="rc-field">
-            <label><span data-lang="en">Interested in business models *</span><span data-lang="th">สนใจโมเดลธุรกิจ *</span></label>
+            <label><span data-lang="ko">관심 사업 분야 *</span><span data-lang="en">Interested in business models *</span><span data-lang="th">สนใจโมเดลธุรกิจ *</span></label>
             <select name="model" required>
-              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
-              <option value="K-Beauty &amp; Cosmeceuticals" data-en="K-Beauty &amp; Cosmeceuticals" data-th="K-Beauty และเวชสำอาง">K-Beauty &amp; Cosmeceuticals</option>
-              <option value="Medical Aesthetic &amp; 3-Way Marketing" data-en="Medical Aesthetic &amp; 3-Way Marketing" data-th="คลินิกความงามและการตลาด 3-Way">Medical Aesthetic &amp; 3-Way Marketing</option>
-              <option value="Thai FDA Licensing &amp; Import/Export" data-en="Thai FDA Licensing &amp; Import/Export" data-th="จดแจ้ง อย. ไทย และนำเข้า-ส่งออก">Thai FDA Licensing &amp; Import/Export</option>
-              <option value="K-Pop &amp; Entertainment" data-en="K-Pop &amp; Entertainment" data-th="K-Pop และบันเทิง">K-Pop &amp; Entertainment</option>
-              <option value="Sports &amp; Brand Sponsorship" data-en="Sports &amp; Brand Sponsorship" data-th="กีฬาและผู้สนับสนุนแบรนด์">Sports &amp; Brand Sponsorship</option>
-              <option value="OEM / Retail Distribution" data-en="OEM / Retail Distribution" data-th="OEM / ช่องทางจัดจำหน่าย">OEM / Retail Distribution</option>
+              <option value="" disabled selected data-ko="선택해 주세요" data-en="Choose" data-th="กรุณาเลือก">선택해 주세요</option>
+              <option value="K-Beauty &amp; Cosmeceuticals" data-ko="K-뷰티 및 코스메슈티컬" data-en="K-Beauty &amp; Cosmeceuticals" data-th="K-Beauty และเวชสำอาง">K-뷰티 및 코스메슈티컬</option>
+              <option value="Medical Aesthetic &amp; 3-Way Marketing" data-ko="메디컬 에스테틱 및 3-Way 마케팅" data-en="Medical Aesthetic &amp; 3-Way Marketing" data-th="คลินิกความงามและการตลาด 3-Way">메디컬 에스테틱 및 3-Way 마케팅</option>
+              <option value="Thai FDA Licensing &amp; Import/Export" data-ko="태국 FDA 인허가 및 수출입" data-en="Thai FDA Licensing &amp; Import/Export" data-th="จดแจ้ง อย. ไทย และนำเข้า-ส่งออก">태국 FDA 인허가 및 수출입</option>
+              <option value="K-Pop &amp; Entertainment" data-ko="K-POP 및 엔터테인먼트" data-en="K-Pop &amp; Entertainment" data-th="K-Pop และบันเทิง">K-POP 및 엔터테인먼트</option>
+              <option value="Sports &amp; Brand Sponsorship" data-ko="스포츠 및 브랜드 스폰서십" data-en="Sports &amp; Brand Sponsorship" data-th="กีฬาและผู้สนับสนุนแบรนด์">스포츠 및 브랜드 스폰서십</option>
+              <option value="OEM / Retail Distribution" data-ko="OEM 및 리테일 유통" data-en="OEM / Retail Distribution" data-th="OEM / ช่องทางจัดจำหน่าย">OEM 및 리테일 유통</option>
             </select>
           </div>
           <div class="rc-field">
-            <label><span data-lang="en">Type of business *</span><span data-lang="th">ลักษณะของธุรกิจ *</span></label>
+            <label><span data-lang="ko">사업 형태 *</span><span data-lang="en">Type of business *</span><span data-lang="th">ลักษณะของธุรกิจ *</span></label>
             <select name="biz_type" required>
-              <option value="" disabled selected data-en="Choose" data-th="กรุณาเลือก">Choose</option>
-              <option value="Shop" data-en="Shop" data-th="ร้านค้า">Shop</option>
-              <option value="Academy" data-en="Academy" data-th="สถาบันการศึกษา">Academy</option>
-              <option value="Clinic / Hospital" data-en="Clinic / Hospital" data-th="คลินิก / โรงพยาบาล">Clinic / Hospital</option>
-              <option value="Brand / Manufacturer" data-en="Brand / Manufacturer" data-th="แบรนด์ / ผู้ผลิต">Brand / Manufacturer</option>
-              <option value="Distributor / Agency" data-en="Distributor / Agency" data-th="ตัวแทนจำหน่าย / เอเจนซี่">Distributor / Agency</option>
+              <option value="" disabled selected data-ko="선택해 주세요" data-en="Choose" data-th="กรุณาเลือก">선택해 주세요</option>
+              <option value="Shop" data-ko="매장 / 리테일" data-en="Shop" data-th="ร้านค้า">매장 / 리테일</option>
+              <option value="Academy" data-ko="아카데미 / 교육기관" data-en="Academy" data-th="สถาบันการศึกษา">아카데미 / 교육기관</option>
+              <option value="Clinic / Hospital" data-ko="병·의원 / 클리닉" data-en="Clinic / Hospital" data-th="คลินิก / โรงพยาบาล">병·의원 / 클리닉</option>
+              <option value="Brand / Manufacturer" data-ko="브랜드 / 제조사" data-en="Brand / Manufacturer" data-th="แบรนด์ / ผู้ผลิต">브랜드 / 제조사</option>
+              <option value="Distributor / Agency" data-ko="유통사 / 에이전시" data-en="Distributor / Agency" data-th="ตัวแทนจำหน่าย / เอเจนซี่">유통사 / 에이전시</option>
             </select>
           </div>
-          <div class="rc-field full"><label><span data-lang="en">More details *</span><span data-lang="th">รายละเอียดเพิ่มเติม *</span></label><textarea name="details" required></textarea></div>
+          <div class="rc-field full"><label><span data-lang="ko">상세 문의 내용 *</span><span data-lang="en">More details *</span><span data-lang="th">รายละเอียดเพิ่มเติม *</span></label><textarea name="details" required></textarea></div>
         </div>
         <button type="submit" class="rc-submit">
+          <span data-lang="ko">협업 문의 보내기</span>
           <span data-lang="en">Submit Collaboration Inquiry</span>
           <span data-lang="th">ส่งข้อมูลความร่วมมือทางธุรกิจ</span>
         </button>
@@ -1387,9 +1395,16 @@ function setLang(lang, manual) {
   }
   if (typeof renderNews === 'function') renderNews();
   updateNewsMoreBtn();
-  if (lang === 'ko' && typeof closeRecruitCollab === 'function') closeRecruitCollab();
+  if (lang === 'ko') {
+    document.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.rc-panel').forEach(p => p.classList.remove('active'));
+    const firstTab = document.querySelector('.rc-tab');
+    if (firstTab) firstTab.classList.add('active');
+    const collabPanel = document.getElementById('rc-collab');
+    if (collabPanel) collabPanel.classList.add('active');
+  }
   document.querySelectorAll('#recruit-collab select option[data-en]').forEach(opt => {
-    opt.textContent = opt.getAttribute(lang === 'th' ? 'data-th' : 'data-en') || opt.textContent;
+    opt.textContent = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en') || opt.textContent;
   });
   document.title = lang === 'th' ? 'Regent International · พันธมิตรธุรกิจเกาหลี–ไทย' : (lang === 'en' ? 'Regent International · Korea–Thailand Business Partner' : 'Regent International · 태국 진출 파트너');
 }
@@ -1546,9 +1561,16 @@ document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeNewsModal();
 });
 function openRecruitCollab() {
-  if (currentLang === 'ko') return;
   const sec = document.getElementById('recruit-collab');
   if (!sec) return;
+  if (currentLang === 'ko') {
+    document.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('active'));
+    document.querySelectorAll('.rc-panel').forEach(p => p.classList.remove('active'));
+    const firstTab = document.querySelector('.rc-tab');
+    if (firstTab) firstTab.classList.add('active');
+    const collabPanel = document.getElementById('rc-collab');
+    if (collabPanel) collabPanel.classList.add('active');
+  }
   sec.classList.add('open');
   sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
 }
