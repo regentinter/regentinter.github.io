@@ -374,6 +374,7 @@
     display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
   }
   @media (max-width: 720px) { .doc-split { grid-template-columns: 1fr; } }
+  @media (max-width: 720px) { .greet-grid { grid-template-columns: 1fr !important; } }
   .doc-photo {
     width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 16px;
     border: 1px solid #e2e8f0;
@@ -961,7 +962,7 @@
 
     <div class="about-panel" id="about-greeting">
       <div class="about-subkicker">02 · CEO GREETING</div>
-      <div style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;">
+      <div class="greet-grid" style="display:grid;grid-template-columns:220px 1fr;gap:24px;align-items:center;">
         <img src="ceo-greeting-hq.jpg?v=1" alt="CEO Greeting" style="width:100%;aspect-ratio:4/5;object-fit:cover;object-position:center 18%;border-radius:14px;border:1px solid #e2e8f0;display:block;">
         <div>
           <h3 style="font-size:20px;font-weight:800;margin-bottom:12px;"><span data-lang="ko">대표이사 인사말</span><span data-lang="en">CEO Greeting</span><span data-lang="th">สารจากผู้บริหาร</span></h3>
