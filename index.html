@@ -551,19 +551,22 @@
   .cc-toggle {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
     padding: 16px 20px; border-radius: 12px; cursor: pointer; text-align: left;
-    font-family: inherit; background: #ffffff;
-    border: 1.5px solid rgba(197,155,39,0.75); color: var(--navy);
-    box-shadow: 0 1px 2px rgba(29,60,106,0.05);
-    transition: background 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    font-family: inherit; background: #d4af37;
+    border: 1.5px solid #c9a227; color: #0e2240;
+    box-shadow: 0 2px 8px rgba(201,162,39,0.32);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
   }
-  .cc-toggle:hover { background: #fffdf5; border-color: var(--gold); box-shadow: 0 6px 18px rgba(197,155,39,0.16); }
-  .cc-toggle-label { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: var(--navy); }
+  .cc-toggle:hover, .cc-toggle:focus-visible {
+    background: #ffffff; border-color: #c9a227; color: #0e2240;
+    box-shadow: 0 6px 18px rgba(201,162,39,0.22);
+  }
+  .cc-toggle-label { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: #0e2240; }
   .cc-chevron {
     flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%; background: rgba(197,155,39,0.16); color: var(--navy);
-    transition: transform 0.25s ease, background 0.2s ease;
+    border-radius: 50%; background: rgba(14,34,64,0.12); color: #0e2240;
+    transition: transform 0.25s ease, background-color 0.22s ease;
   }
-  .cc-toggle:hover .cc-chevron { background: rgba(197,155,39,0.28); }
+  .cc-toggle:hover .cc-chevron, .cc-toggle:focus-visible .cc-chevron { background: rgba(201,162,39,0.18); }
   .cc-chevron svg { width: 17px; height: 17px; display: block; }
   .contact-collab.open .cc-chevron { transform: rotate(180deg); }
   .cc-body { display: none; padding-top: 26px; }
