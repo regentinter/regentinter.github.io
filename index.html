@@ -66,9 +66,18 @@
     transition: color 0.18s ease;
   }
   .nav-links a:hover { color: #c59b27; }
-  @media (max-width: 680px) {
-    .nav { flex-wrap: wrap; height: auto; padding: 10px 0; }
+  .nav-links a.nav-iamregent {
+    color: var(--navy); text-transform: none; letter-spacing: 0.02em;
+    font-size: 15.5px; padding: 5px 13px; border: 1.5px solid rgba(197,155,39,0.6);
+    border-radius: 999px; line-height: 1.2;
+  }
+  .nav-links a.nav-iamregent:hover { color: var(--navy); background: #f7f1e4; border-color: var(--gold); }
+  @media (max-width: 1000px) { .nav-links { gap: 16px; } }
+  section[id] { scroll-margin-top: 86px; }
+  @media (max-width: 900px) {
+    .nav { flex-wrap: wrap; height: auto; padding: 10px 22px; }
     .nav-links { order: 3; width: 100%; overflow-x: auto; padding-top: 8px; border-top: 1px solid var(--line); gap: 16px; }
+    section[id] { scroll-margin-top: 124px; }
   }
 
   .lang-switch {
@@ -562,6 +571,7 @@
     <nav class="nav-links">
       <a href="#news" onclick="activateVMenu(0)">NEWS</a>
       <a href="#business" onclick="activateVMenu(1)">BUSINESS</a>
+      <a href="#iamregent-platform" onclick="activateVMenu(1)" class="nav-iamregent">iamregent</a>
       <a href="#about" onclick="activateVMenu(2)">ABOUT</a>
       <a href="#contact" onclick="activateVMenu(3)">CONTACT</a>
       <a href="#recruit-collab" id="nav-recruit-collab" onclick="openRecruitCollab();return false;"><span data-lang="ko">COLLAB</span><span data-lang="en">COLLAB &amp; RECRUIT</span><span data-lang="th">COLLAB &amp; RECRUIT</span></a>
