@@ -1018,7 +1018,7 @@
       <div>
         <div class="ig-mock">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">iamregent.com</span></div>
-          <img src="iamregent-preview.jpg?v=1" alt="iamregent storefront main screen">
+          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=2" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=2';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면 (개발 시안)</span><span data-lang="en">iamregent storefront main screen (in development)</span><span data-lang="th">หน้าหลักร้าน iamregent (ฉบับพัฒนา)</span></div>
       </div>
@@ -1570,6 +1570,11 @@ function setLang(lang, manual) {
   document.documentElement.lang = lang;
   document.body.classList.remove('lang-ko', 'lang-en', 'lang-th');
   document.body.classList.add('lang-' + lang);
+  const igPreview = document.getElementById('ig-preview-img');
+  if (igPreview) {
+    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=2';
+    igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : 'iamregent 쇼핑몰 메인 화면');
+  }
   document.querySelectorAll('.lang-switch .lang-btn').forEach(b => {
     b.classList.toggle('active', b.getAttribute('data-lang-btn') === lang);
   });
