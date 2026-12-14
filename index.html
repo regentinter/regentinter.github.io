@@ -67,11 +67,17 @@
   }
   .nav-links a:hover { color: #c59b27; }
   .nav-links a.nav-iamregent {
-    color: var(--navy); text-transform: none; letter-spacing: 0.02em;
-    font-size: 15.5px; padding: 5px 13px; border: 1.5px solid rgba(197,155,39,0.6);
+    color: #0e2240; text-transform: none; letter-spacing: 0.02em;
+    font-size: 15.5px; font-weight: 800; padding: 6px 15px;
+    background: #d4af37; border: 1.5px solid #c9a227;
     border-radius: 999px; line-height: 1.2;
+    box-shadow: 0 2px 8px rgba(201,162,39,0.38);
+    transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
   }
-  .nav-links a.nav-iamregent:hover { color: var(--navy); background: #f7f1e4; border-color: var(--gold); }
+  .nav-links a.nav-iamregent:hover {
+    color: #e8c34a; background: #0e2240; border-color: #d4af37;
+    box-shadow: 0 3px 12px rgba(14,34,64,0.35);
+  }
   @media (max-width: 1000px) { .nav-links { gap: 16px; } }
   section[id] { scroll-margin-top: 86px; }
   @media (max-width: 900px) {
