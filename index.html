@@ -728,7 +728,10 @@
     }
     .vpanel:nth-child(2n) { border-right: 0; }
     .vpanel:nth-last-child(-n+2) { border-bottom: 0; }
-    .vpanel-bg { transform: scale(1); }
+    .vpanel-bg { transform: scale(1); filter: brightness(0.9) contrast(1.04) saturate(1.05); }
+    .vpanel-scrim {
+      background: linear-gradient(180deg, rgba(29,60,106,0.10) 0%, rgba(29,60,106,0.34) 42%, rgba(29,60,106,0.90) 100%);
+    }
     .vpanel-content { display: none; }
     .vpanel-top { text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
     .vpanel-num { font-size: 9px; letter-spacing: 0.1em; margin-bottom: 3px; }
