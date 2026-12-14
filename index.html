@@ -607,6 +607,229 @@
   }
   .rc-submit:hover { background: #284e85; }
   @media (max-width: 720px) { .rc-grid { grid-template-columns: 1fr; } }
+
+  /* =========================================================
+     MOBILE ONLY  (<= 768px)  —  desktop (> 768px) untouched
+     ========================================================= */
+  /* mobile chrome is hidden on desktop */
+  .m-ig, .m-burger, .m-drawer, .m-backdrop { display: none; }
+
+  @media (max-width: 768px) {
+    .wrap { padding: 0 16px; }
+
+    /* ---------- header ---------- */
+    .nav {
+      flex-wrap: nowrap; height: 56px; padding: 0 14px; gap: 6px; align-items: center;
+      justify-content: flex-start;
+    }
+    .brand img { height: 26px; }
+    .nav-links { display: none; }
+    .lang-switch { margin-left: auto; flex: none; border-color: #cbd5e1; }
+    .lang-btn { padding: 4px 7px; font-size: 10px; letter-spacing: 0; }
+    .m-ig {
+      display: inline-flex; align-items: center; justify-content: center;
+      height: 28px; padding: 0 11px; border-radius: 999px;
+      background: #fdc121; border: 1px solid #fdc121; color: #3b6dfc;
+      font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em;
+      text-decoration: none; white-space: nowrap;
+      box-shadow: 0 2px 8px rgba(253,193,33,0.42);
+    }
+    .m-burger {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      gap: 4px; width: 34px; height: 34px; flex: none; padding: 0;
+      border: 1px solid var(--line); border-radius: 9px; background: #fff; cursor: pointer;
+    }
+    .m-burger span { display: block; width: 16px; height: 2px; border-radius: 2px; background: var(--navy); }
+
+    /* ---------- drawer ---------- */
+    .m-backdrop {
+      display: block; position: fixed; inset: 0; z-index: 80;
+      background: rgba(11,25,44,0.55); opacity: 0; pointer-events: none;
+      transition: opacity 0.25s ease;
+    }
+    .m-drawer {
+      display: flex; position: fixed; top: 0; right: 0; z-index: 90;
+      width: min(320px, 84vw); height: 100%; flex-direction: column;
+      background: #fff; transform: translateX(103%);
+      transition: transform 0.3s cubic-bezier(0.22, 1, 0.36, 1);
+      box-shadow: -18px 0 44px rgba(11,25,44,0.22);
+      padding-bottom: env(safe-area-inset-bottom);
+    }
+    body.m-menu-open .m-drawer { transform: translateX(0); }
+    body.m-menu-open .m-backdrop { opacity: 1; pointer-events: auto; }
+    body.m-menu-open { overflow: hidden; }
+    .m-drawer-head {
+      display: flex; align-items: center; justify-content: space-between;
+      padding: 16px 18px; border-bottom: 1px solid var(--line);
+    }
+    .m-drawer-head img { height: 24px; width: auto; display: block; }
+    .m-drawer-close {
+      width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
+      background: #fff; color: var(--navy); font-size: 20px; line-height: 1; cursor: pointer;
+    }
+    .m-drawer-links { display: flex; flex-direction: column; padding: 6px 0 0; }
+    .m-drawer-links a {
+      display: flex; align-items: baseline; gap: 12px;
+      padding: 16px 20px; text-decoration: none; color: var(--navy);
+      font-size: 17px; font-weight: 900; letter-spacing: 0.08em;
+      border-bottom: 1px solid #f1ece2;
+    }
+    .m-drawer-links a:active { background: #faf8f4; }
+    .m-drawer-links a .n {
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--gold);
+    }
+    .m-drawer-note {
+      margin: 4px 16px 0; padding: 14px 14px; border-radius: 12px;
+      background: #faf8f4; border: 1px solid var(--line);
+    }
+    .m-drawer-note-kicker {
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold);
+      margin-bottom: 6px;
+    }
+    .m-drawer-note p { font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .m-drawer-foot { margin-top: auto; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 12px; }
+    .m-drawer-ig {
+      display: flex; align-items: center; justify-content: center; height: 42px;
+      border-radius: 999px; background: #fdc121; color: #3b6dfc;
+      font-size: 14px; font-weight: 900; text-decoration: none;
+      box-shadow: 0 3px 12px rgba(253,193,33,0.42);
+    }
+    .m-drawer-mail { font-size: 12.5px; color: var(--muted); text-align: center; letter-spacing: 0.02em; }
+
+    /* ---------- section rhythm ---------- */
+    section { padding: 38px 0; }
+    section[id], #about-contact-tab, .contact-collab { scroll-margin-top: 72px; }
+    .sec-head { margin-bottom: 18px; gap: 10px; }
+    .sec-kicker { font-size: 10px; letter-spacing: 0.12em; }
+    h2 { font-size: 21px; line-height: 1.32; }
+
+    /* ---------- hero ---------- */
+    .hero-slider { border-bottom-width: 3px; }
+    .hero-slider, .hero-slide.active { min-height: 0; }
+    .hero-slide, .hero-slide.active { padding: 40px 0 34px; }
+    .eyebrow { font-size: 9.5px; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 10px; }
+    h1, .hero-title { font-size: 25px; line-height: 1.32; margin-bottom: 12px; }
+    .hero-slide[data-slide="2"] .hero-title { font-size: 23px; line-height: 1.42; }
+    .hero-slide[data-slide="2"] .hero-title .line-gap { height: 8px; }
+    .hero-quote { font-size: 20px; line-height: 1.42; margin-bottom: 12px; }
+    .hero-sub { font-size: 13.8px; line-height: 1.72; margin-bottom: 20px; max-width: none; }
+    .hero-actions { gap: 8px; }
+    .hero-actions .btn-w, .hero-actions .btn-o { padding: 10px 17px; font-size: 12px; }
+    .hero-controls { margin-top: 22px; gap: 12px; }
+    .hero-arrow { width: 32px; height: 32px; }
+
+    /* ---------- vertical menu : 2 x 2 tiles ---------- */
+    .vmenu { display: grid; grid-template-columns: 1fr 1fr; height: auto; }
+    .vpanel, .vpanel.active {
+      flex: none; height: auto; min-height: 126px;
+      padding: 14px 14px 16px; justify-content: flex-end;
+      border-right: 1px solid rgba(255,255,255,0.16);
+      border-bottom: 1px solid rgba(255,255,255,0.16);
+    }
+    .vpanel:nth-child(2n) { border-right: 0; }
+    .vpanel:nth-last-child(-n+2) { border-bottom: 0; }
+    .vpanel-bg { transform: scale(1); }
+    .vpanel-content { display: none; }
+    .vpanel-top { text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
+    .vpanel-num { font-size: 9px; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .vpanel-title, .vpanel.active .vpanel-title {
+      font-size: 17px; white-space: normal; letter-spacing: 0.03em; line-height: 1.2;
+    }
+    .vpanel-sub { font-size: 11px; margin-top: 4px; line-height: 1.45; }
+
+    /* ---------- news ---------- */
+    .news-grid { gap: 12px; }
+    #news-filters { gap: 5px; }
+    #news-filters .lang-btn { padding: 5px 10px; font-size: 10.5px; }
+    .news-card .news-title { font-size: 14.5px; }
+
+    /* ---------- core services / business ---------- */
+    .core-grid { grid-template-columns: 1fr !important; gap: 10px !important; margin-bottom: 28px !important; }
+    .biz-grid { border-top-width: 1px; }
+    .biz-cell { padding: 18px 16px; }
+    .biz-cell h3 { font-size: 16.5px; line-height: 1.35; }
+    .biz-cell p { font-size: 13.8px; line-height: 1.72; }
+    .biz-cats { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
+    .biz-cat span { font-size: 12.5px; }
+
+    /* ---------- 3-way ---------- */
+    .step-grid { gap: 12px; }
+    .step-grid > div { padding: 18px 18px !important; border-radius: 12px !important; }
+    .step-grid > div > div:nth-child(2) { font-size: 16.5px !important; line-height: 1.35; }
+
+    /* ---------- iamregent showcase ---------- */
+    .ig-split { gap: 20px; }
+    .ig-mock { padding: 8px; border-radius: 14px; }
+    .ig-mock-bar { padding: 2px 4px 8px; }
+    .ig-feature { padding: 13px 0; gap: 12px; }
+    .ig-title { font-size: 15.5px; }
+    .ig-desc { font-size: 13.5px; line-height: 1.65; }
+
+    /* ---------- about ---------- */
+    .about-tabs { gap: 16px; margin-bottom: 16px; }
+    .about-tab { font-size: 11.5px; padding: 9px 0; }
+    .about-panel + .about-panel { margin-top: 26px; padding-top: 22px; }
+    .about-subkicker { font-size: 10px; margin-bottom: 10px; }
+    .about-panel h3, .about-panel div[style*="font-size:19px"] { font-size: 17.5px !important; line-height: 1.4; }
+    .greet-photo { float: none; width: 100%; max-width: 330px; margin: 0 0 18px 0; }
+    .doc-split { grid-template-columns: 1fr !important; gap: 16px !important; }
+    .doc-split .doc-photo { max-width: 280px; margin: 0 auto; }
+    .doc-tags { gap: 6px; margin-top: 12px; }
+    .doc-tag { font-size: 10.5px; padding: 4px 10px; }
+    .timeline { padding-left: 18px; margin-left: 4px; }
+    .tl-item { padding-bottom: 20px; }
+    .tl-item::before { left: -25px; width: 11px; height: 11px; }
+    .tl-year { font-size: 11.5px; }
+    .tl-title { font-size: 16px; line-height: 1.4; }
+    .tl-desc { font-size: 13.5px; line-height: 1.65; }
+    .partner-cols { gap: 14px; }
+    .p-group { padding: 16px; }
+    .p-item { padding: 8px 0; overflow-wrap: break-word; }
+    .p-item strong { font-size: 13px; line-height: 1.45; }
+    .p-item span { font-size: 11.5px; line-height: 1.55; }
+
+    /* ---------- contact / collaboration ---------- */
+    .contact-collab { margin-top: 26px; padding-top: 22px; }
+    .cc-toggle { padding: 14px 14px; gap: 10px; border-radius: 10px; }
+    .cc-toggle-label { font-size: 12.5px; letter-spacing: 0.02em; line-height: 1.5; }
+    .cc-chevron { width: 26px; height: 26px; }
+    .cc-body { padding-top: 18px; }
+    .contact-collab .cc-title { font-size: 17px; margin-bottom: 14px; }
+    .rc-tabs { gap: 8px; margin-bottom: 16px; }
+    .rc-tab { font-size: 12.5px; padding: 9px 14px; }
+    .rc-panel { padding: 16px; border-radius: 14px; }
+    .rc-grid { gap: 12px; }
+    .rc-field input, .rc-field select, .rc-field textarea {
+      font-size: 16px; padding: 11px 12px; border-radius: 9px;
+    }
+    .rc-field textarea { min-height: 90px; }
+    .rc-submit { width: 100%; padding: 14px 18px; font-size: 14.5px; }
+
+    /* ---------- footer ---------- */
+    footer { padding: 40px 0 30px; }
+    .foot-grid { gap: 22px; }
+    .foot-box p { font-size: 12px; overflow-wrap: break-word; }
+    .copy { font-size: 10px; gap: 4px; }
+
+    /* ---------- news modal ---------- */
+    .nmodal-backdrop { padding: 10px; }
+    .nmodal { max-height: 92vh; border-radius: 13px; }
+    .nmodal-head { padding: 14px 16px; }
+    .nmodal-title { font-size: 15.5px; }
+    .nmodal-body { padding: 16px; }
+    .nmodal-text { font-size: 14px; line-height: 1.72; }
+    .nmodal-gallery { grid-template-columns: 1fr; gap: 10px; }
+    .nmodal-foot { padding: 10px 14px; flex-wrap: wrap; }
+    .nmodal-foot .btn-o, .nmodal-foot .btn-w { padding: 9px 14px; font-size: 11.5px; }
+  }
+
+  /* very small phones */
+  @media (max-width: 360px) {
+    .m-ig { font-size: 10.5px; padding: 0 9px; }
+    .lang-btn { padding: 4px 5px; font-size: 9.5px; }
+    .brand img { height: 23px; }
+    h1, .hero-title { font-size: 22px; }
+  }
 </style>
 </head>
 <body class="lang-ko">
@@ -616,6 +839,7 @@
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
       <img src="regent-logo.png?v=2" alt="REGENT INTERNATIONAL">
     </a>
+    <a class="m-ig" href="#iamregent-platform" onclick="activateVMenu(1)" aria-label="iamregent shop">iamregent shop</a>
     <nav class="nav-links">
       <a href="#news" onclick="activateVMenu(0)">NEWS</a>
       <a href="#business" onclick="activateVMenu(1)">BUSINESS</a>
@@ -631,8 +855,35 @@
       <button class="lang-btn" data-lang-btn="en" onclick="setLang('en', true)">EN</button>
       <button class="lang-btn active" data-lang-btn="ko" onclick="setLang('ko', true)">KR</button>
     </div>
+    <button class="m-burger" type="button" id="m-burger" onclick="toggleMobileMenu()" aria-label="메뉴 열기" aria-controls="m-drawer" aria-expanded="false">
+      <span></span><span></span><span></span>
+    </button>
   </div>
 </header>
+
+<div class="m-backdrop" id="m-backdrop" onclick="closeMobileMenu()"></div>
+<aside class="m-drawer" id="m-drawer" aria-hidden="true" aria-label="Mobile menu">
+  <div class="m-drawer-head">
+    <img src="regent-logo.png?v=2" alt="REGENT INTERNATIONAL">
+    <button class="m-drawer-close" type="button" onclick="closeMobileMenu()" aria-label="메뉴 닫기">&times;</button>
+  </div>
+  <nav class="m-drawer-links">
+    <a href="#news" onclick="closeMobileMenu();activateVMenu(0)"><span class="n">01</span>NEWS</a>
+    <a href="#business" onclick="closeMobileMenu();activateVMenu(1)"><span class="n">02</span>BUSINESS</a>
+    <a href="#about" onclick="closeMobileMenu();activateVMenu(2)"><span class="n">03</span>ABOUT</a>
+    <a href="#about-contact-tab" onclick="closeMobileMenu();activateVMenu(3);openContactPanel(event);return false;"><span class="n">04</span>CONTACT</a>
+  </nav>
+  <div class="m-drawer-note">
+    <div class="m-drawer-note-kicker">REGENT INTERNATIONAL</div>
+    <p data-lang="ko">한국–태국 수출입 · 태국 FDA 인허가 · 의료·뷰티 유통 · 3-Way 공동 마케팅</p>
+    <p data-lang="en">Korea–Thailand trade · Thai FDA licensing · medical &amp; beauty distribution · 3-Way marketing</p>
+    <p data-lang="th">การค้าเกาหลี–ไทย · การขึ้นทะเบียน อย. · ความงามและการแพทย์ · การตลาด 3-Way</p>
+  </div>
+  <div class="m-drawer-foot">
+    <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)">iamregent shop &rarr;</a>
+    <div class="m-drawer-mail">info@regentinter.com &middot; SEOUL &amp; BANGKOK</div>
+  </div>
+</aside>
 
 <div class="hero-slider" id="hero-slider">
   <div class="hero-slide active" data-slide="0">
@@ -885,7 +1136,7 @@
       <span data-lang="en">CORE SERVICES · 5-STEP ONE-STOP EXECUTION</span>
       <span data-lang="th">บริการหลัก 5 ขั้นตอนครบวงจร</span>
     </div>
-    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
+    <div class="core-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">01 · CONSULTING</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">컨설팅</span><span data-lang="en">Consulting</span><span data-lang="th">ให้คำปรึกษาตลาดไทย</span></div>
@@ -1834,6 +2085,25 @@ function switchRcTab(tab, btn) {
   btn.classList.add('active');
   document.getElementById('rc-' + tab).classList.add('active');
 }
+function setMobileMenu(open) {
+  document.body.classList.toggle('m-menu-open', !!open);
+  const btn = document.getElementById('m-burger');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  const drawer = document.getElementById('m-drawer');
+  if (drawer) drawer.setAttribute('aria-hidden', open ? 'false' : 'true');
+}
+function toggleMobileMenu() {
+  setMobileMenu(!document.body.classList.contains('m-menu-open'));
+}
+function closeMobileMenu() {
+  setMobileMenu(false);
+}
+window.addEventListener('resize', function () {
+  if (window.innerWidth > 768) setMobileMenu(false);
+});
+document.addEventListener('keydown', function (e) {
+  if (e.key === 'Escape') closeMobileMenu();
+});
 function submitRcMail(e, kind) {
   e.preventDefault();
   const fd = new FormData(e.target);
