@@ -547,9 +547,22 @@
   #about { background: #eef2f7; }
   #contact { scroll-margin-top: 82px; }
   .contact-collab { scroll-margin-top: 92px; margin-top: 44px; padding-top: 34px; border-top: 1px solid rgba(255,255,255,0.16); }
-  .contact-collab .cc-kicker { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--gold-light); text-transform: uppercase; }
-  .contact-collab .cc-title { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.35; margin: 6px 0 6px; }
-  .contact-collab .cc-title { margin-bottom: 20px; }
+  /* 사업 협업 · 채용 문의 — 기본 접힘, 바를 누르면 펼침 */
+  .cc-toggle {
+    width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
+    padding: 15px 20px; border-radius: 12px; cursor: pointer; text-align: left;
+    font-family: inherit; background: rgba(255,255,255,0.05);
+    border: 1px solid rgba(217,182,78,0.42); color: var(--gold-light);
+    transition: background 0.2s ease, border-color 0.2s ease;
+  }
+  .cc-toggle:hover { background: rgba(217,182,78,0.15); border-color: var(--gold-light); }
+  .cc-toggle-label { font-size: 13px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; line-height: 1.45; }
+  .cc-chevron { flex: none; display: inline-flex; align-items: center; justify-content: center; transition: transform 0.25s ease; }
+  .cc-chevron svg { width: 18px; height: 18px; display: block; }
+  .contact-collab.open .cc-chevron { transform: rotate(180deg); }
+  .cc-body { display: none; padding-top: 26px; }
+  .contact-collab.open .cc-body { display: block; }
+  .contact-collab .cc-title { font-size: 21px; font-weight: 900; color: #fff; line-height: 1.35; margin: 0 0 20px; }
   .contact-collab .rc-tabs { margin-top: 6px; }
   .contact-collab .rc-tab.active { background: var(--gold-light); color: #0e2240; border-color: var(--gold-light); }
   .contact-collab .rc-close-btn { display: none; }
@@ -1387,17 +1400,21 @@
     </div>
     <!-- 사업 협업 · 채용 문의 (기존 06 섹션을 CONTACT 안으로 통합) -->
     <div class="contact-collab" id="recruit-collab">
-    <div class="cc-head">
-      <div class="cc-kicker">
+    <button type="button" class="cc-toggle" id="cc-toggle" aria-expanded="false" aria-controls="rc-collab-body" onclick="toggleRecruitCollab()">
+      <span class="cc-toggle-label">
         <span data-lang="ko">사업 협업 · 채용 문의</span>
         <span data-lang="en">COLLABORATION &amp; RECRUIT</span>
-        <span data-lang="th">ความร่วมมือทางธุรกิจและร่วมงานกับเรา</span>
-      </div>
-      <div class="cc-title">
-        <span data-lang="ko">사업 협업 문의</span>
-        <span data-lang="en">BIZ COLLABORATION &amp; RECRUIT (THAILAND)</span>
-        <span data-lang="th">ติดต่อความร่วมมือทางธุรกิจ</span>
-      </div>
+        <span data-lang="th">ความร่วมมือทางธุรกิจ · ร่วมงานกับเรา</span>
+      </span>
+      <span class="cc-chevron" aria-hidden="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="M6 9l6 6 6-6"/></svg>
+      </span>
+    </button>
+    <div class="cc-body" id="rc-collab-body">
+    <div class="cc-title">
+      <span data-lang="ko">사업 협업 문의</span>
+      <span data-lang="en">BIZ COLLABORATION &amp; RECRUIT (THAILAND)</span>
+      <span data-lang="th">ติดต่อความร่วมมือทางธุรกิจ</span>
     </div>
     <div class="rc-tabs">
       <button class="rc-tab active" onclick="switchRcTab('collab', this)">
@@ -1545,6 +1562,7 @@
       </form>
     </div>
     </div>
+    </div><!-- /cc-body -->
 
     <div class="copy">
       <span>© REGENT INTERNATIONAL. ALL RIGHTS RESERVED.</span>
@@ -1760,20 +1778,32 @@ function stepNewsModal(delta) {
 document.addEventListener('keydown', e => {
   if (e.key === 'Escape') closeNewsModal();
 });
+function setRecruitCollab(open) {
+  const sec = document.getElementById('recruit-collab');
+  if (!sec) return;
+  sec.classList.toggle('open', !!open);
+  const btn = document.getElementById('cc-toggle');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+}
+function toggleRecruitCollab() {
+  const sec = document.getElementById('recruit-collab');
+  if (!sec) return;
+  setRecruitCollab(!sec.classList.contains('open'));
+}
 function openRecruitCollab() {
   const sec = document.getElementById('recruit-collab');
   if (!sec) return;
+  setRecruitCollab(true);
   const collabTab = document.querySelector('.rc-tab');
   const collabPanel = document.getElementById('rc-collab');
   document.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('active'));
   document.querySelectorAll('.rc-panel').forEach(p => p.classList.remove('active'));
   if (collabTab) collabTab.classList.add('active');
   if (collabPanel) collabPanel.classList.add('active');
-  sec.scrollIntoView({ behavior: 'smooth', block: 'start' });
+  setTimeout(() => sec.scrollIntoView({ behavior: 'smooth', block: 'start' }), 60);
 }
 function closeRecruitCollab() {
-  const sec = document.getElementById('recruit-collab');
-  if (sec) sec.classList.remove('open');
+  setRecruitCollab(false);
 }
 function switchRcTab(tab, btn) {
   document.querySelectorAll('.rc-tab').forEach(b => b.classList.remove('active'));
