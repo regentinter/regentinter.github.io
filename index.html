@@ -431,6 +431,58 @@
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
   .ig-cap { margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: right; }
 
+  /* iamregent: 3 sales areas · 4 categories · trust & delivery */
+  .ig-kicker2 { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; }
+  .ig-bottom { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 26px; margin-top: 36px;
+    padding-top: 26px; border-top: 1px solid var(--line); align-items: start; }
+  @media (max-width: 860px) { .ig-bottom { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; padding-top: 20px; } }
+  .ig-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 520px) { .ig-cats { grid-template-columns: 1fr; } }
+  .ig-cat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
+  .ig-cat strong { display: block; font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .ig-cat span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .ig-trust { background: #1d3c6a; color: #fff; border-radius: 14px; padding: 22px 24px; }
+  .ig-trust .ig-kicker2 { color: var(--gold-light); margin-bottom: 14px; }
+  .ig-trust-item { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16); }
+  .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
+  .ig-trust-h { font-size: 15.5px; font-weight: 800; line-height: 1.45; margin-bottom: 7px; color: #fff; }
+  .ig-trust p { font-size: 13px; color: #c3cfe0; line-height: 1.66; margin: 0; }
+  /* BUSINESS 05 · iamregent sales areas */
+  .biz-sell { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
+  @media (max-width: 860px) { .biz-sell { grid-template-columns: 1fr; gap: 8px; } }
+  .biz-sell-item { background: #f3f7ff; border-left: 3px solid #1f56d6; border-radius: 8px; padding: 12px 14px; }
+  .biz-sell-item b { display: block; font-size: 13.5px; font-weight: 800; color: #123f9e; margin-bottom: 3px; }
+  .biz-sell-item span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .biz-trust { margin-top: 14px; padding: 13px 16px; background: linear-gradient(135deg, #2461e8, #0d2f86); color: #dbe7fb; border-radius: 10px;
+    font-size: 12.5px; line-height: 1.7; }
+  .biz-trust b { color: #facc15; font-weight: 800; }
+
+  /* iamregent brand colors (yellow · blue) inside its own showcase */
+  #iamregent-platform .ig-num { color: #1f56d6; }
+  #iamregent-platform .ig-trust { background: linear-gradient(135deg, #2461e8, #0d2f86); }
+  #iamregent-platform .ig-trust .ig-kicker2 { color: #facc15; }
+  #iamregent-platform .ig-cta { background: #1f56d6; box-shadow: 0 14px 28px -16px rgba(31,86,214,0.65); }
+
+  /* Goeunshop showcase — pastel palette from the Goeun Ibnida logo */
+  .gs-sec { background: linear-gradient(180deg, #faf8f4 0%, #fdf3f0 48%, #eef5fd 100%); border-top: 1px solid var(--line); }
+  .gs-kicker { color: #e5328d !important; }
+  .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
+  @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
+  .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(229,50,141,0.35); }
+  .gs-chip .tag { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
+  .gs-chip h4 { font-size: 15px; font-weight: 800; color: #232a3a; margin: 0 0 4px; }
+  .gs-chip p { font-size: 12.5px; color: #5b6578; line-height: 1.62; margin: 0; }
+  .ig-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 22px; border-radius: 999px;
+    font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #1f56d6;
+    box-shadow: 0 14px 28px -16px rgba(31,86,214,0.65); cursor: pointer; text-decoration: none; }
+  .ig-cta:hover { filter: brightness(1.06); }
+  .gs-cta { background: linear-gradient(90deg, #f2695c, #e5328d); box-shadow: 0 14px 28px -16px rgba(229,50,141,0.7); }
+  .gs-logo-card { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 18px; padding: 26px 26px 22px;
+    box-shadow: 0 30px 64px -34px rgba(229,50,141,0.4), 0 8px 20px -12px rgba(13,37,66,0.14); }
+  .gs-logo-card img { display: block; height: clamp(58px, 8vw, 84px); width: auto; }
+  .gs-logo-cap { margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: right; }
+  .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
+
   /* Dr. Pop editorial split */
   .doc-split {
     display: grid; grid-template-columns: 280px 1fr; gap: 32px; align-items: center;
@@ -884,6 +936,7 @@
   </div>
   <div class="m-drawer-foot">
     <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)">iamregent shop &rarr;</a>
+    <a class="m-drawer-ig" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)">Goeunshop · 고은이네 &rarr;</a>
     <div class="m-drawer-mail">info@regentinter.com &middot; SEOUL &amp; BANGKOK</div>
   </div>
 </aside>
@@ -1058,6 +1111,8 @@
           <a class="vpanel-pill" href="#business" onclick="event.stopPropagation()"><span data-lang="ko">태국 FDA</span><span data-lang="en">Thai FDA</span><span data-lang="th">อย. ไทย</span></a>
           <a class="vpanel-pill" href="#business" onclick="event.stopPropagation()"><span data-lang="ko">K-뷰티·의료</span><span data-lang="en">Medical</span><span data-lang="th">ความงาม</span></a>
           <a class="vpanel-pill" href="#business" onclick="event.stopPropagation()"><span data-lang="ko">3-Way 공동 마케팅</span><span data-lang="en">3-Way Flow</span><span data-lang="th">3-Way</span></a>
+          <a class="vpanel-pill" href="#iamregent-platform" onclick="event.stopPropagation()">iamregent</a>
+          <a class="vpanel-pill" href="#goeunshop-platform" onclick="event.stopPropagation()">GOEUNSHOP</a>
         </div>
         <a class="btn-w" href="#business" onclick="event.stopPropagation()"><span data-lang="ko">사업 영역 보기 ↓</span><span data-lang="en">VIEW BUSINESS ↓</span><span data-lang="th">ดูธุรกิจ ↓</span></a>
       </div>
@@ -1201,11 +1256,21 @@
         </div>
 
         <p style="max-width:900px;"><span data-lang="ko">리젠트 인터내셔널이 직접 운영하는 태국 10~30대를 위한 K-라이프스타일 전문 쇼핑몰 <strong>iamregent</strong>(iamregent.com)입니다. 태국 10~30대를 미래의 핵심 성장 동력으로 바라보고, 지금부터 이들이 무엇을 원하는지 취향과 수요 데이터를 차곡차곡 쌓아 갑니다. 한국에서 가장 핫한 트렌드 제품을 선보이는 것은 물론, 태국 고객이 원하는 한국 제품을 직접 요청해 공동구매로 여는 쌍방향 커머스로서 방콕 현지 법인 직배송 물류망을 통해 합리적인 가격에 공급합니다.</span><span data-lang="en"><strong>iamregent</strong> (iamregent.com) is the K-Lifestyle store run directly by Regent International for Thai shoppers in their 10s–30s. We see Thai 10–30s as our core growth engine for the future, and from now on we build up their taste and demand data piece by piece. Beyond bringing in the hottest trending products from Korea, this is two-way commerce: Thai shoppers request the Korean products they want and open them as group buys, supplied at fair prices through our Bangkok subsidiary’s direct-shipping network.</span><span data-lang="th"><strong>iamregent</strong> (iamregent.com) คือร้านค้าไลฟ์สไตล์เกาหลีที่รีเจ้นท์ อินเตอร์เนชั่นแนล บริหารเอง สำหรับคนไทยวัย 10–30 ปี เรามองว่าคนไทยกลุ่มนี้คือพลังการเติบโตหลักในอนาคต และเริ่มเก็บข้อมูลรสนิยมและความต้องการของพวกเขาทีละขั้นตั้งแต่วันนี้ นอกจากนำสินค้าเทรนด์ฮอตที่สุดจากเกาหลีมาเสนอแล้ว ยังเป็นอีคอมเมิร์ซแบบสองทางที่ลูกค้าไทยขอสินค้าเกาหลีที่อยากได้เองและเปิดเป็น Group Buy ส่งตรงผ่านระบบขนส่งของบริษัทลูกในกรุงเทพฯ ในราคาที่เหมาะสม</span></p>
+        <div class="biz-sell">
+          <div class="biz-sell-item"><b><span data-lang="ko">① 일반 판매 (직사입)</span><span data-lang="en">① Direct Sale (Own Stock)</span><span data-lang="th">① ขายตรง (นำเข้าเอง)</span></b><span data-lang="ko">AI 조사·자동 업로드로 등록한 직사입 상품을 바로 주문</span><span data-lang="en">Directly sourced products registered by AI research and auto-upload</span><span data-lang="th">สินค้าที่นำเข้าเองและลงทะเบียนด้วย AI สั่งได้ทันที</span></div>
+          <div class="biz-sell-item"><b><span data-lang="ko">② 고객 요청 · 공동구매</span><span data-lang="en">② Requests &amp; Group Buys</span><span data-lang="th">② คำขอลูกค้า · Group Buy</span></b><span data-lang="ko">원하는 제품 요청이 모이면 공동구매로 더 낮은 가격에</span><span data-lang="en">Shopper requests gathered into group buys at lower prices</span><span data-lang="th">คำขอรวมตัวกันแล้วเปิดเป็น Group Buy ในราคาต่ำลง</span></div>
+          <div class="biz-sell-item"><b><span data-lang="ko">③ 브랜드 입점</span><span data-lang="en">③ Brand Onboarding</span><span data-lang="th">③ แบรนด์เข้าร่วมขาย</span></b><span data-lang="ko">브랜드사 직접 셀러 입점 (조건·수수료 추후 확정)</span><span data-lang="en">Brands join as sellers directly (terms &amp; fees to be confirmed)</span><span data-lang="th">แบรนด์สมัครเป็นผู้ขายเอง (เงื่อนไขและค่าธรรมเนียมกำหนดภายหลัง)</span></div>
+        </div>
         <div class="biz-cats">
           <div class="biz-cat"><strong>K-Beauty</strong><span data-lang="ko">트렌디한 스킨케어 · 립 메이크업 · 네일</span><span data-lang="en">Trendy skincare, lip makeup &amp; nail</span><span data-lang="th">สกินแคร์ ลิป และเล็บตามเทรนด์</span></div>
           <div class="biz-cat"><strong>K-Fashion &amp; Lifestyle</strong><span data-lang="ko">데일리 웨어 · 패션 잡화 · 캐릭터 키링</span><span data-lang="en">Daily wear, accessories &amp; character keyrings</span><span data-lang="th">เสื้อผ้าแฟชั่น เครื่องประดับ และพวงกุญแจ</span></div>
-          <div class="biz-cat"><strong>K-POP Goods</strong><span data-lang="ko">포토카드 바인더 · 탑로더 · 기획 굿즈</span><span data-lang="en">Photocard binders, toploaders &amp; official goods</span><span data-lang="th">สมุดโฟโต้การ์ด ท็อปโหลดเดอร์ และสินค้าสะสม</span></div>
+          <div class="biz-cat"><strong>K-POP</strong><span data-lang="ko">포토카드 바인더 · 탑로더 · 기획 굿즈</span><span data-lang="en">Photocard binders, toploaders &amp; official goods</span><span data-lang="th">สมุดโฟโต้การ์ด ท็อปโหลดเดอร์ และสินค้าสะสม</span></div>
           <div class="biz-cat"><strong>K-Food &amp; Snacks</strong><span data-lang="ko">떡볶이 · 매운맛 K-분말 소스 · 스낵</span><span data-lang="en">Tteokbokki &amp; spicy K-sauce powders, snacks</span><span data-lang="th">ซอสผงต็อกบกกี รสเผ็ด และขนมขบเคี้ยว</span></div>
+        </div>
+        <div class="biz-trust">
+          <span data-lang="ko"><b>신뢰·배송</b> · ฿100~300 소액 위주 무결제 예약 → 방콕 도착 실물 확인 → PromptPay·착불 결제 · 주 1회 합포장 국제배송(합포장 약 5일·항공 약 3일) · 방콕 현지 법인(Nicel Building) 보증</span>
+          <span data-lang="en"><b>Trust &amp; Delivery</b> · Reserve mostly ฿100–300 items with no prepayment → check the item on arrival in Bangkok → pay by PromptPay or cash on delivery · weekly consolidated shipping (about 5 days by consolidation, 3 days by air) · guaranteed by our Bangkok company (Nicel Building)</span>
+          <span data-lang="th"><b>ความน่าเชื่อถือ · การจัดส่ง</b> · จองสินค้าราคา ฿100–300 โดยไม่ต้องจ่ายล่วงหน้า → ตรวจสินค้าจริงเมื่อถึงกรุงเทพฯ → ชำระผ่าน PromptPay หรือเก็บเงินปลายทาง · รวมพัสดุส่งสัปดาห์ละครั้ง (รวมพัสดุประมาณ 5 วัน · ทางอากาศประมาณ 3 วัน) · รับประกันโดยนิติบุคคลในกรุงเทพฯ (Nicel Building)</span>
         </div>
       </div>
     </div>
@@ -1274,40 +1339,40 @@
         <div class="sec-kicker">04 · B2C PLATFORM · iamregent</div>
         <h2><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 쇼핑 플랫폼</span><span data-lang="en">A TWO-WAY K-LIFESTYLE PLATFORM BUILT WITH THAI SHOPPERS IN THEIR 10s–30s</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งสองทางที่สร้างไปพร้อมกับคนไทยวัย 10–30 ปี</span></h2>
       </div>
-      <span style="font-size:11px;font-weight:800;background:#1d3c6a;color:var(--gold-light);padding:6px 14px;border-radius:999px;">iamregent.com</span>
+      <span style="font-size:11px;font-weight:800;background:#1f56d6;color:#facc15;padding:6px 14px;border-radius:999px;">iamregent.com</span>
     </div>
 
     <div class="ig-split">
       <div>
         <img src="iamregent-h.png?v=3" alt="iamregent" style="height:50px;width:auto;display:block;margin-bottom:14px;">
-        <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid var(--gold);padding-left:13px;margin:0 0 16px;"><span data-lang="ko">3-Way 모델로 이미 검증한 태국 현지 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 닿습니다.</span><span data-lang="en">Built on the Thai channels and logistics already proven through our 3-Way model — now reaching shoppers directly.</span><span data-lang="th">ต่อยอดจากช่องทางและโลจิสติกส์ในไทยที่พิสูจน์แล้วผ่านโมเดล 3-Way มาสู่การเข้าถึงผู้บริโภคโดยตรง</span></p>
+        <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #facc15;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">3-Way 모델로 이미 검증한 태국 현지 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 닿습니다.</span><span data-lang="en">Built on the Thai channels and logistics already proven through our 3-Way model — now reaching shoppers directly.</span><span data-lang="th">ต่อยอดจากช่องทางและโลจิสติกส์ในไทยที่พิสูจน์แล้วผ่านโมเดล 3-Way มาสู่การเข้าถึงผู้บริโภคโดยตรง</span></p>
 
         <p style="font-size:16px;line-height:1.8;color:var(--muted);">
-          <span data-lang="ko">iamregent는 태국 10~30대가 앞으로 리젠트의 핵심 고객이 되도록 지금부터 그들의 니즈를 데이터로 쌓는 쌍방향 K-라이프스타일 플랫폼입니다. 무엇을 사고 싶은지 고객이 먼저 말하고, 리젠트가 그것을 상품과 물류로 답합니다.</span>
-          <span data-lang="en">iamregent is a two-way K-Lifestyle platform that grows Thailand’s 10–30s into Regent’s core customers, starting now. What shoppers want is captured as data, and every request is answered with products and delivery.</span>
-          <span data-lang="th">iamregent เป็นแพลตฟอร์ม K-Lifestyle แบบสองทาง ที่เริ่มเก็บข้อมูลความต้องการของคนไทยวัย 10–30 ปีตั้งแต่วันนี้ เพื่อให้พวกเขาเป็นลูกค้าหลักของรีเจ้นท์ในอนาคต ลูกค้าบอกก่อนว่าอยากได้อะไร แล้วรีเจ้นท์ตอบด้วยสินค้าและการจัดส่ง</span>
+          <span data-lang="ko">iamregent는 태국 10~30대가 앞으로 리젠트의 핵심 고객이 되도록 지금부터 그들의 니즈를 데이터로 쌓는 쌍방향 K-라이프스타일 플랫폼입니다. 직사입 상품을 바로 사는 일반 판매, 고객이 먼저 말하는 요청·공동구매, 브랜드가 직접 들어오는 입점까지 세 갈래로 열려 있습니다.</span>
+          <span data-lang="en">iamregent is a two-way K-Lifestyle platform that grows Thailand’s 10–30s into Regent’s core customers, starting now. It opens in three ways: direct sale of the products we source ourselves, requests and group buys led by shoppers, and brand onboarding.</span>
+          <span data-lang="th">iamregent เป็นแพลตฟอร์ม K-Lifestyle แบบสองทาง ที่เริ่มเก็บข้อมูลความต้องการของคนไทยวัย 10–30 ปีตั้งแต่วันนี้ เพื่อให้พวกเขาเป็นลูกค้าหลักของรีเจ้นท์ในอนาคต เปิดสามช่องทาง คือ ขายตรงสินค้าที่เรานำเข้าเอง คำขอและ Group Buy ที่ลูกค้าเริ่มเอง และการเปิดให้แบรนด์เข้ามาขาย</span>
         </p>
 
         <div style="margin-top:24px;">
           <div class="ig-feature">
             <div class="ig-num">01</div>
             <div>
-              <div class="ig-title"><span data-lang="ko">소비자 제품 요청 (Request)</span><span data-lang="en">Product Request</span><span data-lang="th">ขอสินค้าตามที่ต้องการ</span></div>
-              <div class="ig-desc"><span data-lang="ko">고객이 원하는 한국 제품을 직접 요청하고, 그 요청이 곧 수요 데이터가 됩니다.</span><span data-lang="en">Shoppers ask for the Korean products they want — every request becomes demand data.</span><span data-lang="th">ลูกค้าขอสินค้าเกาหลีที่อยากได้ และทุกคำขอจะกลายเป็นข้อมูลความต้องการ</span></div>
+              <div class="ig-title"><span data-lang="ko">일반 판매 (직사입)</span><span data-lang="en">Direct Sale (Own Stock)</span><span data-lang="th">ขายตรง (นำเข้าเอง)</span></div>
+              <div class="ig-desc"><span data-lang="ko">AI 조사와 자동 업로드로 등록한 직사입 상품을 카테고리·가격 필터로 바로 주문합니다.</span><span data-lang="en">Products we source and register ourselves, ordered right away with category and price filters.</span><span data-lang="th">สินค้าที่เรานำเข้าและลงทะเบียนเอง เลือกหมวดและราคาแล้วสั่งซื้อได้ทันที</span></div>
             </div>
           </div>
           <div class="ig-feature">
             <div class="ig-num">02</div>
             <div>
-              <div class="ig-title"><span data-lang="ko">수요 기반 공동구매 (Group-Buy)</span><span data-lang="en">Demand-Based Group Buy</span><span data-lang="th">Group Buy ตามความต้องการจริง</span></div>
-              <div class="ig-desc"><span data-lang="ko">요청이 모이면 공동구매로 열려, 더 낮은 가격과 확실한 물량으로 이어집니다.</span><span data-lang="en">When requests gather, they open as group buys — lower prices, confirmed volumes.</span><span data-lang="th">เมื่อคำขอรวมตัวกัน จะเปิดเป็น Group Buy ราคาต่ำลงและปริมาณสินค้าชัดเจน</span></div>
+              <div class="ig-title"><span data-lang="ko">고객 요청 · 공동구매</span><span data-lang="en">Requests &amp; Group Buys</span><span data-lang="th">คำขอลูกค้า · Group Buy</span></div>
+              <div class="ig-desc"><span data-lang="ko">원하는 한국 제품을 요청하면, 같은 요청이 모여 공동구매로 더 낮은 가격에 열립니다.</span><span data-lang="en">Shoppers request the Korean products they want; when requests gather, they open as group buys at a lower price.</span><span data-lang="th">ลูกค้าขอสินค้าเกาหลีที่อยากได้ และเมื่อคำขอรวมตัวกันจะเปิดเป็น Group Buy ในราคาที่ต่ำลง</span></div>
             </div>
           </div>
           <div class="ig-feature">
             <div class="ig-num">03</div>
             <div>
-              <div class="ig-title"><span data-lang="ko">방콕 직배송 큐레이션</span><span data-lang="en">Curated, Shipped from Bangkok</span><span data-lang="th">คัดสรรและส่งตรงจากกรุงเทพฯ</span></div>
-              <div class="ig-desc"><span data-lang="ko">K-Beauty · Fashion · K-POP · Food를 방콕 직영 물류에서 1~2일 안에 받아 봅니다.</span><span data-lang="en">K-Beauty, Fashion, K-POP and Food curated and delivered from our Bangkok warehouse in 1–2 days.</span><span data-lang="th">คัดสรร K-Beauty แฟชั่น K-POP และอาหาร ส่งจากคลังของเราในกรุงเทพฯ ถึงมือใน 1–2 วัน</span></div>
+              <div class="ig-title"><span data-lang="ko">브랜드 입점</span><span data-lang="en">Brand Onboarding</span><span data-lang="th">แบรนด์เข้าร่วมขาย</span></div>
+              <div class="ig-desc"><span data-lang="ko">브랜드사가 직접 셀러로 입점하는 채널로, 세부 조건·수수료·정산 방식은 추후 확정합니다.</span><span data-lang="en">A channel for brands to join as sellers themselves; terms, fees and settlement to be confirmed.</span><span data-lang="th">ช่องทางให้แบรนด์สมัครเป็นผู้ขายเอง โดยเงื่อนไข ค่าธรรมเนียม และการชำระเงินจะกำหนดภายหลัง</span></div>
             </div>
           </div>
         </div>
@@ -1316,9 +1381,103 @@
       <div>
         <div class="ig-mock">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">iamregent.com</span></div>
-          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=2" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=2';">
+          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=3" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=3';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면 (개발 시안)</span><span data-lang="en">iamregent storefront main screen (in development)</span><span data-lang="th">หน้าหลักร้าน iamregent (ฉบับพัฒนา)</span></div>
+      </div>
+    </div>
+
+    <div class="ig-bottom">
+      <div>
+        <div class="ig-kicker2"><span data-lang="ko">4대 카테고리 · K-CATEGORY</span><span data-lang="en">4 CATEGORIES · K-CATEGORY</span><span data-lang="th">4 หมวดหลัก · K-CATEGORY</span></div>
+        <div class="ig-cats">
+          <div class="ig-cat"><strong>K-Beauty</strong><span data-lang="ko">트렌디한 스킨케어 · 립 메이크업 · 네일</span><span data-lang="en">Trendy skincare, lip makeup &amp; nail</span><span data-lang="th">สกินแคร์ ลิป และเล็บตามเทรนด์</span></div>
+          <div class="ig-cat"><strong>K-Fashion &amp; Lifestyle</strong><span data-lang="ko">데일리 웨어 · 패션 잡화 · 캐릭터 키링</span><span data-lang="en">Daily wear, accessories &amp; character keyrings</span><span data-lang="th">เสื้อผ้าแฟชั่น เครื่องประดับ และพวงกุญแจ</span></div>
+          <div class="ig-cat"><strong>K-POP</strong><span data-lang="ko">포토카드 바인더 · 탑로더 · 기획 굿즈</span><span data-lang="en">Photocard binders, toploaders &amp; official goods</span><span data-lang="th">สมุดโฟโต้การ์ด ท็อปโหลดเดอร์ และสินค้าสะสม</span></div>
+          <div class="ig-cat"><strong>K-Food &amp; Snacks</strong><span data-lang="ko">떡볶이 · 매운맛 K-분말 소스 · 스낵</span><span data-lang="en">Tteokbokki &amp; spicy K-sauce powders, snacks</span><span data-lang="th">ซอสผงต็อกบกกี รสเผ็ด และขนมขบเคี้ยว</span></div>
+        </div>
+      </div>
+
+      <div class="ig-trust">
+        <div class="ig-kicker2"><span data-lang="ko">신뢰 · 배송 구조 · TRUST &amp; DELIVERY</span><span data-lang="en">TRUST &amp; DELIVERY</span><span data-lang="th">ความน่าเชื่อถือ · การจัดส่ง</span></div>
+        <div class="ig-trust-item">
+          <div class="ig-trust-h"><span data-lang="ko">฿100~300 소액 위주 무결제 예약 → 도착 확인 후 결제</span><span data-lang="en">Reserve with no prepayment — pay after checking on arrival</span><span data-lang="th">จองก่อนโดยไม่ต้องจ่ายเงิน — ค่อยจ่ายเมื่อตรวจสินค้าแล้ว</span></div>
+          <p><span data-lang="ko">인기 상품을 ฿100~300 소액 위주로 먼저 예약하고, 방콕에 도착하면 실물 사진으로 확인한 뒤 PromptPay 또는 Flash·J&T 착불로 결제합니다. 노쇼 방지를 위해 ฿50 예약금·LINE 인증은 단계적으로 도입합니다.</span><span data-lang="en">Popular items are reserved first, mostly ฿100–300. Once they land in Bangkok you check a photo of the actual item, then pay by PromptPay or cash on delivery through Flash/J&T. A ฿50 reservation fee and LINE verification are being introduced step by step.</span><span data-lang="th">สินค้ายอดนิยมส่วนใหญ่ราคา ฿100–300 จองก่อนได้ เมื่อถึงกรุงเทพฯ จะส่งรูปสินค้าจริงให้ตรวจ แล้วชำระผ่าน PromptPay หรือเก็บเงินปลายทาง Flash/J&T โดยจะเริ่มใช้เงินจอง ฿50 และการยืนยันผ่าน LINE เป็นขั้นตอนต่อไป</span></p>
+        </div>
+        <div class="ig-trust-item">
+          <div class="ig-trust-h"><span data-lang="ko">주 1회 합포장 국제배송 · 방콕 현지 법인 보증</span><span data-lang="en">Weekly consolidated shipping — guaranteed by our Bangkok company</span><span data-lang="th">รวมพัสดุส่งสัปดาห์ละครั้ง — รับประกันโดยนิติบุคคลในกรุงเทพฯ</span></div>
+          <p><span data-lang="ko">한국 사입 → 방콕 법인 합포장(약 5일)·항공(약 3일) → 태국 내 Flash/J&T 1~2일. 방콕 현지 법인(Nicel Building)이 직접 운영하고 보증합니다.</span><span data-lang="en">Sourced in Korea, consolidated at our Bangkok office (about 5 days) or by air (about 3 days), then 1–2 days within Thailand by Flash/J&T — run and guaranteed by our own Bangkok company (Nicel Building).</span><span data-lang="th">นำเข้าจากเกาหลี รวมพัสดุที่สำนักงานกรุงเทพฯ (ประมาณ 5 วัน) หรือทางอากาศ (ประมาณ 3 วัน) แล้วส่งในไทย 1–2 วันด้วย Flash/J&T โดยนิติบุคคลในกรุงเทพฯ (Nicel Building) ดูแลและรับประกันเอง</span></p>
+        </div>
+      </div>
+    </div>
+
+    <div style="text-align:center;margin-top:6px;">
+      <a class="ig-cta" role="button" tabindex="0" onclick="openBrandModal('iamregent')"><span data-lang="ko">iamregent.com 바로가기</span><span data-lang="en">Visit iamregent.com</span><span data-lang="th">ไปที่ iamregent.com</span> &rarr;</a>
+    </div>
+  </div>
+</section>
+
+<section id="goeunshop-platform" class="gs-sec">
+  <div class="wrap">
+    <div class="sec-head">
+      <div>
+        <div class="sec-kicker gs-kicker">04 · B2C PLATFORM · GOEUNSHOP · 고은이네</div>
+        <h2><span data-lang="ko">온 가족이 함께 쇼핑하는 태국 창고형 아웃렛, 고은이네</span><span data-lang="en">GOEUNSHOP — A WAREHOUSE OUTLET WHERE THAI FAMILIES SHOP TOGETHER</span><span data-lang="th">โกอึนช็อป — คลังสินค้าเอาต์เล็ตที่ครอบครัวไทยช้อปปิ้งพร้อมกัน</span></h2>
+      </div>
+      <span class="gs-pill">goeunshop.com</span>
+    </div>
+
+    <div class="ig-split">
+      <div>
+        <div class="gs-logo-card">
+          <img src="goeunshop-logo.png?v=1" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png';">
+          <div class="gs-logo-cap">Goeun Ibnida · 고은이네 (Goeunshop)</div>
+        </div>
+
+        <p style="font-size:16px;line-height:1.8;color:var(--muted);margin-top:20px;">
+          <span data-lang="ko">고은이네(Goeunshop)는 방콕 근교 330~400㎡ 규모 창고형 아웃렛입니다. 싸고 많이 파는 창고형 전략으로 여성의류·구두·잡화부터 어린이·남성 제품, 태국 FDA 허가 저가 화장품까지 한 번에 둘러보고, 매장 앞 한국 스트리트 푸드까지 즐기는 온 가족 쇼핑 매장입니다. www.goeunshop.com에서는 온라인 쿠폰을 발행해 매장 방문 혜택을 더합니다.</span>
+          <span data-lang="en">Goeunshop is a 330–400㎡ warehouse outlet in greater Bangkok built on a buy-cheap, sell-plenty strategy: one stop for women's wear, shoes and accessories, kids' and men's items, and Thai FDA-registered budget cosmetics — with Korean street food served right outside the store. Online coupons from www.goeunshop.com add a reason to visit in person.</span>
+          <span data-lang="th">โกอึนช็อป (Goeunshop) คือคลังสินค้าเอาต์เล็ตขนาด 330–400 ตร.ม. ชานกรุงเทพฯ ที่ขายถูกและขายเยอะด้วยกลยุทธ์คลังสินค้า ครบทั้งเสื้อผ้าผู้หญิง รองเท้า ของตกแต่ง สินค้าเด็กและผู้ชาย เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย. ไทย พร้อมอาหารเกาหลีสไตล์สตรีทฟู้ดหน้าร้าน และคูปองออนไลน์จาก www.goeunshop.com ที่มอบสิทธิพิเศษเมื่อมาเยือนร้าน</span>
+        </p>
+
+        <div style="margin-top:20px;">
+          <div class="ig-feature">
+            <div class="ig-num" style="color:#e5328d;">01</div>
+            <div>
+              <div class="ig-title"><span data-lang="ko">창고형 아웃렛 · 온가족 콘셉트</span><span data-lang="en">Warehouse Outlet for the Whole Family</span><span data-lang="th">เอาต์เล็ตคลังสินค้าสำหรับทั้งครอบครัว</span></div>
+              <div class="ig-desc"><span data-lang="ko">싸고 많이 파는 창고형 전략으로 방콕 근교 330~400㎡ 규모로 시작하고, 수입량과 재고 회전율에 따라 단계적으로 확장합니다.</span><span data-lang="en">Starting at 330–400㎡ in greater Bangkok, expanding step by step with import volume and stock turnover.</span><span data-lang="th">เริ่มต้น 330–400 ตร.ม. ชานกรุงเทพฯ และขยายเป็นขั้นตอนตามปริมาณนำเข้าและการหมุนเวียนสต๊อก</span></div>
+            </div>
+          </div>
+          <div class="ig-feature">
+            <div class="ig-num" style="color:#e5328d;">02</div>
+            <div>
+              <div class="ig-title"><span data-lang="ko">전 품목 라인업 · 한국 스트리트 푸드</span><span data-lang="en">Full Line-up &amp; Korean Street Food</span><span data-lang="th">สินค้าครบทุกหมวด · สตรีทฟู้ดเกาหลี</span></div>
+              <div class="ig-desc"><span data-lang="ko">여성의류·구두·핸드백·액세서리, 어린이 신발·장난감, 남성 제품, 태국 FDA 허가 저가 화장품까지. 매장 앞에서는 한국 스트리트 푸드를 팝니다.</span><span data-lang="en">Women's wear, shoes, bags, accessories, kids' shoes and toys, men's items and Thai FDA-registered budget cosmetics — plus Korean street food at the door.</span><span data-lang="th">เสื้อผ้าผู้หญิง รองเท้า กระเป๋า ของตกแต่ง รองเท้าและของเล่นเด็ก สินค้าผู้ชาย เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย. และอาหารเกาหลีสไตล์สตรีทฟู้ดหน้าร้าน</span></div>
+            </div>
+          </div>
+          <div class="ig-feature">
+            <div class="ig-num" style="color:#e5328d;">03</div>
+            <div>
+              <div class="ig-title"><span data-lang="ko">온라인 쿠폰 · 리젠트 그룹 연계</span><span data-lang="en">Online Coupons &amp; Group Synergy</span><span data-lang="th">คูปองออนไลน์ · ประสานเครือ Regent</span></div>
+              <div class="ig-desc"><span data-lang="ko">goeunshop.com 쿠폰으로 매장 방문 혜택을 주고, 리젠트·iamregent와 고객 데이터를 연결해 리젠트의 미래 핵심 고객을 키웁니다.</span><span data-lang="en">Coupons from goeunshop.com bring shoppers in store, while customer data links with Regent and iamregent to grow Regent's future core customers.</span><span data-lang="th">คูปองจาก goeunshop.com ดึงดูดลูกค้าสู่ร้าน และเชื่อมข้อมูลลูกค้ากับ Regent และ iamregent เพื่อสร้างลูกค้าหลักในอนาคตของรีเจ้นท์</span></div>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <div>
+        <div class="gs-chips">
+          <div class="gs-chip"><span class="tag" style="background:#fdecea;color:#d8543f;">WOMEN · 여성의류</span><h4><span data-lang="ko">여성의류 · 구두 · 잡화</span><span data-lang="en">Women's Wear, Shoes &amp; Accessories</span><span data-lang="th">เสื้อผ้าผู้หญิง รองเท้า ของตกแต่ง</span></h4><p><span data-lang="ko">원피스·블라우스·캐주얼부터 구두·핸드백·액세서리까지</span><span data-lang="en">Dresses, blouses and casuals through to shoes, bags and accessories</span><span data-lang="th">เดรส เบลาส์ เสื้อผ้าแฟชั่น รองเท้า กระเป๋า และของตกแต่ง</span></p></div>
+          <div class="gs-chip"><span class="tag" style="background:#eee6fb;color:#7a4fd0;">KIDS · MEN</span><h4><span data-lang="ko">어린이 · 남성 제품</span><span data-lang="en">Kids' &amp; Men's Items</span><span data-lang="th">สินค้าเด็กและผู้ชาย</span></h4><p><span data-lang="ko">어린이 신발·장난감과 남성 의류·잡화</span><span data-lang="en">Kids' shoes and toys, men's clothing and goods</span><span data-lang="th">รองเท้าและของเล่นเด็ก เสื้อผ้าและของใช้ผู้ชาย</span></p></div>
+          <div class="gs-chip"><span class="tag" style="background:#e3f2fb;color:#2b7fb8;">THAI FDA</span><h4><span data-lang="ko">태국 FDA 허가 저가 화장품</span><span data-lang="en">FDA-Registered Budget Cosmetics</span><span data-lang="th">เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย.</span></h4><p><span data-lang="ko">한국에서 직접 수입한 스킨케어·화장품을 태국 FDA 허가로 합법 유통</span><span data-lang="en">Skincare and cosmetics imported directly from Korea, cleared through Thai FDA</span><span data-lang="th">สกินแคร์และเครื่องสำอางนำเข้าจากเกาหลีโดยตรง ผ่านการขึ้นทะเบียน อย. ไทย</span></p></div>
+          <div class="gs-chip"><span class="tag" style="background:#fdf6dc;color:#b58a00;">STREET FOOD</span><h4><span data-lang="ko">매장 앞 한국 스트리트 푸드</span><span data-lang="en">Korean Street Food at the Door</span><span data-lang="th">สตรีทฟู้ดเกาหลีหน้าร้าน</span></h4><p><span data-lang="ko">핫도그·치즈볼 등 한국 간식으로 쇼핑과 먹거리를 한 번에</span><span data-lang="en">Hotdogs, cheese balls and more — shopping and snacking in one trip</span><span data-lang="th">ฮอตดอก ชีสบอลและขนมเกาหลี ช้อปปิ้งและอร่อยไปพร้อมกัน</span></p></div>
+        </div>
+
+        <div class="gs-logo-card" style="margin-top:14px;text-align:center;background:#0d0d10;border:0;">
+          <img src="goeunshop-logo-dark.png?v=1" alt="Goeun Ibnida" style="display:inline-block;height:clamp(64px,9vw,96px);width:auto;" onerror="this.onerror=null;this.src='goeunshop-logo-dark.png';">
+          <div class="gs-logo-cap" style="color:#8b93a3;">www.goeunshop.com</div>
+          <a class="ig-cta gs-cta" role="button" tabindex="0" onclick="openBrandModal('goeunshop')"><span data-lang="ko">goeunshop.com 바로가기</span><span data-lang="en">Visit goeunshop.com</span><span data-lang="th">ไปที่ goeunshop.com</span> &rarr;</a>
+        </div>
       </div>
     </div>
   </div>
@@ -1836,6 +1995,23 @@
 </footer>
 
 
+<div class="nmodal-backdrop" id="brand-modal" onclick="if(event.target===this)closeBrandModal()">
+  <div class="nmodal" style="max-width:430px;">
+    <div class="nmodal-head">
+      <div>
+        <div class="nmodal-date" id="bm-kicker">BRAND SITE</div>
+        <div class="nmodal-title" id="bm-title"></div>
+      </div>
+      <button class="nmodal-close" onclick="closeBrandModal()" aria-label="닫기">&times;</button>
+    </div>
+    <div class="nmodal-body">
+      <div id="bm-logo" style="background:#fff;border:1px solid var(--line);border-radius:12px;padding:18px;text-align:center;margin-bottom:16px;"></div>
+      <div class="nmodal-text" id="bm-text"></div>
+      <a class="btn-o" id="bm-mail" href="mailto:info@regentinter.com" style="display:inline-flex;align-items:center;gap:8px;text-decoration:none;"><span data-lang="ko">문의하기</span><span data-lang="en">Contact us</span><span data-lang="th">ติดต่อเรา</span> · info@regentinter.com</a>
+    </div>
+  </div>
+</div>
+
 <div class="nmodal-backdrop" id="news-modal" onclick="if(event.target===this)closeNewsModal()">
   <div class="nmodal" role="dialog" aria-modal="true">
     <div class="nmodal-head">
@@ -1867,7 +2043,7 @@ function setLang(lang, manual) {
   document.body.classList.add('lang-' + lang);
   const igPreview = document.getElementById('ig-preview-img');
   if (igPreview) {
-    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=2';
+    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=3';
     igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : 'iamregent 쇼핑몰 메인 화면');
   }
   document.querySelectorAll('.lang-switch .lang-btn').forEach(b => {
@@ -2027,6 +2203,42 @@ function jumpAbout(tabKey, tabIndex) {
 }
 
 let activeModalId = null;
+const BRAND_SITES = {
+  iamregent: {
+    logo: '<img src="iamregent-h-trim.png?v=1" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
+    kicker: 'iamregent · K-LIFESTYLE SHOP',
+    msg: {
+      ko: 'iamregent 공식 몰 iamregent.com 도메인을 다시 준비 중입니다. 도메인이 열리는 대로 쇼핑몰을 열고, 준비 과정은 홈페이지와 SNS로 알려드립니다. 그동안 제품·입점 문의는 아래 연락처로 주시면 빠르게 안내해 드립니다.',
+      en: 'The official store iamregent.com is being re-registered and will open as soon as the domain is back. We will share updates on this website and our social channels. For product or onboarding questions in the meantime, contact us below.',
+      th: 'ร้านค้าอย่างเป็นทางการ iamregent.com อยู่ระหว่างขั้นตอนขอจดทะเบียนโดเมนใหม่ จะเปิดให้ช้อปทันทีที่โดเมนพร้อม และจะแจ้งความคืบหน้าผ่านเว็บไซต์นี้และโซเชียลมีเดีย หากต้องการสอบถามสินค้าหรือการเข้าร่วมขาย กรุณาติดต่อเราด้านล่าง'
+    }
+  },
+  goeunshop: {
+    logo: '<img src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" style="height:56px;width:auto;display:inline-block;">',
+    kicker: 'GOEUN IBNIDA · 고은이네',
+    msg: {
+      ko: '고은이네(Goeunshop) 온라인 스토어 goeunshop.com과 방콕 근교 창고형 아웃렛 매장을 준비 중입니다. 매장·입점·제휴 문의는 아래 연락처로 주시면 빠르게 안내해 드립니다.',
+      en: 'The Goeunshop online store goeunshop.com and our warehouse outlet near Bangkok are in preparation. For store, onboarding or partnership inquiries, contact us below.',
+      th: 'ร้านออนไลน์ goeunshop.com และคลังสินค้าเอาต์เล็ตชานกรุงเทพฯ ของโกอึนช็อป อยู่ระหว่างการเตรียมการ หากต้องการสอบถามเรื่องหน้าร้าน การเข้าร่วมขาย หรือความร่วมมือ กรุณาติดต่อเราด้านล่าง'
+    }
+  }
+};
+function openBrandModal(key) {
+  const b = BRAND_SITES[key];
+  if (!b) return;
+  const lang = ['th', 'en', 'ko'].includes(currentLang) ? currentLang : 'en';
+  document.getElementById('bm-kicker').textContent = b.kicker;
+  document.getElementById('bm-title').textContent = key === 'iamregent' ? 'iamregent.com' : 'goeunshop.com';
+  document.getElementById('bm-logo').innerHTML = b.logo;
+  document.getElementById('bm-text').textContent = b.msg[lang];
+  document.getElementById('brand-modal').classList.add('open');
+  document.body.style.overflow = 'hidden';
+}
+function closeBrandModal() {
+  document.getElementById('brand-modal').classList.remove('open');
+  document.body.style.overflow = '';
+}
+
 function openNewsModal(id) {
   const n = NEWS_ITEMS.find(x => x.id === id);
   if (!n) return;
