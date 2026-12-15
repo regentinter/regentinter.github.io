@@ -145,17 +145,17 @@
   }
   .nav-shop-item .ni-text b { display: block; font-size: 13.5px; font-weight: 900; letter-spacing: 0.01em; }
   .nav-shop-item .ni-text small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; }
-  .nav-shop-item .ni-logo {
-    display: none; position: absolute; inset: 3px; width: calc(100% - 6px); height: calc(100% - 6px);
-    object-fit: contain; background: transparent; mix-blend-mode: multiply;
+  /* hover: brand name in plain bold type — iamregent / Goeunshop, one uniform size */
+  .nav-shop-item .ni-brand {
+    display: none; position: absolute; inset: 0;
+    align-items: center; justify-content: center;
+    font-size: 17px; font-weight: 900; letter-spacing: -0.01em; line-height: 1;
+    white-space: nowrap;
   }
-  .nav-shop-item:first-of-type .ni-logo {
-    /* the wide iamregent wordmark is held back so it sits in balance with the tall Goeun logo */
-    inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: auto; height: 30px; max-width: calc(100% - 28px);
-  }
+  .nav-shop-item .ni-brand-ig { color: #1f56d6; }
+  .nav-shop-item .ni-brand-gs { color: #e5328d; }
   .nav-shop-item:hover .ni-text, .nav-shop-item:focus-visible .ni-text { visibility: hidden; }
-  .nav-shop-item:hover .ni-logo, .nav-shop-item:focus-visible .ni-logo { display: block; }
+  .nav-shop-item:hover .ni-brand, .nav-shop-item:focus-visible .ni-brand { display: flex; }
 
   /* mobile: header pill version */
   .m-shop .nav-shop-btn {
@@ -569,6 +569,17 @@
   .gs-logo-cap { margin-top: 4px; font-size: 12px; color: #94a3b8; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(13,37,66,0.14); }
   .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
+
+  /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
+  .biz-cell-gs { position: relative; }
+  .biz-cell-gs::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
+    background: linear-gradient(90deg, #f2695c 0%, #f5a623 18%, #f7d046 34%, #5cbf7a 50%, #2b7fb8 66%, #7a4fd0 82%, #e5328d 100%); }
+  .biz-cell-gs .biz-num { color: #e5328d; }
+  .biz-cell-gs .biz-sell-item { background: #fdf1f6; border-left-color: #e5328d; }
+  .biz-cell-gs .biz-sell-item b { color: #b0226a; }
+  .biz-cell-gs .biz-cat strong { color: #e5328d; }
+  .biz-cell-gs .biz-trust { background: linear-gradient(135deg, #f2695c, #e5328d); color: #fff2f8; }
+  .biz-cell-gs .biz-trust b { color: #fff3bd; }
 
   /* Dr. Pop editorial split */
   .doc-split {
@@ -992,11 +1003,11 @@
       <div class="nav-shop-menu" role="menu">
         <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">
           <span class="ni-text"><b><span data-lang="ko">온라인 쇼핑몰</span><span data-lang="en">Online Shop</span><span data-lang="th">ร้านค้าออนไลน์</span></b><small>iamregent</small></span>
-          <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
+          <span class="ni-brand ni-brand-ig">iamregent</span>
         </a>
         <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
           <span class="ni-text"><b><span data-lang="ko">오프라인 아웃렛</span><span data-lang="en">Offline Outlet</span><span data-lang="th">เอาท์เล็ตออฟไลน์</span></b><small>Goeunshop</small></span>
-          <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" loading="lazy">
+          <span class="ni-brand ni-brand-gs">Goeunshop</span>
         </a>
       </div>
     </div>
@@ -1010,11 +1021,11 @@
         <div class="nav-shop-menu" role="menu">
           <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">
             <span class="ni-text"><b><span data-lang="ko">온라인 쇼핑몰</span><span data-lang="en">Online Shop</span><span data-lang="th">ร้านค้าออนไลน์</span></b><small>iamregent</small></span>
-            <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
+            <span class="ni-brand ni-brand-ig">iamregent</span>
           </a>
           <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
             <span class="ni-text"><b><span data-lang="ko">오프라인 아웃렛</span><span data-lang="en">Offline Outlet</span><span data-lang="th">เอาท์เล็ตออฟไลน์</span></b><small>Goeunshop</small></span>
-            <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" loading="lazy">
+            <span class="ni-brand ni-brand-gs">Goeunshop</span>
           </a>
         </div>
       </div>
@@ -1340,8 +1351,8 @@
 
     <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;">
       <span data-lang="ko">BUSINESS AREAS · 사업 영역</span>
-      <span data-lang="en">BUSINESS AREAS · 5 CORE SECTORS</span>
-      <span data-lang="th">ขอบเขตธุรกิจ 5 กลุ่มหลัก</span>
+      <span data-lang="en">BUSINESS AREAS · 6 CORE SECTORS</span>
+      <span data-lang="th">ขอบเขตธุรกิจ 6 กลุ่มหลัก</span>
     </div>
     <div class="biz-grid">
       <div class="biz-cell">
@@ -1387,6 +1398,31 @@
           <span data-lang="ko"><b>신뢰·배송</b> · ฿100~300 소액 위주 무결제 예약 → 방콕 도착 실물 확인 → PromptPay·착불 결제 · 주 1회 합포장 국제배송(합포장 약 5일·항공 약 3일) · 방콕 현지 법인(Regent International Thailand) 직접 운영 · 한국 정품 보증</span>
           <span data-lang="en"><b>Trust &amp; Delivery</b> · Reserve mostly ฿100–300 items with no prepayment → check the item on arrival in Bangkok → pay by PromptPay or cash on delivery · weekly consolidated shipping (about 5 days by consolidation, 3 days by air) · Directly operated by Regent International Thailand · Authentic Korean products guaranteed</span>
           <span data-lang="th"><b>ความน่าเชื่อถือ · การจัดส่ง</b> · จองสินค้าราคา ฿100–300 โดยไม่ต้องจ่ายล่วงหน้า → ตรวจสินค้าจริงเมื่อถึงกรุงเทพฯ → ชำระผ่าน PromptPay หรือเก็บเงินปลายทาง · รวมพัสดุส่งสัปดาห์ละครั้ง (รวมพัสดุประมาณ 5 วัน · ทางอากาศประมาณ 3 วัน) · บริหารงานโดย Regent International Thailand ในกรุงเทพฯ · รับประกันสินค้าแท้จากเกาหลี</span>
+        </div>
+      </div>
+      <div class="biz-cell biz-cell-wide biz-cell-gs">
+        <div class="biz-num">06 · B2C OFFLINE OUTLET</div>
+        <div style="display:flex;align-items:center;justify-content:space-between;gap:14px 24px;flex-wrap:wrap;margin-bottom:8px;">
+          <h3 style="margin-bottom:0;min-width:0;"><span data-lang="ko">Goeunshop — 태국 창고형 오프라인 아웃렛 · 고은이네</span><span data-lang="en">Goeunshop — Warehouse Offline Outlet in Thailand</span><span data-lang="th">Goeunshop — เอาต์เล็ตออฟไลน์แบบคลังสินค้าในประเทศไทย</span></h3>
+          <img src="goeunshop-logo.png?v=1" alt="Goeun Ibnida · 고은이네" style="height:clamp(52px,8vw,68px);width:auto;display:block;flex:0 0 auto;">
+        </div>
+
+        <p style="max-width:900px;"><span data-lang="ko">방콕 근교 330~400㎡ 규모의 창고형 오프라인 아웃렛 <strong>고은이네(Goeunshop)</strong>입니다. 싸고 많이 파는 창고형 전략으로 여성의류·구두·잡화부터 어린이·남성 제품, 태국 FDA 허가 저가 화장품, 매장 앞 한국 스트리트 푸드까지 온 가족이 한 번에 둘러보는 오프라인 매장이며, goeunshop.com 쿠폰으로 매장 방문 혜택을 더합니다.</span><span data-lang="en"><strong>Goeunshop</strong> is a 330–400㎡ warehouse offline outlet in greater Bangkok. Built on a buy-cheap, sell-plenty warehouse format, it brings women's wear, shoes and accessories, kids' and men's items, Thai FDA-registered budget cosmetics and Korean street food at the door together in one store for the whole family — with goeunshop.com coupons adding extra value on a store visit.</span><span data-lang="th"><strong>โกอึนช็อป (Goeunshop)</strong> คือเอาต์เล็ตออฟไลน์แบบคลังสินค้าขนาด 330–400 ตร.ม. ชานกรุงเทพฯ ด้วยกลยุทธ์ขายถูกขายเยอะ รวมเสื้อผ้า รองเท้า และของตกแต่งผู้หญิง สินค้าเด็กและผู้ชาย เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย. ไทย และสตรีทฟู้ดเกาหลีหน้าร้านไว้ในที่เดียวสำหรับทั้งครอบครัว พร้อมคูปองจาก goeunshop.com ที่เพิ่มสิทธิพิเศษเมื่อมาใช้บริการที่ร้าน</span></p>
+        <div class="biz-sell">
+          <div class="biz-sell-item"><b><span data-lang="ko">① 창고형 오프라인 매장</span><span data-lang="en">① Warehouse Store</span><span data-lang="th">① ร้านออฟไลน์แบบคลังสินค้า</span></b><span data-lang="ko">방콕 근교 330~400㎡ 매장에서 직접 보고 고르는 온 가족 쇼핑</span><span data-lang="en">A 330–400㎡ store near Bangkok where families shop and choose in person</span><span data-lang="th">ร้านขนาด 330–400 ตร.ม. ชานกรุงเทพฯ ให้ครอบครัวเลือกชมสินค้าจริงด้วยตัวเอง</span></div>
+          <div class="biz-sell-item"><b><span data-lang="ko">② 온라인 쿠폰 · 매장 연계</span><span data-lang="en">② Online Coupons for In-Store Use</span><span data-lang="th">② คูปองออนไลน์ · ใช้ที่ร้าน</span></b><span data-lang="ko">goeunshop.com에서 발행한 쿠폰으로 매장에서 바로 쓰는 방문 혜택</span><span data-lang="en">Coupons issued on goeunshop.com, redeemable right away in the store</span><span data-lang="th">คูปองที่ออกจาก goeunshop.com ใช้รับสิทธิพิเศษได้ทันทีที่ร้าน</span></div>
+          <div class="biz-sell-item"><b><span data-lang="ko">③ 리젠트·iamregent 공동 프로모션</span><span data-lang="en">③ Joint Promotions with Regent &amp; iamregent</span><span data-lang="th">③ โปรโมชั่นร่วมกับ Regent และ iamregent</span></b><span data-lang="ko">goeunshop.com 쿠폰과 리젠트·iamregent 공동 프로모션을 연계한 온·오프라인 혜택</span><span data-lang="en">goeunshop.com coupons linked with joint Regent and iamregent promotions for online-and-offline value</span><span data-lang="th">คูปอง goeunshop.com ที่เชื่อมกับโปรโมชั่นร่วมของ Regent และ iamregent เพื่อความคุ้มค่าทั้งออนไลน์และออฟไลน์</span></div>
+        </div>
+        <div class="biz-cats">
+          <div class="biz-cat"><strong>WOMEN</strong><span data-lang="ko">여성의류 · 구두 · 잡화</span><span data-lang="en">Women's wear, shoes &amp; accessories</span><span data-lang="th">เสื้อผ้า รองเท้า และของตกแต่งผู้หญิง</span></div>
+          <div class="biz-cat"><strong>KIDS · MEN</strong><span data-lang="ko">어린이 신발·장난감 · 남성 제품</span><span data-lang="en">Kids' shoes &amp; toys, men's items</span><span data-lang="th">รองเท้าและของเล่นเด็ก · สินค้าผู้ชาย</span></div>
+          <div class="biz-cat"><strong>THAI FDA</strong><span data-lang="ko">태국 FDA 허가 저가 화장품</span><span data-lang="en">FDA-registered budget cosmetics</span><span data-lang="th">เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย. ไทย</span></div>
+          <div class="biz-cat"><strong>STREET FOOD</strong><span data-lang="ko">매장 앞 한국 스트리트 푸드</span><span data-lang="en">Korean street food at the door</span><span data-lang="th">สตรีทฟู้ดเกาหลีหน้าร้าน</span></div>
+        </div>
+        <div class="biz-trust">
+          <span data-lang="ko"><b>온·오프라인 연계</b> · goeunshop.com 쿠폰으로 매장에서 바로 쓰는 혜택 · 리젠트·iamregent 공동 프로모션 및 쿠폰 연계 · 방콕 근교 330~400㎡ 창고형 매장 · 온 가족이 함께 쇼핑하는 오프라인 아웃렛</span>
+          <span data-lang="en"><b>Online &amp; Offline</b> · goeunshop.com coupons usable right in the store · joint promotions and linked coupons with Regent and iamregent · a 330–400㎡ warehouse store near Bangkok · an offline outlet where Thai families shop together</span>
+          <span data-lang="th"><b>ออนไลน์และออฟไลน์</b> · คูปองจาก goeunshop.com ใช้ได้ทันทีที่ร้าน · โปรโมชั่นและคูปองที่เชื่อมกับ Regent และ iamregent · ร้านคลังสินค้า 330–400 ตร.ม. ชานกรุงเทพฯ · เอาต์เล็ตออฟไลน์ที่ครอบครัวไทยช้อปด้วยกัน</span>
         </div>
       </div>
     </div>
