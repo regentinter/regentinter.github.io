@@ -91,6 +91,60 @@
   .nav-links a.nav-iamregent:hover .nav-ig-logo,
   .nav-links a.nav-iamregent:focus-visible .nav-ig-logo { opacity: 1; }
   @media (max-width: 1080px) { .nav-links a.nav-iamregent { width: 148px; font-size: 14.5px; } }
+
+  /* ---------- Shop dropdown (PC hover / mobile tap) ---------- */
+  .nav-shop { position: relative; display: inline-flex; }
+  .nav-shop-btn {
+    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
+    height: 36px; padding: 0 22px; border-radius: 999px; cursor: pointer;
+    color: #3b6dfc; font-size: 15px; font-weight: 800; line-height: 1; letter-spacing: 0.02em;
+    font-family: inherit; text-transform: none; white-space: nowrap;
+    background: #fdc121; border: 1.5px solid #fdc121;
+    box-shadow: 0 2px 8px rgba(253,193,33,0.42);
+    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+  }
+  .nav-shop-btn .caret { font-size: 10px; transition: transform 0.2s ease; }
+  .nav-shop:hover .nav-shop-btn, .nav-shop.open .nav-shop-btn,
+  .nav-shop:focus-within .nav-shop-btn {
+    background: #ffffff; border-color: #fdc121;
+    box-shadow: 0 3px 12px rgba(59,109,252,0.18);
+  }
+  .nav-shop:hover .nav-shop-btn .caret, .nav-shop.open .nav-shop-btn .caret { transform: rotate(180deg); }
+  .nav-shop-menu {
+    position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 6px);
+    width: max-content; min-width: 232px; padding: 6px; z-index: 60;
+    background: #fff; border: 1px solid var(--line); border-radius: 14px;
+    box-shadow: 0 22px 44px -18px rgba(13,37,66,0.35);
+    opacity: 0; visibility: hidden; pointer-events: none;
+    transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
+  }
+  .nav-shop:hover .nav-shop-menu, .nav-shop:focus-within .nav-shop-menu,
+  .nav-shop.open .nav-shop-menu {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+  }
+  .nav-shop-item {
+    position: relative; display: flex; flex-direction: column; justify-content: center;
+    height: 54px; padding: 8px 14px; border-radius: 9px; text-decoration: none;
+    color: var(--navy); overflow: hidden; cursor: pointer;
+  }
+  .nav-shop-item + .nav-shop-item { margin-top: 4px; }
+  .nav-shop-item:hover, .nav-shop-item:focus-visible { background: #faf8f4; }
+  .nav-shop-item .ni-text b { display: block; font-size: 13.5px; font-weight: 900; letter-spacing: 0.01em; }
+  .nav-shop-item .ni-text small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; }
+  .nav-shop-item .ni-logo {
+    display: none; position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px);
+    object-fit: contain; background: #fff;
+  }
+  .nav-shop-item:hover .ni-text, .nav-shop-item:focus-visible .ni-text { visibility: hidden; }
+  .nav-shop-item:hover .ni-logo, .nav-shop-item:focus-visible .ni-logo { display: block; }
+
+  /* mobile: header pill version */
+  .m-shop .nav-shop-btn {
+    height: 28px; padding: 0 14px; font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em;
+  }
+  .m-shop .nav-shop-menu { transform: translateY(6px); }
+  .m-shop:hover .nav-shop-menu, .m-shop:focus-within .nav-shop-menu, .m-shop.open .nav-shop-menu { transform: translateY(0); }
+  .m-shop .nav-shop-item { height: 60px; }
   @media (max-width: 1000px) { .nav-links { gap: 16px; } }
   section[id] { scroll-margin-top: 86px; }
   @media (max-width: 900px) {
@@ -664,7 +718,7 @@
      MOBILE ONLY  (<= 768px)  —  desktop (> 768px) untouched
      ========================================================= */
   /* mobile chrome is hidden on desktop */
-  .m-ig, .m-burger, .m-drawer, .m-backdrop { display: none; }
+  .m-ig, .m-shop, .m-burger, .m-drawer, .m-backdrop { display: none; }
 
   @media (max-width: 768px) {
     .wrap { padding: 0 16px; }
@@ -686,6 +740,8 @@
       text-decoration: none; white-space: nowrap;
       box-shadow: 0 2px 8px rgba(253,193,33,0.42);
     }
+    .m-shop { display: inline-flex; position: relative; }
+    .m-shop .nav-shop-menu { position: fixed; left: 10px; right: 10px; top: 62px; width: auto; transform: translateY(6px); }
     .m-burger {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
       gap: 4px; width: 34px; height: 34px; flex: none; padding: 0;
@@ -881,6 +937,7 @@
   /* very small phones */
   @media (max-width: 360px) {
     .m-ig { font-size: 10.5px; padding: 0 9px; }
+    .m-shop .nav-shop-btn { font-size: 10.5px; padding: 0 10px; height: 26px; }
     .lang-btn { padding: 4px 5px; font-size: 9.5px; }
     .brand img { height: 23px; }
     h1, .hero-title { font-size: 22px; }
@@ -894,14 +951,39 @@
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
       <img src="regent-logo.png?v=2" alt="REGENT INTERNATIONAL">
     </a>
-    <a class="m-ig" href="#iamregent-platform" onclick="activateVMenu(1)" aria-label="iamregent shop">iamregent shop</a>
+    <div class="nav-shop m-shop" id="mShop">
+      <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop">
+        Shop <span class="caret">&#9662;</span>
+      </button>
+      <div class="nav-shop-menu" role="menu">
+        <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">
+          <span class="ni-text"><b>Online Shop</b><small>iamregent · K-LIFESTYLE</small></span>
+          <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
+        </a>
+        <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
+          <span class="ni-text"><b>Offline Outlet</b><small>Goeunshop · 창고형 오프라인 아웃렛</small></span>
+          <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" loading="lazy">
+        </a>
+      </div>
+    </div>
     <nav class="nav-links">
       <a href="#news" onclick="activateVMenu(0)">NEWS</a>
       <a href="#business" onclick="activateVMenu(1)">BUSINESS</a>
-      <a href="#iamregent-platform" onclick="activateVMenu(1)" class="nav-iamregent" aria-label="iamregent shop">
-        <span class="nav-ig-text">iamregent shop</span>
-        <img class="nav-ig-logo" src="iamregent-h-trim.png?v=1" alt="iamregent">
-      </a>
+      <div class="nav-shop" id="navShop">
+        <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop">
+          Shop <span class="caret">&#9662;</span>
+        </button>
+        <div class="nav-shop-menu" role="menu">
+          <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">
+            <span class="ni-text"><b>Online Shop</b><small>iamregent · K-LIFESTYLE</small></span>
+            <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
+          </a>
+          <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
+            <span class="ni-text"><b>Offline Outlet</b><small>Goeunshop · 창고형 오프라인 아웃렛</small></span>
+            <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" loading="lazy">
+          </a>
+        </div>
+      </div>
       <a href="#about" onclick="activateVMenu(2)">ABOUT</a>
       <a href="#about-contact-tab" onclick="activateVMenu(3);openContactPanel(event);return false;">CONTACT</a>
     </nav>
@@ -935,8 +1017,8 @@
     <p data-lang="th">การค้าเกาหลี–ไทย · การขึ้นทะเบียน อย. · ความงามและการแพทย์ · การตลาด 3-Way</p>
   </div>
   <div class="m-drawer-foot">
-    <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)">iamregent shop &rarr;</a>
-    <a class="m-drawer-ig" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)">Goeunshop · 고은이네 &rarr;</a>
+    <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)">🛍️ Online Shop · iamregent &rarr;</a>
+    <a class="m-drawer-ig" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)">🏬 Offline Outlet · Goeunshop &rarr;</a>
     <div class="m-drawer-mail">info@regentinter.com &middot; SEOUL &amp; BANGKOK</div>
   </div>
 </aside>
@@ -1337,7 +1419,7 @@
     <div class="sec-head">
       <div>
         <div class="sec-kicker">04 · B2C PLATFORM · iamregent</div>
-        <h2><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 쇼핑 플랫폼</span><span data-lang="en">A TWO-WAY K-LIFESTYLE PLATFORM BUILT WITH THAI SHOPPERS IN THEIR 10s–30s</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งสองทางที่สร้างไปพร้อมกับคนไทยวัย 10–30 ปี</span></h2>
+        <h2><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 온라인 쇼핑 플랫폼</span><span data-lang="en">A TWO-WAY ONLINE K-LIFESTYLE PLATFORM BUILT WITH THAI SHOPPERS IN THEIR 10s–30s</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งออนไลน์สองทางที่สร้างไปพร้อมกับคนไทยวัย 10–30 ปี</span></h2>
       </div>
       <span style="font-size:11px;font-weight:800;background:#1f56d6;color:#facc15;padding:6px 14px;border-radius:999px;">iamregent.com</span>
     </div>
@@ -1422,7 +1504,7 @@
     <div class="sec-head">
       <div>
         <div class="sec-kicker gs-kicker">04 · B2C PLATFORM · GOEUNSHOP · 고은이네</div>
-        <h2><span data-lang="ko">온 가족이 함께 쇼핑하는 태국 창고형 아웃렛, 고은이네</span><span data-lang="en">GOEUNSHOP — A WAREHOUSE OUTLET WHERE THAI FAMILIES SHOP TOGETHER</span><span data-lang="th">โกอึนช็อป — คลังสินค้าเอาต์เล็ตที่ครอบครัวไทยช้อปปิ้งพร้อมกัน</span></h2>
+        <h2><span data-lang="ko">온 가족이 함께 쇼핑하는 태국 창고형 오프라인 아웃렛, 고은이네</span><span data-lang="en">GOEUNSHOP — A WAREHOUSE OFFLINE OUTLET WHERE THAI FAMILIES SHOP TOGETHER</span><span data-lang="th">โกอึนช็อป — เอาต์เล็ตออฟไลน์แบบคลังสินค้าที่ครอบครัวไทยช้อปปิ้งพร้อมกัน</span></h2>
       </div>
       <span class="gs-pill">goeunshop.com</span>
     </div>
@@ -1435,7 +1517,7 @@
         </div>
 
         <p style="font-size:16px;line-height:1.8;color:var(--muted);margin-top:20px;">
-          <span data-lang="ko">고은이네(Goeunshop)는 방콕 근교 330~400㎡ 규모 창고형 아웃렛입니다. 싸고 많이 파는 창고형 전략으로 여성의류·구두·잡화부터 어린이·남성 제품, 태국 FDA 허가 저가 화장품까지 한 번에 둘러보고, 매장 앞 한국 스트리트 푸드까지 즐기는 온 가족 쇼핑 매장입니다. www.goeunshop.com에서는 온라인 쿠폰을 발행해 매장 방문 혜택을 더합니다.</span>
+          <span data-lang="ko">고은이네(Goeunshop)는 방콕 근교 330~400㎡ 규모 창고형 오프라인 아웃렛(Warehouse Offline Outlet)입니다. 싸고 많이 파는 창고형 전략으로 여성의류·구두·잡화부터 어린이·남성 제품, 태국 FDA 허가 저가 화장품까지 한 번에 둘러보고, 매장 앞 한국 스트리트 푸드까지 즐기는 온 가족 쇼핑 매장입니다. www.goeunshop.com에서는 온라인 쿠폰을 발행해 매장 방문 혜택을 더합니다.</span>
           <span data-lang="en">Goeunshop is a 330–400㎡ warehouse outlet in greater Bangkok built on a buy-cheap, sell-plenty strategy: one stop for women's wear, shoes and accessories, kids' and men's items, and Thai FDA-registered budget cosmetics — with Korean street food served right outside the store. Online coupons from www.goeunshop.com add a reason to visit in person.</span>
           <span data-lang="th">โกอึนช็อป (Goeunshop) คือคลังสินค้าเอาต์เล็ตขนาด 330–400 ตร.ม. ชานกรุงเทพฯ ที่ขายถูกและขายเยอะด้วยกลยุทธ์คลังสินค้า ครบทั้งเสื้อผ้าผู้หญิง รองเท้า ของตกแต่ง สินค้าเด็กและผู้ชาย เครื่องสำอางราคาประหยัดที่ขึ้นทะเบียน อย. ไทย พร้อมอาหารเกาหลีสไตล์สตรีทฟู้ดหน้าร้าน และคูปองออนไลน์จาก www.goeunshop.com ที่มอบสิทธิพิเศษเมื่อมาเยือนร้าน</span>
         </p>
@@ -1444,7 +1526,7 @@
           <div class="ig-feature">
             <div class="ig-num" style="color:#e5328d;">01</div>
             <div>
-              <div class="ig-title"><span data-lang="ko">창고형 아웃렛 · 온가족 콘셉트</span><span data-lang="en">Warehouse Outlet for the Whole Family</span><span data-lang="th">เอาต์เล็ตคลังสินค้าสำหรับทั้งครอบครัว</span></div>
+              <div class="ig-title"><span data-lang="ko">창고형 오프라인 아웃렛 · 온가족 콘셉트</span><span data-lang="en">Warehouse Offline Outlet for the Whole Family</span><span data-lang="th">เอาต์เล็ตออฟไลน์แบบคลังสินค้าสำหรับทั้งครอบครัว</span></div>
               <div class="ig-desc"><span data-lang="ko">싸고 많이 파는 창고형 전략으로 방콕 근교 330~400㎡ 규모로 시작하고, 수입량과 재고 회전율에 따라 단계적으로 확장합니다.</span><span data-lang="en">Starting at 330–400㎡ in greater Bangkok, expanding step by step with import volume and stock turnover.</span><span data-lang="th">เริ่มต้น 330–400 ตร.ม. ชานกรุงเทพฯ และขยายเป็นขั้นตอนตามปริมาณนำเข้าและการหมุนเวียนสต๊อก</span></div>
             </div>
           </div>
@@ -1458,7 +1540,7 @@
           <div class="ig-feature">
             <div class="ig-num" style="color:#e5328d;">03</div>
             <div>
-              <div class="ig-title"><span data-lang="ko">온라인 쿠폰 · 리젠트 그룹 연계</span><span data-lang="en">Online Coupons &amp; Group Synergy</span><span data-lang="th">คูปองออนไลน์ · ประสานเครือ Regent</span></div>
+              <div class="ig-title"><span data-lang="ko">온라인 쿠폰 · 오프라인 매장 연계</span><span data-lang="en">Online Coupons &amp; Group Synergy</span><span data-lang="th">คูปองออนไลน์ · ประสานเครือ Regent</span></div>
               <div class="ig-desc"><span data-lang="ko">goeunshop.com 쿠폰으로 매장 방문 혜택을 주고, 리젠트·iamregent와 고객 데이터를 연결해 리젠트의 미래 핵심 고객을 키웁니다.</span><span data-lang="en">Coupons from goeunshop.com bring shoppers in store, while customer data links with Regent and iamregent to grow Regent's future core customers.</span><span data-lang="th">คูปองจาก goeunshop.com ดึงดูดลูกค้าสู่ร้าน และเชื่อมข้อมูลลูกค้ากับ Regent และ iamregent เพื่อสร้างลูกค้าหลักในอนาคตของรีเจ้นท์</span></div>
             </div>
           </div>
@@ -2203,6 +2285,22 @@ function jumpAbout(tabKey, tabIndex) {
 }
 
 let activeModalId = null;
+function toggleShopMenu(ev) {
+  if (ev) { ev.stopPropagation(); }
+  const host = ev ? ev.target.closest('.nav-shop') : null;
+  if (!host) return;
+  const wasOpen = host.classList.contains('open');
+  document.querySelectorAll('.nav-shop.open').forEach(e => e.classList.remove('open'));
+  if (!wasOpen) host.classList.add('open');
+}
+function closeShopMenu() {
+  document.querySelectorAll('.nav-shop.open').forEach(e => e.classList.remove('open'));
+}
+document.addEventListener('click', function (e) {
+  if (!e.target.closest('.nav-shop')) closeShopMenu();
+});
+window.addEventListener('scroll', closeShopMenu, { passive: true });
+
 const BRAND_SITES = {
   iamregent: {
     logo: '<img src="iamregent-h-trim.png?v=1" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
