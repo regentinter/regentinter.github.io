@@ -1,0 +1,1897 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<!-- iamregent shop · build 2026-12-15 · public customer storefront -->
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="theme-color" content="#3B6DFC">
+<meta name="description" content="iamregent · Korean lifestyle picks delivered across Thailand. K-Beauty, K-Fashion, K-POP, K-Food — shipped from our own Bangkok office. Free delivery over ฿499.">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="iamregent">
+<meta name="application-name" content="iamregent">
+<meta name="format-detection" content="telephone=no">
+<link rel="canonical" href="https://www.regentinter.com/iamregent/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="iamregent">
+<meta property="og:title" content="iamregent — Korean lifestyle picks, delivered across Thailand">
+<meta property="og:description" content="K-Beauty · K-Fashion · K-POP · K-Food. Shipped from our Bangkok office. Free delivery over ฿499, pay after you check your item.">
+<meta property="og:url" content="https://www.regentinter.com/iamregent/">
+<meta property="og:image" content="https://www.regentinter.com/iamregent/img/og-image.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" href="favicon.ico">
+<title>iamregent — K-Beauty · K-Fashion · K-POP · K-Food</title>
+<style>
+:root{
+  --bg:#f5f7fc; --surface:#ffffff; --surface-2:#eef2fa;
+  --text:#0f172a; --muted:#5b6578; --border:rgba(15,23,42,.09);
+  --blue:#3B6DFC; --blue-dark:#1e45c4; --blue-soft:rgba(59,109,252,.10);
+  --yellow:#FDC121; --yellow-soft:rgba(253,193,33,.18);
+  --green:#0e9f6e; --green-soft:rgba(14,159,110,.12);
+  --ink:#0b1a33; --line:rgba(15,23,42,.14);
+  --shadow:0 18px 40px -22px rgba(11,26,51,.45);
+  --serif:"Barlow",Pretendard,-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+@media (prefers-color-scheme: dark){
+  :root{
+    --bg:#0b1120; --surface:#131a29; --surface-2:#1b2438;
+    --text:#f1f5f9; --muted:#9aa8bf; --border:rgba(255,255,255,.10);
+    --blue:#7aa2ff; --blue-dark:#2f57d6; --blue-soft:rgba(122,162,255,.14);
+    --yellow:#FDC121; --yellow-soft:rgba(253,193,33,.16);
+    --green:#34d399; --green-soft:rgba(52,211,153,.15);
+    --ink:#e8eefc; --line:rgba(255,255,255,.18);
+    --shadow:0 18px 40px -22px rgba(0,0,0,.8);
+  }
+}
+*,*::before,*::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+html,body{max-width:100%}
+body{
+  margin:0; background:var(--bg); color:var(--text);
+  font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Sarabun","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
+  font-size:15px; line-height:1.5;
+  padding-bottom:calc(92px + env(safe-area-inset-bottom));
+  overflow-wrap:break-word;
+  -webkit-font-smoothing:antialiased;
+}
+body.lock{overflow:hidden}
+img{max-width:100%;display:block}
+button{font-family:inherit}
+a{color:inherit}
+.sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
+
+/* ---------- header ---------- */
+.topbar{
+  background:#fff; position:sticky; top:0; z-index:30;
+  border-bottom:2px solid var(--yellow);
+}
+@media (prefers-color-scheme: dark){ .topbar{background:#0f1728} }
+.top-row{
+  max-width:1080px; margin:0 auto; padding:8px 14px;
+  display:flex; align-items:center; gap:10px; min-width:0;
+}
+.brand{display:flex;align-items:center;text-decoration:none;min-width:0}
+.brand img{height:29px;width:auto;max-width:56vw}
+.top-right{margin-left:auto;display:flex;align-items:center;gap:7px;min-width:0}
+.hq-link{
+  display:inline-flex;align-items:center;gap:3px;text-decoration:none;
+  border:1px solid var(--border);border-radius:999px;padding:4px 9px;
+  font-size:10.5px;font-weight:800;color:var(--muted);white-space:nowrap;
+}
+.hq-link:hover{color:var(--blue);border-color:var(--blue)}
+.lang-switch{display:inline-flex;border:1px solid var(--blue);border-radius:9px;overflow:hidden;background:#fff;flex:0 0 auto}
+@media (prefers-color-scheme: dark){ .lang-switch{background:#131a29} }
+.lang-btn{
+  border:0;background:transparent;color:var(--blue);
+  padding:6px 9px;font-size:11.5px;font-weight:900;letter-spacing:.03em;
+  cursor:pointer;line-height:1;
+}
+.lang-btn+.lang-btn{border-left:1px solid rgba(59,109,252,.35)}
+.lang-btn.active{background:var(--blue);color:#fff}
+@media (max-width:560px){ .hq-link span{display:none} .hq-link{padding:5px 8px} }
+
+/* ---------- hero ---------- */
+.hero{
+  background:linear-gradient(135deg,#3B6DFC 0%,#2447c8 100%);
+  color:#fff; padding:20px 16px 22px;
+}
+.hero-inner{max-width:1080px;margin:0 auto}
+.hero-badge{
+  display:inline-block;background:var(--yellow);color:#0f172a;
+  font-size:10.5px;font-weight:900;letter-spacing:.02em;
+  padding:4px 11px;border-radius:999px;margin-bottom:9px;
+}
+.hero h1{font-size:clamp(20px,4.6vw,30px);font-weight:900;line-height:1.28;margin:0;letter-spacing:-.01em}
+.hero p.lead{font-size:13px;color:rgba(255,255,255,.9);margin:8px 0 0;max-width:760px}
+.trust-chips{display:flex;flex-wrap:wrap;gap:5px;margin-top:12px}
+.trust-chips span{
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.3);
+  font-size:10.5px;font-weight:800;padding:3px 9px;border-radius:999px;white-space:nowrap;
+}
+.route{display:flex;align-items:center;gap:4px;margin-top:15px;min-width:0}
+.route-node{display:flex;align-items:center;gap:5px;min-width:0}
+.route-dot{
+  width:22px;height:22px;border-radius:50%;flex:0 0 auto;
+  background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.45);
+  display:flex;align-items:center;justify-content:center;
+}
+.route-dot svg{width:12px;height:12px;display:block}
+.route-lbl{font-size:10px;font-weight:800;color:rgba(255,255,255,.92);white-space:nowrap}
+.route-link{flex:1 1 20px;min-width:14px;position:relative;height:12px}
+.route-link::before{content:"";position:absolute;left:0;right:0;top:50%;border-top:1.5px dashed rgba(255,255,255,.5)}
+.route-link em{
+  position:absolute;left:50%;top:-1px;transform:translateX(-50%);
+  font-style:normal;font-size:8.5px;font-weight:800;color:#fde68a;background:#2b52d8;padding:0 3px;white-space:nowrap;
+}
+.install-row{margin-top:14px;display:flex;align-items:center;gap:9px;flex-wrap:wrap}
+.install-row[hidden]{display:none}
+.install-btn{
+  border:0;background:var(--yellow);color:#0f172a;font-size:12.5px;font-weight:900;
+  padding:9px 14px;border-radius:11px;cursor:pointer;display:inline-flex;align-items:center;gap:6px;line-height:1.2;
+}
+.install-note{font-size:11px;font-weight:700;color:rgba(255,255,255,.85)}
+
+/* ---------- layout ---------- */
+.wrap{max-width:1080px;margin:0 auto;padding:16px 16px 8px;min-width:0}
+.sell-lead{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:9px}
+.sell-lead h2{font-size:14px;font-weight:900;margin:0;letter-spacing:-.01em}
+.sell-lead span{font-size:10.5px;font-weight:700;color:var(--muted);white-space:nowrap}
+.sell-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:9px;margin-bottom:16px}
+.area-card{
+  text-align:left;border:1px solid var(--border);background:var(--surface);
+  border-radius:15px;padding:13px 13px 14px;cursor:pointer;min-width:0;
+  display:flex;flex-direction:column;gap:4px;color:inherit;
+  transition:transform .12s ease,box-shadow .12s ease,border-color .12s ease;
+}
+.area-card:active{transform:translateY(1px)}
+.area-card.on{border-color:var(--blue);box-shadow:0 8px 20px -12px rgba(59,109,252,.6)}
+.area-no{font-size:11.5px;font-weight:900;letter-spacing:.12em;color:var(--blue);opacity:.9}
+.area-t{font-size:13.5px;font-weight:900;line-height:1.3}
+.area-d{font-size:11px;line-height:1.5;color:var(--muted)}
+.area-tag{margin-top:auto;padding-top:7px;font-size:10px;font-weight:800;color:var(--blue)}
+.area-card.on .area-tag{color:var(--green)}
+@media (max-width:620px){
+  .sell-grid{grid-template-columns:1fr;gap:7px}
+  .area-card{flex-direction:row;align-items:center;gap:10px;padding:11px 13px}
+  .area-card .area-d{display:none}
+  .area-no{flex:0 0 auto;font-size:11px}
+  .area-t{flex:1 1 auto;font-size:12.5px}
+  .area-tag{margin:0;padding:0;flex:0 0 auto}
+}
+
+/* ---------- shop tabs ---------- */
+.shop-tabs{display:flex;gap:7px;margin-bottom:13px}
+.shop-tab{
+  flex:1 1 0;min-width:0;border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  border-radius:12px;padding:10px 8px;font-size:12.5px;font-weight:900;cursor:pointer;line-height:1.25;
+}
+.shop-tab.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+
+/* ---------- catalog ---------- */
+.ship-banner{
+  background:var(--surface);border:1px solid var(--border);border-radius:14px;
+  padding:11px 14px;margin-bottom:12px;font-size:12.5px;
+  display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;
+}
+.ship-banner b{color:var(--text)}
+.badge-g{background:var(--green-soft);color:var(--green);padding:2px 8px;border-radius:999px;font-size:11px;font-weight:800;white-space:nowrap}
+.cats{display:flex;gap:7px;overflow-x:auto;margin-bottom:12px;padding-bottom:3px;scrollbar-width:none}
+.cats::-webkit-scrollbar{display:none}
+.cat{
+  border:1px solid var(--border);background:var(--surface);color:var(--muted);
+  border-radius:999px;padding:8px 13px;font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+}
+.cat.active{background:var(--blue);color:#fff;border-color:var(--blue)}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:12px}
+@media (max-width:460px){ .grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} }
+.p-card{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;overflow:hidden;
+  display:flex;flex-direction:column;min-width:0;
+  transition:box-shadow .15s ease,transform .15s ease;
+}
+.p-card:hover{box-shadow:var(--shadow)}
+.p-open{
+  display:block;width:100%;border:0;background:transparent;padding:0;text-align:left;
+  cursor:pointer;color:inherit;flex:1 1 auto;min-width:0;
+}
+.p-img{position:relative;display:block;aspect-ratio:1/1;background:#fff;overflow:hidden}
+@media (max-width:460px){ .p-img{aspect-ratio:1/1} }
+.p-img img{width:100%;height:100%;object-fit:cover}
+.p-tag{
+  position:absolute;top:8px;left:8px;background:var(--yellow);color:#0f172a;
+  font-size:9.5px;font-weight:900;padding:3px 8px;border-radius:999px;letter-spacing:.01em;
+}
+.p-tag.soon{background:rgba(15,23,42,.72);color:#fff}
+.p-body{padding:10px 12px 4px;display:flex;flex-direction:column;gap:3px}
+.p-name{font-size:13px;font-weight:800;line-height:1.35}
+.p-sub{font-size:10.5px;color:var(--muted);line-height:1.45}
+.p-foot{padding:6px 12px 11px;display:flex;align-items:center;justify-content:space-between;gap:6px}
+.price{font-size:16px;font-weight:900;color:var(--blue);white-space:nowrap}
+.add-btn{
+  border:0;background:var(--blue);color:#fff;font-size:11.5px;font-weight:900;
+  padding:7px 11px;border-radius:9px;cursor:pointer;white-space:nowrap;
+}
+.add-btn.ghost{background:var(--blue-soft);color:var(--blue)}
+.add-btn:active{transform:translateY(1px)}
+
+/* ---------- shipping ticket ---------- */
+.ticket{
+  margin-top:18px;background:var(--surface);border:1px solid var(--border);
+  border-radius:18px;padding:15px 15px 14px;min-width:0;
+}
+.ticket-head{display:flex;align-items:flex-start;justify-content:space-between;gap:8px}
+.ticket-title{font-size:14px;font-weight:900}
+.ticket-sub{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.5}
+.tk-row{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.tk-field{display:flex;flex-direction:column;gap:4px;min-width:0;flex:1 1 130px}
+.tk-field label{font-size:10px;font-weight:800;letter-spacing:.05em;color:var(--muted);text-transform:uppercase}
+.tk-field input,.tk-field select{
+  background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:9px 11px;font-size:13px;min-width:0;width:100%;font-family:inherit;
+}
+.tk-btn{
+  border:0;background:var(--ink);color:var(--surface);font-size:12.5px;font-weight:900;
+  padding:11px 16px;border-radius:11px;cursor:pointer;align-self:flex-end;white-space:nowrap;
+}
+.tk-perf{border:0;border-top:1.5px dashed var(--line);margin:14px 0 0}
+.tk-steps{margin-top:12px;display:grid}
+.tk-step{display:grid;grid-template-columns:22px 1fr auto;gap:9px;align-items:start;padding:8px 0}
+.tk-step+.tk-step{border-top:1px dashed var(--line)}
+.tk-dot{
+  width:20px;height:20px;border-radius:50%;font-size:10px;font-weight:900;
+  display:flex;align-items:center;justify-content:center;background:var(--surface-2);color:var(--muted);
+}
+.tk-step.now .tk-dot{background:var(--blue);color:#fff}
+.tk-t{font-size:12.5px;font-weight:800;line-height:1.35}
+.tk-d{font-size:10.5px;color:var(--muted);line-height:1.45;margin-top:2px}
+.tk-date{font-size:11px;font-weight:900;color:var(--blue);white-space:nowrap;padding-top:2px}
+.tk-note{font-size:10px;color:var(--muted);line-height:1.55;margin-top:10px}
+
+/* ---------- trust ---------- */
+.trust{
+  background:var(--surface);border:1px solid var(--border);border-radius:16px;
+  padding:14px;margin-top:14px;display:grid;gap:11px;
+}
+.trust-item{display:flex;gap:10px;align-items:flex-start}
+.trust-ico{font-size:18px;line-height:1.15;flex:0 0 auto}
+.trust-t{font-size:12.5px;font-weight:900}
+.trust-d{font-size:11.5px;color:var(--muted);margin-top:2px;line-height:1.5}
+
+/* ---------- request section ---------- */
+.req-badge{
+  background:var(--yellow-soft);border:1px solid rgba(253,193,33,.55);color:#7c5b00;
+  border-radius:12px;padding:10px 12px;font-size:12px;font-weight:800;line-height:1.55;margin-bottom:12px;
+}
+@media (prefers-color-scheme: dark){ .req-badge{color:#fde68a} }
+.req-card{background:var(--surface);border:1px solid var(--border);border-radius:16px;padding:14px;margin-bottom:12px;min-width:0}
+.req-title{font-size:14.5px;font-weight:900;margin-bottom:4px}
+.req-sub{font-size:12px;color:var(--muted);line-height:1.55;margin-bottom:10px}
+.flow{display:grid;margin-bottom:2px}
+.flow-step{display:grid;grid-template-columns:26px 1fr;gap:10px;padding:10px 0;align-items:start}
+.flow-step+.flow-step{border-top:1px dashed var(--line)}
+.flow-no{
+  width:24px;height:24px;border-radius:8px;background:var(--blue-soft);color:var(--blue);
+  font-size:11px;font-weight:900;display:flex;align-items:center;justify-content:center;
+}
+.flow-t{font-size:12.5px;font-weight:900}
+.flow-d{font-size:11px;color:var(--muted);line-height:1.5;margin-top:2px}
+.policy{
+  background:var(--surface-2);border:1px solid var(--border);border-left:3px solid var(--yellow);
+  border-radius:10px;padding:10px 12px;margin-top:10px;font-size:11.5px;line-height:1.55;color:var(--muted);
+}
+.policy b{color:var(--text)}
+.form{display:grid;gap:8px}
+.form label.fl{font-size:11px;font-weight:800;color:var(--muted);letter-spacing:.02em}
+.form input,.form select,.form textarea{
+  width:100%;background:var(--surface-2);color:var(--text);border:1px solid var(--border);
+  border-radius:10px;padding:11px 12px;font-size:13.5px;font-family:inherit;min-width:0;
+}
+.form textarea{resize:vertical;min-height:70px}
+.row2{display:flex;gap:8px;flex-wrap:wrap}
+.row2>*{flex:1 1 130px;min-width:0}
+.req-submit{
+  border:0;background:var(--blue);color:#fff;font-weight:900;font-size:14px;
+  padding:13px;border-radius:12px;cursor:pointer;margin-top:2px;
+}
+.req-submit:active{transform:translateY(1px)}
+.req-note{font-size:10.5px;color:var(--muted);line-height:1.55}
+.err{font-size:11.5px;font-weight:800;color:#dc2626;display:none}
+.err.on{display:block}
+.result{display:none}
+.result.on{display:block}
+.order-no{
+  font-size:20px;font-weight:900;letter-spacing:.02em;color:var(--blue);
+  background:var(--blue-soft);border-radius:12px;text-align:center;padding:12px;margin:4px 0 10px;
+}
+.order-no small{display:block;font-size:10.5px;font-weight:800;color:var(--muted);letter-spacing:0;margin-bottom:3px}
+.sum-box{
+  background:var(--surface-2);border:1px solid var(--border);border-radius:12px;
+  padding:11px 12px;font-size:12px;line-height:1.7;white-space:pre-wrap;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;color:var(--text);
+  max-height:230px;overflow:auto;
+}
+.act-row{display:grid;gap:7px;margin-top:10px}
+@media (min-width:520px){ .act-row.two{grid-template-columns:1fr 1fr} }
+.btn-primary{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  border:0;background:var(--yellow);color:#0f172a;font-weight:900;font-size:14px;
+  padding:13px;border-radius:12px;cursor:pointer;
+}
+.btn-secondary{
+  display:block;width:100%;text-align:center;text-decoration:none;
+  border:1px solid var(--blue);background:transparent;color:var(--blue);font-weight:900;font-size:13px;
+  padding:12px;border-radius:12px;cursor:pointer;
+}
+.btn-plain{
+  border:0;background:transparent;color:var(--muted);font-size:12px;font-weight:800;
+  padding:8px;cursor:pointer;text-decoration:underline;width:100%;
+}
+
+/* ---------- footer ---------- */
+.foot{text-align:center;font-size:11px;color:var(--muted);margin:18px 0 8px;line-height:1.75}
+.foot b{color:var(--text)}
+.foot .notice{
+  margin-top:12px;text-align:left;background:var(--surface);border:1px solid var(--border);
+  border-radius:12px;padding:12px;font-size:10.5px;line-height:1.7;
+}
+.foot .notice strong{display:block;font-size:10.5px;color:var(--text);margin-bottom:4px}
+.foot-brand{margin-top:14px;display:flex;flex-wrap:wrap;gap:8px;justify-content:center}
+.foot-brand-btn{
+  display:inline-flex;align-items:center;gap:6px;border:1px solid rgba(59,109,252,.3);
+  background:var(--blue-soft);color:var(--blue);border-radius:999px;padding:10px 16px;
+  font-size:12.5px;font-weight:900;line-height:1.3;cursor:pointer;
+}
+.foot-hq{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--border);
+  border-radius:999px;padding:9px 15px;font-size:12px;font-weight:800;
+  color:var(--muted);text-decoration:none;
+}
+
+/* ---------- cart bar ---------- */
+.cart-bar{
+  position:fixed;left:0;right:0;bottom:0;z-index:40;
+  background:var(--surface);border-top:1px solid var(--border);
+  padding:10px 14px calc(10px + env(safe-area-inset-bottom));
+  box-shadow:0 -8px 24px -18px rgba(11,26,51,.6);
+  display:flex;align-items:center;gap:10px;
+}
+.cart-bar-inner{max-width:1080px;margin:0 auto;width:100%;display:flex;align-items:center;gap:10px}
+.cart-info{min-width:0;flex:1 1 auto;text-align:left;background:transparent;border:0;padding:0;color:inherit;cursor:pointer}
+.cart-count{font-size:11.5px;font-weight:800;color:var(--muted)}
+.cart-total{font-size:17px;font-weight:900;color:var(--blue);line-height:1.2}
+.checkout-btn{
+  border:0;background:var(--yellow);color:#0f172a;font-weight:900;font-size:13.5px;
+  padding:12px 18px;border-radius:12px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+}
+.checkout-btn[disabled]{opacity:.45;cursor:default}
+.cart-chip{
+  background:var(--blue);color:#fff;border-radius:999px;font-size:10.5px;font-weight:900;
+  padding:1px 6px;margin-left:5px;
+}
+
+/* ---------- overlays ---------- */
+.overlay{
+  position:fixed;inset:0;z-index:60;background:rgba(8,16,33,.55);
+  display:none;align-items:flex-end;justify-content:center;
+}
+.overlay.open{display:flex}
+.sheet{
+  background:var(--surface);color:var(--text);width:100%;max-width:560px;
+  border-radius:20px 20px 0 0;max-height:92vh;overflow-y:auto;
+  padding:16px 16px calc(18px + env(safe-area-inset-bottom));
+  box-shadow:var(--shadow);-webkit-overflow-scrolling:touch;
+}
+@media (min-width:640px){
+  .overlay{align-items:center;padding:24px}
+  .sheet{border-radius:20px;max-height:88vh}
+}
+.sheet-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:10px;position:sticky;top:0;background:var(--surface);padding-top:2px;padding-bottom:8px;z-index:2}
+.sheet-head strong{font-size:16px;font-weight:900;line-height:1.3}
+.x-btn{
+  border:1px solid var(--border);background:var(--surface-2);color:var(--text);
+  width:32px;height:32px;border-radius:50%;font-size:15px;line-height:1;cursor:pointer;flex:0 0 auto;
+}
+.overlay.drawer{align-items:stretch;justify-content:flex-end;padding:0}
+.drawer-panel{
+  background:var(--surface);width:min(430px,100%);height:100%;
+  display:flex;flex-direction:column;box-shadow:var(--shadow);
+}
+@media (max-width:520px){ .overlay.drawer{align-items:flex-end} .drawer-panel{height:auto;max-height:92vh;border-radius:20px 20px 0 0} }
+.drawer-head{display:flex;align-items:center;justify-content:space-between;gap:10px;padding:14px 14px 10px;border-bottom:1px solid var(--border)}
+.drawer-head strong{font-size:15px;font-weight:900}
+.drawer-body{flex:1 1 auto;overflow-y:auto;padding:12px 14px}
+.drawer-foot{border-top:1px solid var(--border);padding:12px 14px calc(12px + env(safe-area-inset-bottom))}
+.ci-row{display:grid;grid-template-columns:64px 1fr auto;gap:10px;align-items:center;padding:10px 0}
+.ci-row+.ci-row{border-top:1px dashed var(--line)}
+.ci-img{width:64px;height:64px;border-radius:10px;object-fit:cover;background:#fff;border:1px solid var(--border)}
+.ci-name{font-size:12.5px;font-weight:800;line-height:1.35}
+.ci-price{font-size:11.5px;color:var(--muted);margin-top:2px}
+.ci-right{text-align:right}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--border);border-radius:9px;overflow:hidden;background:var(--surface-2)}
+.qty button{border:0;background:transparent;color:var(--text);width:28px;height:28px;font-size:15px;font-weight:900;cursor:pointer;line-height:1}
+.qty span{min-width:26px;text-align:center;font-size:12.5px;font-weight:900}
+.ci-del{border:0;background:transparent;color:var(--muted);font-size:10.5px;font-weight:800;text-decoration:underline;cursor:pointer;padding:4px 0;margin-top:4px}
+.empty-box{text-align:center;padding:26px 10px;color:var(--muted);font-size:12.5px;line-height:1.6}
+.empty-box .big{font-size:30px;display:block;margin-bottom:8px}
+.sum-line{display:flex;justify-content:space-between;gap:10px;font-size:12.5px;padding:3px 0;color:var(--muted)}
+.sum-line b{color:var(--text);font-weight:900}
+.sum-line.total{font-size:15px;padding-top:8px;margin-top:6px;border-top:1px solid var(--border);color:var(--text)}
+.sum-line.total b{color:var(--blue);font-size:17px}
+.free-hint{font-size:11px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:9px;padding:7px 10px;margin-bottom:8px}
+
+/* ---------- product detail ---------- */
+.pd-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:#fff}
+.pd-name{font-size:18px;font-weight:900;line-height:1.3;margin:12px 0 4px}
+.pd-sub{font-size:12px;color:var(--muted)}
+.pd-price{font-size:24px;font-weight:900;color:var(--blue);margin-top:10px}
+.pd-desc{font-size:13px;line-height:1.7;color:var(--text);margin-top:10px}
+.pd-points{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
+.pd-points li{font-size:12px;line-height:1.55;padding-left:14px;position:relative;color:var(--text)}
+.pd-points li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+.info-box{background:var(--surface-2);border:1px solid var(--border);border-radius:12px;padding:11px 12px;margin-top:12px}
+.info-box b{display:block;font-size:11px;color:var(--blue);margin-bottom:3px;letter-spacing:.02em}
+.info-box p{font-size:11.5px;color:var(--text);line-height:1.55;margin:0 0 7px}
+.info-box p:last-child{margin-bottom:0}
+.soon-box{background:var(--yellow-soft);border:1px solid rgba(253,193,33,.6);border-radius:12px;padding:11px 12px;margin-top:12px;font-size:12px;line-height:1.6;color:#7c5b00}
+@media (prefers-color-scheme: dark){ .soon-box{color:#fde68a} }
+.pd-buy{display:grid;gap:8px;margin-top:14px;grid-template-columns:1fr}
+@media (min-width:480px){ .pd-buy{grid-template-columns:1fr 1fr} }
+.qty-row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:14px}
+.qty-row .lbl{font-size:12px;font-weight:900;color:var(--muted)}
+.qty.big button{width:38px;height:38px;font-size:17px}
+.qty.big span{min-width:36px;font-size:14px}
+
+/* ---------- checkout ---------- */
+.pay-opt{display:block;border:1px solid var(--border);background:var(--surface-2);border-radius:12px;padding:11px 12px;margin-bottom:8px;cursor:pointer}
+.pay-opt input{margin-right:7px}
+.pay-opt .pt{font-size:13px;font-weight:900}
+.pay-opt .pd{font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px;padding-left:22px}
+.pay-opt.sel{border-color:var(--blue);background:var(--blue-soft)}
+.consent{display:flex;gap:8px;align-items:flex-start;font-size:11.5px;line-height:1.55;color:var(--muted);margin:4px 0 2px}
+.consent input{margin-top:2px;flex:0 0 auto}
+.co-summary{border:1px solid var(--border);border-radius:12px;padding:10px 12px;margin-bottom:12px;background:var(--surface-2)}
+.co-summary .row{display:flex;justify-content:space-between;gap:8px;font-size:12px;padding:2px 0;color:var(--muted)}
+.co-summary .row b{color:var(--text)}
+.co-summary .row.total{border-top:1px dashed var(--line);margin-top:5px;padding-top:6px;font-size:13.5px}
+.co-summary .row.total b{color:var(--blue);font-size:15px}
+
+/* ---------- brand sheet ---------- */
+.brand-hero{background:linear-gradient(150deg,#0b1a33 0%,#1b3a72 100%);color:#fff;border-radius:16px;padding:17px;margin-bottom:12px}
+.brand-hero .kicker{font-size:10px;font-weight:900;letter-spacing:.14em;color:var(--yellow)}
+.brand-hero h3{font-size:17px;font-weight:900;line-height:1.3;margin:6px 0 0}
+.brand-hero p{font-size:12px;color:rgba(255,255,255,.84);margin:8px 0 0;line-height:1.6}
+.brand-hero .pending{display:inline-block;margin-top:11px;background:rgba(253,193,33,.16);border:1px solid rgba(253,193,33,.5);color:#fde68a;font-size:10.5px;font-weight:800;padding:5px 10px;border-radius:999px;line-height:1.4}
+.benefit{display:grid;gap:8px;margin-bottom:12px}
+.benefit-item{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:11px 12px;display:grid;grid-template-columns:24px 1fr;gap:9px}
+.benefit-no{font-size:10px;font-weight:900;color:var(--blue);padding-top:2px}
+.benefit-t{font-size:12.5px;font-weight:900}
+.benefit-d{font-size:11px;color:var(--muted);line-height:1.5;margin-top:3px}
+.mail-line{display:flex;align-items:center;gap:8px;justify-content:center;font-size:13px;font-weight:900;color:var(--blue);margin:6px 0 10px;word-break:break-all}
+
+/* ---------- install ---------- */
+.step-block{background:var(--surface-2);border:1px solid var(--border);border-radius:13px;padding:12px 14px;margin-bottom:10px}
+.step-block h3{font-size:12.5px;font-weight:900;color:var(--blue);margin:0 0 6px}
+.step-block ol{list-style:none;padding:0;margin:0;display:grid;gap:5px}
+.step-block li{font-size:12.5px;line-height:1.5}
+.sheet-inapp{background:var(--yellow-soft);border:1px solid rgba(253,193,33,.45);border-radius:11px;padding:10px 12px;font-size:12px;font-weight:700;line-height:1.5;margin-bottom:10px}
+.sheet-inapp[hidden]{display:none}
+
+/* ---------- toast ---------- */
+.toast{
+  position:fixed;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translate(-50%,14px);
+  background:rgba(11,26,51,.94);color:#fff;font-size:12.5px;font-weight:800;
+  padding:10px 16px;border-radius:999px;z-index:90;opacity:0;pointer-events:none;
+  transition:opacity .18s ease,transform .18s ease;max-width:88vw;text-align:center;
+}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="top-row">
+    <a class="brand" href="./" aria-label="iamregent"><img src="img/iamregent-logo.webp" alt="iamregent" width="760" height="253"></a>
+    <div class="top-right">
+      <a class="hq-link" href="../" data-i18n="hq.link" aria-label="regentinter.com">&#8598; <span>regentinter.com</span></a>
+      <div class="lang-switch" role="group" aria-label="Language">
+        <button class="lang-btn" data-lang="th" onclick="setLang('th', true)">TH</button>
+        <button class="lang-btn" data-lang="en" onclick="setLang('en', true)">EN</button>
+        <button class="lang-btn" data-lang="ko" onclick="setLang('ko', true)">KR</button>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="hero-inner">
+    <div class="hero-badge" data-i18n="hero.badge">한국 정품 · 방콕에서 바로 발송</div>
+    <h1 data-i18n="hero.title">태국에서 만나는 한국 생활용품 셀렉트숍</h1>
+    <p class="lead" data-i18n="hero.sub">리젠트 방콕 법인이 직접 운영합니다 · ฿499 이상 무료배송 (기본 ฿35) · 도착 확인 후 PromptPay 또는 착불 결제</p>
+    <div class="trust-chips">
+      <span data-i18n="chip.1">🇹🇭 방콕 현지 법인</span>
+      <span data-i18n="chip.2">✅ 한국 정품</span>
+      <span data-i18n="chip.3">💳 도착 후 결제</span>
+      <span data-i18n="chip.4">📦 태국 내 1~2일 배송</span>
+    </div>
+    <div class="route" aria-hidden="true">
+      <div class="route-node">
+        <span class="route-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 9l9-6 9 6v11a1 1 0 0 1-1 1H4a1 1 0 0 1-1-1z"/></svg></span>
+        <span class="route-lbl" data-i18n="route.kr">한국 사입</span>
+      </div>
+      <div class="route-link"><em data-i18n="route.leg1">합포장 5일</em></div>
+      <div class="route-node">
+        <span class="route-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M2 12h20M12 2v20M4.9 4.9l14.2 14.2M19.1 4.9L4.9 19.1"/></svg></span>
+        <span class="route-lbl" data-i18n="route.th">방콕 법인</span>
+      </div>
+      <div class="route-link"><em data-i18n="route.leg2">태국내 1~2일</em></div>
+      <div class="route-node">
+        <span class="route-dot"><svg viewBox="0 0 24 24" fill="none" stroke="#fff" stroke-width="2.2"><path d="M3 11l18-8-8 18-2-8z"/></svg></span>
+        <span class="route-lbl" data-i18n="route.door">고객 문앞</span>
+      </div>
+    </div>
+    <div class="install-row" id="installRow">
+      <button type="button" class="install-btn" data-i18n="install.btn" onclick="startInstall()">📲 앱으로 설치하기</button>
+      <span class="install-note" data-i18n="install.note">홈 화면에 추가하면 앱처럼 열립니다</span>
+    </div>
+  </div>
+</section>
+
+<main class="wrap">
+  <div class="sell-lead">
+    <h2 data-i18n="sell.title">쇼핑 방법 2가지</h2>
+    <span data-i18n="sell.sub">일반 판매 · 요청·공동구매</span>
+  </div>
+  <div class="sell-grid" id="sellGrid"></div>
+
+  <div class="shop-tabs">
+    <button class="shop-tab active" id="tabCatalog" onclick="setTab('catalog')" data-i18n="tab.catalog">🛍️ 일반 판매</button>
+    <button class="shop-tab" id="tabRequest" onclick="setTab('request')" data-i18n="tab.request">🙋 요청·공동구매</button>
+  </div>
+
+  <section id="shopCatalog">
+    <div class="ship-banner">
+      <span id="shipMsg"></span>
+      <span class="badge-g" data-i18n="ship.badge">태국 내 1~2일</span>
+    </div>
+    <div class="cats" id="cats" role="tablist"></div>
+    <div class="grid" id="grid"></div>
+
+    <div class="ticket">
+      <div class="ticket-head">
+        <div>
+          <div class="ticket-title" data-i18n="tk.title">🚚 배송 일정 미리보기</div>
+          <div class="ticket-sub" data-i18n="tk.sub">주문일과 운송 방식을 넣으면 한국 출고부터 태국 도착·결제·국내 배송까지 날짜로 보여드립니다.</div>
+        </div>
+        <span class="badge-g" data-i18n="tk.badge">주간 배송표</span>
+      </div>
+      <div class="tk-row">
+        <div class="tk-field">
+          <label for="shipDate" data-i18n="tk.dateLbl">주문일</label>
+          <input id="shipDate" type="date">
+        </div>
+        <div class="tk-field">
+          <label for="shipMode" data-i18n="tk.modeLbl">운송 방식</label>
+          <select id="shipMode">
+            <option value="consol" data-i18n="tk.modeConsol">합포장 국제배송 (약 5일)</option>
+            <option value="air" data-i18n="tk.modeAir">항공 직송 (약 3일)</option>
+          </select>
+        </div>
+        <button class="tk-btn" type="button" onclick="calcShip()" data-i18n="tk.btn">조회</button>
+      </div>
+      <hr class="tk-perf">
+      <div class="tk-steps" id="tkSteps"></div>
+      <div class="tk-note" data-i18n="tk.note">* 배송 기간은 상황에 따라 달라질 수 있습니다. 합포장은 주 1회 출고되며, 태국 내 배송은 Flash / J&T 1~2일입니다.</div>
+    </div>
+
+    <div class="trust" id="trustBox"></div>
+  </section>
+
+  <section id="shopRequest" hidden>
+    <div class="req-badge" data-i18n="req.badge">선결제 없이 요청 · 방콕 도착 확인 후 결제 (PromptPay / Flash·J&T 착불)</div>
+
+    <div class="req-card">
+      <div class="req-title" data-i18n="req.flowTitle">요청 → 도착 → 결제 → 배송</div>
+      <div class="flow" id="reqFlow"></div>
+      <div class="policy" data-i18n-html="req.policy"></div>
+    </div>
+
+    <div class="req-card">
+      <div class="req-title" data-i18n="req.title">🙋 원하는 한국 제품을 신청하세요</div>
+      <div class="req-sub" data-i18n="req.sub">같은 제품을 원하는 사람이 모이면 공동구매로 더 싸게 들여옵니다. 정확한 가격은 방콕 도착 후 안내드립니다.</div>
+      <form class="form" id="reqForm" onsubmit="return submitRequest(event)">
+        <label class="fl" for="reqName" data-i18n="req.nameLbl">제품명 *</label>
+        <input id="reqName" type="text" maxlength="80" data-i18n-ph="req.name" placeholder="예: 토리든 세럼 50ml">
+        <label class="fl" for="reqLink" data-i18n="req.linkLbl">참고 링크 또는 메모</label>
+        <input id="reqLink" type="text" maxlength="300" data-i18n-ph="req.link" placeholder="상품 링크나 원하는 색상·사이즈 (선택)">
+        <div class="row2">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <label class="fl" for="reqCat" data-i18n="req.catLbl">카테고리</label>
+            <select id="reqCat"></select>
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <label class="fl" for="reqBudget" data-i18n="req.budgetLbl">희망 가격대</label>
+            <select id="reqBudget"></select>
+          </div>
+        </div>
+        <div class="row2">
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <label class="fl" for="reqQty" data-i18n="req.qtyLbl">수량</label>
+            <input id="reqQty" type="number" min="1" max="999" inputmode="numeric" value="1">
+          </div>
+          <div style="display:flex;flex-direction:column;gap:4px">
+            <label class="fl" for="reqContact" data-i18n="req.contactLbl">연락처 *</label>
+            <input id="reqContact" type="text" maxlength="80" data-i18n-ph="req.contact" placeholder="휴대폰 번호 또는 LINE ID">
+          </div>
+        </div>
+        <div class="err" id="reqErr"></div>
+        <button class="req-submit" type="submit" data-i18n="req.submit">요청서 만들기</button>
+        <div class="req-note" data-i18n="req.privacy">연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료됩니다.</div>
+      </form>
+    </div>
+
+    <div class="req-card result" id="reqResult">
+      <div class="req-title" data-i18n="req.doneTitle">요청서가 만들어졌습니다</div>
+      <div class="req-sub" data-i18n="req.doneSub">아래 버튼으로 보내 주시면 접수가 완료됩니다. 보내지 않으면 저희에게 전달되지 않습니다.</div>
+      <div class="order-no"><small data-i18n="req.noLbl">요청번호</small><span id="reqNo"></span></div>
+      <div class="sum-box" id="reqSum"></div>
+      <div class="act-row two">
+        <a class="btn-primary" id="reqMail" href="#" data-i18n="act.sendMail">📧 이메일로 보내기</a>
+        <button class="btn-secondary" type="button" onclick="copyReq()" data-i18n="act.copy">📋 내용 복사</button>
+      </div>
+      <div class="req-note" style="margin-top:9px" data-i18n="act.copyHint">메일 앱이 열리지 않으면 내용을 복사해 info@regentinter.com 으로 보내 주세요.</div>
+      <button class="btn-plain" type="button" onclick="resetReq()" data-i18n="req.new">새로 작성하기</button>
+    </div>
+  </section>
+
+  <footer class="foot">
+    <div><b>iamregent</b> · Regent International Thailand</div>
+    <div data-i18n="foot.addr">Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310</div>
+    <div><a href="mailto:info@regentinter.com" style="color:inherit">info@regentinter.com</a></div>
+    <div class="foot-brand">
+      <button class="foot-brand-btn" type="button" onclick="openOv('brandOv')" data-i18n="foot.brand">🏢 브랜드 입점 문의</button>
+      <a class="foot-hq" href="../" data-i18n="hq.link2">&#8598; 리젠트 본사 홈페이지</a>
+    </div>
+    <div class="notice">
+      <strong data-i18n="foot.noticeTitle">개인정보 처리 안내</strong>
+      <span data-i18n="foot.notice">주문·요청 시 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역을 받습니다. 이 정보는 주문 처리·배송·고객 응대 목적으로만 사용하고 제3자에게 판매하지 않습니다. 목적을 달성하면 지체 없이 파기하며, 관련 법령이 정한 기간 동안 보관하는 경우에는 분리 보관합니다. 고객은 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.</span>
+    </div>
+    <div style="margin-top:10px" data-i18n="foot.copy">© 2026 iamregent · Regent International Thailand</div>
+  </footer>
+</main>
+
+<div class="cart-bar" id="cartBar">
+  <div class="cart-bar-inner">
+    <button class="cart-info" type="button" onclick="openOv('cartOv')">
+      <div class="cart-count" id="cartCount">장바구니 0개</div>
+      <div class="cart-total" id="cartTotal">฿0</div>
+    </button>
+    <button class="checkout-btn" type="button" id="cartBtn" onclick="openCheckout()" disabled data-i18n="cart.checkout">주문하기</button>
+  </div>
+</div>
+
+<div class="overlay drawer" id="cartOv" onclick="if(event.target===this)closeOv('cartOv')">
+  <aside class="drawer-panel" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+    <div class="drawer-head">
+      <strong id="cartTitle" data-i18n="cart.title">🛒 장바구니</strong>
+      <button class="x-btn" type="button" onclick="closeOv('cartOv')" aria-label="close">✕</button>
+    </div>
+    <div class="drawer-body" id="cartBody"></div>
+    <div class="drawer-foot" id="cartFoot"></div>
+  </aside>
+</div>
+
+<div class="overlay" id="pdOv" onclick="if(event.target===this)closeOv('pdOv')">
+  <div class="sheet" id="pdSheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="overlay" id="coOv" onclick="if(event.target===this)closeOv('coOv')">
+  <div class="sheet" id="coSheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="overlay" id="doneOv" onclick="if(event.target===this)closeOv('doneOv')">
+  <div class="sheet" id="doneSheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="overlay" id="brandOv" onclick="if(event.target===this)closeOv('brandOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="brandTitle">
+    <div class="sheet-head">
+      <strong id="brandTitle" data-i18n="brand.title">🏢 브랜드 입점 문의</strong>
+      <button class="x-btn" type="button" onclick="closeOv('brandOv')" aria-label="close">✕</button>
+    </div>
+    <div class="brand-hero">
+      <div class="kicker">BRAND PARTNERSHIP · BANGKOK</div>
+      <h3 data-i18n="brand.headline">한국 브랜드, 태국 10~30대에게 바로 닿게</h3>
+      <p data-i18n="brand.lead">리젠트 방콕 법인이 직접 운영하는 iamregent는 한국 브랜드의 태국 10~30대 고객 접점이 되어 드립니다. 물류·현지 결제·고객 응대를 방콕에서 함께 처리합니다.</p>
+      <div class="pending" data-i18n="brand.pending">세부 입점 조건·수수료·정산 방식은 상담으로 확정합니다</div>
+    </div>
+    <div class="benefit" id="brandBenefits"></div>
+    <div class="mail-line">✉️ <a href="mailto:info@regentinter.com" style="color:inherit">info@regentinter.com</a></div>
+    <a class="btn-primary" id="brandMail" href="mailto:info@regentinter.com" data-i18n="brand.mailBtn">📧 입점 문의 메일 보내기</a>
+    <div class="req-note" style="margin-top:8px;text-align:center" data-i18n="brand.mailHint">브랜드명·품목·희망 시기를 함께 적어 주시면 빠르게 답변드립니다.</div>
+  </div>
+</div>
+
+<div class="overlay" id="installOv" onclick="if(event.target===this)closeOv('installOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="installTitle">
+    <div class="sheet-head">
+      <strong id="installTitle" data-i18n="install.title">📲 앱으로 설치하기</strong>
+      <button class="x-btn" type="button" onclick="closeOv('installOv')" aria-label="close">✕</button>
+    </div>
+    <div class="req-sub" data-i18n="install.lead">홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.</div>
+    <div class="sheet-inapp" id="installInapp" hidden data-i18n="install.inapp">지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.</div>
+    <div id="installSteps"></div>
+    <button class="btn-primary" type="button" style="margin-top:4px" onclick="closeOv('installOv')" data-i18n="install.gotit">확인</button>
+  </div>
+</div>
+
+<div class="toast" id="toast"></div>
+<script>
+/* =========================================================
+   iamregent · customer storefront (TH / EN / KR)
+   - language: ?lang= > saved choice > auto detect
+   - no backend: an order or request is turned into a ready-to-send
+     email to info@regentinter.com, plus a copy-to-clipboard fallback
+   ========================================================= */
+var LANGS = ['th', 'en', 'ko'];
+var LANG_KEY = 'iam_lang';
+var SHOP_MAIL = 'info@regentinter.com';
+var FREE_SHIP = 499;
+var BASE_SHIP = 35;
+
+var STR = {
+  ko: {
+    'hq.link': '리젠트 본사 홈페이지', 'hq.link2': '리젠트 본사 홈페이지',
+    'hero.badge': '한국 정품 · 방콕에서 바로 발송',
+    'hero.title': '태국에서 만나는 한국 생활용품 셀렉트숍',
+    'hero.sub': '리젠트 방콕 법인이 직접 운영합니다 · ฿499 이상 무료배송 (기본 ฿35) · 도착 확인 후 PromptPay 또는 착불 결제',
+    'chip.1': '🇹🇭 방콕 현지 법인', 'chip.2': '✅ 한국 정품', 'chip.3': '💳 도착 후 결제', 'chip.4': '📦 태국 내 1~2일 배송',
+    'route.kr': '한국 사입', 'route.th': '방콕 법인', 'route.door': '고객 문앞',
+    'route.leg1': '합포장 5일', 'route.leg2': '태국내 1~2일',
+    'install.btn': '📲 앱으로 설치하기', 'install.note': '홈 화면에 추가하면 앱처럼 열립니다',
+    'sell.title': '쇼핑 방법 2가지', 'sell.sub': '일반 판매 · 요청·공동구매',
+    'area1.t': '일반 판매', 'area1.d': '방콕 창고에 있는 한국 상품을 바로 주문', 'area1.tag': '{n}종 바로 주문 →',
+    'area2.t': '요청·공동구매', 'area2.d': '무결제 예약 · 방콕 도착 확인 후 결제', 'area2.tag': '요청서 작성 →',
+    'tab.catalog': '🛍️ 일반 판매', 'tab.request': '🙋 요청·공동구매',
+    'ship.badge': '태국 내 1~2일',
+    'ship.base': '🚚 <b>฿499 이상 무료배송</b> (기본 태국 내 배송비 ฿35)',
+    'ship.remain': '🚚 <b>฿499 이상 무료배송</b> (앞으로 ฿{amt} 더 담으면 무료)',
+    'ship.free': '🎉 <b>무료배송 조건을 채웠습니다!</b>',
+    'add': '+ 담기', 'add.long': '담기', 'soon.tag': '준비 중', 'soon.cta': '알림 신청',
+    'tk.title': '🚚 배송 일정 미리보기',
+    'tk.sub': '주문일과 운송 방식을 넣으면 한국 출고부터 태국 도착·결제·국내 배송까지 날짜로 보여드립니다.',
+    'tk.badge': '주간 배송표', 'tk.dateLbl': '주문일', 'tk.modeLbl': '운송 방식',
+    'tk.modeConsol': '합포장 국제배송 (약 5일)', 'tk.modeAir': '항공 직송 (약 3일)', 'tk.btn': '조회',
+    'tk.note': '* 배송 기간은 상황에 따라 달라질 수 있습니다. 합포장은 주 1회 출고되며, 태국 내 배송은 Flash / J&T 1~2일입니다.',
+    'tk.err': '주문일을 선택해 주세요.',
+    'trust.1t': '방콕 현지 법인', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.2t': '한국 정품', 'trust.2d': '한국에서 직접 소싱하고 방콕 창고에서 검수한 상품만 보냅니다.',
+    'trust.3t': '도착 후 결제', 'trust.3d': '주문은 결제 전에 접수됩니다. 실물 확인 후 PromptPay 또는 현금 착불로 결제합니다.',
+    'trust.4t': '태국 내 1~2일 배송', 'trust.4d': '방콕 창고에서 출고해 Flash / J&T로 1~2일 안에 받으실 수 있습니다. ฿499 이상 무료배송.',
+    'detail.qty': '수량', 'detail.add': '장바구니 담기', 'detail.buy': '바로 주문', 'detail.request': '요청으로 접수하기',
+    'detail.shipT': '배송', 'detail.shipD': '방콕 창고 재고 확인 후 1일 내 출고 · 태국 내 Flash / J&T 1~2일 · ฿499 이상 무료 (기본 ฿35)',
+    'detail.payT': '결제', 'detail.payD': '물건 도착 확인 후 PromptPay QR 또는 현금 착불로 결제합니다. 결제 전에는 청구되지 않습니다.',
+    'detail.soon': '태국 수입 신고 절차를 마친 뒤 판매를 시작합니다. 지금 요청으로 접수해 두시면 입고 시 먼저 연락드립니다.',
+    'cart.title': '🛒 장바구니', 'cart.empty': '장바구니가 비어 있습니다', 'cart.emptyT': '마음에 드는 상품을 담아 보세요.',
+    'cart.items': '장바구니 {n}개', 'cart.item1': '장바구니 1개',
+    'cart.sub': '상품 합계', 'cart.ship': '배송비', 'cart.free': '무료', 'cart.total': '결제 예정 금액',
+    'cart.checkout': '주문하기', 'cart.remove': '삭제', 'cart.keep': '계속 쇼핑하기',
+    'cart.freeHint': '฿{amt} 더 담으면 무료배송입니다', 'cart.freeDone': '무료배송이 적용되었습니다',
+    'co.title': '주문서 작성', 'co.yourOrder': '주문 상품',
+    'co.name': '받는 분 이름 *', 'co.namePh': '예: Somchai P.',
+    'co.phone': '연락처 (휴대폰 또는 LINE ID) *', 'co.phonePh': '예: 0812345678 또는 LINE ID',
+    'co.addr': '배송 주소 *', 'co.addrPh': '집·회사 주소 (방콕 또는 태국 내)',
+    'co.zip': '우편번호', 'co.zipPh': '예: 10310',
+    'co.memo': '요청사항', 'co.memoPh': '배송 시간, 현관 위치 등 (선택)',
+    'co.payTitle': '결제 방법',
+    'co.pay1': '방콕 도착 확인 후 PromptPay QR',
+    'co.pay1d': '물건이 방콕에 도착하면 실물 사진과 금액을 보내드리고, 확인 후 PromptPay로 결제합니다.',
+    'co.pay2': '현금 착불 (Flash / J&T)',
+    'co.pay2d': '택배기사에게 받으실 때 현금으로 결제합니다. 지방 배송에 편합니다.',
+    'co.consent': '주문 처리와 배송을 위해 이름·연락처·주소를 수집·이용하는 데 동의합니다. *',
+    'co.submit': '주문서 만들기',
+    'co.note': '지금은 결제되지 않습니다. 주문서를 만든 뒤 이메일로 보내 주시면 저희가 확인하고 연락드립니다.',
+    'co.errName': '받는 분 이름을 입력해 주세요.', 'co.errPhone': '연락처를 입력해 주세요.',
+    'co.errAddr': '배송 주소를 입력해 주세요.', 'co.errConsent': '개인정보 수집·이용에 동의해 주세요.',
+    'co.errEmpty': '장바구니가 비어 있습니다.',
+    'done.title': '주문서가 만들어졌습니다',
+    'done.lead': '아래 버튼으로 보내 주시면 접수가 완료됩니다. 보내지 않으면 저희에게 전달되지 않습니다.',
+    'done.no': '주문번호', 'done.send': '📧 이메일로 주문서 보내기', 'done.copy': '📋 주문서 복사',
+    'done.hint': '메일 앱이 열리지 않으면 내용을 복사해 info@regentinter.com 으로 보내 주세요.',
+    'done.after': '보내주신 뒤 재고를 확인하고 1일 안에 연락드립니다. 문의하실 때 주문번호를 알려 주세요.',
+    'done.close': '닫기',
+    'eml.subject': '[iamregent] 주문 {no}', 'eml.header': '[iamregent 주문서]',
+    'eml.items': '■ 주문 상품', 'eml.sum': '상품 합계: ฿{sub}\n배송비: {ship}\n결제 예정 금액: ฿{total}',
+    'eml.free': '무료 (฿499 이상)', 'eml.customer': '■ 주문자 정보', 'eml.pay': '■ 결제 방법',
+    'eml.foot': '※ 결제 전 접수입니다. 방콕 창고에서 재고를 확인한 뒤 연락드립니다.',
+    'pay.name1': 'PromptPay QR (도착 확인 후)', 'pay.name2': '현금 착불 (Flash / J&T)',
+    'req.badge': '선결제 없이 요청 · 방콕 도착 확인 후 결제 (PromptPay / Flash·J&T 착불)',
+    'req.flowTitle': '요청 → 도착 → 결제 → 배송',
+    'req.policy': '<b>예약 안내</b> — 요청은 무료이고 선결제가 없습니다. 물건이 방콕에 도착하면 실물 사진과 최종 가격을 보내드리고, 확인하신 뒤 PromptPay 또는 착불로 결제합니다. 연락이 닿지 않는 예약이 반복되면 예약금을 받을 수 있습니다.',
+    'req.title': '🙋 원하는 한국 제품을 신청하세요',
+    'req.sub': '같은 제품을 원하는 사람이 모이면 공동구매로 더 싸게 들여옵니다. 정확한 가격은 방콕 도착 후 안내드립니다.',
+    'req.nameLbl': '제품명 *', 'req.name': '예: 토리든 세럼 50ml',
+    'req.linkLbl': '참고 링크 또는 메모', 'req.link': '상품 링크나 원하는 색상·사이즈 (선택)',
+    'req.catLbl': '카테고리', 'req.budgetLbl': '희망 가격대', 'req.qtyLbl': '수량',
+    'req.contactLbl': '연락처 *', 'req.contact': '휴대폰 번호 또는 LINE ID',
+    'req.submit': '요청서 만들기',
+    'req.privacy': '연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료됩니다.',
+    'req.doneTitle': '요청서가 만들어졌습니다',
+    'req.doneSub': '아래 버튼으로 보내 주시면 접수가 완료됩니다. 보내지 않으면 저희에게 전달되지 않습니다.',
+    'req.noLbl': '요청번호', 'req.new': '새로 작성하기',
+    'req.errName': '제품명을 입력해 주세요.', 'req.errContact': '연락처를 입력해 주세요.',
+    'req.mailSubject': '[iamregent] 요청 {no}', 'req.mailHeader': '[iamregent 요청서]',
+    'req.mailBody': '■ 요청 상품\n제품명: {name}\n카테고리: {cat}\n희망 가격대: {budget}\n수량: {qty}\n참고: {link}\n\n■ 연락처\n{contact}\n\n※ 방콕 도착 시 사진과 최종 가격을 보내드립니다.',
+    'act.sendMail': '📧 이메일로 보내기', 'act.copy': '📋 내용 복사',
+    'act.copyHint': '메일 앱이 열리지 않으면 내용을 복사해 info@regentinter.com 으로 보내 주세요.',
+    'brand.title': '🏢 브랜드 입점 문의', 'brand.headline': '한국 브랜드, 태국 10~30대에게 바로 닿게',
+    'brand.lead': '리젠트 방콕 법인이 직접 운영하는 iamregent는 한국 브랜드의 태국 10~30대 고객 접점이 되어 드립니다. 물류·현지 결제·고객 응대를 방콕에서 함께 처리합니다.',
+    'brand.pending': '세부 입점 조건·수수료·정산 방식은 상담으로 확정합니다',
+    'brand.mailBtn': '📧 입점 문의 메일 보내기',
+    'brand.mailHint': '브랜드명·품목·희망 시기를 함께 적어 주시면 빠르게 답변드립니다.',
+    'brand.subject': '[iamregent] 브랜드 입점 문의',
+    'brand.body': '안녕하세요, iamregent 입점을 문의드립니다.\n\n브랜드명 / 회사명:\n담당자 성함:\n연락처 (이메일·LINE·전화):\n취급 품목:\n희망 입점 시기:\n기타 문의:\n',
+    'foot.addr': 'Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310',
+    'foot.brand': '🏢 브랜드 입점 문의', 'foot.copy': '© 2026 iamregent · Regent International Thailand',
+    'foot.noticeTitle': '개인정보 처리 안내',
+    'foot.notice': '주문·요청 시 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역을 받습니다. 이 정보는 주문 처리·배송·고객 응대 목적으로만 사용하고 제3자에게 판매하지 않습니다. 목적을 달성하면 지체 없이 파기하며, 관련 법령이 정한 기간 동안 보관하는 경우에는 분리 보관합니다. 고객은 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.',
+    'install.title': '📲 앱으로 설치하기',
+    'install.lead': '홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.',
+    'install.inapp': '지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.',
+    'install.iosTitle': '아이폰 · Safari', 'install.ios1': '① 화면 아래(또는 위)의 공유 버튼(□↑)을 누릅니다.',
+    'install.ios2': '② 목록에서 “홈 화면에 추가”를 선택합니다.', 'install.ios3': '③ 오른쪽 위 “추가”를 누르면 완료입니다.',
+    'install.andTitle': '안드로이드 · Chrome', 'install.and1': '① 오른쪽 위 ⋮ 메뉴를 누릅니다.',
+    'install.and2': '② “앱 설치” 또는 “홈 화면에 추가”를 선택합니다.', 'install.and3': '③ “설치”를 누르면 완료입니다.',
+    'install.desktopTitle': 'PC · Chrome / Edge', 'install.desktop1': '① 주소창 오른쪽의 설치 아이콘을 누릅니다.',
+    'install.desktop2': '② “설치”를 선택하면 앱처럼 실행됩니다.', 'install.gotit': '확인',
+    'toast.added': '장바구니에 담았습니다', 'toast.removed': '삭제했습니다',
+    'toast.copied': '복사했습니다. 메일이나 메시지에 붙여넣어 주세요.',
+    'toast.copyFail': '복사하지 못했습니다. 내용을 길게 눌러 직접 복사해 주세요.',
+    'toast.mail': '메일 앱이 열립니다. 보내기까지 눌러 주세요.',
+    'toast.max': '한 상품은 99개까지 담을 수 있습니다.',
+    'toast.noProd': '판매가 시작되면 먼저 알려드릴게요. 요청서에 담아 두었습니다.'
+  },
+  en: {
+    'hq.link': 'Regent homepage', 'hq.link2': 'Regent homepage',
+    'hero.badge': 'GENUINE KOREAN GOODS · SHIPPED FROM BANGKOK',
+    'hero.title': 'Korean lifestyle picks, delivered across Thailand',
+    'hero.sub': 'Run directly by our Bangkok company · Free delivery over ฿499 (฿35 flat) · Pay by PromptPay or cash on delivery after you check your item',
+    'chip.1': '🇹🇭 Bangkok-based company', 'chip.2': '✅ Genuine Korean goods', 'chip.3': '💳 Pay on arrival', 'chip.4': '📦 1–2 day delivery in Thailand',
+    'route.kr': 'Sourced in Korea', 'route.th': 'Bangkok office', 'route.door': 'Your door',
+    'route.leg1': 'consolidated 5 days', 'route.leg2': 'TH delivery 1–2 days',
+    'install.btn': '📲 Install app', 'install.note': 'Add to your home screen and it opens like an app',
+    'sell.title': 'Two ways to shop', 'sell.sub': 'Everyday shop · Request & group-buy',
+    'area1.t': 'Everyday shop', 'area1.d': 'Korean items in stock at our Bangkok warehouse, ready to order', 'area1.tag': '{n} items ready →',
+    'area2.t': 'Request & group-buy', 'area2.d': 'Reserve with no prepayment, pay on arrival in Bangkok', 'area2.tag': 'Send a request →',
+    'tab.catalog': '🛍️ Everyday shop', 'tab.request': '🙋 Request & group-buy',
+    'ship.badge': '1–2 days in Thailand',
+    'ship.base': '🚚 <b>Free delivery over ฿499</b> (฿35 flat within Thailand)',
+    'ship.remain': '🚚 <b>Free delivery over ฿499</b> (add ฿{amt} more)',
+    'ship.free': '🎉 <b>Free delivery unlocked!</b>',
+    'add': '+ Add', 'add.long': 'Add', 'soon.tag': 'Coming soon', 'soon.cta': 'Get notified',
+    'tk.title': '🚚 Delivery timeline preview',
+    'tk.sub': 'Enter your order date and shipping mode to see the dates from Korea dispatch to Bangkok arrival, payment and delivery in Thailand.',
+    'tk.badge': 'Weekly shipping table', 'tk.dateLbl': 'Order date', 'tk.modeLbl': 'Shipping mode',
+    'tk.modeConsol': 'Consolidated box (about 5 days)', 'tk.modeAir': 'Air express (about 3 days)', 'tk.btn': 'Check',
+    'tk.note': '* Transit times can vary. Consolidated boxes leave once a week; delivery inside Thailand is Flash / J&T within 1–2 days.',
+    'tk.err': 'Please choose your order date.',
+    'trust.1t': 'Local company in Bangkok', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.2t': 'Genuine Korean products', 'trust.2d': 'We source in Korea and check every item at our Bangkok warehouse.',
+    'trust.3t': 'Pay after arrival', 'trust.3d': 'Your order is placed without payment. Once you check the item, pay by PromptPay or cash on delivery.',
+    'trust.4t': '1–2 day delivery in Thailand', 'trust.4d': 'Dispatched from our Bangkok warehouse by Flash / J&T. Free delivery over ฿499.',
+    'detail.qty': 'Quantity', 'detail.add': 'Add to cart', 'detail.buy': 'Buy now', 'detail.request': 'Send a request instead',
+    'detail.shipT': 'Delivery', 'detail.shipD': 'Dispatched within a day of stock check at our Bangkok warehouse · Flash / J&T 1–2 days in Thailand · free over ฿499 (฿35 flat)',
+    'detail.payT': 'Payment', 'detail.payD': 'After you check the item, pay by PromptPay QR or cash on delivery. Nothing is charged now.',
+    'detail.soon': 'On sale once Thai import registration is complete. Send a request now and we will contact you first when it lands.',
+    'cart.title': '🛒 Cart', 'cart.empty': 'Your cart is empty', 'cart.emptyT': 'Add something you like to get started.',
+    'cart.items': 'Cart · {n} items', 'cart.item1': 'Cart · 1 item',
+    'cart.sub': 'Items', 'cart.ship': 'Delivery', 'cart.free': 'Free', 'cart.total': 'Total to pay',
+    'cart.checkout': 'Checkout', 'cart.remove': 'Remove', 'cart.keep': 'Keep shopping',
+    'cart.freeHint': 'Add ฿{amt} more for free delivery', 'cart.freeDone': 'Free delivery applied',
+    'co.title': 'Order details', 'co.yourOrder': 'Your items',
+    'co.name': 'Recipient name *', 'co.namePh': 'e.g. Somchai P.',
+    'co.phone': 'Contact (mobile or LINE ID) *', 'co.phonePh': 'e.g. 0812345678 or LINE ID',
+    'co.addr': 'Delivery address *', 'co.addrPh': 'Home or office address in Bangkok or elsewhere in Thailand',
+    'co.zip': 'Postcode', 'co.zipPh': 'e.g. 10310',
+    'co.memo': 'Notes', 'co.memoPh': 'Delivery time, gate or floor (optional)',
+    'co.payTitle': 'Payment method',
+    'co.pay1': 'PromptPay QR after arrival check',
+    'co.pay1d': 'When your item reaches Bangkok we send a photo and the amount, then you pay by PromptPay.',
+    'co.pay2': 'Cash on delivery (Flash / J&T)',
+    'co.pay2d': 'Pay the courier when you receive it. Handy for upcountry addresses.',
+    'co.consent': 'I agree that my name, contact and address are collected and used to process and deliver this order. *',
+    'co.submit': 'Create order',
+    'co.note': 'Nothing is charged now. Create the order, then send it by email — we check it and get back to you.',
+    'co.errName': 'Please enter the recipient name.', 'co.errPhone': 'Please enter a contact.',
+    'co.errAddr': 'Please enter the delivery address.', 'co.errConsent': 'Please agree to the use of your details.',
+    'co.errEmpty': 'Your cart is empty.',
+    'done.title': 'Your order is ready to send',
+    'done.lead': 'Send it with the button below to finish. If you do not send it, it does not reach us.',
+    'done.no': 'Order number', 'done.send': '📧 Send order by email', 'done.copy': '📋 Copy order',
+    'done.hint': 'If your mail app does not open, copy the order and send it to info@regentinter.com.',
+    'done.after': 'Once we receive it we check stock and reply within a day. Please quote your order number.',
+    'done.close': 'Close',
+    'eml.subject': '[iamregent] Order {no}', 'eml.header': '[iamregent order]',
+    'eml.items': '■ Items', 'eml.sum': 'Items: ฿{sub}\nDelivery: {ship}\nTotal to pay: ฿{total}',
+    'eml.free': 'free (over ฿499)', 'eml.customer': '■ Customer', 'eml.pay': '■ Payment method',
+    'eml.foot': 'Note: this is an unpaid order. We confirm stock in Bangkok and contact you before payment.',
+    'pay.name1': 'PromptPay QR (after arrival check)', 'pay.name2': 'Cash on delivery (Flash / J&T)',
+    'req.badge': 'Request with no prepayment · pay once it lands in Bangkok (PromptPay / cash on delivery)',
+    'req.flowTitle': 'Request → arrival → payment → delivery',
+    'req.policy': '<b>How reserving works</b> — requests are free and nothing is paid upfront. When the item reaches Bangkok we send a photo of the actual product and the final price, and you pay by PromptPay or cash on delivery once you are happy. If reservations repeatedly go unanswered we may ask for a small deposit.',
+    'req.title': '🙋 Ask for any Korean product',
+    'req.sub': 'When several people want the same item we bring it in together at a lower price. The exact price is confirmed when it reaches Bangkok.',
+    'req.nameLbl': 'Product name *', 'req.name': 'e.g. Torriden Serum 50ml',
+    'req.linkLbl': 'Reference link or note', 'req.link': 'Product link, colour or size (optional)',
+    'req.catLbl': 'Category', 'req.budgetLbl': 'Budget', 'req.qtyLbl': 'Quantity',
+    'req.contactLbl': 'Contact *', 'req.contact': 'Mobile number or LINE ID',
+    'req.submit': 'Create request',
+    'req.privacy': 'Only our staff see your contact. Send the finished request by email and it is registered.',
+    'req.doneTitle': 'Your request is ready to send',
+    'req.doneSub': 'Send it with the button below to finish. If you do not send it, it does not reach us.',
+    'req.noLbl': 'Request number', 'req.new': 'Write another request',
+    'req.errName': 'Please enter the product name.', 'req.errContact': 'Please enter a contact.',
+    'req.mailSubject': '[iamregent] Request {no}', 'req.mailHeader': '[iamregent request]',
+    'req.mailBody': '■ Requested item\nProduct: {name}\nCategory: {cat}\nBudget: {budget}\nQuantity: {qty}\nReference: {link}\n\n■ Contact\n{contact}\n\nNote: we send a photo and the final price when it arrives in Bangkok.',
+    'act.sendMail': '📧 Send by email', 'act.copy': '📋 Copy text',
+    'act.copyHint': 'If your mail app does not open, copy the text and send it to info@regentinter.com.',
+    'brand.title': '🏢 Brand partnership', 'brand.headline': 'Your Korean brand, straight to Thai shoppers 10–30',
+    'brand.lead': 'iamregent is run directly by our Bangkok company and gives Korean brands a storefront for Thai shoppers in their teens and twenties. We handle logistics, local payment and customer service in Bangkok.',
+    'brand.pending': 'Detailed terms, commission and settlement are agreed in a call',
+    'brand.mailBtn': '📧 Email us about partnering',
+    'brand.mailHint': 'Tell us your brand, products and timing and we will reply quickly.',
+    'brand.subject': '[iamregent] Brand partnership enquiry',
+    'brand.body': 'Hello, I would like to ask about selling on iamregent.\n\nBrand / company:\nContact name:\nContact (email, LINE, phone):\nProducts:\nPreferred timing:\nNotes:\n',
+    'foot.addr': 'Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310',
+    'foot.brand': '🏢 Brand partnership', 'foot.copy': '© 2026 iamregent · Regent International Thailand',
+    'foot.noticeTitle': 'How we use your details',
+    'foot.notice': 'When you order or send a request we receive your name, contact details (mobile, LINE, email), delivery address and order history. We use them only to process orders, deliver, and support you, and we never sell them. They are deleted once the purpose is met, and kept separately where the law requires a retention period. You may ask to see, correct or delete your details at any time.',
+    'install.title': '📲 Install as an app',
+    'install.lead': 'Add the icon to your home screen and it opens full screen, like an app.',
+    'install.inapp': 'This page is open inside another app. Tap ⋯ at the top right, choose “Open in browser”, then try again.',
+    'install.iosTitle': 'iPhone · Safari', 'install.ios1': '① Tap the Share button (□↑) at the bottom (or top) of the screen.',
+    'install.ios2': '② Choose “Add to Home Screen”.', 'install.ios3': '③ Tap “Add” at the top right — done.',
+    'install.andTitle': 'Android · Chrome', 'install.and1': '① Tap the ⋮ menu at the top right.',
+    'install.and2': '② Choose “Install app” or “Add to Home screen”.', 'install.and3': '③ Tap “Install” — done.',
+    'install.desktopTitle': 'Desktop · Chrome / Edge', 'install.desktop1': '① Click the install icon in the address bar.',
+    'install.desktop2': '② Choose “Install” and it opens in its own window.', 'install.gotit': 'Got it',
+    'toast.added': 'Added to your cart', 'toast.removed': 'Removed',
+    'toast.copied': 'Copied. Paste it into your mail or message.',
+    'toast.copyFail': 'Could not copy. Press and hold the text to copy it.',
+    'toast.mail': 'Opening your mail app — press send to finish.',
+    'toast.max': 'Up to 99 of one item.',
+    'toast.noProd': 'We will tell you first when it goes on sale — it is in your request draft.'
+  },
+  th: {
+    'hq.link': 'เว็บไซต์รีเจ้นท์', 'hq.link2': 'เว็บไซต์รีเจ้นท์',
+    'hero.badge': 'สินค้าเกาหลีแท้ · ส่งจากกรุงเทพฯ',
+    'hero.title': 'สินค้าไลฟ์สไตล์เกาหลี ส่งถึงบ้านทั่วไทย',
+    'hero.sub': 'ดูแลโดยบริษัทของเราในกรุงเทพฯ · ส่งฟรีเมื่อครบ ฿499 (ค่าส่ง ฿35) · จ่ายพร้อมเพย์หรือเก็บเงินปลายทางหลังตรวจสินค้า',
+    'chip.1': '🇹🇭 บริษัทในกรุงเทพฯ', 'chip.2': '✅ สินค้าเกาหลีแท้', 'chip.3': '💳 จ่ายเมื่อของถึง', 'chip.4': '📦 ส่งในไทย 1–2 วัน',
+    'route.kr': 'คลังเกาหลี', 'route.th': 'ออฟฟิศกรุงเทพฯ', 'route.door': 'ถึงหน้าบ้าน',
+    'route.leg1': 'รวมพัสดุ 5 วัน', 'route.leg2': 'ส่งในไทย 1–2 วัน',
+    'install.btn': '📲 ติดตั้งเป็นแอป', 'install.note': 'เพิ่มลงหน้าจอโฮม แล้วเปิดใช้เหมือนแอป',
+    'sell.title': 'ช้อปได้ 2 แบบ', 'sell.sub': 'สินค้าพร้อมส่ง · ขอสินค้าและซื้อรวม',
+    'area1.t': 'สินค้าพร้อมส่ง', 'area1.d': 'สินค้าเกาหลีที่พร้อมอยู่ในคลังกรุงเทพฯ สั่งได้ทันที', 'area1.tag': 'พร้อมส่ง {n} รายการ →',
+    'area2.t': 'ขอสินค้า·ซื้อรวม', 'area2.d': 'จองได้โดยไม่ต้องจ่ายก่อน จ่ายเมื่อของถึงกรุงเทพฯ', 'area2.tag': 'ส่งคำขอ →',
+    'tab.catalog': '🛍️ สินค้าพร้อมส่ง', 'tab.request': '🙋 ขอสินค้า·ซื้อรวม',
+    'ship.badge': 'ส่งในไทย 1–2 วัน',
+    'ship.base': '🚚 <b>ส่งฟรีเมื่อซื้อครบ ฿499</b> (ค่าส่งในไทย ฿35)',
+    'ship.remain': '🚚 <b>ส่งฟรีเมื่อครบ ฿499</b> (เพิ่มอีก ฿{amt})',
+    'ship.free': '🎉 <b>ครบยอดส่งฟรีแล้ว!</b>',
+    'add': '+ ใส่ตะกร้า', 'add.long': 'ใส่ตะกร้า', 'soon.tag': 'เร็ว ๆ นี้', 'soon.cta': 'แจ้งเตือนฉัน',
+    'tk.title': '🚚 ดูกำหนดการจัดส่งล่วงหน้า',
+    'tk.sub': 'เลือกวันที่สั่งและวิธีขนส่ง ระบบจะแสดงวันตั้งแต่ส่งออกจากเกาหลี ถึงกรุงเทพฯ ชำระเงิน และส่งถึงในไทย',
+    'tk.badge': 'ตารางส่งรายสัปดาห์', 'tk.dateLbl': 'วันที่สั่ง', 'tk.modeLbl': 'วิธีขนส่ง',
+    'tk.modeConsol': 'รวมพัสดุ (ประมาณ 5 วัน)', 'tk.modeAir': 'ส่งทางอากาศ (ประมาณ 3 วัน)', 'tk.btn': 'เช็ค',
+    'tk.note': '* ระยะเวลาอาจเปลี่ยนแปลง พัสดุรวมออกสัปดาห์ละ 1 ครั้ง และส่งในไทยด้วย Flash / J&T 1–2 วัน',
+    'tk.err': 'กรุณาเลือกวันที่สั่ง',
+    'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.2t': 'สินค้าเกาหลีของแท้', 'trust.2d': 'เราคัดสินค้าจากเกาหลีและตรวจทุกชิ้นที่คลังในกรุงเทพฯ',
+    'trust.3t': 'จ่ายเงินเมื่อของถึง', 'trust.3d': 'สั่งได้โดยไม่ต้องจ่ายก่อน ตรวจสินค้าแล้วค่อยจ่ายผ่านพร้อมเพย์หรือเก็บเงินปลายทาง',
+    'trust.4t': 'ส่งในไทย 1–2 วัน', 'trust.4d': 'ส่งจากคลังกรุงเทพฯ ด้วย Flash / J&T ถึงมือใน 1–2 วัน ส่งฟรีเมื่อครบ ฿499',
+    'detail.qty': 'จำนวน', 'detail.add': 'ใส่ตะกร้า', 'detail.buy': 'สั่งเลย', 'detail.request': 'ส่งคำขอแทน',
+    'detail.shipT': 'การจัดส่ง', 'detail.shipD': 'เช็คสต็อกที่คลังกรุงเทพฯ แล้วส่งภายใน 1 วัน · Flash / J&T ในไทย 1–2 วัน · ฟรีเมื่อครบ ฿499 (ค่าส่ง ฿35)',
+    'detail.payT': 'การชำระเงิน', 'detail.payD': 'ตรวจสินค้าแล้วจ่ายผ่านพร้อมเพย์ QR หรือเก็บเงินปลายทาง ยังไม่มีการเรียกเก็บเงินตอนนี้',
+    'detail.soon': 'จะเริ่มขายหลังการขึ้นทะเบียนนำเข้าไทยเรียบร้อย หากส่งคำขอไว้ตอนนี้ เราจะติดต่อคุณก่อนเมื่อของถึง',
+    'cart.title': '🛒 ตะกร้าสินค้า', 'cart.empty': 'ตะกร้ายังว่างอยู่', 'cart.emptyT': 'เลือกสินค้าที่ชอบแล้วกดใส่ตะกร้าได้เลย',
+    'cart.items': 'ตะกร้า · {n} ชิ้น', 'cart.item1': 'ตะกร้า · 1 ชิ้น',
+    'cart.sub': 'ยอดสินค้า', 'cart.ship': 'ค่าส่ง', 'cart.free': 'ฟรี', 'cart.total': 'ยอดที่ต้องชำระ',
+    'cart.checkout': 'สั่งซื้อ', 'cart.remove': 'ลบ', 'cart.keep': 'ช้อปต่อ',
+    'cart.freeHint': 'เพิ่มอีก ฿{amt} เพื่อส่งฟรี', 'cart.freeDone': 'ได้รับสิทธิ์ส่งฟรีแล้ว',
+    'co.title': 'ข้อมูลการสั่งซื้อ', 'co.yourOrder': 'สินค้าที่สั่ง',
+    'co.name': 'ชื่อผู้รับ *', 'co.namePh': 'เช่น Somchai P.',
+    'co.phone': 'ช่องทางติดต่อ (มือถือหรือ LINE ID) *', 'co.phonePh': 'เช่น 0812345678 หรือ LINE ID',
+    'co.addr': 'ที่อยู่จัดส่ง *', 'co.addrPh': 'ที่บ้านหรือที่ทำงาน (กรุงเทพฯ หรือต่างจังหวัด)',
+    'co.zip': 'รหัสไปรษณีย์', 'co.zipPh': 'เช่น 10310',
+    'co.memo': 'หมายเหตุ', 'co.memoPh': 'เวลาส่ง จุดส่งของ (ไม่บังคับ)',
+    'co.payTitle': 'วิธีชำระเงิน',
+    'co.pay1': 'พร้อมเพย์ QR หลังตรวจสินค้า',
+    'co.pay1d': 'เมื่อของถึงกรุงเทพฯ เราส่งรูปสินค้าจริงและยอดเงินให้ตรวจ แล้วชำระผ่านพร้อมเพย์',
+    'co.pay2': 'เก็บเงินปลายทาง (Flash / J&T)',
+    'co.pay2d': 'จ่ายกับพนักงานส่งของเมื่อรับสินค้า เหมาะกับที่อยู่ต่างจังหวัด',
+    'co.consent': 'ยินยอมให้เก็บและใช้ชื่อ ช่องทางติดต่อ และที่อยู่ เพื่อดำเนินการสั่งซื้อและจัดส่ง *',
+    'co.submit': 'สร้างคำสั่งซื้อ',
+    'co.note': 'ยังไม่มีการเรียกเก็บเงินตอนนี้ สร้างคำสั่งซื้อแล้วส่งให้เราทางอีเมล เราจะตรวจสอบและติดต่อกลับ',
+    'co.errName': 'กรุณากรอกชื่อผู้รับ', 'co.errPhone': 'กรุณากรอกช่องทางติดต่อ',
+    'co.errAddr': 'กรุณากรอกที่อยู่จัดส่ง', 'co.errConsent': 'กรุณายินยอมการใช้ข้อมูลส่วนบุคคล',
+    'co.errEmpty': 'ตะกร้ายังว่างอยู่',
+    'done.title': 'สร้างใบสั่งซื้อแล้ว',
+    'done.lead': 'กดปุ่มด้านล่างเพื่อส่งให้เรา ถ้าไม่ส่ง ใบสั่งซื้อจะไม่ถึงเรา',
+    'done.no': 'เลขที่คำสั่งซื้อ', 'done.send': '📧 ส่งใบสั่งซื้อทางอีเมล', 'done.copy': '📋 คัดลอกใบสั่งซื้อ',
+    'done.hint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งไปที่ info@regentinter.com',
+    'done.after': 'เมื่อได้รับแล้ว เราจะตรวจสต็อกและติดต่อกลับภายใน 1 วัน โปรดแจ้งเลขที่คำสั่งซื้อเมื่อสอบถาม',
+    'done.close': 'ปิด',
+    'eml.subject': '[iamregent] คำสั่งซื้อ {no}', 'eml.header': '[iamregent ใบสั่งซื้อ]',
+    'eml.items': '■ สินค้า', 'eml.sum': 'ยอดสินค้า: ฿{sub}\nค่าส่ง: {ship}\nยอดที่ต้องชำระ: ฿{total}',
+    'eml.free': 'ฟรี (ครบ ฿499)', 'eml.customer': '■ ข้อมูลผู้สั่ง', 'eml.pay': '■ วิธีชำระเงิน',
+    'eml.foot': 'หมายเหตุ: ยังไม่ชำระเงิน เราจะตรวจสต็อกที่กรุงเทพฯ และติดต่อกลับก่อนชำระ',
+    'pay.name1': 'พร้อมเพย์ QR (หลังตรวจสินค้า)', 'pay.name2': 'เก็บเงินปลายทาง (Flash / J&T)',
+    'req.badge': 'ขอสินค้าโดยไม่ต้องจ่ายก่อน · จ่ายเมื่อของถึงกรุงเทพฯ (พร้อมเพย์ / เก็บเงินปลายทาง)',
+    'req.flowTitle': 'ขอ → ของถึง → จ่ายเงิน → ส่งถึงบ้าน',
+    'req.policy': '<b>การจอง</b> — การขอสินค้าไม่มีค่าใช้จ่ายและไม่ต้องจ่ายล่วงหน้า เมื่อของถึงกรุงเทพฯ เราส่งรูปของจริงและราคาสุดท้ายให้ตรวจ แล้วคุณจึงชำระผ่านพร้อมเพย์หรือเก็บเงินปลายทาง หากมีการจองที่ไม่ตอบรับซ้ำหลายครั้ง เราอาจขอเงินมัดจำ',
+    'req.title': '🙋 อยากได้สินค้าเกาหลีชิ้นไหน บอกเราได้',
+    'req.sub': 'ถ้ามีหลายคนอยากได้ชิ้นเดียวกัน เราจะรวมสั่งนำเข้าให้ในราคาที่ถูกลง และแจ้งราคาจริงเมื่อของถึงกรุงเทพฯ',
+    'req.nameLbl': 'ชื่อสินค้า *', 'req.name': 'เช่น Torriden Serum 50ml',
+    'req.linkLbl': 'ลิงก์หรือโน้ตประกอบ', 'req.link': 'ลิงก์สินค้า สี หรือไซซ์ที่ต้องการ (ไม่บังคับ)',
+    'req.catLbl': 'หมวดสินค้า', 'req.budgetLbl': 'งบที่รับได้', 'req.qtyLbl': 'จำนวน',
+    'req.contactLbl': 'ช่องทางติดต่อ *', 'req.contact': 'เบอร์มือถือหรือ LINE ID',
+    'req.submit': 'สร้างคำขอ',
+    'req.privacy': 'ทีมงานเท่านั้นที่เห็นช่องทางติดต่อของคุณ ส่งคำขอทางอีเมลแล้วจึงถือว่ารับเรื่อง',
+    'req.doneTitle': 'สร้างคำขอแล้ว',
+    'req.doneSub': 'กดปุ่มด้านล่างเพื่อส่งให้เรา ถ้าไม่ส่ง คำขอจะไม่ถึงเรา',
+    'req.noLbl': 'เลขที่คำขอ', 'req.new': 'เขียนคำขอใหม่',
+    'req.errName': 'กรุณากรอกชื่อสินค้า', 'req.errContact': 'กรุณากรอกช่องทางติดต่อ',
+    'req.mailSubject': '[iamregent] คำขอ {no}', 'req.mailHeader': '[iamregent คำขอสินค้า]',
+    'req.mailBody': '■ สินค้าที่ขอ\nชื่อสินค้า: {name}\nหมวด: {cat}\nงบที่รับได้: {budget}\nจำนวน: {qty}\nข้อมูลอ้างอิง: {link}\n\n■ ช่องทางติดต่อ\n{contact}\n\nหมายเหตุ: เราจะส่งรูปและราคาสุดท้ายเมื่อของถึงกรุงเทพฯ',
+    'act.sendMail': '📧 ส่งทางอีเมล', 'act.copy': '📋 คัดลอกข้อความ',
+    'act.copyHint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งไปที่ info@regentinter.com',
+    'brand.title': '🏢 แบรนด์เข้าเปิดร้าน', 'brand.headline': 'แบรนด์เกาหลีของคุณ ถึงวัยรุ่นไทย 10–30 โดยตรง',
+    'brand.lead': 'iamregent บริหารโดยบริษัทของเราในกรุงเทพฯ เป็นหน้าร้านให้แบรนด์เกาหลีเข้าถึงลูกค้าไทยวัย 10–30 เราดูแลโลจิสติกส์ การชำระเงินแบบไทย และบริการลูกค้าที่กรุงเทพฯ',
+    'brand.pending': 'เงื่อนไข ค่าคอมมิชชัน และการชำระเงิน จะตกลงในการปรึกษา',
+    'brand.mailBtn': '📧 ส่งอีเมลสอบถามการเข้าเปิดร้าน',
+    'brand.mailHint': 'แจ้งชื่อแบรนด์ สินค้า และช่วงเวลาที่ต้องการ เราจะตอบกลับโดยเร็ว',
+    'brand.subject': '[iamregent] สอบถามการเข้าเปิดร้าน',
+    'brand.body': 'สวัสดีครับ/ค่ะ ต้องการสอบถามการขายสินค้าบน iamregent\n\nชื่อแบรนด์ / บริษัท:\nชื่อผู้ติดต่อ:\nช่องทางติดต่อ (อีเมล LINE โทร):\nสินค้าที่สนใจ:\nช่วงเวลาที่ต้องการ:\nรายละเอียดเพิ่มเติม:\n',
+    'foot.addr': 'Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310',
+    'foot.brand': '🏢 แบรนด์เข้าเปิดร้าน', 'foot.copy': '© 2026 iamregent · Regent International Thailand',
+    'foot.noticeTitle': 'การเก็บและใช้ข้อมูลของคุณ',
+    'foot.notice': 'เมื่อสั่งสินค้าหรือส่งคำขอ เราจะได้รับชื่อ ช่องทางติดต่อ (มือถือ LINE อีเมล) ที่อยู่จัดส่ง และประวัติการสั่งซื้อ เราใช้เพื่อดำเนินการสั่งซื้อ จัดส่ง และดูแลลูกค้าเท่านั้น ไม่ขายให้บุคคลที่สาม เมื่อหมดความจำเป็นจะลบทันที และหากกฎหมายกำหนดให้เก็บจะแยกเก็บต่างหาก คุณขอตรวจแก้ไขหรือลบข้อมูลได้ตลอดเวลา',
+    'install.title': '📲 ติดตั้งเป็นแอป',
+    'install.lead': 'เพิ่มไอคอนลงหน้าจอโฮม แล้วเปิดแบบเต็มจอเหมือนแอปจริง',
+    'install.inapp': 'หน้านี้เปิดอยู่ในแอปอื่น แตะ ⋯ ที่มุมขวาบน เลือก “เปิดในเบราว์เซอร์” แล้วลองอีกครั้ง',
+    'install.iosTitle': 'iPhone · Safari', 'install.ios1': '① แตะปุ่มแชร์ (□↑) ที่ด้านล่างหรือด้านบนของหน้าจอ',
+    'install.ios2': '② เลือก “เพิ่มไปยังหน้าจอโฮม”', 'install.ios3': '③ แตะ “เพิ่ม” ที่มุมขวาบน เป็นอันเสร็จ',
+    'install.andTitle': 'Android · Chrome', 'install.and1': '① แตะเมนู ⋮ ที่มุมขวาบน',
+    'install.and2': '② เลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอโฮม”', 'install.and3': '③ แตะ “ติดตั้ง” เป็นอันเสร็จ',
+    'install.desktopTitle': 'คอมพิวเตอร์ · Chrome / Edge', 'install.desktop1': '① คลิกไอคอนติดตั้งข้างแถบที่อยู่',
+    'install.desktop2': '② เลือก “ติดตั้ง” แล้วเปิดใช้เหมือนแอป', 'install.gotit': 'ตกลง',
+    'toast.added': 'ใส่ตะกร้าแล้ว', 'toast.removed': 'ลบแล้ว',
+    'toast.copied': 'คัดลอกแล้ว วางในอีเมลหรือข้อความได้เลย',
+    'toast.copyFail': 'คัดลอกไม่สำเร็จ กรุณากดค้างที่ข้อความเพื่อคัดลอกเอง',
+    'toast.mail': 'กำลังเปิดแอปอีเมล กดส่งเพื่อเสร็จสิ้น',
+    'toast.max': 'สั่งได้สูงสุด 99 ชิ้นต่อสินค้า',
+    'toast.noProd': 'เมื่อเริ่มขายเราจะแจ้งคุณก่อน — ใส่ไว้ในคำขอแล้ว'
+  }
+};
+
+/* ---------- data ---------- */
+var CATS = [
+  { k: 'all', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } },
+  { k: 'beauty', ico: '💄', label: { ko: 'K-Beauty', en: 'K-Beauty', th: 'K-Beauty' } },
+  { k: 'fashion', ico: '👕', label: { ko: 'K-Fashion & Lifestyle', en: 'K-Fashion & Lifestyle', th: 'แฟชั่นและของใช้' } },
+  { k: 'kpop', ico: '🎤', label: { ko: 'K-POP', en: 'K-POP', th: 'K-POP' } },
+  { k: 'food', ico: '🍜', label: { ko: 'K-Food', en: 'K-Food', th: 'อาหารเกาหลี' } }
+];
+
+var BUDGETS = [
+  { v: 'any', label: { ko: '상관없음', en: 'Any', th: 'ไม่จำกัด' } },
+  { v: 'lt100', label: { ko: '฿100 미만', en: 'Under ฿100', th: 'ต่ำกว่า ฿100' } },
+  { v: 'b100', label: { ko: '฿100~200', en: '฿100–200', th: '฿100–200' } },
+  { v: 'b200', label: { ko: '฿200~300', en: '฿200–300', th: '฿200–300' } },
+  { v: 'gt300', label: { ko: '฿300 이상', en: '฿300 or more', th: '฿300 ขึ้นไป' } }
+];
+
+var PRODUCTS = [
+  { id: 'cardigan', cat: 'fashion', img: 'img/cardigan.webp', price: 299, status: 'ready',
+    tag: { ko: '베스트', en: 'Bestseller', th: 'ขายดี' },
+    name: { ko: '원사이즈 루즈핏 니트 가디건', en: 'One-Size Loose-Fit Knit Cardigan', th: 'คาร์ดิแกนไนต์ ฟรีไซซ์ ทรงหลวม' },
+    sub: { ko: '사이즈 고민 없는 기본 니트', en: 'An everyday knit with no size guessing', th: 'ไนต์พื้นฐาน ฟรีไซซ์ ใส่ได้ทุกคน' },
+    desc: { ko: '방콕 실내 냉방에 걸치기 좋은 원사이즈 루즈핏 니트 가디건입니다. 한국에서 직접 소싱해 방콕 창고에서 발송합니다.',
+      en: 'A one-size, loose-fit knit cardigan that suits Bangkok’s heavily air-conditioned rooms. Sourced in Korea and shipped from our Bangkok warehouse.',
+      th: 'คาร์ดิแกนไนต์ทรงหลวมฟรีไซซ์ ใส่คลุมในห้องแอร์ที่กรุงเทพฯ ได้พอดี เราคัดจากเกาหลีและส่งจากคลังสินค้าในกรุงเทพฯ' },
+    points: { ko: ['원사이즈 루즈핏 — 사이즈 교환 부담이 적습니다', '방콕 창고 재고 확인 후 1일 내 출고', '태국 내 Flash / J&T 1~2일 배송'],
+      en: ['One size, loose fit — little risk of a size exchange', 'Stock checked at our Bangkok warehouse, dispatched within a day', 'Delivered in Thailand by Flash / J&T in 1–2 days'],
+      th: ['ฟรีไซซ์ทรงหลวม มีปัญหาเรื่องเปลี่ยนไซซ์น้อย', 'เช็คสต็อกที่คลังกรุงเทพฯ ส่งภายใน 1 วัน', 'จัดส่งในไทยด้วย Flash / J&T 1–2 วัน'] } },
+  { id: 'kpop', cat: 'kpop', img: 'img/kpop.webp', price: 129, status: 'ready',
+    tag: { ko: '팬덤 필수', en: 'Fandom pick', th: 'สายติ่งต้องมี' },
+    name: { ko: 'K-pop 포카 바인더 + 탑로더 세트', en: 'K-pop Photocard Binder + Toploader Set', th: 'ชุดแฟ้มใส่การ์ด + ท็อปโหลดเดอร์ K-POP' },
+    sub: { ko: '포토카드 보관 세트', en: 'Photocard storage set', th: 'ชุดเก็บการ์ดโฟโต้การ์ด' },
+    desc: { ko: '포토카드를 정리해 보관하는 바인더와 탑로더 세트입니다. 습한 태국 날씨에도 카드가 휘지 않게 보관할 수 있습니다.',
+      en: 'A binder and toploader set for your photocards, keeping them flat even in Thailand’s humidity.',
+      th: 'ชุดแฟ้มและท็อปโหลดเดอร์สำหรับเก็บโฟโต้การ์ด ช่วยให้การ์ดไม่บิดงอแม้อากาศชื้น' },
+    points: { ko: ['바인더 + 탑로더 구성', '습한 날씨에도 카드 보관용', '방콕 창고에서 바로 발송'],
+      en: ['Binder and toploaders included', 'Made for humid weather', 'Ships straight from our Bangkok warehouse'],
+      th: ['ได้ทั้งแฟ้มและท็อปโหลดเดอร์', 'ออกแบบมาสำหรับอากาศชื้น', 'ส่งจากคลังกรุงเทพฯ ทันที'] } },
+  { id: 'keyring', cat: 'fashion', img: 'img/keyring.webp', price: 119, status: 'ready',
+    tag: { ko: '선물 추천', en: 'Gift pick', th: 'เหมาะเป็นของขวัญ' },
+    name: { ko: '가방 키링 인형 & 그립톡', en: 'Bag Charm Keyring & Phone Griptok', th: 'พวงกุญแจตุ๊กตาห้อยกระเป๋า + กริ๊ปโทค' },
+    sub: { ko: '가방·휴대폰 액세서리', en: 'Bag and phone accessories', th: 'ของตกแต่งกระเป๋าและมือถือ' },
+    desc: { ko: '가방에 다는 키링 인형과 휴대폰 그립톡입니다. 가볍게 하나 더 담기 좋은 가격입니다.',
+      en: 'A small keyring charm for your bag and a phone griptok — an easy extra to add to any order.',
+      th: 'ตุ๊กตาห้อยกระเป๋าและกริ๊ปโทคติดมือถือ ชิ้นเล็กที่เพิ่มในออเดอร์ได้ง่าย' },
+    points: { ko: ['키링 인형 + 그립톡', '선물하기 좋은 소품', '방콕 창고에서 바로 발송'],
+      en: ['Keyring charm and griptok', 'Easy to give as a gift', 'Ships straight from our Bangkok warehouse'],
+      th: ['ได้ทั้งตุ๊กตาห้อยกระเป๋าและกริ๊ปโทค', 'เหมาะเป็นของขวัญ', 'ส่งจากคลังกรุงเทพฯ ทันที'] } },
+  { id: 'nailclaw', cat: 'fashion', img: 'img/nailclaw.webp', price: 79, status: 'ready',
+    tag: { ko: '가성비', en: 'Best value', th: 'คุ้มค่า' },
+    name: { ko: '젤네일 팁 & 헤어 집게핀 세트', en: 'Gel Nail Tips & Hair Claw Clip Set', th: 'ชุดเล็บเจลปลอม + กิ๊บหนีบผม' },
+    sub: { ko: '셀프 네일 + 헤어 소품', en: 'At-home nails plus a hair clip', th: 'ทำเล็บเองที่บ้านพร้อมกิ๊บติดผม' },
+    desc: { ko: '집에서 셀프 젤네일을 할 때 쓰는 팁과 헤어 집게핀을 함께 담은 세트입니다.',
+      en: 'A set with gel-nail tips for doing your nails at home and a hair claw clip.',
+      th: 'ชุดเล็บเจลปลอมสำหรับทำเล็บเองที่บ้าน พร้อมกิ๊บหนีบผม' },
+    points: { ko: ['젤네일 팁 + 집게핀 구성', '가볍고 부피가 작아 배송이 간편', '무료배송 금액을 채우기 좋은 가격'],
+      en: ['Gel-nail tips and a claw clip', 'Light and compact to ship', 'A good add-on to reach free delivery'],
+      th: ['ได้ทั้งเล็บเจลปลอมและกิ๊บหนีบผม', 'ชิ้นเล็ก น้ำหนักเบา', 'ราคาเหมาะกับการเพิ่มยอดให้ครบส่งฟรี'] } },
+  { id: 'diffuser', cat: 'fashion', img: 'img/diffuser.webp', price: 159, status: 'ready',
+    tag: { ko: '리빙', en: 'Living', th: 'ของใช้ในบ้าน' },
+    name: { ko: '한국 감성 룸 디퓨저', en: 'Korean-Style Room Diffuser', th: 'ก้านไม้หอมปรับอากาศสไตล์เกาหลี' },
+    sub: { ko: '홈 프래그런스', en: 'Home fragrance', th: 'ของหอมในบ้าน' },
+    desc: { ko: '방이나 욕실에 두기 좋은 룸 디퓨저입니다. 향과 용량은 입고된 제품 기준으로 안내드립니다.',
+      en: 'A room diffuser for your bedroom or bathroom. Scent and volume are confirmed with the current stock.',
+      th: 'ก้านไม้หอมสำหรับห้องนอนหรือห้องน้ำ กลิ่นและปริมาณยืนยันตามสินค้าที่มีในสต็อก' },
+    points: { ko: ['룸 디퓨저 1개', '향·용량은 입고분 기준으로 안내', '깨지지 않게 포장해 발송'],
+      en: ['One room diffuser', 'Scent and volume confirmed with current stock', 'Packed to arrive unbroken'],
+      th: ['ก้านไม้หอม 1 ชิ้น', 'กลิ่นและปริมาณตามสต็อกที่เข้า', 'แพ็คกันแตกอย่างดี'] } },
+  { id: 'liptint', cat: 'beauty', img: 'img/liptint.webp', price: 149, status: 'soon',
+    tag: { ko: '2차 라인업', en: 'Next lineup', th: 'ชุดที่ 2' },
+    name: { ko: '벨벳/글로우 립틴트', en: 'Velvet / Glow Lip Tint', th: 'ลิปทินท์เนื้อกำมะหยี่/กลอส' },
+    sub: { ko: '태국 화장품 신고 후 판매', en: 'On sale after Thai cosmetic registration', th: 'เริ่มขายหลังแจ้งเครื่องสำอาง อย.ไทย' },
+    desc: { ko: '태국 화장품 신고를 마친 뒤 판매를 시작하는 2차 라인업입니다. 지금 요청으로 접수해 두시면 입고 시 먼저 연락드립니다.',
+      en: 'Part of our second lineup, on sale once Thai cosmetic registration is complete. Send a request now and we will contact you first when it lands.',
+      th: 'สินค้าชุดที่ 2 ซึ่งจะเริ่มขายหลังการแจ้งเครื่องสำอางกับ อย.ไทยเรียบร้อย หากส่งคำขอไว้ตอนนี้ เราจะติดต่อคุณก่อนเมื่อของถึง' },
+    points: { ko: ['태국 FDA 화장품 신고 절차 진행 예정', '입고 시 요청 고객부터 순서대로 안내', '정확한 가격은 입고 후 확정'],
+      en: ['Thai FDA cosmetic registration to be completed first', 'Requesters are contacted first on arrival', 'Final price confirmed when it arrives'],
+      th: ['ต้องแจ้งเครื่องสำอางกับ อย.ไทยก่อน', 'แจ้งลูกค้าที่ส่งคำขอก่อนเมื่อของถึง', 'ราคาสุดท้ายยืนยันเมื่อของถึง'] } },
+  { id: 'maskpack', cat: 'beauty', img: 'img/maskpack.webp', price: 99, status: 'soon',
+    tag: { ko: '2차 라인업', en: 'Next lineup', th: 'ชุดที่ 2' },
+    name: { ko: '시트 마스크팩 5매 세트', en: 'Sheet Mask Pack (5 sheets)', th: 'ชุดมาส์กหน้า 5 แผ่น' },
+    sub: { ko: '태국 화장품 신고 후 판매', en: 'On sale after Thai cosmetic registration', th: 'เริ่มขายหลังแจ้งเครื่องสำอาง อย.ไทย' },
+    desc: { ko: '태국 화장품 신고를 마친 뒤 판매를 시작하는 2차 라인업입니다. 요청으로 접수해 두시면 입고 시 먼저 연락드립니다.',
+      en: 'Part of our second lineup, on sale once Thai cosmetic registration is complete. Send a request and we will contact you first.',
+      th: 'สินค้าชุดที่ 2 ซึ่งจะเริ่มขายหลังการแจ้งเครื่องสำอางกับ อย.ไทยเรียบร้อย ส่งคำขอไว้แล้วเราจะติดต่อคุณก่อน' },
+    points: { ko: ['태국 FDA 화장품 신고 절차 진행 예정', '5매 소포장 구성', '입고 시 요청 고객부터 안내'],
+      en: ['Thai FDA cosmetic registration to be completed first', 'Pack of 5 sheets', 'Requesters are contacted first on arrival'],
+      th: ['ต้องแจ้งเครื่องสำอางกับ อย.ไทยก่อน', 'แพ็ค 5 แผ่น', 'แจ้งลูกค้าที่ส่งคำขอก่อนเมื่อของถึง'] } },
+  { id: 'sauce', cat: 'food', img: 'img/sauce.webp', price: 69, status: 'soon',
+    tag: { ko: '3차 라인업', en: 'Third lineup', th: 'ชุดที่ 3' },
+    name: { ko: 'K-분말 소스 (떡볶이·불닭)', en: 'K-Powder Sauce (Tteokbokki · Buldak)', th: 'ผงปรุงรสเกาหลี (ต๊อกปกกี·สไปซี่)' },
+    sub: { ko: '태국 식품 수입 신고 후 판매', en: 'On sale after Thai food import registration', th: 'เริ่มขายหลังขึ้นทะเบียนนำเข้าอาหาร' },
+    desc: { ko: '떡볶이·불닭 맛을 집에서 내는 분말 소스입니다. 태국 식품 수입 신고를 마친 뒤 판매를 시작합니다.',
+      en: 'A powder sauce for making tteokbokki or buldak flavour at home. On sale once Thai food import registration is complete.',
+      th: 'ผงปรุงรสสำหรับทำต๊อกปกกีหรือรสสไปซี่ที่บ้าน จะเริ่มขายหลังขึ้นทะเบียนนำเข้าอาหารไทยเรียบร้อย' },
+    points: { ko: ['수입 신고 절차 진행 예정', '상온 보관 가능한 분말 타입', '입고 시 요청 고객부터 안내'],
+      en: ['Import registration to be completed first', 'Shelf-stable powder type', 'Requesters are contacted first on arrival'],
+      th: ['ต้องขึ้นทะเบียนนำเข้าก่อน', 'แบบผง เก็บอุณหภูมิห้องได้', 'แจ้งลูกค้าที่ส่งคำขอก่อนเมื่อถึง'] } }
+];
+
+var TRUST = [
+  { ico: '🏢', t: 'trust.1t', d: 'trust.1d' },
+  { ico: '✅', t: 'trust.2t', d: 'trust.2d' },
+  { ico: '💳', t: 'trust.3t', d: 'trust.3d' },
+  { ico: '📦', t: 'trust.4t', d: 'trust.4d' }
+];
+
+var SHIP_STAGES = [
+  { t: { ko: '주문 접수', en: 'Order received', th: 'รับคำสั่งซื้อ' },
+    d: { ko: '방콕 창고 재고를 확인하고 주문을 확정합니다.',
+      en: 'We check stock at the Bangkok warehouse and confirm the order.',
+      th: 'เราเช็คสต็อกที่คลังกรุงเทพฯ และยืนยันคำสั่งซื้อ' } },
+  { t: { ko: '출고', en: 'Dispatch', th: 'ส่งออก' },
+    d: { ko: '재고가 있으면 다음 날 출고합니다. 한국에서 들여오는 상품은 합포장(약 5일) 또는 항공(약 3일)으로 옵니다.',
+      en: 'In-stock items leave the next day. Items coming from Korea travel by consolidated box (about 5 days) or air (about 3 days).',
+      th: 'สินค้าที่มีสต็อกจะส่งวันถัดไป สินค้าจากเกาหลีมารวมพัสดุ (ประมาณ 5 วัน) หรือทางอากาศ (ประมาณ 3 วัน)' } },
+  { t: { ko: '방콕 도착·결제 안내', en: 'Arrives in Bangkok', th: 'ถึงกรุงเทพฯ' },
+    d: { ko: '도착하면 실물 사진과 금액을 보내드립니다. 확인 후 PromptPay 또는 착불로 결제합니다.',
+      en: 'On arrival we send a photo and the amount. You pay by PromptPay or cash on delivery.',
+      th: 'เมื่อถึงเราส่งรูปสินค้าและยอดเงินให้ตรวจ แล้วชำระผ่านพร้อมเพย์หรือเก็บเงินปลายทาง' } },
+  { t: { ko: '태국 내 배송', en: 'Delivered in Thailand', th: 'ส่งถึงในไทย' },
+    d: { ko: 'Flash / J&T 1~2일 · ฿499 이상 무료배송',
+      en: 'Flash / J&T 1–2 days · free over ฿499',
+      th: 'Flash / J&T 1–2 วัน · ส่งฟรีเมื่อครบ ฿499' } }
+];
+
+var REQ_FLOW = [
+  { t: { ko: '요청 접수', en: 'Send your request', th: 'ส่งคำขอ' },
+    d: { ko: '제품명·카테고리·희망 가격대·연락처만 남기면 됩니다. 선결제 없음.',
+      en: 'Leave the name, category, budget and contact. No prepayment.',
+      th: 'บอกชื่อสินค้า หมวด งบที่รับได้ และช่องทางติดต่อ ไม่ต้องจ่ายก่อน' } },
+  { t: { ko: '방콕 도착 안내', en: 'Photo from Bangkok', th: 'แจ้งเมื่อของถึง' },
+    d: { ko: '입고되면 실물 사진과 최종 가격, 결제 방법을 보내드립니다.',
+      en: 'When it lands we send a real photo, the final price and how to pay.',
+      th: 'เมื่อของเข้า เราส่งรูปของจริง ราคาสุดท้าย และวิธีชำระเงิน' } },
+  { t: { ko: '결제', en: 'Pay your way', th: 'ชำระเงิน' },
+    d: { ko: 'PromptPay 송금 또는 Flash / J&T 착불 중 편한 방법으로.',
+      en: 'PromptPay transfer, or pay on delivery with Flash / J&T.',
+      th: 'โอนพร้อมเพย์ หรือเก็บเงินปลายทางกับ Flash / J&T' } },
+  { t: { ko: '태국 내 배송', en: 'Delivered to your door', th: 'ส่งถึงบ้าน' },
+    d: { ko: '결제 확인 후 1~2일 안에 문 앞까지. ฿499 이상 무료배송.',
+      en: '1–2 days after payment clears. Free delivery over ฿499.',
+      th: 'หลังตรวจสอบยอด 1–2 วันถึงหน้าบ้าน ส่งฟรีเมื่อครบ ฿499' } }
+];
+
+var BRAND_BENEFITS = [
+  { no: '01', t: { ko: '태국 10~30대 고객 접점', en: 'A storefront for Thai shoppers 10–30', th: 'หน้าร้านสำหรับลูกค้าไทยวัย 10–30' },
+    d: { ko: 'K-Beauty·K-Fashion·K-POP·K-Food를 찾는 태국 젊은 고객에게 브랜드를 직접 보여 드립니다.',
+      en: 'Put your brand in front of young Thai shoppers looking for K-Beauty, K-Fashion, K-POP and K-Food.',
+      th: 'ให้แบรนด์ของคุณเข้าถึงลูกค้าวัยรุ่นไทยที่มองหา K-Beauty แฟชั่น K-POP และอาหารเกาหลี' } },
+  { no: '02', t: { ko: '방콕 물류·합포장', en: 'Bangkok logistics and consolidation', th: 'โลจิสติกส์และรวมพัสดุที่กรุงเทพฯ' },
+    d: { ko: '한국에서 사입한 상품을 방콕 법인에서 합포장해 태국 내 1~2일 배송으로 연결합니다.',
+      en: 'Goods sourced in Korea are consolidated at our Bangkok office and delivered within Thailand in 1–2 days.',
+      th: 'สินค้าจากเกาหลีรวมพัสดุที่ออฟฟิศกรุงเทพฯ แล้วส่งต่อในไทย 1–2 วัน' } },
+  { no: '03', t: { ko: '현지 결제 지원', en: 'Local payment support', th: 'รองรับการชำระเงินแบบไทย' },
+    d: { ko: 'PromptPay QR, 모바일뱅킹, Flash / J&T 착불 등 태국 고객이 쓰는 방식으로 결제를 받습니다.',
+      en: 'Customers pay the way they already do: PromptPay QR, mobile banking, or cash on delivery with Flash / J&T.',
+      th: 'ลูกค้าจ่ายแบบที่คุ้นเคย พร้อมเพย์ QR โมบายแบงก์กิ้ง หรือเก็บเงินปลายทาง Flash / J&T' } },
+  { no: '04', t: { ko: '3개 언어 응대', en: 'Support in three languages', th: 'ดูแล 3 ภาษา' },
+    d: { ko: '태국어·영어·한국어로 상품 안내와 고객 응대를 함께 처리합니다.',
+      en: 'Product pages and customer service in Thai, English and Korean.',
+      th: 'หน้าสินค้าและบริการลูกค้าทั้งภาษาไทย อังกฤษ และเกาหลี' } }
+];
+
+/* ---------- state ---------- */
+var lang = 'th';
+var curCat = 'all';
+var shopTab = 'catalog';
+var cart = [];
+var detailId = null, detailQty = 1;
+var lastOrder = null, lastReq = null;
+
+function t(key, vars) {
+  var dict = STR[lang] || {};
+  var s = dict[key] !== undefined ? dict[key] : (STR.ko[key] !== undefined ? STR.ko[key] : key);
+  if (!vars) return s;
+  return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+}
+function pick(o) { if (!o) return ''; return o[lang] !== undefined ? o[lang] : (o.ko || o.en || ''); }
+function esc(s) {
+  return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) {
+    return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+  });
+}
+function el(id) { return document.getElementById(id); }
+function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
+function money(n) { return '฿' + Number(n).toLocaleString('en-US'); }
+function readyCount() { return PRODUCTS.filter(function (p) { return p.status === 'ready'; }).length; }
+
+/* ---------- language ---------- */
+function autoLang() {
+  var tz = '';
+  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
+  var bl = (navigator.language || '').toLowerCase();
+  if (tz === 'Asia/Bangkok' || bl.indexOf('th') === 0) return 'th';
+  if (tz === 'Asia/Seoul' || bl.indexOf('ko') === 0) return 'ko';
+  return 'en';
+}
+function initialLang() {
+  var q = '';
+  try { q = (new URLSearchParams(location.search).get('lang') || '').toLowerCase(); } catch (e) {}
+  if (LANGS.indexOf(q) !== -1) return q;
+  var saved = null;
+  try { saved = localStorage.getItem(LANG_KEY); } catch (e) {}
+  if (saved && LANGS.indexOf(saved) !== -1) return saved;
+  return autoLang();
+}
+function setLang(l, manual) {
+  if (LANGS.indexOf(l) === -1) l = 'en';
+  lang = l;
+  document.documentElement.lang = l;
+  document.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
+  document.querySelectorAll('[data-i18n-html]').forEach(function (n) { n.innerHTML = t(n.getAttribute('data-i18n-html')); });
+  document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph'))); });
+  document.querySelectorAll('.lang-btn').forEach(function (b) { b.classList.toggle('active', b.getAttribute('data-lang') === lang); });
+  if (manual) { try { localStorage.setItem(LANG_KEY, lang); } catch (e) {} }
+  renderSellAreas();
+  renderCats();
+  renderProducts();
+  renderTrust();
+  renderReqFlow();
+  renderBrandBenefits();
+  fillReqSelects();
+  renderCartBar();
+  renderShipMsg();
+  renderCart();
+  calcShip(true);
+  if (el('pdOv').classList.contains('open') && detailId) renderDetail();
+  if (el('coOv').classList.contains('open')) renderCheckout();
+  if (lastOrder && el('doneOv').classList.contains('open')) renderDone();
+  if (lastReq && el('reqResult').classList.contains('on')) renderReqResult();
+  if (typeof refreshInstallUI === 'function') refreshInstallUI();
+}
+
+/* ---------- render: static blocks ---------- */
+function renderSellAreas() {
+  var box = el('sellGrid');
+  if (!box) return;
+  var areas = [
+    { key: 'catalog', no: '01', t: 'area1.t', d: 'area1.d', tag: t('area1.tag', { n: readyCount() }) },
+    { key: 'request', no: '02', t: 'area2.t', d: 'area2.d', tag: t('area2.tag') }
+  ];
+  box.innerHTML = areas.map(function (a) {
+    return '<button type="button" class="area-card' + (shopTab === a.key ? ' on' : '') + '" onclick="setTab(\'' + a.key + '\')">' +
+      '<span class="area-no">' + a.no + '</span>' +
+      '<span class="area-t">' + esc(t(a.t)) + '</span>' +
+      '<span class="area-d">' + esc(t(a.d)) + '</span>' +
+      '<span class="area-tag">' + esc(a.tag) + '</span></button>';
+  }).join('');
+}
+function renderCats() {
+  var box = el('cats');
+  if (!box) return;
+  box.innerHTML = CATS.map(function (c) {
+    var label = c.k === 'all' ? pick(c.label) + ' (' + PRODUCTS.length + ')' : (c.ico ? c.ico + ' ' : '') + pick(c.label);
+    return '<button type="button" class="cat' + (curCat === c.k ? ' active' : '') + '" onclick="setCat(\'' + c.k + '\')">' + esc(label) + '</button>';
+  }).join('');
+}
+function renderProducts() {
+  var box = el('grid');
+  if (!box) return;
+  var list = PRODUCTS.filter(function (p) { return curCat === 'all' || p.cat === curCat; });
+  box.innerHTML = list.map(function (p) {
+    var soon = p.status !== 'ready';
+    var cta = soon
+      ? '<button type="button" class="add-btn ghost" onclick="requestFor(\'' + p.id + '\')">' + esc(t('soon.cta')) + '</button>'
+      : '<button type="button" class="add-btn" onclick="addToCart(\'' + p.id + '\',1)">' + esc(t('add.long')) + '</button>';
+    return '<article class="p-card">' +
+      '<button type="button" class="p-open" onclick="openDetail(\'' + p.id + '\')" aria-label="' + esc(pick(p.name)) + '">' +
+        '<span class="p-img"><img src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy" width="900" height="900">' +
+          '<span class="p-tag' + (soon ? ' soon' : '') + '">' + esc(soon ? t('soon.tag') : pick(p.tag)) + '</span></span>' +
+        '<span class="p-body"><span class="p-name">' + esc(pick(p.name)) + '</span>' +
+          '<span class="p-sub">' + esc(pick(p.sub)) + '</span></span>' +
+      '</button>' +
+      '<div class="p-foot"><span class="price">' + money(p.price) + '</span>' + cta + '</div>' +
+    '</article>';
+  }).join('');
+}
+function renderTrust() {
+  var box = el('trustBox');
+  if (!box) return;
+  box.innerHTML = TRUST.map(function (x) {
+    return '<div class="trust-item"><span class="trust-ico">' + x.ico + '</span><div>' +
+      '<div class="trust-t">' + esc(t(x.t)) + '</div><div class="trust-d">' + esc(t(x.d)) + '</div></div></div>';
+  }).join('');
+}
+function renderReqFlow() {
+  var box = el('reqFlow');
+  if (!box) return;
+  box.innerHTML = REQ_FLOW.map(function (s, i) {
+    return '<div class="flow-step"><span class="flow-no">' + (i + 1) + '</span><div>' +
+      '<div class="flow-t">' + esc(pick(s.t)) + '</div><div class="flow-d">' + esc(pick(s.d)) + '</div></div></div>';
+  }).join('');
+}
+function renderBrandBenefits() {
+  var box = el('brandBenefits');
+  if (!box) return;
+  box.innerHTML = BRAND_BENEFITS.map(function (b) {
+    return '<div class="benefit-item"><span class="benefit-no">' + b.no + '</span><div>' +
+      '<div class="benefit-t">' + esc(pick(b.t)) + '</div><div class="benefit-d">' + esc(pick(b.d)) + '</div></div></div>';
+  }).join('');
+}
+function fillReqSelects() {
+  var c = el('reqCat'), b = el('reqBudget');
+  if (c && !c.options.length) {
+    c.innerHTML = CATS.filter(function (x) { return x.k !== 'all'; }).map(function (x) {
+      return '<option value="' + x.k + '">' + esc((x.ico ? x.ico + ' ' : '') + pick(x.label)) + '</option>';
+    }).join('') + '<option value="other">' + esc(lang === 'ko' ? '기타' : lang === 'th' ? 'อื่น ๆ' : 'Other') + '</option>';
+  } else if (c) {
+    var keep = c.value;
+    c.innerHTML = CATS.filter(function (x) { return x.k !== 'all'; }).map(function (x) {
+      return '<option value="' + x.k + '">' + esc((x.ico ? x.ico + ' ' : '') + pick(x.label)) + '</option>';
+    }).join('') + '<option value="other">' + esc(lang === 'ko' ? '기타' : lang === 'th' ? 'อื่น ๆ' : 'Other') + '</option>';
+    if (keep) c.value = keep;
+  }
+  if (b) {
+    var kb = b.value;
+    b.innerHTML = BUDGETS.map(function (x) { return '<option value="' + x.v + '">' + esc(pick(x.label)) + '</option>'; }).join('');
+    if (kb) b.value = kb;
+  }
+}
+
+/* ---------- tabs ---------- */
+function setTab(tb) {
+  shopTab = tb;
+  el('shopCatalog').hidden = tb !== 'catalog';
+  el('shopRequest').hidden = tb !== 'request';
+  el('tabCatalog').classList.toggle('active', tb === 'catalog');
+  el('tabRequest').classList.toggle('active', tb === 'request');
+  renderSellAreas();
+  if (tb === 'request') {
+    var y = el('shopRequest').getBoundingClientRect().top + window.pageYOffset - 70;
+    window.scrollTo({ top: y, behavior: 'smooth' });
+  }
+}
+function setCat(c) { curCat = c; renderCats(); renderProducts(); }
+
+/* ---------- cart ---------- */
+function cartQty() { return cart.reduce(function (s, x) { return s + x.qty; }, 0); }
+function totals() {
+  var sub = cart.reduce(function (s, x) { var p = byId(x.id); return s + (p ? p.price * x.qty : 0); }, 0);
+  return { sub: sub, ship: sub === 0 ? 0 : (sub >= FREE_SHIP ? 0 : BASE_SHIP) };
+}
+function saveCart() { try { localStorage.setItem('iam_cart', JSON.stringify(cart)); } catch (e) {} }
+function loadCart() {
+  try {
+    var raw = localStorage.getItem('iam_cart');
+    if (!raw) return;
+    var arr = JSON.parse(raw);
+    if (Array.isArray(arr)) {
+      cart = arr.filter(function (x) { return byId(x.id) && byId(x.id).status === 'ready'; })
+        .map(function (x) { return { id: x.id, qty: Math.max(1, Math.min(99, parseInt(x.qty, 10) || 1)) }; });
+    }
+  } catch (e) {}
+}
+function addToCart(id, qty) {
+  var p = byId(id);
+  if (!p || p.status !== 'ready') { requestFor(id); return; }
+  var n = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
+  var hit = cart.filter(function (x) { return x.id === id; })[0];
+  if (hit) {
+    if (hit.qty + n > 99) { toast(t('toast.max')); hit.qty = 99; }
+    else hit.qty += n;
+  } else cart.push({ id: id, qty: n });
+  saveCart(); renderCartBar(); renderCart(); renderShipMsg();
+  toast(t('toast.added'));
+}
+function setQty(id, qty) {
+  var n = parseInt(qty, 10) || 0;
+  if (n <= 0) { cart = cart.filter(function (x) { return x.id !== id; }); toast(t('toast.removed')); }
+  else cart = cart.map(function (x) { return x.id === id ? { id: id, qty: Math.min(99, n) } : x; });
+  saveCart(); renderCartBar(); renderCart(); renderShipMsg();
+}
+function removeItem(id) { cart = cart.filter(function (x) { return x.id !== id; }); saveCart(); renderCartBar(); renderCart(); renderShipMsg(); }
+function renderCartBar() {
+  var n = cartQty(), tt = totals();
+  el('cartCount').textContent = n ? (n === 1 ? t('cart.item1') : t('cart.items', { n: n })) : t('cart.empty');
+  el('cartTotal').textContent = money(tt.sub + tt.ship);
+  el('cartBtn').disabled = n === 0;
+}
+function renderShipMsg() {
+  var box = el('shipMsg');
+  if (!box) return;
+  var tt = totals();
+  if (tt.sub >= FREE_SHIP) box.innerHTML = t('ship.free');
+  else if (tt.sub > 0) box.innerHTML = t('ship.remain', { amt: FREE_SHIP - tt.sub });
+  else box.innerHTML = t('ship.base');
+}
+function renderCart() {
+  var body = el('cartBody'), foot = el('cartFoot');
+  if (!body || !foot) return;
+  if (!cart.length) {
+    body.innerHTML = '<div class="empty-box"><span class="big">🛍️</span>' + esc(t('cart.empty')) + '<br>' + esc(t('cart.emptyT')) + '</div>';
+    foot.innerHTML = '<button class="btn-secondary" type="button" onclick="closeOv(\'cartOv\')">' + esc(t('cart.keep')) + '</button>';
+    return;
+  }
+  var tt = totals();
+  body.innerHTML = cart.map(function (x) {
+    var p = byId(x.id); if (!p) return '';
+    return '<div class="ci-row"><img class="ci-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy">' +
+      '<div><div class="ci-name">' + esc(pick(p.name)) + '</div><div class="ci-price">' + money(p.price) + ' × ' + x.qty + ' = <b>' + money(p.price * x.qty) + '</b></div></div>' +
+      '<div class="ci-right"><div class="qty"><button type="button" aria-label="-" onclick="setQty(\'' + x.id + '\',' + (x.qty - 1) + ')">−</button>' +
+      '<span>' + x.qty + '</span><button type="button" aria-label="+" onclick="setQty(\'' + x.id + '\',' + (x.qty + 1) + ')">+</button></div>' +
+      '<button class="ci-del" type="button" onclick="removeItem(\'' + x.id + '\')">' + esc(t('cart.remove')) + '</button></div></div>';
+  }).join('');
+  var hint = tt.ship === 0 ? t('cart.freeDone') : t('cart.freeHint', { amt: FREE_SHIP - tt.sub });
+  foot.innerHTML =
+    '<div class="free-hint">' + esc(hint) + '</div>' +
+    '<div class="sum-line"><span>' + esc(t('cart.sub')) + '</span><b>' + money(tt.sub) + '</b></div>' +
+    '<div class="sum-line"><span>' + esc(t('cart.ship')) + '</span><b>' + (tt.ship === 0 ? esc(t('cart.free')) : money(tt.ship)) + '</b></div>' +
+    '<div class="sum-line total"><span>' + esc(t('cart.total')) + '</span><b>' + money(tt.sub + tt.ship) + '</b></div>' +
+    '<button class="btn-primary" type="button" style="margin-top:10px" onclick="closeOv(\'cartOv\');openCheckout()">' + esc(t('cart.checkout')) + '</button>';
+}
+
+/* ---------- product detail ---------- */
+function openDetail(id) {
+  var p = byId(id); if (!p) return;
+  detailId = id; detailQty = 1;
+  renderDetail();
+  openOv('pdOv');
+}
+function renderDetail() {
+  var p = byId(detailId); if (!p) return;
+  var soon = p.status !== 'ready';
+  var html = '<div class="sheet-head"><strong>' + esc(soon ? t('soon.tag') : pick(p.tag)) + '</strong>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button></div>' +
+    '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
+    '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
+    '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
+    '<div class="pd-price">' + money(p.price) + '</div>' +
+    '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
+    '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
+  if (soon) {
+    html += '<div class="soon-box">' + esc(t('detail.soon')) + '</div>' +
+      '<div class="pd-buy"><button class="btn-primary" type="button" onclick="closeOv(\'pdOv\');requestFor(\'' + p.id + '\')">' + esc(t('detail.request')) + '</button></div>';
+  } else {
+    html += '<div class="qty-row"><span class="lbl">' + esc(t('detail.qty')) + '</span>' +
+      '<div class="qty big"><button type="button" aria-label="-" onclick="detailStep(-1)">−</button><span>' + detailQty + '</span><button type="button" aria-label="+" onclick="detailStep(1)">+</button></div></div>' +
+      '<div class="pd-buy"><button class="btn-secondary" type="button" onclick="addDetail()">' + esc(t('detail.add')) + '</button>' +
+      '<button class="btn-primary" type="button" onclick="buyDetail()">' + esc(t('detail.buy')) + '</button></div>';
+  }
+  html += '<div class="info-box"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('detail.shipD')) + '</p>' +
+    '<b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.payD')) + '</p></div>';
+  el('pdSheet').innerHTML = html;
+}
+function detailStep(d) { detailQty = Math.max(1, Math.min(99, detailQty + d)); renderDetail(); }
+function addDetail() { addToCart(detailId, detailQty); closeOv('pdOv'); }
+function buyDetail() {
+  var id = detailId, q = detailQty;
+  var p = byId(id); if (!p) return;
+  cart = [{ id: id, qty: q }];
+  saveCart(); renderCartBar(); renderCart(); renderShipMsg();
+  closeOv('pdOv');
+  openCheckout();
+}
+
+/* ---------- checkout ---------- */
+function openCheckout() {
+  if (!cart.length) { toast(t('co.errEmpty')); return; }
+  renderCheckout();
+  openOv('coOv');
+}
+function renderCheckout() {
+  var tt = totals();
+  var rows = cart.map(function (x) {
+    var p = byId(x.id); if (!p) return '';
+    return '<div class="row"><span>' + esc(pick(p.name)) + ' × ' + x.qty + '</span><b>' + money(p.price * x.qty) + '</b></div>';
+  }).join('');
+  var html = '<div class="sheet-head"><strong>' + esc(t('co.title')) + '</strong>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'coOv\')" aria-label="close">✕</button></div>' +
+    '<div class="co-summary">' + rows +
+      '<div class="row"><span>' + esc(t('cart.ship')) + '</span><b>' + (tt.ship === 0 ? esc(t('cart.free')) : money(tt.ship)) + '</b></div>' +
+      '<div class="row total"><span>' + esc(t('cart.total')) + '</span><b>' + money(tt.sub + tt.ship) + '</b></div></div>' +
+    '<div class="form">' +
+      '<label class="fl" for="coName">' + esc(t('co.name')) + '</label>' +
+      '<input id="coName" type="text" maxlength="80" autocomplete="name" placeholder="' + esc(t('co.namePh')) + '">' +
+      '<label class="fl" for="coPhone">' + esc(t('co.phone')) + '</label>' +
+      '<input id="coPhone" type="text" maxlength="80" autocomplete="tel" placeholder="' + esc(t('co.phonePh')) + '">' +
+      '<label class="fl" for="coAddr">' + esc(t('co.addr')) + '</label>' +
+      '<textarea id="coAddr" maxlength="300" rows="2" placeholder="' + esc(t('co.addrPh')) + '"></textarea>' +
+      '<div class="row2">' +
+        '<div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="coZip">' + esc(t('co.zip')) + '</label>' +
+          '<input id="coZip" type="text" maxlength="10" inputmode="numeric" placeholder="' + esc(t('co.zipPh')) + '"></div>' +
+        '<div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="coMemo">' + esc(t('co.memo')) + '</label>' +
+          '<input id="coMemo" type="text" maxlength="200" placeholder="' + esc(t('co.memoPh')) + '"></div>' +
+      '</div>' +
+      '<div style="font-size:11px;font-weight:900;color:var(--muted);margin-top:6px">' + esc(t('co.payTitle')) + '</div>' +
+      '<label class="pay-opt sel" id="pay1box"><input type="radio" name="pay" value="promptpay" checked onchange="pickPay()">' +
+        '<span class="pt">' + esc(t('co.pay1')) + '</span><span class="pd" style="display:block">' + esc(t('co.pay1d')) + '</span></label>' +
+      '<label class="pay-opt" id="pay2box"><input type="radio" name="pay" value="cod" onchange="pickPay()">' +
+        '<span class="pt">' + esc(t('co.pay2')) + '</span><span class="pd" style="display:block">' + esc(t('co.pay2d')) + '</span></label>' +
+      '<label class="consent"><input type="checkbox" id="coConsent"> <span>' + esc(t('co.consent')) + '</span></label>' +
+      '<div class="err" id="coErr"></div>' +
+      '<button class="req-submit" type="button" onclick="submitOrder()">' + esc(t('co.submit')) + '</button>' +
+      '<div class="req-note">' + esc(t('co.note')) + '</div>' +
+    '</div>';
+  el('coSheet').innerHTML = html;
+}
+function pickPay() {
+  var v = (document.querySelector('input[name="pay"]:checked') || {}).value;
+  el('pay1box').classList.toggle('sel', v === 'promptpay');
+  el('pay2box').classList.toggle('sel', v === 'cod');
+}
+function coErr(msg) { var e = el('coErr'); if (!e) return; e.textContent = msg; e.classList.add('on'); }
+function clean(s) { return String(s || '').replace(/\s+/g, ' ').trim(); }
+function orderNo(prefix) {
+  var d = new Date();
+  var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  var alphabet = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789', s = '';
+  for (var i = 0; i < 4; i++) s += alphabet.charAt(Math.floor(Math.random() * alphabet.length));
+  return prefix + '-' + String(d.getFullYear()).slice(2) + p(d.getMonth() + 1) + p(d.getDate()) + '-' + s;
+}
+function stamp() {
+  var d = new Date(); var p = function (n) { return (n < 10 ? '0' : '') + n; };
+  return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
+}
+function submitOrder() {
+  var name = clean((el('coName') || {}).value), phone = clean((el('coPhone') || {}).value);
+  var addr = clean((el('coAddr') || {}).value), zip = clean((el('coZip') || {}).value);
+  var memo = clean((el('coMemo') || {}).value);
+  var consent = (el('coConsent') || {}).checked;
+  if (!name) { coErr(t('co.errName')); el('coName').focus(); return; }
+  if (!phone) { coErr(t('co.errPhone')); el('coPhone').focus(); return; }
+  if (!addr) { coErr(t('co.errAddr')); el('coAddr').focus(); return; }
+  if (!consent) { coErr(t('co.errConsent')); return; }
+  var pay = (document.querySelector('input[name="pay"]:checked') || {}).value || 'promptpay';
+  var tt = totals();
+  lastOrder = {
+    no: orderNo('IAM'), at: stamp(),
+    items: cart.map(function (x) { var p = byId(x.id); return { name: pick(p.name), qty: x.qty, price: p.price }; }),
+    sub: tt.sub, ship: tt.ship, total: tt.sub + tt.ship,
+    name: name, phone: phone, addr: addr, zip: zip, memo: memo, pay: pay
+  };
+  closeOv('coOv');
+  renderDone();
+  openOv('doneOv');
+}
+function orderBody(o) {
+  var lines = [];
+  lines.push(t('eml.header') + ' ' + o.no);
+  lines.push('');
+  lines.push(t('eml.items'));
+  o.items.forEach(function (x) { lines.push('- ' + x.name + ' x ' + x.qty + ' = ฿' + (x.price * x.qty)); });
+  lines.push('');
+  lines.push(t('eml.sum', { sub: o.sub, ship: o.ship === 0 ? t('eml.free') : '฿' + o.ship, total: o.total }));
+  lines.push('');
+  lines.push(t('eml.customer'));
+  lines.push((lang === 'ko' ? '이름: ' : lang === 'th' ? 'ชื่อ: ' : 'Name: ') + o.name);
+  lines.push((lang === 'ko' ? '연락처: ' : lang === 'th' ? 'ติดต่อ: ' : 'Contact: ') + o.phone);
+  lines.push((lang === 'ko' ? '주소: ' : lang === 'th' ? 'ที่อยู่: ' : 'Address: ') + o.addr + (o.zip ? ' ' + o.zip : ''));
+  if (o.memo) lines.push((lang === 'ko' ? '요청사항: ' : lang === 'th' ? 'หมายเหตุ: ' : 'Notes: ') + o.memo);
+  lines.push('');
+  lines.push(t('eml.pay'));
+  lines.push(o.pay === 'cod' ? t('pay.name2') : t('pay.name1'));
+  lines.push('');
+  lines.push(t('eml.foot'));
+  return lines.join('\n');
+}
+function mailto(to, subject, body) {
+  return 'mailto:' + to + '?subject=' + encodeURIComponent(subject) + '&body=' + encodeURIComponent(body);
+}
+function renderDone() {
+  var o = lastOrder; if (!o) return;
+  var rows = o.items.map(function (x) { return '<div class="row"><span>' + esc(x.name) + ' × ' + x.qty + '</span><b>฿' + (x.price * x.qty) + '</b></div>'; }).join('');
+  var html = '<div class="sheet-head"><strong>' + esc(t('done.title')) + '</strong>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'doneOv\')" aria-label="close">✕</button></div>' +
+    '<div class="req-sub">' + esc(t('done.lead')) + '</div>' +
+    '<div class="order-no"><small>' + esc(t('done.no')) + '</small>' + esc(o.no) + '</div>' +
+    '<div class="co-summary">' + rows +
+      '<div class="row"><span>' + esc(t('cart.ship')) + '</span><b>' + (o.ship === 0 ? esc(t('cart.free')) : '฿' + o.ship) + '</b></div>' +
+      '<div class="row total"><span>' + esc(t('cart.total')) + '</span><b>฿' + o.total + '</b></div></div>' +
+    '<div class="act-row two">' +
+      '<a class="btn-primary" href="' + esc(mailto(SHOP_MAIL, t('eml.subject', { no: o.no }), orderBody(o))) + '" onclick="toast(t(\'toast.mail\'))">' + esc(t('done.send')) + '</a>' +
+      '<button class="btn-secondary" type="button" onclick="copyOrder()">' + esc(t('done.copy')) + '</button></div>' +
+    '<div class="req-note" style="margin-top:9px">' + esc(t('done.hint')) + '</div>' +
+    '<div class="req-note" style="margin-top:6px">' + esc(t('done.after')) + '</div>' +
+    '<button class="btn-plain" type="button" onclick="closeOv(\'doneOv\')">' + esc(t('done.close')) + '</button>';
+  el('doneSheet').innerHTML = html;
+}
+function copyText(txt) {
+  function fallback() {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed'; ta.style.left = '-9999px';
+      document.body.appendChild(ta); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      toast(ok ? t('toast.copied') : t('toast.copyFail'));
+    } catch (e) { toast(t('toast.copyFail')); }
+  }
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(txt).then(function () { toast(t('toast.copied')); }, fallback);
+  } else fallback();
+}
+function copyOrder() { if (lastOrder) copyText(orderBody(lastOrder)); }
+
+/* ---------- request ---------- */
+function requestFor(id) {
+  var p = byId(id);
+  setTab('request');
+  setTimeout(function () {
+    var n = el('reqName');
+    if (p && n) { n.value = pick(p.name); }
+    if (p) { var c = el('reqCat'); if (c) c.value = p.cat; }
+    var form = el('reqForm');
+    if (form) form.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    toast(t('toast.noProd'));
+  }, 320);
+}
+function reqErr(msg) { var e = el('reqErr'); e.textContent = msg; e.classList.add('on'); }
+function submitRequest(ev) {
+  if (ev) ev.preventDefault();
+  var name = clean(el('reqName').value), contact = clean(el('reqContact').value);
+  var link = clean(el('reqLink').value), qty = parseInt(el('reqQty').value, 10) || 1;
+  var catKey = el('reqCat').value, bud = el('reqBudget').value;
+  if (!name) { reqErr(t('req.errName')); el('reqName').focus(); return false; }
+  if (!contact) { reqErr(t('req.errContact')); el('reqContact').focus(); return false; }
+  el('reqErr').classList.remove('on');
+  var catObj = CATS.filter(function (c) { return c.k === catKey; })[0];
+  lastReq = {
+    no: orderNo('REQ'), at: stamp(), name: name, link: link, qty: qty, contact: contact,
+    cat: catObj ? pick(catObj.label) : catKey,
+    budget: pick((BUDGETS.filter(function (b) { return b.v === bud; })[0] || BUDGETS[0]).label)
+  };
+  renderReqResult();
+  el('reqForm').style.display = 'none';
+  el('reqResult').classList.add('on');
+  el('reqResult').scrollIntoView({ behavior: 'smooth', block: 'center' });
+  return false;
+}
+function reqBody(r) {
+  return t('req.mailBody', { name: r.name, cat: r.cat, budget: r.budget, qty: r.qty, link: r.link || '-', contact: r.contact }) +
+    '\n\n' + t('req.mailHeader') + ' ' + r.no + ' · ' + r.at;
+}
+function renderReqResult() {
+  var r = lastReq; if (!r) return;
+  el('reqNo').textContent = r.no;
+  el('reqSum').textContent = reqBody(r);
+  el('reqMail').setAttribute('href', mailto(SHOP_MAIL, t('req.mailSubject', { no: r.no }), reqBody(r)));
+  el('reqMail').setAttribute('onclick', "toast(t('toast.mail'))");
+}
+function copyReq() { if (lastReq) copyText(reqBody(lastReq)); }
+function resetReq() {
+  lastReq = null;
+  el('reqResult').classList.remove('on');
+  el('reqForm').style.display = '';
+  el('reqForm').reset();
+  el('reqErr').classList.remove('on');
+}
+
+/* ---------- shipping preview ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
+function dLabel(d) {
+  try {
+    var loc = lang === 'ko' ? 'ko-KR' : (lang === 'th' ? 'th-TH' : 'en-GB');
+    return d.toLocaleDateString(loc, { month: 'short', day: 'numeric', weekday: 'short' });
+  } catch (e) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+}
+function calcShip(silent) {
+  var box = el('tkSteps'); if (!box) return;
+  var input = el('shipDate');
+  if (!input.value) {
+    var t0 = new Date();
+    input.value = t0.getFullYear() + '-' + pad2(t0.getMonth() + 1) + '-' + pad2(t0.getDate());
+  }
+  var parts = input.value.split('-');
+  if (parts.length !== 3) { if (!silent) toast(t('tk.err')); return; }
+  var base = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
+  var air = el('shipMode').value === 'air';
+  var offs = air ? [0, 1, 5, 6] : [0, 2, 7, 8];
+  box.innerHTML = SHIP_STAGES.map(function (s, i) {
+    var d = addDays(base, offs[i]);
+    return '<div class="tk-step' + (i === 0 ? ' now' : '') + '"><span class="tk-dot">' + (i + 1) + '</span>' +
+      '<div><div class="tk-t">' + esc(pick(s.t)) + '</div><div class="tk-d">' + esc(pick(s.d)) + '</div></div>' +
+      '<span class="tk-date">' + esc(dLabel(d)) + '</span></div>';
+  }).join('');
+}
+
+/* ---------- overlays / toast ---------- */
+var openStack = [];
+function openOv(id) {
+  var o = el(id); if (!o) return;
+  o.classList.add('open');
+  if (openStack.indexOf(id) === -1) openStack.push(id);
+  document.body.classList.add('lock');
+}
+function closeOv(id) {
+  var o = el(id); if (!o) return;
+  o.classList.remove('open');
+  openStack = openStack.filter(function (x) { return x !== id; });
+  if (!openStack.length) document.body.classList.remove('lock');
+}
+function closeAll() { openStack.slice().forEach(closeOv); }
+document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openStack.length) closeOv(openStack[openStack.length - 1]); });
+var toastTimer = null;
+function toast(msg) {
+  var b = el('toast'); if (!b) return;
+  b.textContent = msg; b.classList.add('on');
+  clearTimeout(toastTimer);
+  toastTimer = setTimeout(function () { b.classList.remove('on'); }, 2600);
+}
+
+/* ---------- PWA ---------- */
+var deferredPrompt = null;
+function isIos() { var ua = navigator.userAgent || ''; if (/iPad|iPhone|iPod/.test(ua)) return true; return navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1; }
+function isAndroid() { return /Android/i.test(navigator.userAgent || ''); }
+function isInApp() { var ua = navigator.userAgent || ''; return /( Line\/|FBAN|FBAV|FB_IAB|Instagram|KAKAOTALK|NAVER\(inapp|DaumApps|Twitter|; wv\)|GSA\/)/i.test(ua); }
+function isStandalone() {
+  try {
+    if (window.matchMedia && (window.matchMedia('(display-mode: standalone)').matches || window.matchMedia('(display-mode: minimal-ui)').matches || window.matchMedia('(display-mode: fullscreen)').matches)) return true;
+  } catch (e) {}
+  if (navigator.standalone === true) return true;
+  return /^(android-app|ios-app):/i.test(document.referrer || '');
+}
+window.addEventListener('beforeinstallprompt', function (e) { e.preventDefault(); deferredPrompt = e; refreshInstallUI(); });
+window.addEventListener('appinstalled', function () { deferredPrompt = null; refreshInstallUI(); });
+function refreshInstallUI() {
+  var row = el('installRow'); if (row) row.hidden = isStandalone();
+}
+function stepBlock(titleKey, keys) {
+  return '<div class="step-block"><h3>' + esc(t(titleKey)) + '</h3><ol>' +
+    keys.map(function (k) { return '<li>' + esc(t(k)) + '</li>'; }).join('') + '</ol></div>';
+}
+function renderInstallSteps() {
+  var box = el('installSteps'); if (!box) return;
+  var html;
+  if (isIos()) html = stepBlock('install.iosTitle', ['install.ios1', 'install.ios2', 'install.ios3']);
+  else if (isAndroid()) html = stepBlock('install.andTitle', ['install.and1', 'install.and2', 'install.and3']);
+  else html = stepBlock('install.desktopTitle', ['install.desktop1', 'install.desktop2']);
+  box.innerHTML = html;
+  var inapp = el('installInapp'); if (inapp) inapp.hidden = !isInApp();
+}
+function startInstall() {
+  if (isStandalone()) { refreshInstallUI(); return; }
+  if (deferredPrompt) {
+    var ev = deferredPrompt; deferredPrompt = null;
+    try {
+      ev.prompt();
+      if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () { refreshInstallUI(); }).catch(function () {});
+      return;
+    } catch (e) {}
+  }
+  renderInstallSteps();
+  openOv('installOv');
+}
+
+/* manifest fallback: some static hosts serve .webmanifest with a wrong type */
+var MANIFEST_FALLBACK = {
+  name: 'iamregent', short_name: 'iamregent',
+  description: 'iamregent · Korean lifestyle picks shipped from Bangkok',
+  lang: 'th', start_url: 'index.html', scope: './', display: 'standalone',
+  background_color: '#ffffff', theme_color: '#3B6DFC',
+  icons: [
+    { src: 'icon-192.png', sizes: '192x192', type: 'image/png', purpose: 'any' },
+    { src: 'icon-512.png', sizes: '512x512', type: 'image/png', purpose: 'any' },
+    { src: 'icon-maskable-512.png', sizes: '512x512', type: 'image/png', purpose: 'maskable' }
+  ]
+};
+function ensureManifest() {
+  var link = document.querySelector('link[rel="manifest"]');
+  if (!link || typeof Blob === 'undefined' || !window.URL || !URL.createObjectURL) return;
+  var base = location.href.replace(/[?#].*$/, '').replace(/[^\/]*$/, '');
+  var settled = false;
+  function useBlob() {
+    if (settled) return; settled = true;
+    try {
+      var copy = JSON.parse(JSON.stringify(MANIFEST_FALLBACK));
+      function abs(u) { return /^https?:/i.test(u) ? u : base + String(u).replace(/^\.\//, ''); }
+      copy.start_url = abs(copy.start_url); copy.scope = base;
+      copy.icons = copy.icons.map(function (ic) { return { src: abs(ic.src), sizes: ic.sizes, type: ic.type, purpose: ic.purpose }; });
+      link.href = URL.createObjectURL(new Blob([JSON.stringify(copy)], { type: 'application/manifest+json' }));
+    } catch (e) {}
+  }
+  var timer = setTimeout(useBlob, 1800);
+  try {
+    fetch('manifest.webmanifest', { cache: 'no-store' }).then(function (r) {
+      clearTimeout(timer);
+      var ct = (r.headers.get('content-type') || '').toLowerCase();
+      if (!r.ok || (ct && ct.indexOf('json') === -1 && ct.indexOf('manifest') === -1)) useBlob();
+      else settled = true;
+    }).catch(function () { clearTimeout(timer); useBlob(); });
+  } catch (e) { clearTimeout(timer); useBlob(); }
+}
+function registerSW() {
+  if (!('serviceWorker' in navigator)) return;
+  if (!(location.protocol === 'https:' || location.hostname === 'localhost' || location.hostname === '127.0.0.1')) return;
+  try { navigator.serviceWorker.register('sw.js').catch(function () {}); } catch (e) {}
+}
+
+/* ---------- brand mail ---------- */
+function wireBrandMail() {
+  var a = el('brandMail'); if (!a) return;
+  a.setAttribute('href', mailto(SHOP_MAIL, t('brand.subject'), t('brand.body')));
+}
+
+/* ---------- init ---------- */
+(function init() {
+  loadCart();
+  setLang(initialLang(), false);
+  fillReqSelects();
+  renderShipMsg();
+  renderCartBar();
+  renderCart();
+  calcShip(true);
+  wireBrandMail();
+  refreshInstallUI();
+  ensureManifest();
+  registerSW();
+  var sm = el('shipMode'); if (sm) sm.addEventListener('change', function () { calcShip(true); });
+  var sd = el('shipDate'); if (sd) sd.addEventListener('change', function () { calcShip(true); });
+  var origSetLang = window.setLang;
+  window.setLang = function (l, m) { origSetLang(l, m); wireBrandMail(); };
+})();
+</script>
+</body>
+</html>
