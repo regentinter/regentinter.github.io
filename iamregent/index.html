@@ -461,8 +461,9 @@ input,select,textarea{font-family:inherit}
   background:rgba(255,255,255,.10);transform:rotate(22deg);pointer-events:none;
 }
 .svc-kicker{font-size:11.5px;font-weight:800;line-height:1.4;opacity:.92;position:relative;z-index:1}
-.svc-title{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.25;margin-top:2px;position:relative;z-index:1}
-.svc-sum{font-size:12px;font-weight:700;line-height:1.5;opacity:.9;position:relative;z-index:1}
+.svc-title{font-size:23px;font-weight:900;letter-spacing:-.025em;line-height:1.22;margin-top:3px;position:relative;z-index:1}
+.svc-sum{font-size:12.5px;font-weight:700;line-height:1.5;opacity:.9;position:relative;z-index:1}
+.svc-detail{font-size:12px;font-weight:900;line-height:1.45;margin-top:8px;position:relative;z-index:1;opacity:.98}
 .svc-ico{position:absolute;left:16px;bottom:16px;width:44px;height:44px;z-index:1;opacity:.97}
 .svc-ico svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .svc-arrow{
@@ -496,7 +497,8 @@ input,select,textarea{font-family:inherit}
 .svc-hero .svc-kicker{font-size:11.5px}
 .svc-hero h3{font-size:21px;font-weight:900;letter-spacing:-.02em;margin:5px 0 0;line-height:1.25}
 .svc-hero p{font-size:12.5px;line-height:1.6;margin:9px 0 0;opacity:.94}
-.svc-hero .svc-ico{position:static;width:38px;height:38px;margin-top:12px}
+.svc-hero .svc-ico{position:static;display:block;width:38px;height:38px;margin-top:14px}
+.svc-hero .svc-ico svg{width:38px;height:38px}
 .svc-block{margin-top:14px}
 .svc-block h4{font-size:12px;font-weight:900;color:var(--blue);margin:0 0 8px;letter-spacing:.02em}
 .svc-steps{display:grid;gap:0}
@@ -557,7 +559,8 @@ input,select,textarea{font-family:inherit}
 .ft-copy{margin-top:10px;color:#7d8597}
 .ft-biz{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1.85;color:#77808f}
 .ft-biz b{color:#aab2c2;font-weight:800}
-.ft-biz span{display:inline-block;margin-right:12px}
+.ft-biz span{display:inline-block;margin-right:18px}
+.ft-biz b{margin-right:5px}
 @media (max-width:900px){
   .ft-grid{grid-template-columns:1fr 1fr;gap:20px}
   .ft-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
@@ -1984,6 +1987,7 @@ var SERVICES = [
     kicker: { ko: '태국 현지 창고 보유 상품', en: 'Stocked in our Bangkok warehouse', th: 'มีสินค้าพร้อมที่คลังกรุงเทพฯ' },
     title: { ko: '방콕 바로배송', en: 'Bangkok fast delivery', th: 'ส่งด่วนจากกรุงเทพฯ' },
     summary: { ko: '당일~익일 빠른 도착', en: 'Arrives in a day or two', th: 'ถึงมือภายใน 1–2 วัน' },
+    detail: { ko: '฿499 이상 무료배송', en: 'Free delivery over ฿499', th: 'ส่งฟรีเมื่อครบ ฿499' },
     label: { ko: '배송 서비스', en: 'Delivery service', th: 'บริการจัดส่ง' },
     lead: { ko: '방콕 창고에 미리 준비해 둔 상품입니다. 주문을 확인하면 바로 출고해 태국 어디든 1~2일 안에 받아 보실 수 있습니다.',
       en: 'These items are already in our Bangkok warehouse. Once your order is confirmed they leave straight away and reach you anywhere in Thailand within 1–2 days.',
@@ -2006,6 +2010,7 @@ var SERVICES = [
     kicker: { ko: '한국 여러 상품 한 번에', en: 'Several Korean items in one box', th: 'รวมสินค้าเกาหลีหลายชิ้นในกล่องเดียว' },
     title: { ko: '한국 합포장', en: 'Korea consolidated', th: 'รวมพัสดุจากเกาหลี' },
     summary: { ko: '주문 취합으로 국제배송비 절감', en: 'Pooled orders cut the freight', th: 'รวมออเดอร์ลดค่าขนส่ง' },
+    detail: { ko: '합포장 주 1회 출고', en: 'One consolidated box a week', th: 'พัสดุรวมสัปดาห์ละ 1 ครั้ง' },
     label: { ko: '물류 서비스', en: 'Logistics service', th: 'บริการโลจิสติกส์' },
     lead: { ko: '한국 창고에서 주문을 취합해 한 상자로 보냅니다. 여러 상품을 담아도 배송비를 나눠 부담하니 훨씬 저렴합니다.',
       en: 'We collect orders at our Korea warehouse and send them in one consolidated box, so the international freight is shared across everything you bought.',
@@ -2029,6 +2034,7 @@ var SERVICES = [
     kicker: { ko: '선결제 특별 할인가', en: 'Special prepaid price', th: 'ราคาพิเศษสำหรับจ่ายล่วงหน้า' },
     title: { ko: '공동구매 특가', en: 'Group Buy deal', th: 'ดีลซื้อร่วมกัน' },
     summary: { ko: '목표 인원 달성 시 즉시 발송', en: 'Ships as soon as the target is met', th: 'ส่งทันทีเมื่อครบเป้าหมาย' },
+    detail: { ko: '선결제 시 약 10% 할인', en: 'About 10% off with Prepaid', th: 'พรีเพดลดประมาณ 10%' },
     label: { ko: '구매 서비스', en: 'Buying service', th: 'บริการสั่งซื้อ' },
     lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다.',
       en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price.',
@@ -2052,6 +2058,7 @@ var SERVICES = [
     kicker: { ko: '한국 상품 맞춤 소싱', en: 'Sourced to order from Korea', th: 'หาสินค้าเกาหลีตามต้องการ' },
     title: { ko: '이거 사주세요', en: 'Request Item', th: 'ฝากซื้อสินค้าเกาหลี' },
     summary: { ko: '원하는 제품 링크·이름 접수', en: 'Send a link or a name', th: 'ส่งลิงก์หรือชื่อสินค้า' },
+    detail: { ko: '접수 후 1일 내 연락', en: 'We reply within a day', th: 'ติดต่อกลับภายใน 1 วัน' },
     label: { ko: '요청 서비스', en: 'Request service', th: 'บริการฝากซื้อ' },
     lead: { ko: '한국에서 사다 드렸으면 하는 제품을 이름이나 링크로 남겨 주세요. 저희가 찾아 가격과 일정을 안내드립니다.',
       en: 'Leave the name or a link of anything you would like us to buy in Korea. We find it and come back with the price and timing.',
@@ -2860,6 +2867,7 @@ function renderServices() {
         '<span class="svc-kicker">' + esc(pick(v.kicker)) + '</span>' +
         '<span class="svc-title">' + esc(pick(v.title)) + '</span>' +
         '<span class="svc-sum">' + esc(pick(v.summary)) + '</span>' +
+        '<span class="svc-detail">' + esc(pick(v.detail)) + '</span>' +
         '<span class="svc-ico">' + SVC_ICON[v.ico] + '</span>' +
         '<span class="svc-arrow">&#8594;</span>' +
       '</button>' +
