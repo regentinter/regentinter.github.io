@@ -164,7 +164,7 @@
   .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn { color: #c59b27; }
   /* hover only where a real pointer can hover — on touch the menu is tap-driven */
   @media (hover: hover) and (pointer: fine) {
-    .nav-shop:hover .nav-shop-btn { color: #c59b27; }
+    .nav-shop:not(.dismissed):hover .nav-shop-btn { color: #c59b27; }
   }
   /* hover bridge — keeps :hover alive while the pointer crosses the gap into the menu */
   .nav-shop::after {
@@ -187,7 +187,7 @@
     opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
   }
   @media (hover: hover) and (pointer: fine) {
-    .nav-shop:hover .nav-shop-menu {
+    .nav-shop:not(.dismissed):hover .nav-shop-menu {
       opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
     }
   }
@@ -211,7 +211,7 @@
   .m-shop.open .nav-shop-menu { transform: translateY(0); }
   .m-shop:has(.nav-shop-btn:focus-visible) .nav-shop-menu { transform: translateY(0); }
   @media (hover: hover) and (pointer: fine) {
-    .m-shop:hover .nav-shop-menu { transform: translateY(0); }
+    .m-shop:not(.dismissed):hover .nav-shop-menu { transform: translateY(0); }
   }
   .m-shop .nav-shop-item { height: 48px; }
   /* touch screens: finger-sized tap target for SHOP, without shifting the nav layout */
@@ -1058,7 +1058,7 @@
         Shop
       </button>
       <div class="nav-shop-menu" role="menu">
-        <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">Online Shop</a>
+        <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">Online Shop</a>
         <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">Offline Outlet</a>
       </div>
     </div>
@@ -1070,7 +1070,7 @@
           Shop
         </button>
         <div class="nav-shop-menu" role="menu">
-          <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">Online Shop</a>
+          <a class="nav-shop-item" role="menuitem" href="#iamregent-platform" onclick="activateVMenu(1);closeShopMenu()">Online Shop</a>
           <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">Offline Outlet</a>
         </div>
       </div>
@@ -1107,7 +1107,7 @@
     <p data-lang="th">การค้าเกาหลี–ไทย · การขึ้นทะเบียนผลิตภัณฑ์ · ความงามและการแพทย์ · การตลาดร่วม 3-Way</p>
   </div>
   <div class="m-drawer-foot">
-    <a class="m-drawer-ig" href="./iamregent/" onclick="closeMobileMenu()"><span data-lang="ko">🛍️ 온라인 쇼핑몰 · iamregent &rarr;</span><span data-lang="en">🛍️ Online Shop · iamregent &rarr;</span><span data-lang="th">🛍️ ร้านค้าออนไลน์ · iamregent &rarr;</span></a>
+    <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)"><span data-lang="ko">🛍️ 온라인 쇼핑몰 · iamregent &rarr;</span><span data-lang="en">🛍️ Online Shop · iamregent &rarr;</span><span data-lang="th">🛍️ ร้านค้าออนไลน์ · iamregent &rarr;</span></a>
     <a class="m-drawer-ig" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)"><span data-lang="ko">🏬 오프라인 아웃렛 · Goeunshop &rarr;</span><span data-lang="en">🏬 Offline Outlet · Goeunshop &rarr;</span><span data-lang="th">🏬 เอาท์เล็ตออฟไลน์ · Goeunshop &rarr;</span></a>
     <div class="m-drawer-mail">info@regentinter.com &middot; SEOUL &amp; BANGKOK</div>
   </div>
@@ -2457,6 +2457,7 @@ function setShopMenu(host, open) {
     if (b) b.setAttribute('aria-expanded', 'false');
   });
   host.classList.toggle('open', open);
+  if (open) host.classList.remove('dismissed');
   const btn = host.querySelector('.nav-shop-btn');
   if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   if (open) shopOpenedAt = Date.now();
@@ -2470,11 +2471,28 @@ function toggleShopMenu(ev) {
 function closeShopMenu() {
   document.querySelectorAll('.nav-shop.open').forEach(function (h) {
     h.classList.remove('open');
+    h.classList.add('dismissed');
     const b = h.querySelector('.nav-shop-btn');
     if (b) b.setAttribute('aria-expanded', 'false');
   });
 }
+document.querySelectorAll('.nav-shop').forEach(function (h) {
+  h.addEventListener('pointerenter', function () { h.classList.remove('dismissed'); });
+  h.addEventListener('pointerleave', function () { h.classList.remove('dismissed'); });
+});
 document.addEventListener('click', function (e) {
+  const item = e.target.closest ? e.target.closest('.nav-shop-item') : null;
+  if (item) {
+    /* a hover-opened dropdown has no .open class — dismiss the host so the click closes it */
+    const h = item.closest('.nav-shop');
+    if (h) {
+      h.classList.remove('open');
+      h.classList.add('dismissed');
+      const b = h.querySelector('.nav-shop-btn');
+      if (b) b.setAttribute('aria-expanded', 'false');
+    }
+    return;
+  }
   if (!e.target.closest('.nav-shop')) closeShopMenu();
 });
 /* close on a real scroll only — a tap on mobile fires a tiny scroll that used to shut the menu at once */
