@@ -445,23 +445,141 @@ input,select,textarea{font-family:inherit}
 .trust-t{font-size:12.5px;font-weight:900;line-height:1.35}
 .trust-d{font-size:11px;color:var(--muted);margin-top:3px;line-height:1.55}
 
-/* ---------- footer ---------- */
-.foot{background:#fff;border-top:1px solid var(--line);margin-top:30px;padding:24px 0 26px}
-.foot-in{max-width:var(--max);margin:0 auto;padding:0 18px}
-.foot-top{display:flex;gap:18px;justify-content:space-between;flex-wrap:wrap;align-items:flex-start}
-.foot-brandline{font-size:15px;font-weight:900;color:var(--ink)}
-.foot-brandline small{display:block;font-size:11px;font-weight:700;color:var(--muted);margin-top:4px;letter-spacing:0;line-height:1.6}
-.foot-links{display:flex;gap:8px;flex-wrap:wrap}
-.foot-btn{
-  display:inline-flex;align-items:center;gap:6px;border:1px solid var(--blue-line);background:var(--blue-soft);
-  color:var(--blue);border-radius:999px;padding:10px 16px;font-size:12.5px;font-weight:900;cursor:pointer;text-decoration:none;line-height:1.3;
+/* ---------- service cards ---------- */
+.svc-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:14px}
+@media (max-width:900px){ .svc-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px} }
+.svc-item{min-width:0;display:flex;flex-direction:column;gap:8px}
+.svc{
+  position:relative;overflow:hidden;text-align:left;border:0;cursor:pointer;min-width:0;
+  border-radius:18px;padding:18px 16px 16px;color:#fff;font:inherit;
+  display:flex;flex-direction:column;gap:5px;min-height:318px;
+  transition:transform .16s ease,box-shadow .16s ease;
 }
-.foot-btn.plain{border-color:var(--line);background:#fff;color:var(--muted)}
-.foot-info{margin-top:16px;font-size:11px;color:var(--muted);line-height:1.75;border-top:1px solid var(--line-2);padding-top:14px}
-.foot-info b{color:var(--text)}
-.foot-notice{margin-top:10px;font-size:10.5px;color:var(--muted);line-height:1.7;max-width:860px}
-.foot-notice strong{display:block;color:var(--text);font-size:10.5px;margin-bottom:2px}
-.foot-copy{margin-top:12px;font-size:10.5px;color:var(--var-2,#9aa1ae)}
+.svc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -26px rgba(16,24,40,.75)}
+.svc::after{
+  content:"";position:absolute;right:-42px;bottom:-64px;width:190px;height:190px;border-radius:44px;
+  background:rgba(255,255,255,.10);transform:rotate(22deg);pointer-events:none;
+}
+.svc-kicker{font-size:11.5px;font-weight:800;line-height:1.4;opacity:.92;position:relative;z-index:1}
+.svc-title{font-size:21px;font-weight:900;letter-spacing:-.02em;line-height:1.25;margin-top:2px;position:relative;z-index:1}
+.svc-sum{font-size:12px;font-weight:700;line-height:1.5;opacity:.9;position:relative;z-index:1}
+.svc-ico{position:absolute;left:16px;bottom:16px;width:44px;height:44px;z-index:1;opacity:.97}
+.svc-ico svg{width:100%;height:100%;display:block;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.svc-arrow{
+  position:absolute;right:14px;bottom:16px;width:28px;height:28px;border-radius:50%;z-index:1;
+  background:rgba(255,255,255,.18);display:flex;align-items:center;justify-content:center;font-size:14px;font-weight:900;
+}
+.svc-label{font-size:11px;font-weight:800;color:var(--muted);padding-left:2px}
+.svc-bkk{background:linear-gradient(160deg,#4A78FF 0%,#2A55E6 100%)}
+.svc-kr{background:linear-gradient(160deg,#FFD552 0%,#F2B200 100%);color:#33260a}
+.svc-kr .svc-arrow{background:rgba(51,38,10,.12)}
+.svc-gb{background:linear-gradient(160deg,#243252 0%,#0C1526 100%)}
+.svc-gb .svc-title{color:#FFD24A}
+.svc-req{background:linear-gradient(160deg,#EFF3FF 0%,#DFE8FF 100%);color:#1B3AC0;border:1px solid #cfdaff}
+.svc-req .svc-arrow{background:rgba(27,58,192,.10)}
+.svc-req::after{background:rgba(59,109,252,.06)}
+@media (max-width:900px){
+  .svc{min-height:206px;padding:14px 13px 13px;border-radius:16px}
+  .svc-kicker{font-size:10px}
+  .svc-title{font-size:16px}
+  .svc-sum{font-size:10.5px}
+  .svc-ico{width:30px;height:30px;left:13px;bottom:13px}
+  .svc-arrow{width:22px;height:22px;font-size:11px;right:11px;bottom:13px}
+  .svc-label{font-size:10px}
+  .svc::after{width:120px;height:120px;right:-30px;bottom:-44px}
+}
+.svc-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:16px;justify-content:center}
+.svc-chips span{background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 13px;font-size:11.5px;font-weight:800;color:#4b5563;white-space:nowrap}
+
+/* ---------- service modal ---------- */
+.svc-hero{border-radius:16px;padding:18px;color:#fff;position:relative;overflow:hidden}
+.svc-hero .svc-kicker{font-size:11.5px}
+.svc-hero h3{font-size:21px;font-weight:900;letter-spacing:-.02em;margin:5px 0 0;line-height:1.25}
+.svc-hero p{font-size:12.5px;line-height:1.6;margin:9px 0 0;opacity:.94}
+.svc-hero .svc-ico{position:static;width:38px;height:38px;margin-top:12px}
+.svc-block{margin-top:14px}
+.svc-block h4{font-size:12px;font-weight:900;color:var(--blue);margin:0 0 8px;letter-spacing:.02em}
+.svc-steps{display:grid;gap:0}
+.svc-step{display:grid;grid-template-columns:44px 1fr;gap:10px;padding:9px 0;align-items:start}
+.svc-step+.svc-step{border-top:1px dashed var(--line-2)}
+.svc-day{
+  font-size:10px;font-weight:900;color:var(--blue);background:var(--blue-soft);border-radius:7px;
+  text-align:center;padding:4px 0;line-height:1.2;white-space:nowrap;
+}
+.svc-step-t{font-size:12.5px;font-weight:800;line-height:1.45}
+.svc-pay{background:var(--band);border:1px solid var(--line-2);border-radius:10px;padding:10px 12px;font-size:12px;line-height:1.6;color:var(--text)}
+.svc-notes{list-style:none;margin:0;padding:0;display:grid;gap:5px}
+.svc-notes li{font-size:11.5px;line-height:1.55;color:var(--muted);padding-left:13px;position:relative}
+.svc-notes li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:var(--blue)}
+
+/* ---------- footer (dark store footer) ---------- */
+.foot{background:#0d1421;color:#c3cad8;margin-top:34px;padding:0}
+.ft-top{border-bottom:1px solid rgba(255,255,255,.09);padding:32px 0 26px}
+.ft-in{max-width:var(--max);margin:0 auto;padding:0 18px}
+.ft-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr;gap:26px;align-items:start}
+.ft-c h4{color:#fff;font-size:13px;font-weight:900;margin:0 0 12px;letter-spacing:.02em}
+.ft-hours{font-size:11.5px;color:#868fa3;margin:0 0 4px;line-height:1.6}
+.ft-mail{display:inline-block;font-size:15px;font-weight:900;color:#fff;text-decoration:none;margin:2px 0 12px;word-break:break-all}
+.ft-mail:hover{color:var(--yellow)}
+.ft-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ft-links li{min-width:0}
+.ft-links li button,.ft-links li a{
+  background:none;border:0;padding:0;color:#aab2c2;font-size:12px;font-family:inherit;
+  text-decoration:none;cursor:pointer;text-align:left;line-height:1.4;
+}
+.ft-links li button:hover,.ft-links li a:hover{color:#fff;text-decoration:underline}
+.ft-fam{margin-top:14px}
+.ft-fam label{display:block;font-size:10.5px;font-weight:800;color:#868fa3;margin-bottom:5px}
+.ft-fam select{
+  width:100%;max-width:210px;background:#161f30;color:#c3cad8;border:1px solid rgba(255,255,255,.14);
+  border-radius:8px;padding:8px 10px;font-size:11.5px;cursor:pointer;
+}
+.ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+.ft-brandline{font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em}
+.ft-brandline small{display:block;font-size:10.5px;font-weight:700;color:#868fa3;margin-top:4px;line-height:1.6}
+.ft-sns{
+  display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);
+  border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:800;color:#dfe4ee;text-decoration:none;
+}
+.ft-sns:hover{border-color:var(--yellow);color:#fff}
+.ft-sns svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
+.ft-app{
+  display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;cursor:pointer;
+  background:var(--yellow);color:#33260a;font-size:12px;font-weight:900;padding:10px 15px;font-family:inherit;
+}
+.ft-app:hover{background:#ffcf4d}
+.ft-legal{padding:18px 0 26px;font-size:10.5px;color:#7d8597;line-height:1.8}
+.ft-legal-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ft-legal-links button{
+  background:none;border:0;padding:0;color:#aab2c2;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;
+}
+.ft-legal-links button:hover{color:#fff;text-decoration:underline}
+.ft-copy{margin-top:10px;color:#7d8597}
+.ft-biz{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.08);font-size:10.5px;line-height:1.85;color:#77808f}
+.ft-biz b{color:#aab2c2;font-weight:800}
+.ft-biz span{display:inline-block;margin-right:12px}
+@media (max-width:900px){
+  .ft-grid{grid-template-columns:1fr 1fr;gap:20px}
+  .ft-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  .ft-brandline small{display:none}
+}
+@media (max-width:560px){
+  .ft-top{padding:24px 0 20px}
+  .ft-grid{gap:16px}
+  .ft-mail{font-size:13.5px}
+  .ft-biz{font-size:9.8px;line-height:1.9}
+}
+
+/* ---------- policy / faq modal ---------- */
+.policy-body{white-space:pre-wrap;font-size:12.5px;line-height:1.8;color:var(--text)}
+.faq-item{border-bottom:1px solid var(--line-2);padding:2px 0}
+.faq-item summary{
+  list-style:none;cursor:pointer;font-size:13px;font-weight:900;padding:12px 22px 12px 0;position:relative;line-height:1.5;
+}
+.faq-item summary::-webkit-details-marker{display:none}
+.faq-item summary::after{content:"+";position:absolute;right:4px;top:11px;font-size:16px;font-weight:900;color:var(--blue)}
+.faq-item[open] summary::after{content:"–"}
+.faq-item p{margin:0 0 12px;font-size:12px;line-height:1.7;color:#4b5563;padding-right:8px}
 
 /* ---------- cart bar (mobile) ---------- */
 .cartbar{
@@ -880,60 +998,101 @@ input,select,textarea{font-family:inherit}
     </div>
   </section>
 
-  <section class="sec" id="shipping">
+  <section class="sec band" id="services">
     <div class="wrap">
-      <div class="ticket">
-        <div class="ticket-head">
-          <div>
-            <div class="ticket-title" data-i18n="tk.title">🚚 배송 일정 미리보기</div>
-            <div class="ticket-sub" data-i18n="tk.sub">주문일과 운송 방식을 넣으면 한국 출고부터 태국 도착·결제·국내 배송까지 날짜로 보여드립니다.</div>
-          </div>
-          <span class="badge-g" data-i18n="tk.badge">주간 배송표</span>
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-t" data-i18n="svc.title">이렇게 보내드립니다</h2>
+          <p class="sec-sub" data-i18n="svc.sub">카드를 누르면 배송 기간·결제 방법·진행 절차를 자세히 볼 수 있습니다</p>
         </div>
-        <div class="tk-row">
-          <div class="tk-field">
-            <label for="shipDate" data-i18n="tk.dateLbl">주문일</label>
-            <input id="shipDate" type="date">
-          </div>
-          <div class="tk-field">
-            <label for="shipMode" data-i18n="tk.modeLbl">운송 방식</label>
-            <select id="shipMode">
-              <option value="bkk" data-i18n="tk.modeBkk">방콕 재고 바로배송 (1~2일)</option>
-              <option value="consol" data-i18n="tk.modeConsol">한국 합포장 국제배송 (약 5일)</option>
-              <option value="air" data-i18n="tk.modeAir">항공 직송 (약 3일)</option>
-            </select>
-          </div>
-          <button class="tk-btn" type="button" onclick="calcShip()" data-i18n="tk.btn">조회</button>
-        </div>
-        <hr class="tk-perf">
-        <div class="tk-steps" id="tkSteps"></div>
-        <div class="tk-note" data-i18n="tk.note">* 배송 기간은 상황에 따라 달라질 수 있습니다. 합포장은 주 1회 출고되며, 태국 내 배송은 Flash / J&T 1~2일입니다.</div>
       </div>
-      <div class="trust" id="trustBox" style="margin-top:14px"></div>
+      <div class="svc-grid" id="svcGrid"></div>
+      <div class="svc-chips">
+        <span data-i18n="svc.c1">🏢 방콕 현지 법인</span>
+        <span data-i18n="svc.c2">✅ 한국 정품</span>
+        <span data-i18n="svc.c3">💳 도착 확인 후 결제</span>
+        <span data-i18n="svc.c4">🌐 TH · EN · KR</span>
+      </div>
     </div>
   </section>
 </main>
 
 <footer class="foot">
-  <div class="foot-in">
-    <div class="foot-top">
-      <div class="foot-brandline">iamregent
-        <small>Regent International Thailand · Nice 1 Building 4F (4C)<br>382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310</small>
+  <div class="ft-top">
+    <div class="ft-in">
+      <div class="ft-grid">
+        <div class="ft-c">
+          <h4 data-i18n="f.cs">고객센터</h4>
+          <p class="ft-hours" data-i18n="f.hours">평일 09:00 – 18:00 (방콕 시간)</p>
+          <a class="ft-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
+          <ul class="ft-links">
+            <li><button type="button" onclick="openOv('orderOv')" data-i18n="f.order">주문조회</button></li>
+            <li><button type="button" onclick="scrollTo2('services')" data-i18n="f.shipinfo">배송·결제 안내</button></li>
+            <li><button type="button" onclick="openFaq()" data-i18n="f.faq">자주 묻는 질문 (FAQ)</button></li>
+            <li><button type="button" onclick="openContact()" data-i18n="f.contact">1:1 문의</button></li>
+            <li><button type="button" onclick="openOv('brandOv')" data-i18n="foot.brand">🏢 브랜드 입점 문의</button></li>
+          </ul>
+        </div>
+        <div class="ft-c">
+          <h4 data-i18n="f.shop">쇼핑몰 안내</h4>
+          <ul class="ft-links">
+            <li><button type="button" onclick="navGo('bkk')" data-i18n="nav.bkk">방콕 바로배송</button></li>
+            <li><button type="button" onclick="navGo('kr')" data-i18n="nav.kr">한국 합포장</button></li>
+            <li><button type="button" onclick="navGo('groupbuy')" data-i18n="nav.group">공동구매</button></li>
+            <li><button type="button" onclick="navGo('request')" data-i18n="nav.req">이거 사주세요</button></li>
+            <li><button type="button" onclick="navGo('deal')" data-i18n="nav.deal">오늘의 특가</button></li>
+          </ul>
+        </div>
+        <div class="ft-c">
+          <h4 data-i18n="f.company">회사소개</h4>
+          <ul class="ft-links">
+            <li><a href="../" data-i18n="f.about">Regent International 소개</a></li>
+            <li><a href="https://www.regentinter.com" target="_blank" rel="noopener">regentinter.com</a></li>
+            <li><a href="https://www.goeunshop.com" target="_blank" rel="noopener">goeunshop.com</a></li>
+          </ul>
+          <div class="ft-fam">
+            <label for="famSel" data-i18n="f.fam">패밀리사이트</label>
+            <select id="famSel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
+              <option value="" data-i18n="f.fam">패밀리사이트</option>
+              <option value="https://www.regentinter.com">Regent International</option>
+              <option value="https://www.goeunshop.com">Goeunshop 고은이네</option>
+            </select>
+          </div>
+        </div>
+        <div class="ft-c ft-right">
+          <div class="ft-brandline">iamregent
+            <small data-i18n="f.tagline">아이엠리젠트 · I am Regent · ไอแอมรีเจนท์</small>
+          </div>
+          <a class="ft-sns" href="https://www.instagram.com/iamregent.th" target="_blank" rel="noopener">
+            <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
+            @iamregent.th
+          </a>
+          <button class="ft-app" type="button" onclick="startInstall()" data-i18n="f.app">📲 모바일 앱 설치 (PWA)</button>
+        </div>
       </div>
-      <div class="foot-links">
-        <button class="foot-btn" type="button" onclick="openOv('brandOv')" data-i18n="foot.brand">🏢 브랜드 입점 문의</button>
-        <button class="foot-btn plain" type="button" onclick="startInstall()" data-i18n="install.btn">📲 앱으로 설치하기</button>
-        <a class="foot-btn plain" href="../" data-i18n="foot.home">regentinter.com</a>
+    </div>
+  </div>
+  <div class="ft-legal">
+    <div class="ft-in">
+      <div class="ft-legal-links">
+        <button type="button" onclick="openPolicy('terms')" data-i18n="f.terms">서비스 이용약관</button>
+        <button type="button" onclick="openPolicy('privacy')" data-i18n="f.privacy">개인정보처리방침</button>
+        <button type="button" onclick="openPolicy('youth')" data-i18n="f.youth">청소년보호·운영정책</button>
+      </div>
+      <div class="ft-copy" data-i18n="f.copy">Copyright © Regent International. All Rights Reserved.</div>
+      <div class="ft-biz">
+        <span><b data-i18n="f.biz.name">상호</b> 리젠트 인터내셔널 (Regent International)</span>
+        <span><b data-i18n="f.biz.ceo">대표</b> 유영균 (Young G. YOO)</span>
+        <span><b data-i18n="f.biz.reg">사업자등록번호</b> 738-02-01113</span>
+        <span><b data-i18n="f.biz.mail">통신판매업신고</b> 제 2022-성남분당C-0167 호</span>
+        <br>
+        <span><b data-i18n="f.biz.kr">한국 본사</b> 경기 성남시 분당구 성남대로343번길 10-6, 3층 3307호 (13558)</span>
+        <br>
+        <span><b data-i18n="f.biz.th">방콕 오피스</b> Regent International Thailand · Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310</span>
+        <br>
+        <span><b data-i18n="f.biz.email">이메일</b> info@regentinter.com</span>
       </div>
     </div>
-    <div class="foot-info">
-      <b>iamregent</b> · <a href="mailto:info@regentinter.com" style="color:inherit">info@regentinter.com</a>
-    </div>
-    <div class="foot-notice">
-      <strong data-i18n="foot.noticeTitle">개인정보 처리 안내</strong>
-      <span data-i18n="foot.notice">주문·요청 시 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역을 받습니다. 이 정보는 주문 처리·배송·고객 응대 목적으로만 사용하고 제3자에게 판매하지 않습니다. 목적을 달성하면 지체 없이 파기하며, 관련 법령이 정한 기간 동안 보관하는 경우에는 분리 보관합니다. 고객은 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.</span>
-    </div>
-    <div class="foot-copy" data-i18n="foot.copy">© 2026 iamregent · Regent International Thailand</div>
   </div>
 </footer>
 
@@ -1016,6 +1175,52 @@ input,select,textarea{font-family:inherit}
     <div class="sheet-inapp" id="installInapp" hidden data-i18n="install.inapp">지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.</div>
     <div id="installSteps"></div>
     <button class="btn-primary" type="button" style="margin-top:4px" onclick="closeOv('installOv')" data-i18n="install.gotit">확인</button>
+  </div>
+</div>
+
+<div class="ov" id="svcOv" onclick="if(event.target===this)closeOv('svcOv')">
+  <div class="sheet" id="svcSheet" role="dialog" aria-modal="true"></div>
+</div>
+
+<div class="ov" id="policyOv" onclick="if(event.target===this)closeOv('policyOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="policyTitle">
+    <div class="sheet-head">
+      <strong id="policyTitle"></strong>
+      <button class="x-btn" type="button" onclick="closeOv('policyOv')" aria-label="close">✕</button>
+    </div>
+    <div class="policy-body" id="policyBody"></div>
+  </div>
+</div>
+
+<div class="ov" id="faqOv" onclick="if(event.target===this)closeOv('faqOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="faqTitle">
+    <div class="sheet-head">
+      <strong id="faqTitle" data-i18n="f.faq">자주 묻는 질문 (FAQ)</strong>
+      <button class="x-btn" type="button" onclick="closeOv('faqOv')" aria-label="close">✕</button>
+    </div>
+    <div id="faqBody"></div>
+    <div class="req-note" style="margin-top:12px" data-i18n="f.faqNote">더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.</div>
+  </div>
+</div>
+
+<div class="ov" id="contactOv" onclick="if(event.target===this)closeOv('contactOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="contactTitle">
+    <div class="sheet-head">
+      <strong id="contactTitle" data-i18n="c.title">1:1 문의</strong>
+      <button class="x-btn" type="button" onclick="closeOv('contactOv')" aria-label="close">✕</button>
+    </div>
+    <p class="req-note" style="margin:0 0 12px" data-i18n="c.lead">이름·연락처·문의 내용을 남겨 주세요. 확인 후 이메일로 답변드립니다.</p>
+    <div class="form">
+      <label class="fl" for="ctName" data-i18n="c.name">이름</label>
+      <input id="ctName" type="text" maxlength="60" autocomplete="name">
+      <label class="fl" for="ctContact" data-i18n="c.contact">연락처 (휴대폰·LINE·이메일)</label>
+      <input id="ctContact" type="text" maxlength="80" autocomplete="tel">
+      <label class="fl" for="ctMsg" data-i18n="c.msg">문의 내용</label>
+      <textarea id="ctMsg" maxlength="600" rows="4"></textarea>
+      <div class="err" id="ctErr"></div>
+      <button class="req-submit" type="button" onclick="sendContact()" data-i18n="c.send">이메일로 보내기</button>
+      <div class="req-note" data-i18n="c.note">메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다.</div>
+    </div>
   </div>
 </div>
 
@@ -1110,6 +1315,27 @@ var STR = {
     'rq.errName': '상품명을 입력해 주세요.', 'rq.errContact': '연락처를 입력해 주세요.',
     'rq.mailSubject': '[iamregent] 요청 {no}', 'rq.mailHeader': '[iamregent 요청서]',
     'rq.mailBody': '■ 요청 상품\n상품명: {name}\n브랜드: {brand}\n카테고리: {cat}\n수량: {qty}\n참고: {link}\n요청사항: {memo}\n\n■ 연락처\n{contact}\n\n※ 방콕 도착 시 사진과 최종 가격을 보내드립니다.',
+
+    'svc.title': '이렇게 보내드립니다',
+    'svc.sub': '카드를 누르면 배송 기간·결제 방법·진행 절차를 자세히 볼 수 있습니다',
+    'svc.c1': '🏢 방콕 현지 법인', 'svc.c2': '✅ 한국 정품', 'svc.c3': '💳 도착 확인 후 결제', 'svc.c4': '🌐 TH · EN · KR',
+    'svc.stepsTitle': '진행 절차', 'svc.payTitle': '결제 방법', 'svc.notesTitle': '알아두실 점', 'svc.detail': '자세히 보기',
+
+    'f.cs': '고객센터', 'f.hours': '평일 09:00 – 18:00 (방콕 시간)', 'f.order': '주문조회',
+    'f.shipinfo': '배송·결제 안내', 'f.faq': '자주 묻는 질문 (FAQ)', 'f.contact': '1:1 문의',
+    'f.shop': '쇼핑몰 안내', 'f.company': '회사소개', 'f.about': 'Regent International 소개',
+    'f.fam': '패밀리사이트', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.app': '📲 모바일 앱 설치 (PWA)',
+    'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
+    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.faqNote': '더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.',
+    'f.biz.name': '상호', 'f.biz.ceo': '대표', 'f.biz.reg': '사업자등록번호', 'f.biz.mail': '통신판매업신고',
+    'f.biz.kr': '한국 본사', 'f.biz.th': '방콕 오피스', 'f.biz.email': '이메일',
+    'c.title': '1:1 문의', 'c.lead': '이름·연락처·문의 내용을 남겨 주세요. 확인 후 이메일로 답변드립니다.',
+    'c.name': '이름', 'c.contact': '연락처 (휴대폰·LINE·이메일)', 'c.msg': '문의 내용',
+    'c.send': '이메일로 보내기', 'c.note': '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다.',
+    'c.err': '문의 내용을 입력해 주세요.',
+    'c.subject': '[iamregent] 1:1 문의', 'c.body': '안녕하세요, 문의드립니다.\n\n이름: {name}\n연락처: {contact}\n\n{msg}\n',
 
     'tk.title': '🚚 배송 일정 미리보기',
     'tk.sub': '주문일과 운송 방식을 넣으면 한국 출고부터 태국 도착·결제·국내 배송까지 날짜로 보여드립니다.',
@@ -1278,6 +1504,27 @@ var STR = {
     'rq.mailSubject': '[iamregent] Request {no}', 'rq.mailHeader': '[iamregent request]',
     'rq.mailBody': '■ Requested item\nProduct: {name}\nBrand: {brand}\nCategory: {cat}\nQuantity: {qty}\nReference: {link}\nNotes: {memo}\n\n■ Contact\n{contact}\n\nNote: we send a photo and the final price when it arrives in Bangkok.',
 
+    'svc.title': 'How we deliver',
+    'svc.sub': 'Tap a card to see the delivery time, payment and steps',
+    'svc.c1': '🏢 Bangkok-based company', 'svc.c2': '✅ Genuine Korean goods', 'svc.c3': '💳 Pay after you check it', 'svc.c4': '🌐 TH · EN · KR',
+    'svc.stepsTitle': 'How it works', 'svc.payTitle': 'Payment', 'svc.notesTitle': 'Good to know', 'svc.detail': 'Details',
+
+    'f.cs': 'Customer centre', 'f.hours': 'Weekdays 09:00 – 18:00 (Bangkok time)', 'f.order': 'Order lookup',
+    'f.shipinfo': 'Delivery & payment', 'f.faq': 'FAQ', 'f.contact': 'Contact us',
+    'f.shop': 'Shop guide', 'f.company': 'About us', 'f.about': 'About Regent International',
+    'f.fam': 'Family site', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.app': '📲 Install mobile app (PWA)',
+    'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth protection',
+    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.faqNote': 'For anything else, use Contact us or write to info@regentinter.com.',
+    'f.biz.name': 'Company', 'f.biz.ceo': 'CEO', 'f.biz.reg': 'Business reg. no.', 'f.biz.mail': 'E-commerce reg. no.',
+    'f.biz.kr': 'Korea HQ', 'f.biz.th': 'Bangkok office', 'f.biz.email': 'Email',
+    'c.title': 'Contact us', 'c.lead': 'Leave your name, contact and message. We reply by email.',
+    'c.name': 'Name', 'c.contact': 'Contact (mobile, LINE, email)', 'c.msg': 'Message',
+    'c.send': 'Send by email', 'c.note': 'If your mail app opens, just press send. If not, write to info@regentinter.com.',
+    'c.err': 'Please write your message.',
+    'c.subject': '[iamregent] Contact', 'c.body': 'Hello, I have a question.\n\nName: {name}\nContact: {contact}\n\n{msg}\n',
+
     'tk.title': '🚚 Delivery timeline preview',
     'tk.sub': 'Enter your order date and shipping mode to see the dates from Korea dispatch to Bangkok arrival, payment and delivery in Thailand.',
     'tk.badge': 'Weekly shipping table', 'tk.dateLbl': 'Order date', 'tk.modeLbl': 'Shipping mode',
@@ -1444,6 +1691,27 @@ var STR = {
     'rq.errName': 'กรุณากรอกชื่อสินค้า', 'rq.errContact': 'กรุณากรอกช่องทางติดต่อ',
     'rq.mailSubject': '[iamregent] คำขอ {no}', 'rq.mailHeader': '[iamregent คำขอสินค้า]',
     'rq.mailBody': '■ สินค้าที่ขอ\nชื่อสินค้า: {name}\nแบรนด์: {brand}\nหมวด: {cat}\nจำนวน: {qty}\nลิงก์/รายละเอียด: {link}\nหมายเหตุ: {memo}\n\n■ ช่องทางติดต่อ\n{contact}\n\nหมายเหตุ: เราจะส่งรูปและราคาสุดท้ายเมื่อของถึงกรุงเทพฯ',
+
+    'svc.title': 'เราส่งสินค้าให้คุณแบบนี้',
+    'svc.sub': 'แตะที่การ์ดเพื่อดูระยะเวลาส่ง วิธีชำระเงิน และขั้นตอน',
+    'svc.c1': '🏢 บริษัทในกรุงเทพฯ', 'svc.c2': '✅ สินค้าเกาหลีแท้', 'svc.c3': '💳 จ่ายหลังตรวจสินค้า', 'svc.c4': '🌐 TH · EN · KR',
+    'svc.stepsTitle': 'ขั้นตอน', 'svc.payTitle': 'การชำระเงิน', 'svc.notesTitle': 'ข้อควรทราบ', 'svc.detail': 'ดูรายละเอียด',
+
+    'f.cs': 'ศูนย์บริการลูกค้า', 'f.hours': 'จ.–ศ. 09:00 – 18:00 (เวลาไทย)', 'f.order': 'ตรวจสอบคำสั่งซื้อ',
+    'f.shipinfo': 'การจัดส่งและการชำระเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'สอบถาม 1:1',
+    'f.shop': 'แนะนำร้านค้า', 'f.company': 'เกี่ยวกับเรา', 'f.about': 'เกี่ยวกับ Regent International',
+    'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.app': '📲 ติดตั้งแอปมือถือ (PWA)',
+    'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
+    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.faqNote': 'หากมีคำถามอื่น สอบถาม 1:1 หรือเขียนมาที่ info@regentinter.com',
+    'f.biz.name': 'ชื่อบริษัท', 'f.biz.ceo': 'ผู้บริหาร', 'f.biz.reg': 'เลขทะเบียนธุรกิจ', 'f.biz.mail': 'เลขทะเบียนพาณิชย์อิเล็กทรอนิกส์',
+    'f.biz.kr': 'สำนักงานใหญ่เกาหลี', 'f.biz.th': 'สำนักงานกรุงเทพฯ', 'f.biz.email': 'อีเมล',
+    'c.title': 'สอบถาม 1:1', 'c.lead': 'ฝากชื่อ ช่องทางติดต่อ และข้อความไว้ เราจะตอบกลับทางอีเมล',
+    'c.name': 'ชื่อ', 'c.contact': 'ช่องทางติดต่อ (มือถือ LINE อีเมล)', 'c.msg': 'ข้อความ',
+    'c.send': 'ส่งทางอีเมล', 'c.note': 'หากแอปอีเมลเปิดขึ้น กดส่งได้เลย หากไม่เปิด ส่งมาที่ info@regentinter.com',
+    'c.err': 'กรุณากรอกข้อความ',
+    'c.subject': '[iamregent] สอบถาม', 'c.body': 'สวัสดีครับ/ค่ะ มีเรื่องสอบถาม\n\nชื่อ: {name}\nช่องทางติดต่อ: {contact}\n\n{msg}\n',
 
     'tk.title': '🚚 ดูกำหนดการจัดส่งล่วงหน้า',
     'tk.sub': 'เลือกวันที่สั่งและวิธีขนส่ง ระบบจะแสดงวันตั้งแต่ส่งออกจากเกาหลี ถึงกรุงเทพฯ ชำระเงิน และส่งถึงในไทย',
@@ -1702,6 +1970,159 @@ var BRAND_BENEFITS = [
       th: 'หน้าสินค้าและบริการลูกค้าทั้งภาษาไทย อังกฤษ และเกาหลี' } }
 ];
 </script>
+<script>
+/* ---------- service cards (delivery · buying) ---------- */
+var SVC_ICON = {
+  truck: '<svg viewBox="0 0 24 24"><path d="M2 7h10v9H2z"/><path d="M12 10h4.6l3.4 3.4V16H12z"/><circle cx="6" cy="18" r="1.7"/><circle cx="16.6" cy="18" r="1.7"/><path d="M6.6 9.4l1.9 2.3H4.7z"/></svg>',
+  plane: '<svg viewBox="0 0 24 24"><path d="M20.5 3.5L3.6 10.2l5.2 2.1 2.1 5.2z"/><path d="M8.8 12.3l5.6-5.6"/><path d="M3.5 17.8h7"/><path d="M3.5 20.6h11"/></svg>',
+  users: '<svg viewBox="0 0 24 24"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.3 2.7-6 6-6s6 2.7 6 6"/><circle cx="17.5" cy="9" r="2.4"/><path d="M15.4 14.4c3-.4 5.6 1.9 5.6 5.6"/></svg>',
+  search: '<svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.4"/><path d="M20.5 20.5l-4.4-4.4"/><path d="M8.6 11h4.8M11 8.6v4.8"/></svg>'
+};
+
+var SERVICES = [
+  { k: 'bkk', cls: 'svc-bkk', ico: 'truck', target: 'bkk',
+    kicker: { ko: '태국 현지 창고 보유 상품', en: 'Stocked in our Bangkok warehouse', th: 'มีสินค้าพร้อมที่คลังกรุงเทพฯ' },
+    title: { ko: '방콕 바로배송', en: 'Bangkok fast delivery', th: 'ส่งด่วนจากกรุงเทพฯ' },
+    summary: { ko: '당일~익일 빠른 도착', en: 'Arrives in a day or two', th: 'ถึงมือภายใน 1–2 วัน' },
+    label: { ko: '배송 서비스', en: 'Delivery service', th: 'บริการจัดส่ง' },
+    lead: { ko: '방콕 창고에 미리 준비해 둔 상품입니다. 주문을 확인하면 바로 출고해 태국 어디든 1~2일 안에 받아 보실 수 있습니다.',
+      en: 'These items are already in our Bangkok warehouse. Once your order is confirmed they leave straight away and reach you anywhere in Thailand within 1–2 days.',
+      th: 'สินค้าเหล่านี้พร้อมอยู่ในคลังกรุงเทพฯ เมื่อยืนยันคำสั่งซื้อ เราจะออกของทันทีและส่งถึงคุณทั่วไทยภายใน 1–2 วัน' },
+    steps: [
+      { d: 'D+0', t: { ko: '주문 접수 · 재고 확인', en: 'Order confirmed · stock checked', th: 'ยืนยันคำสั่งซื้อ · ตรวจสต็อก' } },
+      { d: 'D+1', t: { ko: '방콕 창고 출고', en: 'Leaves our Bangkok warehouse', th: 'ออกของจากคลังกรุงเทพฯ' } },
+      { d: 'D+1~2', t: { ko: '태국 내 배송 완료 (Flash / J&T)', en: 'Delivered in Thailand (Flash / J&T)', th: 'ส่งถึงในไทย (Flash / J&T)' } }
+    ],
+    pay: { ko: 'PromptPay QR 또는 현금 착불 — 물건을 확인한 뒤 결제합니다.',
+      en: 'PromptPay QR or cash on delivery — you pay after checking the item.',
+      th: 'พร้อมเพย์ QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจสินค้า' },
+    notes: [
+      { ko: '฿499 이상 무료배송 (기본 배송비 ฿35)', en: 'Free delivery over ฿499 (฿35 flat under that)', th: 'ส่งฟรีเมื่อครบ ฿499 (ต่ำกว่านั้น ฿35)' },
+      { ko: '방콕 외 지역도 1~3일 안에 도착합니다', en: 'Upcountry addresses arrive within 1–3 days', th: 'ต่างจังหวัดถึงภายใน 1–3 วัน' }
+    ],
+    cta: { ko: '방콕 바로배송 상품 보기', en: 'Shop Bangkok stock', th: 'ดูสินค้าสต็อกกรุงเทพฯ' } },
+
+  { k: 'kr', cls: 'svc-kr', ico: 'plane', target: 'kr',
+    kicker: { ko: '한국 여러 상품 한 번에', en: 'Several Korean items in one box', th: 'รวมสินค้าเกาหลีหลายชิ้นในกล่องเดียว' },
+    title: { ko: '한국 합포장', en: 'Korea consolidated', th: 'รวมพัสดุจากเกาหลี' },
+    summary: { ko: '주문 취합으로 국제배송비 절감', en: 'Pooled orders cut the freight', th: 'รวมออเดอร์ลดค่าขนส่ง' },
+    label: { ko: '물류 서비스', en: 'Logistics service', th: 'บริการโลจิสติกส์' },
+    lead: { ko: '한국 창고에서 주문을 취합해 한 상자로 보냅니다. 여러 상품을 담아도 배송비를 나눠 부담하니 훨씬 저렴합니다.',
+      en: 'We collect orders at our Korea warehouse and send them in one consolidated box, so the international freight is shared across everything you bought.',
+      th: 'เรารวมคำสั่งซื้อที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ค่าขนส่งระหว่างประเทศจึงถูกเฉลี่ยหลายชิ้น ทำให้ถูกลง' },
+    steps: [
+      { d: 'D+0', t: { ko: '주문 접수 · 취합 시작', en: 'Order received · pooling starts', th: 'รับออเดอร์ · เริ่มรวมพัสดุ' } },
+      { d: 'D+2', t: { ko: '한국 창고 합포장 출고', en: 'Consolidated box leaves Korea', th: 'ออกของแบบรวมพัสดุจากเกาหลี' } },
+      { d: 'D+7', t: { ko: '방콕 도착 · 사진과 금액 안내', en: 'Arrives in Bangkok · photo and amount', th: 'ถึงกรุงเทพฯ · แจ้งรูปและยอดเงิน' } },
+      { d: 'D+8', t: { ko: '태국 내 배송 완료', en: 'Delivered in Thailand', th: 'ส่งถึงในไทย' } }
+    ],
+    pay: { ko: '방콕 도착 확인 후 PromptPay 또는 착불 · 선결제(Prepaid) 시 할인가',
+      en: 'PromptPay or COD after arrival · lower price with Prepaid',
+      th: 'พร้อมเพย์หรือปลายทางหลังของถึง · ราคาพิเศษหากจ่ายล่วงหน้า' },
+    notes: [
+      { ko: '합포장은 주 1회 출고됩니다', en: 'Consolidated boxes leave once a week', th: 'พัสดุรวมออกสัปดาห์ละ 1 ครั้ง' },
+      { ko: '잘 나가는 상품은 방콕 창고로 비축해 바로배송으로 전환합니다', en: 'Bestsellers move to Bangkok stock for 1–2 day delivery', th: 'สินค้าขายดีจะย้ายมาสต็อกที่กรุงเทพฯ เพื่อส่งไว' }
+    ],
+    cta: { ko: '한국 합포장 상품 보기', en: 'Shop Korea consolidated', th: 'ดูสินค้ารวมพัสดุ' } },
+
+  { k: 'gb', cls: 'svc-gb', ico: 'users', target: 'groupbuy',
+    kicker: { ko: '선결제 특별 할인가', en: 'Special prepaid price', th: 'ราคาพิเศษสำหรับจ่ายล่วงหน้า' },
+    title: { ko: '공동구매 특가', en: 'Group Buy deal', th: 'ดีลซื้อร่วมกัน' },
+    summary: { ko: '목표 인원 달성 시 즉시 발송', en: 'Ships as soon as the target is met', th: 'ส่งทันทีเมื่อครบเป้าหมาย' },
+    label: { ko: '구매 서비스', en: 'Buying service', th: 'บริการสั่งซื้อ' },
+    lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다.',
+      en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price.',
+      th: 'เมื่อมีคนต้องการสินค้าเดียวกันหลายคน เราจะนำเข้าแบบรวมและลดราคาให้ การจ่ายล่วงหน้าช่วยล็อกราคาที่ถูกกว่าปกติ' },
+    steps: [
+      { d: '1', t: { ko: '참여 신청', en: 'Join the group buy', th: 'สมัครร่วมซื้อ' } },
+      { d: '2', t: { ko: '목표 수량 달성', en: 'Target quantity reached', th: 'ครบจำนวนเป้าหมาย' } },
+      { d: 'D+7', t: { ko: '한국 출고 · 방콕 도착', en: 'Ships from Korea · arrives in Bangkok', th: 'ออกจากเกาหลี · ถึงกรุงเทพฯ' } },
+      { d: 'D+8', t: { ko: '개별 배송 완료', en: 'Delivered to each buyer', th: 'ส่งถึงผู้ร่วมซื้อแต่ละคน' } }
+    ],
+    pay: { ko: '선결제(Prepaid) 입금 확인 후 확정 · 취소 시 전액 환불',
+      en: 'Confirmed once the prepayment clears · full refund if cancelled',
+      th: 'ยืนยันหลังตรวจการโอน · ยกเลิกได้คืนเงินเต็มจำนวน' },
+    notes: [
+      { ko: '목표에 못 미치면 전액 환불해 드립니다', en: 'If the target is not met you are refunded in full', th: 'หากไม่ถึงเป้าหมาย คืนเงินเต็มจำนวน' },
+      { ko: '일반가보다 약 10% 저렴한 선결제가로 안내드립니다', en: 'Prepaid prices run about 10% below the regular price', th: 'ราคาพรีเพดถูกกว่าราคาปกติประมาณ 10%' }
+    ],
+    cta: { ko: '공동구매 참여하기', en: 'See group buys', th: 'ดูสินค้าซื้อร่วมกัน' } },
+
+  { k: 'req', cls: 'svc-req', ico: 'search', target: 'request',
+    kicker: { ko: '한국 상품 맞춤 소싱', en: 'Sourced to order from Korea', th: 'หาสินค้าเกาหลีตามต้องการ' },
+    title: { ko: '이거 사주세요', en: 'Request Item', th: 'ฝากซื้อสินค้าเกาหลี' },
+    summary: { ko: '원하는 제품 링크·이름 접수', en: 'Send a link or a name', th: 'ส่งลิงก์หรือชื่อสินค้า' },
+    label: { ko: '요청 서비스', en: 'Request service', th: 'บริการฝากซื้อ' },
+    lead: { ko: '한국에서 사다 드렸으면 하는 제품을 이름이나 링크로 남겨 주세요. 저희가 찾아 가격과 일정을 안내드립니다.',
+      en: 'Leave the name or a link of anything you would like us to buy in Korea. We find it and come back with the price and timing.',
+      th: 'บอกชื่อหรือลิงก์สินค้าที่อยากให้เราซื้อจากเกาหลี เราจะหาให้แล้วแจ้งราคาและกำหนดส่ง' },
+    steps: [
+      { d: 'D+0', t: { ko: '요청서 접수', en: 'Request received', th: 'รับคำขอ' } },
+      { d: 'D+1', t: { ko: '가격·재고 확인 후 연락', en: 'We check price and stock', th: 'ตรวจราคาและสต็อก' } },
+      { d: 'D+7', t: { ko: '한국 출고 · 방콕 도착', en: 'Ships from Korea · arrives in Bangkok', th: 'ออกจากเกาหลี · ถึงกรุงเทพฯ' } },
+      { d: 'D+8', t: { ko: '태국 내 배송 완료', en: 'Delivered in Thailand', th: 'ส่งถึงในไทย' } }
+    ],
+    pay: { ko: '먼저 사서 보내드리거나, 선결제(Prepaid)하시면 더 저렴합니다',
+      en: 'We can buy first and send it, or you prepay for a lower price',
+      th: 'เราซื้อส่งให้ก่อนได้ หรือจ่ายล่วงหน้าเพื่อราคาที่ถูกกว่า' },
+    notes: [
+      { ko: '요청만으로는 결제되지 않습니다', en: 'A request alone charges nothing', th: 'การส่งคำขอยังไม่มีการเรียกเก็บเงิน' },
+      { ko: '같은 제품을 원하는 분이 모이면 공동구매로 더 싸게 들여옵니다', en: 'When others want the same item it can become a group buy', th: 'หากมีคนต้องการเหมือนกัน จะรวมเป็นซื้อร่วมกันได้' }
+    ],
+    cta: { ko: '요청서 작성하기', en: 'Write a request', th: 'เขียนคำขอ' } }
+];
+
+/* ---------- FAQ (customer centre) ---------- */
+var FAQ = [
+  { q: { ko: '주문은 어떻게 하나요?', en: 'How do I order?', th: 'สั่งซื้ออย่างไร' },
+    a: { ko: '상품을 담아 주문서를 만들고, 만들어진 주문서를 이메일로 보내 주시면 접수됩니다. 보내지 않으면 저희에게 전달되지 않습니다.',
+      en: 'Add items, create the order, then send the finished order by email. If you do not send it, it does not reach us.',
+      th: 'เลือกสินค้า สร้างใบสั่งซื้อ แล้วส่งทางอีเมล หากไม่ส่ง เราจะไม่ได้รับเรื่อง' } },
+  { q: { ko: '언제 결제하나요?', en: 'When do I pay?', th: 'ชำระเงินเมื่อไหร่' },
+    a: { ko: '주문서 작성만으로는 결제되지 않습니다. 방콕 도착 후 실물 사진과 금액을 안내드리고, 확인하신 뒤 PromptPay 또는 착불로 결제하시면 됩니다.',
+      en: 'Creating an order charges nothing. When it reaches Bangkok we send a photo and the amount, and you pay by PromptPay or cash on delivery after checking it.',
+      th: 'การสร้างใบสั่งซื้อไม่มีการเรียกเก็บเงิน เมื่อของถึงกรุงเทพฯ เราจะส่งรูปและยอดเงินให้ตรวจ แล้วชำระผ่านพร้อมเพย์หรือปลายทาง' } },
+  { q: { ko: '배송은 얼마나 걸리나요?', en: 'How long does delivery take?', th: 'ใช้เวลาส่งนานแค่ไหน' },
+    a: { ko: '방콕 창고 재고는 1~2일, 한국 합포장은 약 5~7일 뒤 방콕에 도착해 태국 내 1~2일 더 걸립니다.',
+      en: 'Bangkok stock arrives in 1–2 days. Korea consolidated orders reach Bangkok in about 5–7 days, plus 1–2 days within Thailand.',
+      th: 'สต็อกกรุงเทพฯ ถึงใน 1–2 วัน ส่วนรวมพัสดุจากเกาหลีถึงกรุงเทพฯ ประมาณ 5–7 วัน และส่งในไทยอีก 1–2 วัน' } },
+  { q: { ko: '주문을 취소하거나 환불받을 수 있나요?', en: 'Can I cancel or get a refund?', th: 'ยกเลิกหรือขอคืนเงินได้ไหม' },
+    a: { ko: '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 주문은 목표에 미달하거나 취소하시면 전액 환불해 드립니다.',
+      en: 'You can cancel any time before dispatch. Prepaid orders are refunded in full if the target is not met or you cancel.',
+      th: 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อแบบพรีเพดจะคืนเงินเต็มจำนวนหากไม่ถึงเป้าหมายหรือยกเลิก' } },
+  { q: { ko: '찾는 상품이 없어요.', en: 'I cannot find what I want.', th: 'หาไม่เจอสินค้าที่ต้องการ' },
+    a: { ko: "'이거 사주세요'에서 상품명이나 링크를 남겨 주세요. 저희가 찾아 가격과 일정을 안내드립니다.",
+      en: 'Leave the name or a link in “Request Item”. We find it and come back with the price and timing.',
+      th: 'ฝากชื่อหรือลิงก์ไว้ที่ “ฝากซื้อสินค้าเกาหลี” เราจะหาให้แล้วแจ้งราคาและกำหนดส่ง' } }
+];
+
+/* ---------- store policies (draft, for review) ---------- */
+var POLICIES = {
+  terms: {
+    title: { ko: '서비스 이용약관', en: 'Terms of Service', th: 'ข้อกำหนดการใช้บริการ' },
+    body: {
+      ko: '1. 본 사이트는 리젠트 인터내셔널이 운영하는 iamregent 쇼핑몰입니다.\n2. 주문은 주문서를 이메일로 보내 주신 뒤 당사가 재고와 일정을 확인하고 회신하는 방식으로 확정됩니다.\n3. 가격은 태국 바트(฿)로 표시하며, 국제 배송과 태국 내 배송비가 포함되거나 별도로 안내됩니다.\n4. 상품의 색상·포장은 제조사 사정에 따라 달라질 수 있습니다.\n5. 기재된 배송 기간은 예상치이며, 통관·기상 등 부득이한 사정으로 지연될 수 있습니다.\n6. 회원 가입 없이 이용할 수 있으며, 주문·요청을 위해 이름·연락처·주소를 받습니다.',
+      en: '1. This site is the iamregent shop operated by Regent International.\n2. An order is confirmed when you send the order by email and we confirm stock and the delivery schedule.\n3. Prices are shown in Thai baht (฿). International and domestic delivery may be included or quoted separately.\n4. Product colours and packaging may vary by manufacturer.\n5. Delivery times are estimates and may be delayed by customs, weather or other circumstances.\n6. No account is required. We collect your name, contact and address to process orders and requests.',
+      th: '1. เว็บไซต์นี้เป็นร้าน iamregent บริหารโดย Regent International\n2. คำสั่งซื้อจะยืนยันเมื่อคุณส่งใบสั่งซื้อทางอีเมลและเรา 확인สต็อกและกำหนดส่งแล้ว\n3. ราคาแสดงเป็นเงินบาทไทย (฿) ค่าขนส่งระหว่างประเทศและในไทยอาจรวมอยู่หรือแจ้งแยก\n4. สีและบรรจุภัณฑ์อาจแตกต่างตามผู้ผลิต\n5. ระยะเวลาส่งเป็นเพียงการประมาณ อาจล่าช้าจากพิธีการศุลกากรหรือสภาพอากาศ\n6. ไม่ต้องสมัครสมาชิก เราเก็บชื่อ ช่องทางติดต่อ และที่อยู่เพื่อดำเนินการสั่งซื้อ'
+    }
+  },
+  privacy: {
+    title: { ko: '개인정보처리방침', en: 'Privacy Policy', th: 'นโยบายความเป็นส่วนตัว' },
+    body: {
+      ko: '수집 항목: 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역.\n이용 목적: 주문 처리·배송·결제 안내·고객 응대.\n보관 기간: 목적 달성 시 지체 없이 파기하며, 법령이 정한 기간 동안 보관하는 정보는 분리 보관합니다.\n제3자 제공: 없습니다. 법령에 따라 요구되는 경우 외에는 판매·제공하지 않습니다.\n이용자 권리: 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.\n문의: info@regentinter.com',
+      en: 'What we collect: name, contact (mobile, LINE, email), delivery address, order history.\nWhy: to process orders, deliver, guide payment and support you.\nRetention: deleted once the purpose is met; anything the law requires us to keep is stored separately.\nThird parties: none. We never sell or share your details except where the law requires.\nYour rights: you may ask to see, correct or delete your details at any time.\nContact: info@regentinter.com',
+      th: 'ข้อมูลที่เก็บ: ชื่อ ช่องทางติดต่อ (มือถือ LINE อีเมล) ที่อยู่จัดส่ง ประวัติการสั่งซื้อ\nวัตถุประสงค์: ดำเนินการสั่งซื้อ จัดส่ง แจ้งการชำระเงิน และดูแลลูกค้า\nระยะเวลาเก็บ: ลบทันทีเมื่อหมดความจำเป็น ส่วนที่กฎหมายกำหนดให้เก็บจะแยกเก็บไว้\nการเปิดเผยต่อบุคคลที่สาม: ไม่มี เราไม่ขายหรือให้ข้อมูลเว้นแต่กฎหมายกำหนด\nสิทธิของคุณ: ขอตรวจแก้ไขหรือลบข้อมูลได้ตลอดเวลา\nติดต่อ: info@regentinter.com'
+    }
+  },
+  youth: {
+    title: { ko: '청소년보호·운영정책', en: 'Youth Protection Policy', th: 'นโยบายคุ้มครองเยาวชน' },
+    body: {
+      ko: '본 쇼핑몰은 청소년이 안전하게 이용할 수 있도록 유해 정보와 유해 상품을 취급하지 않습니다.\n만 14세 미만 이용자는 보호자의 동의 없이 주문할 수 없으며, 확인이 필요한 경우 주문을 보류할 수 있습니다.\n주류·담배 등 청소년 구매 제한 상품은 판매하지 않습니다.\n청소년 보호와 관련한 문의는 info@regentinter.com 으로 보내 주시면 신속히 처리합니다.',
+      en: 'This shop does not carry harmful content or products, so young people can use it safely.\nUsers under 14 may not order without a guardian’s consent; we may hold an order while we check.\nWe do not sell age-restricted items such as alcohol or tobacco.\nFor any youth-protection concern, write to info@regentinter.com and we will act promptly.',
+      th: 'ร้านนี้ไม่มีเนื้อหาหรือสินค้าที่เป็นอันตรายต่อเยาวชน จึงใช้งานได้อย่างปลอดภัย\nผู้ใช้อายุต่ำกว่า 14 ปีต้องได้รับความยินยอมจากผู้ปกครองก่อนสั่งซื้อ เราอาจระงับคำสั่งซื้อเพื่อตรวจสอบ\nเราไม่จำหน่ายสินค้าที่จำกัดอายุ เช่น สุรา บุหรี่\nหากมีข้อกังวลเรื่องการคุ้มครองเยาวชน กรุณาเขียนมาที่ info@regentinter.com'
+    }
+  }
+};
 </script>
 <script>
 /* ---------- state ---------- */
@@ -1771,13 +2192,14 @@ function setLang(l, manual) {
   renderDeals();
   renderGrid();
   renderGroupBuys();
-  renderTrust();
+  renderServices();
   renderBrandBenefits();
   renderReqList();
   renderCartBar();
   renderCart();
-  calcShip(true);
   wireBrandMail();
+  if (el('faqOv').classList.contains('open')) renderFaq();
+  if (policyKey && el('policyOv').classList.contains('open')) renderPolicy();
   if (el('pdOv').classList.contains('open') && detailId) renderDetail();
   if (el('coOv').classList.contains('open')) renderCheckout();
   if (lastOrder && el('doneOv').classList.contains('open')) renderDone();
@@ -2428,43 +2850,99 @@ function submitLookup() {
   toast(t('toast.mail'));
 }
 
-/* ---------- shipping preview ---------- */
-function pad2(n) { return (n < 10 ? '0' : '') + n; }
-function addDays(d, n) { var x = new Date(d.getTime()); x.setDate(x.getDate() + n); return x; }
-function dLabel(d) {
-  try {
-    var loc = lang === 'ko' ? 'ko-KR' : (lang === 'th' ? 'th-TH' : 'en-GB');
-    return d.toLocaleDateString(loc, { month: 'short', day: 'numeric', weekday: 'short' });
-  } catch (e) { return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
-}
-function calcShip(silent) {
-  var box = el('tkSteps'); if (!box) return;
-  var input = el('shipDate');
-  if (input && !input.value) {
-    var t0 = new Date();
-    input.value = t0.getFullYear() + '-' + pad2(t0.getMonth() + 1) + '-' + pad2(t0.getDate());
-  }
-  var v = input.value, parts = v.split('-');
-  if (parts.length !== 3) { if (!silent) toast(t('tk.err')); return; }
-  var base = new Date(parseInt(parts[0], 10), parseInt(parts[1], 10) - 1, parseInt(parts[2], 10));
-  var mode = el('shipMode').value;
-  var offs = mode === 'bkk' ? [0, 1, 1, 2] : (mode === 'air' ? [0, 1, 5, 6] : [0, 2, 7, 8]);
-  box.innerHTML = SHIP_STAGES.map(function (s, i) {
-    var d = addDays(base, offs[i]);
-    return '<div class="tk-step' + (i === 0 ? ' now' : '') + '"><span class="tk-dot">' + (i + 1) + '</span>' +
-      '<div><div class="tk-t">' + esc(pick(s.t)) + '</div><div class="tk-d">' + esc(pick(s.d)) + '</div></div>' +
-      '<span class="tk-date">' + esc(dLabel(d)) + '</span></div>';
+/* ---------- service cards ---------- */
+function renderServices() {
+  var box = el('svcGrid');
+  if (!box) return;
+  box.innerHTML = SERVICES.map(function (v) {
+    return '<div class="svc-item">' +
+      '<button type="button" class="svc ' + v.cls + '" onclick="openService(\'' + v.k + '\')" aria-label="' + esc(pick(v.title)) + '">' +
+        '<span class="svc-kicker">' + esc(pick(v.kicker)) + '</span>' +
+        '<span class="svc-title">' + esc(pick(v.title)) + '</span>' +
+        '<span class="svc-sum">' + esc(pick(v.summary)) + '</span>' +
+        '<span class="svc-ico">' + SVC_ICON[v.ico] + '</span>' +
+        '<span class="svc-arrow">&#8594;</span>' +
+      '</button>' +
+      '<span class="svc-label">' + esc(pick(v.label)) + '</span>' +
+    '</div>';
   }).join('');
+}
+function svcByKey(k) { for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].k === k) return SERVICES[i]; return null; }
+function openService(k) {
+  var v = svcByKey(k);
+  if (!v) return;
+  var html = '<div class="sheet-head"><strong>' + esc(pick(v.label)) + '</strong>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'svcOv\')" aria-label="close">✕</button></div>' +
+    '<div class="svc-hero ' + v.cls + '">' +
+      '<span class="svc-kicker">' + esc(pick(v.kicker)) + '</span>' +
+      '<h3>' + esc(pick(v.title)) + '</h3>' +
+      '<p>' + esc(pick(v.lead)) + '</p>' +
+      '<span class="svc-ico">' + SVC_ICON[v.ico] + '</span>' +
+    '</div>' +
+    '<div class="svc-block"><h4>' + esc(t('svc.stepsTitle')) + '</h4><div class="svc-steps">' +
+      v.steps.map(function (st) {
+        return '<div class="svc-step"><span class="svc-day">' + esc(st.d) + '</span>' +
+          '<span class="svc-step-t">' + esc(pick(st.t)) + '</span></div>';
+      }).join('') + '</div></div>' +
+    '<div class="svc-block"><h4>' + esc(t('svc.payTitle')) + '</h4>' +
+      '<div class="svc-pay">' + esc(pick(v.pay)) + '</div></div>' +
+    '<div class="svc-block"><h4>' + esc(t('svc.notesTitle')) + '</h4><ul class="svc-notes">' +
+      v.notes.map(function (n) { return '<li>' + esc(pick(n)) + '</li>'; }).join('') + '</ul></div>' +
+    '<button class="btn-primary" type="button" style="margin-top:16px" onclick="closeOv(\'svcOv\');goService(\'' + v.target + '\')">' +
+      esc(pick(v.cta)) + '</button>';
+  el('svcSheet').innerHTML = html;
+  openOv('svcOv');
+}
+function goService(target) {
+  if (target === 'groupbuy' || target === 'request') { navGo(target); return; }
+  navGo(target);
 }
 
-/* ---------- static blocks ---------- */
-function renderTrust() {
-  var box = el('trustBox'); if (!box) return;
-  box.innerHTML = TRUST.map(function (x) {
-    return '<div class="trust-item"><span class="trust-ico">' + x.ico + '</span><div>' +
-      '<div class="trust-t">' + esc(t(x.t)) + '</div><div class="trust-d">' + esc(t(x.d)) + '</div></div></div>';
+/* ---------- policy / faq / contact ---------- */
+var policyKey = null;
+function openPolicy(kind) {
+  var pol = POLICIES[kind];
+  if (!pol) return;
+  policyKey = kind;
+  renderPolicy();
+  openOv('policyOv');
+}
+function renderPolicy() {
+  var pol = POLICIES[policyKey];
+  if (!pol) return;
+  el('policyTitle').textContent = pick(pol.title);
+  el('policyBody').textContent = pick(pol.body);
+}
+function openFaq() { renderFaq(); openOv('faqOv'); }
+function renderFaq() {
+  var box = el('faqBody');
+  if (!box) return;
+  box.innerHTML = FAQ.map(function (f) {
+    return '<details class="faq-item"><summary>' + esc(pick(f.q)) + '</summary><p>' + esc(pick(f.a)) + '</p></details>';
   }).join('');
 }
+function openContact() {
+  var e = el('ctErr'); if (e) e.classList.remove('on');
+  openOv('contactOv');
+}
+function sendContact() {
+  var name = clean((el('ctName') || {}).value);
+  var contact = clean((el('ctContact') || {}).value);
+  var msg = (el('ctMsg') || {}).value || '';
+  if (!clean(msg)) {
+    var e = el('ctErr'); if (e) { e.textContent = t('c.err'); e.classList.add('on'); }
+    if (el('ctMsg')) el('ctMsg').focus();
+    return;
+  }
+  var body = t('c.body', { name: name || '-', contact: contact || '-', msg: msg });
+  location.href = mailto(SHOP_MAIL, t('c.subject'), body);
+  toast(t('toast.mail'));
+}
+
+/* ---------- helpers ---------- */
+function pad2(n) { return (n < 10 ? '0' : '') + n; }
+
+/* ---------- static blocks ---------- */
 function renderBrandBenefits() {
   var box = el('brandBenefits'); if (!box) return;
   box.innerHTML = BRAND_BENEFITS.map(function (b) {
@@ -2601,7 +3079,6 @@ function registerSW() {
   setLang(initialLang(), false);
   renderCartBar();
   renderCart();
-  calcShip(true);
   tickClock();
   setInterval(tickClock, 1000);
   goHero(0);
@@ -2612,8 +3089,6 @@ function registerSW() {
     hero.addEventListener('mouseenter', function () { clearInterval(heroTimer); });
     hero.addEventListener('mouseleave', restartHero);
   }
-  var sm = el('shipMode'); if (sm) sm.addEventListener('change', function () { calcShip(true); });
-  var sd = el('shipDate'); if (sd) sd.addEventListener('change', function () { calcShip(true); });
   var q = el('q');
   if (q) {
     q.addEventListener('input', function () {
