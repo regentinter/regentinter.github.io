@@ -62,7 +62,8 @@ input,select,textarea{font-family:inherit}
 /* ---------- utility bar ---------- */
 .util{background:var(--band);border-bottom:1px solid var(--line-2);font-size:11.5px;color:var(--muted)}
 .util-in{max-width:var(--max);margin:0 auto;padding:0 18px;min-height:34px;display:flex;align-items:center;gap:10px;min-width:0}
-.util-note{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#495366;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.util-note{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#495366;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.util-note span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .util-note i{width:6px;height:6px;border-radius:50%;background:var(--yellow);flex:0 0 auto}
 .util-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:0 0 auto}
 .util-a{background:none;border:0;padding:0;font-size:11.5px;font-weight:800;color:var(--muted);text-decoration:none;cursor:pointer;white-space:nowrap}
@@ -100,7 +101,7 @@ input,select,textarea{font-family:inherit}
   .brand-wrap{flex-direction:column;align-items:flex-start;gap:5px}
   .aka{font-size:10px;padding:4px 10px;gap:4px}
 }
-@media (max-width:560px){ .aka{font-size:9px;padding:3px 8px;gap:3px} }
+@media (max-width:560px){ .aka{font-size:9.4px;padding:3px 9px;gap:3px} }
 @media (max-width:1000px){ .logo img{height:44px} .hd-in{min-height:80px;gap:14px} }
 .search{position:relative;display:flex;align-items:center;min-width:0;max-width:560px;width:100%;justify-self:center}
 .search input{
@@ -2005,8 +2006,10 @@ function navGo(target, silent) {
 function scrollTo2(id) {
   var n = el(id);
   if (!n) return;
-  var y = n.getBoundingClientRect().top + window.pageYOffset - 70;
-  window.scrollTo({ top: y, behavior: 'smooth' });
+  var hd = document.querySelector('.hd');
+  var off = (hd ? hd.offsetHeight : 70) + 14;
+  var y = n.getBoundingClientRect().top + window.pageYOffset - off;
+  window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
 }
 function toggleCatPanel(open) {
   var o = el('catPanel');
