@@ -159,9 +159,13 @@
     white-space: nowrap; cursor: pointer;
     transition: color 0.18s ease;
   }
-  .nav-shop-btn { color: var(--ink); }
-  .nav-shop:hover .nav-shop-btn, .nav-shop.open .nav-shop-btn,
-  .nav-shop:focus-within .nav-shop-btn { color: #c59b27; }
+  .nav-shop-btn { color: var(--ink); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
+  .nav-shop.open .nav-shop-btn { color: #c59b27; }
+  .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn { color: #c59b27; }
+  /* hover only where a real pointer can hover — on touch the menu is tap-driven */
+  @media (hover: hover) and (pointer: fine) {
+    .nav-shop:hover .nav-shop-btn { color: #c59b27; }
+  }
   /* hover bridge — keeps :hover alive while the pointer crosses the gap into the menu */
   .nav-shop::after {
     content: ''; position: absolute; left: -12px; right: -12px; top: 100%; height: 16px;
@@ -175,9 +179,17 @@
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
-  .nav-shop:hover .nav-shop-menu, .nav-shop:focus-within .nav-shop-menu,
   .nav-shop.open .nav-shop-menu {
     opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+  }
+  /* keyboard focus opens it too (kept in its own rule so old browsers still get .open) */
+  .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-menu {
+    opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+  }
+  @media (hover: hover) and (pointer: fine) {
+    .nav-shop:hover .nav-shop-menu {
+      opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
+    }
   }
   .nav-shop-item, .nav-links .nav-shop-item {
     display: flex; align-items: center;
@@ -196,13 +208,24 @@
     font-size: 13px; font-weight: 800; letter-spacing: 0.06em; padding: 6px 2px;
   }
   .m-shop .nav-shop-menu { transform: translateY(6px); }
-  .m-shop:hover .nav-shop-menu, .m-shop:focus-within .nav-shop-menu, .m-shop.open .nav-shop-menu { transform: translateY(0); }
+  .m-shop.open .nav-shop-menu { transform: translateY(0); }
+  .m-shop:has(.nav-shop-btn:focus-visible) .nav-shop-menu { transform: translateY(0); }
+  @media (hover: hover) and (pointer: fine) {
+    .m-shop:hover .nav-shop-menu { transform: translateY(0); }
+  }
   .m-shop .nav-shop-item { height: 48px; }
+  /* touch screens: finger-sized tap target for SHOP, without shifting the nav layout */
+  @media (pointer: coarse) {
+    .nav-shop-btn { padding: 9px 8px; margin: -9px -8px; touch-action: manipulation; }
+    .m-shop .nav-shop-btn { padding: 10px 6px; margin: -4px -2px; }
+    .nav-shop-item { touch-action: manipulation; }
+  }
   @media (max-width: 1000px) { .nav-links { gap: 16px; } }
   section[id] { scroll-margin-top: 86px; }
   @media (max-width: 900px) {
     .nav { flex-wrap: wrap; height: auto; padding: 10px 22px; }
-    .nav-links { order: 3; width: 100%; overflow-x: auto; padding-top: 8px; border-top: 1px solid var(--line); gap: 16px; }
+    /* overflow-x:auto also clips vertically — that cut the SHOP dropdown off in tablet / phone-desktop widths */
+    .nav-links { order: 3; width: 100%; flex-wrap: wrap; overflow: visible; padding-top: 8px; border-top: 1px solid var(--line); gap: 12px 16px; }
     section[id] { scroll-margin-top: 124px; }
   }
 
@@ -2424,21 +2447,40 @@ function jumpAbout(tabKey, tabIndex) {
 }
 
 let activeModalId = null;
+let shopOpenedAt = 0;
+function setShopMenu(host, open) {
+  if (!host) return;
+  document.querySelectorAll('.nav-shop.open').forEach(function (h) {
+    if (h === host) return;
+    h.classList.remove('open');
+    const b = h.querySelector('.nav-shop-btn');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
+  host.classList.toggle('open', open);
+  const btn = host.querySelector('.nav-shop-btn');
+  if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) shopOpenedAt = Date.now();
+}
 function toggleShopMenu(ev) {
   if (ev) { ev.stopPropagation(); }
-  const host = ev ? ev.target.closest('.nav-shop') : null;
+  const host = ev ? (ev.currentTarget || ev.target).closest('.nav-shop') : null;
   if (!host) return;
-  const wasOpen = host.classList.contains('open');
-  document.querySelectorAll('.nav-shop.open').forEach(e => e.classList.remove('open'));
-  if (!wasOpen) host.classList.add('open');
+  setShopMenu(host, !host.classList.contains('open'));
 }
 function closeShopMenu() {
-  document.querySelectorAll('.nav-shop.open').forEach(e => e.classList.remove('open'));
+  document.querySelectorAll('.nav-shop.open').forEach(function (h) {
+    h.classList.remove('open');
+    const b = h.querySelector('.nav-shop-btn');
+    if (b) b.setAttribute('aria-expanded', 'false');
+  });
 }
 document.addEventListener('click', function (e) {
   if (!e.target.closest('.nav-shop')) closeShopMenu();
 });
-window.addEventListener('scroll', closeShopMenu, { passive: true });
+/* close on a real scroll only — a tap on mobile fires a tiny scroll that used to shut the menu at once */
+window.addEventListener('scroll', function () {
+  if (Date.now() - shopOpenedAt > 350) closeShopMenu();
+}, { passive: true });
 
 const BRAND_SITES = {
   iamregent: {
@@ -2544,6 +2586,7 @@ function switchRcTab(tab, btn) {
 }
 function setMobileMenu(open) {
   document.body.classList.toggle('m-menu-open', !!open);
+  if (open) closeShopMenu();
   const btn = document.getElementById('m-burger');
   if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
   const drawer = document.getElementById('m-drawer');
@@ -2559,7 +2602,7 @@ window.addEventListener('resize', function () {
   if (window.innerWidth > 768) setMobileMenu(false);
 });
 document.addEventListener('keydown', function (e) {
-  if (e.key === 'Escape') closeMobileMenu();
+  if (e.key === 'Escape') { closeMobileMenu(); closeShopMenu(); }
 });
 function submitRcMail(e, kind) {
   e.preventDefault();
