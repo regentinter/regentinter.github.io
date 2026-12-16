@@ -1176,6 +1176,7 @@ input,select,textarea{font-family:inherit}
     </div>
     <div class="req-note" style="margin-bottom:10px" data-i18n="install.lead">홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.</div>
     <div class="sheet-inapp" id="installInapp" hidden data-i18n="install.inapp">지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.</div>
+    <button class="btn-primary" id="installNative" type="button" hidden onclick="runNativeInstall()" style="margin-bottom:10px" data-i18n="install.now">지금 설치하기</button>
     <div id="installSteps"></div>
     <button class="btn-primary" type="button" style="margin-top:4px" onclick="closeOv('installOv')" data-i18n="install.gotit">확인</button>
   </div>
@@ -1421,7 +1422,7 @@ var STR = {
     'foot.notice': '주문·요청 시 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역을 받습니다. 이 정보는 주문 처리·배송·고객 응대 목적으로만 사용하고 제3자에게 판매하지 않습니다. 목적을 달성하면 지체 없이 파기하며, 관련 법령이 정한 기간 동안 보관하는 경우에는 분리 보관합니다. 고객은 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
 
-    'install.title': '📲 앱으로 설치하기', 'install.btn': '📲 앱으로 설치하기', 'install.short': '앱 설치',
+    'install.title': '📲 앱으로 설치하기', 'install.btn': '📲 앱으로 설치하기', 'install.short': '앱 설치', 'install.now': '지금 설치하기',
     'install.lead': '홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.',
     'install.inapp': '지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.',
     'install.iosTitle': '아이폰 · Safari', 'install.ios1': '① 화면 아래(또는 위)의 공유 버튼(□↑)을 누릅니다.',
@@ -1609,7 +1610,7 @@ var STR = {
     'foot.notice': 'When you order or send a request we receive your name, contact details (mobile, LINE, email), delivery address and order history. We use them only to process orders, deliver, and support you, and we never sell them. They are deleted once the purpose is met, and kept separately where the law requires a retention period. You may ask to see, correct or delete your details at any time.',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
 
-    'install.title': '📲 Install as an app', 'install.btn': '📲 Install app', 'install.short': 'Install',
+    'install.title': '📲 Install as an app', 'install.btn': '📲 Install app', 'install.short': 'Install', 'install.now': 'Install now',
     'install.lead': 'Add the icon to your home screen and it opens full screen, like an app.',
     'install.inapp': 'This page is open inside another app. Tap ⋯ at the top right, choose “Open in browser”, then try again.',
     'install.iosTitle': 'iPhone · Safari', 'install.ios1': '① Tap the Share button (□↑) at the bottom (or top) of the screen.',
@@ -1797,7 +1798,7 @@ var STR = {
     'foot.notice': 'เมื่อสั่งสินค้าหรือส่งคำขอ เราจะได้รับชื่อ ช่องทางติดต่อ (มือถือ LINE อีเมล) ที่อยู่จัดส่ง และประวัติการสั่งซื้อ เราใช้เพื่อดำเนินการสั่งซื้อ จัดส่ง และดูแลลูกค้าเท่านั้น ไม่ขายให้บุคคลที่สาม เมื่อหมดความจำเป็นจะลบทันที และหากกฎหมายกำหนดให้เก็บจะแยกเก็บต่างหาก คุณขอตรวจแก้ไขหรือลบข้อมูลได้ตลอดเวลา',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
 
-    'install.title': '📲 ติดตั้งเป็นแอป', 'install.btn': '📲 ติดตั้งเป็นแอป', 'install.short': 'ติดตั้ง',
+    'install.title': '📲 ติดตั้งเป็นแอป', 'install.btn': '📲 ติดตั้งเป็นแอป', 'install.short': 'ติดตั้ง', 'install.now': 'ติดตั้งเลย',
     'install.lead': 'เพิ่มไอคอนลงหน้าจอโฮม แล้วเปิดแบบเต็มจอเหมือนแอปจริง',
     'install.inapp': 'หน้านี้เปิดอยู่ในแอปอื่น แตะ ⋯ ที่มุมขวาบน เลือก “เปิดในเบราว์เซอร์” แล้วลองอีกครั้ง',
     'install.iosTitle': 'iPhone · Safari', 'install.ios1': '① แตะปุ่มแชร์ (□↑) ที่ด้านล่างหรือด้านบนของหน้าจอ',
@@ -3025,16 +3026,18 @@ function renderInstallSteps() {
   else html = stepBlock('install.desktopTitle', ['install.desktop1', 'install.desktop2']);
   box.innerHTML = html;
   var inapp = el('installInapp'); if (inapp) inapp.hidden = !isInApp();
+  var native = el('installNative'); if (native) native.hidden = !deferredPrompt || isStandalone();
+}
+function runNativeInstall() {
+  if (!deferredPrompt) { renderInstallSteps(); return; }
+  var ev = deferredPrompt; deferredPrompt = null;
+  try {
+    ev.prompt();
+    if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () { closeOv('installOv'); }).catch(function () {});
+  } catch (e) {}
+  closeOv('installOv');
 }
 function startInstall() {
-  if (deferredPrompt) {
-    var ev = deferredPrompt; deferredPrompt = null;
-    try {
-      ev.prompt();
-      if (ev.userChoice && ev.userChoice.then) ev.userChoice.then(function () {}).catch(function () {});
-      return;
-    } catch (e) {}
-  }
   renderInstallSteps();
   openOv('installOv');
 }
