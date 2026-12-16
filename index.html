@@ -149,24 +149,20 @@
   .nav-links a.nav-iamregent:focus-visible .nav-ig-logo { opacity: 1; }
   @media (max-width: 1080px) { .nav-links a.nav-iamregent { width: 148px; font-size: 14.5px; } }
 
-  /* ---------- Shop dropdown (PC hover / mobile tap) ---------- */
-  .nav-shop { position: relative; display: inline-flex; }
+  /* ---------- Shop dropdown — same look as the other nav items ---------- */
+  .nav-shop { position: relative; display: inline-flex; align-items: center; }
   .nav-shop-btn {
-    display: inline-flex; align-items: center; justify-content: center; gap: 5px;
-    height: 36px; padding: 0 22px; border-radius: 999px; cursor: pointer;
-    color: #3b6dfc; font-size: 15px; font-weight: 800; line-height: 1; letter-spacing: 0.02em;
-    font-family: inherit; text-transform: none; white-space: nowrap;
-    background: #fdc121; border: 1.5px solid #fdc121;
-    box-shadow: 0 2px 8px rgba(253,193,33,0.42);
-    transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
+    display: inline-flex; align-items: center; gap: 5px;
+    margin: 0; padding: 0; background: none; border: 0; border-radius: 0;
+    color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800;
+    letter-spacing: 0.08em; text-transform: uppercase; line-height: normal;
+    white-space: nowrap; cursor: pointer;
+    transition: color 0.18s ease;
   }
-  .nav-shop-btn .caret { font-size: 10px; transition: transform 0.2s ease; }
+  .nav-shop-btn .caret { font-size: 9px; opacity: 0.7; transition: transform 0.2s ease, opacity 0.18s ease; }
   .nav-shop:hover .nav-shop-btn, .nav-shop.open .nav-shop-btn,
-  .nav-shop:focus-within .nav-shop-btn {
-    background: #ffffff; border-color: #fdc121;
-    box-shadow: 0 3px 12px rgba(59,109,252,0.18);
-  }
-  .nav-shop:hover .nav-shop-btn .caret, .nav-shop.open .nav-shop-btn .caret { transform: rotate(180deg); }
+  .nav-shop:focus-within .nav-shop-btn { color: #c59b27; }
+  .nav-shop:hover .nav-shop-btn .caret, .nav-shop.open .nav-shop-btn .caret { transform: rotate(180deg); opacity: 1; }
   /* hover bridge — keeps :hover alive while the pointer crosses the gap into the menu */
   .nav-shop::after {
     content: ''; position: absolute; left: -12px; right: -12px; top: 100%; height: 16px;
@@ -174,9 +170,9 @@
   .m-shop::after { height: 24px; }
   .nav-shop-menu {
     position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 6px);
-    width: max-content; min-width: 232px; padding: 6px; z-index: 60;
-    background: #fff; border: 1px solid var(--line); border-radius: 14px;
-    box-shadow: 0 22px 44px -18px rgba(13,37,66,0.35);
+    width: max-content; min-width: 168px; padding: 6px; z-index: 60;
+    background: #fff; border: 1px solid var(--line); border-radius: 12px;
+    box-shadow: 0 22px 44px -18px rgba(13,37,66,0.28);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
@@ -185,42 +181,21 @@
     opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
   }
   .nav-shop-item {
-    position: relative; display: flex; flex-direction: column; justify-content: center;
-    height: 62px; padding: 8px 14px; border-radius: 9px; text-decoration: none;
-    color: var(--navy); overflow: hidden; cursor: pointer;
-    border: 1px solid transparent;
-    transition: background-color 0.18s ease, border-color 0.18s ease;
+    display: flex; align-items: center;
+    height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none;
+    color: var(--navy); font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em;
+    white-space: nowrap; cursor: pointer;
+    transition: background-color 0.18s ease, color 0.18s ease;
   }
-  .nav-shop-item + .nav-shop-item { margin-top: 6px; box-shadow: inset 0 1px 0 var(--line); }
-  /* brand hover tint — iamregent (soft yellow) vs Goeunshop (soft peach-pink) */
-  .nav-shop-item:first-of-type { --ni-bg: #fffbea; --ni-border: #fde68a; }
-  .nav-shop-item:last-of-type { --ni-bg: #fff1f2; --ni-border: #fecdd3; }
-  .nav-shop-item:hover, .nav-shop-item:focus-visible {
-    background: var(--ni-bg, #faf8f4);
-    border-color: var(--ni-border, var(--line));
-    box-shadow: none;
-  }
-  .nav-shop-item .ni-text b { display: block; font-size: 13.5px; font-weight: 900; letter-spacing: 0.01em; }
-  .nav-shop-item .ni-text small { display: block; font-size: 11px; font-weight: 700; color: var(--muted); margin-top: 2px; letter-spacing: 0.04em; }
-  /* hover: brand logo only — iamregent wordmark held to 28px, Goeun logo fills the row */
-  .nav-shop-item .ni-logo {
-    display: none; position: absolute; inset: 2px; width: calc(100% - 4px); height: calc(100% - 4px);
-    object-fit: contain; object-position: center; background: transparent; mix-blend-mode: multiply;
-  }
-  .nav-shop-item:first-of-type .ni-logo {
-    inset: auto; top: 50%; left: 50%; transform: translate(-50%, -50%);
-    width: auto; height: 28px; max-width: calc(100% - 24px);
-  }
-  .nav-shop-item:hover .ni-text, .nav-shop-item:focus-visible .ni-text { visibility: hidden; }
-  .nav-shop-item:hover .ni-logo, .nav-shop-item:focus-visible .ni-logo { display: block; }
+  .nav-shop-item:hover, .nav-shop-item:focus-visible { background: #faf8f4; color: #c59b27; }
 
-  /* mobile: header pill version */
+  /* mobile: plain text version */
   .m-shop .nav-shop-btn {
-    height: 28px; padding: 0 14px; font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.06em; gap: 4px;
   }
   .m-shop .nav-shop-menu { transform: translateY(6px); }
   .m-shop:hover .nav-shop-menu, .m-shop:focus-within .nav-shop-menu, .m-shop.open .nav-shop-menu { transform: translateY(0); }
-  .m-shop .nav-shop-item { height: 64px; }
+  .m-shop .nav-shop-item { height: 48px; }
   @media (max-width: 1000px) { .nav-links { gap: 16px; } }
   section[id] { scroll-margin-top: 86px; }
   @media (max-width: 900px) {
@@ -467,7 +442,7 @@
     text-transform: uppercase; color: var(--gold);
   }
   /* brand names keep their own casing inside upper-cased labels */
-  .brand-lc, .nav-shop-item .ni-text small { text-transform: none; }
+  .brand-lc { text-transform: none; }
   section.dark .sec-kicker { color: var(--gold); }
   h2 {
     font-size: clamp(22px, 3.2vw, 32px);
@@ -1039,7 +1014,7 @@
   /* very small phones */
   @media (max-width: 360px) {
     .m-ig { font-size: 10.5px; padding: 0 9px; }
-    .m-shop .nav-shop-btn { font-size: 10.5px; padding: 0 10px; height: 26px; }
+    .m-shop .nav-shop-btn { font-size: 11px; letter-spacing: 0.04em; }
     .lang-btn { padding: 4px 5px; font-size: 9.5px; }
     .brand img { height: 23px; }
     h1, .hero-title { font-size: 22px; }
@@ -1058,14 +1033,8 @@
         Shop <span class="caret">&#9662;</span>
       </button>
       <div class="nav-shop-menu" role="menu">
-        <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">
-          <span class="ni-text"><b><span data-lang="ko">온라인 쇼핑몰</span><span data-lang="en">Online Shop</span><span data-lang="th">ร้านค้าออนไลน์</span></b><small>iamregent</small></span>
-          <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
-        </a>
-        <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
-          <span class="ni-text"><b><span data-lang="ko">오프라인 아웃렛</span><span data-lang="en">Offline Outlet</span><span data-lang="th">เอาท์เล็ตออฟไลน์</span></b><small>Goeunshop</small></span>
-          <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="고은이네 Goeun Ibnida" loading="lazy">
-        </a>
+        <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">Online Shop</a>
+        <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">Offline Outlet</a>
       </div>
     </div>
     <nav class="nav-links">
@@ -1076,14 +1045,8 @@
           Shop <span class="caret">&#9662;</span>
         </button>
         <div class="nav-shop-menu" role="menu">
-          <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">
-            <span class="ni-text"><b><span data-lang="ko">온라인 쇼핑몰</span><span data-lang="en">Online Shop</span><span data-lang="th">ร้านค้าออนไลน์</span></b><small>iamregent</small></span>
-            <img class="ni-logo" src="iamregent-h-trim.png?v=1" alt="iamregent" loading="lazy">
-          </a>
-          <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">
-            <span class="ni-text"><b><span data-lang="ko">오프라인 아웃렛</span><span data-lang="en">Offline Outlet</span><span data-lang="th">เอาท์เล็ตออฟไลน์</span></b><small>Goeunshop</small></span>
-            <img class="ni-logo" src="goeunshop-logo.png?v=1" alt="고은이네 Goeun Ibnida" loading="lazy">
-          </a>
+          <a class="nav-shop-item" role="menuitem" href="./iamregent/" onclick="closeShopMenu()">Online Shop</a>
+          <a class="nav-shop-item" role="menuitem" href="#goeunshop-platform" onclick="activateVMenu(1);closeShopMenu()">Offline Outlet</a>
         </div>
       </div>
       <a href="#about" onclick="activateVMenu(2)">ABOUT</a>
