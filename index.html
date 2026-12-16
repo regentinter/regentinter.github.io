@@ -179,14 +179,17 @@
   .nav-shop.open .nav-shop-menu {
     opacity: 1; visibility: visible; pointer-events: auto; transform: translate(-50%, 0);
   }
-  .nav-shop-item {
+  .nav-shop-item, .nav-links .nav-shop-item {
     display: flex; align-items: center;
-    height: 44px; padding: 0 16px; border-radius: 8px; text-decoration: none;
-    color: var(--navy); font-size: 13.5px; font-weight: 800; letter-spacing: 0.03em;
-    white-space: nowrap; cursor: pointer;
+    height: 42px; padding: 0 15px; border-radius: 8px; text-decoration: none;
+    color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: 0.07em;
+    text-transform: uppercase; white-space: nowrap; cursor: pointer;
     transition: background-color 0.18s ease, color 0.18s ease;
   }
-  .nav-shop-item:hover, .nav-shop-item:focus-visible { background: #faf8f4; color: #c59b27; }
+  .nav-shop-item:hover, .nav-shop-item:focus-visible,
+  .nav-links .nav-shop-item:hover, .nav-links .nav-shop-item:focus-visible {
+    background: #faf8f4; color: #c59b27;
+  }
 
   /* mobile: plain text version */
   .m-shop .nav-shop-btn {
