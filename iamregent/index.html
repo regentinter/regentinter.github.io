@@ -49,6 +49,8 @@ body{
   overflow-wrap:break-word; padding-bottom:calc(78px + env(safe-area-inset-bottom));
 }
 body.lock{overflow:hidden}
+html[lang="ko"] body{word-break:keep-all}
+html[lang="ko"] .slide h1,html[lang="ko"] .sec-t,html[lang="ko"] .card-name{word-break:keep-all}
 img{max-width:100%;display:block}
 button{font-family:inherit}
 a{color:inherit}
@@ -70,7 +72,8 @@ input,select,textarea{font-family:inherit}
 .lang button+button{border-left:1px solid var(--line)}
 .lang button.on{background:var(--blue);color:#fff}
 @media (max-width:760px){
-  .util-note{display:none}
+  .util-note{font-size:9.5px;gap:4px}
+  .util-note span{display:inline}
   .util-right{gap:10px}
   .util-hide{display:none}
 }
