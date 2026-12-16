@@ -83,6 +83,21 @@ input,select,textarea{font-family:inherit}
 }
 .logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0}
 .logo img{height:52px;width:auto;max-width:none}
+.brand-wrap{display:flex;align-items:center;gap:14px;min-width:0}
+.aka{
+  display:inline-flex;align-items:center;gap:6px;flex-wrap:nowrap;
+  background:linear-gradient(120deg,#eef2ff 0%,#f7f9ff 100%);border:1px solid var(--blue-line);
+  color:var(--blue);border-radius:999px;padding:6px 13px;font-size:11px;font-weight:800;
+  letter-spacing:.01em;white-space:nowrap;line-height:1.25;
+}
+.aka b{font-weight:900}
+.aka i{font-style:normal;color:#b9c6ea;font-weight:900}
+@media (max-width:1200px){ .aka{font-size:10px;padding:5px 10px;gap:4px} }
+@media (max-width:1000px){
+  .brand-wrap{flex-direction:column;align-items:flex-start;gap:5px}
+  .aka{font-size:9.5px;padding:4px 9px;gap:4px}
+}
+@media (max-width:560px){ .aka{font-size:8.8px;padding:3px 8px;gap:3px} }
 @media (max-width:1000px){ .logo img{height:44px} .hd-in{min-height:80px;gap:14px} }
 .search{position:relative;display:flex;align-items:center;min-width:0;max-width:560px;width:100%;justify-self:center}
 .search input{
@@ -113,6 +128,7 @@ input,select,textarea{font-family:inherit}
 @media (max-width:1000px){
   .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:12px 14px 12px;row-gap:10px;min-height:0}
   .logo{grid-area:logo}
+  .brand-wrap{grid-area:logo}
   .hd-actions{grid-area:act}
   .search{grid-area:search;max-width:none;justify-self:stretch}
   .search input{height:42px;font-size:13.5px}
@@ -504,7 +520,7 @@ input,select,textarea{font-family:inherit}
 .free-hint{font-size:11px;font-weight:800;color:var(--green);background:var(--green-soft);border-radius:9px;padding:7px 10px;margin-bottom:8px}
 
 /* ---------- product detail ---------- */
-.pd-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--band);border:1px solid var(--line-2)}
+.pd-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--band);border:1px solid var(--line-2);max-height:min(46vh,380px)}
 .pd-brand{font-size:11px;font-weight:900;color:var(--blue);margin-top:12px;letter-spacing:.02em}
 .pd-name{font-size:18px;font-weight:900;line-height:1.35;margin:4px 0 0;color:var(--ink)}
 .pd-sub{font-size:12px;color:var(--muted);margin-top:4px}
@@ -602,7 +618,10 @@ input,select,textarea{font-family:inherit}
 
 <header class="hd">
   <div class="hd-in">
-    <a class="logo" href="./" aria-label="iamregent"><img src="img/iamregent-logo.webp" alt="iamregent" width="760" height="253"></a>
+    <div class="brand-wrap">
+      <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.webp" alt="iamregent" width="760" height="253"></a>
+      <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><b>아이엠리젠트</b><i>·</i><b>I am Regent</b><i>·</i><b>ไอแอมรีเจนท์</b></span>
+    </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
       <input id="q" type="search" autocomplete="off" data-i18n-ph="search.ph" placeholder="상품·카테고리 검색" aria-label="search">
       <button class="search-clear" id="qClear" type="button" onclick="clearSearch()" aria-label="clear">✕</button>
