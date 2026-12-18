@@ -3028,12 +3028,8 @@ document.addEventListener('rcrm:event', function (e) {
 
 /* ---------- language ---------- */
 function autoLang() {
-  var tz = '';
-  try { tz = Intl.DateTimeFormat().resolvedOptions().timeZone || ''; } catch (e) {}
-  var bl = (navigator.language || '').toLowerCase();
-  if (tz === 'Asia/Bangkok' || bl.indexOf('th') === 0) return 'th';
-  if (tz === 'Asia/Seoul' || bl.indexOf('ko') === 0) return 'ko';
-  return 'en';
+  /* 태국 사이트 기본 언어는 태국어 — 저장된 선택 또는 ?lang= 이 있으면 그쪽을 따른다 */
+  return 'th';
 }
 function initialLang() {
   var q = '';
