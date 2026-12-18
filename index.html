@@ -1199,6 +1199,20 @@
     letter-spacing: 0.04em !important;
   }
 .ksf-nowrap{white-space:nowrap}
+
+  /* ============================================================
+     [MOBILE-POLISH-2026-12-18 · regent] 390×844 · 360×780 모바일 실측 점검 후속
+     - 한국어 줄바꿈을 단어 단위로(keep-all): '직영', '오프라인' 같은 단어 중간 끊김 방지
+     - 06 ABOUT REGENT 탭: 모바일에서 7개 탭이 잘리지 않도록 두 줄로 줄바꿈
+     - 작은 소제목(kicker·eyebrow) 글씨를 모바일에서 11px로 키움
+     ============================================================ */
+  @media (max-width: 768px) {
+    html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
+    .about-tabs { flex-wrap: wrap; overflow-x: visible; gap: 2px 18px; }
+    .about-tab { padding: 8px 0; }
+    .sec-kicker, .about-subkicker { font-size: 11px; }
+    .eyebrow { font-size: 10.5px; }
+  }
 </style>
 </head>
 <body class="lang-ko">
