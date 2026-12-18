@@ -706,13 +706,6 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .share-mini:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .share-mini svg{width:16px;height:16px;display:block}
 .head-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
-.share-pill{
-  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
-  background:#fff;color:var(--text);font-size:11.5px;font-weight:900;
-  padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
-}
-.share-pill:hover{border-color:var(--ink);color:var(--ink)}
-.share-pill svg{width:14px;height:14px}
 .sh-preview{
   display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;
   background:var(--band);border:1px solid var(--line-2);border-radius:12px;padding:10px;margin-bottom:11px;
@@ -750,20 +743,18 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-brand{font-size:11px;font-weight:900;color:#6B7280;margin-top:12px;letter-spacing:.02em}
 .pd-name{font-size:18px;font-weight:900;line-height:1.35;margin:4px 0 0;color:var(--ink)}
 .pd-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.pd-price{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:10px;flex-wrap:wrap}
-.pd-price-main{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
+.pd-price{display:flex;align-items:baseline;gap:7px;margin-top:10px;flex-wrap:wrap}
 .pd-price .pct{font-size:17px}
 .pd-price .p-now{font-size:26px;font-weight:900;color:var(--ink)}
 .pd-price .p-was{font-size:13px}
-.pd-share{
-  display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto;
-  border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);
-  font-size:12px;font-weight:900;line-height:1;padding:9px 13px;border-radius:999px;
-  cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(59,109,252,.08);
+.pd-share-bar{
+  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
+  margin:12px 0 0;padding:12px 10px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
+  background:#fff;color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.01em;cursor:pointer;
 }
-.pd-share:hover{background:var(--blue);border-color:var(--blue);color:#fff}
-.pd-share:active{transform:scale(.97)}
-.pd-share svg{width:15px;height:15px;display:block}
+.pd-share-bar:hover{background:var(--band);color:var(--blue-dark)}
+.pd-share-bar:active{background:var(--surf)}
+.pd-share-bar svg{width:16px;height:16px;display:block}
 .pd-desc{font-size:13px;line-height:1.7;color:var(--text);margin-top:10px}
 .pd-points{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .pd-points li{font-size:12px;line-height:1.55;padding-left:14px;position:relative;color:var(--text)}
@@ -1518,7 +1509,7 @@ var STR = {
     'toast.noProd': '판매가 시작되면 먼저 알려드릴게요. 요청서에 담아 두었습니다.',
     'toast.gbJoin': '공동구매 요청서를 준비했습니다. 연락처를 넣고 보내 주세요.',
 
-    'share.btn': '공유', 'share.shareT': '이 상품 공유하기',
+    'share.btn': '공유', 'share.shareT': '이 상품 공유하기', 'share.bar': '공유하기',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
@@ -1714,7 +1705,7 @@ var STR = {
     'toast.noProd': 'We will tell you first when it goes on sale — it is in your request draft.',
     'toast.gbJoin': 'Group-buy request prepared. Add your contact and send it.',
 
-    'share.btn': 'Share', 'share.shareT': 'Share this product',
+    'share.btn': 'Share', 'share.shareT': 'Share this product', 'share.bar': 'Share',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'Open device share sheet', 'share.preview': 'Link preview',
@@ -1910,7 +1901,7 @@ var STR = {
     'toast.noProd': 'เมื่อเริ่มขายเราจะแจ้งคุณก่อน — ใส่ไว้ในคำขอแล้ว',
     'toast.gbJoin': 'เตรียมคำขอซื้อร่วมกันแล้ว ใส่ช่องทางติดต่อแล้วกดส่งได้เลย',
 
-    'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้',
+    'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้', 'share.bar': 'แชร์สินค้านี้',
     'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
@@ -2715,7 +2706,6 @@ function renderDetail() {
   var soon = p.status !== 'ready', d = pct(p);
   var html = '<div class="sheet-head"><strong>' + esc(brandOf(p)) + '</strong>' +
     '<div class="head-acts">' +
-      '<button class="share-pill" type="button" onclick="shareProduct(\'' + p.id + '\',event)">' + SHARE_SVG + esc(t('share.btn')) + '</button>' +
       '<button class="x-btn" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button>' +
     '</div></div>' +
     '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
@@ -2723,14 +2713,14 @@ function renderDetail() {
       (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
     '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
     '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
-    '<div class="pd-price"><div class="pd-price-main">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
+    '<div class="pd-price">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
       '<span class="p-now">' + money(p.price) + '</span>' +
       (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
-      '<button class="pd-share" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '" title="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.btn')) + '</button></div>' +
     '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
     '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
     '<div class="info-box"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p>' +
-      '<b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.pay')) + '</p></div>';
+      '<b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.pay')) + '</p></div>' +
+    '<button class="pd-share-bar" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '" title="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.bar')) + '</button>';
   if (soon) {
     html += '<div class="soon-box">' + esc(t('detail.soon')) + '</div>' +
       '<div class="pd-buy"><button class="btn-primary" type="button" onclick="closeOv(\'pdOv\');requestFor(\'' + p.id + '\')">' + esc(t('detail.request')) + '</button></div>';
