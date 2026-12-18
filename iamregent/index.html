@@ -1105,7 +1105,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
               </div>
             </div>
             <label class="fl" for="rqLink" data-i18n="rq.linkLbl">참고 링크 또는 설명</label>
-            <input id="rqLink" type="text" maxlength="300" data-i18n-ph="rq.linkPh" placeholder="상품 링크, 색상·사이즈, 구매처 (선택)">
+            <input id="rqLink" type="text" maxlength="300" data-i18n-ph="rq.linkPh" placeholder="상품 링크, 색상·사이즈, 참고 정보 (선택)">
             <div class="row2">
               <div style="display:flex;flex-direction:column;gap:4px">
                 <label class="fl" for="rqQty" data-i18n="rq.qtyLbl">수량</label>
@@ -1455,7 +1455,7 @@ var STR = {
     'rq.formSub': '상품명과 연락처만 있으면 접수됩니다. 사진이나 링크가 있으면 더 정확합니다.',
     'rq.nameLbl': '상품명 *', 'rq.namePh': '예: 토리든 세럼 50ml',
     'rq.brandLbl': '브랜드', 'rq.brandPh': '예: Torriden',
-    'rq.linkLbl': '참고 링크 또는 설명', 'rq.linkPh': '상품 링크, 색상·사이즈, 구매처 (선택)',
+    'rq.linkLbl': '참고 링크 또는 설명', 'rq.linkPh': '상품 링크, 색상·사이즈, 참고 정보 (선택)',
     'rq.qtyLbl': '수량', 'rq.contactLbl': '연락처 *', 'rq.contactPh': '휴대폰 번호 또는 LINE ID',
     'rq.memoLbl': '요청사항', 'rq.memoPh': '원하는 가격대, 받는 시기, 선결제 희망 여부 (선택)',
     'rq.submit': '요청서 만들기',
@@ -1566,8 +1566,8 @@ var STR = {
     'gift.done': '🎁 선물 주문 · 받는 분: ', 'gift.msgLabel': '메시지: ',
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': '상품 상세', 'pdsec.badges': '핵심 특징', 'pdsec.specs': '규격·정보',
     'pdsec.usage': '사용 방법', 'pdsec.caution': '주의사항', 'pdsec.brand': '브랜드', 'pdsec.cat': '카테고리',
-    'pdsec.ship': '배송', 'pdsec.price': '가격', 'pdsec.was': '정가',
-    'pdsec.notice': '상세 정보는 원 판매처의 고시 정보를 태국어로 번역해 제공합니다. 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
+    'pdsec.ship': '배송', 'pdsec.price': '가격', 'pdsec.was': '정가', 'pdsec.seller': '판매자',
+    'pdsec.notice': '상품 정보는 iamregent(Regent International)가 확인·번역해 제공합니다. 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
@@ -1662,7 +1662,7 @@ var STR = {
     'rq.formSub': 'A product name and a contact is all we need. A photo or link makes it exact.',
     'rq.nameLbl': 'Product name *', 'rq.namePh': 'e.g. Torriden Serum 50ml',
     'rq.brandLbl': 'Brand', 'rq.brandPh': 'e.g. Torriden',
-    'rq.linkLbl': 'Reference link or note', 'rq.linkPh': 'Product link, colour, size or shop (optional)',
+    'rq.linkLbl': 'Reference link or note', 'rq.linkPh': 'Product link, colour, size or notes (optional)',
     'rq.qtyLbl': 'Quantity', 'rq.contactLbl': 'Contact *', 'rq.contactPh': 'Mobile number or LINE ID',
     'rq.memoLbl': 'Notes', 'rq.memoPh': 'Budget, timing, or whether you want to prepay (optional)',
     'rq.submit': 'Create request',
@@ -1773,8 +1773,8 @@ var STR = {
     'gift.done': '🎁 Gift order · Recipient: ', 'gift.msgLabel': 'Message: ',
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': 'Product details', 'pdsec.badges': 'Key features', 'pdsec.specs': 'Specs & info',
     'pdsec.usage': 'How to use', 'pdsec.caution': 'Cautions', 'pdsec.brand': 'Brand', 'pdsec.cat': 'Category',
-    'pdsec.ship': 'Delivery', 'pdsec.price': 'Price', 'pdsec.was': 'was',
-    'pdsec.notice': 'Details are translated from the original seller’s product information. Ask us via 1:1 inquiry if you need more.',
+    'pdsec.ship': 'Delivery', 'pdsec.price': 'Price', 'pdsec.was': 'was', 'pdsec.seller': 'Seller',
+    'pdsec.notice': 'Product information is checked and translated by iamregent (Regent International). Ask us via 1:1 inquiry if you need more.',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'Open device share sheet', 'share.preview': 'Link preview',
@@ -1869,7 +1869,7 @@ var STR = {
     'rq.formSub': 'ขอแค่ชื่อสินค้าและช่องทางติดต่อก็รับเรื่องได้ ถ้ามีรูปหรือลิงก์จะแม่นยำขึ้น',
     'rq.nameLbl': 'ชื่อสินค้า *', 'rq.namePh': 'เช่น Torriden Serum 50ml',
     'rq.brandLbl': 'แบรนด์', 'rq.brandPh': 'เช่น Torriden',
-    'rq.linkLbl': 'ลิงก์หรือรายละเอียด', 'rq.linkPh': 'ลิงก์สินค้า สี ไซซ์ หรือร้านที่ซื้อ (ไม่บังคับ)',
+    'rq.linkLbl': 'ลิงก์หรือรายละเอียด', 'rq.linkPh': 'ลิงก์สินค้า สี ไซซ์ หรือหมายเหตุ (ไม่บังคับ)',
     'rq.qtyLbl': 'จำนวน', 'rq.contactLbl': 'ช่องทางติดต่อ *', 'rq.contactPh': 'เบอร์มือถือหรือ LINE ID',
     'rq.memoLbl': 'หมายเหตุ', 'rq.memoPh': 'งบที่รับได้ ช่วงเวลาที่ต้องการ หรือต้องการจ่ายล่วงหน้า (ไม่บังคับ)',
     'rq.submit': 'สร้างคำขอ',
@@ -1980,8 +1980,8 @@ var STR = {
     'gift.done': '🎁 สั่งซื้อเป็นของขวัญ · ผู้รับ: ', 'gift.msgLabel': 'ข้อความ: ',
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': 'รายละเอียดสินค้า', 'pdsec.badges': 'จุดเด่น', 'pdsec.specs': 'ข้อมูลจำเพาะ',
     'pdsec.usage': 'วิธีใช้', 'pdsec.caution': 'ข้อควรระวัง', 'pdsec.brand': 'แบรนด์', 'pdsec.cat': 'หมวดหมู่',
-    'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ปกติ',
-    'pdsec.notice': 'รายละเอียดนี้แปลจากข้อมูลสินค้าของผู้ขายต้นทาง หากต้องการข้อมูลเพิ่มเติม ทักสอบถาม 1:1 ได้เลย',
+    'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ปกติ', 'pdsec.seller': 'ผู้ขาย',
+    'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าให้ หากต้องการข้อมูลเพิ่มเติม ทักสอบถาม 1:1 ได้เลย',
     'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
@@ -2024,7 +2024,7 @@ var STR = {
 var CATS = [
   { k: 'all', ico: '🛍️', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } },
   { k: 'skincare', ico: '💧', label: { ko: '스킨케어/뷰티', en: 'Skincare & beauty', th: 'สกินแคร์ & บิวตี้' } },
-  { k: 'living', ico: '🧺', label: { ko: '생활/다이소템', en: 'Living & daily', th: 'ของใช้ในบ้าน' } },
+  { k: 'living', ico: '🧺', label: { ko: '생활/리빙', en: 'Living & daily', th: 'ของใช้ในบ้าน' } },
   { k: 'food', ico: '🍜', label: { ko: 'K-푸드/간식', en: 'K-Food & snacks', th: 'อาหาร & ขนมเกาหลี' } },
   { k: 'fashion', ico: '👕', label: { ko: '패션/잡화', en: 'Fashion & goods', th: 'แฟชั่น & เครื่องประดับ' } },
   { k: 'kpop', ico: '🎤', label: { ko: 'K-POP', en: 'K-POP', th: 'K-POP' } }
@@ -2035,7 +2035,7 @@ var BRAND_OF = {
 };
 
 /* ---------- products ----------
-   상세페이지 확장용(선택) 필드 — 원 판매처 상세를 태국어로 번역해 그대로 꽂는 구조
+   상세페이지 확장용(선택) 필드 — 태국어로 번역한 상세 이미지·정보를 꽂는 구조
      detailImages: ['img/detail/<id>-1.webp', 'img/detail/<id>-2.webp', ...]
        · 있으면 상세 모달 하단 #pdDetailSection에 세로로 꽉 차게 이어져 렌더링
        · 언어별로 다르면 { th: [...], en: [...], ko: [...] } 형태도 허용
@@ -2045,6 +2045,7 @@ var BRAND_OF = {
        usage:   { th: '...', en: '...', ko: '...' },                    // 사용법
        caution: { th: '...', en: '...', ko: '...' }                     // 주의사항
      }
+   표기 원칙: 판매자는 항상 iamregent (Regent International)로만 표기 (다른 몰·업체명 금지)
 --------------------------------------------------------------- */
 var PRODUCTS = [
   { id: 'cardigan', cat: 'fashion', img: 'img/cardigan.webp', price: 299, was: 399, ship: 'kr', status: 'ready', rank: 1, added: 5,
@@ -2833,7 +2834,7 @@ function renderDetail() {
   html += renderPdDetailSection(p);
   el('pdSheet').innerHTML = html;
 }
-/* 상품 상세페이지 전용 칸 (#pdDetailSection) — 원 판매처 상세 이미지를 태국어로 번역해 꽂는 자리 */
+/* 상품 상세페이지 전용 칸 (#pdDetailSection) — 태국어로 번역한 상세 이미지·정보를 꽂는 자리 */
 function pdText(v) { if (!v) return ''; return typeof v === 'string' ? v : pick(v); }
 function pdPickList(v, fallback) {
   if (!v) return fallback || [];
@@ -2851,6 +2852,7 @@ function renderPdDetailSection(p) {
     [t('pdsec.ship'), t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))],
     [t('pdsec.price'), money(p.price) + (p.was && p.was > p.price ? ' (' + t('pdsec.was') + ' ' + money(p.was) + ')' : '')]
   ];
+  specs = [[t('pdsec.seller'), 'iamregent (Regent International)']].concat(specs);
   var usage = pdText(d.usage), caution = pdText(d.caution);
   var imgs = p.detailImages;
   if (imgs && !Array.isArray(imgs)) imgs = imgs[lang] || imgs.th || imgs.ko || imgs.en;
