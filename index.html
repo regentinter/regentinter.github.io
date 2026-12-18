@@ -497,7 +497,27 @@
     padding: 10px 0; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
     cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
   }
+  .about-tab {
+    position: relative; z-index: 0;
+    transition: color .18s ease, border-bottom-color .2s ease;
+  }
+  /* 호버링 — 선택 탭(.active)과 구분되는 은은한 골드 틴트 배경 + 상단 둥근 모서리 + 골드 밑줄 */
+  .about-tab::before {
+    content: ''; position: absolute; z-index: -1;
+    top: 2px; bottom: 0; left: -8px; right: -8px;
+    border-radius: 8px 8px 0 0;
+    background: rgba(197, 155, 39, 0.10);
+    opacity: 0; transition: opacity .18s ease;
+    pointer-events: none;
+  }
+  .about-tab:first-child::before { left: 0; }
+  .about-tab:hover, .about-tab:focus-visible {
+    color: #B5891B; border-bottom-color: #D9B64E; outline: none;
+  }
+  .about-tab:hover::before, .about-tab:focus-visible::before { opacity: 1; }
   .about-tab.active { color: var(--navy); border-bottom-color: var(--gold); }
+  .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); border-bottom-color: var(--gold); }
+  .about-tab.active::before { opacity: 0; }
   .about-panel { display: block; scroll-margin-top: 84px; }
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
   .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; }
