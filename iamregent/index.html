@@ -750,10 +750,20 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-brand{font-size:11px;font-weight:900;color:#6B7280;margin-top:12px;letter-spacing:.02em}
 .pd-name{font-size:18px;font-weight:900;line-height:1.35;margin:4px 0 0;color:var(--ink)}
 .pd-sub{font-size:12px;color:var(--muted);margin-top:4px}
-.pd-price{display:flex;align-items:baseline;gap:7px;margin-top:10px;flex-wrap:wrap}
+.pd-price{display:flex;align-items:center;justify-content:space-between;gap:8px 10px;margin-top:10px;flex-wrap:wrap}
+.pd-price-main{display:flex;align-items:baseline;gap:7px;flex-wrap:wrap;min-width:0}
 .pd-price .pct{font-size:17px}
 .pd-price .p-now{font-size:26px;font-weight:900;color:var(--ink)}
 .pd-price .p-was{font-size:13px}
+.pd-share{
+  display:inline-flex;align-items:center;gap:6px;margin-left:auto;flex:0 0 auto;
+  border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);
+  font-size:12px;font-weight:900;line-height:1;padding:9px 13px;border-radius:999px;
+  cursor:pointer;white-space:nowrap;box-shadow:0 1px 2px rgba(59,109,252,.08);
+}
+.pd-share:hover{background:var(--blue);border-color:var(--blue);color:#fff}
+.pd-share:active{transform:scale(.97)}
+.pd-share svg{width:15px;height:15px;display:block}
 .pd-desc{font-size:13px;line-height:1.7;color:var(--text);margin-top:10px}
 .pd-points{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .pd-points li{font-size:12px;line-height:1.55;padding-left:14px;position:relative;color:var(--text)}
@@ -2713,9 +2723,10 @@ function renderDetail() {
       (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
     '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
     '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
-    '<div class="pd-price">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
+    '<div class="pd-price"><div class="pd-price-main">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
       '<span class="p-now">' + money(p.price) + '</span>' +
       (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
+      '<button class="pd-share" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '" title="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.btn')) + '</button></div>' +
     '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
     '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
     '<div class="info-box"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p>' +
