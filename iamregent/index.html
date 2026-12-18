@@ -73,6 +73,9 @@
 <link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
 <link rel="icon" href="favicon.ico">
 <title>iamregent 아이엠리젠트 — 태국 K-라이프스타일 쇼핑몰 | K-Beauty · K-Fashion · K-POP · K-Food</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&display=swap">
 <style>
 :root{
   /* 60-30-10 · 60% white & off-white surfaces, 30% charcoal ink, 10% accent */
@@ -86,6 +89,8 @@
   --shadow-l:0 24px 60px -30px rgba(16,24,40,.55);
   --r:16px; --r-s:12px;
   --max:1200px;
+  /* 태국 바트(฿) 가격 전용 서체 — Prompt(태국 정부·상거래 표준급) + Noto Sans Thai */
+  --font-price:'Prompt','Noto Sans Thai','Sarabun','Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -406,10 +411,16 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   font-size:13px;font-weight:700;line-height:1.4;color:var(--text);margin:0;
   display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.8em;
 }
-.price-row{display:flex;align-items:baseline;gap:5px;flex-wrap:wrap;margin-top:5px}
-.pct{font-size:13.5px;font-weight:900;color:var(--char)}
-.p-now{font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
-.p-was{font-size:11.5px;color:var(--muted-2);text-decoration:line-through;font-weight:700}
+/* ---------- price typography · Thai baht 3단 (정가 → 할인율 → 판매가) ---------- */
+.price-stack,.pd-price,.gb-price,.ci-price,.sh-preview .pr,.pdp-total b,.sum-line b,.cartbar-t{
+  font-family:var(--font-price);
+  font-variant-numeric:tabular-nums;
+  font-feature-settings:"tnum" 1;
+}
+.price-stack{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:7px;min-width:0;line-height:1.15}
+.price-stack .p-was{font-size:11.5px;font-weight:500;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1px;line-height:1.25;letter-spacing:.01em}
+.price-stack .p-off{display:inline-block;font-size:10.5px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:4px;background:#FFF1F0;color:#EE4D2D;letter-spacing:.01em;text-decoration:none}
+.price-stack .p-now{font-size:19px;font-weight:700;color:#111827;letter-spacing:-.01em;line-height:1.15}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;min-width:0}
 .card-ship{font-size:10.5px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-ship.bkk{color:var(--muted)}
@@ -434,10 +445,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 .gb-img{width:96px;height:96px;border-radius:12px;object-fit:cover;background:var(--surf);border:1px solid var(--line-2)}
 .gb-name{font-size:13.5px;font-weight:900;line-height:1.4;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.gb-price{display:flex;align-items:baseline;gap:6px;margin-top:6px;flex-wrap:wrap}
-.gb-pre{font-size:17px;font-weight:900;color:var(--ink)}
-.gb-tag{background:var(--surf);color:#4B5563;border:1px solid var(--line);font-size:9.5px;font-weight:900;border-radius:6px;padding:2px 6px}
-.gb-reg{font-size:11.5px;color:var(--muted-2);text-decoration:line-through;font-weight:700}
+.gb-price{display:flex;flex-direction:column;align-items:flex-start;gap:2px;margin-top:7px;min-width:0;line-height:1.15}
+.gb-price .p-was{font-size:11px;font-weight:500;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1px;letter-spacing:.01em}
+.gb-price .p-off{display:inline-block;font-size:10px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:4px;background:#FFF1F0;color:#EE4D2D}
+.gb-now{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
+.gb-pre{font-size:19px;font-weight:700;color:#111827;letter-spacing:-.01em}
+.gb-tag{background:var(--surf);color:#4B5563;border:1px solid var(--line);font-size:9.5px;font-weight:900;border-radius:6px;padding:2px 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Malgun Gothic",Roboto,sans-serif}
 .gb-bar{margin-top:9px}
 .gb-track{height:8px;border-radius:999px;background:var(--surf);overflow:hidden;position:relative}
 .gb-fill{height:100%;border-radius:999px;background:var(--ink);transition:width .4s ease}
@@ -734,8 +747,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 .sh-preview img{width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:#fff}
 .sh-preview .nm{font-size:12px;font-weight:900;line-height:1.4;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
-.sh-preview .pr{font-size:11.5px;font-weight:900;color:var(--muted);margin-top:3px}
-.sh-preview .pr s{color:var(--muted-2);font-weight:700}
+.sh-preview .pr{display:flex;flex-direction:column;align-items:flex-start;gap:1px;margin-top:3px;line-height:1.15}
+.sh-preview .pr .p-was{font-size:9.5px;font-weight:500;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1px}
+.sh-preview .pr .p-off{font-size:9px;font-weight:700;line-height:1.5;padding:0 4px;border-radius:3px;background:#FFF1F0;color:#EE4D2D}
+.sh-preview .pr .p-now{font-size:13px;font-weight:700;color:#111827}
 .sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .sh-tile{
   display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;
@@ -800,10 +815,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pdp-info .pd-brand{margin-top:0}
 .pd-name{font-size:22px;font-weight:900;line-height:1.32;margin:6px 0 0;color:var(--ink)}
 .pd-sub{font-size:13px;color:var(--muted);margin-top:6px}
-.pd-price{display:flex;align-items:baseline;gap:8px;margin-top:12px;flex-wrap:wrap}
-.pd-price .pct{font-size:20px;font-weight:900;color:var(--ink)}
-.pd-price .p-now{font-size:28px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
-.pd-price .p-was{font-size:14px;color:var(--muted-2);text-decoration:line-through;font-weight:700}
+.pd-price{display:flex;flex-direction:column;align-items:flex-start;gap:4px;margin-top:14px;line-height:1.15}
+.pd-price .p-was{font-size:13.5px;font-weight:500;color:#9CA3AF;text-decoration:line-through;text-decoration-thickness:1px;letter-spacing:.01em}
+.pd-price .p-off{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:5px;background:#FFF1F0;color:#EE4D2D}
+.pd-price .p-now{font-size:31px;font-weight:800;color:#111827;letter-spacing:-.015em}
 
 /* gift / share 2-split bar */
 .pd-acts{display:grid;grid-template-columns:1fr 1fr;background:#fff;margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
@@ -1047,8 +1062,9 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .pdp-hero{grid-template-columns:1fr;gap:14px}
   .pdp-media .pd-img{aspect-ratio:auto;max-height:min(58vh,520px);border-radius:14px}
   .pdp-info .pd-name{font-size:18px;margin-top:8px}
-  .pdp-info .pd-price .p-now{font-size:24px}
-  .pdp-info .pd-price .pct{font-size:17px}
+  .pdp-info .pd-price .p-now{font-size:26px}
+  .pdp-info .pd-price .p-was{font-size:12.5px}
+  .pdp-info .pd-price .p-off{font-size:11px}
   .pdp-info .pdp-buybox{display:none}
   .pdp-optbox{margin-top:16px}
   .pdp-body{grid-template-columns:1fr;gap:0;margin-top:24px;padding-top:18px}
@@ -1870,6 +1886,7 @@ var STR = {
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': '상품 상세', 'pdsec.badges': '핵심 특징', 'pdsec.specs': '규격·정보',
     'pdsec.usage': '사용 방법', 'pdsec.caution': '주의사항', 'pdsec.brand': '브랜드', 'pdsec.cat': '카테고리',
     'pdsec.ship': '배송', 'pdsec.price': '가격', 'pdsec.was': '정가', 'pdsec.seller': '판매자',
+    'price.off': '{d}% 할인',
     'pdsec.notice': '상품 정보는 iamregent(Regent International)가 확인·번역해 제공합니다. 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2086,6 +2103,7 @@ var STR = {
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': 'Product details', 'pdsec.badges': 'Key features', 'pdsec.specs': 'Specs & info',
     'pdsec.usage': 'How to use', 'pdsec.caution': 'Cautions', 'pdsec.brand': 'Brand', 'pdsec.cat': 'Category',
     'pdsec.ship': 'Delivery', 'pdsec.price': 'Price', 'pdsec.was': 'was', 'pdsec.seller': 'Seller',
+    'price.off': '{d}% OFF',
     'pdsec.notice': 'Product information is checked and translated by iamregent (Regent International). Ask us via 1:1 inquiry if you need more.',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2302,6 +2320,7 @@ var STR = {
     'pdsec.kicker': 'PRODUCT DETAIL', 'pdsec.title': 'รายละเอียดสินค้า', 'pdsec.badges': 'จุดเด่น', 'pdsec.specs': 'ข้อมูลจำเพาะ',
     'pdsec.usage': 'วิธีใช้', 'pdsec.caution': 'ข้อควรระวัง', 'pdsec.brand': 'แบรนด์', 'pdsec.cat': 'หมวดหมู่',
     'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ปกติ', 'pdsec.seller': 'ผู้ขาย',
+    'price.off': 'ลด {d}%',
     'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าให้ หากต้องการข้อมูลเพิ่มเติม ทักสอบถาม 1:1 ได้เลย',
     'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2909,6 +2928,15 @@ function setCat(k) { chipGo(k === 'all' ? 'all' : 'c:' + k); }
 function setFilter(k) { chipGo(k); }
 function setSort(v) { curSort = v; renderGrid(); }
 
+/* ---------- price (Thai baht · 정가 → 할인율 → 판매가 3단) ---------- */
+function pctOff(was, now) { return was && was > now ? Math.round((1 - now / was) * 100) : 0; }
+function offTag(d) { return '<span class="p-off">' + esc(t('price.off', { d: d })) + '</span>'; }
+function priceRows(now, was) {
+  var d = pctOff(was, now);
+  return (d ? '<span class="p-was">' + money(was) + '</span>' + offTag(d) : '') +
+    '<span class="p-now">' + money(now) + '</span>';
+}
+
 /* ---------- product card ---------- */
 function cardHTML(p, showRank) {
   var d = pct(p), soon = p.status !== 'ready';
@@ -2932,9 +2960,7 @@ function cardHTML(p, showRank) {
     '<div class="card-body">' +
       '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
       '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\',1)"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
-      '<div class="price-row">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
-        '<span class="p-now">' + money(p.price) + '</span>' +
-        (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
+      '<div class="price-stack">' + priceRows(p.price, p.was) + '</div>' +
       '<div class="card-foot"><span class="card-ship' + (p.ship === 'bkk' ? ' bkk' : '') + '">' + esc(shipNote(p)) + '</span>' + cta + '</div>' +
     '</div>' +
   '</article>';
@@ -3006,8 +3032,9 @@ function renderGroupBuys() {
       '<img class="gb-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy">' +
       '<div style="min-width:0">' +
         '<p class="gb-name">' + esc(pick(p.name)) + '</p>' +
-        '<div class="gb-price"><span class="gb-pre">' + money(g.prepaid) + '</span><span class="gb-tag">' + esc(t('gb.prepaid')) + '</span>' +
-          '<span class="gb-reg">' + money(p.price) + '</span></div>' +
+        '<div class="gb-price">' +
+          (pctOff(p.price, g.prepaid) ? '<span class="p-was">' + money(p.price) + '</span>' + offTag(pctOff(p.price, g.prepaid)) : '') +
+          '<span class="gb-now"><span class="gb-pre">' + money(g.prepaid) + '</span><span class="gb-tag">' + esc(t('gb.prepaid')) + '</span></span></div>' +
         '<div class="gb-bar"><div class="gb-track"><div class="gb-fill' + (started ? '' : ' start') + '" style="width:' + (started ? rate : 100) + '%"></div></div>' +
           '<div class="gb-meta"><span>' + (started ? esc(t('gb.taken', { n: g.taken })) : esc(t('gb.start'))) + '</span>' +
           '<span>' + esc(t('gb.goal', { n: g.goal })) + '</span></div></div>' +
@@ -3233,9 +3260,7 @@ function renderDetail() {
           '<div class="pd-brand">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) + (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
           '<h1 class="pd-name">' + esc(pick(p.name)) + '</h1>' +
           '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
-          '<div class="pd-price">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
-            '<span class="p-now">' + money(p.price) + '</span>' +
-            (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
+          '<div class="pd-price">' + priceRows(p.price, p.was) + '</div>' +
           '<div class="pd-acts boxed">' +
             '<button class="pd-act" type="button" onclick="giftDetail()">' + GIFT_SVG + esc(t('share.gift')) + '</button>' +
             '<button class="pd-act" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.bar')) + '</button>' +
@@ -3824,8 +3849,7 @@ function renderShare() {
     '<button class="x-btn" type="button" onclick="closeOv(\'shareOv\')" aria-label="close">✕</button></div>' +
     '<div class="sh-preview">' +
       '<img src="' + esc(p.img) + '" alt="' + esc(pick(p.name)) + '" width="64" height="64" loading="lazy">' +
-      '<div><p class="nm">' + esc(pick(p.name)) + '</p><div class="pr">' + money(p.price) +
-        (p.was && p.was > p.price ? ' <s>' + money(p.was) + '</s>' : '') + '</div></div>' +
+      '<div><p class="nm">' + esc(pick(p.name)) + '</p><div class="pr">' + priceRows(p.price, p.was) + '</div></div>' +
     '</div>' +
     '<div class="sh-grid">' +
       '<a class="sh-tile line" href="' + esc(line) + '" target="_blank" rel="noopener">' + esc(t('share.line')) + '</a>' +
