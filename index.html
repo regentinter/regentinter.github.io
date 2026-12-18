@@ -28,7 +28,8 @@
 <meta name="twitter:title" content="Regent International 리젠트 인터내셔널 — 한국·태국 비즈니스 파트너">
 <meta name="twitter:description" content="수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅. 2009년부터 한국과 태국 방콕을 잇습니다.">
 <meta name="twitter:image" content="https://regentinter.com/og-regent-logo-v3.png">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <title>Regent International 리젠트 인터내셔널 | 한국·태국 수출입·인허가·K-뷰티·3-Way 공동마케팅</title>
 <script type="application/ld+json">
@@ -1091,7 +1092,7 @@
      ============================================================ */
 
   /* ---------- 언어별 글꼴 ---------- */
-  html[lang="ko"] body{font-family:'AmazonLatin',Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif}
+  html[lang="ko"] body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif}
   html[lang="en"] body{font-family:'Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif}
   html[lang="th"] body{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
   html[lang="th"] h1,html[lang="th"] .hero-title,html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4,html[lang="th"] .vpanel-title,html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-num,html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .sec-sub,html[lang="th"] .about-subkicker,html[lang="th"] .about-tab,html[lang="th"] .tl-year,html[lang="th"] .tl-title,html[lang="th"] .biz-num,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .biz-cat strong,html[lang="th"] .biz-sell-item b,html[lang="th"] .ig-num,html[lang="th"] .ig-title,html[lang="th"] .ig-kicker2,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .gs-chip h4,html[lang="th"] .p-group h4,html[lang="th"] .p-item strong,html[lang="th"] .news-date,html[lang="th"] .news-title,html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .vpanel-pill,html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item,html[lang="th"] .lang-btn,html[lang="th"] .rc-tab,html[lang="th"] .rc-submit,html[lang="th"] .cc-toggle-label,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .nmodal-title,html[lang="th"] .nmodal-date,html[lang="th"] .foot-box h4,html[lang="th"] .m-drawer-links a,html[lang="th"] .m-ig,html[lang="th"] .m-drawer-ig,html[lang="th"] [style*="font-weight:800"],html[lang="th"] [style*="font-weight:900"]{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
@@ -1212,6 +1213,38 @@
     .sec-kicker, .about-subkicker { font-size: 11px; }
     .eyebrow { font-size: 10.5px; }
   }
+
+/* [KR-UNIFY-2026-12-18] 한국어 화면 통일 시작 */
+/* ============================================================
+   [한국어(KO) 화면 통일 · 2026-12-18]
+   - 글꼴: Pretendard 단일 (한글·영문·숫자 모두)
+   - 글자색: 본문·제목 #1D3C6A · 보조 #525B6C / 어두운 배경 #FFFFFF · #CBD5E1
+   - 굵기: 제목 600 · 소제목 500 · 본문 400
+   EN·TH 화면은 기존 언어별 설정 그대로 유지합니다.
+   ============================================================ */
+html[lang="ko"],
+html[lang="ko"] body,
+html[lang="ko"] body *,
+html[lang="ko"] body *::before,
+html[lang="ko"] body *::after{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
+html[lang="ko"] body .nav-links > a,
+html[lang="ko"] body .nav-links .nav-shop-btn,
+html[lang="ko"] body .nav-links .nav-shop-menu .nav-shop-item,
+html[lang="ko"] body .m-shop .nav-shop-btn,
+html[lang="ko"] body .m-drawer-links a,
+html[lang="ko"] body .lang-btn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
+html[lang="ko"]{--ink:#1D3C6A;--muted:#525B6C}
+html[lang="ko"] body{color:#1D3C6A}
+html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cap,html[lang="ko"] .ig-trust p,html[lang="ko"] .gs-logo-cap,html[lang="ko"] .copy{color:#CBD5E1}
+html[lang="ko"] .gs-chip h4,html[lang="ko"] .nmodal-text,html[lang="ko"] .cc-toggle,html[lang="ko"] .cc-toggle:hover,html[lang="ko"] .cc-toggle:focus-visible,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .cc-chevron,html[lang="ko"] .rc-field input,html[lang="ko"] .rc-field select,html[lang="ko"] .rc-field textarea{color:#1D3C6A}
+html[lang="ko"] .gs-chip p{color:#525B6C}
+html[lang="ko"] .hero-quote{font-style:normal}
+html[lang="ko"] p[style*="color:#475569"]{color:#525B6C !important}
+html[lang="ko"] strong,html[lang="ko"] b,html[lang="ko"] [style*="font-weight:700"]{font-weight:500 !important}
+html[lang="ko"] .nav-links a,html[lang="ko"] .nav-shop-btn,html[lang="ko"] .nav-shop-item,html[lang="ko"] .nav-links .nav-shop-item,html[lang="ko"] .m-shop .nav-shop-btn,html[lang="ko"] .lang-btn,html[lang="ko"] .eyebrow,html[lang="ko"] h1,html[lang="ko"] .hero-title,html[lang="ko"] .btn-w,html[lang="ko"] .btn-o,html[lang="ko"] .hl-head,html[lang="ko"] .vpanel-num,html[lang="ko"] .vpanel-title,html[lang="ko"] .vpanel-pill,html[lang="ko"] .tl-year,html[lang="ko"] .sec-kicker,html[lang="ko"] h2,html[lang="ko"] .about-tab,html[lang="ko"] .about-subkicker,html[lang="ko"] .p-group h4,html[lang="ko"] .biz-num,html[lang="ko"] .biz-cell h3,html[lang="ko"] .ig-num,html[lang="ko"] .ig-title,html[lang="ko"] .ig-kicker2,html[lang="ko"] .gs-chip .tag,html[lang="ko"] .ig-cta,html[lang="ko"] .gs-pill,html[lang="ko"] .doc-tag,html[lang="ko"] .news-date,html[lang="ko"] .foot-box h4,html[lang="ko"] .nmodal-date,html[lang="ko"] .nmodal-title,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .contact-collab .cc-title,html[lang="ko"] .rc-close-btn,html[lang="ko"] .rc-tab,html[lang="ko"] .rc-field label,html[lang="ko"] .rc-submit,html[lang="ko"] .m-ig,html[lang="ko"] .m-drawer-links a,html[lang="ko"] .m-drawer-links a .n,html[lang="ko"] .m-drawer-note-kicker,html[lang="ko"] .m-drawer-ig{font-weight:600}
+html[lang="ko"] .nav-links a.nav-iamregent,html[lang="ko"] .hl-title,html[lang="ko"] .hl-links,html[lang="ko"] .tl-title,html[lang="ko"] .biz-cat strong,html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cat strong,html[lang="ko"] .ig-trust-h,html[lang="ko"] .biz-sell-item b,html[lang="ko"] .biz-trust b,html[lang="ko"] .gs-chip h4,html[lang="ko"] .news-title,html[lang="ko"] .news-more-hint{font-weight:500}
+html[lang="ko"] .sec-sub{font-weight:400}
+/* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
 </style>
 </head>
 <body class="lang-ko">
