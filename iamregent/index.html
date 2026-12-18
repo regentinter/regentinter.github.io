@@ -198,6 +198,16 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .hd-btn span.lbl{display:none}
 }
 
+/* ---------- header login (RegentCRM) ---------- */
+.hd-btn.hd-login{min-width:44px}
+.hd-btn.hd-login [data-rcrm-trigger-label]{display:block;max-width:78px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.util-login{display:none}
+@media (max-width:560px){
+  .hd-btn.hd-login{display:none}
+  .util-login{display:inline-flex;align-items:center;gap:3px;font-weight:900;color:var(--ink);padding:9px 2px;margin:0 -2px}
+  .util-login [data-rcrm-trigger-label]{max-width:96px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+}
+
 /* ---------- main nav ---------- */
 .nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:34}
 .nav-in{max-width:var(--max);margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
@@ -1044,6 +1054,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   <div class="util-in">
     <span class="util-note"><i></i><span data-i18n="util.note">태국 방콕 법인 직영 · 한국 정품만</span></span>
     <div class="util-right">
+      <button class="util-a util-login" type="button" data-rcrm-open aria-haspopup="dialog"><span data-rcrm-trigger-label>로그인 / 가입</span></button>
       <button class="util-a util-hide" type="button" onclick="openOv('brandOv')" data-i18n="util.brand">브랜드 입점</button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="th" onclick="setLang('th',true)">TH</button>
@@ -1068,6 +1079,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
       </button>
     </form>
     <div class="hd-actions">
+      <button class="hd-btn hd-login" type="button" data-rcrm-open aria-haspopup="dialog">
+        <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="8" r="3.6"/><path d="M4.6 20.4c.6-3.5 3.7-5.6 7.4-5.6s6.8 2.1 7.4 5.6"/></svg>
+        <span class="lbl" data-rcrm-trigger-label>로그인 / 가입</span>
+      </button>
       <button class="hd-btn" type="button" onclick="startInstall()" aria-label="install app">
         <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round"><rect x="6" y="2.5" width="12" height="19" rx="2.6"/><path d="M12 7v7M9 11l3 3 3-3"/></svg>
         <span class="lbl" data-i18n="install.short">앱 설치</span>
@@ -2574,6 +2589,56 @@ function catLabel(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k
 function shipNote(p) { return t(p.ship === 'bkk' ? 'card.bkk' : 'card.kr'); }
 function shipChip(p) { return t(p.ship === 'bkk' ? 'chip.bkk' : 'chip.kr'); }
 
+/* ---------- RegentCRM 브리지 (회원가입·로그인 모듈에 행동 이벤트 전달) ---------- */
+var CRM_LIKES_KEY = 'rcrm_likes_v1_iamregent';
+var crmPending = [];
+function crmTrack(type, data) {
+  try { if (window.RegentCRM && typeof RegentCRM.track === 'function') return RegentCRM.track(type, data); } catch (e) {}
+  crmPending.push([type, data]);
+  return null;
+}
+function crmProductTrack(type, p, extra) {
+  if (!p) return null;
+  var d = { target_id: p.id, target_name: pick(p.name), category: catLabel(p.cat) || p.cat, amount: p.price };
+  if (extra) for (var k in extra) if (Object.prototype.hasOwnProperty.call(extra, k)) d[k] = extra[k];
+  return crmTrack(type, d);
+}
+/* iamregent 찜(localStorage 'iam_wish')과 모듈의 찜 목록(마이페이지 › 찜한 상품)을 맞춘다 */
+function crmSyncLike(id, on) {
+  try {
+    var arr = JSON.parse(localStorage.getItem(CRM_LIKES_KEY) || '[]');
+    if (!Array.isArray(arr)) arr = [];
+    arr = arr.filter(function (x) { return x && x.id !== id; });
+    var p = byId(id);
+    if (on && p) arr.unshift({ id: id, name: pick(p.name), category: catLabel(p.cat) || p.cat, at: new Date().toISOString() });
+    localStorage.setItem(CRM_LIKES_KEY, JSON.stringify(arr.slice(0, 100)));
+  } catch (e) {}
+}
+function syncWishUI(id, on) {
+  var btns = document.querySelectorAll('.pd-wish,.wish-mini,.pdp-wish2,.pdp-mwish');
+  for (var k = 0; k < btns.length; k++) {
+    if (btns[k].getAttribute('data-id') !== id) continue;
+    btns[k].classList.toggle('on', on);
+    btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
+document.addEventListener('rcrm:ready', function () {
+  var q = crmPending.slice(); crmPending.length = 0;
+  for (var i = 0; i < q.length; i++) {
+    try { if (window.RegentCRM && RegentCRM.track) RegentCRM.track(q[i][0], q[i][1]); } catch (e) {}
+  }
+});
+document.addEventListener('rcrm:event', function (e) {
+  var ev = e && e.detail;
+  if (!ev || ev.event_type !== 'like' || !ev.target_id) return;
+  var act = ev.metadata && ev.metadata.action;
+  if (act === 'remove' && wishHas(ev.target_id)) {
+    wish = wish.filter(function (x) { return x !== ev.target_id; });
+    saveWish();
+    syncWishUI(ev.target_id, false);
+  }
+});
+
 /* ---------- language ---------- */
 function autoLang() {
   var tz = '';
@@ -2596,6 +2661,7 @@ function setLang(l, manual) {
   if (LANGS.indexOf(l) === -1) l = 'en';
   lang = l;
   document.documentElement.lang = l;
+  document.documentElement.setAttribute('data-lang-active', l);
   document.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph'))); });
   document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
@@ -2714,9 +2780,9 @@ function cardHTML(p, showRank) {
   var cta = soon
     ? '<button type="button" class="add-mini ghost" onclick="requestFor(\'' + p.id + '\')">' + esc(t('soon.cta')) + '</button>'
     : '<button type="button" class="add-mini" onclick="addToCart(\'' + p.id + '\',1)">' + esc(t('add.long')) + '</button>';
-  return '<article class="card">' +
+  return '<article class="card" data-crm-product data-crm-id="' + esc(p.id) + '" data-crm-name="' + esc(pick(p.name)) + '" data-crm-category="' + esc(catLabel(p.cat) || p.cat) + '">' +
     '<div class="thumb">' +
-      '<button class="thumblink" type="button" onclick="openDetail(\'' + p.id + '\')" aria-label="' + esc(pick(p.name)) + '">' +
+      '<button class="thumblink" type="button" onclick="openDetail(\'' + p.id + '\',1)" aria-label="' + esc(pick(p.name)) + '">' +
         '<img src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy" width="900" height="900">' +
       '</button>' + badges +
       '<button type="button" class="wish-mini' + (wishHas(p.id) ? ' on' : '') + '" data-id="' + esc(p.id) + '" aria-label="' + esc(t('wish.btn')) + '" title="' + esc(t('wish.btn')) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '</button>' +
@@ -2724,7 +2790,7 @@ function cardHTML(p, showRank) {
     '</div>' +
     '<div class="card-body">' +
       '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
-      '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\')"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
+      '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\',1)"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
       '<div class="price-row">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
         '<span class="p-now">' + money(p.price) + '</span>' +
         (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
@@ -2877,6 +2943,7 @@ function doSearch(ev) {
   el('qClear').classList.toggle('on', !!q);
   renderQuick(); renderChips(); renderGrid();
   scrollTo2('shop');
+  if (q) crmTrack('search', { target_id: q, target_name: q });
   return false;
 }
 function clearSearch() {
@@ -2920,6 +2987,7 @@ function addToCart(id, qty, opt) {
   } else cart.push(opt ? { id: id, qty: n, opt: opt } : { id: id, qty: n });
   saveCart(); renderCartBar(); renderCart();
   toast(t('toast.added'));
+  crmProductTrack('add_to_cart', p, { amount: p.price * n, metadata: { qty: n, opt: opt || '' } });
 }
 function setQty(id, qty, opt) {
   var n = parseInt(qty, 10) || 0;
@@ -2986,7 +3054,7 @@ var detailOpts = [];
 var pdpTabLock = 0, pdpTicking = false;
 var CART_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 5h2l2.4 10.2a2 2 0 0 0 2 1.55h7.2a2 2 0 0 0 2-1.55L20 8H6"></path><circle cx="10" cy="20" r="1.4"></circle><circle cx="18" cy="20" r="1.4"></circle></svg>';
 
-function openDetail(id) {
+function openDetail(id, fromCard) {
   var p = byId(id); if (!p) return;
   detailId = id; detailQty = 1; detailOpts = [];
   renderDetail();
@@ -2994,6 +3062,8 @@ function openDetail(id) {
   var ov = el('pdOv'); if (ov) ov.scrollTop = 0;
   wirePdpScroll();
   syncProductUrl(id);
+  /* 카드 클릭은 RegentCRM 위임 리스너가 product_view 를 기록하므로, 딥링크(?product=) 진입만 직접 기록 */
+  if (!fromCard) crmProductTrack('product_view', p);
 }
 function renderDetail() {
   var p = byId(detailId); if (!p) return;
@@ -3312,12 +3382,9 @@ function toggleWish(id, ev) {
   else { wish.splice(i, 1); toast(t('wish.removed')); }
   saveWish();
   var on = wishHas(id);
-  var btns = document.querySelectorAll('.pd-wish,.wish-mini,.pdp-wish2,.pdp-mwish');
-  for (var k = 0; k < btns.length; k++) {
-    if (btns[k].getAttribute('data-id') !== id) continue;
-    btns[k].classList.toggle('on', on);
-    btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
-  }
+  syncWishUI(id, on);
+  crmSyncLike(id, on);
+  crmProductTrack('like', byId(id), { metadata: { action: on ? 'add' : 'remove' } });
 }
 
 /* ---------- share / deep link ---------- */
@@ -3349,6 +3416,7 @@ function syncProductUrl(id) {
 function shareProduct(id, ev) {
   if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
   var p = byId(id); if (!p) return;
+  crmProductTrack('share', p, { metadata: { method: (navigator.share && isMobileLike()) ? 'native' : 'sheet' } });
   if (navigator.share && isMobileLike()) {
     try {
       navigator.share(shareData(p)).catch(function (err) {
@@ -3424,6 +3492,8 @@ function copyShareLink() {
 function openCheckout(isGift) {
   if (!cart.length) { toast(t('co.errEmpty')); return; }
   giftMode = !!isGift;
+  var crmTt = totals();
+  crmTrack('checkout_start', { amount: crmTt.sub + crmTt.ship, currency: 'THB', metadata: { items: cartQty(), gift: !!isGift } });
   renderCheckout();
   openOv('coOv');
 }
@@ -3507,6 +3577,7 @@ function submitOrder() {
     name: name, phone: phone, addr: addr, zip: zip, memo: memo, pay: pay,
     gift: giftMode, giftTo: giftTo, giftMsg: giftMsg
   };
+  crmTrack('order_complete', { target_id: lastOrder.no, amount: lastOrder.total, currency: 'THB', metadata: { pay: pay, items: lastOrder.items.length, gift: !!giftMode } });
   closeOv('coOv');
   renderDone();
   openOv('doneOv');
@@ -3946,5 +4017,17 @@ function registerSW() {
   registerSW();
 })();
 </script>
+
+<!-- Regent membership — 회원가입·로그인·포인트/쿠폰·알림설정 (work/crm-auth/regent-crm.js) -->
+<script>
+  window.REGENT_CRM = {
+    brand: 'iamregent',
+    lang: document.documentElement.lang || 'th',   /* 사이트 언어 연동 (setLang → html[data-lang-active] 변화도 자동 반영) */
+    supabaseUrl: '',      /* Supabase 프로젝트 URL — 비워 두면 브라우저 저장 폴백 모드 */
+    supabaseAnonKey: '',  /* Supabase anon public key */
+    enhanceCards: false   /* 카드의 기존 찜(♥)·공유 버튼 유지 — 모듈의 하트 버튼은 주입하지 않음 */
+  };
+</script>
+<script src="regent-crm.js" defer></script>
 </body>
 </html>
