@@ -772,6 +772,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
 }
 .pdp-x{width:34px;height:34px;font-size:15px}
+.pdp-lang{flex:0 0 auto}
+.pdp-lang button{font-size:10.5px;padding:4px 7px}
 
 .pdp{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
 .pdp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:36px;align-items:start}
@@ -931,7 +933,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pdp-mbar{display:none}
 @media (max-width:899px){
   .pdp-head-in{padding:0 14px;height:54px}
-  .pdp-crumb{font-size:10.5px;max-width:40%}
+  .pdp-crumb{font-size:10.5px;max-width:36%}
+  .pdp-lang button{font-size:10px;padding:3px 6px}
   .pdp{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
   .pdp-hero{grid-template-columns:1fr;gap:14px}
   .pdp-media .pd-img{aspect-ratio:auto;max-height:min(58vh,520px);border-radius:14px}
@@ -2994,6 +2997,9 @@ function renderDetail() {
     '<div class="pdp-head"><div class="pdp-head-in">' +
       '<button class="pdp-back" type="button" onclick="closeOv(\'pdOv\')"><span class="arw" aria-hidden="true">←</span>' + esc(t('pdp.back')) + '</button>' +
       '<div class="pdp-crumb">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) + '</div>' +
+      '<div class="lang pdp-lang" role="group" aria-label="Language">' + LANGS.map(function (l) {
+        return '<button type="button" data-lang="' + l + '" class="' + (lang === l ? 'on' : '') + '" onclick="setLang(\'' + l + '\',true)">' + l.toUpperCase() + '</button>';
+      }).join('') + '</div>' +
       '<button class="x-btn pdp-x" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button>' +
     '</div></div>' +
     '<div class="pdp">' +
