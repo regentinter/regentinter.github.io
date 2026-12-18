@@ -820,6 +820,44 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-price .p-off{display:inline-block;font-size:12px;font-weight:700;line-height:1.5;padding:1px 8px;border-radius:5px;background:#FFF1F0;color:#EE4D2D}
 .pd-price .p-now{font-size:31px;font-weight:800;color:#111827;letter-spacing:-.015em}
 
+/* ---------- product reviews (PDP · 실제 작성 리뷰만) ---------- */
+.pd-rev{margin-top:32px;min-width:0}
+.pd-rev-head{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+.pd-rev-head em{font-style:normal;color:#EE4D2D;font-family:var(--font-price);font-weight:800}
+.pd-rev-i{width:15px;height:15px;border-radius:50%;border:1px solid #C7CBD3;color:#9AA1AE;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:help;flex:0 0 auto;font-style:normal;line-height:1}
+.pd-rev-wrap{position:relative;margin-top:12px;min-width:0}
+.pd-review-cards{display:flex;gap:10px;overflow-x:auto;padding:1px 1px 5px;scroll-snap-type:x proximity;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.pd-review-cards::-webkit-scrollbar{display:none}
+.pd-rc{flex:0 0 320px;min-width:0;display:grid;grid-template-columns:64px minmax(0,1fr);gap:11px;background:#fff;border:1px solid var(--line);border-radius:10px;padding:11px;scroll-snap-align:start}
+.pd-rc img{width:64px;height:64px;border-radius:8px;object-fit:cover;background:var(--surf);border:1px solid var(--line-2)}
+.pd-rc-top{display:flex;align-items:baseline;gap:6px;font-size:11.5px;font-weight:800;color:var(--muted);min-width:0}
+.pd-rc-star{color:#EE4D2D;font-weight:800;font-family:var(--font-price);flex:0 0 auto}
+.pd-rc-meta{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;color:#8A90A0;font-weight:700;min-width:0}
+.pd-rc-txt{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:#374151;display:-webkit-box;-webkit-line-clamp:3;-webkit-box-orient:vertical;overflow:hidden;word-break:break-word}
+.pd-rev-next{position:absolute;right:-4px;top:calc(50% - 2px);transform:translateY(-50%);width:38px;height:38px;border-radius:50%;background:#fff;border:1px solid var(--line);box-shadow:0 6px 16px -8px rgba(16,24,40,.45);color:#374151;font-size:20px;line-height:1;display:none;align-items:center;justify-content:center;padding:0 0 3px;cursor:pointer;z-index:2}
+.pd-rev-next.on{display:flex}
+.pd-rev-next:hover{background:var(--band)}
+.pd-rev-acts{display:flex;gap:8px;margin-top:13px}
+.pd-rev-btn{flex:1 1 0;min-width:0;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1px solid var(--line);background:#fff;color:#374151;font-size:13px;font-weight:900;padding:12px 10px;border-radius:10px;cursor:pointer;line-height:1.2}
+.pd-rev-btn:hover{background:var(--band)}
+.pd-rev-btn.primary{background:var(--blue);border-color:var(--blue);color:#fff}
+.pd-rev-btn.primary:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.rev-list{display:grid;gap:10px;margin-top:4px}
+.rev-item{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff}
+.rev-item-top{display:flex;align-items:baseline;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);min-width:0}
+.rev-item-top b{color:#EE4D2D;font-family:var(--font-price);font-weight:800;font-size:12px;flex:0 0 auto}
+.rev-item-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#8A90A0;font-weight:700}
+.rev-item p{margin:5px 0 0;font-size:12.5px;line-height:1.65;color:#374151;white-space:pre-wrap;word-break:break-word}
+.rev-stars{display:flex;gap:2px;margin:4px 0 2px}
+.rev-stars button{border:0;background:none;padding:0 3px;font-size:27px;line-height:1;color:#DDE1E8;cursor:pointer;font-family:var(--font-price)}
+.rev-stars button.on{color:#EE4D2D}
+.rev-fld{margin-top:14px}
+.rev-fld textarea{width:100%;min-height:98px;border:1px solid var(--line);border-radius:10px;padding:11px 12px;font-size:13px;line-height:1.6;resize:vertical;color:var(--text);background:#fff}
+.rev-fld textarea:focus{outline:2px solid var(--blue-line);border-color:var(--blue)}
+.rev-sub{width:100%;margin-top:12px;border:0;background:var(--blue);color:#fff;font-size:14px;font-weight:900;padding:14px;border-radius:11px;cursor:pointer}
+.rev-sub:hover{background:var(--blue-dark)}
+.rev-hint{font-size:11px;color:var(--muted);margin:9px 0 0;line-height:1.5}
+
 /* gift / share 2-split bar */
 .pd-acts{display:grid;grid-template-columns:1fr 1fr;background:#fff;margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
 .pd-acts.boxed{border:1px solid var(--line);border-radius:10px;overflow:hidden;margin-top:14px}
@@ -1065,6 +1103,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .pdp-info .pd-price .p-now{font-size:26px}
   .pdp-info .pd-price .p-was{font-size:12.5px}
   .pdp-info .pd-price .p-off{font-size:11px}
+  .pd-rev{margin-top:24px}
+  .pd-rev-head{font-size:14.5px}
+  .pd-rc{flex:0 0 84%}
+  .pd-rev-next{display:none!important}
+  .pd-rev-acts{flex-direction:column;gap:7px}
+  .pd-rev-btn{padding:13px 10px}
   .pdp-info .pdp-buybox{display:none}
   .pdp-optbox{margin-top:16px}
   .pdp-body{grid-template-columns:1fr;gap:0;margin-top:24px;padding-top:18px}
@@ -1159,6 +1203,59 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   transition:opacity .18s ease,transform .18s ease;max-width:88vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+
+/* ---------- PDP body sections (상세정보 · 리뷰 · Q&A · 판매자정보 · 추천) ---------- */
+.pdp-sub-h{font-size:13px;font-weight:900;color:#495366;letter-spacing:.02em;margin:2px 0 10px}
+.pd-infoblock{margin-bottom:22px}
+.pd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.pd-sec-head .pdp-sec-h{margin:0}
+.pd-sec-head em{font-style:normal;color:#EE4D2D;font-family:var(--font-price);font-weight:800;font-size:13px;margin-left:2px}
+.pdp-tab em{font-style:normal;font-family:var(--font-price);font-weight:800;margin-left:3px;opacity:.8}
+.pd-sec-write{border:1px solid var(--line);background:#fff;color:#374151;font-size:12px;font-weight:900;padding:9px 12px;border-radius:9px;cursor:pointer;flex:0 0 auto}
+.pd-sec-write:hover{background:var(--band)}
+.pd-empty{background:var(--band);border:1px dashed var(--line);border-radius:12px;padding:26px 16px;text-align:center;font-size:12.5px;color:var(--muted);line-height:1.6}
+.pd-empty b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:4px}
+.rev-list .rev-item + .rev-item{margin-top:0}
+.qna-box{margin-top:14px;border:1px solid var(--line);border-radius:12px;padding:13px;background:#fff}
+.qna-box h4{margin:0 0 9px;font-size:12.5px;font-weight:900;color:var(--ink)}
+.qna-box textarea{width:100%;min-height:84px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;line-height:1.6;resize:vertical;color:var(--text);font-family:inherit}
+.qna-box textarea:focus{outline:2px solid var(--blue-line);border-color:var(--blue)}
+.qna-btn{width:100%;margin-top:10px;border:0;background:var(--blue);color:#fff;font-size:13px;font-weight:900;padding:12px;border-radius:10px;cursor:pointer}
+.qna-btn:hover{background:var(--blue-dark)}
+.qna-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 0}
+.qna-hint a{color:var(--blue);font-weight:800;text-decoration:underline;word-break:break-all}
+.qna-item{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;margin-top:9px}
+.qna-item .q{display:flex;gap:7px;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.5;word-break:break-word}
+.qna-item .q span{flex:0 0 auto;color:var(--blue);font-family:var(--font-price);font-weight:800}
+.qna-item .a{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;padding-left:16px}
+.pd-seller{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
+.pd-seller-top{padding:13px 14px;border-bottom:1px solid var(--line);background:var(--band)}
+.pd-seller-top b{display:block;font-size:14.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.pd-seller-top p{margin:4px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55}
+.pd-seller .pd-detail-tbl{border-top:0}
+.pd-seller-rows{padding:13px 14px;display:grid;gap:11px}
+.pd-seller-row b{display:block;font-size:11.5px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.pd-seller-row p{margin:0;font-size:12px;line-height:1.65;color:#374151}
+.pd-reco{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+.pd-reco-c{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff;text-align:left;cursor:pointer;padding:0;min-width:0;display:block;width:100%}
+.pd-reco-c:hover{border-color:#C7CBD3;box-shadow:0 8px 20px -16px rgba(16,24,40,.5)}
+.pd-reco-c img{width:100%;height:auto;aspect-ratio:1/1;object-fit:cover;background:var(--surf);display:block}
+.pd-reco-b{padding:9px 10px 11px;min-width:0}
+.pd-reco-n{font-size:12px;font-weight:800;color:var(--text);line-height:1.45;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.9em}
+.pd-reco-c .price-stack{margin-top:6px}
+.pd-reco-c .price-stack .p-now{font-size:16px}
+.pd-reco-c .price-stack .p-was{font-size:10.5px}
+.pd-reco-c .price-stack .p-off{font-size:9.5px;padding:0 4px}
+@media (max-width:640px){ .pd-reco{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px} }
+
+/* 5 tabs on one line on a 390px phone */
+@media (max-width:560px){
+  .pdp-tabs{gap:0;margin:0 0 16px}
+  .pdp-tab{padding:12px 7px 11px;font-size:12px;letter-spacing:-.01em}
+  .pdp-sec-h{font-size:15px}
+  .pd-sec-write{padding:8px 10px;font-size:11.5px}
+}
+@media (max-width:380px){ .pdp-tab{font-size:11.5px;padding:11px 6px 10px} }
 </style>
 </head>
 <body>
@@ -1585,6 +1682,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   <div class="sheet" id="shareSheet" role="dialog" aria-modal="true"></div>
 </div>
 
+<div class="ov" id="revOv" onclick="if(event.target===this)closeOv('revOv')">
+  <div class="sheet" id="revSheet" role="dialog" aria-modal="true"></div>
+</div>
+
 <div class="ov" id="coOv" onclick="if(event.target===this)closeOv('coOv')">
   <div class="sheet" id="coSheet" role="dialog" aria-modal="true"></div>
 </div>
@@ -1887,6 +1988,24 @@ var STR = {
     'pdsec.usage': '사용 방법', 'pdsec.caution': '주의사항', 'pdsec.brand': '브랜드', 'pdsec.cat': '카테고리',
     'pdsec.ship': '배송', 'pdsec.price': '가격', 'pdsec.was': '정가', 'pdsec.seller': '판매자',
     'price.off': '{d}% 할인',
+    'rev.good': '4점 이상 리뷰가 {pct}%예요', 'rev.none': '아직 등록된 리뷰가 없어요',
+    'rev.all': '리뷰 전체보기', 'rev.write': '리뷰 작성하기', 'rev.first': '첫 리뷰 작성하기',
+    'rev.label': '상품 리뷰', 'rev.tip': '별점 4점 이상을 받은 리뷰의 비율입니다',
+    'rev.stars': '별점', 'rev.ph': '상품은 어떠셨나요? 사이즈·색상·배송에 대해 남겨 주세요',
+    'rev.submit': '리뷰 등록', 'rev.need': '리뷰 내용을 2자 이상 적어 주세요', 'rev.done': '리뷰가 등록되었습니다',
+    'rev.count': '리뷰 {n}개', 'rev.close': '닫기', 'rev.hint': '등록한 리뷰는 이 브라우저(기기)에 저장됩니다',
+    'rev.noneSub': '이 상품을 받으셨다면 사이즈·색상·배송 후기를 남겨 주세요',
+    'tab.detail': '상세정보', 'tab.review': '리뷰', 'tab.qna': 'Q&A', 'tab.seller': '판매자정보', 'tab.reco': '추천',
+    'qna.write': '상품 문의하기', 'qna.submit': '문의 등록', 'qna.need': '문의 내용을 2자 이상 적어 주세요',
+    'qna.done': '문의가 접수되었습니다. 담당자가 확인 후 안내드립니다',
+    'qna.none': '아직 등록된 문의가 없어요', 'qna.noneSub': '상품에 대해 궁금한 점을 남겨 주세요',
+    'qna.ph': '사이즈·소재·배송 등 궁금한 점을 적어 주세요',
+    'qna.hint': '접수된 문의는 이 브라우저에 저장되며, 빠른 확인이 필요하면 아래 이메일로도 보내 주세요.',
+    'qna.mail': 'info@regentinter.com으로 보내기', 'qna.pending': '답변 대기',
+    'sel.name': '리젠트 인터내셔널 (Regent International) · 대표 유영균 (Young G. YOO)',
+    'sel.reg': '사업자등록번호', 'sel.mail': '통신판매업신고', 'sel.kr': '한국 본사', 'sel.th': '방콩 오피스',
+    'sel.email': '이메일', 'sel.web': '웹사이트', 'sel.retT': '교환·반품',
+    'sel.retD': '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 주문은 목표에 미달하거나 취소하시면 전액 환불해 드립니다. 교환·반품 문의는 info@regentinter.com으로 보내 주세요.',
     'pdsec.notice': '상품 정보는 iamregent(Regent International)가 확인·번역해 제공합니다. 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2104,6 +2223,24 @@ var STR = {
     'pdsec.usage': 'How to use', 'pdsec.caution': 'Cautions', 'pdsec.brand': 'Brand', 'pdsec.cat': 'Category',
     'pdsec.ship': 'Delivery', 'pdsec.price': 'Price', 'pdsec.was': 'was', 'pdsec.seller': 'Seller',
     'price.off': '{d}% OFF',
+    'rev.good': '{pct}% of reviews are 4 stars or more', 'rev.none': 'No reviews yet',
+    'rev.all': 'See all reviews', 'rev.write': 'Write a review', 'rev.first': 'Write the first review',
+    'rev.label': 'Product reviews', 'rev.tip': 'Share of reviews rated 4 stars or more',
+    'rev.stars': 'Rating', 'rev.ph': 'How was the item? Tell us about the size, colour or delivery',
+    'rev.submit': 'Post review', 'rev.need': 'Please write at least 2 characters', 'rev.done': 'Your review has been posted',
+    'rev.count': '{n} reviews', 'rev.close': 'Close', 'rev.hint': 'Your review is saved in this browser on this device',
+    'rev.noneSub': 'If you have received this item, tell us about the size, colour or delivery',
+    'tab.detail': 'Details', 'tab.review': 'Reviews', 'tab.qna': 'Q&A', 'tab.seller': 'Seller info', 'tab.reco': 'Recommended',
+    'qna.write': 'Ask about this item', 'qna.submit': 'Send question', 'qna.need': 'Please write at least 2 characters',
+    'qna.done': 'Your question has been received. We will check and reply',
+    'qna.none': 'No questions yet', 'qna.noneSub': 'Ask us anything about this item',
+    'qna.ph': 'Ask about size, material or delivery',
+    'qna.hint': 'Questions are saved in this browser. For a quick reply, send them to the email below as well.',
+    'qna.mail': 'Send to info@regentinter.com', 'qna.pending': 'Waiting for a reply',
+    'sel.name': 'Regent International · CEO Young G. YOO',
+    'sel.reg': 'Business reg. no.', 'sel.mail': 'E-commerce reg. no.', 'sel.kr': 'Korea HQ', 'sel.th': 'Bangkok office',
+    'sel.email': 'Email', 'sel.web': 'Website', 'sel.retT': 'Exchange · returns',
+    'sel.retD': 'You can cancel any time before dispatch. Prepaid orders are refunded in full if the target is not met or you cancel. For an exchange or return, write to info@regentinter.com.',
     'pdsec.notice': 'Product information is checked and translated by iamregent (Regent International). Ask us via 1:1 inquiry if you need more.',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2321,6 +2458,24 @@ var STR = {
     'pdsec.usage': 'วิธีใช้', 'pdsec.caution': 'ข้อควรระวัง', 'pdsec.brand': 'แบรนด์', 'pdsec.cat': 'หมวดหมู่',
     'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ปกติ', 'pdsec.seller': 'ผู้ขาย',
     'price.off': 'ลด {d}%',
+    'rev.good': 'รีวิว 4 ดาวขึ้นไป {pct}%', 'rev.none': 'ยังไม่มีรีวิว',
+    'rev.all': 'ดูรีวิวทั้งหมด', 'rev.write': 'เขียนรีวิว', 'rev.first': 'เขียนรีวิวแรก',
+    'rev.label': 'รีวิวสินค้า', 'rev.tip': 'สัดส่วนรีวิวที่ได้ 4 ดาวขึ้นไป',
+    'rev.stars': 'คะแนน', 'rev.ph': 'สินค้าเป็นอย่างไรบ้าง เล่าเรื่องไซซ์ สี หรือการจัดส่งให้ฟังหน่อย',
+    'rev.submit': 'ส่งรีวิว', 'rev.need': 'กรุณาเขียนอย่างน้อย 2 ตัวอักษร', 'rev.done': 'ส่งรีวิวแล้ว',
+    'rev.count': 'รีวิว {n} รายการ', 'rev.close': 'ปิด', 'rev.hint': 'รีวิวที่ส่งจะถูกเก็บไว้ในเบราว์เซอร์นี้',
+    'rev.noneSub': 'ถ้าได้รับสินค้าแล้ว เล่าเรื่องไซซ์ สี หรือการจัดส่งให้ฟังหน่อย',
+    'tab.detail': 'รายละเอียด', 'tab.review': 'รีวิว', 'tab.qna': 'Q&A', 'tab.seller': 'ข้อมูลผู้ขาย', 'tab.reco': 'แนะนำ',
+    'qna.write': 'สอบถามสินค้า', 'qna.submit': 'ส่งคำถาม', 'qna.need': 'กรุณาเขียนอย่างน้อย 2 ตัวอักษร',
+    'qna.done': 'รับคำถามแล้ว เราจะตรวจสอบและตอบกลับ',
+    'qna.none': 'ยังไม่มีคำถาม', 'qna.noneSub': 'สอบถามเรื่องสินค้าได้เลย',
+    'qna.ph': 'สอบถามเรื่องไซซ์ วัสดุ หรือการจัดส่ง',
+    'qna.hint': 'คำถามจะถูกเก็บไว้ในเบราว์เซอร์นี้ หากต้องการคำตอบเร็ว ส่งมาที่อีเมลด้านล่างด้วย',
+    'qna.mail': 'ส่งไปที่ info@regentinter.com', 'qna.pending': 'รอตอบกลับ',
+    'sel.name': 'Regent International · ผู้บริหาร Young G. YOO',
+    'sel.reg': 'เลขทะเบียนธุรกิจ', 'sel.mail': 'เลขทะเบียนพาณิชย์อิเล็กทรอนิกส์', 'sel.kr': 'สำนักงานใหญ่เกาหลี', 'sel.th': 'สำนักงานกรุงเทพฯ',
+    'sel.email': 'อีเมล', 'sel.web': 'เว็บไซต์', 'sel.retT': 'เปลี่ยน · คืนสินค้า',
+    'sel.retD': 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อแบบพรีเพดคืนเงินเต็มจำนวนหากไม่ถึงเป้าหมายหรือยกเลิก หากต้องการเปลี่ยนหรือคืนสินค้า ส่งอีเมลมาที่ info@regentinter.com',
     'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าให้ หากต้องการข้อมูลเพิ่มเติม ทักสอบถาม 1:1 ได้เลย',
     'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2937,6 +3092,147 @@ function priceRows(now, was) {
     '<span class="p-now">' + money(now) + '</span>';
 }
 
+/* ---------- reviews (PDP) · 실제 작성된 리뷰만 저장·표시 (가짜 데이터 없음) ---------- */
+var REV_KEY = 'iam_reviews', revPickStars = 5;
+function revStore() {
+  try { var o = JSON.parse(localStorage.getItem(REV_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }
+  catch (e) { return {}; }
+}
+function revList(id) {
+  var p = byId(id), out = [];
+  var mine = revStore()[id];
+  if (Array.isArray(mine)) out = out.concat(mine);
+  if (p && Array.isArray(p.reviews)) out = out.concat(p.reviews);
+  return out;
+}
+function revSave(id, r, text) {
+  var all = revStore(), list = Array.isArray(all[id]) ? all[id] : [];
+  list.unshift({ r: r, t: text, d: new Date().toISOString().slice(0, 10) });
+  all[id] = list;
+  try { localStorage.setItem(REV_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function revGoodPct(list) {
+  if (!list || !list.length) return 0;
+  var g = 0;
+  for (var i = 0; i < list.length; i++) { if (Number(list[i].r) >= 4) g++; }
+  return Math.round((g / list.length) * 100);
+}
+function revMeta(x) {
+  var d = x && x.d ? String(x.d).replace(/-/g, '.') : '';
+  var o = (x && x.o) ? String(x.o) : '';
+  return [o, d].filter(Boolean).join(' · ');
+}
+function revCard(x, p) {
+  return '<article class="pd-rc">' +
+    '<img src="' + esc(p.img) + '" alt="' + esc(pick(p.name)) + '" width="64" height="64" loading="lazy">' +
+    '<div style="min-width:0">' +
+      '<div class="pd-rc-top"><span class="pd-rc-star">★ ' + esc(x.r) + '</span>' +
+        '<span class="pd-rc-meta">' + esc(revMeta(x)) + '</span></div>' +
+      '<p class="pd-rc-txt">' + esc(x.t) + '</p>' +
+    '</div>' +
+  '</article>';
+}
+function revSection(p) {
+  var list = revList(p.id), n = list.length;
+  var head = n
+    ? '<div class="pd-rev-head">' + esc(t('rev.good', { pct: '__P__' })).replace('__P__', '<em>' + revGoodPct(list) + '</em>') +
+      '<i class="pd-rev-i" title="' + esc(t('rev.tip')) + '" aria-hidden="true">i</i></div>'
+    : '<div class="pd-rev-head">' + esc(t('rev.none')) + '</div>';
+  var body = n
+    ? '<div class="pd-rev-wrap"><div class="pd-review-cards" id="pdRevCards">' +
+        list.slice(0, 20).map(function (x) { return revCard(x, p); }).join('') +
+      '</div><button class="pd-rev-next" id="pd-rev-next" type="button" onclick="revScroll()" aria-label="' + esc(t('rev.all')) + '">›</button></div>' +
+      '<div class="pd-rev-acts">' +
+        '<button class="pd-rev-btn" type="button" onclick="pdTab(\'review\',event)">' + esc(t('rev.all')) + '<span aria-hidden="true">›</span></button>' +
+        '<button class="pd-rev-btn primary" type="button" onclick="openRevWrite()">' + esc(t('rev.write')) + '</button>' +
+      '</div>'
+    : '<div class="pd-rev-acts"><button class="pd-rev-btn primary" type="button" onclick="openRevWrite()">' + esc(t('rev.first')) + '</button></div>';
+  return '<section class="pd-rev" id="pdRev" aria-label="' + esc(t('rev.label')) + '">' + head + body + '</section>';
+}
+function revArrow() {
+  var c = el('pdRevCards'), b = el('pd-rev-next');
+  if (!c || !b) return;
+  b.classList.toggle('on', (c.scrollWidth - c.clientWidth) > 6);
+}
+function revScroll() {
+  var c = el('pdRevCards'); if (!c) return;
+  var step = Math.max(260, Math.round(c.clientWidth * 0.85));
+  var atEnd = (c.scrollLeft + c.clientWidth) >= (c.scrollWidth - 8);
+  if (c.scrollTo) c.scrollTo({ left: atEnd ? 0 : (c.scrollLeft + step), behavior: 'smooth' });
+  else c.scrollLeft = atEnd ? 0 : (c.scrollLeft + step);
+}
+
+/* ---------- Q&A (PDP) · 실제 작성된 질문만 저장 (가짜 Q&A 없음) ---------- */
+var QNA_KEY = 'iam_qna';
+function qnaStore() {
+  try { var o = JSON.parse(localStorage.getItem(QNA_KEY) || '{}'); return (o && typeof o === 'object') ? o : {}; }
+  catch (e) { return {}; }
+}
+function qnaList(id) {
+  var p = byId(id), out = [];
+  var mine = qnaStore()[id];
+  if (Array.isArray(mine)) out = out.concat(mine);
+  if (p && Array.isArray(p.qna)) out = out.concat(p.qna);
+  return out;
+}
+function qnaSave(id, q) {
+  var all = qnaStore(), list = Array.isArray(all[id]) ? all[id] : [];
+  list.unshift({ q: q, d: new Date().toISOString().slice(0, 10) });
+  all[id] = list;
+  try { localStorage.setItem(QNA_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function qnaFocus() {
+  var b = el('qnaBox'), ta = el('qnaText');
+  if (b && b.scrollIntoView) { try { b.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  setTimeout(function () { if (ta) ta.focus(); }, 260);
+}
+function qnaSubmit() {
+  var p = byId(detailId); if (!p) return;
+  var ta = el('qnaText'), q = ta ? String(ta.value).trim() : '';
+  if (q.length < 2) { toast(t('qna.need')); if (ta) ta.focus(); return; }
+  qnaSave(p.id, q);
+  toast(t('qna.done'));
+  renderDetail();
+  setPdTab('qna');
+  var s = el('pdQnaSection');
+  if (s && s.scrollIntoView) { try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+}
+function openRevWrite() {
+  var p = byId(detailId); if (!p) return;
+  revPickStars = 5;
+  el('revSheet').innerHTML =
+    '<div class="sheet-head"><strong>' + esc(t('rev.write')) + '</strong>' +
+      '<button class="x-btn" type="button" onclick="closeOv(\'revOv\')" aria-label="' + esc(t('rev.close')) + '">✕</button></div>' +
+    '<div class="rev-item-top" style="color:var(--muted)">' + esc(t('rev.stars')) + '</div>' +
+    '<div class="rev-stars" id="revStars">' + [1, 2, 3, 4, 5].map(function (i) {
+      return '<button type="button" class="' + (i <= revPickStars ? 'on' : '') + '" data-st="' + i + '" onclick="revPick(' + i + ')" aria-label="' + i + '">★</button>';
+    }).join('') + '</div>' +
+    '<div class="rev-fld"><textarea id="revText" maxlength="500" placeholder="' + esc(t('rev.ph')) + '"></textarea></div>' +
+    '<button class="rev-sub" type="button" onclick="revSubmit()">' + esc(t('rev.submit')) + '</button>' +
+    '<p class="rev-hint">' + esc(t('rev.hint')) + '</p>';
+  openOv('revOv');
+  setTimeout(function () { var ta = el('revText'); if (ta) ta.focus(); }, 140);
+}
+function revPick(n) {
+  revPickStars = n;
+  var box = el('revStars'); if (!box) return;
+  [].forEach.call(box.children, function (b) {
+    b.classList.toggle('on', Number(b.getAttribute('data-st')) <= n);
+  });
+}
+function revSubmit() {
+  var p = byId(detailId); if (!p) return;
+  var ta = el('revText'), txt = ta ? String(ta.value).trim() : '';
+  if (txt.length < 2) { toast(t('rev.need')); if (ta) ta.focus(); return; }
+  revSave(p.id, revPickStars, txt);
+  closeOv('revOv');
+  renderDetail();
+  setPdTab('review');
+  toast(t('rev.done'));
+  var s = el('pdReviewSection');
+  if (s && s.scrollIntoView) { try { s.scrollIntoView({ behavior: 'smooth', block: 'start' }); } catch (e) {} }
+}
+
 /* ---------- product card ---------- */
 function cardHTML(p, showRank) {
   var d = pct(p), soon = p.status !== 'ready';
@@ -3268,16 +3564,21 @@ function renderDetail() {
           pdpBuyBlock(p, soon, 'hero') +
         '</div>' +
       '</div>' +
+      revSection(p) +
       '<div class="pdp-body">' +
         '<div class="pdp-main">' +
           '<div class="pdp-tabs" role="tablist">' +
-            '<button class="pdp-tab on" type="button" data-tab="detail" onclick="pdTab(\'detail\',event)">' + esc(t('pdp.tab1')) + '</button>' +
-            '<button class="pdp-tab" type="button" data-tab="info" onclick="pdTab(\'info\',event)">' + esc(t('pdp.tab2')) + '</button>' +
-            '<button class="pdp-tab" type="button" data-tab="ship" onclick="pdTab(\'ship\',event)">' + esc(t('pdp.tab3')) + '</button>' +
+            '<button class="pdp-tab on" type="button" data-tab="detail" onclick="pdTab(\'detail\',event)">' + esc(t('tab.detail')) + '</button>' +
+            '<button class="pdp-tab" type="button" data-tab="review" onclick="pdTab(\'review\',event)">' + esc(t('tab.review')) + '<em>' + revList(p.id).length + '</em></button>' +
+            '<button class="pdp-tab" type="button" data-tab="qna" onclick="pdTab(\'qna\',event)">' + esc(t('tab.qna')) + '<em>' + qnaList(p.id).length + '</em></button>' +
+            '<button class="pdp-tab" type="button" data-tab="seller" onclick="pdTab(\'seller\',event)">' + esc(t('tab.seller')) + '</button>' +
+            '<button class="pdp-tab" type="button" data-tab="reco" onclick="pdTab(\'reco\',event)">' + esc(t('tab.reco')) + '</button>' +
           '</div>' +
-          renderPdInfoSection(p) +
           renderPdDetailSection(p) +
-          renderPdShipSection(p) +
+          renderPdReviewSection(p) +
+          renderPdQnaSection(p) +
+          renderPdSellerSection(p) +
+          renderPdRecoSection(p) +
         '</div>' +
         '<aside class="pdp-side" aria-label="' + esc(t('pdp.buyT')) + '"><div class="pdp-side-in">' +
           '<div class="pdp-side-h">' + esc(t('pdp.buyT')) + '</div>' +
@@ -3289,6 +3590,7 @@ function renderDetail() {
   if (ov && keep) ov.scrollTop = keep;
   syncPdTab();
   wirePdZoom();
+  revArrow();
 }
 
 /* option · quantity · delivery summary · buy buttons (hero + sticky panel share one state) */
@@ -3370,10 +3672,10 @@ function pdSyncQty() {
 }
 
 /* top tabs — scroll to each block, highlight follows the scroll */
+var PD_SEC = { detail: 'pdDetailSection', review: 'pdReviewSection', qna: 'pdQnaSection', seller: 'pdSellerSection', reco: 'pdRecoSection' };
 function pdTab(k, ev) {
   if (ev) { if (ev.preventDefault) ev.preventDefault(); if (ev.stopPropagation) ev.stopPropagation(); }
-  var id = k === 'info' ? 'pdInfoSection' : k === 'ship' ? 'pdShipSection' : 'pdDetailSection';
-  var target = el(id);
+  var target = el(PD_SEC[k] || PD_SEC.detail);
   if (target && target.scrollIntoView) {
     try { target.scrollIntoView({ behavior: 'smooth', block: 'start' }); }
     catch (e) { target.scrollIntoView(); }
@@ -3388,12 +3690,11 @@ function setPdTab(k) {
 }
 function syncPdTab() {
   if (Date.now() < pdpTabLock) return;
-  var pairs = [['detail', 'pdDetailSection'], ['info', 'pdInfoSection'], ['ship', 'pdShipSection']];
   var best = '', bestTop = -1e9;
-  pairs.forEach(function (pr) {
-    var n = el(pr[1]); if (!n) return;
+  Object.keys(PD_SEC).forEach(function (k) {
+    var n = el(PD_SEC[k]); if (!n) return;
     var top = n.getBoundingClientRect().top;
-    if (top - 150 <= 0 && top > bestTop) { best = pr[0]; bestTop = top; }
+    if (top - 150 <= 0 && top > bestTop) { best = k; bestTop = top; }
   });
   if (best) setPdTab(best);
 }
@@ -3667,13 +3968,13 @@ function pdInfoRows(p) {
   return rows;
 }
 function renderPdInfoSection(p) {
-  return '<section class="pdp-sec" id="pdInfoSection" aria-label="' + esc(t('pdp.infoT')) + '">' +
-    '<h2 class="pdp-sec-h">' + esc(t('pdp.infoT')) + '</h2>' +
+  return '<div class="pd-infoblock">' +
+    '<h3 class="pdp-sub-h">' + esc(t('pdp.infoT')) + '</h3>' +
     '<table class="pd-detail-tbl"><tbody>' + pdInfoRows(p).map(function (r) {
       return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
     }).join('') + '</tbody></table>' +
     '<p class="pd-detail-notice">' + esc(t('pdsec.notice')) + '</p>' +
-  '</section>';
+  '</div>';
 }
 function renderPdDetailSection(p) {
   var d = p.detail || {};
@@ -3682,9 +3983,10 @@ function renderPdDetailSection(p) {
   var imgs = p.detailImages;
   if (imgs && !Array.isArray(imgs)) imgs = imgs[lang] || imgs.th || imgs.ko || imgs.en;
   if (!Array.isArray(imgs)) imgs = [];
-  var h = '<section class="pdp-sec pd-detail-sec" id="pdDetailSection" aria-label="' + esc(t('pdp.detailT')) + '">' +
+  var h = '<section class="pdp-sec" id="pdDetailSection" aria-label="' + esc(t('tab.detail')) + '">' +
+    '<h2 class="pdp-sec-h">' + esc(t('tab.detail')) + '</h2>' +
+    renderPdInfoSection(p) +
     '<div class="pd-detail-kicker">' + esc(t('pdsec.kicker')) + '</div>' +
-    '<h2 class="pdp-sec-h">' + esc(t('pdp.detailT')) + '</h2>' +
     '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
     '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
   if (badges.length) {
@@ -3701,19 +4003,79 @@ function renderPdDetailSection(p) {
   h += '</section>';
   return h;
 }
-function renderPdShipSection(p) {
-  return '<section class="pdp-sec" id="pdShipSection" aria-label="' + esc(t('pdp.shipT')) + '">' +
-    '<h2 class="pdp-sec-h">' + esc(t('pdp.shipT')) + '</h2>' +
-    '<div class="pdp-shipbox">' +
-      '<div class="pdp-shiprow"><b>' + esc(t('detail.shipT')) + '</b><div>' +
-        '<strong>' + esc(t('chip.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</strong>' +
-        '<p>' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p></div></div>' +
-      '<div class="pdp-shiprow"><b>' + esc(t('detail.payT')) + '</b><div>' +
-        '<strong>' + esc(t('pdp.payShort')) + '</strong>' +
-        '<p>' + esc(t('detail.pay')) + '</p></div></div>' +
-      '<div class="pdp-shiprow"><b>' + esc(t('cart.ship')) + '</b><div>' +
-        '<p>' + esc(t('cart.freeHint', { amt: FREE_SHIP })) + '</p></div></div>' +
+function renderPdReviewSection(p) {
+  var list = revList(p.id), n = list.length;
+  var body = n
+    ? '<div class="rev-list">' + list.slice(0, 50).map(function (x) {
+        return '<div class="rev-item"><div class="rev-item-top"><b>★ ' + esc(x.r) + '</b><span>' + esc(revMeta(x)) + '</span></div><p>' + esc(x.t) + '</p></div>';
+      }).join('') + '</div>'
+    : '<div class="pd-empty"><b>' + esc(t('rev.none')) + '</b>' + esc(t('rev.noneSub')) + '</div>';
+  return '<section class="pdp-sec" id="pdReviewSection" aria-label="' + esc(t('tab.review')) + '">' +
+    '<div class="pd-sec-head"><h2 class="pdp-sec-h">' + esc(t('tab.review')) + '<em>' + n + '</em></h2>' +
+      '<button class="pd-sec-write" type="button" onclick="openRevWrite()">' + esc(t('rev.write')) + '</button></div>' +
+    body +
+  '</section>';
+}
+function renderPdQnaSection(p) {
+  var list = qnaList(p.id), n = list.length;
+  var items = list.slice(0, 50).map(function (x) {
+    return '<div class="qna-item"><div class="q"><span>Q</span><div>' + esc(x.q) + '</div></div>' +
+      '<div class="a">' + esc(revMeta(x)) + ' · ' + esc(t('qna.pending')) + '</div></div>';
+  }).join('');
+  var mail = 'mailto:info@regentinter.com?subject=' + encodeURIComponent('iamregent Q&A · ' + pick(p.name)) +
+    '&body=' + encodeURIComponent(pick(p.name) + ' (' + p.id + ')\n\n' + (list[0] ? list[0].q : '') + '\n');
+  return '<section class="pdp-sec" id="pdQnaSection" aria-label="Q&amp;A">' +
+    '<div class="pd-sec-head"><h2 class="pdp-sec-h">Q&amp;A<em>' + n + '</em></h2>' +
+      '<button class="pd-sec-write" type="button" onclick="qnaFocus()">' + esc(t('qna.write')) + '</button></div>' +
+    (n ? items : '<div class="pd-empty"><b>' + esc(t('qna.none')) + '</b>' + esc(t('qna.noneSub')) + '</div>') +
+    '<div class="qna-box" id="qnaBox">' +
+      '<h4>' + esc(t('qna.write')) + '</h4>' +
+      '<textarea id="qnaText" maxlength="500" placeholder="' + esc(t('qna.ph')) + '"></textarea>' +
+      '<button class="qna-btn" type="button" onclick="qnaSubmit()">' + esc(t('qna.submit')) + '</button>' +
+      '<p class="qna-hint">' + esc(t('qna.hint')) + ' <a href="' + esc(mail) + '">' + esc(t('qna.mail')) + '</a></p>' +
     '</div>' +
+  '</section>';
+}
+function renderPdSellerSection(p) {
+  var rows = [
+    [t('f.biz.name'), '리젠트 인터내셔널 (Regent International)'],
+    [t('f.biz.ceo'), '유영균 (Young G. YOO)'],
+    [t('sel.reg'), '738-02-01113'],
+    [t('sel.mail'), '제 2022-성남분당C-0167 호'],
+    [t('sel.kr'), '경기 성남시 분당구 성남대로343번길 10-6, 3층 3307호 (13558)'],
+    [t('sel.th'), 'Regent International Thailand · Nice 1 Building 4F (4C), 382 Ratchadaphisek Rd., Samsennok, Huai Kwang, Bangkok 10310'],
+    [t('sel.email'), 'info@regentinter.com'],
+    [t('sel.web'), 'regentinter.com']
+  ];
+  return '<section class="pdp-sec" id="pdSellerSection" aria-label="' + esc(t('tab.seller')) + '">' +
+    '<h2 class="pdp-sec-h">' + esc(t('tab.seller')) + '</h2>' +
+    '<div class="pd-seller">' +
+      '<div class="pd-seller-top"><b>iamregent · I am Regent</b><p>' + esc(t('sel.name')) + '</p></div>' +
+      '<table class="pd-detail-tbl"><tbody>' + rows.map(function (r) {
+        return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
+      }).join('') + '</tbody></table>' +
+      '<div class="pd-seller-rows">' +
+        '<div class="pd-seller-row"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('chip.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + ' · ' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p></div>' +
+        '<div class="pd-seller-row"><b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.pay')) + '</p></div>' +
+        '<div class="pd-seller-row"><b>' + esc(t('sel.retT')) + '</b><p>' + esc(t('sel.retD')) + '</p></div>' +
+      '</div>' +
+    '</div>' +
+  '</section>';
+}
+function renderPdRecoSection(p) {
+  var others = PRODUCTS.filter(function (x) { return x.id !== p.id; });
+  var same = others.filter(function (x) { return x.cat === p.cat; });
+  var rest = others.filter(function (x) { return x.cat !== p.cat; });
+  var list = same.concat(rest).slice(0, 4);
+  return '<section class="pdp-sec" id="pdRecoSection" aria-label="' + esc(t('tab.reco')) + '">' +
+    '<h2 class="pdp-sec-h">' + esc(t('tab.reco')) + '</h2>' +
+    '<div class="pd-reco">' + list.map(function (x) {
+      return '<button class="pd-reco-c" type="button" onclick="openDetail(\'' + x.id + '\',1)">' +
+        '<img src="' + x.img + '" alt="' + esc(pick(x.name)) + '" loading="lazy" width="300" height="300">' +
+        '<div class="pd-reco-b"><div class="pd-reco-n">' + esc(pick(x.name)) + '</div>' +
+          '<div class="price-stack">' + priceRows(x.price, x.was) + '</div></div>' +
+      '</button>';
+    }).join('') + '</div>' +
   '</section>';
 }
 
