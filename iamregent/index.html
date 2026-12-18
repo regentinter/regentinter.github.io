@@ -696,6 +696,55 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .sum-line.total b{color:var(--ink);font-size:17px}
 .free-hint{font-size:11px;font-weight:800;color:#4B5563;background:var(--surf);border:1px solid var(--line);border-radius:9px;padding:7px 10px;margin-bottom:8px}
 
+/* ---------- share (product link) ---------- */
+.share-mini{
+  position:absolute;left:10px;bottom:10px;width:34px;height:34px;border-radius:50%;
+  border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;z-index:2;padding:0;
+  box-shadow:0 6px 16px -12px rgba(16,24,40,.6);
+}
+.share-mini:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.share-mini svg{width:16px;height:16px;display:block}
+.head-acts{display:flex;align-items:center;gap:6px;flex:0 0 auto}
+.share-pill{
+  display:inline-flex;align-items:center;gap:5px;border:1px solid var(--line);
+  background:#fff;color:var(--text);font-size:11.5px;font-weight:900;
+  padding:7px 11px;border-radius:999px;cursor:pointer;white-space:nowrap;
+}
+.share-pill:hover{border-color:var(--ink);color:var(--ink)}
+.share-pill svg{width:14px;height:14px}
+.sh-preview{
+  display:grid;grid-template-columns:64px minmax(0,1fr);gap:10px;align-items:center;
+  background:var(--band);border:1px solid var(--line-2);border-radius:12px;padding:10px;margin-bottom:11px;
+}
+.sh-preview img{width:64px;height:64px;border-radius:9px;object-fit:cover;border:1px solid var(--line);background:#fff}
+.sh-preview .nm{font-size:12px;font-weight:900;line-height:1.4;color:var(--ink);margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.sh-preview .pr{font-size:11.5px;font-weight:900;color:var(--muted);margin-top:3px}
+.sh-preview .pr s{color:var(--muted-2);font-weight:700}
+.sh-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.sh-tile{
+  display:flex;align-items:center;justify-content:center;gap:7px;text-decoration:none;cursor:pointer;
+  border:1px solid var(--line);background:#fff;color:var(--text);
+  font-size:12px;font-weight:900;padding:12px 8px;border-radius:11px;min-width:0;text-align:center;line-height:1.2;
+}
+.sh-tile:hover{border-color:var(--ink);color:var(--ink)}
+.sh-tile svg{width:15px;height:15px;flex:0 0 auto}
+.sh-tile.line{background:#06C755;border-color:#06C755;color:#fff}
+.sh-tile.line:hover{background:#05b34c;border-color:#05b34c;color:#fff}
+.sh-tile.fb{background:#1877F2;border-color:#1877F2;color:#fff}
+.sh-tile.fb:hover{background:#1466d6;border-color:#1466d6;color:#fff}
+.sh-tile.wa{background:#25D366;border-color:#25D366;color:#fff}
+.sh-tile.wa:hover{background:#1fbb59;border-color:#1fbb59;color:#fff}
+.sh-native{margin-top:8px}
+.sh-url{margin-top:10px}
+.sh-url .lbl{font-size:10.5px;font-weight:900;color:var(--muted);letter-spacing:.02em;margin-bottom:4px}
+.sh-url .box{
+  font-size:11px;line-height:1.5;color:var(--text);background:var(--surf);border:1px dashed var(--line);
+  border-radius:10px;padding:9px 10px;word-break:break-all;
+  font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+}
+.sh-hint{font-size:10.5px;color:var(--muted);line-height:1.6;margin-top:9px}
+
 /* ---------- product detail ---------- */
 .pd-img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;background:var(--surf);border:1px solid var(--line-2);max-height:min(46vh,380px)}
 .pd-brand{font-size:11px;font-weight:900;color:#6B7280;margin-top:12px;letter-spacing:.02em}
@@ -1175,6 +1224,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   <div class="sheet" id="pdSheet" role="dialog" aria-modal="true"></div>
 </div>
 
+<div class="ov" id="shareOv" onclick="if(event.target===this)closeOv('shareOv')">
+  <div class="sheet" id="shareSheet" role="dialog" aria-modal="true"></div>
+</div>
+
 <div class="ov" id="coOv" onclick="if(event.target===this)closeOv('coOv')">
   <div class="sheet" id="coSheet" role="dialog" aria-modal="true"></div>
 </div>
@@ -1455,6 +1508,14 @@ var STR = {
     'toast.noProd': '판매가 시작되면 먼저 알려드릴게요. 요청서에 담아 두었습니다.',
     'toast.gbJoin': '공동구매 요청서를 준비했습니다. 연락처를 넣고 보내 주세요.',
 
+    'share.btn': '공유', 'share.shareT': '이 상품 공유하기',
+    'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
+    'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
+    'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
+    'share.copied': '링크를 복사했습니다. 카카오톡·인스타 DM에 붙여넣어 주세요.',
+    'share.copyFail': '복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.',
+    'share.hint': '받은 사람이 링크를 열면 이 상품 상세가 바로 열립니다. 카카오톡·LINE·인스타 DM 어디에 붙여넣어도 됩니다.',
+
     'lo.title': '주문·요청 조회', 'lo.lead': '주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일로 답변드립니다.',
     'lo.noLbl': '주문·요청번호', 'lo.btn': '조회 요청 보내기', 'lo.err': '주문·요청번호를 입력해 주세요.',
     'lo.note': '주문서·요청서를 이메일로 보내지 않았다면 저희에게 접수되지 않아 조회할 수 없습니다. 그 경우 다시 주문서를 보내 주세요.',
@@ -1643,6 +1704,14 @@ var STR = {
     'toast.noProd': 'We will tell you first when it goes on sale — it is in your request draft.',
     'toast.gbJoin': 'Group-buy request prepared. Add your contact and send it.',
 
+    'share.btn': 'Share', 'share.shareT': 'Share this product',
+    'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
+    'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
+    'share.native': 'Open device share sheet', 'share.preview': 'Link preview',
+    'share.copied': 'Link copied. Paste it into LINE, KakaoTalk or an Instagram DM.',
+    'share.copyFail': 'Could not copy. Press and hold the link below to copy it.',
+    'share.hint': 'Anyone who opens the link lands on this product page. Paste it into LINE, KakaoTalk or an Instagram DM.',
+
     'lo.title': 'Order & request lookup', 'lo.lead': 'Enter your order number (IAM-…) or request number (REQ-…) and press lookup. We reply by email.',
     'lo.noLbl': 'Order or request number', 'lo.btn': 'Send lookup request', 'lo.err': 'Please enter the number.',
     'lo.note': 'If you did not send the order or request by email, it never reached us and cannot be looked up. In that case please send it again.',
@@ -1830,6 +1899,14 @@ var STR = {
     'toast.max': 'สั่งได้สูงสุด 99 ชิ้นต่อสินค้า',
     'toast.noProd': 'เมื่อเริ่มขายเราจะแจ้งคุณก่อน — ใส่ไว้ในคำขอแล้ว',
     'toast.gbJoin': 'เตรียมคำขอซื้อร่วมกันแล้ว ใส่ช่องทางติดต่อแล้วกดส่งได้เลย',
+
+    'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้',
+    'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
+    'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
+    'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
+    'share.copied': 'คัดลอกลิงก์แล้ว วางใน LINE, KakaoTalk หรือ DM Instagram ได้เลย',
+    'share.copyFail': 'คัดลอกไม่ได้ กดลิงก์ด้านล่างค้างไว้เพื่อคัดลอก',
+    'share.hint': 'ใครเปิดลิงก์นี้จะเห็นหน้ารายละเอียดสินค้านี้ทันที วางใน LINE, KakaoTalk หรือ DM Instagram ได้',
 
     'lo.title': 'ตรวจสอบคำสั่งซื้อ · คำขอ', 'lo.lead': 'ใส่เลขที่คำสั่งซื้อ (IAM-…) หรือเลขที่คำขอ (REQ-…) แล้วกดตรวจสอบ เราจะตอบกลับทางอีเมล',
     'lo.noLbl': 'เลขที่คำสั่งซื้อหรือคำขอ', 'lo.btn': 'ส่งคำขอตรวจสอบ', 'lo.err': 'กรุณากรอกเลขที่',
@@ -2260,6 +2337,7 @@ function setLang(l, manual) {
   if (el('faqOv').classList.contains('open')) renderFaq();
   if (policyKey && el('policyOv').classList.contains('open')) renderPolicy();
   if (el('pdOv').classList.contains('open') && detailId) renderDetail();
+  if (el('shareOv') && el('shareOv').classList.contains('open') && shareId) renderShare();
   if (el('coOv').classList.contains('open')) renderCheckout();
   if (lastOrder && el('doneOv').classList.contains('open')) renderDone();
   if (lastReq && !el('rqResult').hidden) renderReqResult();
@@ -2365,6 +2443,7 @@ function cardHTML(p, showRank) {
         '<img src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy" width="900" height="900">' +
       '</button>' + badges +
       '<button type="button" class="quick-add' + (soon ? ' ghost' : '') + '" aria-label="add" onclick="quickAdd(\'' + p.id + '\')">＋</button>' +
+      '<button type="button" class="share-mini" aria-label="' + esc(t('share.btn')) + '" title="' + esc(t('share.btn')) + '" onclick="shareProduct(\'' + p.id + '\',event)">' + SHARE_SVG + '</button>' +
     '</div>' +
     '<div class="card-body">' +
       '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
@@ -2619,12 +2698,16 @@ function openDetail(id) {
   detailId = id; detailQty = 1;
   renderDetail();
   openOv('pdOv');
+  syncProductUrl(id);
 }
 function renderDetail() {
   var p = byId(detailId); if (!p) return;
   var soon = p.status !== 'ready', d = pct(p);
   var html = '<div class="sheet-head"><strong>' + esc(brandOf(p)) + '</strong>' +
-    '<button class="x-btn" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button></div>' +
+    '<div class="head-acts">' +
+      '<button class="share-pill" type="button" onclick="shareProduct(\'' + p.id + '\',event)">' + SHARE_SVG + esc(t('share.btn')) + '</button>' +
+      '<button class="x-btn" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button>' +
+    '</div></div>' +
     '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
     '<div class="pd-brand">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) +
       (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
@@ -2657,6 +2740,104 @@ function buyDetail() {
   saveCart(); renderCartBar(); renderCart();
   closeOv('pdOv');
   openCheckout();
+}
+
+/* ---------- share / deep link ---------- */
+var SHARE_BASE = 'https://regentinter.com/iamregent/';
+var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line></svg>';
+var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
+var shareId = null;
+function productUrl(id) { return SHARE_BASE + '?product=' + encodeURIComponent(id) + '&lang=' + encodeURIComponent(lang); }
+function shareTitle(p) { return pick(p.name) + ' · iamregent'; }
+function shareText(p) { return t('share.msg', { name: pick(p.name), price: money(p.price) }); }
+function shareData(p) { return { title: shareTitle(p), text: shareText(p), url: productUrl(p.id) }; }
+function isMobileLike() {
+  if (isIos() || isAndroid()) return true;
+  try { return !!(window.matchMedia && window.matchMedia('(pointer:coarse)').matches && window.innerWidth < 1100); } catch (e) { return false; }
+}
+function shareParam() {
+  try { return (new URLSearchParams(location.search).get('product') || '').trim(); } catch (e) { return ''; }
+}
+function syncProductUrl(id) {
+  if (!window.history || !history.replaceState || !window.URL) return;
+  try {
+    var u = new URL(location.href);
+    if (id) u.searchParams.set('product', id); else u.searchParams.delete('product');
+    history.replaceState(null, '', u.href);
+  } catch (e) {}
+}
+function shareProduct(id, ev) {
+  if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+  var p = byId(id); if (!p) return;
+  if (navigator.share && isMobileLike()) {
+    try {
+      navigator.share(shareData(p)).catch(function (err) {
+        if (err && err.name === 'AbortError') return;
+        openShare(id);
+      });
+      return;
+    } catch (e) {}
+  }
+  openShare(id);
+}
+function openShare(id) {
+  if (!byId(id)) return;
+  shareId = id;
+  renderShare();
+  openOv('shareOv');
+}
+function renderShare() {
+  var p = byId(shareId); if (!p) return;
+  if (!el('shareSheet')) return;
+  var url = productUrl(p.id), txt = shareText(p);
+  var line = 'https://social-plugins.line.me/lineit/share?url=' + encodeURIComponent(url) + '&text=' + encodeURIComponent(txt);
+  var fb = 'https://www.facebook.com/sharer/sharer.php?u=' + encodeURIComponent(url);
+  var wa = 'https://wa.me/?text=' + encodeURIComponent(txt + '\n' + url);
+  var html = '<div class="sheet-head"><strong>' + esc(t('share.shareT')) + '</strong>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'shareOv\')" aria-label="close">✕</button></div>' +
+    '<div class="sh-preview">' +
+      '<img src="' + esc(p.img) + '" alt="' + esc(pick(p.name)) + '" width="64" height="64" loading="lazy">' +
+      '<div><p class="nm">' + esc(pick(p.name)) + '</p><div class="pr">' + money(p.price) +
+        (p.was && p.was > p.price ? ' <s>' + money(p.was) + '</s>' : '') + '</div></div>' +
+    '</div>' +
+    '<div class="sh-grid">' +
+      '<a class="sh-tile line" href="' + esc(line) + '" target="_blank" rel="noopener">' + esc(t('share.line')) + '</a>' +
+      '<button class="sh-tile" type="button" onclick="copyShareLink()">' + COPY_SVG + esc(t('share.copy')) + '</button>' +
+      '<a class="sh-tile fb" href="' + esc(fb) + '" target="_blank" rel="noopener">' + esc(t('share.fb')) + '</a>' +
+      '<a class="sh-tile wa" href="' + esc(wa) + '" target="_blank" rel="noopener">' + esc(t('share.wa')) + '</a>' +
+    '</div>' +
+    (navigator.share ? '<button class="btn-secondary sh-native" type="button" onclick="nativeShareProduct()">' + esc(t('share.native')) + '</button>' : '') +
+    '<div class="sh-url"><div class="lbl">' + esc(t('share.preview')) + '</div><div class="box">' + esc(url) + '</div></div>' +
+    '<div class="sh-hint">' + esc(t('share.hint')) + '</div>';
+  el('shareSheet').innerHTML = html;
+}
+function nativeShareProduct() {
+  var p = byId(shareId); if (!p) return;
+  if (!navigator.share) { copyShareLink(); return; }
+  try {
+    navigator.share(shareData(p)).catch(function (err) {
+      if (err && err.name === 'AbortError') return;
+      copyShareLink();
+    });
+  } catch (e) { copyShareLink(); }
+}
+function legacyCopy(txt) {
+  try {
+    var ta = document.createElement('textarea');
+    ta.value = txt; ta.setAttribute('readonly', '');
+    ta.style.position = 'fixed'; ta.style.left = '-9999px';
+    document.body.appendChild(ta); ta.select();
+    var ok = document.execCommand('copy');
+    document.body.removeChild(ta);
+    return ok;
+  } catch (e) { return false; }
+}
+function copyShareLink() {
+  var url = shareId ? productUrl(shareId) : SHARE_BASE;
+  var done = function (ok) { toast(ok ? t('share.copied') : t('share.copyFail')); };
+  if (navigator.clipboard && navigator.clipboard.writeText) {
+    navigator.clipboard.writeText(url).then(function () { done(true); }, function () { done(legacyCopy(url)); });
+  } else done(legacyCopy(url));
 }
 
 /* ---------- checkout ---------- */
@@ -3041,6 +3222,7 @@ function closeOv(id) {
   o.classList.remove('open');
   openStack = openStack.filter(function (x) { return x !== id; });
   if (!openStack.length) document.body.classList.remove('lock');
+  if (id === 'pdOv') syncProductUrl(null);
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openStack.length) closeOv(openStack[openStack.length - 1]); });
 var toastTimer = null;
@@ -3146,6 +3328,8 @@ function registerSW() {
   goHero(0);
   renderHeroDots();
   restartHero();
+  var deepId = shareParam();
+  if (deepId && byId(deepId)) openDetail(deepId);
   var hero = el('hero');
   if (hero) {
     hero.addEventListener('mouseenter', function () { clearInterval(heroTimer); });
