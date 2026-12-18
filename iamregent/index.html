@@ -664,10 +664,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .ft-sns:hover{border-color:rgba(255,255,255,.45);color:#fff}
 .ft-sns svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
 .ft-app{
-  display:inline-flex;align-items:center;gap:7px;border:0;border-radius:10px;cursor:pointer;
-  background:var(--blue);color:#fff;font-size:12px;font-weight:900;padding:10px 15px;font-family:inherit;
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1.6px solid var(--yellow);border-radius:12px;background:rgba(253,193,33,.10);
+  color:var(--yellow);font-weight:800;font-size:13px;font-family:inherit;line-height:1.2;padding:10px 16px;
+  cursor:pointer;transition:background .18s,color .18s,transform .18s;
 }
-.ft-app:hover{background:var(--blue-dark)}
+.ft-app:hover{background:var(--yellow);color:#101828;transform:translateY(-1px)}
 .ft-zone{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
   border:1.6px solid var(--yellow);border-radius:12px;background:rgba(253,193,33,.10);
