@@ -544,9 +544,12 @@
   @media (max-width: 600px) { .ci-box { text-align: center; } }
 
   /* 05 · CI & BI — CI + BI brand cards (① iamregent · ② Goeunshop).
-     Every CI/BI logo file is whitespace-trimmed (cibi-*.png) and all of them share ONE visible height
-     (--cibi-logo-h), so the three brand logos look equally big at any width. Each brand's vertical + horizontal
-     pair always stays on a single row. Alignment rules:
+     Every CI/BI logo file is whitespace-trimmed (cibi-*.png). The vertical (세로형) logo sets the height
+     (--cibi-logo-h); the horizontal (가로형) logo is scaled per brand by --cibi-h-ratio so its SYMBOL is the
+     same visible size as the vertical logo's symbol (measured from the artwork):
+       Regent 257/360 → 0.714 · iamregent 225/304 → 0.740 · Goeunshop 326/483 → 0.675.
+     Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
+     evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 2-column grid: the 세로형 logo sits in a fixed slot (--cibi-logo-slot = the widest vertical
        logo, cibi-goeunshop-v 624×483) and the 가로형 logo in the next column. So every 세로형 logo shares one left
        column line and every 가로형 logo starts on the same column across the CI block and the BI cards.
@@ -555,7 +558,8 @@
      - The two BI cards are subgrids over 4 shared rows (title / description / logo row / palette+divider), so
        every horizontal line lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
   #about-ci {
-    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px);
+    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* 세로형 logo height */
+    --cibi-h-ratio: 0.714; /* 가로형 logo height = 세로형 height × ratio (symbol-size match) */
     --cibi-logo-gap: clamp(8px, 2vw, 24px);
     --cibi-logo-slot: calc(var(--cibi-logo-h) * 1.292); /* widest vertical logo width at this height (624/483) */
     --cibi-inset: 19px;  /* BI card border 1px + horizontal padding 18px */
@@ -567,8 +571,11 @@
     display: grid; grid-template-columns: var(--cibi-logo-slot) auto; align-items: center; justify-content: start;
     column-gap: var(--cibi-logo-gap); min-width: 0; min-height: var(--cibi-row-h);
   }
-  .ci-logos { padding: 0 var(--cibi-inset); }
+  .ci-logos { padding: 0 var(--cibi-inset); --cibi-h-ratio: 0.714; } /* Regent: symbol = 257/360 of vertical logo height */
+  .bi-logos-ig { --cibi-h-ratio: 0.740; } /* iamregent: symbol = 225/304 */
+  .bi-logos-gs { --cibi-h-ratio: 0.675; } /* Goeunshop: symbol = 326/483 */
   .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: none; justify-self: start; background: #fff; }
+  .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
   .ci-bi-split { border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 6px; min-width: 0; }
   .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .bi-card {
@@ -2273,9 +2280,9 @@ html[lang="ko"] .sec-sub{font-weight:400}
             </div>
             <div class="bi-card bi-card-gs">
               <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI ② · BRAND IMAGE (Goeunshop · 고은이네)</h3>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지(BI)입니다. 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official brand image (BI) of Goeunshop. The rainbow and flower symbol features Goeunshop’s signature magenta pink with gold and pastel colors.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ (BI) ของ Goeunshop (โกอึนช็อป) สัญลักษณ์รุ้งและดอกไม้ในโทนชมพูมาเจนตากับสีทองและสีพาสเทลอันเป็นเอกลักษณ์ของโกอึนช็อป</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">As Goeunshop’s brand image, the rainbow and flower symbol features its signature magenta pink with gold and pastel colors.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ในฐานะภาพลักษณ์แบรนด์ของ Goeunshop สัญลักษณ์รุ้งและดอกไม้นี้ถ่ายทอดโทนชมพูมาเจนตากับสีทองและสีพาสเทลอันเป็นเอกลักษณ์ของโกอึนช็อป</p>
               <div class="bi-logos bi-logos-gs">
                 <img src="cibi-goeunshop-v.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고">
                 <img src="cibi-goeunshop-h.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고">
