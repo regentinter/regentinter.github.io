@@ -2627,6 +2627,22 @@ document.addEventListener('rcrm:ready', function () {
   for (var i = 0; i < q.length; i++) {
     try { if (window.RegentCRM && RegentCRM.track) RegentCRM.track(q[i][0], q[i][1]); } catch (e) {}
   }
+  /* 배포 전에 찜해 둔 상품(iam_wish)도 마이페이지 › 찜한 상품에 보이도록 한 번 맞춘다 */
+  try {
+    var arr = JSON.parse(localStorage.getItem(CRM_LIKES_KEY) || '[]');
+    if (!Array.isArray(arr)) arr = [];
+    var have = {};
+    for (var a = 0; a < arr.length; a++) if (arr[a] && arr[a].id) have[arr[a].id] = 1;
+    var changed = false;
+    for (var w = 0; w < wish.length; w++) {
+      var pid = wish[w], pp = byId(pid);
+      if (pp && !have[pid]) {
+        arr.unshift({ id: pid, name: pick(pp.name), category: catLabel(pp.cat) || pp.cat, at: new Date().toISOString() });
+        have[pid] = 1; changed = true;
+      }
+    }
+    if (changed) localStorage.setItem(CRM_LIKES_KEY, JSON.stringify(arr.slice(0, 100)));
+  } catch (e) {}
 });
 document.addEventListener('rcrm:event', function (e) {
   var ev = e && e.detail;
