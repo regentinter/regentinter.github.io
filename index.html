@@ -1649,7 +1649,7 @@
       <div>
         <div class="ig-mock">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">iamregent.com</span></div>
-          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=4" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=4';">
+          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261218" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261218';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront main screen</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
       </div>
@@ -1743,7 +1743,7 @@
 
         <div class="ig-mock" style="margin-top:18px;">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">www.goeunshop.com</span></div>
-          <img id="gs-preview-img" src="goeunshop-preview-ko.jpg?v=1" alt="Goeunshop 홈페이지 메인 화면" onerror="this.onerror=null;this.src='goeunshop-preview-ko.jpg?v=1';">
+          <img id="gs-preview-img" src="goeunshop-preview-ko.jpg?v=20261218" alt="Goeunshop 홈페이지 메인 화면" onerror="this.onerror=null;this.src='goeunshop-preview-ko.jpg?v=20261218';">
         </div>
         <div class="ig-cap"><span data-lang="ko">Goeunshop 홈페이지 메인 화면</span><span data-lang="en">Goeunshop homepage main screen</span><span data-lang="th">หน้าหลักเว็บไซต์ Goeunshop</span></div>
         <div style="text-align:right;"><a class="ig-cta gs-cta" role="button" tabindex="0" onclick="openBrandModal('goeunshop')"><span data-lang="ko">goeunshop.com 바로가기</span><span data-lang="en">Visit goeunshop.com</span><span data-lang="th">ไปที่ goeunshop.com</span> &rarr;</a></div>
@@ -2323,12 +2323,12 @@ function setLang(lang, manual) {
   document.body.classList.add('lang-' + lang);
   const igPreview = document.getElementById('ig-preview-img');
   if (igPreview) {
-    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=4';
+    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=20261218';
     igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : 'iamregent 쇼핑몰 메인 화면');
   }
   const gsPreview = document.getElementById('gs-preview-img');
   if (gsPreview) {
-    gsPreview.src = 'goeunshop-preview-' + lang + '.jpg?v=1';
+    gsPreview.src = 'goeunshop-preview-' + lang + '.jpg?v=20261218';
     gsPreview.alt = lang === 'th' ? 'หน้าหลักเว็บไซต์ Goeunshop' : (lang === 'en' ? 'Goeunshop homepage main screen' : 'Goeunshop 홈페이지 메인 화면');
   }
   document.querySelectorAll('.lang-switch .lang-btn').forEach(b => {
