@@ -1110,6 +1110,71 @@
   html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .ig-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .gs-chip p,html[lang="th"] .p-item span{font-size:14px;line-height:1.65;font-weight:400}
   html[lang="th"] .hero-sub{font-size:16px;line-height:1.7;font-weight:400}
   html[lang="th"] .vpanel-desc{font-weight:400;line-height:1.65}
+  /* ============================================================
+     [상단 메뉴 3개 언어 통일 · 2026-12-18] — KR / EN / TH 어느 언어에서도
+     상단 메인 메뉴(NEWS · BUSINESS · SHOP · ABOUT · CONTACT) · SHOP 드롭다운 ·
+     모바일 메뉴 · 언어 버튼의 폰트·크기·굵기·자간·줄간격·색상이 100% 동일합니다.
+     Amazon 폰트 기준: Plus Jakarta Sans · 600 · #1D3C6A (호버 #C59B27)
+     ============================================================ */
+  html body .nav-links > a,
+  html body .nav-links .nav-shop-btn {
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif !important;
+    font-size: 15px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.6 !important;
+    text-transform: uppercase !important;
+    color: var(--navy) !important;
+  }
+  html body .nav-links > a:hover,
+  html body .nav-links > a:focus-visible,
+  html body .nav-links .nav-shop.open .nav-shop-btn,
+  html body .nav-links .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn {
+    color: #c59b27 !important;
+  }
+  html body .m-shop .nav-shop-btn {
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.6 !important;
+    text-transform: uppercase !important;
+    color: var(--navy) !important;
+  }
+  html body .m-shop.open .nav-shop-btn,
+  html body .m-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn {
+    color: #c59b27 !important;
+  }
+  @media (hover: hover) and (pointer: fine) {
+    html body .nav-links .nav-shop:not(.dismissed):hover .nav-shop-btn,
+    html body .m-shop:not(.dismissed):hover .nav-shop-btn {
+      color: #c59b27 !important;
+    }
+  }
+  html body .nav-shop-menu .nav-shop-item {
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif !important;
+    font-size: 13px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.6 !important;
+    text-transform: uppercase !important;
+    color: var(--navy) !important;
+  }
+  html body .nav-shop-menu .nav-shop-item:hover,
+  html body .nav-shop-menu .nav-shop-item:focus-visible {
+    color: #c59b27 !important;
+  }
+  html body .m-drawer-links a {
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+    line-height: 1.6 !important;
+    color: var(--navy) !important;
+  }
+  html body .lang-btn {
+    font-family: 'Plus Jakarta Sans', 'Inter', Arial, sans-serif !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.04em !important;
+  }
 .ksf-nowrap{white-space:nowrap}
 </style>
 </head>
@@ -1653,7 +1718,7 @@
       <div>
         <div class="ig-mock">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">iamregent.com</span></div>
-          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261218f" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261218f';">
+          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261218y" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261218y';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront main screen</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
       </div>
@@ -2327,7 +2392,7 @@ function setLang(lang, manual) {
   document.body.classList.add('lang-' + lang);
   const igPreview = document.getElementById('ig-preview-img');
   if (igPreview) {
-    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=20261218f';
+    igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=20261218y';
     igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : 'iamregent 쇼핑몰 메인 화면');
   }
   const gsPreview = document.getElementById('gs-preview-img');
