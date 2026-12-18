@@ -747,14 +747,41 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-price .pct{font-size:17px}
 .pd-price .p-now{font-size:26px;font-weight:900;color:var(--ink)}
 .pd-price .p-was{font-size:13px}
-.pd-share-bar{
-  display:flex;align-items:center;justify-content:center;gap:7px;width:100%;
-  margin:12px 0 0;padding:12px 10px;border:0;border-top:1px solid var(--line);border-bottom:1px solid var(--line);
-  background:#fff;color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.01em;cursor:pointer;
+.pd-img-wrap{position:relative}
+.pd-img-wrap .pd-img{display:block}
+.pd-detail-btn{
+  position:absolute;left:10px;bottom:10px;display:inline-flex;align-items:center;gap:2px;
+  border:1px solid rgba(16,24,40,.08);background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:12px;font-weight:800;line-height:1;padding:9px 12px;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 16px -12px rgba(16,24,40,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
 }
-.pd-share-bar:hover{background:var(--band);color:var(--blue-dark)}
-.pd-share-bar:active{background:var(--surf)}
-.pd-share-bar svg{width:16px;height:16px;display:block}
+.pd-detail-btn:hover{background:#fff;border-color:var(--ink)}
+.pd-detail-btn .arr{margin-left:3px;font-size:15px;line-height:1}
+.pd-wish{
+  position:absolute;right:10px;bottom:10px;width:40px;height:40px;border-radius:50%;padding:0;
+  border:1px solid rgba(16,24,40,.08);background:rgba(255,255,255,.94);color:var(--ink);
+  display:flex;align-items:center;justify-content:center;cursor:pointer;
+  box-shadow:0 6px 16px -12px rgba(16,24,40,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:transform .12s ease,color .12s ease;
+}
+.pd-wish:hover{background:#fff}
+.pd-wish:active{transform:scale(.92)}
+.pd-wish svg{width:20px;height:20px;display:block}
+.pd-wish.on{color:#E5484D}
+.pd-wish.on svg{fill:#E5484D;stroke:#E5484D}
+.pd-acts{display:grid;grid-template-columns:1fr 1fr;margin-top:12px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);background:#fff}
+.pd-act{
+  display:flex;align-items:center;justify-content:center;gap:7px;min-width:0;padding:13px 8px;
+  border:0;background:transparent;color:var(--ink);font-size:13px;font-weight:800;letter-spacing:.01em;
+  cursor:pointer;white-space:nowrap;
+}
+.pd-act + .pd-act{border-left:1px solid var(--line)}
+.pd-act:hover{background:var(--band);color:var(--blue-dark)}
+.pd-act:active{background:var(--surf)}
+.pd-act svg{width:16px;height:16px;display:block;flex:0 0 auto}
+.gift-box{background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:12px;padding:11px 12px;display:grid;gap:6px}
+.gift-box .gh{font-size:12.5px;font-weight:900;color:var(--blue-dark);margin:0}
+.gift-box .glead{font-size:11px;line-height:1.55;color:#495366;margin:0 0 2px}
 .pd-desc{font-size:13px;line-height:1.7;color:var(--text);margin-top:10px}
 .pd-points{list-style:none;padding:0;margin:10px 0 0;display:grid;gap:6px}
 .pd-points li{font-size:12px;line-height:1.55;padding-left:14px;position:relative;color:var(--text)}
@@ -1348,6 +1375,7 @@ var FREE_SHIP = 499;
 var BASE_SHIP = 35;
 var CART_KEY = 'iam_cart';
 var REQ_KEY = 'iam_reqs';
+var WISH_KEY = 'iam_wish';
 
 var STR = {
   ko: {
@@ -1510,6 +1538,13 @@ var STR = {
     'toast.gbJoin': '공동구매 요청서를 준비했습니다. 연락처를 넣고 보내 주세요.',
 
     'share.btn': '공유', 'share.shareT': '이 상품 공유하기', 'share.bar': '공유하기',
+    'share.gift': '선물하기', 'share.detail': '상품상세',
+    'wish.btn': '찜하기', 'wish.added': '찜한 상품에 담았습니다', 'wish.removed': '찜을 해제했습니다',
+    'gift.coTitle': '🎁 선물 주문서', 'gift.title': '선물 주문', 'gift.lead': '받는 분께 바로 보내드립니다. 받는 분 정보와 선물 메시지를 적어 주세요.',
+    'gift.to': '받는 분 (이름·연락처)', 'gift.toPh': '예: Somchai 081-234-5678',
+    'gift.msg': '선물 메시지 (선택)', 'gift.msgPh': '예: 생일 축하해요!',
+    'gift.errTo': '받는 분 이름과 연락처를 적어 주세요.', 'gift.emlLabel': '선물 주문',
+    'gift.done': '🎁 선물 주문 · 받는 분: ', 'gift.msgLabel': '메시지: ',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
@@ -1706,6 +1741,13 @@ var STR = {
     'toast.gbJoin': 'Group-buy request prepared. Add your contact and send it.',
 
     'share.btn': 'Share', 'share.shareT': 'Share this product', 'share.bar': 'Share',
+    'share.gift': 'Send as Gift', 'share.detail': 'Details',
+    'wish.btn': 'Save', 'wish.added': 'Saved to your wishlist', 'wish.removed': 'Removed from wishlist',
+    'gift.coTitle': '🎁 Gift order', 'gift.title': 'Gift order', 'gift.lead': 'We send it straight to the recipient. Add their details and a gift message.',
+    'gift.to': 'Recipient (name · contact)', 'gift.toPh': 'e.g. Somchai 081-234-5678',
+    'gift.msg': 'Gift message (optional)', 'gift.msgPh': 'e.g. Happy birthday!',
+    'gift.errTo': 'Please enter the recipient’s name and contact.', 'gift.emlLabel': 'Gift order',
+    'gift.done': '🎁 Gift order · Recipient: ', 'gift.msgLabel': 'Message: ',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'Open device share sheet', 'share.preview': 'Link preview',
@@ -1901,7 +1943,14 @@ var STR = {
     'toast.noProd': 'เมื่อเริ่มขายเราจะแจ้งคุณก่อน — ใส่ไว้ในคำขอแล้ว',
     'toast.gbJoin': 'เตรียมคำขอซื้อร่วมกันแล้ว ใส่ช่องทางติดต่อแล้วกดส่งได้เลย',
 
-    'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้', 'share.bar': 'แชร์สินค้านี้',
+    'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้', 'share.bar': 'แชร์',
+    'share.gift': 'ส่งเป็นของขวัญ', 'share.detail': 'รายละเอียด',
+    'wish.btn': 'ถูกใจ', 'wish.added': 'เพิ่มในรายการที่ถูกใจแล้ว', 'wish.removed': 'เอาออกจากรายการที่ถูกใจแล้ว',
+    'gift.coTitle': '🎁 ใบสั่งซื้อเป็นของขวัญ', 'gift.title': 'สั่งซื้อเป็นของขวัญ', 'gift.lead': 'ส่งตรงถึงผู้รับ กรอกข้อมูลผู้รับและข้อความของขวัญ',
+    'gift.to': 'ผู้รับ (ชื่อ · เบอร์ติดต่อ)', 'gift.toPh': 'เช่น สมชาย 081-234-5678',
+    'gift.msg': 'ข้อความของขวัญ (ไม่บังคับ)', 'gift.msgPh': 'เช่น สุขสันต์วันเกิด!',
+    'gift.errTo': 'กรุณากรอกชื่อและเบอร์ติดต่อผู้รับ', 'gift.emlLabel': 'สั่งซื้อเป็นของขวัญ',
+    'gift.done': '🎁 สั่งซื้อเป็นของขวัญ · ผู้รับ: ', 'gift.msgLabel': 'ข้อความ: ',
     'share.msg': '{name} · {price}\niamregent — สินค้าเกาหลีแท้สำหรับคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
@@ -2273,6 +2322,8 @@ var cart = [];
 var reqs = [];
 var detailId = null, detailQty = 1;
 var lastOrder = null, lastReq = null;
+var wish = [];
+var giftMode = false;
 
 /* ---------- helpers ---------- */
 function t(key, vars) {
@@ -2708,7 +2759,11 @@ function renderDetail() {
     '<div class="head-acts">' +
       '<button class="x-btn" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button>' +
     '</div></div>' +
-    '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
+    '<div class="pd-img-wrap">' +
+      '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
+      '<button class="pd-detail-btn" type="button" onclick="scrollPdDetail(event)">' + esc(t('share.detail')) + '<span class="arr" aria-hidden="true">›</span></button>' +
+      '<button class="pd-wish' + (wishHas(p.id) ? ' on' : '') + '" type="button" data-id="' + esc(p.id) + '" aria-label="' + esc(t('wish.btn')) + '" title="' + esc(t('wish.btn')) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '</button>' +
+    '</div>' +
     '<div class="pd-brand">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) +
       (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
     '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
@@ -2716,11 +2771,14 @@ function renderDetail() {
     '<div class="pd-price">' + (d ? '<span class="pct">' + d + '%</span>' : '') +
       '<span class="p-now">' + money(p.price) + '</span>' +
       (p.was && p.was > p.price ? '<span class="p-was">' + money(p.was) + '</span>' : '') + '</div>' +
-    '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
+    '<p class="pd-desc" id="pdDetail">' + esc(pick(p.desc)) + '</p>' +
     '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>' +
     '<div class="info-box"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p>' +
       '<b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.pay')) + '</p></div>' +
-    '<button class="pd-share-bar" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '" title="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.bar')) + '</button>';
+    '<div class="pd-acts">' +
+      '<button class="pd-act" type="button" onclick="giftDetail()">' + GIFT_SVG + esc(t('share.gift')) + '</button>' +
+      '<button class="pd-act" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.bar')) + '</button>' +
+    '</div>';
   if (soon) {
     html += '<div class="soon-box">' + esc(t('detail.soon')) + '</div>' +
       '<div class="pd-buy"><button class="btn-primary" type="button" onclick="closeOv(\'pdOv\');requestFor(\'' + p.id + '\')">' + esc(t('detail.request')) + '</button></div>';
@@ -2742,10 +2800,54 @@ function buyDetail() {
   closeOv('pdOv');
   openCheckout();
 }
+function giftDetail() {
+  var id = detailId, q = detailQty;
+  var p = byId(id); if (!p) return;
+  if (p.status !== 'ready') { closeOv('pdOv'); requestFor(id); return; }
+  cart = [{ id: id, qty: q }];
+  saveCart(); renderCartBar(); renderCart();
+  closeOv('pdOv');
+  openCheckout(true);
+}
+function scrollPdDetail(ev) {
+  if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+  var sheet = el('pdSheet'), target = el('pdDetail');
+  if (!sheet || !target) return;
+  var head = sheet.querySelector('.sheet-head');
+  var headH = head ? head.getBoundingClientRect().height : 0;
+  var top = target.getBoundingClientRect().top - sheet.getBoundingClientRect().top + sheet.scrollTop - headH - 6;
+  if (sheet.scrollTo) sheet.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  else sheet.scrollTop = Math.max(0, top);
+}
+/* ---------- wish (찜) ---------- */
+function loadWish() {
+  try {
+    var a = JSON.parse(localStorage.getItem(WISH_KEY) || '[]');
+    return Array.isArray(a) ? a.filter(function (x) { return typeof x === 'string'; }) : [];
+  } catch (e) { return []; }
+}
+function saveWish() { try { localStorage.setItem(WISH_KEY, JSON.stringify(wish)); } catch (e) {} }
+function wishHas(id) { return wish.indexOf(id) !== -1; }
+function toggleWish(id, ev) {
+  if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+  var i = wish.indexOf(id);
+  if (i === -1) { wish.push(id); toast(t('wish.added')); }
+  else { wish.splice(i, 1); toast(t('wish.removed')); }
+  saveWish();
+  var on = wishHas(id);
+  var btns = document.querySelectorAll('.pd-wish');
+  for (var k = 0; k < btns.length; k++) {
+    if (btns[k].getAttribute('data-id') !== id) continue;
+    btns[k].classList.toggle('on', on);
+    btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+  }
+}
 
 /* ---------- share / deep link ---------- */
 var SHARE_BASE = 'https://regentinter.com/iamregent/';
 var SHARE_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"></circle><circle cx="6" cy="12" r="3"></circle><circle cx="18" cy="19" r="3"></circle><line x1="8.6" y1="10.5" x2="15.4" y2="6.5"></line><line x1="8.6" y1="13.5" x2="15.4" y2="17.5"></line></svg>';
+var WISH_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20.8 4.6a5.5 5.5 0 0 0-7.8 0L12 5.7l-1-1.1a5.5 5.5 0 0 0-7.8 7.8l1 1.1L12 21.2l7.8-7.7 1-1.1a5.5 5.5 0 0 0 0-7.8z"></path></svg>';
+var GIFT_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="8" width="18" height="4" rx="1"></rect><path d="M12 8v13"></path><path d="M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7"></path><path d="M7.5 8a2.5 2.5 0 0 1 0-5A4.8 4.8 0 0 1 12 8a4.8 4.8 0 0 1 4.5-5 2.5 2.5 0 0 1 0 5"></path></svg>';
 var COPY_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"></rect><path d="M5 15V5a2 2 0 0 1 2-2h10"></path></svg>';
 var shareId = null;
 function productUrl(id) { return SHARE_BASE + '?product=' + encodeURIComponent(id) + '&lang=' + encodeURIComponent(lang); }
@@ -2842,8 +2944,9 @@ function copyShareLink() {
 }
 
 /* ---------- checkout ---------- */
-function openCheckout() {
+function openCheckout(isGift) {
   if (!cart.length) { toast(t('co.errEmpty')); return; }
+  giftMode = !!isGift;
   renderCheckout();
   openOv('coOv');
 }
@@ -2853,12 +2956,17 @@ function renderCheckout() {
     var p = byId(x.id); if (!p) return '';
     return '<div class="row"><span>' + esc(pick(p.name)) + ' × ' + x.qty + '</span><b>' + money(p.price * x.qty) + '</b></div>';
   }).join('');
-  var html = '<div class="sheet-head"><strong>' + esc(t('co.title')) + '</strong>' +
+  var html = '<div class="sheet-head"><strong>' + esc(t(giftMode ? 'gift.coTitle' : 'co.title')) + '</strong>' +
     '<button class="x-btn" type="button" onclick="closeOv(\'coOv\')" aria-label="close">✕</button></div>' +
     '<div class="co-summary">' + rows +
       '<div class="row"><span>' + esc(t('cart.ship')) + '</span><b>' + (tt.ship === 0 ? esc(t('cart.free')) : money(tt.ship)) + '</b></div>' +
       '<div class="row total"><span>' + esc(t('cart.total')) + '</span><b>' + money(tt.sub + tt.ship) + '</b></div></div>' +
     '<div class="form">' +
+      (giftMode ? '<div class="gift-box"><div class="gh">🎁 ' + esc(t('gift.title')) + '</div><p class="glead">' + esc(t('gift.lead')) + '</p>' +
+        '<label class="fl" for="coGiftTo">' + esc(t('gift.to')) + '</label>' +
+        '<input id="coGiftTo" type="text" maxlength="80" placeholder="' + esc(t('gift.toPh')) + '">' +
+        '<label class="fl" for="coGiftMsg">' + esc(t('gift.msg')) + '</label>' +
+        '<textarea id="coGiftMsg" maxlength="200" rows="2" placeholder="' + esc(t('gift.msgPh')) + '"></textarea></div>' : '') +
       '<label class="fl" for="coName">' + esc(t('co.name')) + '</label>' +
       '<input id="coName" type="text" maxlength="80" autocomplete="name" placeholder="' + esc(t('co.namePh')) + '">' +
       '<label class="fl" for="coPhone">' + esc(t('co.phone')) + '</label>' +
@@ -2906,6 +3014,9 @@ function submitOrder() {
   var addr = clean((el('coAddr') || {}).value), zip = clean((el('coZip') || {}).value);
   var memo = clean((el('coMemo') || {}).value);
   var consent = (el('coConsent') || {}).checked;
+  var giftTo = giftMode ? clean((el('coGiftTo') || {}).value) : '';
+  var giftMsg = giftMode ? clean((el('coGiftMsg') || {}).value) : '';
+  if (giftMode && !giftTo) { coErr(t('gift.errTo')); el('coGiftTo').focus(); return; }
   if (!name) { coErr(t('co.errName')); el('coName').focus(); return; }
   if (!phone) { coErr(t('co.errPhone')); el('coPhone').focus(); return; }
   if (!addr) { coErr(t('co.errAddr')); el('coAddr').focus(); return; }
@@ -2916,7 +3027,8 @@ function submitOrder() {
     no: orderNo('IAM'), at: stamp(),
     items: cart.map(function (x) { var p = byId(x.id); return { name: pick(p.name), qty: x.qty, price: p.price, ship: p.ship }; }),
     sub: tt.sub, ship: tt.ship, total: tt.sub + tt.ship,
-    name: name, phone: phone, addr: addr, zip: zip, memo: memo, pay: pay
+    name: name, phone: phone, addr: addr, zip: zip, memo: memo, pay: pay,
+    gift: giftMode, giftTo: giftTo, giftMsg: giftMsg
   };
   closeOv('coOv');
   renderDone();
@@ -2939,6 +3051,12 @@ function orderBody(o) {
   lines.push((lang === 'ko' ? '연락처: ' : lang === 'th' ? 'ติดต่อ: ' : 'Contact: ') + o.phone);
   lines.push((lang === 'ko' ? '주소: ' : lang === 'th' ? 'ที่อยู่: ' : 'Address: ') + o.addr + (o.zip ? ' ' + o.zip : ''));
   if (o.memo) lines.push((lang === 'ko' ? '요청사항: ' : lang === 'th' ? 'หมายเหตุ: ' : 'Notes: ') + o.memo);
+  if (o.gift) {
+    lines.push('');
+    lines.push('🎁 ' + t('gift.emlLabel'));
+    lines.push((lang === 'ko' ? '받는 분: ' : lang === 'th' ? 'ผู้รับ: ' : 'Recipient: ') + o.giftTo);
+    if (o.giftMsg) lines.push((lang === 'ko' ? '선물 메시지: ' : lang === 'th' ? 'ข้อความของขวัญ: ' : 'Gift message: ') + o.giftMsg);
+  }
   lines.push('');
   lines.push(t('eml.pay'));
   lines.push(o.pay === 'cod' ? t('pay.name2') : t('pay.name1'));
@@ -2956,6 +3074,7 @@ function renderDone() {
     '<button class="x-btn" type="button" onclick="closeOv(\'doneOv\')" aria-label="close">✕</button></div>' +
     '<div class="req-note">' + esc(t('done.lead')) + '</div>' +
     '<div class="order-no"><small>' + esc(t('done.no')) + '</small>' + esc(o.no) + '</div>' +
+    (o.gift ? '<div class="req-note" style="margin:-4px 0 8px;font-weight:800;color:var(--blue-dark)">' + esc(t('gift.done') + o.giftTo) + (o.giftMsg ? ' · ' + esc(t('gift.msgLabel') + o.giftMsg) : '') + '</div>' : '') +
     '<div class="co-summary">' + rows +
       '<div class="row"><span>' + esc(t('cart.ship')) + '</span><b>' + (o.ship === 0 ? esc(t('cart.free')) : '฿' + o.ship) + '</b></div>' +
       '<div class="row total"><span>' + esc(t('cart.total')) + '</span><b>฿' + o.total + '</b></div></div>' +
@@ -3321,6 +3440,7 @@ function registerSW() {
 (function init() {
   loadCart();
   loadReqs();
+  wish = loadWish();
   setLang(initialLang(), false);
   renderCartBar();
   renderCart();
