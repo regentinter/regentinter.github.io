@@ -823,6 +823,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 /* ---------- product reviews (PDP · 실제 작성 리뷰만) ---------- */
 .pd-rev{margin-top:32px;min-width:0}
 .pd-rev-head{display:flex;align-items:center;gap:6px;font-size:15.5px;font-weight:900;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+.pd-rev-head b{font-weight:900}
 .pd-rev-head em{font-style:normal;color:#EE4D2D;font-family:var(--font-price);font-weight:800}
 .pd-rev-i{width:15px;height:15px;border-radius:50%;border:1px solid #C7CBD3;color:#9AA1AE;font-size:10px;font-weight:900;display:inline-flex;align-items:center;justify-content:center;cursor:help;flex:0 0 auto;font-style:normal;line-height:1}
 .pd-rev-wrap{position:relative;margin-top:12px;min-width:0}
@@ -1214,7 +1215,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-infoblock{margin-bottom:22px}
 .pd-sec-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px;flex-wrap:wrap}
 .pd-sec-head .pdp-sec-h{margin:0}
-.pd-sec-head em{font-style:normal;color:#EE4D2D;font-family:var(--font-price);font-weight:800;font-size:13px;margin-left:2px}
+.pd-sec-head em{font-style:normal;color:#EE4D2D;font-family:var(--font-price);font-weight:800;font-size:13px;margin-left:5px}
 .pdp-tab em{font-style:normal;font-family:var(--font-price);font-weight:800;margin-left:3px;opacity:.8}
 .pd-sec-write{border:1px solid var(--line);background:#fff;color:#374151;font-size:12px;font-weight:900;padding:9px 12px;border-radius:9px;cursor:pointer;flex:0 0 auto}
 .pd-sec-write:hover{background:var(--band)}
@@ -1230,8 +1231,9 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .qna-hint{font-size:11px;color:var(--muted);line-height:1.6;margin:9px 0 0}
 .qna-hint a{color:var(--blue);font-weight:800;text-decoration:underline;word-break:break-all}
 .qna-item{border:1px solid var(--line);border-radius:10px;padding:11px 12px;background:#fff;margin-top:9px}
-.qna-item .q{display:flex;gap:7px;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.5;word-break:break-word}
+.qna-item .q{display:flex;align-items:baseline;gap:7px;font-size:12.5px;font-weight:900;color:var(--ink);line-height:1.5;word-break:break-word}
 .qna-item .q span{flex:0 0 auto;color:var(--blue);font-family:var(--font-price);font-weight:800}
+.qna-item .q>div{flex:1 1 auto;min-width:0}
 .qna-item .a{margin:7px 0 0;font-size:11.5px;color:var(--muted);line-height:1.55;padding-left:16px}
 .pd-seller{border:1px solid var(--line);border-radius:12px;overflow:hidden;background:#fff}
 .pd-seller-top{padding:13px 14px;border-bottom:1px solid var(--line);background:var(--band)}
@@ -3148,9 +3150,9 @@ function revCard(x, p) {
 function revSection(p) {
   var list = revList(p.id), n = list.length;
   var head = n
-    ? '<div class="pd-rev-head">' + esc(t('rev.good', { pct: '__P__' })).replace('__P__', '<em>' + revGoodPct(list) + '</em>') +
+    ? '<div class="pd-rev-head"><b>' + esc(t('rev.good', { pct: '__P__' })).replace('__P__', '<em>' + revGoodPct(list) + '</em>') + '</b>' +
       '<i class="pd-rev-i" title="' + esc(t('rev.tip')) + '" aria-hidden="true">i</i></div>'
-    : '<div class="pd-rev-head">' + esc(t('rev.none')) + '</div>';
+    : '<div class="pd-rev-head"><b>' + esc(t('rev.none')) + '</b></div>';
   var body = n
     ? '<div class="pd-rev-wrap"><div class="pd-review-cards" id="pdRevCards">' +
         list.slice(0, 20).map(function (x) { return revCard(x, p); }).join('') +
@@ -3185,15 +3187,23 @@ function qnaStore() {
 function qnaList(id) {
   var p = byId(id), out = [];
   var mine = qnaStore()[id];
-  if (Array.isArray(mine)) out = out.concat(mine);
+  if (Array.isArray(mine)) out = out.concat(mine.map(function (x) { return { q: x.q, d: x.d, _id: x.id || x.d }; }));
   if (p && Array.isArray(p.qna)) out = out.concat(p.qna);
   return out;
 }
 function qnaSave(id, q) {
   var all = qnaStore(), list = Array.isArray(all[id]) ? all[id] : [];
-  list.unshift({ q: q, d: new Date().toISOString().slice(0, 10) });
+  list.unshift({ id: 'q' + Date.now(), q: q, d: new Date().toISOString().slice(0, 10) });
   all[id] = list;
   try { localStorage.setItem(QNA_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function qnaDelete(mid) {
+  var p = byId(detailId); if (!p || !mid) return;
+  var all = qnaStore(), list = Array.isArray(all[p.id]) ? all[p.id] : [];
+  all[p.id] = list.filter(function (x) { return String(x.id || x.d) !== String(mid); });
+  try { localStorage.setItem(QNA_KEY, JSON.stringify(all)); } catch (e) {}
+  renderDetail();
+  setPdTab('qna');
 }
 function qnaFocus() {
   var b = el('qnaBox'), ta = el('qnaText');
@@ -4034,7 +4044,8 @@ function renderPdReviewSection(p) {
 function renderPdQnaSection(p) {
   var list = qnaList(p.id), n = list.length;
   var items = list.slice(0, 50).map(function (x) {
-    return '<div class="qna-item"><div class="q"><span>Q</span><div>' + esc(x.q) + '</div></div>' +
+    return '<div class="qna-item"><div class="q"><span>Q</span><div>' + esc(x.q) + '</div>' +
+      (x._id ? '<button class="rev-del" type="button" onclick="qnaDelete(\'' + esc(x._id) + '\')">' + esc(t('rev.del')) + '</button>' : '') + '</div>' +
       '<div class="a">' + esc(revMeta(x)) + ' · ' + esc(t('qna.pending')) + '</div></div>';
   }).join('');
   var mail = 'mailto:info@regentinter.com?subject=' + encodeURIComponent('iamregent Q&A · ' + pick(p.name)) +
