@@ -409,6 +409,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .shiptag{
   position:absolute;left:10px;top:42px;display:inline-flex;align-items:center;gap:3px;
   font-size:9.5px;font-weight:900;padding:4px 7px;border-radius:7px;letter-spacing:.01em;z-index:2;white-space:nowrap;
+  max-width:calc(100% - 46px);overflow:hidden;text-overflow:ellipsis;
 }
 .shiptag.bkk{background:rgba(255,255,255,.96);color:#374151;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .shiptag.kr{background:rgba(255,255,255,.95);color:#374151;border:1px solid var(--line)}
@@ -1237,6 +1238,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   transition:opacity .18s ease,transform .18s ease;max-width:88vw;text-align:center;
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:900px){ .util-route{display:none} }
+.empty-note .pd-rev-btn{flex:0 0 auto;padding:11px 18px;margin:0 auto}
 
 /* ---------- EN mode · Amazon-style typography (fonts / weights / price) ---------- */
 html[lang="en"]{
@@ -1338,6 +1341,7 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
 <div class="util">
   <div class="util-in">
     <span class="util-note"><i></i><span data-i18n="util.note">태국 방콕 법인 직영 · 한국 정품만</span></span>
+    <span class="util-note util-route"><i></i><span data-i18n="util.route">📍 태국 · 한국 배송</span></span>
     <div class="util-right">
       <button class="util-alert" type="button" onclick="openAlertSheet()" aria-haspopup="dialog">
         <span aria-hidden="true">🔔</span><span data-i18n="alert.btn">알림받기</span>
@@ -1928,6 +1932,17 @@ var STR = {
     'grid.emptyT': '조건에 맞는 상품이 없습니다', 'grid.emptyD': '검색어나 필터를 바꿔 보세요.',
     'add': '+ 담기', 'add.long': '담기', 'soon.cta': '알림 신청',
     'card.bkk': '⚡ 방콕 1~2일', 'card.kr': '✈️ 합포장 5~7일',
+    'card.thkr': '✈️ 태국→한국 직배송', 'card.krkr': '🚚 한국 국내 1~2일',
+    'route.bkk': '⚡ 태국→태국 · 방콕 바로배송', 'route.kr': '✈️ 한국→태국 · 한국 합포장',
+    'route.thkr': '✈️ 태국→한국 · 태국 직배송', 'route.krkr': '🚚 한국→한국 · 한국 국내배송',
+    'route.sub': '배송 경로로 골라 보세요',
+    'chip.r.bkk': '태국→태국', 'chip.r.kr': '한국→태국', 'chip.r.thkr': '태국→한국', 'chip.r.krkr': '한국→한국',
+    'grid.routeEmptyT': '해당 배송 경로 상품 준비 중',
+    'grid.routeEmptyD': '원하시는 상품을 요청해 주세요. 찾아서 가격과 일정을 안내드립니다.',
+    'grid.routeEmptyBtn': '상품 요청하기',
+    'util.route': '📍 태국 · 한국 배송',
+    'ship.thkr': '태국 창고 재고 · 태국에서 한국으로 직배송하며 일정과 배송비는 주문 후 안내드립니다',
+    'ship.krkr': '한국 창고 재고 · 한국 국내배송 1~2일 · ฿499 이상 무료',
     'ship.bkk': '방콕 창고 재고 · 주문 다음 날 출고 · 태국 내 1~2일 (Flash / J&T) · ฿499 이상 무료',
     'ship.kr': '한국 창고 취합 후 합포장 국제배송 약 5~7일 + 태국 내 1~2일 · ฿499 이상 무료',
 
@@ -2174,6 +2189,17 @@ var STR = {
     'grid.emptyT': 'No products match this filter', 'grid.emptyD': 'Try another search word or filter.',
     'add': '+ Add', 'add.long': 'Add', 'soon.cta': 'Notify me',
     'card.bkk': '⚡ Bangkok 1–2 days', 'card.kr': '✈️ Consolidated 5–7 days',
+    'card.thkr': '✈️ Direct from Thailand', 'card.krkr': '🚚 Korea domestic 1–2 days',
+    'route.bkk': '⚡ TH→TH · Bangkok Express', 'route.kr': '✈️ KR→TH · Korea Consolidated',
+    'route.thkr': '✈️ TH→KR · Direct from Thailand', 'route.krkr': '🚚 KR→KR · Korea Domestic',
+    'route.sub': 'Choose by delivery route',
+    'chip.r.bkk': 'TH→TH', 'chip.r.kr': 'KR→TH', 'chip.r.thkr': 'TH→KR', 'chip.r.krkr': 'KR→KR',
+    'grid.routeEmptyT': 'Nothing on this route yet',
+    'grid.routeEmptyD': 'Request the item you want and we will come back with the price and timing.',
+    'grid.routeEmptyBtn': 'Request an item',
+    'util.route': '📍 Thailand · Korea delivery',
+    'ship.thkr': 'Held in our Thailand warehouse and sent direct to Korea; timing and freight are confirmed with your order',
+    'ship.krkr': 'Held in our Korea warehouse · 1–2 days within Korea · free over ฿499',
     'ship.bkk': 'In stock in Bangkok · dispatched the next day · 1–2 days in Thailand (Flash / J&T) · free over ฿499',
     'ship.kr': 'Pooled at our Korea warehouse, consolidated shipping about 5–7 days + 1–2 days in Thailand · free over ฿499',
 
@@ -2420,6 +2446,17 @@ var STR = {
     'grid.emptyT': 'ไม่พบสินค้าที่ตรงเงื่อนไข', 'grid.emptyD': 'ลองเปลี่ยนคำค้นหรือตัวกรอง',
     'add': '+ ใส่ตะกร้า', 'add.long': 'ใส่ตะกร้า', 'soon.cta': 'แจ้งเตือนฉัน',
     'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมพัสดุ 5–7 วัน',
+    'card.thkr': '✈️ ส่งตรงจากไทย', 'card.krkr': '🚚 ส่งในเกาหลี 1–2 วัน',
+    'route.bkk': '⚡ ไทย→ไทย · ส่งด่วนจากกทม.', 'route.kr': '✈️ เกาหลี→ไทย · รวมพัสดุจากเกาหลี',
+    'route.thkr': '✈️ ไทย→เกาหลี · ส่งตรงจากไทย', 'route.krkr': '🚚 เกาหลี→เกาหลี · ส่งในเกาหลี',
+    'route.sub': 'เลือกตามเส้นทางจัดส่ง',
+    'chip.r.bkk': 'ไทย→ไทย', 'chip.r.kr': 'เกาหลี→ไทย', 'chip.r.thkr': 'ไทย→เกาหลี', 'chip.r.krkr': 'เกาหลี→เกาหลี',
+    'grid.routeEmptyT': 'ยังไม่มีสินค้าในเส้นทางนี้',
+    'grid.routeEmptyD': 'ฝากซื้อสินค้าที่ต้องการได้ เราจะหาและแจ้งราคากับกำหนดส่ง',
+    'grid.routeEmptyBtn': 'ฝากซื้อสินค้า',
+    'util.route': '📍 ไทย · เกาหลี',
+    'ship.thkr': 'สต็อกคลังไทย ส่งตรงจากไทยไปเกาหลี เราจะแจ้งกำหนดส่งและค่าขนส่งหลังสั่งซื้อ',
+    'ship.krkr': 'สต็อกคลังเกาหลี · ส่งในเกาหลี 1–2 วัน · ฟรีเมื่อครบ ฿499',
     'ship.bkk': 'สต็อกคลังกรุงเทพฯ · ออกของวันถัดไป · ส่งในไทย 1–2 วัน (Flash / J&T) · ฟรีเมื่อครบ ฿499',
     'ship.kr': 'รวมออเดอร์ที่คลังเกาหลี ส่งแบบรวมพัสดุประมาณ 5–7 วัน + ส่งในไทย 1–2 วัน · ฟรีเมื่อครบ ฿499',
 
@@ -2997,8 +3034,11 @@ function brandOf(p) { return BRAND_OF[p.cat] || 'iamregent'; }
 function isDeal(p) { return DEAL_IDS.indexOf(p.id) !== -1 && p.status === 'ready'; }
 function inGroupBuy(id) { return GROUPBUYS.some(function (g) { return g.id === id; }); }
 function catLabel(k) { for (var i = 0; i < CATS.length; i++) if (CATS[i].k === k) return pick(CATS[i].label); return ''; }
-function shipNote(p) { return t(p.ship === 'bkk' ? 'card.bkk' : 'card.kr'); }
-function shipChip(p) { return t(p.ship === 'bkk' ? 'chip.bkk' : 'chip.kr'); }
+var ROUTES = ['bkk', 'kr', 'thkr', 'krkr'];
+function routeKey(p) { return (p && ROUTES.indexOf(p.ship) !== -1) ? p.ship : 'kr'; }
+function shipNote(p) { return t('card.' + routeKey(p)); }
+function shipChip(p) { return t('chip.r.' + routeKey(p)); }
+function shipBadge(p) { return t('route.' + routeKey(p)); }
 
 /* ---------- RegentCRM 브리지 (회원가입·로그인 모듈에 행동 이벤트 전달) ---------- */
 var CRM_LIKES_KEY = 'rcrm_likes_v1_iamregent';
@@ -3145,7 +3185,7 @@ function renderQuick() {
   var box = el('quickRow');
   if (!box) return;
   var html = CATS.map(function (c) {
-    var on = curCat === c.k && curFilter !== 'bkk' && curFilter !== 'kr' && curFilter !== 'soon';
+    var on = curCat === c.k && curFilter === 'all';
     return '<button type="button" class="qc' + (on ? ' on' : '') + '" onclick="setCat(\'' + c.k + '\')">' +
       '<span class="qc-ico">' + c.ico + '</span><span class="qc-lbl">' + esc(pick(c.label)) + '</span></button>';
   }).join('');
@@ -3168,8 +3208,10 @@ function renderChips() {
   if (!box) return;
   var items = [
     { k: 'all', label: t('chip.all') },
-    { k: 'bkk', label: t('chip.bkk') },
-    { k: 'kr', label: t('chip.kr') },
+    { k: 'bkk', label: t('chip.r.bkk') },
+    { k: 'kr', label: t('chip.r.kr') },
+    { k: 'thkr', label: t('chip.r.thkr') },
+    { k: 'krkr', label: t('chip.r.krkr') },
     { k: 'soon', label: t('chip.soon') }
   ].concat(CATS.filter(function (c) { return c.k !== 'all'; }).map(function (c) {
     return { k: 'c:' + c.k, label: c.ico + ' ' + pick(c.label) };
@@ -3184,7 +3226,7 @@ function chipGo(k) {
   var qi = el('q'); if (qi) qi.value = '';
   var clear = el('qClear'); if (clear) clear.classList.remove('on');
   if (k === 'all') { curCat = 'all'; curFilter = 'all'; }
-  else if (k === 'bkk' || k === 'kr' || k === 'soon') { curFilter = k; curCat = 'all'; }
+  else if (k === 'bkk' || k === 'kr' || k === 'thkr' || k === 'krkr' || k === 'soon') { curFilter = k; curCat = 'all'; }
   else if (k.indexOf('c:') === 0) { curCat = k.slice(2); curFilter = 'all'; }
   syncCatPanel();
   renderQuick(); renderChips(); renderGrid();
@@ -3416,8 +3458,8 @@ function cardHTML(p, showRank) {
   var d = pct(p), soon = p.status !== 'ready';
   var badges = '';
   if (showRank) badges += '<span class="rank' + (p.rank <= 3 ? ' top' : '') + '">' + p.rank + '</span>';
-  badges += '<span class="shiptag ' + (p.ship === 'bkk' ? 'bkk' : 'kr') + '"' + (showRank ? '' : ' style="top:10px"') + '>' +
-    (p.ship === 'bkk' ? '⚡ ' : '✈️ ') + esc(p.ship === 'bkk' ? (lang === 'ko' ? '방콕 바로배송' : lang === 'th' ? 'สต็อกกทม.' : 'Bangkok stock') : (lang === 'ko' ? '한국 합포장' : lang === 'th' ? 'รวมพัสดุ' : 'Korea consolidated')) + '</span>';
+  badges += '<span class="shiptag ' + (routeKey(p) === 'bkk' ? 'bkk' : 'kr') + '"' + (showRank ? '' : ' style="top:10px"') + '>' +
+    esc(shipBadge(p)) + '</span>';
   if (soon) badges += '<span class="shiptag soon">' + esc(t('chip.soon').replace(/^🆕 /, '')) + '</span>';
   else if (isDeal(p)) badges += '<span class="shiptag deal">' + esc(lang === 'ko' ? '특가' : lang === 'th' ? 'ดีล' : 'Deal') + '</span>';
   var cta = soon
@@ -3435,7 +3477,7 @@ function cardHTML(p, showRank) {
       '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
       '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\',1)"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
       '<div class="price-stack">' + priceRows(p.price, p.was) + '</div>' +
-      '<div class="card-foot"><span class="card-ship' + (p.ship === 'bkk' ? ' bkk' : '') + '">' + esc(shipNote(p)) + '</span>' + cta + '</div>' +
+      '<div class="card-foot"><span class="card-ship' + (routeKey(p) === 'bkk' ? ' bkk' : '') + '">' + esc(shipNote(p)) + '</span>' + cta + '</div>' +
     '</div>' +
   '</article>';
 }
@@ -3462,8 +3504,7 @@ function matchesQuery(p, q) {
 function gridList() {
   var list = PRODUCTS.filter(function (p) {
     if (curCat !== 'all' && p.cat !== curCat) return false;
-    if (curFilter === 'bkk' && p.ship !== 'bkk') return false;
-    if (curFilter === 'kr' && p.ship !== 'kr') return false;
+    if (curFilter !== 'all' && curFilter !== 'soon' && ROUTES.indexOf(curFilter) !== -1 && routeKey(p) !== curFilter) return false;
     if (curFilter === 'soon' && p.status !== 'soon') return false;
     if (!matchesQuery(p, curQuery)) return false;
     return true;
@@ -3480,12 +3521,17 @@ function renderGrid() {
   var box = el('grid');
   if (!box) return;
   var list = gridList();
+  var rk = ROUTES.indexOf(curFilter) !== -1 ? curFilter : '';
   box.innerHTML = list.length ? list.map(function (p) { return cardHTML(p, curSort === 'pop'); }).join('')
-    : '<div class="empty-note"><b>' + esc(t('grid.emptyT')) + '</b>' + esc(t('grid.emptyD')) + '</div>';
+    : (rk
+      ? '<div class="empty-note"><b>' + esc(t('grid.routeEmptyT')) + '</b>' + esc(t('grid.routeEmptyD')) +
+        '<div style="margin-top:12px"><button class="pd-rev-btn primary" type="button" onclick="requestFor(\'\')">' + esc(t('grid.routeEmptyBtn')) + '</button></div></div>'
+      : '<div class="empty-note"><b>' + esc(t('grid.emptyT')) + '</b>' + esc(t('grid.emptyD')) + '</div>');
   var title, sub;
   if (curQuery) { title = t('grid.search', { q: curQuery }); sub = t('rank.sub'); }
   else if (curFilter === 'bkk') { title = t('rank.titleBkk'); sub = t('rank.subBkk'); }
   else if (curFilter === 'kr') { title = t('rank.titleKr'); sub = t('rank.subKr'); }
+  else if (curFilter === 'thkr' || curFilter === 'krkr') { title = t('chip.r.' + curFilter); sub = t('route.sub'); }
   else if (curFilter === 'soon') { title = t('rank.titleNew'); sub = t('rank.subNew'); }
   else if (curCat !== 'all') { title = t('grid.cat', { c: catLabel(curCat) }); sub = t('rank.sub'); }
   else { title = t('rank.title'); sub = t('rank.sub'); }
@@ -3787,7 +3833,7 @@ function pdpBuyBlock(p, soon, where) {
       '<button type="button" aria-label="+" onclick="detailStep(1)">+</button></div></div>' +
     (side ? '<div class="pdp-total"><span>' + esc(t('pdp.total')) + '</span><b class="js-dqsum">' + money(p.price * detailQty) + '</b></div>' : '') +
     '<div class="pdp-shipsum">' +
-      '<div class="row"><b>' + esc(t('detail.shipT')) + '</b><span>' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</span></div>' +
+      '<div class="row"><b>' + esc(t('detail.shipT')) + '</b><span>' + esc(t('route.' + routeKey(p))) + '</span></div>' +
       '<div class="row"><b>' + esc(t('detail.payT')) + '</b><span>' + esc(t('pdp.payShort')) + '</span></div>' +
     '</div>' +
     '<div class="pdp-buybox">' +
@@ -4141,7 +4187,7 @@ function pdInfoRows(p) {
   });
   rows.push([t('pdsec.brand'), brandOf(p)]);
   rows.push([t('pdsec.cat'), catLabel(p.cat)]);
-  rows.push([t('pdsec.ship'), t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))]);
+  rows.push([t('pdsec.ship'), t('route.' + routeKey(p))]);
   rows.push([t('pdsec.price'), money(p.price) + (p.was && p.was > p.price ? ' (' + t('pdsec.was') + ' ' + money(p.was) + ')' : '')]);
   return rows;
 }
@@ -4235,7 +4281,7 @@ function renderPdSellerSection(p) {
         return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
       }).join('') + '</tbody></table>' +
       '<div class="pd-seller-rows">' +
-        '<div class="pd-seller-row"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('chip.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + ' · ' + esc(t('ship.' + (p.ship === 'bkk' ? 'bkk' : 'kr'))) + '</p></div>' +
+        '<div class="pd-seller-row"><b>' + esc(t('detail.shipT')) + '</b><p>' + esc(t('route.' + routeKey(p))) + ' · ' + esc(t('ship.' + routeKey(p))) + '</p></div>' +
         '<div class="pd-seller-row"><b>' + esc(t('detail.payT')) + '</b><p>' + esc(t('detail.pay')) + '</p></div>' +
         '<div class="pd-seller-row"><b>' + esc(t('sel.retT')) + '</b><p>' + esc(t('sel.retD')) + '</p></div>' +
       '</div>' +
