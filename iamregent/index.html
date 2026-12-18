@@ -76,7 +76,7 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap">
 <style>
 :root{
   /* 60-30-10 · 60% white & off-white surfaces, 30% charcoal ink, 10% accent */
@@ -117,14 +117,14 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 /* ---------- utility bar ---------- */
 .util{background:#fff;border-bottom:1px solid var(--line-2);font-size:11.5px;color:var(--muted)}
 .util-in{max-width:var(--max);margin:0 auto;padding:0 18px;min-height:34px;display:flex;align-items:center;gap:10px;min-width:0}
-.util-note{display:inline-flex;align-items:center;gap:5px;font-weight:800;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
+.util-note{display:inline-flex;align-items:center;gap:5px;font-weight:500;color:#4B5563;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
 .util-note span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .util-note i{width:5px;height:5px;border-radius:50%;background:#9AA1AE;flex:0 0 auto}
 .util-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:0 0 auto}
-.util-a{background:none;border:0;padding:0;font-size:11.5px;font-weight:800;color:var(--muted);text-decoration:none;cursor:pointer;white-space:nowrap}
+.util-a{background:none;border:0;padding:0;font-size:11.5px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer;white-space:nowrap}
 .util-a:hover{color:var(--ink)}
 .lang{display:inline-flex;border:1px solid var(--blue-line);border-radius:7px;overflow:hidden;background:#fff}
-.lang button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:900;letter-spacing:.02em;padding:4px 8px;cursor:pointer;line-height:1.1;transition:background .15s ease,color .15s ease}
+.lang button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.02em;padding:4px 8px;cursor:pointer;line-height:1.1;transition:background .15s ease,color .15s ease}
 .lang button+button{border-left:1px solid var(--blue-line)}
 .lang button:hover{background:var(--blue-soft);color:var(--blue-dark)}
 .lang button.on,.lang button.on:hover{background:var(--blue);color:#fff}
@@ -183,7 +183,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .hd-btn{
   position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;
   border:0;background:none;padding:6px 9px;border-radius:10px;cursor:pointer;color:var(--text);
-  text-decoration:none;font-size:10.5px;font-weight:800;line-height:1.2;white-space:nowrap;
+  text-decoration:none;font-size:10.5px;font-weight:500;line-height:1.2;white-space:nowrap;
 }
 .hd-btn:hover{background:var(--band)}
 .hd-btn svg{width:23px;height:23px;stroke:var(--ink);fill:none;stroke-width:1.8}
@@ -215,7 +215,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .hd-acct:hover{border-color:#C7CBD3;background:var(--band)}
 .hd-acct .acct-av{width:24px;height:24px;border-radius:50%;background:var(--blue-soft);display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .hd-acct .acct-av svg{width:15px;height:15px;stroke:var(--blue-dark);fill:none;stroke-width:2}
-.hd-acct .acct-lbl{font-size:11.5px;font-weight:900;color:var(--ink);max-width:126px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.hd-acct .acct-lbl{font-size:11.5px;font-weight:500;color:var(--ink);max-width:126px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:560px){
   .hd-acct{padding:5px 9px 5px 5px;gap:5px;max-width:150px}
   .hd-acct .acct-av{width:22px;height:22px}
@@ -224,7 +224,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 /* util bar · 알림받기 */
 .util-alert{
   display:inline-flex;align-items:center;gap:4px;border:1px solid #FBE3A8;background:var(--yellow-soft);color:#7A4F00;
-  font-size:10.5px;font-weight:900;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.5;
+  font-size:10.5px;font-weight:500;padding:3px 9px;border-radius:999px;cursor:pointer;white-space:nowrap;line-height:1.5;
 }
 .util-alert:hover{background:#fff0cd;border-color:#F5D27A}
 .util-alert span:first-child{font-size:11px;line-height:1}
@@ -252,22 +252,22 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .nav-in::-webkit-scrollbar{display:none}
 .nav-cat{
   display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;
-  font-size:14px;font-weight:900;color:var(--ink);padding:15px 14px 15px 0;white-space:nowrap;flex:0 0 auto;
+  font-size:14px;font-weight:500;color:var(--ink);padding:15px 14px 15px 0;white-space:nowrap;flex:0 0 auto;
 }
 .nav-cat:hover{color:#000}
 .nav-cat svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .nav-item{
-  border:0;background:none;cursor:pointer;font-size:14px;font-weight:800;color:var(--char);
+  border:0;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--char);
   padding:15px 13px;white-space:nowrap;flex:0 0 auto;position:relative;
 }
 .nav-item:hover{color:#000}
-.nav-item.hot{color:var(--ink);font-weight:900}
+.nav-item.hot{color:var(--ink);font-weight:600}
 .nav-item.hot::after{
   content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:5px;height:5px;border-radius:50%;background:var(--blue);
 }
 .nav-item .pill{
   display:inline-block;margin-left:5px;background:var(--surf);color:#4B5563;border:1px solid var(--line);border-radius:999px;
-  font-size:9.5px;font-weight:900;padding:1px 6px;vertical-align:2px;letter-spacing:.01em;
+  font-size:9.5px;font-weight:500;padding:1px 6px;vertical-align:2px;letter-spacing:.01em;
 }
 .nav-item .pill.blue{background:var(--surf);color:#4B5563}
 @media (max-width:1000px){
@@ -350,8 +350,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 .qc:hover .qc-ico{transform:translateY(-2px);background:#fff;border-color:#D1D5DB}
 .qc.on .qc-ico{background:var(--ink);border-color:var(--ink);color:#fff}
-.qc.on .qc-lbl{color:var(--ink);font-weight:900}
-.qc-lbl{font-size:11.5px;font-weight:800;color:var(--char);text-align:center;line-height:1.25;max-width:86px}
+.qc.on .qc-lbl{color:var(--ink);font-weight:600}
+.qc-lbl{font-size:11.5px;font-weight:500;color:var(--char);text-align:center;line-height:1.25;max-width:86px}
 @media (max-width:560px){
   .quick-row{gap:2px}
   .qc{min-width:70px}
@@ -366,7 +366,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .sec-t{font-size:clamp(17px,2.4vw,22px);font-weight:900;letter-spacing:-.02em;margin:0;color:var(--ink);display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
 .sec-t .em{font-style:normal;color:inherit}
 .sec-sub{font-size:12px;color:var(--muted);margin:5px 0 0;line-height:1.5}
-.sec-link{border:0;background:none;color:var(--muted);font-size:12px;font-weight:800;cursor:pointer;white-space:nowrap;padding:4px 0;text-decoration:underline}
+.sec-link{border:0;background:none;color:var(--muted);font-size:12px;font-weight:500;cursor:pointer;white-space:nowrap;padding:4px 0;text-decoration:underline}
 .sec-link:hover{color:var(--ink)}
 .countdown{display:inline-flex;align-items:center;gap:6px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:11.5px;font-weight:900;color:#4B5563;white-space:nowrap}
 .countdown b{font-variant-numeric:tabular-nums;color:var(--ink)}
@@ -377,7 +377,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   border:1px solid var(--line);background:#fff;color:#4B5563;border-radius:999px;
-  font-size:12px;font-weight:800;padding:7px 13px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
+  font-size:12px;font-weight:500;padding:7px 13px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
 }
 .chip:hover{border-color:#C9CED8;color:var(--ink)}
 .chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
@@ -1253,9 +1253,9 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){ .util-route{display:none} }
 
-  /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Plus Jakarta Sans로,
+  /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Inter로,
      한글(Pretendard)·태국어/숫자(Noto Sans Thai·Prompt)는 각 언어 폰트 그대로 유지 */
-@font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
+@font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 /* ---------- KR · Korean mall standard (Pretendard) ---------- */
 html[lang="ko"] body,
 html[lang="ko"] button,
@@ -1279,14 +1279,14 @@ html[lang="th"] .price-stack .p-now{font-weight:700}
 
 /* ---------- EN mode · Amazon-style typography (fonts / weights / price) ---------- */
 html[lang="en"]{
-  --font-price:'Plus Jakarta Sans','Inter','Noto Sans Thai',Arial,Helvetica,sans-serif;
+  --font-price:'Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif;
   --amz-ink:#0F1111; --amz-soft:#565959;
 }
 html[lang="en"] body,
 html[lang="en"] button,
 html[lang="en"] input,
 html[lang="en"] select,
-html[lang="en"] textarea{font-family:'Plus Jakarta Sans','Inter','Noto Sans Thai',Arial,Helvetica,sans-serif}
+html[lang="en"] textarea{font-family:'Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif}
 html[lang="en"] body{color:#0F1111}
 html[lang="en"] .card-name{color:#0F1111;font-weight:400;font-size:13.5px;line-height:1.42;letter-spacing:0}
 html[lang="en"] .card-brand{color:#565959;font-weight:500}
