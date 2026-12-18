@@ -147,13 +147,16 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .brand-wrap{display:flex;align-items:flex-end;gap:14px;min-width:0}
 .aka{
   display:inline-flex;align-items:baseline;gap:6px;flex-wrap:nowrap;
-  background:none;border:0;border-radius:0;padding:0;
-  color:var(--blue);font-size:12.5px;font-weight:800;
+  border:0;border-radius:0;padding:0;
+  background:linear-gradient(90deg,#1E40AF 0%,#3B6DFC 55%,#0EA5E9 100%);
+  -webkit-background-clip:text;background-clip:text;
+  -webkit-text-fill-color:transparent;color:transparent;
+  font-size:12.5px;font-weight:800;
   letter-spacing:.01em;white-space:nowrap;line-height:1.25;
   margin-bottom:7px;
 }
 .aka b{font-weight:800}
-.aka i{font-style:normal;color:#A9BCFB;font-weight:800}
+.aka i{font-style:normal;color:#93C5FD;-webkit-text-fill-color:#93C5FD;font-weight:800}
 @media (max-width:1200px){ .aka{font-size:10.5px;gap:4px} }
 @media (max-width:1000px){
   .brand-wrap{flex-direction:column;align-items:flex-start;gap:4px}
@@ -1724,7 +1727,7 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
             @iamregent.th
           </a>
-          <button class="ft-app" type="button" onclick="startInstall()" data-i18n="f.app">📲 모바일 앱 설치 (PWA)</button>
+          <button class="ft-app" type="button" onclick="startInstall()" data-i18n="f.app">모바일 앱 설치</button>
           <button class="ft-zone" type="button" onclick="openOv('brandOv')" data-i18n="foot.brandZone">브랜드 입점 문의</button>
         </div>
       </div>
@@ -2024,7 +2027,7 @@ var STR = {
     'f.shipinfo': '배송·결제 안내', 'f.faq': '자주 묻는 질문 (FAQ)', 'f.contact': '1:1 문의',
     'f.shop': '쇼핑몰 안내', 'f.company': '회사소개', 'f.about': 'Regent International 소개',
     'f.fam': '패밀리사이트', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
-    'f.app': '📲 모바일 앱 설치 (PWA)',
+    'f.app': '모바일 앱 설치',
     'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
     'f.faqNote': '더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.',
@@ -2281,7 +2284,7 @@ var STR = {
     'f.shipinfo': 'Delivery & payment', 'f.faq': 'FAQ', 'f.contact': 'Contact us',
     'f.shop': 'Shop guide', 'f.company': 'About us', 'f.about': 'About Regent International',
     'f.fam': 'Family site', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
-    'f.app': '📲 Install mobile app (PWA)',
+    'f.app': 'Install Mobile App',
     'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth protection',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
     'f.faqNote': 'For anything else, use Contact us or write to info@regentinter.com.',
@@ -2538,7 +2541,7 @@ var STR = {
     'f.shipinfo': 'การจัดส่งและการชำระเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'สอบถาม 1:1',
     'f.shop': 'แนะนำร้านค้า', 'f.company': 'เกี่ยวกับเรา', 'f.about': 'เกี่ยวกับ Regent International',
     'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
-    'f.app': '📲 ติดตั้งแอปมือถือ (PWA)',
+    'f.app': 'ติดตั้งแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
     'f.faqNote': 'หากมีคำถามอื่น สอบถาม 1:1 หรือเขียนมาที่ info@regentinter.com',
