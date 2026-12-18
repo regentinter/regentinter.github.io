@@ -29,6 +29,7 @@
 <meta name="twitter:description" content="수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅. 2009년부터 한국과 태국 방콕을 잇습니다.">
 <meta name="twitter:image" content="https://regentinter.com/assets/og-image.jpg">
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard/dist/web/static/pretendard.min.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Inter:wght@400;500;600;700&display=swap">
 <title>리젠트 인터내셔널 Regent International | 한국·태국 수출입·인허가·K-뷰티·3-Way 공동마케팅</title>
 <script type="application/ld+json">
 {
@@ -1044,6 +1045,66 @@
     .brand img { height: 23px; }
     h1, .hero-title { font-size: 22px; }
   }
+
+  /* ============================================================
+     [언어별 타이포그래피 기준 · 2026-12-18] — Regent International / 고은이네 / iamregent 공통
+     KR : 한국 웹 표준 — Pretendard · 본문 14~15px · 제목 600~700 · 자간 -0.01~-0.02em
+     EN : Amazon style — Plus Jakarta Sans / Inter / Arial · #0F1111 본문·제목(400~500) · #565959 보조 · 14~16px
+     TH : Shopee TH style — Prompt + Noto Sans Thai · line-height 1.5~1.6 · 본문/카드 제목 400~500 · 강조 600
+     언어 전환(html[lang]·body.lang-*)에 따라 폰트·크기·굵기·줄간격·글자색만 최적화하고
+     리젠트 고유의 네이비·골드 색감, 로고, 레이아웃은 그대로 유지합니다.
+     ============================================================ */
+
+  /* ---------- KR · Pretendard ---------- */
+  html[lang="ko"] body{font-family:Pretendard,'Pretendard Variable',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',sans-serif;font-size:15px;line-height:1.65;letter-spacing:-.01em}
+  html[lang="ko"] h1,html[lang="ko"] .hero-title{font-weight:700;letter-spacing:-.02em;line-height:1.3}
+  html[lang="ko"] h2{font-weight:700;letter-spacing:-.02em;line-height:1.35}
+  html[lang="ko"] h3,html[lang="ko"] h4{font-weight:700;letter-spacing:-.015em}
+  html[lang="ko"] .sec-sub{font-weight:600}
+  html[lang="ko"] [style*="font-weight:900"]{font-weight:700 !important}
+  html[lang="ko"] [style*="font-weight:800"]{font-weight:700 !important}
+  html[lang="ko"] .news-title,html[lang="ko"] .tl-title,html[lang="ko"] .ig-title,html[lang="ko"] .biz-cell h3,html[lang="ko"] .biz-cell-wide h3,html[lang="ko"] .ig-trust-h,html[lang="ko"] .biz-sell-item b,html[lang="ko"] .gs-chip h4,html[lang="ko"] .p-item strong,html[lang="ko"] .vpanel-title,html[lang="ko"] .nmodal-title,html[lang="ko"] .contact-collab .cc-title,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .p-group h4{font-weight:700}
+  html[lang="ko"] .m-drawer-links a,html[lang="ko"] .m-ig,html[lang="ko"] .m-drawer-ig{font-weight:700}
+
+  /* ---------- EN · Amazon style ---------- */
+  html[lang="en"]{--ink:#0F1111;--muted:#565959}
+  html[lang="en"] body{font-family:'Plus Jakarta Sans','Inter','Noto Sans Thai',Arial,Helvetica,sans-serif;font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#0F1111}
+  html[lang="en"] h1,html[lang="en"] .hero-title{font-weight:600;letter-spacing:-.01em;line-height:1.25}
+  html[lang="en"] h2{font-weight:600;letter-spacing:-.01em;line-height:1.3}
+  html[lang="en"] h3,html[lang="en"] h4{font-weight:500;letter-spacing:0;line-height:1.4}
+  html[lang="en"] .sec-sub{font-weight:400;color:#565959}
+  html[lang="en"] .eyebrow,html[lang="en"] .sec-kicker,html[lang="en"] .about-subkicker,html[lang="en"] .biz-num,html[lang="en"] .ig-num,html[lang="en"] .ig-kicker2,html[lang="en"] .tl-year,html[lang="en"] .news-date,html[lang="en"] .vpanel-num,html[lang="en"] .foot-box h4{font-weight:600;letter-spacing:.08em}
+  html[lang="en"] .nav-links a,html[lang="en"] .nav-shop-btn,html[lang="en"] .nav-shop-item{font-weight:600;letter-spacing:.04em}
+  html[lang="en"] .btn-w,html[lang="en"] .btn-o,html[lang="en"] .ig-cta,html[lang="en"] .rc-submit,html[lang="en"] .rc-tab,html[lang="en"] .vpanel-pill,html[lang="en"] .about-tab,html[lang="en"] .lang-btn,html[lang="en"] .cc-toggle-label,html[lang="en"] .p-group h4{font-weight:600}
+  html[lang="en"] [style*="font-weight:900"]{font-weight:600 !important}
+  html[lang="en"] [style*="font-weight:800"]{font-weight:500 !important}
+  html[lang="en"] .news-title,html[lang="en"] .tl-title,html[lang="en"] .ig-title,html[lang="en"] .biz-cell h3,html[lang="en"] .biz-cell-wide h3,html[lang="en"] .ig-cat strong,html[lang="en"] .ig-trust-h,html[lang="en"] .biz-sell-item b,html[lang="en"] .gs-chip h4,html[lang="en"] .p-item strong{font-weight:500}
+  html[lang="en"] .vpanel-title{font-weight:600}
+  html[lang="en"] .nmodal-title,html[lang="en"] .contact-collab .cc-title{font-weight:600}
+  html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .ig-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .gs-chip p,html[lang="en"] .p-item span{font-size:14px;line-height:1.6;font-weight:400;color:#565959}
+  html[lang="en"] .hero-sub{font-size:16px;line-height:1.65;font-weight:400}
+  html[lang="en"] .vpanel-desc{font-weight:400}
+  html[lang="en"] .tl-title,html[lang="en"] .gs-chip h4{color:#0F1111}
+  html[lang="en"] .m-drawer-links a,html[lang="en"] .m-ig,html[lang="en"] .m-drawer-ig{font-weight:600;letter-spacing:.02em}
+
+  /* ---------- TH · Shopee TH style ---------- */
+  html[lang="th"] body{font-family:'Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400}
+  html[lang="th"] h1,html[lang="th"] .hero-title,html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4,html[lang="th"] .vpanel-title,html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-num,html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .sec-sub,html[lang="th"] .about-subkicker,html[lang="th"] .about-tab,html[lang="th"] .tl-year,html[lang="th"] .tl-title,html[lang="th"] .biz-num,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .biz-cat strong,html[lang="th"] .biz-sell-item b,html[lang="th"] .ig-num,html[lang="th"] .ig-title,html[lang="th"] .ig-kicker2,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .gs-chip h4,html[lang="th"] .p-group h4,html[lang="th"] .p-item strong,html[lang="th"] .news-date,html[lang="th"] .news-title,html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .vpanel-pill,html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item,html[lang="th"] .lang-btn,html[lang="th"] .rc-tab,html[lang="th"] .rc-submit,html[lang="th"] .cc-toggle-label,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .nmodal-title,html[lang="th"] .nmodal-date,html[lang="th"] .foot-box h4,html[lang="th"] .m-drawer-links a,html[lang="th"] .m-ig,html[lang="th"] .m-drawer-ig,html[lang="th"] [style*="font-weight:800"],html[lang="th"] [style*="font-weight:900"]{font-family:'Prompt','Noto Sans Thai',sans-serif}
+  html[lang="th"] h1,html[lang="th"] .hero-title{font-weight:600;line-height:1.5;letter-spacing:0}
+  html[lang="th"] h2{font-weight:600;line-height:1.55;letter-spacing:0}
+  html[lang="th"] h3,html[lang="th"] h4{font-weight:500;line-height:1.55}
+  html[lang="th"] .sec-sub{font-weight:400;line-height:1.7}
+  html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .about-subkicker,html[lang="th"] .biz-num,html[lang="th"] .ig-num,html[lang="th"] .ig-kicker2,html[lang="th"] .tl-year,html[lang="th"] .news-date,html[lang="th"] .vpanel-num,html[lang="th"] .foot-box h4{font-weight:500;letter-spacing:.02em}
+  html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item{font-weight:600;letter-spacing:.02em}
+  html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .rc-submit,html[lang="th"] .rc-tab,html[lang="th"] .vpanel-pill,html[lang="th"] .about-tab,html[lang="th"] .lang-btn,html[lang="th"] .cc-toggle-label{font-weight:600;letter-spacing:.02em}
+  html[lang="th"] [style*="font-weight:900"]{font-weight:600 !important}
+  html[lang="th"] [style*="font-weight:800"]{font-weight:500 !important}
+  html[lang="th"] .news-title,html[lang="th"] .tl-title,html[lang="th"] .ig-title,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .biz-sell-item b,html[lang="th"] .gs-chip h4,html[lang="th"] .p-item strong{font-weight:500;line-height:1.5}
+  html[lang="th"] .vpanel-title{font-weight:600}
+  html[lang="th"] .nmodal-title,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .p-group h4{font-weight:600}
+  html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .ig-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .gs-chip p,html[lang="th"] .p-item span{font-size:14px;line-height:1.65;font-weight:400}
+  html[lang="th"] .hero-sub{font-size:16px;line-height:1.7;font-weight:400}
+  html[lang="th"] .vpanel-desc{font-weight:400;line-height:1.65}
 </style>
 </head>
 <body class="lang-ko">
