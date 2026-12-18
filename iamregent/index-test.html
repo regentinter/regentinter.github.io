@@ -782,12 +782,14 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   border-radius:16px;border:1px solid var(--line-2);background:var(--surf);
 }
 .pdp-info{min-width:0}
+.pd-brand{font-size:11.5px;font-weight:900;color:#6B7280;letter-spacing:.02em}
 .pdp-info .pd-brand{margin-top:0}
-.pdp-info .pd-name{font-size:22px;line-height:1.32;margin-top:6px}
-.pdp-info .pd-sub{font-size:12.5px;margin-top:6px}
-.pdp-info .pd-price{margin-top:12px}
-.pdp-info .pd-price .p-now{font-size:28px}
-.pdp-info .pd-price .pct{font-size:19px}
+.pd-name{font-size:22px;font-weight:900;line-height:1.32;margin:6px 0 0;color:var(--ink)}
+.pd-sub{font-size:13px;color:var(--muted);margin-top:6px}
+.pd-price{display:flex;align-items:baseline;gap:8px;margin-top:12px;flex-wrap:wrap}
+.pd-price .pct{font-size:20px;font-weight:900;color:var(--ink)}
+.pd-price .p-now{font-size:28px;font-weight:900;color:var(--ink);letter-spacing:-.01em}
+.pd-price .p-was{font-size:14px;color:var(--muted-2);text-decoration:line-through;font-weight:700}
 
 /* gift / share 2-split bar */
 .pd-acts{display:grid;grid-template-columns:1fr 1fr;background:#fff;margin-top:14px;border-top:1px solid var(--line);border-bottom:1px solid var(--line)}
