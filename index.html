@@ -635,7 +635,26 @@
   #iamregent-platform .ig-num { color: #1f56d6; }
   #iamregent-platform .ig-trust { background: linear-gradient(135deg, #2461e8, #0d2f86); }
   #iamregent-platform .ig-trust .ig-kicker2 { color: #facc15; }
-  #iamregent-platform .ig-cta { background: #1f56d6; box-shadow: 0 14px 28px -16px rgba(31,86,214,0.65); }
+  #iamregent-platform .ig-cta {
+    color: #0F1111;
+    background: linear-gradient(135deg, #FFD84D 0%, #FDC121 55%, #F59E0B 100%);
+    box-shadow: 0 14px 28px -14px rgba(245,158,11,0.62), 0 3px 8px rgba(253,193,33,0.32), inset 0 1px 0 rgba(255,255,255,0.5);
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
+  #iamregent-platform .ig-cta:hover, #iamregent-platform .ig-cta:focus-visible {
+    filter: brightness(1.04) saturate(1.05);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 34px -14px rgba(245,158,11,0.72), 0 5px 12px rgba(253,193,33,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
+  }
+  #iamregent-platform .ig-cta:focus-visible { outline: 2px solid #1d3c6a; outline-offset: 3px; }
+  #iamregent-platform .ig-cta:active { transform: translateY(0); }
+  #iamregent-platform .ig-pill {
+    font-size: 11px; font-weight: 800; white-space: nowrap;
+    padding: 6px 14px; border-radius: 999px;
+    color: #0F1111;
+    background: linear-gradient(135deg, #FFD84D 0%, #FDC121 55%, #F59E0B 100%);
+    box-shadow: 0 8px 18px -10px rgba(245,158,11,0.65), inset 0 1px 0 rgba(255,255,255,0.5);
+  }
 
   /* Goeunshop showcase — pastel palette from the Goeun Ibnida logo */
   .gs-sec { background: linear-gradient(180deg, #faf8f4 0%, #fdf3f0 48%, #eef5fd 100%); border-top: 1px solid var(--line); }
@@ -1744,7 +1763,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
         <h2><span data-lang="ko">iamregent — 태국 K-라이프스타일 이커머스</span><span data-lang="en">iamregent — K-LIFESTYLE E-COMMERCE</span><span data-lang="th">iamregent — อีคอมเมิร์ซ K-Lifestyle ของไทย</span></h2>
         <p class="sec-sub"><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 온라인 쇼핑 플랫폼</span><span data-lang="en">Two-way online shopping platform built with Thai Gen Z &amp; Millennials</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งออนไลน์สองทางที่สร้างไปพร้อมกับคนไทยวัย 10–30 ปี</span></p>
       </div>
-      <span style="font-size:11px;font-weight:800;background:#1f56d6;color:#facc15;padding:6px 14px;border-radius:999px;">iamregent.com</span>
+      <span class="ig-pill">iamregent.com</span>
     </div>
 
     <div class="ig-split">
