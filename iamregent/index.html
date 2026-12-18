@@ -170,9 +170,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .search input:focus{outline:0;background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(16,24,40,.06)}
 .search button{
   position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:50%;
-  background:var(--ink);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  background:var(--yellow);color:#111827;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;
+  transition:background .15s ease;
 }
-.search button:hover{background:#000}
+.search button:hover{background:#EAB308}
 .search button svg{width:18px;height:18px}
 .search-clear{position:absolute;right:46px;border:0;background:none;color:var(--muted-2);font-size:15px;cursor:pointer;display:none;padding:4px}
 .search-clear.on{display:block}
@@ -403,10 +404,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .namebtn:hover .card-name{text-decoration:underline}
 .card:hover .thumb img{transform:scale(1.035)}
 .rank{
-  position:absolute;left:10px;top:10px;min-width:26px;height:26px;border-radius:8px;background:rgba(16,24,40,.9);
-  color:#fff;font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 6px;z-index:2;
+  position:absolute;left:10px;top:10px;min-width:26px;height:26px;border-radius:8px;background:var(--blue-soft);border:1px solid var(--blue-line);
+  color:var(--blue-dark);font-size:12.5px;font-weight:900;display:flex;align-items:center;justify-content:center;padding:0 6px;z-index:2;
 }
-.rank.top{background:var(--yellow);color:#3d2c00}
+.rank.top{background:var(--yellow);border-color:transparent;color:#3d2c00}
 .shiptag{
   position:absolute;left:10px;top:42px;display:inline-flex;align-items:center;gap:3px;
   font-size:9.5px;font-weight:900;padding:4px 7px;border-radius:7px;letter-spacing:.01em;z-index:2;white-space:nowrap;
@@ -414,8 +415,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 .shiptag.bkk{background:rgba(255,255,255,.96);color:#374151;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.06)}
 .shiptag.kr{background:rgba(255,255,255,.95);color:#374151;border:1px solid var(--line)}
-.shiptag.deal{background:var(--ink);color:#fff;top:10px;left:auto;right:10px}
-.shiptag.soon{background:rgba(16,24,40,.78);color:#fff;top:10px;left:auto;right:10px}
+.shiptag.deal{background:var(--blue);color:#fff;top:10px;left:auto;right:10px;box-shadow:0 4px 10px -5px rgba(59,109,252,.55)}
+.shiptag.soon{background:var(--yellow);color:#3d2c00;top:10px;left:auto;right:10px;box-shadow:0 4px 10px -5px rgba(240,178,0,.5)}
 .quick-add{
   position:absolute;right:10px;bottom:10px;width:38px;height:38px;border-radius:50%;
   border:1px solid var(--line);background:rgba(255,255,255,.96);color:var(--ink);
