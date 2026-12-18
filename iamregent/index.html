@@ -847,6 +847,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .rev-item-top{display:flex;align-items:baseline;gap:7px;font-size:11.5px;font-weight:800;color:var(--muted);min-width:0}
 .rev-item-top b{color:#EE4D2D;font-family:var(--font-price);font-weight:800;font-size:12px;flex:0 0 auto}
 .rev-item-top span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;min-width:0;color:#8A90A0;font-weight:700}
+.rev-del{margin-left:auto;border:0;background:none;color:#9AA1AE;font-size:11px;font-weight:800;cursor:pointer;padding:2px 0 2px 8px;flex:0 0 auto}
+.rev-del:hover{color:#EE4D2D}
 .rev-item p{margin:5px 0 0;font-size:12.5px;line-height:1.65;color:#374151;white-space:pre-wrap;word-break:break-word}
 .rev-stars{display:flex;gap:2px;margin:4px 0 2px}
 .rev-stars button{border:0;background:none;padding:0 3px;font-size:27px;line-height:1;color:#DDE1E8;cursor:pointer;font-family:var(--font-price)}
@@ -2001,7 +2003,7 @@ var STR = {
     'qna.none': '아직 등록된 문의가 없어요', 'qna.noneSub': '상품에 대해 궁금한 점을 남겨 주세요',
     'qna.ph': '사이즈·소재·배송 등 궁금한 점을 적어 주세요',
     'qna.hint': '접수된 문의는 이 브라우저에 저장되며, 빠른 확인이 필요하면 아래 이메일로도 보내 주세요.',
-    'qna.mail': 'info@regentinter.com으로 보내기', 'qna.pending': '답변 대기',
+    'qna.mail': 'info@regentinter.com으로 보내기', 'qna.pending': '답변 대기', 'rev.del': '삭제',
     'sel.name': '리젠트 인터내셔널 (Regent International) · 대표 유영균 (Young G. YOO)',
     'sel.reg': '사업자등록번호', 'sel.mail': '통신판매업신고', 'sel.kr': '한국 본사', 'sel.th': '방콩 오피스',
     'sel.email': '이메일', 'sel.web': '웹사이트', 'sel.retT': '교환·반품',
@@ -2236,7 +2238,7 @@ var STR = {
     'qna.none': 'No questions yet', 'qna.noneSub': 'Ask us anything about this item',
     'qna.ph': 'Ask about size, material or delivery',
     'qna.hint': 'Questions are saved in this browser. For a quick reply, send them to the email below as well.',
-    'qna.mail': 'Send to info@regentinter.com', 'qna.pending': 'Waiting for a reply',
+    'qna.mail': 'Send to info@regentinter.com', 'qna.pending': 'Waiting for a reply', 'rev.del': 'Delete',
     'sel.name': 'Regent International · CEO Young G. YOO',
     'sel.reg': 'Business reg. no.', 'sel.mail': 'E-commerce reg. no.', 'sel.kr': 'Korea HQ', 'sel.th': 'Bangkok office',
     'sel.email': 'Email', 'sel.web': 'Website', 'sel.retT': 'Exchange · returns',
@@ -2471,7 +2473,7 @@ var STR = {
     'qna.none': 'ยังไม่มีคำถาม', 'qna.noneSub': 'สอบถามเรื่องสินค้าได้เลย',
     'qna.ph': 'สอบถามเรื่องไซซ์ วัสดุ หรือการจัดส่ง',
     'qna.hint': 'คำถามจะถูกเก็บไว้ในเบราว์เซอร์นี้ หากต้องการคำตอบเร็ว ส่งมาที่อีเมลด้านล่างด้วย',
-    'qna.mail': 'ส่งไปที่ info@regentinter.com', 'qna.pending': 'รอตอบกลับ',
+    'qna.mail': 'ส่งไปที่ info@regentinter.com', 'qna.pending': 'รอตอบกลับ', 'rev.del': 'ลบ',
     'sel.name': 'Regent International · ผู้บริหาร Young G. YOO',
     'sel.reg': 'เลขทะเบียนธุรกิจ', 'sel.mail': 'เลขทะเบียนพาณิชย์อิเล็กทรอนิกส์', 'sel.kr': 'สำนักงานใหญ่เกาหลี', 'sel.th': 'สำนักงานกรุงเทพฯ',
     'sel.email': 'อีเมล', 'sel.web': 'เว็บไซต์', 'sel.retT': 'เปลี่ยน · คืนสินค้า',
@@ -3101,15 +3103,23 @@ function revStore() {
 function revList(id) {
   var p = byId(id), out = [];
   var mine = revStore()[id];
-  if (Array.isArray(mine)) out = out.concat(mine);
+  if (Array.isArray(mine)) out = out.concat(mine.map(function (x) { return { r: x.r, t: x.t, d: x.d, o: x.o, _id: x.id || x.d }; }));
   if (p && Array.isArray(p.reviews)) out = out.concat(p.reviews);
   return out;
 }
 function revSave(id, r, text) {
   var all = revStore(), list = Array.isArray(all[id]) ? all[id] : [];
-  list.unshift({ r: r, t: text, d: new Date().toISOString().slice(0, 10) });
+  list.unshift({ id: 'r' + Date.now(), r: r, t: text, d: new Date().toISOString().slice(0, 10) });
   all[id] = list;
   try { localStorage.setItem(REV_KEY, JSON.stringify(all)); } catch (e) {}
+}
+function revDelete(mid) {
+  var p = byId(detailId); if (!p || !mid) return;
+  var all = revStore(), list = Array.isArray(all[p.id]) ? all[p.id] : [];
+  all[p.id] = list.filter(function (x) { return String(x.id || x.d) !== String(mid); });
+  try { localStorage.setItem(REV_KEY, JSON.stringify(all)); } catch (e) {}
+  renderDetail();
+  setPdTab('review');
 }
 function revGoodPct(list) {
   if (!list || !list.length) return 0;
@@ -4007,7 +4017,8 @@ function renderPdReviewSection(p) {
   var list = revList(p.id), n = list.length;
   var body = n
     ? '<div class="rev-list">' + list.slice(0, 50).map(function (x) {
-        return '<div class="rev-item"><div class="rev-item-top"><b>★ ' + esc(x.r) + '</b><span>' + esc(revMeta(x)) + '</span></div><p>' + esc(x.t) + '</p></div>';
+        return '<div class="rev-item"><div class="rev-item-top"><b>★ ' + esc(x.r) + '</b><span>' + esc(revMeta(x)) + '</span>' +
+          (x._id ? '<button class="rev-del" type="button" onclick="revDelete(\'' + esc(x._id) + '\')">' + esc(t('rev.del')) + '</button>' : '') + '</div><p>' + esc(x.t) + '</p></div>';
       }).join('') + '</div>'
     : '<div class="pd-empty"><b>' + esc(t('rev.none')) + '</b>' + esc(t('rev.noneSub')) + '</div>';
   return '<section class="pdp-sec" id="pdReviewSection" aria-label="' + esc(t('tab.review')) + '">' +
