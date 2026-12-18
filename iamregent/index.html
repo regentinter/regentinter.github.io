@@ -840,6 +840,102 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .pd-wish.on{color:#E5484D}
 .pd-wish.on svg{fill:#E5484D;stroke:#E5484D}
 
+/* image magnifier · lens · floating zoom panel · lightbox */
+.pdp-media .pd-img{cursor:zoom-in}
+.pd-zoom-btn{
+  position:absolute;right:10px;top:10px;z-index:4;display:inline-flex;align-items:center;gap:5px;height:36px;padding:0 13px 0 10px;
+  border:1px solid rgba(16,24,40,.08);background:rgba(255,255,255,.94);color:var(--ink);
+  font-size:12px;font-weight:800;line-height:1;border-radius:999px;cursor:pointer;
+  box-shadow:0 6px 16px -12px rgba(16,24,40,.6);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);
+  transition:transform .12s ease,background .12s ease,border-color .12s ease;
+}
+.pd-zoom-btn:hover{background:#fff;border-color:var(--ink)}
+.pd-zoom-btn:active{transform:scale(.96)}
+.pd-zoom-btn svg{width:16px;height:16px;display:block;flex:0 0 auto}
+.pd-zoom-btn .tip{
+  position:absolute;right:0;top:calc(100% + 7px);white-space:nowrap;background:rgba(17,24,39,.9);color:#fff;
+  font-size:11px;font-weight:700;line-height:1.2;padding:6px 9px;border-radius:8px;letter-spacing:0;
+  opacity:0;transform:translateY(-3px);transition:opacity .15s ease,transform .15s ease;pointer-events:none;
+  box-shadow:0 8px 20px -12px rgba(0,0,0,.7);
+}
+.pd-zoom-btn:hover .tip{opacity:1;transform:none}
+.pd-lens{
+  position:absolute;left:0;top:0;width:140px;height:140px;z-index:2;pointer-events:none;
+  border:2px solid rgba(255,255,255,.96);border-radius:10px;background:rgba(255,255,255,.22);
+  box-shadow:0 0 0 1px rgba(16,24,40,.3),0 10px 24px -8px rgba(16,24,40,.55),inset 0 0 0 999px rgba(255,255,255,.05);
+  opacity:0;visibility:hidden;transition:opacity .12s ease;will-change:transform;
+}
+.pd-lens.on{opacity:1;visibility:visible}
+.pd-zoomp{
+  position:absolute;z-index:6;left:calc(100% + 14px);top:0;width:clamp(320px,38vw,460px);aspect-ratio:1/1;
+  border:1px solid rgba(16,24,40,.1);border-radius:16px;background:#fff no-repeat;
+  box-shadow:0 26px 64px -26px rgba(16,24,40,.5),0 2px 10px rgba(16,24,40,.08);
+  opacity:0;visibility:hidden;pointer-events:none;transition:opacity .12s ease;overflow:hidden;
+}
+.pd-zoomp.on{opacity:1;visibility:visible}
+.pd-zoomp-tag{
+  position:absolute;left:10px;bottom:10px;background:rgba(17,24,39,.82);color:#fff;
+  font-size:11px;font-weight:800;line-height:1.2;padding:5px 9px;border-radius:999px;letter-spacing:.02em;
+}
+.pdp-media{position:relative;z-index:2}
+@media (max-width:899px){
+  .pd-zoom-btn{top:8px;right:8px;height:34px;padding:0 11px 0 9px;font-size:11.5px}
+  .pd-zoom-btn .tip{display:none}
+}
+@media (hover:none),(pointer:coarse){
+  .pd-zoom-btn .tip{display:none}
+  .pdp-media .pd-img{cursor:default}
+}
+.pd-lb{
+  position:fixed;inset:0;z-index:90;display:none;background:rgba(9,11,15,.94);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px);touch-action:none;overscroll-behavior:contain;
+  user-select:none;-webkit-user-select:none;-webkit-tap-highlight-color:transparent;
+}
+.pd-lb.open{display:block}
+.pd-lb-stage{position:absolute;inset:0;display:flex;align-items:center;justify-content:center;overflow:hidden;touch-action:none;cursor:zoom-in}
+.pd-lb-stage.zoomed{cursor:grab}
+.pd-lb-stage.dragging{cursor:grabbing}
+.pd-lb-img{
+  max-width:min(92vw,1100px);max-height:76vh;width:auto;height:auto;display:block;border-radius:8px;
+  box-shadow:0 34px 90px -34px rgba(0,0,0,.9);transform-origin:center center;transition:transform .16s ease;
+  pointer-events:none;user-select:none;-webkit-user-select:none;-webkit-user-drag:none;will-change:transform;
+}
+.pd-lb-top{
+  position:absolute;left:0;right:0;top:0;z-index:3;display:flex;align-items:center;gap:10px;
+  padding:14px 16px;padding-top:calc(14px + env(safe-area-inset-top));color:#fff;pointer-events:none;
+}
+.pd-lb-title{flex:1 1 auto;min-width:0;font-size:13px;font-weight:800;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;text-shadow:0 1px 4px rgba(0,0,0,.65)}
+.pd-lb-close{
+  pointer-events:auto;flex:0 0 auto;width:44px;height:44px;border-radius:50%;border:1px solid rgba(255,255,255,.24);
+  background:rgba(255,255,255,.13);color:#fff;font-size:17px;line-height:1;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;
+}
+.pd-lb-close:hover{background:rgba(255,255,255,.24)}
+.pd-lb-hint{
+  position:absolute;left:50%;bottom:calc(84px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:2;
+  width:max-content;max-width:92vw;text-align:center;color:rgba(255,255,255,.74);font-size:11.5px;font-weight:700;
+  line-height:1.45;letter-spacing:.01em;text-shadow:0 1px 4px rgba(0,0,0,.7);pointer-events:none;
+}
+.pd-lb-ht{display:none}
+@media (hover:none),(pointer:coarse){
+  .pd-lb-hd{display:none}
+  .pd-lb-ht{display:inline}
+}
+.pd-lb-ctrl{
+  position:absolute;left:50%;bottom:calc(20px + env(safe-area-inset-bottom));transform:translateX(-50%);z-index:3;
+  display:flex;align-items:center;gap:6px;padding:6px;border-radius:999px;
+  background:rgba(255,255,255,.13);border:1px solid rgba(255,255,255,.22);
+  -webkit-backdrop-filter:blur(12px);backdrop-filter:blur(12px);box-shadow:0 12px 30px -16px rgba(0,0,0,.8);
+}
+.pd-lb-ctrl button{
+  min-width:44px;height:44px;padding:0 12px;border-radius:999px;border:0;background:rgba(255,255,255,.12);color:#fff;
+  font-size:19px;font-weight:800;line-height:1;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;
+}
+.pd-lb-ctrl button:hover:not(:disabled){background:rgba(255,255,255,.26)}
+.pd-lb-ctrl button:disabled{opacity:.35;cursor:default}
+.pd-lb-ctrl .pd-lb-reset{font-size:12.5px;font-weight:900;letter-spacing:.02em;padding:0 14px;margin-left:4px;box-shadow:-7px 0 0 -6px rgba(255,255,255,.28)}
+.pd-lb-val{min-width:56px;text-align:center;color:#fff;font-size:13px;font-weight:900;font-variant-numeric:tabular-nums}
+
 /* option · quantity · shipping · buy */
 .pdp-optbox{margin-top:18px;padding-top:16px;border-top:1px solid var(--line)}
 .pdp-lbl{display:flex;align-items:baseline;gap:4px;font-size:12px;font-weight:900;color:#374151;margin:0 0 7px}
@@ -1453,6 +1549,22 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   <div class="sheet" id="pdSheet" role="dialog" aria-modal="true"></div>
 </div>
 
+<!-- product image zoom lightbox (click main image or magnifier badge) -->
+<div class="pd-lb" id="pdLb" role="dialog" aria-modal="true" aria-label="상품 이미지 확대">
+  <div class="pd-lb-stage" id="pdLbStage"><img class="pd-lb-img" id="pdLbImg" alt="" draggable="false"></div>
+  <div class="pd-lb-top">
+    <div class="pd-lb-title" id="pdLbTitle"></div>
+    <button class="pd-lb-close" id="pdLbClose" type="button" aria-label="닫기">✕</button>
+  </div>
+  <div class="pd-lb-hint" id="pdLbHint"><span class="pd-lb-hd" id="pdLbHd">마우스 휠·더블클릭으로 확대 · 드래그로 세부 부분 보기</span><span class="pd-lb-ht" id="pdLbHt">두 손가락으로 벌리거나 두 번 탭해 확대 · 드래그로 이동</span></div>
+  <div class="pd-lb-ctrl" role="group" aria-label="Zoom controls">
+    <button id="pdLbOut" type="button" aria-label="축소">−</button>
+    <span class="pd-lb-val" id="pdLbVal">1×</span>
+    <button id="pdLbIn" type="button" aria-label="확대">+</button>
+    <button class="pd-lb-reset" id="pdLbReset" type="button" aria-label="원래 크기로">1×</button>
+  </div>
+</div>
+
 <div class="ov" id="shareOv" onclick="if(event.target===this)closeOv('shareOv')">
   <div class="sheet" id="shareSheet" role="dialog" aria-modal="true"></div>
 </div>
@@ -1745,6 +1857,10 @@ var STR = {
 
     'share.btn': '공유', 'share.shareT': '이 상품 공유하기', 'share.bar': '공유하기',
     'share.gift': '선물하기', 'share.detail': '상품상세',
+    'zoom.btn': '확대', 'zoom.aria': '상품 이미지 크게 보기', 'zoom.hint': '마우스를 올리면 돋보기로 확대 · 클릭하면 크게 보기',
+    'zoom.tag': '2.4× 돋보기', 'zoom.lbTitle': '상품 이미지 확대', 'zoom.close': '닫기',
+    'zoom.in': '확대', 'zoom.out': '축소', 'zoom.reset': '원래 크기로',
+    'zoom.hd': '마우스 휠·더블클릭으로 확대 · 드래그로 세부 부분 보기', 'zoom.ht': '두 손가락으로 벌리거나 두 번 탭해 확대 · 드래그로 이동',
     'wish.btn': '찜하기', 'wish.added': '찜한 상품에 담았습니다', 'wish.removed': '찜을 해제했습니다',
     'gift.coTitle': '🎁 선물 주문서', 'gift.title': '선물 주문', 'gift.lead': '받는 분께 바로 보내드립니다. 받는 분 정보와 선물 메시지를 적어 주세요.',
     'gift.to': '받는 분 (이름·연락처)', 'gift.toPh': '예: Somchai 081-234-5678',
@@ -1957,6 +2073,10 @@ var STR = {
 
     'share.btn': 'Share', 'share.shareT': 'Share this product', 'share.bar': 'Share',
     'share.gift': 'Send as Gift', 'share.detail': 'Details',
+    'zoom.btn': 'Zoom', 'zoom.aria': 'View product image larger', 'zoom.hint': 'Hover to magnify · click for a large view',
+    'zoom.tag': '2.4× magnifier', 'zoom.lbTitle': 'Product image zoom', 'zoom.close': 'Close',
+    'zoom.in': 'Zoom in', 'zoom.out': 'Zoom out', 'zoom.reset': 'Reset zoom',
+    'zoom.hd': 'Scroll or double-click to zoom · drag to move around', 'zoom.ht': 'Pinch or double-tap to zoom · drag to move',
     'wish.btn': 'Save', 'wish.added': 'Saved to your wishlist', 'wish.removed': 'Removed from wishlist',
     'gift.coTitle': '🎁 Gift order', 'gift.title': 'Gift order', 'gift.lead': 'We send it straight to the recipient. Add their details and a gift message.',
     'gift.to': 'Recipient (name · contact)', 'gift.toPh': 'e.g. Somchai 081-234-5678',
@@ -2169,6 +2289,10 @@ var STR = {
 
     'share.btn': 'แชร์', 'share.shareT': 'แชร์สินค้านี้', 'share.bar': 'แชร์',
     'share.gift': 'ส่งเป็นของขวัญ', 'share.detail': 'รายละเอียด',
+    'zoom.btn': 'ขยาย', 'zoom.aria': 'ดูภาพสินค้าขนาดใหญ่', 'zoom.hint': 'วางเมาส์เพื่อขยาย · คลิกเพื่อดูภาพใหญ่',
+    'zoom.tag': 'แว่นขยาย 2.4×', 'zoom.lbTitle': 'ขยายภาพสินค้า', 'zoom.close': 'ปิด',
+    'zoom.in': 'ขยาย', 'zoom.out': 'ย่อ', 'zoom.reset': 'รีเซ็ตขนาด',
+    'zoom.hd': 'เลื่อนล้อหรือคลิกสองครั้งเพื่อซูม · ลากเพื่อดูรายละเอียด', 'zoom.ht': 'ใช้สองนิ้วหรือแตะสองครั้งเพื่อซูม · ลากเพื่อเลื่อน',
     'wish.btn': 'ถูกใจ', 'wish.added': 'เพิ่มในรายการที่ถูกใจแล้ว', 'wish.removed': 'เอาออกจากรายการที่ถูกใจแล้ว',
     'gift.coTitle': '🎁 ใบสั่งซื้อเป็นของขวัญ', 'gift.title': 'สั่งซื้อเป็นของขวัญ', 'gift.lead': 'ส่งตรงถึงผู้รับ กรอกข้อมูลผู้รับและข้อความของขวัญ',
     'gift.to': 'ผู้รับ (ชื่อ · เบอร์ติดต่อ)', 'gift.toPh': 'เช่น สมชาย 081-234-5678',
@@ -3099,6 +3223,9 @@ function renderDetail() {
       '<div class="pdp-hero">' +
         '<div class="pdp-media"><div class="pd-img-wrap">' +
           '<img class="pd-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" width="900" height="900">' +
+          '<div class="pd-lens" aria-hidden="true"></div>' +
+          '<div class="pd-zoomp" aria-hidden="true"><span class="pd-zoomp-tag">' + esc(t('zoom.tag')) + '</span></div>' +
+          '<button class="pd-zoom-btn" type="button" onclick="openPdLb(event)" aria-label="' + esc(t('zoom.aria')) + '" title="' + esc(t('zoom.hint')) + '">' + ZOOM_SVG + '<span>' + esc(t('zoom.btn')) + '</span><span class="tip" aria-hidden="true">' + esc(t('zoom.hint')) + '</span></button>' +
           '<button class="pd-detail-btn" type="button" onclick="pdTab(\'detail\',event)">' + esc(t('share.detail')) + '<span class="arr" aria-hidden="true">›</span></button>' +
           '<button class="pd-wish' + (wishHas(p.id) ? ' on' : '') + '" type="button" data-id="' + esc(p.id) + '" aria-label="' + esc(t('wish.btn')) + '" title="' + esc(t('wish.btn')) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '</button>' +
         '</div></div>' +
@@ -3136,6 +3263,7 @@ function renderDetail() {
   el('pdSheet').innerHTML = html;
   if (ov && keep) ov.scrollTop = keep;
   syncPdTab();
+  wirePdZoom();
 }
 
 /* option · quantity · delivery summary · buy buttons (hero + sticky panel share one state) */
@@ -3252,10 +3380,244 @@ function wirePdpScroll() {
     if (pdpTicking || !detailId) return;
     pdpTicking = true;
     var raf = window.requestAnimationFrame || function (f) { return setTimeout(f, 16); };
-    raf(function () { pdpTicking = false; syncPdTab(); });
+    raf(function () { pdpTicking = false; syncPdTab(); if (typeof pdZoomHide === 'function') pdZoomHide(); });
   }, { passive: true });
 }
 function scrollPdDetail(ev) { pdTab('detail', ev); }
+
+/* ---------- product image zoom (PC hover magnifier · click/tap lightbox) ---------- */
+var ZOOM_FACTOR = 2.4, ZOOM_STEP = 0.5, ZOOM_MAX = 5;
+var lb = { open: false, wired: false, scale: 1, tx: 0, ty: 0, ptrs: {}, drag: null, pinch: null, lastTap: 0, lastTapX: 0, lastTapY: 0, touchDblAt: 0, prevOv: '' };
+var ZOOM_SVG = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><line x1="20.5" y1="20.5" x2="16.4" y2="16.4"></line><line x1="11" y1="8" x2="11" y2="14"></line><line x1="8" y1="11" x2="14" y2="11"></line></svg>';
+function pdCanHoverZoom() {
+  try { return !!(window.matchMedia && window.matchMedia('(hover: hover) and (pointer: fine) and (min-width: 900px)').matches); }
+  catch (e) { return false; }
+}
+function pdZoomHide() {
+  var w = document.querySelector('#pdSheet .pd-img-wrap'); if (!w) return;
+  var l = w.querySelector('.pd-lens'), p = w.querySelector('.pd-zoomp');
+  if (l) l.classList.remove('on');
+  if (p) p.classList.remove('on');
+}
+function wirePdZoom() {
+  var wrap = document.querySelector('#pdSheet .pd-img-wrap');
+  if (!wrap) return;
+  var img = wrap.querySelector('.pd-img');
+  var lens = wrap.querySelector('.pd-lens');
+  var panel = wrap.querySelector('.pd-zoomp');
+  if (!img || !lens || !panel) return;
+  var p = byId(detailId);
+  if (p) panel.style.backgroundImage = 'url("' + String(p.img).replace(/"/g, '%22') + '")';
+  var hide = function () { lens.classList.remove('on'); panel.classList.remove('on'); };
+  var overBtn = function (e) {
+    var tg = e && e.target;
+    return !!(tg && tg.closest && tg.closest('.pd-detail-btn,.pd-wish,.pd-zoom-btn'));
+  };
+  var move = function (e) {
+    if (!pdCanHoverZoom()) { hide(); return; }
+    if (overBtn(e)) { hide(); return; }
+    var br = img.getBoundingClientRect();
+    var bw = img.clientWidth || br.width, bh = img.clientHeight || br.height;
+    if (!bw || !bh) return;
+    var ox = br.left + (img.clientLeft || 0), oy = br.top + (img.clientTop || 0);
+    var x = e.clientX - ox, y = e.clientY - oy;
+    if (x < 0 || y < 0 || x > bw || y > bh) { hide(); return; }
+    var pr = panel.getBoundingClientRect();
+    var pw = pr.width, ph = pr.height;
+    if (!pw || !ph) return;
+    var z = ZOOM_FACTOR;
+    var lensW = pw / z, lensH = ph / z;
+    var lx = Math.max(0, Math.min(bw - lensW, x - lensW / 2));
+    var ly = Math.max(0, Math.min(bh - lensH, y - lensH / 2));
+    var gx = img.clientLeft || 0, gy = img.clientTop || 0;
+    lens.style.width = lensW.toFixed(1) + 'px';
+    lens.style.height = lensH.toFixed(1) + 'px';
+    lens.style.transform = 'translate3d(' + (gx + lx).toFixed(1) + 'px,' + (gy + ly).toFixed(1) + 'px,0)';
+    var bgX = Math.max(0, Math.min(bw * z - pw, lx * z));
+    var bgY = Math.max(0, Math.min(bh * z - ph, ly * z));
+    panel.style.backgroundSize = (bw * z).toFixed(1) + 'px ' + (bh * z).toFixed(1) + 'px';
+    panel.style.backgroundPosition = (-bgX).toFixed(1) + 'px ' + (-bgY).toFixed(1) + 'px';
+    lens.classList.add('on');
+    panel.classList.add('on');
+  };
+  wrap.addEventListener('mousemove', move);
+  wrap.addEventListener('mouseover', function (e) { if (overBtn(e)) hide(); });
+  wrap.addEventListener('mouseleave', hide);
+  img.addEventListener('click', function (ev) { openPdLb(ev); });
+}
+
+/* lightbox */
+function openPdLb(ev) {
+  if (ev) { if (ev.stopPropagation) ev.stopPropagation(); if (ev.preventDefault) ev.preventDefault(); }
+  var p = byId(detailId); if (!p) return;
+  var img = el('pdLbImg'), box = el('pdLb');
+  if (!img || !box) return;
+  pdZoomHide();
+  lbWire();
+  lb.open = true;
+  lb.scale = 1; lb.tx = 0; lb.ty = 0; lb.ptrs = {}; lb.drag = null; lb.pinch = null; lb.lastTap = 0;
+  img.src = p.img;
+  img.alt = pick(p.name);
+  var tt = el('pdLbTitle'); if (tt) tt.textContent = pick(p.name);
+  box.setAttribute('aria-label', t('zoom.lbTitle'));
+  var cl = el('pdLbClose'); if (cl) cl.setAttribute('aria-label', t('zoom.close'));
+  var zin = el('pdLbIn'); if (zin) zin.setAttribute('aria-label', t('zoom.in'));
+  var zout = el('pdLbOut'); if (zout) zout.setAttribute('aria-label', t('zoom.out'));
+  var rst = el('pdLbReset'); if (rst) rst.setAttribute('aria-label', t('zoom.reset'));
+  var hd = el('pdLbHd'); if (hd) hd.textContent = t('zoom.hd');
+  var ht = el('pdLbHt'); if (ht) ht.textContent = t('zoom.ht');
+  var pdov = el('pdOv');
+  if (pdov) { lb.prevOv = pdov.style.overflow; pdov.style.overflow = 'hidden'; }
+  openOv('pdLb');
+  lbRender(false);
+  if (img.complete && img.naturalWidth) { lbClamp(); lbRender(false); }
+  else img.onload = function () { if (lb.open) { lbClamp(); lbRender(false); } };
+}
+function lbWire() {
+  if (lb.wired) return;
+  var stage = el('pdLbStage'); if (!stage) return;
+  lb.wired = true;
+  stage.addEventListener('pointerdown', lbDown);
+  stage.addEventListener('pointermove', lbMove);
+  stage.addEventListener('pointerup', lbUp);
+  stage.addEventListener('pointercancel', lbUp);
+  stage.addEventListener('dblclick', lbDbl);
+  stage.addEventListener('wheel', lbWheel, { passive: false });
+  var cl = el('pdLbClose'); if (cl) cl.addEventListener('click', function () { closeOv('pdLb'); });
+  var zin = el('pdLbIn'); if (zin) zin.addEventListener('click', function () { pdLbStep(ZOOM_STEP); });
+  var zout = el('pdLbOut'); if (zout) zout.addEventListener('click', function () { pdLbStep(-ZOOM_STEP); });
+  var rst = el('pdLbReset'); if (rst) rst.addEventListener('click', function () { pdLbReset(); });
+  document.addEventListener('keydown', function (e) {
+    if (!lb.open) return;
+    if (e.key === '+' || e.key === '=') { e.preventDefault(); pdLbStep(ZOOM_STEP); }
+    else if (e.key === '-' || e.key === '_') { e.preventDefault(); pdLbStep(-ZOOM_STEP); }
+    else if (e.key === '0') { e.preventDefault(); pdLbReset(); }
+    else if (e.key === 'ArrowLeft') { lbPan(60, 0); }
+    else if (e.key === 'ArrowRight') { lbPan(-60, 0); }
+    else if (e.key === 'ArrowUp') { lbPan(0, 60); }
+    else if (e.key === 'ArrowDown') { lbPan(0, -60); }
+  });
+}
+function lbDown(e) {
+  if (!lb.open) return;
+  if (e.pointerType === 'mouse' && e.button !== 0) return;
+  var stage = el('pdLbStage');
+  try { if (stage && stage.setPointerCapture) stage.setPointerCapture(e.pointerId); } catch (err) {}
+  lb.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+  var ids = Object.keys(lb.ptrs);
+  if (ids.length === 1) {
+    lb.drag = { id: e.pointerId, sx: e.clientX, sy: e.clientY, tx: lb.tx, ty: lb.ty, moved: false };
+    if (stage) stage.classList.add('dragging');
+  } else if (ids.length === 2) {
+    var a = lb.ptrs[ids[0]], b = lb.ptrs[ids[1]];
+    lb.pinch = { d: Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2)), s: lb.scale };
+    lb.drag = null;
+  }
+}
+function lbMove(e) {
+  if (!lb.open || !lb.ptrs[e.pointerId]) return;
+  lb.ptrs[e.pointerId] = { x: e.clientX, y: e.clientY };
+  var ids = Object.keys(lb.ptrs);
+  if (lb.pinch && ids.length >= 2) {
+    var a = lb.ptrs[ids[0]], b = lb.ptrs[ids[1]];
+    var d = Math.sqrt(Math.pow(a.x - b.x, 2) + Math.pow(a.y - b.y, 2));
+    if (lb.pinch.d > 0 && d > 0) lbZoomTo(lb.pinch.s * (d / lb.pinch.d), (a.x + b.x) / 2, (a.y + b.y) / 2, false);
+    return;
+  }
+  if (lb.drag && lb.drag.id === e.pointerId) {
+    var dx = e.clientX - lb.drag.sx, dy = e.clientY - lb.drag.sy;
+    if (Math.abs(dx) + Math.abs(dy) > 4) lb.drag.moved = true;
+    if (lb.scale > 1.001) {
+      lb.tx = lb.drag.tx + dx;
+      lb.ty = lb.drag.ty + dy;
+      lbClamp();
+      lbRender(false);
+    }
+  }
+}
+function lbUp(e) {
+  if (!lb.open || !lb.ptrs[e.pointerId]) return;
+  var d = lb.drag;
+  delete lb.ptrs[e.pointerId];
+  var ids = Object.keys(lb.ptrs);
+  if (ids.length < 2) lb.pinch = null;
+  if (lb.drag && lb.drag.id === e.pointerId) lb.drag = null;
+  var stage = el('pdLbStage');
+  if (stage) {
+    stage.classList.remove('dragging');
+    try { if (stage.releasePointerCapture) stage.releasePointerCapture(e.pointerId); } catch (err) {}
+  }
+  if (e.type === 'pointerup' && e.pointerType !== 'mouse' && d && !d.moved) {
+    var now = Date.now();
+    if (now - lb.lastTap < 330 && Math.abs(e.clientX - lb.lastTapX) < 44 && Math.abs(e.clientY - lb.lastTapY) < 44) {
+      lb.lastTap = 0;
+      lb.touchDblAt = now;
+      if (lb.scale > 1.01) lbZoomTo(1, e.clientX, e.clientY, true);
+      else lbZoomTo(2.5, e.clientX, e.clientY, true);
+    } else {
+      lb.lastTap = now; lb.lastTapX = e.clientX; lb.lastTapY = e.clientY;
+    }
+  }
+}
+function lbDbl(e) {
+  if (!lb.open) return;
+  /* touch double-tap is already handled in lbUp — ignore the browser's synthetic dblclick that follows it */
+  if (Date.now() - lb.touchDblAt < 500) return;
+  if (e && e.sourceCapabilities && e.sourceCapabilities.firesTouchEvents) return;
+  if (lb.scale > 1.01) lbZoomTo(1, e.clientX, e.clientY, true);
+  else lbZoomTo(2.5, e.clientX, e.clientY, true);
+}
+function lbWheel(e) {
+  if (!lb.open) return;
+  e.preventDefault();
+  var f = e.deltaY < 0 ? 1.16 : 1 / 1.16;
+  lbZoomTo(lb.scale * f, e.clientX, e.clientY, false);
+}
+function lbZoomTo(ns, cx, cy, animate) {
+  ns = Math.max(1, Math.min(ZOOM_MAX, ns));
+  var stage = el('pdLbStage'); if (!stage) return;
+  var r = stage.getBoundingClientRect();
+  if (typeof cx !== 'number') cx = r.left + r.width / 2;
+  if (typeof cy !== 'number') cy = r.top + r.height / 2;
+  var scx = r.left + r.width / 2, scy = r.top + r.height / 2;
+  var ratio = ns / lb.scale;
+  lb.tx = (cx - scx) - ratio * ((cx - scx) - lb.tx);
+  lb.ty = (cy - scy) - ratio * ((cy - scy) - lb.ty);
+  lb.scale = ns;
+  if (lb.scale <= 1.001) { lb.scale = 1; lb.tx = 0; lb.ty = 0; }
+  lbClamp();
+  lbRender(animate === true);
+}
+function lbClamp() {
+  var stage = el('pdLbStage'), img = el('pdLbImg');
+  if (!stage || !img) return;
+  var sw = stage.clientWidth, sh = stage.clientHeight;
+  var bw = img.offsetWidth || 0, bh = img.offsetHeight || 0;
+  var mx = Math.max(0, (bw * lb.scale - sw) / 2);
+  var my = Math.max(0, (bh * lb.scale - sh) / 2);
+  lb.tx = Math.max(-mx, Math.min(mx, lb.tx));
+  lb.ty = Math.max(-my, Math.min(my, lb.ty));
+}
+function lbRender(animate) {
+  var img = el('pdLbImg'); if (!img) return;
+  img.style.transition = animate ? '' : 'none';
+  img.style.transform = 'translate3d(' + lb.tx.toFixed(1) + 'px,' + lb.ty.toFixed(1) + 'px,0) scale(' + lb.scale.toFixed(3) + ')';
+  var v = el('pdLbVal'); if (v) v.textContent = (Math.round(lb.scale * 100) / 100) + '×';
+  var out = el('pdLbOut'); if (out) out.disabled = lb.scale <= 1.001;
+  var rst = el('pdLbReset'); if (rst) rst.disabled = (lb.scale <= 1.001 && Math.abs(lb.tx) < 0.5 && Math.abs(lb.ty) < 0.5);
+  var st = el('pdLbStage'); if (st) st.classList.toggle('zoomed', lb.scale > 1.001);
+}
+function pdLbStep(d) { if (!lb.open) return; lbZoomTo(lb.scale + d, null, null, true); }
+function pdLbReset() { if (!lb.open) return; lbZoomTo(1, null, null, true); }
+function lbPan(dx, dy) { if (!lb.open || lb.scale <= 1.001) return; lb.tx += dx; lb.ty += dy; lbClamp(); lbRender(true); }
+function lbOnClose() {
+  lb.open = false; lb.ptrs = {}; lb.drag = null; lb.pinch = null; lb.lastTap = 0;
+  var stage = el('pdLbStage');
+  if (stage) { stage.classList.remove('dragging'); }
+  var img = el('pdLbImg'); if (img) img.style.transform = '';
+  var pdov = el('pdOv'); if (pdov) pdov.style.overflow = lb.prevOv || '';
+  var v = el('pdLbVal'); if (v) v.textContent = '1×';
+}
 
 /* info table (seller fixed) · detail section · delivery & payment */
 function pdText(v) { if (!v) return ''; return typeof v === 'string' ? v : pick(v); }
@@ -3908,6 +4270,7 @@ function closeOv(id) {
   openStack = openStack.filter(function (x) { return x !== id; });
   if (!openStack.length) document.body.classList.remove('lock');
   if (id === 'pdOv') syncProductUrl(null);
+  if (id === 'pdLb') lbOnClose();
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openStack.length) closeOv(openStack[openStack.length - 1]); });
 var toastTimer = null;
