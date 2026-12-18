@@ -75,6 +75,7 @@
 <title>iamregent 아이엠리젠트 — 태국 K-라이프스타일 쇼핑몰 | K-Beauty · K-Fashion · K-POP · K-Food</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@400;500;600;700&display=swap">
 <style>
 :root{
@@ -1239,6 +1240,26 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){ .util-route{display:none} }
+
+/* ---------- KR · Korean mall standard (Pretendard) ---------- */
+html[lang="ko"] body,
+html[lang="ko"] button,
+html[lang="ko"] input,
+html[lang="ko"] select,
+html[lang="ko"] textarea{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Roboto,sans-serif}
+html[lang="ko"] body{font-size:14.5px;letter-spacing:-.01em}
+html[lang="ko"] .card-name{font-size:14px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
+html[lang="ko"] .pd-name{font-weight:600;letter-spacing:-.02em}
+html[lang="ko"] .sec-t,html[lang="ko"] .pdp-sec-h{font-weight:700}
+html[lang="ko"] .card-brand{font-weight:600}
+
+/* ---------- TH · Shopee TH style ---------- */
+html[lang="th"] body{font-family:'Noto Sans Thai','Sarabun',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5}
+html[lang="th"] .card-name{font-size:14px;font-weight:500;line-height:1.5}
+html[lang="th"] .pd-name,html[lang="th"] .sec-t,html[lang="th"] .pdp-sec-h{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;line-height:1.45}
+html[lang="th"] .pd-sub,html[lang="th"] .pd-desc,html[lang="th"] .card-brand{font-weight:400;line-height:1.55}
+html[lang="th"] .pd-price .p-now{font-weight:700}
+html[lang="th"] .price-stack .p-now{font-weight:700}
 .empty-note .pd-rev-btn{flex:0 0 auto;padding:11px 18px;margin:0 auto}
 
 /* ---------- EN mode · Amazon-style typography (fonts / weights / price) ---------- */
