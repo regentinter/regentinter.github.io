@@ -668,6 +668,13 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   background:var(--blue);color:#fff;font-size:12px;font-weight:900;padding:10px 15px;font-family:inherit;
 }
 .ft-app:hover{background:var(--blue-dark)}
+.ft-zone{
+  display:inline-flex;align-items:center;justify-content:center;gap:6px;
+  border:1.6px solid var(--yellow);border-radius:12px;background:rgba(253,193,33,.10);
+  color:var(--yellow);font-weight:800;font-size:13px;font-family:inherit;line-height:1.2;padding:10px 16px;
+  cursor:pointer;transition:background .18s,color .18s,transform .18s;
+}
+.ft-zone:hover{background:var(--yellow);color:#101828;transform:translateY(-1px)}
 .ft-legal{padding:18px 0 26px;font-size:10.5px;color:#7d8597;line-height:1.8}
 .ft-legal-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
 .ft-legal-links button{
@@ -1374,7 +1381,6 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
       </button>
       <button class="util-a util-hide" type="button" onclick="openOv('orderOv')" data-i18n="util.order">주문조회</button>
       <button class="util-a util-hide" type="button" onclick="startInstall()" data-i18n="install.short">앱 설치</button>
-      <button class="util-a util-hide" type="button" onclick="openOv('brandOv')" data-i18n="util.brand">브랜드 입점</button>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="th" onclick="setLang('th',true)">TH</button>
         <button type="button" data-lang="en" onclick="setLang('en',true)">EN</button>
@@ -1714,6 +1720,7 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
             @iamregent.th
           </a>
           <button class="ft-app" type="button" onclick="startInstall()" data-i18n="f.app">📲 모바일 앱 설치 (PWA)</button>
+          <button class="ft-zone" type="button" onclick="openOv('brandOv')" data-i18n="foot.brandZone">브랜드 입점 문의</button>
         </div>
       </div>
     </div>
@@ -2158,7 +2165,7 @@ var STR = {
     'brand.subject': '[iamregent] 브랜드 입점 문의',
     'brand.body': '안녕하세요, iamregent 입점을 문의드립니다.\n\n브랜드명 / 회사명:\n담당자 성함:\n연락처 (이메일·LINE·전화):\n취급 품목:\n희망 입점 시기:\n기타 문의:\n',
 
-    'foot.brand': '🏢 브랜드 입점 문의', 'foot.home': 'regentinter.com',
+    'foot.brand': '🏢 브랜드 입점 문의', 'foot.brandZone': '브랜드 입점 문의', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': '개인정보 처리 안내',
     'foot.notice': '주문·요청 시 이름, 연락처(휴대폰·LINE·이메일), 배송 주소, 주문 내역을 받습니다. 이 정보는 주문 처리·배송·고객 응대 목적으로만 사용하고 제3자에게 판매하지 않습니다. 목적을 달성하면 지체 없이 파기하며, 관련 법령이 정한 기간 동안 보관하는 경우에는 분리 보관합니다. 고객은 언제든 자신의 정보 열람·정정·삭제를 요청할 수 있습니다.',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
@@ -2415,7 +2422,7 @@ var STR = {
     'brand.subject': '[iamregent] Brand partnership enquiry',
     'brand.body': 'Hello, I would like to ask about selling on iamregent.\n\nBrand / company:\nContact name:\nContact (email, LINE, phone):\nProducts:\nPreferred timing:\nNotes:\n',
 
-    'foot.brand': '🏢 Brand partnership', 'foot.home': 'regentinter.com',
+    'foot.brand': '🏢 Brand partnership', 'foot.brandZone': 'Brand Partnership', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': 'How we use your details',
     'foot.notice': 'When you order or send a request we receive your name, contact details (mobile, LINE, email), delivery address and order history. We use them only to process orders, deliver, and support you, and we never sell them. They are deleted once the purpose is met, and kept separately where the law requires a retention period. You may ask to see, correct or delete your details at any time.',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
@@ -2672,7 +2679,7 @@ var STR = {
     'brand.subject': '[iamregent] สอบถามการเข้าเปิดร้าน',
     'brand.body': 'สวัสดีครับ/ค่ะ ต้องการสอบถามการขายสินค้าบน iamregent\n\nชื่อแบรนด์ / บริษัท:\nชื่อผู้ติดต่อ:\nช่องทางติดต่อ (อีเมล LINE โทร):\nสินค้าที่สนใจ:\nช่วงเวลาที่ต้องการ:\nรายละเอียดเพิ่มเติม:\n',
 
-    'foot.brand': '🏢 แบรนด์เข้าเปิดร้าน', 'foot.home': 'regentinter.com',
+    'foot.brand': '🏢 แบรนด์เข้าเปิดร้าน', 'foot.brandZone': 'ติดต่อนำสินค้าเข้าขาย', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': 'การเก็บและใช้ข้อมูลของคุณ',
     'foot.notice': 'เมื่อสั่งสินค้าหรือส่งคำขอ เราจะได้รับชื่อ ช่องทางติดต่อ (มือถือ LINE อีเมล) ที่อยู่จัดส่ง และประวัติการสั่งซื้อ เราใช้เพื่อดำเนินการสั่งซื้อ จัดส่ง และดูแลลูกค้าเท่านั้น ไม่ขายให้บุคคลที่สาม เมื่อหมดความจำเป็นจะลบทันที และหากกฎหมายกำหนดให้เก็บจะแยกเก็บต่างหาก คุณขอตรวจแก้ไขหรือลบข้อมูลได้ตลอดเวลา',
     'foot.copy': '© 2026 iamregent · Regent International Thailand',
