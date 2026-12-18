@@ -91,7 +91,7 @@
   --r:16px; --r-s:12px;
   --max:1200px;
   /* 태국 바트(฿) 가격 전용 서체 — Prompt(태국 정부·상거래 표준급) + Noto Sans Thai */
-  --font-price:'Prompt','Noto Sans Thai','Sarabun','Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
+  --font-price:'AmazonLatin','Prompt','Noto Sans Thai','Sarabun','Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
@@ -480,7 +480,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .gb-price .p-off{display:inline-block;font-size:10px;font-weight:700;line-height:1.5;padding:0 5px;border-radius:4px;background:#FFF1F0;color:#EE4D2D}
 .gb-now{display:inline-flex;align-items:center;gap:6px;flex-wrap:wrap}
 .gb-pre{font-size:19px;font-weight:700;color:#111827;letter-spacing:-.01em}
-.gb-tag{background:var(--surf);color:#4B5563;border:1px solid var(--line);font-size:9.5px;font-weight:900;border-radius:6px;padding:2px 6px;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Malgun Gothic",Roboto,sans-serif}
+.gb-tag{background:var(--surf);color:#4B5563;border:1px solid var(--line);font-size:9.5px;font-weight:900;border-radius:6px;padding:2px 6px;font-family:'AmazonLatin',-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Malgun Gothic",Roboto,sans-serif}
 .gb-bar{margin-top:9px}
 .gb-track{height:8px;border-radius:999px;background:var(--surf);overflow:hidden;position:relative}
 .gb-fill{height:100%;border-radius:999px;background:var(--ink);transition:width .4s ease}
@@ -1241,12 +1241,15 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .toast.on{opacity:1;transform:translate(-50%,0)}
 @media (max-width:900px){ .util-route{display:none} }
 
+  /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Plus Jakarta Sans로,
+     한글(Pretendard)·태국어/숫자(Noto Sans Thai·Prompt)는 각 언어 폰트 그대로 유지 */
+@font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/plusjakartasans/v12/LDIoaomQNQcsA88c7O9yZ4KMCoOg4Ko20yw.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 /* ---------- KR · Korean mall standard (Pretendard) ---------- */
 html[lang="ko"] body,
 html[lang="ko"] button,
 html[lang="ko"] input,
 html[lang="ko"] select,
-html[lang="ko"] textarea{font-family:'Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Roboto,sans-serif}
+html[lang="ko"] textarea{font-family:'AmazonLatin','Pretendard Variable',Pretendard,-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic',Roboto,sans-serif}
 html[lang="ko"] body{font-size:14.5px;letter-spacing:-.01em}
 html[lang="ko"] .card-name{font-size:14px;font-weight:500;line-height:1.45;letter-spacing:-.01em}
 html[lang="ko"] .pd-name{font-weight:600;letter-spacing:-.02em}
@@ -1254,9 +1257,9 @@ html[lang="ko"] .sec-t,html[lang="ko"] .pdp-sec-h{font-weight:700}
 html[lang="ko"] .card-brand{font-weight:600}
 
 /* ---------- TH · Shopee TH style ---------- */
-html[lang="th"] body{font-family:'Noto Sans Thai','Sarabun',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5}
+html[lang="th"] body{font-family:'AmazonLatin','Noto Sans Thai','Sarabun',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;font-size:14px;line-height:1.5}
 html[lang="th"] .card-name{font-size:14px;font-weight:500;line-height:1.5}
-html[lang="th"] .pd-name,html[lang="th"] .sec-t,html[lang="th"] .pdp-sec-h{font-family:'Prompt','Noto Sans Thai',sans-serif;font-weight:600;line-height:1.45}
+html[lang="th"] .pd-name,html[lang="th"] .sec-t,html[lang="th"] .pdp-sec-h{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-weight:600;line-height:1.45}
 html[lang="th"] .pd-sub,html[lang="th"] .pd-desc,html[lang="th"] .card-brand{font-weight:400;line-height:1.55}
 html[lang="th"] .pd-price .p-now{font-weight:700}
 html[lang="th"] .price-stack .p-now{font-weight:700}
