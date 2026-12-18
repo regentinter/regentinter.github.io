@@ -545,9 +545,10 @@
 
   /* 05 · CI & BI — CI + BI brand cards (① iamregent · ② Goeunshop).
      Every CI/BI logo file is whitespace-trimmed (cibi-*.png). The vertical (세로형) logo sets the height
-     (--cibi-logo-h); the horizontal (가로형) logo is scaled per brand by --cibi-h-ratio so its SYMBOL is the
-     same visible size as the vertical logo's symbol (measured from the artwork):
-       Regent 257/360 → 0.714 · iamregent 225/304 → 0.740 · Goeunshop 326/483 → 0.675.
+     (--cibi-logo-h; Regent's stacked mark alone is 1.2× that → --cibi-ci-logo-h = 86.4px at 1440, because it
+     read smaller than the two BI marks). The horizontal (가로형) logo is scaled per brand by --cibi-h-ratio so
+     the three horizontal marks read as one size class — equal width at 1440 (logo-h 72px):
+       Regent 0.78 → 56.2×195.3px · iamregent 0.68 → 49.0×195.8px · Goeunshop 0.68 → 49.0×195.0px.
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 2-column grid: the 세로형 logo sits in a fixed slot (--cibi-logo-slot = the widest vertical
@@ -558,9 +559,10 @@
      - The two BI cards are subgrids over 4 shared rows (title / description / logo row / palette+divider), so
        every horizontal line lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
   #about-ci {
-    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* 세로형 logo height */
-    --cibi-h-ratio: 0.714; /* 가로형 logo height = 세로형 height × ratio (symbol-size match) */
-    --cibi-logo-gap: clamp(8px, 2vw, 24px);
+    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* 세로형 logo height (iamregent · Goeunshop) */
+    --cibi-ci-logo-h: calc(var(--cibi-logo-h) * 1.2); /* Regent 세로형 only: 1.2× (1440 → 86.4×57.8px) */
+    --cibi-h-ratio: 0.78; /* 가로형 logo height = 세로형 height × ratio (three horizontal marks ≈ equal width) */
+    --cibi-logo-gap: clamp(12px, 3vw, 36px); /* 세로형 ↔ 가로형 column gap (1440 → 36px, 390 → 12px) */
     --cibi-logo-slot: calc(var(--cibi-logo-h) * 1.292); /* widest vertical logo width at this height (624/483) */
     --cibi-inset: 19px;  /* BI card border 1px + horizontal padding 18px */
     --cibi-row-h: 120px; /* shared logo-row height on desktop (logo centered → 24px above/below) */
@@ -571,10 +573,11 @@
     display: grid; grid-template-columns: var(--cibi-logo-slot) auto; align-items: center; justify-content: start;
     column-gap: var(--cibi-logo-gap); min-width: 0; min-height: var(--cibi-row-h);
   }
-  .ci-logos { padding: 0 var(--cibi-inset); --cibi-h-ratio: 0.714; } /* Regent: symbol = 257/360 of vertical logo height */
-  .bi-logos-ig { --cibi-h-ratio: 0.740; } /* iamregent: symbol = 225/304 */
-  .bi-logos-gs { --cibi-h-ratio: 0.675; } /* Goeunshop: symbol = 326/483 */
+  .ci-logos { padding: 0 var(--cibi-inset); --cibi-h-ratio: 0.78; } /* Regent 가로형 720×207 → 195.3px wide at 1440 (was 0.714 → 178.8px) */
+  .bi-logos-ig { --cibi-h-ratio: 0.68; } /* iamregent 가로형 720×180 → 195.8px wide at 1440 (was 0.740 → 213.1px) */
+  .bi-logos-gs { --cibi-h-ratio: 0.68; } /* Goeunshop 가로형 1159×291 → 195.0px wide at 1440 (was 0.675 → 193.6px) */
   .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: none; justify-self: start; background: #fff; }
+  .ci-logos img:first-child { height: var(--cibi-ci-logo-h); } /* Regent 세로형 241×360 → 86.4×57.8px at 1440 */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
   .ci-bi-split { border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 6px; min-width: 0; }
   .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
