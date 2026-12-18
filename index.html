@@ -1055,10 +1055,12 @@
      한글(Pretendard)·태국어/숫자(Noto Sans Thai·Prompt)는 각 언어 폰트 그대로 유지 */
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}  @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
   /* ============================================================
-     [3개 언어 타이포그래피 통일 — 영문 Amazon 스타일 기준 · 2026-12-18]
+     [3개 언어 타이포그래피 통일 — 굵기 Amazon 기준 유지 · 글자색 리젠트 네이비 복원 · 2026-12-18]
      사용자 지시: "모든 색깔이랑 굵기를 영문 아마존으로 다 맞춰죠"
+     후속(2026-12-18): 굵기(본문 400 · 카드 제목/강조 500 · 대제목/소제목/버튼 600)와 Inter 영문 폰트는
+     그대로 유지하고, 글자색만 리젠트 브랜드 짙은 남색(--ink #1D3C6A)·보조 네이비그레이(--muted #525B6C)로 복원합니다.
      KR / EN / TH 어느 언어에서도 글자색·굵기가 똑같이 보입니다.
-       본문 400 · #0F1111 / 보조 #565959 / 카드 제목·강조 500 / 대제목·소제목·버튼 600
+       본문 400 · #1D3C6A / 보조 #525B6C / 카드 제목·강조 500 / 대제목·소제목·버튼 600
      브랜드 포인트(네이비 #1D3C6A · 골드 #C59B27 / #D9B64E)는 세 언어 모두 그대로 유지합니다.
      언어별로 다른 것은 글꼴(font-family)과 태국어 줄간격(line-height)뿐입니다.
      ============================================================ */
@@ -1070,12 +1072,12 @@
   html[lang="th"] h1,html[lang="th"] .hero-title,html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4,html[lang="th"] .vpanel-title,html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-num,html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .sec-sub,html[lang="th"] .about-subkicker,html[lang="th"] .about-tab,html[lang="th"] .tl-year,html[lang="th"] .tl-title,html[lang="th"] .biz-num,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .biz-cat strong,html[lang="th"] .biz-sell-item b,html[lang="th"] .ig-num,html[lang="th"] .ig-title,html[lang="th"] .ig-kicker2,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .gs-chip h4,html[lang="th"] .p-group h4,html[lang="th"] .p-item strong,html[lang="th"] .news-date,html[lang="th"] .news-title,html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .vpanel-pill,html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item,html[lang="th"] .lang-btn,html[lang="th"] .rc-tab,html[lang="th"] .rc-submit,html[lang="th"] .cc-toggle-label,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .nmodal-title,html[lang="th"] .nmodal-date,html[lang="th"] .foot-box h4,html[lang="th"] .m-drawer-links a,html[lang="th"] .m-ig,html[lang="th"] .m-drawer-ig,html[lang="th"] [style*="font-weight:800"],html[lang="th"] [style*="font-weight:900"]{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
 
   /* ---------- 3개 언어 공통 타이포그래피 (영문 Amazon 스타일 그대로) ---------- */
-  html[lang]{--ink:#0F1111;--muted:#565959}
-  html[lang] body{font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#0F1111}
+  html[lang]{--ink:#1D3C6A;--muted:#525B6C}
+  html[lang] body{font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#1D3C6A}
   html[lang] h1,html[lang] .hero-title{font-weight:600;letter-spacing:-.01em;line-height:1.25}
   html[lang] h2{font-weight:600;letter-spacing:-.01em;line-height:1.3}
   html[lang] h3,html[lang] h4{font-weight:500;letter-spacing:0;line-height:1.4}
-  html[lang] .sec-sub{font-weight:400;letter-spacing:0;color:#565959}
+  html[lang] .sec-sub{font-weight:400;letter-spacing:0;color:#525B6C}
   html[lang] .eyebrow,html[lang] .sec-kicker,html[lang] .about-subkicker,html[lang] .biz-num,html[lang] .ig-num,html[lang] .ig-kicker2,html[lang] .tl-year,html[lang] .news-date,html[lang] .vpanel-num,html[lang] .foot-box h4{font-weight:600;letter-spacing:.08em}
   html[lang] .nav-links a,html[lang] .nav-shop-btn,html[lang] .nav-shop-item{font-weight:600;letter-spacing:.04em}
   html[lang] .btn-w,html[lang] .btn-o,html[lang] .ig-cta,html[lang] .rc-submit,html[lang] .rc-tab,html[lang] .vpanel-pill,html[lang] .about-tab,html[lang] .lang-btn,html[lang] .cc-toggle-label,html[lang] .p-group h4{font-weight:600}
@@ -1084,10 +1086,10 @@
   html[lang] .news-title,html[lang] .tl-title,html[lang] .ig-title,html[lang] .biz-cell h3,html[lang] .biz-cell-wide h3,html[lang] .ig-cat strong,html[lang] .ig-trust-h,html[lang] .biz-sell-item b,html[lang] .gs-chip h4,html[lang] .p-item strong{font-weight:500}
   html[lang] .vpanel-title{font-weight:600}
   html[lang] .nmodal-title,html[lang] .contact-collab .cc-title{font-weight:600}
-  html[lang] .news-desc,html[lang] .tl-desc,html[lang] .ig-desc,html[lang] .biz-cell p,html[lang] .biz-cat span,html[lang] .biz-sell-item span,html[lang] .gs-chip p,html[lang] .p-item span{font-weight:400;color:#565959}
+  html[lang] .news-desc,html[lang] .tl-desc,html[lang] .ig-desc,html[lang] .biz-cell p,html[lang] .biz-cat span,html[lang] .biz-sell-item span,html[lang] .gs-chip p,html[lang] .p-item span{font-weight:400;color:#525B6C}
   html[lang] .hero-sub{font-weight:400}
   html[lang] .vpanel-desc{font-weight:400}
-  html[lang] .tl-title,html[lang] .gs-chip h4{color:#0F1111}
+  html[lang] .tl-title,html[lang] .gs-chip h4{color:#1D3C6A}
   html[lang] .m-drawer-links a,html[lang] .m-ig,html[lang] .m-drawer-ig{font-weight:600;letter-spacing:.02em}
 
   /* 태국어는 글리프가 길어 줄간격만 조금 더 여유 있게 유지 */
