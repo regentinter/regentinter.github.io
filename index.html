@@ -197,7 +197,7 @@
     height: 42px; padding: 0 15px; border-radius: 8px; text-decoration: none;
     color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: 0.07em;
     text-transform: uppercase; white-space: nowrap; cursor: pointer;
-    transition: color 0.18s ease;
+    transition: color 0.2s ease;
   }
   /* 호버링 — 배경·글자색 없이 글자 너비만큼 골드 밑줄이 왼쪽→오른쪽으로 쭈~욱 (고은이네 메뉴와 동일) */
   .nav-shop-item .nav-shop-lbl { position: relative; display: inline-block; }
@@ -210,7 +210,7 @@
   }
   .nav-shop-item:hover, .nav-shop-item:focus-visible,
   .nav-links .nav-shop-item:hover, .nav-links .nav-shop-item:focus-visible {
-    background: transparent; color: var(--navy);
+    background: transparent; color: var(--gold);
   }
   .nav-shop-item:hover .nav-shop-lbl::after, .nav-shop-item:focus-visible .nav-shop-lbl::after {
     transform: scaleX(1);
@@ -511,7 +511,7 @@
   }
   .about-tab {
     position: relative; z-index: 0;
-    transition: color .18s ease;
+    transition: color .2s ease;
   }
   /* 호버링 — 고은이네 상단 메뉴처럼 배경색 없이 골드 밑줄만 왼쪽에서 오른쪽으로 쭈~욱 그어짐 */
   .about-tab::after {
@@ -521,7 +521,7 @@
     transition: transform .26s ease;
     pointer-events: none;
   }
-  .about-tab:hover, .about-tab:focus-visible { color: var(--navy); outline: none; }
+  .about-tab:hover, .about-tab:focus-visible { color: var(--gold); outline: none; }
   .about-tab:hover::after, .about-tab:focus-visible::after, .about-tab.active::after { transform: scaleX(1); }
   .about-tab.active, .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); }
   .about-panel { display: block; scroll-margin-top: 84px; }
@@ -1183,7 +1183,7 @@
   }
   html body .nav-shop-menu .nav-shop-item:hover,
   html body .nav-shop-menu .nav-shop-item:focus-visible {
-    color: var(--navy) !important;
+    color: #c59b27 !important;
     background: transparent !important;
   }
   html body .m-drawer-links a {
