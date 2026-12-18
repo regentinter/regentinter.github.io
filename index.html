@@ -543,6 +543,39 @@
   }
   @media (max-width: 600px) { .ci-box { grid-template-columns: 1fr; text-align: center; } }
 
+  /* 05 · CI & BI — BI brand cards (① iamregent · ② Goeunshop) */
+  .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .bi-card {
+    position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
+    border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 22px 18px 16px;
+  }
+  .bi-card h3 { word-break: keep-all; }
+  .bi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .bi-card-ig::before { background: linear-gradient(90deg, #FDC121 0 50%, #3B6DFC 50% 100%); }
+  .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #E11D74 80% 100%); }
+  .bi-logos { margin-top: auto; display: grid; align-items: center; align-content: center; gap: 14px; min-height: 150px; }
+  .bi-logos img { display: block; height: auto; }
+  .bi-logos-ig { grid-template-columns: 132px minmax(0, 1fr); }
+  .bi-logos-ig img { width: 100%; background: #fff; }
+  .bi-logos-ig img:last-child { max-width: 320px; }
+  .bi-logos-gs { justify-items: center; gap: 8px; }
+  .bi-logos-gs img { width: 100%; }
+  .bi-logos-gs .bi-gs-logo { max-width: 400px; }
+  .bi-logos-gs .bi-gs-badge { max-width: 300px; }
+  .bi-palette { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
+  .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
+  .bi-color i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
+  @media (max-width: 1023px) {
+    .bi-grid { grid-template-columns: 1fr; }
+    .bi-logos { margin-top: 4px; min-height: 0; }
+    .bi-logos-ig { grid-template-columns: 1fr; justify-items: center; gap: 10px; }
+    .bi-logos-ig img:first-child { width: 128px; }
+  }
+  @media (max-width: 600px) {
+    .bi-card { padding: 20px 14px 14px; }
+    .bi-palette { justify-content: center; }
+  }
+
   /* Partners grid */
   .partner-cols { display: grid; grid-template-columns: repeat(2, 1fr); gap: 20px; }
   @media (max-width: 720px) { .partner-cols { grid-template-columns: 1fr; } }
@@ -2190,13 +2223,38 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <img src="regent-h-white.jpg?v=2" alt="Regent Horizontal White" style="width:100%;max-width:360px;background:#fff;display:block;">
         </div>
         <div style="border-top:1px solid #e5e7eb;padding-top:20px;margin-top:6px;">
-          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI · BRAND IMAGE (iamregent)</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official K-Lifestyle Brand Image (BI) reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
-          <div style="display:grid;grid-template-columns:160px 1fr;gap:16px;align-items:center;">
-            <img src="iamregent-v.jpg?v=2" alt="iamregent Vertical" style="width:100%;background:#fff;display:block;">
-            <img src="iamregent-h.png?v=3" alt="iamregent Horizontal" style="width:100%;max-width:360px;background:#fff;display:block;">
+          <div class="bi-grid">
+            <div class="bi-card bi-card-ig">
+              <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI ① · BRAND IMAGE (iamregent)</h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official K-Lifestyle Brand Image (BI) reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
+              <div class="bi-logos bi-logos-ig">
+                <img src="iamregent-v.jpg?v=2" alt="iamregent Vertical">
+                <img src="iamregent-h.png?v=3" alt="iamregent Horizontal">
+              </div>
+              <div class="bi-palette" aria-label="iamregent brand colors">
+                <span class="bi-color"><i style="background:#FDC121;"></i>#FDC121</span>
+                <span class="bi-color"><i style="background:#3B6DFC;"></i>#3B6DFC</span>
+              </div>
+            </div>
+            <div class="bi-card bi-card-gs">
+              <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI ② · BRAND IMAGE (Goeunshop · 고은이네)</h3>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">온 가족이 함께 쇼핑하는 태국 창고형 오프라인 아웃렛 고은이네(Goeunshop)의 브랜드 이미지(BI)입니다. 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드·파스텔 컬러를 담았습니다.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official brand image (BI) of Goeunshop, the warehouse-style offline outlet in Thailand where the whole family shops together — a rainbow and flower symbol in Goeunshop’s signature magenta pink, with gold and pastel accents.</p>
+              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ (BI) ของ Goeunshop (โกอึนช็อป) เอาต์เล็ตออฟไลน์แบบคลังสินค้าในประเทศไทยที่ทุกคนในครอบครัวช้อปปิ้งด้วยกัน สัญลักษณ์รุ้งและดอกไม้ในโทนชมพูมาเจนตากับสีทองและสีพาสเทลอันเป็นเอกลักษณ์ของโกอึนช็อป</p>
+              <div class="bi-logos bi-logos-gs">
+                <img class="bi-gs-logo" src="goeunshop-logo-horizontal.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 로고">
+                <img class="bi-gs-badge" src="goeunshop-name-badge.png?v=1" alt="Goeunshop · 고은이네">
+              </div>
+              <div class="bi-palette" aria-label="Goeunshop brand colors">
+                <span class="bi-color"><i style="background:#E11D74;"></i>#E11D74</span>
+                <span class="bi-color"><i style="background:#F27D7D;"></i>#F27D7D</span>
+                <span class="bi-color"><i style="background:#F7DF67;"></i>#F7DF67</span>
+                <span class="bi-color"><i style="background:#7FC6EE;"></i>#7FC6EE</span>
+                <span class="bi-color"><i style="background:#A382BD;"></i>#A382BD</span>
+              </div>
+            </div>
           </div>
         </div>
       </div>
