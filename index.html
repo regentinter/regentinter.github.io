@@ -700,16 +700,16 @@
   .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(13,37,66,0.5); }
   .ig-mock-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .ig-cap { margin-top: 10px; font-size: 12px; color: #64748B; text-align: right; }
-  /* iamregent (04): storefront mock lifted to the top of the right column; 01/02 sales methods sit side by side beneath it */
+  /* iamregent (04): storefront mock at the top of the right column; 01/02/03 sales methods as one full-width 3-column row beneath */
   #iamregent-platform .ig-split { align-items: start; }
-  .ig-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
-  .ig-modes .ig-feature { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .ig-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; align-items: stretch; }
+  .ig-modes .ig-feature { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .ig-modes .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
   .ig-modes .ig-num { padding-top: 0; margin-bottom: 5px; }
   .ig-modes .ig-title { font-size: 15px; margin-bottom: 5px; }
   .ig-modes .ig-desc { font-size: 13px; line-height: 1.65; }
-  @media (max-width: 600px) {
-    .ig-modes { grid-template-columns: 1fr; gap: 8px; }
+  @media (max-width: 768px) {
+    .ig-modes { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
     .ig-modes .ig-feature { padding: 12px 14px; }
   }
 
@@ -1897,16 +1897,6 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <span data-lang="en">iamregent is a two-way online shopping platform curated from local research on Thai Gen Z and Millennials, bringing in high-demand K-Lifestyle products. It operates through three channels: direct retail of curated items, customer-requested purchases including group buys, and direct brand-store sales.</span>
           <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากการวิจัยความต้องการของกลุ่ม Gen Z และวัยทำงานในไทย เปิดให้บริการใน 3 รูปแบบ ได้แก่ การจำหน่ายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอของลูกค้าพร้อมระบบซื้อร่วมกัน (Group Buy) และการเปิดร้านจำหน่ายโดยแบรนด์พันธมิตรโดยตรง</span>
         </p>
-
-        <div style="margin-top:18px;">
-          <div class="ig-feature">
-            <div class="ig-num">03</div>
-            <div>
-              <div class="ig-title"><span data-lang="ko">브랜드 입점</span><span data-lang="en">Brand Onboarding</span><span data-lang="th">แบรนด์เข้าร่วมขาย</span></div>
-              <div class="ig-desc"><span data-lang="ko">한국 유망 브랜드사의 태국 시장 직접 셀러 입점과 현지 유통을 지원합니다.</span><span data-lang="en">Korean brands with potential join directly as sellers, with local distribution support in Thailand.</span><span data-lang="th">แบรนด์เกาหลีที่มีศักยภาพเข้าร่วมเป็นผู้ขายเอง พร้อมสนับสนุนการจัดจำหน่ายในไทย</span></div>
-            </div>
-          </div>
-        </div>
       </div>
 
       <div>
@@ -1915,22 +1905,30 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261218final2" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261218final2';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront main screen</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
-        <div class="ig-modes">
-          <div class="ig-feature">
-            <div class="ig-num">01</div>
-            <div>
-              <div class="ig-title"><span data-lang="ko">일반 판매 (직사입)</span><span data-lang="en">Direct Sale (Own Stock)</span><span data-lang="th">ขายตรง (นำเข้าเอง)</span></div>
-              <div class="ig-desc"><span data-lang="ko">태국 10~30대의 니즈를 면밀히 리서치해 수요가 높은 인기 한국 제품만을 엄선해 판매합니다.</span><span data-lang="en">We research Thai target customer needs to curate and offer high-demand Korean products.</span><span data-lang="th">วิจัยความต้องการของกลุ่มเป้าหมายในไทย เพื่อคัดสรรสินค้าเกาหลียอดนิยมที่มีดีมานด์สูงมาจำหน่าย</span></div>
-            </div>
-          </div>
-          <div class="ig-feature">
-            <div class="ig-num">02</div>
-            <div>
-              <div class="ig-title"><span data-lang="ko">고객 요청 · 공동구매</span><span data-lang="en">Requests &amp; Group Buys</span><span data-lang="th">คำขอลูกค้า · Group Buy</span></div>
-              <div class="ig-desc"><span data-lang="ko">고객이 원하는 한국 제품을 개별 요청으로 구입할 수 있어요.<br>같은 요청이 모이면 공동구매로 더 낮은 가격에도 구매가 가능해요.</span><span data-lang="en">You can buy any Korean product you want with an individual request.<br>When the same requests gather, a group buy brings the price down.</span><span data-lang="th">ลูกค้าสามารถซื้อสินค้าเกาหลีที่ต้องการได้ด้วยการส่งคำขอเป็นรายบุคคล<br>และเมื่อมีคำขอเดียวกันรวมกัน ก็สามารถซื้อได้ในราคาที่ถูกลงด้วย Group Buy</span></div>
-            </div>
-          </div>
-                  </div>
+      </div>
+    </div>
+
+    <div class="ig-modes">
+      <div class="ig-feature">
+        <div class="ig-num">01</div>
+        <div>
+          <div class="ig-title"><span data-lang="ko">일반 판매 (직사입)</span><span data-lang="en">Direct Sale (Own Stock)</span><span data-lang="th">ขายตรง (นำเข้าเอง)</span></div>
+          <div class="ig-desc"><span data-lang="ko">태국 10~30대의 니즈를 면밀히 리서치해 수요가 높은 인기 한국 제품만을 엄선해 판매합니다.</span><span data-lang="en">We research Thai target customer needs to curate and offer high-demand Korean products.</span><span data-lang="th">วิจัยความต้องการของกลุ่มเป้าหมายในไทย เพื่อคัดสรรสินค้าเกาหลียอดนิยมที่มีดีมานด์สูงมาจำหน่าย</span></div>
+        </div>
+      </div>
+      <div class="ig-feature">
+        <div class="ig-num">02</div>
+        <div>
+          <div class="ig-title"><span data-lang="ko">고객 요청 · 공동구매</span><span data-lang="en">Requests &amp; Group Buys</span><span data-lang="th">คำขอลูกค้า · Group Buy</span></div>
+          <div class="ig-desc"><span data-lang="ko">고객이 원하는 한국 제품을 개별 요청으로 구입할 수 있어요.<br>같은 요청이 모이면 공동구매로 더 낮은 가격에도 구매가 가능해요.</span><span data-lang="en">You can buy any Korean product you want with an individual request.<br>When the same requests gather, a group buy brings the price down.</span><span data-lang="th">ลูกค้าสามารถซื้อสินค้าเกาหลีที่ต้องการได้ด้วยการส่งคำขอเป็นรายบุคคล<br>และเมื่อมีคำขอเดียวกันรวมกัน ก็สามารถซื้อได้ในราคาที่ถูกลงด้วย Group Buy</span></div>
+        </div>
+      </div>
+      <div class="ig-feature">
+        <div class="ig-num">03</div>
+        <div>
+          <div class="ig-title"><span data-lang="ko">브랜드 입점</span><span data-lang="en">Brand Onboarding</span><span data-lang="th">แบรนด์เข้าร่วมขาย</span></div>
+          <div class="ig-desc"><span data-lang="ko">한국 유망 브랜드사의 태국 시장 직접 셀러 입점과 현지 유통을 지원합니다.</span><span data-lang="en">Korean brands with potential join directly as sellers, with local distribution support in Thailand.</span><span data-lang="th">แบรนด์เกาหลีที่มีศักยภาพเข้าร่วมเป็นผู้ขายเอง พร้อมสนับสนุนการจัดจำหน่ายในไทย</span></div>
+        </div>
       </div>
     </div>
 
