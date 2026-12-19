@@ -537,13 +537,8 @@
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
   .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; }
 
-  .ci-box {
-    display: grid; grid-template-columns: minmax(0, 1fr); gap: 18px; align-items: stretch;
-    padding: 24px; border: 1px solid var(--line); background: #fff;
-  }
-  @media (max-width: 600px) { .ci-box { text-align: center; } }
-
-  /* 05 · CI & BI — CI + BI brand cards (① iamregent · ② Goeunshop).
+  /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
+     BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
      Every CI/BI logo file is whitespace-trimmed (cibi-*.png). The vertical (세로형) logo sets the height
      (--cibi-logo-h; Regent's stacked mark alone is 1.2× that → --cibi-ci-logo-h = 86.4px at 1440, because it
      read smaller than the two BI marks). The horizontal (가로형) logo is scaled per brand by --cibi-h-ratio so
@@ -551,42 +546,50 @@
        Regent 0.78 → 56.2×195.3px · iamregent 0.68 → 49.0×195.8px · Goeunshop 0.68 → 49.0×195.0px.
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
-     - The logo row is a 2-column grid: the 세로형 logo sits in a fixed slot (--cibi-logo-slot = the widest vertical
-       logo, cibi-goeunshop-v 624×483) and the 가로형 logo in the next column. So every 세로형 logo shares one left
-       column line and every 가로형 logo starts on the same column across the CI block and the BI cards.
-     - CI heading / description / logos carry the same inline inset as a BI card's content (--cibi-inset =
-       card border 1px + padding 18px), so they sit exactly on the BI ① text column below.
-     - The two BI cards are subgrids over 4 shared rows (title / description / logo row / palette+divider), so
-       every horizontal line lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
+     - The logo row is a 3-column grid (1fr · 1px · 1fr): a short, light vertical divider (::before, --cibi-div-h)
+       stands at the exact horizontal centre of the logo area, the 세로형 logo is centred in the left 1fr half and
+       the 가로형 logo is centred in the right 1fr half — the same arrangement in the CI card and both BI cards.
+     - All three cards share the .bi-card look: border, 14px radius, 4px top colour bar (Regent Liverpool navy·gold
+       #1D3C6A/#C59B27; iamregent #FDC121/#3B6DFC; Goeunshop 5 colours) and bottom .bi-palette colour chips.
+       The CI card is half width (one grid column) like the BI cards, with the top-right cell left empty.
+     - The CI card and the two BI cards are subgrids over 4 shared rows each (title / description / logo row /
+       palette+divider): CI occupies rows 1–4 in column 1; BI ①·② share rows 5–8, so every horizontal line
+       lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
   #about-ci {
     --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* 세로형 logo height (iamregent · Goeunshop) */
     --cibi-ci-logo-h: calc(var(--cibi-logo-h) * 1.2); /* Regent 세로형 only: 1.2× (1440 → 86.4×57.8px) */
     --cibi-h-ratio: 0.78; /* 가로형 logo height = 세로형 height × ratio (three horizontal marks ≈ equal width) */
-    --cibi-logo-gap: clamp(12px, 3vw, 36px); /* 세로형 ↔ 가로형 column gap (1440 → 36px, 390 → 12px) */
-    --cibi-logo-slot: calc(var(--cibi-logo-h) * 1.292); /* widest vertical logo width at this height (624/483) */
-    --cibi-inset: 19px;  /* BI card border 1px + horizontal padding 18px */
+    --cibi-div-h: calc(var(--cibi-logo-h) * 0.7); /* centre vertical divider height ≈ 70% of logo-h (1440 → 50.4px, 390 → 34.5px) */
+    --cibi-div-c: rgba(29, 60, 106, 0.16); /* light navy hairline separating 세로형 | 가로형 */
     --cibi-row-h: 120px; /* shared logo-row height on desktop (logo centered → 24px above/below) */
   }
-  .ci-head { padding: 0 var(--cibi-inset); }
-  .ci-head p[data-lang] { margin-bottom: 16px; }
+  .cibi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
+  .bi-card-ci { grid-column: 1; grid-row: 1; }
+  .bi-card-ig { grid-column: 1; grid-row: 2; }
+  .bi-card-gs { grid-column: 2; grid-row: 2; }
   .ci-logos, .bi-logos {
-    display: grid; grid-template-columns: var(--cibi-logo-slot) auto; align-items: center; justify-content: start;
-    column-gap: var(--cibi-logo-gap); min-width: 0; min-height: var(--cibi-row-h);
+    display: grid; grid-template-columns: minmax(0, 1fr) 1px minmax(0, 1fr); align-items: center;
+    min-width: 0; min-height: var(--cibi-row-h);
   }
-  .ci-logos { padding: 0 var(--cibi-inset); --cibi-h-ratio: 0.78; } /* Regent 가로형 720×207 → 195.3px wide at 1440 (was 0.714 → 178.8px) */
-  .bi-logos-ig { --cibi-h-ratio: 0.68; } /* iamregent 가로형 720×180 → 195.8px wide at 1440 (was 0.740 → 213.1px) */
-  .bi-logos-gs { --cibi-h-ratio: 0.68; } /* Goeunshop 가로형 1159×291 → 195.0px wide at 1440 (was 0.675 → 193.6px) */
-  .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: none; justify-self: start; background: #fff; }
+  .ci-logos::before, .bi-logos::before {
+    content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: center;
+    width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
+  }
+  .ci-logos { --cibi-h-ratio: 0.78; } /* Regent 가로형 720×207 → 195.3px wide at 1440 */
+  .bi-logos-ig { --cibi-h-ratio: 0.68; } /* iamregent 가로형 720×180 → 195.8px wide at 1440 */
+  .bi-logos-gs { --cibi-h-ratio: 0.68; } /* Goeunshop 가로형 1159×291 → 195.0px wide at 1440 */
+  .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: 100%; object-fit: contain; justify-self: center; background: #fff; }
+  .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
+  .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
   .ci-logos img:first-child { height: var(--cibi-ci-logo-h); } /* Regent 세로형 241×360 → 86.4×57.8px at 1440 */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
-  .ci-bi-split { border-top: 1px solid #e5e7eb; padding-top: 20px; margin-top: 6px; min-width: 0; }
-  .bi-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; align-items: stretch; }
   .bi-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
     border: 1px solid var(--line); border-radius: 14px; background: #fff; padding: 22px 18px 16px;
   }
   .bi-card h3 { word-break: keep-all; }
   .bi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
+  .bi-card-ci::before { background: linear-gradient(90deg, #1D3C6A 0 50%, #C59B27 50% 100%); } /* Liverpool navy · gold */
   .bi-card-ig::before { background: linear-gradient(90deg, #FDC121 0 50%, #3B6DFC 50% 100%); }
   .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #E11D74 80% 100%); }
   .bi-logos { margin-top: auto; }
@@ -595,28 +598,32 @@
   .bi-color i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
   /* Shared horizontal lines — fallback (no subgrid): flex column + bottom-anchored logo row/palette. */
   @supports (grid-template-rows: subgrid) {
-    .bi-grid { grid-template-rows: auto auto auto auto; row-gap: 0; }
-    .bi-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; grid-row: 1 / span 4; row-gap: 0; }
-    .bi-card-ig { grid-column: 1; }
-    .bi-card-gs { grid-column: 2; }
+    .cibi-grid { grid-template-rows: repeat(8, auto); row-gap: 0; }
+    .bi-card { display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: subgrid; row-gap: 0; }
+    .bi-card-ci { grid-column: 1; grid-row: 1 / span 4; }
+    .bi-card-ig { grid-column: 1; grid-row: 5 / span 4; margin-top: 16px; }
+    .bi-card-gs { grid-column: 2; grid-row: 5 / span 4; margin-top: 16px; }
     .bi-logos { margin-top: 0; }
     @media (max-width: 1023px) {
-      .bi-card-ig { grid-column: 1; grid-row: 1 / span 4; }
-      .bi-card-gs { grid-column: 1; grid-row: 5 / span 4; margin-top: 16px; }
+      .cibi-grid { grid-template-rows: repeat(12, auto); }
+      .bi-card-ci { grid-column: 1; grid-row: 1 / span 4; }
+      .bi-card-ig { grid-column: 1; grid-row: 5 / span 4; }
+      .bi-card-gs { grid-column: 1; grid-row: 9 / span 4; }
+    }
+  }
+  @supports not (grid-template-rows: subgrid) {
+    @media (max-width: 1023px) {
+      .bi-card-gs { grid-column: 1; grid-row: 3; }
     }
   }
   @media (max-width: 1023px) {
-    .bi-grid { grid-template-columns: 1fr; }
+    .cibi-grid { grid-template-columns: 1fr; }
     .bi-logos { margin-top: 4px; min-height: 0; }
     .ci-logos { min-height: 0; }
   }
   @media (max-width: 600px) {
-    #about-ci { --cibi-inset: 15px; } /* BI card border 1px + horizontal padding 14px */
     .bi-card { padding: 20px 14px 14px; }
     .bi-palette { justify-content: center; }
-    .ci-head { padding: 0; }
-    .ci-logos { padding: 0; justify-content: center; }
-    .bi-logos { justify-content: center; }
   }
 
   /* Partners grid */
@@ -2254,50 +2261,50 @@ html[lang="ko"] .sec-sub{font-weight:400}
 
     <div class="about-panel" id="about-ci">
       <div class="about-subkicker">05 · CI &amp; BI</div>
-      <div class="ci-box">
-        <div class="ci-head">
-          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">CI · CORPORATE IDENTITY (Regent International)</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 공식 CI입니다.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;" data-lang="en">Official Regent International CI featuring our minimalist elephant symbol of wisdom and trust bridging Korea and Thailand.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;" data-lang="th">แรงบันดาลใจจากสัญลักษณ์ช้างแห่งความไว้วางใจ ผสานสะพานเชื่อมระหว่างเกาหลีและไทย</p>
+      <div class="cibi-grid">
+        <div class="bi-card bi-card-ci">
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">CI / Regent International</h3>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 공식 CI입니다.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official Regent International CI featuring our minimalist elephant symbol of wisdom and trust bridging Korea and Thailand.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">แรงบันดาลใจจากสัญลักษณ์ช้างแห่งความไว้วางใจ ผสานสะพานเชื่อมระหว่างเกาหลีและไทย</p>
+          <div class="bi-logos ci-logos">
+            <img src="cibi-regent-v.png?v=1" alt="Regent International Vertical">
+            <img src="cibi-regent-h.png?v=1" alt="Regent International Horizontal">
+          </div>
+          <div class="bi-palette" aria-label="Regent brand colors">
+            <span class="bi-color"><i style="background:#1D3C6A;"></i>#1D3C6A</span>
+            <span class="bi-color"><i style="background:#C59B27;"></i>#C59B27</span>
+          </div>
         </div>
-        <div class="ci-logos">
-          <img src="cibi-regent-v.png?v=1" alt="Regent International Vertical">
-          <img src="cibi-regent-h.png?v=1" alt="Regent International Horizontal">
+        <div class="bi-card bi-card-ig">
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI / iamregent</h3>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official K-Lifestyle Brand Image (BI) reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
+          <div class="bi-logos bi-logos-ig">
+            <img src="cibi-iamregent-v.png?v=1" alt="iamregent Vertical">
+            <img src="cibi-iamregent-h.png?v=1" alt="iamregent Horizontal">
+          </div>
+          <div class="bi-palette" aria-label="iamregent brand colors">
+            <span class="bi-color"><i style="background:#FDC121;"></i>#FDC121</span>
+            <span class="bi-color"><i style="background:#3B6DFC;"></i>#3B6DFC</span>
+          </div>
         </div>
-        <div class="ci-bi-split">
-          <div class="bi-grid">
-            <div class="bi-card bi-card-ig">
-              <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI ① · BRAND IMAGE (iamregent)</h3>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">Official K-Lifestyle Brand Image (BI) reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
-              <div class="bi-logos bi-logos-ig">
-                <img src="cibi-iamregent-v.png?v=1" alt="iamregent Vertical">
-                <img src="cibi-iamregent-h.png?v=1" alt="iamregent Horizontal">
-              </div>
-              <div class="bi-palette" aria-label="iamregent brand colors">
-                <span class="bi-color"><i style="background:#FDC121;"></i>#FDC121</span>
-                <span class="bi-color"><i style="background:#3B6DFC;"></i>#3B6DFC</span>
-              </div>
-            </div>
-            <div class="bi-card bi-card-gs">
-              <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI ② · BRAND IMAGE (Goeunshop · 고은이네)</h3>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">As Goeunshop’s brand image, the rainbow and flower symbol features its signature magenta pink with gold and pastel colors.</p>
-              <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ในฐานะภาพลักษณ์แบรนด์ของ Goeunshop สัญลักษณ์รุ้งและดอกไม้นี้ถ่ายทอดโทนชมพูมาเจนตากับสีทองและสีพาสเทลอันเป็นเอกลักษณ์ของโกอึนช็อป</p>
-              <div class="bi-logos bi-logos-gs">
-                <img src="cibi-goeunshop-v.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고">
-                <img src="cibi-goeunshop-h.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고">
-              </div>
-              <div class="bi-palette" aria-label="Goeunshop brand colors">
-                <span class="bi-color"><i style="background:#E11D74;"></i>#E11D74</span>
-                <span class="bi-color"><i style="background:#F27D7D;"></i>#F27D7D</span>
-                <span class="bi-color"><i style="background:#F7DF67;"></i>#F7DF67</span>
-                <span class="bi-color"><i style="background:#7FC6EE;"></i>#7FC6EE</span>
-                <span class="bi-color"><i style="background:#A382BD;"></i>#A382BD</span>
-              </div>
-            </div>
+        <div class="bi-card bi-card-gs">
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI / Goeunshop · 고은이네</h3>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">As Goeunshop’s brand image, the rainbow and flower symbol features its signature magenta pink with gold and pastel colors.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ในฐานะภาพลักษณ์แบรนด์ของ Goeunshop สัญลักษณ์รุ้งและดอกไม้นี้ถ่ายทอดโทนชมพูมาเจนตากับสีทองและสีพาสเทลอันเป็นเอกลักษณ์ของโกอึนช็อป</p>
+          <div class="bi-logos bi-logos-gs">
+            <img src="cibi-goeunshop-v.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고">
+            <img src="cibi-goeunshop-h.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고">
+          </div>
+          <div class="bi-palette" aria-label="Goeunshop brand colors">
+            <span class="bi-color"><i style="background:#E11D74;"></i>#E11D74</span>
+            <span class="bi-color"><i style="background:#F27D7D;"></i>#F27D7D</span>
+            <span class="bi-color"><i style="background:#F7DF67;"></i>#F7DF67</span>
+            <span class="bi-color"><i style="background:#7FC6EE;"></i>#7FC6EE</span>
+            <span class="bi-color"><i style="background:#A382BD;"></i>#A382BD</span>
           </div>
         </div>
       </div>
