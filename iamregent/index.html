@@ -1452,6 +1452,48 @@ html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-po
 /* [EN·TH 제목 굵기 통일 · 2026-12-19] 한국어(600)와 균형 — h1·h2·h3 700 (900 과굵음 해소) */
 html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
 html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
+/* [전환·신뢰 개선 2026-12-19] 출시 예정 티저 · 공동구매 환불 규칙 · 인스타 DM 링크 */
+.teaser-grid{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:767px){ .teaser-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+.gb-rules{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:0 0 14px}
+@media (max-width:900px){ .gb-rules{grid-template-columns:1fr} }
+.gb-rule{display:flex;gap:9px;align-items:flex-start;background:var(--band);border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.gb-rule-ico{font-size:17px;line-height:1.2;flex:0 0 auto}
+.gb-rule-t{font-size:12px;font-weight:900;color:var(--ink);line-height:1.4}
+.gb-rule-d{font-size:11px;color:var(--muted);line-height:1.55;margin-top:2px}
+.gb-close{grid-column:1/-1;display:flex;align-items:center;gap:5px;font-size:10.5px;font-weight:800;color:var(--muted);margin-top:2px;flex-wrap:wrap;line-height:1.5}
+.gb-close b{color:var(--ink)}
+.gb-refund{grid-column:1/-1;font-size:10.5px;color:var(--muted);line-height:1.55;margin:0}
+.soon-note{margin-top:10px}
+.dm-link{display:inline-flex;align-items:center;gap:6px;margin-top:8px;font-size:11.5px;font-weight:800;color:var(--blue-dark);text-decoration:none;border-bottom:1px solid var(--blue-line);padding-bottom:1px;width:auto}
+.dm-link:hover{color:var(--blue);border-bottom-color:var(--blue)}
+.ft-links .ft-role{display:block;font-size:10.5px;font-weight:500;color:#868fa3;line-height:1.45;margin-top:2px}
+.ft-links li a:hover .ft-role{color:#c3cad8}
+.ft-fam select{max-width:100%}
+.pd-compliance{margin-top:10px;background:var(--band);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:11.5px;line-height:1.6;color:var(--muted)}
+.pd-compliance b{display:block;font-size:12px;font-weight:900;color:var(--ink);margin-bottom:3px}
+.pd-compliance p{margin:0}
+.install-quick{display:grid;gap:5px;margin:0 0 10px;background:var(--band);border:1px solid var(--line-2);border-radius:10px;padding:9px 11px}
+.install-quick div{display:flex;gap:8px;align-items:baseline;font-size:11.5px;line-height:1.5;color:var(--muted);min-width:0}
+.install-quick b{flex:0 0 auto;font-size:11px;font-weight:900;color:var(--ink)}
+/* [How we deliver 서비스 카드 타이포 정리 · 2026-12-19] KR/EN/TH 공통 — 상품 카드·주변 섹션과 같은 400/500/600 계층 */
+.svc{padding:22px 18px 74px;gap:4px;min-height:206px}
+html[lang] .svc .svc-kicker{font-size:12px;font-weight:400;line-height:1.45;letter-spacing:.005em;color:#6B7280}
+html[lang] .svc .svc-title{font-size:18px;font-weight:600;letter-spacing:-.015em;line-height:1.32;margin-top:5px}
+html[lang] .svc .svc-sum{font-size:12.5px;font-weight:400;line-height:1.55;color:#4B5563;margin-top:1px}
+html[lang] .svc .svc-detail{font-size:13px;font-weight:500;line-height:1.45;margin-top:10px;color:var(--ink)}
+html[lang] .svc-item .svc-label{font-size:11px;font-weight:500;color:var(--muted);padding-left:2px}
+html[lang] .svc .svc-arrow{font-weight:500}
+@media (max-width:900px){
+  .svc{padding:17px 13px 56px;min-height:156px;border-radius:16px;gap:3px}
+  html[lang] .svc .svc-kicker{font-size:11px}
+  html[lang] .svc .svc-title{font-size:15.5px;margin-top:3px}
+  html[lang] .svc .svc-sum{font-size:11.5px}
+  html[lang] .svc .svc-detail{font-size:12px;margin-top:7px}
+  html[lang] .svc-item .svc-label{font-size:10.5px}
+  .svc-ico{width:28px;height:28px;left:13px;bottom:12px}
+  .svc-arrow{width:22px;height:22px;font-size:11px;right:11px;bottom:12px}
+}
 </style>
 </head>
 <body>
@@ -1664,8 +1706,9 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
         </div>
         <button class="sec-link" type="button" onclick="navGo('request')" data-i18n="gb.reqLink">찾는 상품이 없나요?</button>
       </div>
+      <div class="gb-rules" id="gbRules"></div>
       <div class="gb-grid" id="gbGrid"></div>
-      <p class="req-note" style="margin-top:10px" data-i18n="gb.foot">* 목표 수량에 도달하면 출고 일정을 안내드립니다. 선결제(Prepaid)는 입금 확인 후 확정되며, 도중에 취소하시면 전액 환불해 드립니다.</p>
+      <p class="req-note" style="margin-top:10px" data-i18n="gb.foot">* 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불되고, 환불 수수료는 없습니다(당사 부담). 선결제(Prepaid)는 입금 확인 후 확정됩니다.</p>
     </div>
   </section>
 
@@ -1708,7 +1751,7 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
             <textarea id="rqMemo" maxlength="300" rows="2" data-i18n-ph="rq.memoPh" placeholder="원하는 가격대, 받는 시기, 선결제 희망 여부 (선택)"></textarea>
             <div class="err" id="rqErr"></div>
             <button class="req-submit" type="submit" data-i18n="rq.submit">요청서 만들기</button>
-            <div class="req-note" data-i18n="rq.privacy">연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료됩니다.</div>
+            <div class="req-note" data-i18n="rq.privacy">연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료돼요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 빠르게 확인해 드립니다.</div>
           </form>
 
           <div id="rqResult" hidden>
@@ -1718,7 +1761,8 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
               <a class="btn-primary" id="rqMail" href="#" data-i18n="rq.sendMail">📧 이메일로 보내기</a>
               <button class="btn-secondary" type="button" onclick="copyReq()" data-i18n="rq.copy">📋 내용 복사</button>
             </div>
-            <div class="req-note" style="margin-top:8px" data-i18n="rq.copyHint">메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요.</div>
+            <div class="req-note" style="margin-top:8px" data-i18n="rq.copyHint">메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 됩니다.</div>
+            <a class="dm-link" href="https://ig.me/m/iamregent.th" target="_blank" rel="noopener" data-i18n="dm.label">📷 인스타그램 @iamregent.th DM 보내기</a>
             <button class="btn-plain" type="button" onclick="resetReq()" data-i18n="rq.again">새 요청서 쓰기</button>
           </div>
         </div>
@@ -1733,6 +1777,20 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
           <div class="trust-point" style="margin:12px 0 0" data-i18n="rq.trust">일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다. 선결제는 입금 확인 후 확정됩니다.</div>
         </div>
       </div>
+    </div>
+  </section>
+
+  <section class="sec" id="soon">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-t"><span data-i18n="rank.titleNew">🆕 신상·출시 예정</span></h2>
+          <p class="sec-sub" data-i18n="rank.subNew">수입 신고를 마치면 순서대로 판매를 시작합니다</p>
+        </div>
+        <span class="grid-count" id="soonCount"></span>
+      </div>
+      <div class="grid teaser-grid" id="soonGrid"></div>
+      <p class="req-note soon-note" data-i18n="soonT.note">* 출시 예정 상품은 아직 결제되지 않습니다. 알림 신청만 해 두시면 출시될 때 가장 먼저 알려드립니다.</p>
     </div>
   </section>
 
@@ -1786,14 +1844,14 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
           <ul class="ft-links">
             <li><a href="../" data-i18n="f.about">Regent International 소개</a></li>
             <li><a href="https://www.regentinter.com" target="_blank" rel="noopener">regentinter.com</a></li>
-            <li><a href="https://www.goeunshop.com" target="_blank" rel="noopener">goeunshop.com</a></li>
+            <li><a href="https://www.goeunshop.com" target="_blank" rel="noopener"><span data-i18n="f.famGoeunName">Goeunshop 고은이네</span><small class="ft-role" data-i18n="f.famGoeunRole">방콕 가족 창고형 아울렛</small></a></li>
           </ul>
           <div class="ft-fam">
             <label for="famSel" data-i18n="f.fam">패밀리사이트</label>
             <select id="famSel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
               <option value="" data-i18n="f.fam">패밀리사이트</option>
               <option value="https://www.regentinter.com">Regent International</option>
-              <option value="https://www.goeunshop.com">Goeunshop 고은이네</option>
+              <option value="https://www.goeunshop.com" data-i18n="f.famGoeunOpt">Goeunshop 고은이네 · 방콕 가족 창고형 아울렛</option>
             </select>
           </div>
         </div>
@@ -1900,13 +1958,14 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
       <strong id="orderTitle" data-i18n="lo.title">주문·요청 조회</strong>
       <button class="x-btn" type="button" onclick="closeOv('orderOv')" aria-label="close">✕</button>
     </div>
-    <p class="req-note" style="margin:0 0 12px" data-i18n="lo.lead">주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일로 답변드립니다.</p>
+    <p class="req-note" style="margin:0 0 12px" data-i18n="lo.lead">주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일이나 인스타그램 @iamregent.th DM으로 답변드립니다.</p>
     <div class="form">
       <label class="fl" for="loNo" data-i18n="lo.noLbl">주문·요청번호</label>
       <input id="loNo" type="text" maxlength="40" placeholder="IAM-260101-ABCD">
       <div class="err" id="loErr"></div>
       <button class="req-submit" type="button" onclick="submitLookup()" data-i18n="lo.btn">조회 요청 보내기</button>
-      <div class="req-note" data-i18n="lo.note">주문서·요청서를 이메일로 보내지 않았다면 저희에게 접수되지 않아 조회할 수 없습니다. 그 경우 다시 주문서를 보내 주세요.</div>
+      <div class="req-note" data-i18n="lo.note">주문서·요청서를 이메일(info@regentinter.com)이나 인스타그램 @iamregent.th DM으로 보내 주셨다면 조회를 도와드릴 수 있어요. 아직 보내지 않으셨다면 주문서의 이메일 보내기 버튼을 다시 눌러 주세요.</div>
+      <a class="dm-link" href="https://ig.me/m/iamregent.th" target="_blank" rel="noopener" data-i18n="dm.label">📷 인스타그램 @iamregent.th DM 보내기</a>
     </div>
   </div>
 </div>
@@ -1938,6 +1997,10 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
     </div>
     <div class="req-note" style="margin-bottom:10px" data-i18n="install.lead">홈 화면에 아이콘으로 추가하면 주소창 없이 앱처럼 열립니다.</div>
     <div class="sheet-inapp" id="installInapp" hidden data-i18n="install.inapp">지금은 앱 안의 브라우저로 열려 있습니다. 오른쪽 위 ⋯ 메뉴에서 “브라우저로 열기”를 누른 뒤 다시 시도해 주세요.</div>
+    <div class="install-quick" id="installQuick">
+      <div><b>iOS · Safari</b><span data-i18n="install.qIos">공유(□↑) → 홈 화면에 추가</span></div>
+      <div><b>Android · Chrome</b><span data-i18n="install.qAnd">⋮ 메뉴 → 앱 설치</span></div>
+    </div>
     <button class="btn-primary" id="installNative" type="button" hidden onclick="runNativeInstall()" style="margin-bottom:10px" data-i18n="install.now">지금 설치하기</button>
     <div id="installSteps"></div>
     <button class="btn-primary" type="button" style="margin-top:4px" onclick="closeOv('installOv')" data-i18n="install.gotit">확인</button>
@@ -1965,7 +2028,7 @@ html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
       <button class="x-btn" type="button" onclick="closeOv('faqOv')" aria-label="close">✕</button>
     </div>
     <div id="faqBody"></div>
-    <div class="req-note" style="margin-top:12px" data-i18n="f.faqNote">더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.</div>
+    <div class="req-note" style="margin-top:12px" data-i18n="f.faqNote">더 궁금한 점은 1:1 문의, info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 알려 주세요.</div>
   </div>
 </div>
 
@@ -2046,7 +2109,7 @@ var STR = {
     'rank.title': '실시간 인기 랭킹', 'rank.sub': 'iamregent에서 지금 많이 찾는 순서입니다',
     'rank.titleBkk': '⚡ 방콕 바로배송 상품', 'rank.subBkk': '방콕 창고에 있어 주문 다음 날 바로 출고됩니다',
     'rank.titleKr': '✈️ 한국 합포장 상품', 'rank.subKr': '한국 창고에서 주문을 취합해 합포장으로 보냅니다',
-    'rank.titleNew': '🆕 신상·출시 예정', 'rank.subNew': '수입 신고를 마치면 순서대로 판매를 시작합니다',
+    'rank.titleNew': '🆕 신상품 · 출시 예정', 'rank.subNew': '신상품은 수입 신고를 마치는 대로 순서대로 판매합니다. 알림을 신청해 두시면 출시 시 가장 먼저 알려드립니다.',
     'sort.pop': '인기순', 'sort.low': '낮은가격순', 'sort.high': '높은가격순', 'sort.new': '신상순',
     'chip.all': '전체', 'chip.bkk': '⚡ 방콕 바로배송', 'chip.kr': '✈️ 한국 합포장',
     'chip.gb': '💎 공동구매', 'chip.soon': '🆕 출시 예정',
@@ -2071,10 +2134,10 @@ var STR = {
     'gb.title': '공동구매 · Prepaid 특가',
     'gb.sub': '같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.',
     'gb.reqLink': '찾는 상품이 없나요?',
-    'gb.foot': '* 목표 수량에 도달하면 출고 일정을 안내드립니다. 선결제(Prepaid)는 입금 확인 후 확정되며, 도중에 취소하시면 전액 환불해 드립니다.',
+    'gb.foot': '* 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불되고, 환불 수수료는 없습니다(당사 부담). 선결제(Prepaid)는 입금 확인 후 확정됩니다.',
     'gb.goal': '목표 {n}개', 'gb.taken': '신청 {n}개', 'gb.start': '모집 시작',
     'gb.prepaid': '선결제가', 'gb.regular': '일반가', 'gb.join': '공동구매 참여',
-    'gb.note': '선결제하시면 일반가보다 저렴합니다. 신청이 모이면 출고 일정을 안내드립니다.',
+    'gb.note': '선결제하시면 일반가보다 저렴합니다. 모집 마감일(매달 말일 23:59 방콕 시간)까지 목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
 
     'rq.title': '이거 사주세요',
     'rq.sub': '한국에서 사다 드렸으면 하는 제품을 적어 주세요. 일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다.',
@@ -2086,9 +2149,9 @@ var STR = {
     'rq.qtyLbl': '수량', 'rq.contactLbl': '연락처 *', 'rq.contactPh': '휴대폰 번호 또는 LINE ID',
     'rq.memoLbl': '요청사항', 'rq.memoPh': '원하는 가격대, 받는 시기, 선결제 희망 여부 (선택)',
     'rq.submit': '요청서 만들기',
-    'rq.privacy': '연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료됩니다.',
+    'rq.privacy': '연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료돼요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 빠르게 확인해 드립니다.',
     'rq.noLbl': '요청번호', 'rq.sendMail': '📧 이메일로 보내기', 'rq.copy': '📋 내용 복사',
-    'rq.copyHint': '메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요.',
+    'rq.copyHint': '메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 됩니다.',
     'rq.again': '새 요청서 쓰기',
     'rq.listTitle': '내가 올린 요청', 'rq.listCount': '건',
     'rq.listHint': '공유하면 함께 살 사람을 모을 수 있습니다',
@@ -2111,7 +2174,7 @@ var STR = {
     'f.app': '모바일 앱 설치',
     'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
-    'f.faqNote': '더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.',
+    'f.faqNote': '더 궁금한 점은 1:1 문의, info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 알려 주세요.',
     'f.biz.name': '상호', 'f.biz.ceo': '대표이사', 'f.biz.reg': '사업자등록번호', 'f.biz.addr': '본점 주소',
     'f.biz.email': '이메일', 'f.biz.web': '웹사이트',
     'c.title': '1:1 문의', 'c.lead': '이름·연락처·문의 내용을 남겨 주세요. 확인 후 이메일로 답변드립니다.',
@@ -2153,15 +2216,15 @@ var STR = {
     'co.pay2d': '택배기사에게 받으실 때 현금으로 결제합니다. 지방 배송에 편합니다.',
     'co.consent': '주문 처리와 배송을 위해 이름·연락처·주소를 수집·이용하는 데 동의합니다. *',
     'co.submit': '주문서 만들기',
-    'co.note': '지금은 결제되지 않습니다. 주문서를 만든 뒤 이메일로 보내 주시면 저희가 확인하고 연락드립니다.',
+    'co.note': '지금은 결제되지 않습니다. 주문서를 만든 뒤 이메일로 보내 주시면 저희가 확인하고 연락드립니다. 인스타그램 @iamregent.th DM으로 주문번호를 보내 주셔도 빠르게 확인해 드려요.',
     'co.errName': '받는 분 이름을 입력해 주세요.', 'co.errPhone': '연락처를 입력해 주세요.',
     'co.errAddr': '배송 주소를 입력해 주세요.', 'co.errConsent': '개인정보 수집·이용에 동의해 주세요.',
     'co.errEmpty': '장바구니가 비어 있습니다.',
 
     'done.title': '주문서가 만들어졌습니다',
-    'done.lead': '아래 버튼으로 보내 주시면 접수가 완료됩니다. 보내지 않으면 저희에게 전달되지 않습니다.',
+    'done.lead': '주문서가 준비됐어요! 아래 버튼으로 이메일을 보내 주시면 접수됩니다. 인스타그램 @iamregent.th DM으로 주문번호를 보내 주셔도 빠르게 확인해 드려요.',
     'done.no': '주문번호', 'done.send': '📧 이메일로 주문서 보내기', 'done.copy': '📋 주문서 복사',
-    'done.hint': '메일 앱이 열리지 않으면 내용을 복사해 info@regentinter.com 으로 보내 주세요.',
+    'done.hint': '메일 앱이 열리지 않으면 내용을 복사해 info@regentinter.com 으로 보내 주세요. 또는 인스타그램 @iamregent.th DM으로 주문번호를 보내 주셔도 됩니다.',
     'done.after': '보내주신 뒤 재고를 확인하고 1일 안에 연락드립니다. 문의하실 때 주문번호를 알려 주세요.',
     'done.close': '닫기',
     'eml.subject': '[iamregent] 주문 {no}', 'eml.header': '[iamregent 주문서]',
@@ -2232,8 +2295,8 @@ var STR = {
     'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · 대표이사 Gornrawan Khemkaw',
     'sel.reg': '사업자등록번호', 'sel.addr': '본점 주소',
     'sel.email': '이메일', 'sel.web': '웹사이트', 'sel.retT': '교환·반품',
-    'sel.retD': '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 주문은 목표에 미달하거나 취소하시면 전액 환불해 드립니다. 교환·반품 문의는 info@regentinter.com으로 보내 주세요.',
-    'pdsec.notice': '상품 정보는 iamregent(Regent International)가 확인·번역해 제공합니다. 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
+    'sel.retD': '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 공동구매는 목표에 미달하거나 취소하시면 영업일 3일 이내 100% 전액 자동 환불해 드리며 환불 수수료는 없습니다(당사 부담). 배송 중 파손·오배송은 수령 당일 사진을 info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 보내 주시면 재발송 또는 전액 환불해 드립니다(착불 수령 시 택배기사 앞에서 확인).',
+    'pdsec.notice': 'iamregent(Regent International)가 확인·번역해 제공하는 정품 상품 정보입니다. 정품이 아닌 경우 전액 환불해 드리며, 추가 정보가 필요하면 1:1 문의로 알려 주세요.',
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
@@ -2241,9 +2304,9 @@ var STR = {
     'share.copyFail': '복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.',
     'share.hint': '받은 사람이 링크를 열면 이 상품 상세가 바로 열립니다. 카카오톡·LINE·인스타 DM 어디에 붙여넣어도 됩니다.',
 
-    'lo.title': '주문·요청 조회', 'lo.lead': '주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일로 답변드립니다.',
+    'lo.title': '주문·요청 조회', 'lo.lead': '주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일이나 인스타그램 @iamregent.th DM으로 답변드립니다.',
     'lo.noLbl': '주문·요청번호', 'lo.btn': '조회 요청 보내기', 'lo.err': '주문·요청번호를 입력해 주세요.',
-    'lo.note': '주문서·요청서를 이메일로 보내지 않았다면 저희에게 접수되지 않아 조회할 수 없습니다. 그 경우 다시 주문서를 보내 주세요.',
+    'lo.note': '주문서·요청서를 이메일(info@regentinter.com)이나 인스타그램 @iamregent.th DM으로 보내 주셨다면 조회를 도와드릴 수 있어요. 아직 보내지 않으셨다면 주문서의 이메일 보내기 버튼을 다시 눌러 주세요.',
     'lo.subject': '[iamregent] 조회 {no}', 'lo.body': '안녕하세요, 아래 번호의 진행 상황을 확인하고 싶습니다.\n\n번호: {no}\n\n이름:\n연락처:\n\n감사합니다.',
 
     'brand.title': '브랜드 입점 문의', 'brand.headline': '한국 브랜드, 태국 10~30대에게 바로 닿게',
@@ -2267,7 +2330,21 @@ var STR = {
     'install.andTitle': '안드로이드 · Chrome', 'install.and1': '① 오른쪽 위 ⋮ 메뉴를 누릅니다.',
     'install.and2': '② “앱 설치” 또는 “홈 화면에 추가”를 선택합니다.', 'install.and3': '③ “설치”를 누르면 완료입니다.',
     'install.desktopTitle': 'PC · Chrome / Edge', 'install.desktop1': '① 주소창 오른쪽의 설치 아이콘을 누릅니다.',
-    'install.desktop2': '② “설치”를 선택하면 앱처럼 실행됩니다.', 'install.gotit': '확인'
+    'install.desktop2': '② “설치”를 선택하면 앱처럼 실행됩니다.', 'install.gotit': '확인',
+    'gb.closeLabel': '모집 마감', 'gb.closeAt': '23:59 (방콕 시간)',
+    'gb.refundShort': '목표 수량 미달 시 영업일 3일 이내 100% 전액 자동 환불 · 환불 수수료 없음(당사 부담)',
+    'gb.rule1t': '모집 마감일', 'gb.rule1d': '이번 회차는 {date} 23:59(방콕 시간)에 마감합니다.',
+    'gb.rule2t': '미달 시 100% 자동 환불', 'gb.rule2d': '목표 수량에 못 미치면 영업일 3일 이내 결제 금액 전액을 자동으로 환불해 드립니다.',
+    'gb.rule3t': '환불 수수료 없음', 'gb.rule3d': '환불 수수료는 없습니다. 송금·결제 수수료는 전액 당사가 부담합니다.',
+    'soonT.note': '* 출시 예정 상품은 아직 결제되지 않습니다. 알림 신청만 해 두시면 출시될 때 가장 먼저 알려드립니다.',
+    'grid.soonEmptyT': '이 카테고리의 신상품은 아직 출시 예정이에요',
+    'grid.soonEmptyD': '지금 바로 살 수 있는 상품은 준비 중이에요. 출시 예정 상품을 먼저 만나 보세요.',
+    'grid.soonEmptyBtn': '신상·출시 예정 보기',
+    'dm.label': '📷 인스타그램 @iamregent.th DM 보내기',
+    'f.famGoeunName': 'Goeunshop 고은이네', 'f.famGoeunRole': '방콕 가족 창고형 아울렛', 'f.famGoeunOpt': 'Goeunshop 고은이네 · 방콕 가족 창고형 아울렛',
+    'install.qIos': '공유(□↑) → 홈 화면에 추가', 'install.qAnd': '⋮ 메뉴 → 앱 설치',
+    'pdsec.complianceT': '🛡️ 구매 전 꼭 확인해 주세요',
+    'pdsec.compliance': '정품 보증 — iamregent가 판매하는 모든 상품은 한국 창고에서 직접 확인·검수한 정품입니다. 뷰티·식품은 수령 후 유통기한·전성분·라벨 주의사항을 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있으니 성분을 확인한 뒤 사용해 주세요. 본 제품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.'
   },
 
   en: {
@@ -2303,7 +2380,7 @@ var STR = {
     'rank.title': 'Trending right now', 'rank.sub': 'What everyone\'s checking out on iamregent right now',
     'rank.titleBkk': '⚡ Ready to ship from Bangkok', 'rank.subBkk': 'Already in our Bangkok warehouse — leaves the next day',
     'rank.titleKr': '✈️ Korea bundle picks', 'rank.subKr': 'Pooled at our Korea warehouse and sent in one box',
-    'rank.titleNew': '🆕 New & dropping soon', 'rank.subNew': 'Going on sale in order once import registration wraps up',
+    'rank.titleNew': '🆕 New & dropping soon', 'rank.subNew': 'New picks go on sale in order as import registration wraps up. Tap Notify me and we\'ll ping you first when they drop.',
     'sort.pop': 'Most popular', 'sort.low': 'Price: low to high', 'sort.high': 'Price: high to low', 'sort.new': 'Newest first',
     'chip.all': 'All', 'chip.bkk': '⚡ Bangkok stock', 'chip.kr': '✈️ Korea bundle',
     'chip.gb': '💎 Group deal', 'chip.soon': '🆕 Dropping soon',
@@ -2328,10 +2405,10 @@ var STR = {
     'gb.title': 'Group deal · Prepay price',
     'gb.sub': 'When enough people want the same item, we bring it in together — and you pay less than the regular price.',
     'gb.reqLink': 'Can\'t find what you want?',
-    'gb.foot': '* We confirm the shipping date once the target is reached. Prepay orders are locked in after we verify your transfer, and fully refunded if cancelled.',
+    'gb.foot': '* Each round closes at 23:59 (Bangkok time) on the last day of the month. If the target isn\'t reached, 100% of the full amount is automatically refunded within 3 business days — no refund fees (on us). Prepay orders are confirmed once your transfer is verified.',
     'gb.goal': 'Target {n}', 'gb.taken': '{n} joined', 'gb.start': 'Open now',
     'gb.prepaid': 'Prepay', 'gb.regular': 'Regular', 'gb.join': 'Join this group deal',
-    'gb.note': 'Prepay and pay less than the regular price. We confirm the shipping date as soon as orders come in.',
+    'gb.note': 'Prepay and pay less than the regular price. If the target isn\'t reached by the closing date (month-end, 23:59 Bangkok time), the full amount is automatically refunded within 3 business days — no refund fees (on us).',
 
     'rq.title': 'Buy for Me',
     'rq.sub': 'Want something from Korea? Just tell us. Order at the regular price, or prepay to join a group deal and get it for less.',
@@ -2343,9 +2420,9 @@ var STR = {
     'rq.qtyLbl': 'Quantity', 'rq.contactLbl': 'Contact *', 'rq.contactPh': 'Mobile number or LINE ID',
     'rq.memoLbl': 'Notes', 'rq.memoPh': 'Budget, timing or want to prepay? (optional)',
     'rq.submit': 'Create request',
-    'rq.privacy': 'Your contact stays with our team only. Send the finished request by email to complete it.',
+    'rq.privacy': 'Your contact stays with our team only. Send the finished request by email to complete it — or DM the request number to @iamregent.th on Instagram and we\'ll check it right away.',
     'rq.noLbl': 'Request no.', 'rq.sendMail': '📧 Send by email', 'rq.copy': '📋 Copy text',
-    'rq.copyHint': 'If your mail app doesn\'t open, copy the text and send it to info@regentinter.com.',
+    'rq.copyHint': 'If your mail app doesn\'t open, copy the text and send it to info@regentinter.com. You can also DM the request number to @iamregent.th on Instagram.',
     'rq.again': 'New request',
     'rq.listTitle': 'My requests', 'rq.listCount': 'requests',
     'rq.listHint': 'Share it to find buddies to buy with',
@@ -2368,7 +2445,7 @@ var STR = {
     'f.app': 'Get the app',
     'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth Protection',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
-    'f.faqNote': 'Still got a question? Chat with us or email info@regentinter.com.',
+    'f.faqNote': 'Still got a question? Chat with us, email info@regentinter.com or DM @iamregent.th on Instagram.',
     'f.biz.name': 'Company', 'f.biz.ceo': 'Managing Director', 'f.biz.reg': 'Registration No.', 'f.biz.addr': 'Head office',
     'f.biz.email': 'Email', 'f.biz.web': 'Website',
     'c.title': 'Chat with us', 'c.lead': 'Drop your name, contact and message — we\'ll reply by email.',
@@ -2410,15 +2487,15 @@ var STR = {
     'co.pay2d': 'Pay the courier when it arrives. Handy for upcountry addresses.',
     'co.consent': 'I agree that my name, contact and address are collected and used to process and deliver this order. *',
     'co.submit': 'Place order',
-    'co.note': 'No charge right now. Create your order and send it by email — we check it and get back to you.',
+    'co.note': 'No charge right now. Create your order and send it by email — we check it and get back to you. You can also DM your order number to @iamregent.th on Instagram.',
     'co.errName': 'Please enter the recipient name.', 'co.errPhone': 'Please add a contact.',
     'co.errAddr': 'Please enter the delivery address.', 'co.errConsent': 'Please agree to the use of your details.',
     'co.errEmpty': 'Your bag is empty.',
 
     'done.title': 'Your order is ready to send',
-    'done.lead': 'Hit send below to finish. If you don\'t send it, we won\'t get it.',
+    'done.lead': 'Your order is ready! Tap the button below to send it by email. You can also DM your order number to @iamregent.th on Instagram and we\'ll check it right away.',
     'done.no': 'Order no.', 'done.send': '📧 Send order by email', 'done.copy': '📋 Copy order',
-    'done.hint': 'If your mail app doesn\'t open, copy the order and send it to info@regentinter.com.',
+    'done.hint': 'If your mail app doesn\'t open, copy the order and send it to info@regentinter.com. You can also DM your order number to @iamregent.th on Instagram.',
     'done.after': 'We check stock as soon as it arrives and reply within a day. Please quote your order number.',
     'done.close': 'Close',
     'eml.subject': '[iamregent] Order {no}', 'eml.header': '[iamregent order]',
@@ -2489,8 +2566,8 @@ var STR = {
     'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · Managing Director Gornrawan Khemkaw',
     'sel.reg': 'Registration No.', 'sel.addr': 'Head office',
     'sel.email': 'Email', 'sel.web': 'Website', 'sel.retT': 'Exchanges & returns',
-    'sel.retD': 'Cancel anytime before dispatch. Prepay orders are fully refunded if the target isn\'t met or you cancel. For an exchange or return, email info@regentinter.com.',
-    'pdsec.notice': 'Product info is checked and translated by iamregent (Regent International). Need more? Ask us in the Q&A.',
+    'sel.retD': 'Cancel anytime before dispatch. Prepaid group deals are fully refunded automatically within 3 business days if the target isn\'t met or you cancel — no refund fees (on us). If an item arrives damaged or you receive the wrong one, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram and we\'ll resend it or refund you in full (for COD, please check in front of the courier).',
+    'pdsec.notice': 'Genuine product info checked and translated by iamregent (Regent International). If an item is ever not genuine, we refund you in full. Need more? Ask us in the Q&A.',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'Open share sheet', 'share.preview': 'Link preview',
@@ -2498,9 +2575,9 @@ var STR = {
     'share.copyFail': 'Couldn\'t copy. Press and hold the link below to copy.',
     'share.hint': 'Anyone who opens the link lands right on this product page. Paste it into LINE, KakaoTalk or an Instagram DM.',
 
-    'lo.title': 'Track order · Request status', 'lo.lead': 'Enter your order number (IAM-…) or request number (REQ-…) and tap check. We\'ll reply by email.',
+    'lo.title': 'Track order · Request status', 'lo.lead': 'Enter your order number (IAM-…) or request number (REQ-…) and tap check. We\'ll reply by email or by DM to @iamregent.th on Instagram.',
     'lo.noLbl': 'Order or request number', 'lo.btn': 'Check status', 'lo.err': 'Please enter the number.',
-    'lo.note': 'If you didn\'t send your order or request by email, it never reached us and can\'t be tracked. Please send it again.',
+    'lo.note': 'If you\'ve sent your order or request by email (info@regentinter.com) or as a DM to @iamregent.th on Instagram, we can look it up for you. Haven\'t sent it yet? Just tap the email button on your order again.',
     'lo.subject': '[iamregent] Lookup {no}', 'lo.body': 'Hi! Could you check the status of the number below?\n\nNumber: {no}\n\nName:\nContact:\n\nThanks!',
 
     'brand.title': 'Sell on iamregent', 'brand.headline': 'Your Korean brand, right in front of Thai Gen Z & millennials',
@@ -2524,7 +2601,21 @@ var STR = {
     'install.andTitle': 'Android · Chrome', 'install.and1': '① Tap the ⋮ menu at the top right.',
     'install.and2': '② Choose “Install app” or “Add to Home screen”.', 'install.and3': '③ Tap “Install” — done.',
     'install.desktopTitle': 'Desktop · Chrome / Edge', 'install.desktop1': '① Click the install icon in the address bar.',
-    'install.desktop2': '② Choose “Install” and it opens in its own window.', 'install.gotit': 'Got it'
+    'install.desktop2': '② Choose “Install” and it opens in its own window.', 'install.gotit': 'Got it',
+    'gb.closeLabel': 'Closes', 'gb.closeAt': '23:59 (Bangkok time)',
+    'gb.refundShort': 'If the target isn\'t met: 100% auto-refund within 3 business days · no refund fee (on us)',
+    'gb.rule1t': 'Closing date', 'gb.rule1d': 'This round closes on {date} at 23:59 (Bangkok time).',
+    'gb.rule2t': '100% auto-refund if missed', 'gb.rule2d': 'If the target quantity isn\'t reached, we automatically refund the full amount you paid within 3 business days.',
+    'gb.rule3t': 'Zero refund fees', 'gb.rule3d': 'No refund fee — transfer and payment fees are on us.',
+    'soonT.note': '* Dropping-soon items aren\'t on sale yet — tap Notify me and we\'ll ping you first when they land.',
+    'grid.soonEmptyT': 'New picks in this category are dropping soon',
+    'grid.soonEmptyD': 'Nothing ready to buy here just yet — meet the ones on the way first.',
+    'grid.soonEmptyBtn': 'See what\'s dropping soon',
+    'dm.label': '📷 DM @iamregent.th on Instagram',
+    'f.famGoeunName': 'Goeunshop', 'f.famGoeunRole': 'Bangkok family warehouse outlet', 'f.famGoeunOpt': 'Goeunshop · Bangkok family warehouse outlet',
+    'install.qIos': 'Share (□↑) → Add to Home Screen', 'install.qAnd': '⋮ menu → Install app',
+    'pdsec.complianceT': '🛡️ Please check before use',
+    'pdsec.compliance': 'Genuine guarantee — every item we sell is genuine, checked and packed at our Korea warehouse. For beauty and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur — check the ingredients before use. These products are not medicines and are not intended to diagnose, treat or cure any disease.'
   },
 
   th: {
@@ -2560,7 +2651,7 @@ var STR = {
     'rank.title': 'มาแรงตอนนี้!', 'rank.sub': 'เรียงตามไอเท็มที่คนช้อป iamregent กำลังค้นหากันมากที่สุด',
     'rank.titleBkk': '⚡ ของพร้อมส่งจากกรุงเทพฯ', 'rank.subBkk': 'มีของรออยู่ในคลังกรุงเทพฯ ออกของวันถัดไป',
     'rank.titleKr': '✈️ ไอเท็มรวมพัสดุจากเกาหลี', 'rank.subKr': 'รวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว',
-    'rank.titleNew': '🆕 ใหม่ • กำลังจะมา', 'rank.subNew': 'จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย',
+    'rank.titleNew': '🆕 ใหม่ • กำลังจะมา', 'rank.subNew': 'ไอเท็มใหม่จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อน',
     'sort.pop': 'ยอดนิยม', 'sort.low': 'ราคาต่ำ→สูง', 'sort.high': 'ราคาสูง→ต่ำ', 'sort.new': 'ใหม่ก่อน',
     'chip.all': 'ทั้งหมด', 'chip.bkk': '⚡ สต็อกกทม.', 'chip.kr': '✈️ รวมพัสดุ',
     'chip.gb': '💎 ซื้อร่วมกัน', 'chip.soon': '🆕 เร็ว ๆ นี้',
@@ -2585,10 +2676,10 @@ var STR = {
     'gb.title': 'ซื้อร่วมกัน • ราคาพรีเพด',
     'gb.sub': 'พอมีคนอยากได้ไอเท็มเดียวกันหลายคน เรารวมออเดอร์นำเข้าให้ และคุณจ่ายถูกกว่าราคาปกติ',
     'gb.reqLink': 'หาไอเท็มที่อยากได้ไม่เจอ?',
-    'gb.foot': '* เมื่อครบเป้าหมาย เราจะแจ้งกำหนดออกของให้ทราบ คำสั่งซื้อแบบพรีเพด (Prepaid) จะยืนยันหลังตรวจยอดโอน และถ้ายกเลิกจะคืนเงินเต็มจำนวน',
+    'gb.foot': '* แต่ละรอบปิดรับวันที่ 23:59 (เวลาไทย) ของวันสิ้นเดือน หากไม่ครบจำนวนเป้าหมาย เราคืนเงินเต็มจำนวน 100% ให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง) คำสั่งซื้อพรีเพดจะยืนยันหลังตรวจยอดโอน',
     'gb.goal': 'เป้าหมาย {n} ชิ้น', 'gb.taken': 'มีคนสั่งแล้ว {n} ชิ้น', 'gb.start': 'เปิดรับแล้ว',
     'gb.prepaid': 'ราคาพรีเพด', 'gb.regular': 'ราคาปกติ', 'gb.join': 'ร่วมซื้อดีลนี้',
-    'gb.note': 'จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ พอมีออเดอร์เข้ามาเราจะแจ้งกำหนดออกของให้เลย',
+    'gb.note': 'จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ หากถึงวันปิดรับ (สิ้นเดือน 23:59 เวลาไทย) แล้วยังไม่ครบเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)',
 
     'rq.title': 'ฝากซื้อสินค้าเกาหลี',
     'rq.sub': 'อยากได้อะไรจากเกาหลี บอกมาได้เลย จะสั่งในราคาปกติ หรือจ่ายล่วงหน้า (Prepaid) เพื่อร่วมซื้อแบบรวมออเดอร์ให้ได้ราคาถูกลงก็ได้',
@@ -2600,9 +2691,9 @@ var STR = {
     'rq.qtyLbl': 'จำนวน', 'rq.contactLbl': 'ช่องทางติดต่อ *', 'rq.contactPh': 'เบอร์มือถือหรือ LINE ID',
     'rq.memoLbl': 'หมายเหตุ', 'rq.memoPh': 'งบที่รับได้ ช่วงเวลาที่อยากได้ หรืออยากจ่ายล่วงหน้า (ไม่บังคับ)',
     'rq.submit': 'ส่งคำขอฝากซื้อ',
-    'rq.privacy': 'ช่องทางติดต่อของคุณมีแค่ทีมงานเห็นเท่านั้น ส่งคำขอทางอีเมลแล้วถือว่ารับเรื่องเรียบร้อย',
+    'rq.privacy': 'ช่องทางติดต่อของคุณมีแค่ทีมงานเห็นเท่านั้น ส่งคำขอทางอีเมลแล้วถือว่ารับเรื่องเรียบร้อย หรือส่งเลขที่คำขอมาที่ DM Instagram @iamregent.th เราก็รีบเช็กให้เลย',
     'rq.noLbl': 'เลขที่คำขอ', 'rq.sendMail': '📧 ส่งทางอีเมล', 'rq.copy': '📋 คัดลอกข้อความ',
-    'rq.copyHint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งมาที่ info@regentinter.com',
+    'rq.copyHint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งมาที่ info@regentinter.com หรือส่งเลขที่คำขอมาที่ DM Instagram @iamregent.th ก็ได้',
     'rq.again': 'ฝากซื้อรายการใหม่',
     'rq.listTitle': 'คำขอของฉัน', 'rq.listCount': 'รายการ',
     'rq.listHint': 'แชร์ไปชวนเพื่อนซื้อด้วยกันได้นะ',
@@ -2625,7 +2716,7 @@ var STR = {
     'f.app': 'โหลดแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
-    'f.faqNote': 'ยังมีคำถามอยู่? ทักแชท 1:1 หรืออีเมลมาที่ info@regentinter.com ได้เลย',
+    'f.faqNote': 'ยังมีคำถามอยู่? ทักแชท 1:1 อีเมลมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th ได้เลย',
     'f.biz.name': 'ชื่อบริษัท', 'f.biz.ceo': 'กรรมการผู้มีอำนาจ', 'f.biz.reg': 'เลขทะเบียนนิติบุคคล', 'f.biz.addr': 'ที่ตั้งสำนักงานใหญ่',
     'f.biz.email': 'อีเมล', 'f.biz.web': 'เว็บไซต์',
     'c.title': 'ทักแชท 1:1', 'c.lead': 'ฝากชื่อ ช่องทางติดต่อ และข้อความไว้ได้เลย เดี๋ยวเราตอบกลับทางอีเมล',
@@ -2667,15 +2758,15 @@ var STR = {
     'co.pay2d': 'จ่ายกับพนักงานส่งของตอนรับสินค้า เหมาะกับที่อยู่ต่างจังหวัด',
     'co.consent': 'ยินยอมให้เก็บและใช้ชื่อ ช่องทางติดต่อ และที่อยู่ เพื่อดำเนินการสั่งซื้อและจัดส่ง *',
     'co.submit': 'ยืนยันคำสั่งซื้อ',
-    'co.note': 'ยังไม่มีการเรียกเก็บเงินตอนนี้ สร้างคำสั่งซื้อแล้วส่งให้เราทางอีเมล เดี๋ยวเราตรวจสอบและติดต่อกลับ',
+    'co.note': 'ยังไม่มีการเรียกเก็บเงินตอนนี้ สร้างคำสั่งซื้อแล้วส่งให้เราทางอีเมล เดี๋ยวเราตรวจสอบและติดต่อกลับ หรือส่งเลขที่คำสั่งซื้อมาที่ DM Instagram @iamregent.th เราก็รีบเช็กให้',
     'co.errName': 'ใส่ชื่อผู้รับก่อนน้า', 'co.errPhone': 'ใส่ช่องทางติดต่อก่อนน้า',
     'co.errAddr': 'ใส่ที่อยู่จัดส่งก่อนน้า', 'co.errConsent': 'กรุณายินยอมให้ใช้ข้อมูลส่วนบุคคลก่อนน้า',
     'co.errEmpty': 'ตะกร้ายังว่างอยู่น้า',
 
     'done.title': 'ใบสั่งซื้อพร้อมส่งแล้ว!',
-    'done.lead': 'กดปุ่มด้านล่างเพื่อส่งให้เรา ถ้าไม่ส่ง ออเดอร์จะไม่ถึงเราน้า',
+    'done.lead': 'ใบสั่งซื้อพร้อมแล้ว! กดปุ่มด้านล่างเพื่อส่งทางอีเมล หรือส่งเลขที่คำสั่งซื้อมาที่ DM Instagram @iamregent.th เราก็รีบเช็กให้เลย',
     'done.no': 'เลขที่คำสั่งซื้อ', 'done.send': '📧 ส่งใบสั่งซื้อทางอีเมล', 'done.copy': '📋 คัดลอกใบสั่งซื้อ',
-    'done.hint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งไปที่ info@regentinter.com',
+    'done.hint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งไปที่ info@regentinter.com หรือส่งเลขที่คำสั่งซื้อมาที่ DM Instagram @iamregent.th ก็ได้',
     'done.after': 'พอได้รับแล้ว เราจะเช็กสต็อกและตอบกลับภายใน 1 วัน ฝากแจ้งเลขที่คำสั่งซื้อไว้ด้วยนะ',
     'done.close': 'ปิด',
     'eml.subject': '[iamregent] คำสั่งซื้อ {no}', 'eml.header': '[iamregent ใบสั่งซื้อ]',
@@ -2746,8 +2837,8 @@ var STR = {
     'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · กรรมการผู้มีอำนาจ Gornrawan Khemkaw',
     'sel.reg': 'เลขทะเบียนนิติบุคคล', 'sel.addr': 'ที่ตั้งสำนักงานใหญ่',
     'sel.email': 'อีเมล', 'sel.web': 'เว็บไซต์', 'sel.retT': 'เปลี่ยน • คืนสินค้า',
-    'sel.retD': 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อแบบพรีเพดคืนเงินเต็มจำนวนถ้าไม่ถึงเป้าหมายหรือยกเลิก อยากเปลี่ยนหรือคืนสินค้า ส่งอีเมลมาที่ info@regentinter.com',
-    'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าให้ อยากได้ข้อมูลเพิ่มเติม ถามใน Q&A ได้เลย',
+    'sel.retD': 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อซื้อร่วมกันแบบพรีเพดหากไม่ถึงเป้าหมายหรือยกเลิก จะคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง) หากสินค้าเสียหายหรือส่งผิดชิ้น ถ่ายรูปในวันที่ได้รับส่งมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th เราจะส่งใหม่หรือคืนเงินเต็มจำนวนให้ (กรณีเก็บเงินปลายทาง ตรวจพัสดุต่อหน้าพนักงานส่งของ)',
+    'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าของแท้ให้ หากพบว่าไม่ใช่ของแท้ คืนเงินเต็มจำนวน อยากได้ข้อมูลเพิ่มเติม ถามใน Q&A ได้เลย',
     'share.msg': '{name} • {price}\niamregent — ไอเท็มเกาหลีที่คัดมาเพื่อคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
@@ -2755,9 +2846,9 @@ var STR = {
     'share.copyFail': 'คัดลอกไม่ได้ กดลิงก์ด้านล่างค้างไว้เพื่อคัดลอกนะ',
     'share.hint': 'ใครเปิดลิงก์นี้จะเห็นหน้ารายละเอียดไอเท็มนี้ทันที วางใน LINE, KakaoTalk หรือ DM Instagram ได้เลย',
 
-    'lo.title': 'เช็กออเดอร์ • สถานะคำขอ', 'lo.lead': 'ใส่เลขที่คำสั่งซื้อ (IAM-…) หรือเลขที่คำขอ (REQ-…) แล้วกดเช็กเลย เราจะตอบกลับทางอีเมล',
+    'lo.title': 'เช็กออเดอร์ • สถานะคำขอ', 'lo.lead': 'ใส่เลขที่คำสั่งซื้อ (IAM-…) หรือเลขที่คำขอ (REQ-…) แล้วกดเช็กเลย เราจะตอบกลับทางอีเมลหรือ DM Instagram @iamregent.th',
     'lo.noLbl': 'เลขที่คำสั่งซื้อหรือคำขอ', 'lo.btn': 'เช็กสถานะ', 'lo.err': 'ใส่เลขที่ก่อนน้า',
-    'lo.note': 'ถ้ายังไม่ได้ส่งใบสั่งซื้อหรือคำขอทางอีเมล เราไม่ได้รับเรื่องและเช็กให้ไม่ได้นะ ส่งอีเมลมาอีกครั้งได้เลย',
+    'lo.note': 'ถ้าส่งใบสั่งซื้อหรือคำขอมาทางอีเมล (info@regentinter.com) หรือ DM Instagram @iamregent.th แล้ว เราช่วยเช็กให้ได้เลย ถ้ายังไม่ได้ส่ง กดปุ่มส่งอีเมลในใบสั่งซื้ออีกครั้งได้นะ',
     'lo.subject': '[iamregent] ตรวจสอบ {no}', 'lo.body': 'สวัสดี ขอเช็กสถานะตามเลขที่ด้านล่างนี้ค่ะ\n\nเลขที่: {no}\n\nชื่อ:\nช่องทางติดต่อ:\n\nขอบคุณค่ะ',
 
     'brand.title': 'ขายบน iamregent', 'brand.headline': 'แบรนด์เกาหลีของคุณ ส่งตรงถึงคนไทย Gen Z & มิลเลนเนียล',
@@ -2781,7 +2872,21 @@ var STR = {
     'install.andTitle': 'Android · Chrome', 'install.and1': '① แตะเมนู ⋮ ที่มุมขวาบน',
     'install.and2': '② เลือก “ติดตั้งแอป” หรือ “เพิ่มไปยังหน้าจอโฮม”', 'install.and3': '③ แตะ “ติดตั้ง” เป็นอันเสร็จ',
     'install.desktopTitle': 'คอมพิวเตอร์ · Chrome / Edge', 'install.desktop1': '① คลิกไอคอนติดตั้งข้างแถบที่อยู่',
-    'install.desktop2': '② เลือก “ติดตั้ง” แล้วเปิดใช้เหมือนแอป', 'install.gotit': 'ตกลง'
+    'install.desktop2': '② เลือก “ติดตั้ง” แล้วเปิดใช้เหมือนแอป', 'install.gotit': 'ตกลง',
+    'gb.closeLabel': 'ปิดรับ', 'gb.closeAt': '23:59 (เวลาไทย)',
+    'gb.refundShort': 'ถ้าไม่ครบเป้าหมาย: คืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ · ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)',
+    'gb.rule1t': 'วันปิดรับ', 'gb.rule1d': 'รอบนี้ปิดรับวันที่ {date} เวลา 23:59 (เวลาไทย)',
+    'gb.rule2t': 'ไม่ถึงเป้า คืนเงิน 100% อัตโนมัติ', 'gb.rule2d': 'หากไม่ครบจำนวนเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ',
+    'gb.rule3t': 'ไม่มีค่าธรรมเนียมคืนเงิน', 'gb.rule3d': 'ไม่มีหักค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง',
+    'soonT.note': '* สินค้าเร็ว ๆ นี้ยังไม่เปิดขาย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อนเมื่อของถึง',
+    'grid.soonEmptyT': 'ไอเท็มใหม่ในหมวดนี้กำลังจะมา',
+    'grid.soonEmptyD': 'ตอนนี้ยังไม่มีสินค้าที่พร้อมขายในหมวดนี้ ลองดูของที่กำลังจะมาก่อนได้เลย',
+    'grid.soonEmptyBtn': 'ดูไอเท็มใหม่ • กำลังจะมา',
+    'dm.label': '📷 ส่ง DM ถึง @iamregent.th ใน Instagram',
+    'f.famGoeunName': 'Goeunshop โกอึนช็อป', 'f.famGoeunRole': 'ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ', 'f.famGoeunOpt': 'Goeunshop โกอึนช็อป · ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ',
+    'install.qIos': 'แชร์ (□↑) → เพิ่มไปยังหน้าจอโฮม', 'install.qAnd': 'เมนู ⋮ → ติดตั้งแอป',
+    'pdsec.complianceT': '🛡️ โปรดตรวจสอบก่อนใช้',
+    'pdsec.compliance': 'สินค้าของแท้ตามล็อตการนำเข้า · iamregent ตรวจและแพ็กเองจากคลังเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนใช้ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
   }
 };
 </script>
@@ -3025,20 +3130,23 @@ var SERVICES = [
     summary: { ko: '목표 인원 달성 시 즉시 발송', en: 'Ships as soon as the target is met', th: 'ส่งทันทีเมื่อครบเป้าหมาย' },
     detail: { ko: '선결제 시 약 10% 할인', en: 'About 10% off with Prepay', th: 'พรีเพดถูกกว่าประมาณ 10%' },
     label: { ko: '구매 서비스', en: 'Buying service', th: 'บริการสั่งซื้อ' },
-    lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다.',
-      en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price.',
-      th: 'เมื่อมีคนอยากได้สินค้าเดียวกันหลายคน เราจะนำเข้าแบบรวมและลดราคาให้ การจ่ายล่วงหน้าช่วยล็อกราคาที่ถูกกว่าปกติไว้' },
+    lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다. 모집 마감일까지 목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
+      en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price. If the target isn’t reached by the closing date, we automatically refund 100% within 3 business days — no refund fees (on us).',
+      th: 'เมื่อมีคนอยากได้สินค้าเดียวกันหลายคน เราจะนำเข้าแบบรวมและลดราคาให้ การจ่ายล่วงหน้าช่วยล็อกราคาที่ถูกกว่าปกติไว้ หากถึงวันปิดรับแล้วยังไม่ครบเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' },
     steps: [
       { d: '1', t: { ko: '참여 신청', en: 'Join the group buy', th: 'สมัครร่วมซื้อ' } },
-      { d: '2', t: { ko: '목표 수량 달성', en: 'Target quantity reached', th: 'ครบจำนวนเป้าหมาย' } },
+      { d: '2', t: { ko: '모집 마감 (매달 말일 23:59 방콕 시간)', en: 'Recruitment closes (month-end, 23:59 Bangkok time)', th: 'ปิดรับสมัคร (สิ้นเดือน 23:59 เวลาไทย)' } },
+      { d: '3', t: { ko: '미달 시 영업일 3일 이내 100% 전액 자동 환불 · 수수료 없음', en: 'If missed: 100% auto-refund within 3 business days · no fees', th: 'ถ้าไม่ครบเป้า: คืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ · ไม่มีค่าธรรมเนียม' } },
       { d: 'D+7', t: { ko: '한국 출고 · 방콕 도착', en: 'Ships from Korea · arrives in Bangkok', th: 'ออกจากเกาหลี · ถึงกรุงเทพฯ' } },
       { d: 'D+8', t: { ko: '개별 배송 완료', en: 'Delivered to each buyer', th: 'ส่งถึงผู้ร่วมซื้อแต่ละคน' } }
     ],
-    pay: { ko: '선결제(Prepaid) 입금 확인 후 확정 · 취소 시 전액 환불',
-      en: 'Confirmed once the prepayment clears · full refund if cancelled',
-      th: 'ยืนยันหลังตรวจยอดโอน · ยกเลิกได้ คืนเงินเต็มจำนวน' },
+    pay: { ko: '선결제(Prepaid) 입금 확인 후 확정 · 마감 전 취소 시 전액 환불 · 목표 미달 시 영업일 3일 이내 100% 자동 환불(수수료 없음)',
+      en: 'Confirmed once the prepayment clears · cancel before the deadline for a full refund · if the target isn’t met: 100% refunded automatically within 3 business days (no fees)',
+      th: 'ยืนยันหลังตรวจยอดโอน · ยกเลิกก่อนวันปิดรับ คืนเงินเต็มจำนวน · ถ้าไม่ถึงเป้าหมาย คืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ (ไม่มีค่าธรรมเนียม)' },
     notes: [
-      { ko: '목표에 못 미치면 전액 환불해 드립니다', en: 'If the target is not met you are refunded in full', th: 'หากไม่ถึงเป้าหมาย คืนเงินเต็มจำนวน' },
+      { ko: '모집은 매달 말일 23:59(방콕 시간)에 마감합니다', en: 'Each round closes at 23:59 (Bangkok time) on the last day of the month', th: 'แต่ละรอบปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย)' },
+      { ko: '목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불됩니다', en: 'If the target is not met, the full amount is refunded automatically within 3 business days', th: 'หากไม่ถึงเป้าหมาย คืนเงินเต็มจำนวน 100% อัตโนมัติภายใน 3 วันทำการ' },
+      { ko: '환불 수수료는 없습니다 — 송금·결제 수수료는 전액 당사 부담입니다', en: 'No refund fees — transfer and payment fees are on us', th: 'ไม่มีค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง' },
       { ko: '일반가보다 약 10% 저렴한 선결제가로 안내드립니다', en: 'Prepaid prices run about 10% below the regular price', th: 'ราคาพรีเพดถูกกว่าราคาปกติประมาณ 10%' }
     ],
     cta: { ko: '공동구매 참여하기', en: 'See group deals', th: 'ดูดีลซื้อร่วมกัน' } },
@@ -3071,9 +3179,9 @@ var SERVICES = [
 /* ---------- FAQ (customer centre) ---------- */
 var FAQ = [
   { q: { ko: '주문은 어떻게 하나요?', en: 'How do I order?', th: 'สั่งซื้อยังไง' },
-    a: { ko: '상품을 담아 주문서를 만들고, 만들어진 주문서를 이메일로 보내 주시면 접수됩니다. 보내지 않으면 저희에게 전달되지 않습니다.',
-      en: 'Add items, create the order, then send the finished order by email. If you do not send it, it does not reach us.',
-      th: 'เลือกสินค้า สร้างใบสั่งซื้อ แล้วส่งทางอีเมล หากไม่ส่ง เราจะไม่ได้รับเรื่อง' } },
+    a: { ko: '상품을 담아 주문서를 만들고, 만들어진 주문서를 이메일(info@regentinter.com)로 보내 주시면 접수됩니다. 또는 주문번호(IAM-…)를 인스타그램 @iamregent.th DM으로 보내 주셔도 빠르게 확인해 드려요.',
+      en: 'Add items and create your order, then send it by email to info@regentinter.com — that completes your order. You can also DM your order number (IAM-…) to @iamregent.th on Instagram and we\'ll check it right away.',
+      th: 'เลือกสินค้า สร้างใบสั่งซื้อ แล้วส่งทางอีเมล info@regentinter.com ถือว่ารับเรื่องเรียบร้อย หรือส่งเลขที่คำสั่งซื้อ (IAM-…) มาที่ DM Instagram @iamregent.th เราก็รีบเช็กให้เลย' } },
   { q: { ko: '언제 결제하나요?', en: 'When do I pay?', th: 'ชำระเงินเมื่อไหร่' },
     a: { ko: '주문서 작성만으로는 결제되지 않습니다. 방콕 도착 후 실물 사진과 금액을 안내드리고, 확인하신 뒤 PromptPay 또는 착불로 결제하시면 됩니다.',
       en: 'Creating an order charges nothing. When it lands in Bangkok we send a photo and the amount — pay by PromptPay or cash on delivery after you check.',
@@ -3083,9 +3191,29 @@ var FAQ = [
       en: 'Bangkok stock arrives in 1–2 days. Korea bundle orders reach Bangkok in about 5–7 days, plus 1–2 days within Thailand.',
       th: 'สต็อกกรุงเทพฯ ถึงใน 1–2 วัน ส่วนรวมพัสดุจากเกาหลีถึงกรุงเทพฯ ประมาณ 5–7 วัน และส่งในไทยอีก 1–2 วัน' } },
   { q: { ko: '주문을 취소하거나 환불받을 수 있나요?', en: 'Can I cancel or get a refund?', th: 'ยกเลิกหรือขอคืนเงินได้ไหม' },
-    a: { ko: '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 주문은 목표에 미달하거나 취소하시면 전액 환불해 드립니다.',
-      en: 'You can cancel any time before dispatch. Prepaid orders are refunded in full if the target is not met or you cancel.',
-      th: 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อแบบพรีเพดจะคืนเงินเต็มจำนวนหากไม่ถึงเป้าหมายหรือยกเลิก' } },
+    a: { ko: '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 공동구매는 모집 마감일까지 목표에 미달하거나 취소하시면 영업일 3일 이내 100% 전액 자동으로 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
+      en: 'You can cancel any time before dispatch. Prepaid group deals are automatically refunded 100% within 3 business days if the target isn\'t met by the closing date or you cancel — no refund fees (on us).',
+      th: 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อซื้อร่วมกันแบบพรีเพดหากไม่ถึงเป้าหมายภายในวันปิดรับหรือยกเลิก จะคืนเงินเต็มจำนวน 100% ให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' } },
+  { q: { ko: '공동구매는 언제 마감되고, 목표에 못 미치면 어떻게 되나요?', en: 'When does a group deal close, and what happens if the target isn\'t met?', th: 'ซื้อร่วมกันปิดรับเมื่อไหร่ ถ้ายอดไม่ครบเป้าหมายจะทำอย่างไร?' },
+    a: { ko: '공동구매 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 결제 금액을 100% 전액 자동 환불해 드리고, 환불 수수료는 없습니다(당사 부담).',
+      en: 'Group deals close at 23:59 (Bangkok time) on the last day of each month. If the target quantity isn\'t reached, we automatically refund 100% of what you paid within 3 business days — no refund fees (on us).',
+      th: 'รอบซื้อร่วมกันปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย) หากไม่ครบจำนวนเป้าหมาย เราคืนเงินให้อัตโนมัติ 100% ภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' } },
+  { q: { ko: '정말 정품인가요?', en: 'Is everything genuine?', th: 'สินค้าเป็นของแท้ไหม?' },
+    a: { ko: '네. iamregent는 태국 방콕 법인 REGENT INTERNATIONAL COMPANY LIMITED가 직접 운영하며, 한국 창고에서 직접 확인·검수한 정품만 판매합니다. 정품이 아닌 상품이 확인되면 전액 환불해 드립니다. 수령 후에는 유통기한·전성분·라벨 주의사항을 확인해 주세요.',
+      en: 'Yes. iamregent is run directly by REGENT INTERNATIONAL COMPANY LIMITED in Bangkok, and we only sell genuine items checked and packed at our Korea warehouse. If an item ever turns out not to be genuine, we refund you in full. After delivery, please check the expiry date, full ingredients and label cautions.',
+      th: 'ของแท้แน่นอน iamregent ดูแลโดยบริษัท REGENT INTERNATIONAL COMPANY LIMITED ที่กรุงเทพฯ เราขายเฉพาะสินค้าของแท้ที่ตรวจและแพ็กเองจากคลังเกาหลี หากพบว่าไม่ใช่ของแท้ เราคืนเงินเต็มจำนวน หลังได้รับสินค้าโปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลาก' } },
+  { q: { ko: '뷰티·건기식·식품은 사용 전에 무엇을 확인해야 하나요?', en: 'What should I check before using beauty, supplement or food items?', th: 'สินค้าความงาม อาหารเสริม และอาหาร ต้องตรวจสอบอะไรก่อนใช้?' },
+    a: { ko: '수령 후 유통기한·전성분·라벨 주의사항을 꼭 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있으니 성분을 확인한 뒤 사용해 주세요. 해당 상품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.',
+      en: 'After delivery, please check the expiry date, full ingredient list and label cautions. Results may vary by person and allergic reactions can occur — check the ingredients before use. These products are not medicines and are not intended to diagnose, treat or cure any disease.',
+      th: 'หลังได้รับสินค้า โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนใช้ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมก่อนใช้ สินค้าเหล่านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค' } },
+  { q: { ko: '통관과 태국어 라벨은 어떻게 되나요?', en: 'What about customs clearance and Thai labels?', th: 'ผ่านพิธีการศุลกากรและฉลากภาษาไทยอย่างไร?' },
+    a: { ko: '한국에서 보내는 합포장 상품은 태국 수입 통관 절차를 거칩니다. 태국어 라벨·성분 표시나 태국 FDA(อย.) 신고가 필요한 화장품·식품은 법령상 표시 기준을 갖춘 상품만 판매합니다. 통관이 지연되면 일정을 바로 안내드립니다.',
+      en: 'Korea bundle orders go through Thai import customs. Cosmetics and food that need Thai-language labelling or Thai FDA (อย.) registration are sold only once the required labelling and registration are in place. If customs causes a delay, we let you know right away.',
+      th: 'สินค้ารวมพัสดุจากเกาหลีต้องผ่านพิธีการนำเข้าไทย เครื่องสำอางและอาหารที่ต้องมีฉลากภาษาไทยหรือจดแจ้ง อย. ไทย เราขายเฉพาะสินค้าที่มีฉลากและเอกสารตามกฎหมายเรียบร้อยแล้ว หากศุลกากรล่าช้า เราจะแจ้งกำหนดใหม่ให้ทราบทันที' } },
+  { q: { ko: '배송 중 파손되거나 다른 상품이 왔어요.', en: 'My item arrived damaged or I got the wrong one.', th: 'สินค้าเสียหายระหว่างส่งหรือส่งผิดชิ้น?' },
+    a: { ko: '받으신 날 사진을 찍어 info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 보내 주세요. 확인 후 재발송 또는 전액 환불해 드립니다. 특히 착불(COD)은 택배기사 앞에서 박스와 상품을 확인하고 사진을 접수해 주시면 처리가 빠릅니다.',
+      en: 'Take a photo on the day it arrives and email info@regentinter.com or DM @iamregent.th on Instagram. Once we check it, we\'ll resend the item or refund you in full. For cash on delivery (COD), please check the parcel in front of the courier and send us a photo — it makes the fix much faster.',
+      th: 'ถ่ายรูปในวันที่ได้รับ แล้วส่งมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th ทางเราจะตรวจสอบและส่งชิ้นใหม่หรือคืนเงินเต็มจำนวนให้ทันที โดยเฉพาะเก็บเงินปลายทาง (COD) แนะนำให้ตรวจพัสดุต่อหน้าพนักงานส่งของและถ่ายรูปส่งมา จะช่วยให้จัดการได้เร็วขึ้น' } },
   { q: { ko: '찾는 상품이 없어요.', en: 'I cannot find what I want.', th: 'หาสินค้าที่ต้องการไม่เจอ' },
     a: { ko: "'이거 사주세요'에서 상품명이나 링크를 남겨 주세요. 저희가 찾아 가격과 일정을 안내드립니다.",
       en: 'Leave the name or a link in “Buy for Me”. We find it and come back with the price and timing.',
@@ -3097,9 +3225,9 @@ var POLICIES = {
   terms: {
     title: { ko: '서비스 이용약관', en: 'Terms of Service', th: 'ข้อกำหนดการใช้บริการ' },
     body: {
-      ko: '1. 본 사이트는 REGENT INTERNATIONAL COMPANY LIMITED가 운영하는 iamregent 쇼핑몰입니다.\n2. 주문은 주문서를 이메일로 보내 주신 뒤 당사가 재고와 일정을 확인하고 회신하는 방식으로 확정됩니다.\n3. 가격은 태국 바트(฿)로 표시하며, 국제 배송과 태국 내 배송비가 포함되거나 별도로 안내됩니다.\n4. 상품의 색상·포장은 제조사 사정에 따라 달라질 수 있습니다.\n5. 기재된 배송 기간은 예상치이며, 통관·기상 등 부득이한 사정으로 지연될 수 있습니다.\n6. 회원 가입 없이 이용할 수 있으며, 주문·요청을 위해 이름·연락처·주소를 받습니다.',
-      en: '1. This site is the iamregent shop operated by REGENT INTERNATIONAL COMPANY LIMITED.\n2. An order is confirmed when you send the order by email and we confirm stock and the delivery schedule.\n3. Prices are shown in Thai baht (฿). International and domestic delivery may be included or quoted separately.\n4. Product colours and packaging may vary by manufacturer.\n5. Delivery times are estimates and may be delayed by customs, weather or other circumstances.\n6. No account is required. We collect your name, contact and address to process orders and requests.',
-      th: '1. เว็บไซต์นี้เป็นร้าน iamregent บริหารโดย REGENT INTERNATIONAL COMPANY LIMITED\n2. คำสั่งซื้อจะยืนยันเมื่อคุณส่งใบสั่งซื้อทางอีเมล แล้วเราตรวจสต็อกและกำหนดส่งให้\n3. ราคาแสดงเป็นเงินบาทไทย (฿) ค่าขนส่งระหว่างประเทศและในไทยอาจรวมอยู่หรือแจ้งแยก\n4. สีและบรรจุภัณฑ์อาจแตกต่างตามผู้ผลิต\n5. ระยะเวลาส่งเป็นเพียงการประมาณ อาจล่าช้าจากพิธีการศุลกากรหรือสภาพอากาศ\n6. ไม่ต้องสมัครสมาชิก เราเก็บชื่อ ช่องทางติดต่อ และที่อยู่เพื่อดำเนินการสั่งซื้อ'
+      ko: '1. 본 사이트는 REGENT INTERNATIONAL COMPANY LIMITED가 운영하는 iamregent 쇼핑몰입니다.\n2. 주문은 주문서를 이메일(info@regentinter.com)이나 인스타그램 @iamregent.th DM으로 보내 주신 뒤 당사가 재고와 일정을 확인하고 회신하는 방식으로 확정됩니다.\n3. 가격은 태국 바트(฿)로 표시하며, 국제 배송과 태국 내 배송비가 포함되거나 별도로 안내됩니다.\n4. 상품의 색상·포장은 제조사 사정에 따라 달라질 수 있습니다.\n5. 기재된 배송 기간은 예상치이며, 통관·기상 등 부득이한 사정으로 지연될 수 있습니다.\n6. 회원 가입 없이 이용할 수 있으며, 주문·요청을 위해 이름·연락처·주소를 받습니다.\n7. [정품 보증] iamregent가 판매하는 모든 상품은 한국 창고에서 직접 확인·검수한 정품입니다. 정품이 아닌 것으로 확인된 상품은 전액 환불해 드립니다.\n8. [통관·라벨] 해외 배송 상품은 태국 수입 통관 절차를 거칩니다. 태국어 라벨·성분 표시나 태국 FDA(อย.) 신고가 필요한 화장품·식품은 법령상 표시 기준을 갖춘 상품만 판매하며, 통관이 지연되면 일정을 별도로 안내드립니다.\n9. [배송 파손·오배송] 수령한 상품이 파손되었거나 주문과 다른 상품이 온 경우, 수령 당일 사진을 info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 접수해 주시면 확인 후 재발송 또는 전액 환불해 드립니다. 특히 착불(COD) 수령 시에는 택배기사 앞에서 상품을 확인하고 사진을 접수해 주세요.\n10. [교환·환불] 출고 전에는 언제든 취소할 수 있습니다. 배송 완료 후 단순 변심에 의한 교환·환불은 미개봉 상품에 한해 문의해 주세요.\n11. [공동구매] 선결제(Prepaid) 공동구매는 모집 마감일(매달 말일 23:59 방콕 시간)까지 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).\n12. [뷰티·식품 안내] 뷰티·건기식·식품은 수령 후 유통기한·전성분·라벨 주의사항을 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있습니다. 해당 상품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.',
+      en: '1. This site is the iamregent shop operated by REGENT INTERNATIONAL COMPANY LIMITED.\n2. An order is confirmed when you send the order by email (info@regentinter.com) or as a DM to @iamregent.th on Instagram and we confirm stock and the delivery schedule.\n3. Prices are shown in Thai baht (฿). International and domestic delivery may be included or quoted separately.\n4. Product colours and packaging may vary by manufacturer.\n5. Delivery times are estimates and may be delayed by customs, weather or other circumstances.\n6. No account is required. We collect your name, contact and address to process orders and requests.\n7. [Genuine products] Every item we sell is genuine and checked and packed at our Korea warehouse. If an item is ever found not to be genuine, we refund you in full.\n8. [Customs & labels] Imported orders go through Thai customs. Cosmetics and food that require Thai-language labelling or Thai FDA (อย.) registration are sold only when the required labelling and registration are in place. If customs delays an order, we will let you know the new schedule.\n9. [Damaged or wrong items] If your item arrives damaged or you receive the wrong product, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram. After we check it, we will resend the item or refund you in full. For cash on delivery (COD), please check the item in front of the courier and send us a photo.\n10. [Exchanges & returns] You can cancel anytime before dispatch. Change-of-mind exchanges or returns after delivery are accepted for unopened items — just contact us.\n11. [Group deals] Prepaid group deals are automatically refunded 100% within 3 business days if the target quantity isn\'t reached by the closing date (month-end, 23:59 Bangkok time). There are no refund fees — fees are on us.\n12. [Beauty & food notice] For beauty, health supplement and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur. These products are not medicines and are not intended to diagnose, treat or cure any disease.',
+      th: '1. เว็บไซต์นี้เป็นร้าน iamregent บริหารโดย REGENT INTERNATIONAL COMPANY LIMITED\n2. คำสั่งซื้อจะยืนยันเมื่อคุณส่งใบสั่งซื้อทางอีเมล (info@regentinter.com) หรือ DM Instagram @iamregent.th แล้วเราตรวจสต็อกและกำหนดส่งให้\n3. ราคาแสดงเป็นเงินบาทไทย (฿) ค่าขนส่งระหว่างประเทศและในไทยอาจรวมอยู่หรือแจ้งแยก\n4. สีและบรรจุภัณฑ์อาจแตกต่างตามผู้ผลิต\n5. ระยะเวลาส่งเป็นเพียงการประมาณ อาจล่าช้าจากพิธีการศุลกากรหรือสภาพอากาศ\n6. ไม่ต้องสมัครสมาชิก เราเก็บชื่อ ช่องทางติดต่อ และที่อยู่เพื่อดำเนินการสั่งซื้อ\n7. [รับประกันของแท้] สินค้าทุกชิ้นเป็นของแท้ที่เราตรวจและแพ็กเองจากคลังเกาหลี หากพบว่าไม่ใช่ของแท้ เราคืนเงินเต็มจำนวน\n8. [ศุลกากรและฉลาก] สินค้านำเข้าต้องผ่านพิธีการศุลกากรไทย เครื่องสำอางและอาหารที่ต้องมีฉลากภาษาไทยหรือจดแจ้ง อย. ไทย จะวางขายเฉพาะสินค้าที่มีฉลากและเอกสารตามกฎหมายเท่านั้น หากศุลกากรล่าช้า เราจะแจ้งกำหนดใหม่ให้ทราบ\n9. [สินค้าเสียหายหรือส่งผิด] หากได้รับสินค้าเสียหายหรือไม่ตรงกับคำสั่งซื้อ ให้ถ่ายรูปในวันที่ได้รับส่งมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th เราจะตรวจสอบแล้วส่งใหม่หรือคืนเงินเต็มจำนวนให้ (กรณีเก็บเงินปลายทาง (COD) ตรวจสินค้าต่อหน้าพนักงานส่งของและถ่ายรูปส่งมา)\n10. [เปลี่ยนหรือคืนสินค้า] ยกเลิกได้ตลอดก่อนออกของ หลังได้รับสินค้าแล้วขอเปลี่ยนหรือคืนเพราะเปลี่ยนใจได้สำหรับสินค้ายังไม่แกะซีล ติดต่อเราได้เลย\n11. [ซื้อร่วมกัน] คำสั่งซื้อพรีเพด (Prepaid) หากไม่ครบจำนวนเป้าหมายภายในวันปิดรับ (สิ้นเดือน 23:59 เวลาไทย) จะได้รับคืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)\n12. [สินค้าความงามและอาหาร] สินค้าความงาม อาหารเสริม และอาหาร โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากหลังได้รับสินค้า ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ สินค้าเหล่านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
     }
   },
   privacy: {
@@ -3256,8 +3384,10 @@ function setLang(l, manual) {
   renderQuick();
   renderChips();
   renderDeals();
+  renderSoonTeaser();
   renderGrid();
   renderGroupBuys();
+  renderGbRules();
   renderServices();
   renderBrandBenefits();
   renderReqList();
@@ -3348,8 +3478,9 @@ function chipGo(k) {
   curQuery = '';
   var qi = el('q'); if (qi) qi.value = '';
   var clear = el('qClear'); if (clear) clear.classList.remove('on');
+  if (k === 'soon') { curCat = 'all'; curFilter = 'all'; syncCatPanel(); renderQuick(); renderChips(); renderGrid(); scrollTo2('soon'); return; } /* 출시 예정은 전용 티저 섹션으로 */
   if (k === 'all') { curCat = 'all'; curFilter = 'all'; }
-  else if (k === 'bkk' || k === 'kr' || k === 'thkr' || k === 'krkr' || k === 'soon') { curFilter = k; curCat = 'all'; }
+  else if (k === 'bkk' || k === 'kr' || k === 'thkr' || k === 'krkr') { curFilter = k; curCat = 'all'; }
   else if (k.indexOf('c:') === 0) { curCat = k.slice(2); curFilter = 'all'; }
   syncCatPanel();
   renderQuick(); renderChips(); renderGrid();
@@ -3611,6 +3742,16 @@ function quickAdd(id) {
   addToCart(id, 1);
 }
 
+/* ---------- dropping soon teaser (#soon) ---------- */
+function renderSoonTeaser() {
+  var box = el('soonGrid');
+  if (!box) return;
+  var list = PRODUCTS.filter(function (p) { return p.status !== 'ready'; });
+  box.innerHTML = list.map(function (p) { return cardHTML(p, false); }).join('');
+  var cnt = el('soonCount');
+  if (cnt) cnt.textContent = t('grid.count', { n: list.length });
+}
+
 /* ---------- deals ---------- */
 function renderDeals() {
   var box = el('dealGrid');
@@ -3626,6 +3767,7 @@ function matchesQuery(p, q) {
 }
 function gridList() {
   var list = PRODUCTS.filter(function (p) {
+    if (p.status !== 'ready' && !curQuery && curFilter !== 'soon') return false; /* 출시 예정은 아래 #soon 티저 섹션으로 분리 */
     if (curCat !== 'all' && p.cat !== curCat) return false;
     if (curFilter !== 'all' && curFilter !== 'soon' && ROUTES.indexOf(curFilter) !== -1 && routeKey(p) !== curFilter) return false;
     if (curFilter === 'soon' && p.status !== 'soon') return false;
@@ -3645,11 +3787,17 @@ function renderGrid() {
   if (!box) return;
   var list = gridList();
   var rk = ROUTES.indexOf(curFilter) !== -1 ? curFilter : '';
+  var soonHit = PRODUCTS.some(function (p) {
+    return p.status !== 'ready' && (curCat === 'all' || p.cat === curCat) && matchesQuery(p, curQuery);
+  });
   box.innerHTML = list.length ? list.map(function (p) { return cardHTML(p, curSort === 'pop'); }).join('')
     : (rk
       ? '<div class="empty-note"><b>' + esc(t('grid.routeEmptyT')) + '</b>' + esc(t('grid.routeEmptyD')) +
         '<div style="margin-top:12px"><button class="pd-rev-btn primary" type="button" onclick="requestFor(\'\')">' + esc(t('grid.routeEmptyBtn')) + '</button></div></div>'
-      : '<div class="empty-note"><b>' + esc(t('grid.emptyT')) + '</b>' + esc(t('grid.emptyD')) + '</div>');
+      : (soonHit
+        ? '<div class="empty-note"><b>' + esc(t('grid.soonEmptyT')) + '</b>' + esc(t('grid.soonEmptyD')) +
+          '<div style="margin-top:12px"><button class="pd-rev-btn primary" type="button" onclick="scrollTo2(\'soon\')">' + esc(t('grid.soonEmptyBtn')) + '</button></div></div>'
+        : '<div class="empty-note"><b>' + esc(t('grid.emptyT')) + '</b>' + esc(t('grid.emptyD')) + '</div>'));
   var title, sub;
   if (curQuery) { title = t('grid.search', { q: curQuery }); sub = t('rank.sub'); }
   else if (curFilter === 'bkk') { title = t('rank.titleBkk'); sub = t('rank.subBkk'); }
@@ -3664,6 +3812,30 @@ function renderGrid() {
 }
 
 /* ---------- group buy ---------- */
+/* 모집 마감일 = 매달 말일 23:59 (방콕 시간) — 언어별 표기 */
+var GB_MON_EN = ['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+var GB_MON_TH = ['ม.ค.','ก.พ.','มี.ค.','เม.ย.','พ.ค.','มิ.ย.','ก.ค.','ส.ค.','ก.ย.','ต.ค.','พ.ย.','ธ.ค.'];
+function gbDeadline() {
+  var b = new Date(Date.now() + 7 * 3600000); /* Bangkok wall clock */
+  var y = b.getUTCFullYear(), m = b.getUTCMonth();
+  var d = new Date(Date.UTC(y, m + 1, 0)).getUTCDate();
+  var p2 = function (n) { return (n < 10 ? '0' : '') + n; };
+  if (lang === 'ko') return y + '.' + p2(m + 1) + '.' + p2(d);
+  if (lang === 'th') return d + ' ' + GB_MON_TH[m] + ' ' + (y + 543);
+  return d + ' ' + GB_MON_EN[m] + ' ' + y;
+}
+function renderGbRules() {
+  var box = el('gbRules');
+  if (!box) return;
+  var rules = [
+    { ico: '🗓️', t: t('gb.rule1t'), d: t('gb.rule1d', { date: gbDeadline() }) },
+    { ico: '💸', t: t('gb.rule2t'), d: t('gb.rule2d') },
+    { ico: '✅', t: t('gb.rule3t'), d: t('gb.rule3d') }
+  ];
+  box.innerHTML = rules.map(function (r) {
+    return '<div class="gb-rule"><span class="gb-rule-ico" aria-hidden="true">' + r.ico + '</span><div><div class="gb-rule-t">' + esc(r.t) + '</div><div class="gb-rule-d">' + esc(r.d) + '</div></div></div>';
+  }).join('');
+}
 function renderGroupBuys() {
   var box = el('gbGrid');
   if (!box) return;
@@ -3683,6 +3855,8 @@ function renderGroupBuys() {
           '<span>' + esc(t('gb.goal', { n: g.goal })) + '</span></div></div>' +
       '</div>' +
       '<button class="gb-join" type="button" onclick="joinGroup(\'' + g.id + '\',\'' + g.prepaid + '\')">' + esc(t('gb.join')) + '</button>' +
+      '<div class="gb-close">🗓️ ' + esc(t('gb.closeLabel')) + ' <b>' + esc(gbDeadline()) + ' ' + esc(t('gb.closeAt')) + '</b></div>' +
+      '<p class="gb-refund">' + esc(t('gb.refundShort')) + '</p>' +
     '</div>';
   }).join('');
 }
@@ -3710,8 +3884,9 @@ function navGo(target, silent) {
   if (target === 'groupbuy') { scrollTo2('groupbuy'); return; }
   if (target === 'request') { scrollTo2('request'); return; }
   if (target === 'rank') { chipGo('all'); scrollTo2('shop'); return; }
-  if (target === 'bkk' || target === 'kr' || target === 'new') {
-    chipGo(target === 'new' ? 'soon' : target);
+  if (target === 'new') { if (!silent) scrollTo2('soon'); return; }
+  if (target === 'bkk' || target === 'kr') {
+    chipGo(target);
     if (!silent) scrollTo2('shop');
     return;
   }
@@ -4321,6 +4496,7 @@ function renderPdInfoSection(p) {
       return '<tr><th scope="row">' + esc(r[0]) + '</th><td>' + esc(r[1]) + '</td></tr>';
     }).join('') + '</tbody></table>' +
     '<p class="pd-detail-notice">' + esc(t('pdsec.notice')) + '</p>' +
+    '<div class="pd-compliance"><b>' + esc(t('pdsec.complianceT')) + '</b><p>' + esc(t('pdsec.compliance')) + '</p></div>' +
   '</div>';
 }
 function renderPdDetailSection(p) {
@@ -4742,6 +4918,7 @@ function renderDone() {
       '<a class="btn-primary" href="' + esc(mailto(SHOP_MAIL, t('eml.subject', { no: o.no }), orderBody(o))) + '" onclick="toast(t(\'toast.mail\'))">' + esc(t('done.send')) + '</a>' +
       '<button class="btn-secondary" type="button" onclick="copyOrder()">' + esc(t('done.copy')) + '</button></div>' +
     '<div class="req-note" style="margin-top:9px">' + esc(t('done.hint')) + '</div>' +
+    '<a class="dm-link" href="https://ig.me/m/iamregent.th" target="_blank" rel="noopener">' + esc(t('dm.label')) + '</a>' +
     '<div class="req-note" style="margin-top:6px">' + esc(t('done.after')) + '</div>' +
     '<button class="btn-plain" type="button" onclick="closeOv(\'doneOv\')">' + esc(t('done.close')) + '</button>';
   el('doneSheet').innerHTML = html;
