@@ -696,6 +696,18 @@
   .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(13,37,66,0.5); }
   .ig-mock-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
   .ig-cap { margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: right; }
+  /* iamregent (04): storefront mock lifted to the top of the right column; 01/02 sales methods sit side by side beneath it */
+  #iamregent-platform .ig-split { align-items: start; }
+  .ig-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
+  .ig-modes .ig-feature { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 14px 16px; }
+  .ig-modes .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
+  .ig-modes .ig-num { padding-top: 0; margin-bottom: 5px; }
+  .ig-modes .ig-title { font-size: 15px; margin-bottom: 5px; }
+  .ig-modes .ig-desc { font-size: 13px; line-height: 1.65; }
+  @media (max-width: 600px) {
+    .ig-modes { grid-template-columns: 1fr; gap: 8px; }
+    .ig-modes .ig-feature { padding: 12px 14px; }
+  }
 
   /* iamregent: 3 sales areas · 4 categories · trust & delivery */
   .ig-kicker2 { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; }
@@ -762,10 +774,16 @@
     box-shadow: 0 14px 28px -16px rgba(31,86,214,0.65); cursor: pointer; text-decoration: none; }
   .ig-cta:hover { filter: brightness(1.06); }
   .gs-cta { background: linear-gradient(90deg, #f2695c, #e5328d); box-shadow: 0 14px 28px -16px rgba(229,50,141,0.7); }
+  /* Brand logo badge — shared by 04 iamregent & 05 Goeunshop.
+     Outer white box keeps the original iamregent card size at every width (flat horizontal rectangle,
+     same padding/radius/border) while the inner horizontal logo sits at half its former size, centred. */
   .gs-logo-card { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 18px; padding: 14px 14px 10px;
     display: flex; flex-direction: column; align-items: center; justify-content: center;
+    min-height: 166.36px;
     box-shadow: 0 30px 64px -34px rgba(229,50,141,0.4), 0 8px 20px -12px rgba(13,37,66,0.14); }
-  .gs-logo-card img { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }
+  @media (min-width: 861px) and (max-width: 1103px) { .gs-logo-card { min-height: calc(31.156px + 12.25vw); } }
+  @media (max-width: 501px) { .gs-logo-card { min-height: calc(32.679px + 26.63vw); } }
+  .gs-logo-card img { display: block; width: 50%; max-width: 220px; height: auto; margin: 0 auto; object-fit: contain; }
   .gs-logo-cap { margin-top: 4px; font-size: 12px; color: #94a3b8; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(13,37,66,0.14); }
   .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
@@ -1872,21 +1890,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากการวิจัยความต้องการของกลุ่ม Gen Z และวัยทำงานในไทย เปิดให้บริการใน 3 รูปแบบ ได้แก่ การจำหน่ายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอของลูกค้าพร้อมระบบซื้อร่วมกัน (Group Buy) และการเปิดร้านจำหน่ายโดยแบรนด์พันธมิตรโดยตรง</span>
         </p>
 
-        <div style="margin-top:24px;">
-          <div class="ig-feature">
-            <div class="ig-num">01</div>
-            <div>
-              <div class="ig-title"><span data-lang="ko">일반 판매 (직사입)</span><span data-lang="en">Direct Sale (Own Stock)</span><span data-lang="th">ขายตรง (นำเข้าเอง)</span></div>
-              <div class="ig-desc"><span data-lang="ko">태국 10~30대의 니즈를 면밀히 리서치해 수요가 높은 인기 한국 제품만을 엄선해 판매합니다.</span><span data-lang="en">We research Thai target customer needs to curate and offer high-demand Korean products.</span><span data-lang="th">วิจัยความต้องการของกลุ่มเป้าหมายในไทย เพื่อคัดสรรสินค้าเกาหลียอดนิยมที่มีดีมานด์สูงมาจำหน่าย</span></div>
-            </div>
-          </div>
-          <div class="ig-feature">
-            <div class="ig-num">02</div>
-            <div>
-              <div class="ig-title"><span data-lang="ko">고객 요청 · 공동구매</span><span data-lang="en">Requests &amp; Group Buys</span><span data-lang="th">คำขอลูกค้า · Group Buy</span></div>
-              <div class="ig-desc"><span data-lang="ko">고객이 원하는 한국 제품을 개별 요청으로 구입할 수 있어요.<br>같은 요청이 모이면 공동구매로 더 낮은 가격에도 구매가 가능해요.</span><span data-lang="en">You can buy any Korean product you want with an individual request.<br>When the same requests gather, a group buy brings the price down.</span><span data-lang="th">ลูกค้าสามารถซื้อสินค้าเกาหลีที่ต้องการได้ด้วยการส่งคำขอเป็นรายบุคคล<br>และเมื่อมีคำขอเดียวกันรวมกัน ก็สามารถซื้อได้ในราคาที่ถูกลงด้วย Group Buy</span></div>
-            </div>
-          </div>
+        <div style="margin-top:18px;">
           <div class="ig-feature">
             <div class="ig-num">03</div>
             <div>
@@ -1903,6 +1907,22 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261218final2" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261218final2';">
         </div>
         <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront main screen</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
+        <div class="ig-modes">
+          <div class="ig-feature">
+            <div class="ig-num">01</div>
+            <div>
+              <div class="ig-title"><span data-lang="ko">일반 판매 (직사입)</span><span data-lang="en">Direct Sale (Own Stock)</span><span data-lang="th">ขายตรง (นำเข้าเอง)</span></div>
+              <div class="ig-desc"><span data-lang="ko">태국 10~30대의 니즈를 면밀히 리서치해 수요가 높은 인기 한국 제품만을 엄선해 판매합니다.</span><span data-lang="en">We research Thai target customer needs to curate and offer high-demand Korean products.</span><span data-lang="th">วิจัยความต้องการของกลุ่มเป้าหมายในไทย เพื่อคัดสรรสินค้าเกาหลียอดนิยมที่มีดีมานด์สูงมาจำหน่าย</span></div>
+            </div>
+          </div>
+          <div class="ig-feature">
+            <div class="ig-num">02</div>
+            <div>
+              <div class="ig-title"><span data-lang="ko">고객 요청 · 공동구매</span><span data-lang="en">Requests &amp; Group Buys</span><span data-lang="th">คำขอลูกค้า · Group Buy</span></div>
+              <div class="ig-desc"><span data-lang="ko">고객이 원하는 한국 제품을 개별 요청으로 구입할 수 있어요.<br>같은 요청이 모이면 공동구매로 더 낮은 가격에도 구매가 가능해요.</span><span data-lang="en">You can buy any Korean product you want with an individual request.<br>When the same requests gather, a group buy brings the price down.</span><span data-lang="th">ลูกค้าสามารถซื้อสินค้าเกาหลีที่ต้องการได้ด้วยการส่งคำขอเป็นรายบุคคล<br>และเมื่อมีคำขอเดียวกันรวมกัน ก็สามารถซื้อได้ในราคาที่ถูกลงด้วย Group Buy</span></div>
+            </div>
+          </div>
+                  </div>
       </div>
     </div>
 
@@ -1949,7 +1969,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="ig-split">
       <div>
         <div class="gs-logo-card">
-          <img src="goeunshop-logo.png?v=1" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png';">
+          <img src="goeunshop-logo-horizontal.png?v=1" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png';">
           <div class="gs-logo-cap"><span data-lang="ko">Goeun Ibnida · 고은이네 (Goeunshop)</span><span data-lang="en">Goeun Ibnida (Goeunshop)</span><span data-lang="th">Goeun Ibnida (Goeunshop)</span></div>
         </div>
 
