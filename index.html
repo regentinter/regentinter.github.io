@@ -424,6 +424,10 @@
     position: absolute; inset: 0;
     background: none;
   }
+  /* [세로 메뉴 02·04 가독성 · 2026-12-19] 밝은 배경 사진(02 BUSINESS · 04 CONTACT)만 균일 어두운 스크림 + 사진 톤다운 (그라데이션 없음) */
+  .vpanel.vp-dark .vpanel-bg { filter: brightness(0.62) contrast(1.06) saturate(1.05); }
+  .vpanel.vp-dark.active .vpanel-bg { filter: brightness(0.62) contrast(1.04) saturate(1.05); }
+  .vpanel.vp-dark .vpanel-scrim { background: rgba(10, 20, 40, 0.45); }
   .vpanel-top, .vpanel-content { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
   .vpanel-num {
     font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #d9b64e;
@@ -690,12 +694,12 @@
   .ig-dot:first-child { background: #f2c7c2; }
   .ig-dot:nth-child(2) { background: #f4e0b6; }
   .ig-dot:nth-child(3) { background: #cfe3d3; }
-  .ig-mock-url { margin-left: 8px; font-size: 11px; font-weight: 700; color: #94a3b8; letter-spacing: 0.02em; }
+  .ig-mock-url { margin-left: 8px; font-size: 11px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
   .ig-mock-link { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
   .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(13,37,66,0.5); }
   .ig-mock-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
-  .ig-cap { margin-top: 10px; font-size: 12px; color: #94a3b8; text-align: right; }
+  .ig-cap { margin-top: 10px; font-size: 12px; color: #64748B; text-align: right; }
   /* iamregent (04): storefront mock lifted to the top of the right column; 01/02 sales methods sit side by side beneath it */
   #iamregent-platform .ig-split { align-items: start; }
   .ig-modes { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; margin-top: 16px; }
@@ -784,7 +788,7 @@
   @media (min-width: 861px) and (max-width: 1103px) { .gs-logo-card { min-height: calc(31.156px + 12.25vw); } }
   @media (max-width: 501px) { .gs-logo-card { min-height: calc(32.679px + 26.63vw); } }
   .gs-logo-card img { display: block; width: 50%; max-width: 220px; height: auto; margin: 0 auto; object-fit: contain; }
-  .gs-logo-cap { margin-top: 4px; font-size: 12px; color: #94a3b8; text-align: center; }
+  .gs-logo-cap { margin-top: 4px; font-size: 12px; color: #64748B; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(13,37,66,0.14); }
   .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
 
@@ -1223,6 +1227,8 @@
   /* ---------- 언어별 글꼴 ---------- */
   html[lang="ko"] body{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif}
   html[lang="en"] body{font-family:'Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif}
+  /* [EN 버튼·입력 글꼴 · 2026-12-19] button/input 기본 Arial 폴백 방지 → Inter */
+  html[lang="en"] button,html[lang="en"] input,html[lang="en"] select,html[lang="en"] textarea{font-family:'Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif}
   html[lang="th"] body{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif}
   html[lang="th"] h1,html[lang="th"] .hero-title,html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4,html[lang="th"] .vpanel-title,html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-num,html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .sec-sub,html[lang="th"] .about-subkicker,html[lang="th"] .about-tab,html[lang="th"] .tl-year,html[lang="th"] .tl-title,html[lang="th"] .biz-num,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .biz-cat strong,html[lang="th"] .biz-sell-item b,html[lang="th"] .ig-num,html[lang="th"] .ig-title,html[lang="th"] .ig-kicker2,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .gs-chip h4,html[lang="th"] .p-group h4,html[lang="th"] .p-item strong,html[lang="th"] .news-date,html[lang="th"] .news-title,html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .vpanel-pill,html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item,html[lang="th"] .lang-btn,html[lang="th"] .rc-tab,html[lang="th"] .rc-submit,html[lang="th"] .cc-toggle-label,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .nmodal-title,html[lang="th"] .nmodal-date,html[lang="th"] .foot-box h4,html[lang="th"] .m-drawer-links a,html[lang="th"] .m-ig,html[lang="th"] .m-drawer-ig,html[lang="th"] [style*="font-weight:800"],html[lang="th"] [style*="font-weight:900"]{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
 
@@ -1363,7 +1369,9 @@ html[lang="ko"] body .m-drawer-links a,
 html[lang="ko"] body .lang-btn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
 html[lang="ko"]{--ink:#1D3C6A;--muted:#525B6C}
 html[lang="ko"] body{color:#1D3C6A}
-html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cap,html[lang="ko"] .ig-trust p,html[lang="ko"] .gs-logo-cap,html[lang="ko"] .copy{color:#CBD5E1}
+html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .ig-trust p,html[lang="ko"] .copy{color:#CBD5E1}
+/* [04·05 캡션 가독성 · 2026-12-19] 흰 배경 위 캡션은 세 언어 모두 #64748B */
+html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cap,html[lang="ko"] .gs-logo-cap{color:#64748B}
 html[lang="ko"] .gs-chip h4,html[lang="ko"] .nmodal-text,html[lang="ko"] .cc-toggle,html[lang="ko"] .cc-toggle:hover,html[lang="ko"] .cc-toggle:focus-visible,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .cc-chevron,html[lang="ko"] .rc-field input,html[lang="ko"] .rc-field select,html[lang="ko"] .rc-field textarea{color:#1D3C6A}
 html[lang="ko"] .gs-chip p{color:#525B6C}
 html[lang="ko"] .hero-quote{font-style:normal}
@@ -1600,7 +1608,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
       </div>
     </div>
 
-    <div class="vpanel" onclick="activateVMenu(1);scrollToSection('business')" onmouseenter="activateVMenu(1)">
+    <div class="vpanel vp-dark" onclick="activateVMenu(1);scrollToSection('business')" onmouseenter="activateVMenu(1)">
       <div class="vpanel-bg" style="background-image:url('assets/menu-business.jpg?v=4');"></div>
       <div class="vpanel-scrim"></div>
       <div class="vpanel-top">
@@ -1644,7 +1652,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
       </div>
     </div>
 
-    <div class="vpanel" onclick="activateVMenu(3);openContactPanel(event)" onmouseenter="activateVMenu(3)">
+    <div class="vpanel vp-dark" onclick="activateVMenu(3);openContactPanel(event)" onmouseenter="activateVMenu(3)">
       <div class="vpanel-bg" style="background-image:url('assets/menu-contact-pastel.jpg');"></div>
       <div class="vpanel-scrim"></div>
       <div class="vpanel-top">
@@ -1653,7 +1661,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
         <div class="vpanel-sub"><span data-lang="ko">서울 · 방콕 오피스</span><span data-lang="en">Seoul &amp; Bangkok</span><span data-lang="th">ติดต่อเรา</span></div>
       </div>
       <div class="vpanel-content">
-        <p class="vpanel-desc"><span data-lang="ko">한국 본사와 태국 방콕 직영 법인(Ratchadaphisek Rd.)이 직접 연결되어 있습니다. 수출입, 인허가, 의료·유통 협업 문의를 남겨 주세요.</span><span data-lang="en">Direct inquiry channels for Korea HQ and our Bangkok subsidiary at Nice Building 1, Ratchadaphisek Rd.</span><span data-lang="th">ติดต่อสำนักงานใหญ่เกาหลีและสำนักงานกรุงเทพฯ (รัชดาภิเษก) สำหรับความร่วมมือทางธุรกิจ</span></p>
+        <p class="vpanel-desc"><span data-lang="ko">한국 본사와 태국 방콕 직영 법인(Ratchadapisek Rd.)이 직접 연결되어 있습니다. 수출입, 인허가, 의료·유통 협업 문의를 남겨 주세요.</span><span data-lang="en">Direct inquiry channels for Korea HQ and our Bangkok subsidiary at Nice 1 Building, Ratchadapisek Rd.</span><span data-lang="th">ติดต่อสำนักงานใหญ่เกาหลีและสำนักงานกรุงเทพฯ (รัชดาภิเษก) สำหรับความร่วมมือทางธุรกิจ</span></p>
         <div class="vpanel-pills">
           <a class="vpanel-pill" href="mailto:info@regentinter.com" onclick="event.stopPropagation()">info@regentinter.com</a>
         </div>
@@ -1680,59 +1688,59 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="news-grid" id="news-grid"></div>
     <div style="text-align:center;margin-top:22px;display:flex;justify-content:center;gap:10px;flex-wrap:wrap;">
       <button class="btn-o" id="news-more-btn" onclick="toggleAllNews()" style="cursor:pointer;">View all 48 news</button>
-      <a class="btn-o" href="news/" style="text-decoration:none;display:inline-flex;align-items:center;">뉴스 아카이브 <span style="margin-left:6px;">→</span></a>
+      <a class="btn-o" href="news/" style="text-decoration:none;display:inline-flex;align-items:center;"><span data-lang="ko">뉴스 아카이브</span><span data-lang="en">News archive</span><span data-lang="th">คลังข่าวสาร</span> <span style="margin-left:6px;">→</span></a>
     </div>
     <details class="news-all-links" style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px;">
-      <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:0.02em;">뉴스 전체 목록 (48건 · 개별 페이지)</summary>
+      <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:0.02em;"><span data-lang="ko">뉴스 전체 목록 (48건 · 개별 페이지)</span><span data-lang="en">All news list (48 · individual pages)</span><span data-lang="th">รายการข่าวทั้งหมด (48 รายการ · หน้าแยก)</span></summary>
       <ul style="list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px;font-size:13.5px;line-height:1.7;">
-        <li><a href="news/26820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-06-25</b> · Cosmoprof CBE ASEAN 2025 방콕 참가</a></li>
-        <li><a href="news/26819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-02-24</b> · 리젠트 x MODERN Pilates International</a></li>
-        <li><a href="news/26800.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-28</b> · ASLS &amp; PERDWERI BANTEN 국제 학술대회</a></li>
-        <li><a href="news/26799.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-08</b> · PRISM 기술 (차세대 PDRN)</a></li>
-        <li><a href="news/26797.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · 제론셀베인·계명대·KBSI 폐질환 공동 연구</a></li>
-        <li><a href="news/26796.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · 제론셀베인·동방메디컬 PN 필러 협력</a></li>
-        <li><a href="news/26795.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · 김덕규 원장 베트남 후에 중앙병원 방문</a></li>
-        <li><a href="news/26794.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · 제론셀베인·청두 츠루이디 MOU 체결</a></li>
-        <li><a href="news/26793.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-28</b> · 제19회 대한민국 베스트브랜드 대상 수상</a></li>
-        <li><a href="news/26792.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-27</b> · ASLS BANGKOK 2024 학술대회</a></li>
-        <li><a href="news/26790.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-05</b> · GAMEX 2023 셀베인 참가</a></li>
-        <li><a href="news/26781.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-25</b> · 리젠트 투어 공식 론칭</a></li>
-        <li><a href="news/26780.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-23</b> · 태국 Y 시리즈 한국 수출</a></li>
-        <li><a href="news/26779.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-22</b> · 리젠트 + KT 패키지</a></li>
-        <li><a href="news/26778.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-13</b> · 제론셀베인·코스맥스엔비티 MOU</a></li>
-        <li><a href="news/26765.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-02-13</b> · 태국 매파루앙 대학교 방문</a></li>
-        <li><a href="news/26740.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-01-27</b> · 논타부리 유나이티드 FC 스폰서</a></li>
-        <li><a href="news/26718.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-29</b> · 제론셀베인 대전 수상</a></li>
-        <li><a href="news/26702.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · 아폴로타이어 ABC 2023</a></li>
-        <li><a href="news/26701.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · MyDO 하이드로겐 에센스</a></li>
-        <li><a href="news/26697.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-31</b> · 수지 Hello Hi List Glamour Nature</a></li>
-        <li><a href="news/26695.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-25</b> · 리젠트 + AAA 안티에이징 아시아</a></li>
-        <li><a href="news/26651.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-14</b> · 하이소 수지 x 닥터킨베인</a></li>
-        <li><a href="news/26546.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-18</b> · 한–태 학생 교류 프로그램 1기</a></li>
-        <li><a href="news/26515.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-09</b> · Cosmoprof CBE ASEAN 2023 메디주얼리</a></li>
-        <li><a href="news/25960.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-28</b> · 김덕규 원장 프로필</a></li>
-        <li><a href="news/25956.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-26</b> · 하이소 수지 스페셜</a></li>
-        <li><a href="news/25822.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-14</b> · PDRN 피부 재생 기술 소식</a></li>
-        <li><a href="news/25821.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · Y Moment 프로젝트 2023 라인업</a></li>
-        <li><a href="news/25820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · MAKESTAR 파트너십 미팅</a></li>
-        <li><a href="news/25819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · Hashtax / Climix 협업</a></li>
-        <li><a href="news/25812.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 6 — 연구 및 논문</a></li>
-        <li><a href="news/25807.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 5 — 주요 경력</a></li>
-        <li><a href="news/25806.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 4 — 학회 회원</a></li>
-        <li><a href="news/25805.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 3 — 학력</a></li>
-        <li><a href="news/25804.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 2 — 주요 성과</a></li>
-        <li><a href="news/25803.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · 닥터 팝 (카사딧 프라파야사톡) 프로필 1</a></li>
-        <li><a href="news/25294.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-18</b> · 리젠트 x MAKESTAR 협업</a></li>
-        <li><a href="news/25228.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · 발렌타인 프로모션</a></li>
-        <li><a href="news/25227.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · Tinn Temjai 시리즈 제작</a></li>
-        <li><a href="news/25226.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · 2023 송크란 인사</a></li>
-        <li><a href="news/25225.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · DR.KINVANE 굿리뷰 프로모션</a></li>
-        <li><a href="news/25224.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · 리젠트 애프터 파티</a></li>
-        <li><a href="news/25208.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · 리젠트 x K-뷰티 MOU 체결</a></li>
-        <li><a href="news/25207.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · 태국 아세안 뷰티 박람회 개최</a></li>
-        <li><a href="news/25139.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · JKN18 미디어 협업</a></li>
-        <li><a href="news/25138.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · Ai Long Nhai 시리즈 프로젝트</a></li>
-        <li><a href="news/20121102.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2012-11-02</b> · [이투데이] 리젠트 SCG 유영균 대표 인터뷰 — 유럽·동남아 축구 에이전시</a></li>
+        <li><a href="news/26820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-06-25</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2025 방콕 참가</span><span data-lang="en">Cosmoprof CBE ASEAN 2025</span><span data-lang="th">Cosmoprof CBE ASEAN 2025 กรุงเทพฯ</span></a></li>
+        <li><a href="news/26819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-02-24</b> · <span data-lang="ko">리젠트 x MODERN Pilates International</span><span data-lang="en">Regent x MODERN Pilates International</span><span data-lang="th">รีเจ้นท์ x MODERN Pilates International</span></a></li>
+        <li><a href="news/26800.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-28</b> · <span data-lang="ko">ASLS &amp; PERDWERI BANTEN 국제 학술대회</span><span data-lang="en">INTERNATIONAL CONGRESS OF ASLS &amp; PERDWERI BANTEN</span><span data-lang="th">การประชุมวิชาการนานาชาติ ASLS &amp; PERDWERI BANTEN</span></a></li>
+        <li><a href="news/26799.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-08</b> · <span data-lang="ko">PRISM 기술 (차세대 PDRN)</span><span data-lang="en">PRISM Technology (PDRN)</span><span data-lang="th">เทคโนโลยี PRISM ชิ้นส่วนกรดนิวคลีอิก PDRN</span></a></li>
+        <li><a href="news/26797.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·계명대·KBSI 폐질환 공동 연구</span><span data-lang="en">Zerone Cellvane + Keimyung Univ + KBSI</span><span data-lang="th">Zerone Cellvane ร่วมมือ ม.คเยมยอง และ KBSI วิจัยรักษาโรคปอด</span></a></li>
+        <li><a href="news/26796.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·동방메디컬 PN 필러 협력</span><span data-lang="en">Zerone Cellvane + Dongbang Medical</span><span data-lang="th">Zerone Cellvane ร่วมลงนาม Dongbang Medical พัฒนาฟิลเลอร์ PN</span></a></li>
+        <li><a href="news/26795.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">김덕규 원장 베트남 후에 중앙병원 방문</span><span data-lang="en">Dr. Kim Duk-gyu - Hue Central Hospital</span><span data-lang="th">นพ. คิม ด็อกกยู เยือนโรงพยาบาลกลางเว้ เวียดนาม</span></a></li>
+        <li><a href="news/26794.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·청두 츠루이디 MOU 체결</span><span data-lang="en">Zerone Cellvane - Chengdu Tsuruidi MOU</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Chengdu Tsuruidi</span></a></li>
+        <li><a href="news/26793.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-28</b> · <span data-lang="ko">제19회 대한민국 베스트브랜드 대상 수상</span><span data-lang="en">19th Korea Best Brand Awards</span><span data-lang="th">คว้ารางวัล Korea Best Brand Awards ครั้งที่ 19</span></a></li>
+        <li><a href="news/26792.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-27</b> · <span data-lang="ko">ASLS BANGKOK 2024 학술대회</span><span data-lang="en">ASLS BANGKOK 2024</span><span data-lang="th">การประชุม ASLS BANGKOK 2024</span></a></li>
+        <li><a href="news/26790.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-05</b> · <span data-lang="ko">GAMEX 2023 셀베인 참가</span><span data-lang="en">GAMEX 2023 Cellvane</span><span data-lang="th">ร่วมงาน GAMEX 2023 Cellvane</span></a></li>
+        <li><a href="news/26781.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-25</b> · <span data-lang="ko">리젠트 투어 공식 론칭</span><span data-lang="en">Regent Tour Launch</span><span data-lang="th">เปิดตัวบริการ Regent Tour ท่องเที่ยวและธุรกิจไทย-เกาหลี</span></a></li>
+        <li><a href="news/26780.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-23</b> · <span data-lang="ko">태국 Y 시리즈 한국 수출</span><span data-lang="en">Thai Y Series Export to Korea</span><span data-lang="th">ส่งออกซีรีส์ Y ของไทยสู่ตลาดเกาหลี</span></a></li>
+        <li><a href="news/26779.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-22</b> · <span data-lang="ko">리젠트 + KT 패키지</span><span data-lang="en">Regent + KT Package</span><span data-lang="th">แพ็กเกจความร่วมมือ Regent + KT</span></a></li>
+        <li><a href="news/26778.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-13</b> · <span data-lang="ko">제론셀베인·코스맥스엔비티 MOU</span><span data-lang="en">Zerone Cellvane + Cosmax NBT MOU</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Cosmax NBT</span></a></li>
+        <li><a href="news/26765.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-02-13</b> · <span data-lang="ko">태국 매파루앙 대학교 방문</span><span data-lang="en">Mae Fah Luang University Visit</span><span data-lang="th">เยี่ยมชมและหารือความร่วมมือ มหาวิทยาลัยแม่ฟ้าหลวง</span></a></li>
+        <li><a href="news/26740.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-01-27</b> · <span data-lang="ko">논타부리 유나이티드 FC 스폰서</span><span data-lang="en">Nonthaburi United FC Sponsor</span><span data-lang="th">ผู้สนับสนุนสโมสรฟุตบอล นนทบุรี ยูไนเต็ด</span></a></li>
+        <li><a href="news/26718.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-29</b> · <span data-lang="ko">제론셀베인 대전 수상</span><span data-lang="en">Zerone Cellvane Daejeon Award</span><span data-lang="th">Zerone Cellvane รับรางวัลเกียรติคุณเมืองแทจอน</span></a></li>
+        <li><a href="news/26702.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · <span data-lang="ko">아폴로타이어 ABC 2023</span><span data-lang="en">Apollo Tyre ABC 2023</span><span data-lang="th">ร่วมงาน Apollo Tyre ABC 2023</span></a></li>
+        <li><a href="news/26701.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · <span data-lang="ko">MyDO 하이드로겐 에센스</span><span data-lang="en">MyDO Hydrogen Essence</span><span data-lang="th">เอสเซนส์ไฮโดรเจน MyDO</span></a></li>
+        <li><a href="news/26697.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-31</b> · <span data-lang="ko">수지 Hello Hi List Glamour Nature</span><span data-lang="en">Susie Hello Hi List Glamour Nature</span><span data-lang="th">ซูซี่ ให้สัมภาษณ์ Hello Hi List Glamour Nature</span></a></li>
+        <li><a href="news/26695.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-25</b> · <span data-lang="ko">리젠트 + AAA 안티에이징 아시아</span><span data-lang="en">Regent + AAA Anti-Aging Asia</span><span data-lang="th">รีเจ้นท์ x AAA Anti-Aging Asia</span></a></li>
+        <li><a href="news/26651.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-14</b> · <span data-lang="ko">하이소 수지 x 닥터킨베인</span><span data-lang="en">Hi-So Susie x Dr. Kinvane</span><span data-lang="th">ไฮโซ ซูซี่ x Dr. Kinvane</span></a></li>
+        <li><a href="news/26546.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-18</b> · <span data-lang="ko">한–태 학생 교류 프로그램 1기</span><span data-lang="en">Thai–Korea Student Program 1st</span><span data-lang="th">โครงการแลกเปลี่ยนนักศึกษาไทย-เกาหลี รุ่นที่ 1</span></a></li>
+        <li><a href="news/26515.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-09</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2023 메디주얼리</span><span data-lang="en">Cosmoprof CBE ASEAN 2023 MEDI JEWELRY</span><span data-lang="th">ร่วมงาน Cosmoprof CBE ASEAN 2023 กับ MEDI JEWELRY</span></a></li>
+        <li><a href="news/25960.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-28</b> · <span data-lang="ko">김덕규 원장 프로필</span><span data-lang="en">Dr. Kim Duk-gyu Profile</span><span data-lang="th">ประวัติ นพ. คิม ด็อกกยู</span></a></li>
+        <li><a href="news/25956.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-26</b> · <span data-lang="ko">하이소 수지 스페셜</span><span data-lang="en">Hi-So Susie Special Feature</span><span data-lang="th">ไฮโซ ซูซี่ (กิจกรรมพิเศษ)</span></a></li>
+        <li><a href="news/25822.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-14</b> · <span data-lang="ko">PDRN 피부 재생 기술 소식</span><span data-lang="en">PDRN Skin Regeneration News</span><span data-lang="th">ข่าวเปรียบเทียบเทคโนโลยีฟื้นฟูผิว PDRN</span></a></li>
+        <li><a href="news/25821.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Y Moment 프로젝트 2023 라인업</span><span data-lang="en">Y Moment Project Lineup 2023</span><span data-lang="th">ไลน์อัปโปรเจกต์ Y Moment ประจำปี 2023</span></a></li>
+        <li><a href="news/25820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">MAKESTAR 파트너십 미팅</span><span data-lang="en">MAKESTAR Partnership Meeting</span><span data-lang="th">การประชุมความร่วมมือกับ MAKESTAR</span></a></li>
+        <li><a href="news/25819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Hashtax / Climix 협업</span><span data-lang="en">Hashtax / Climix Collaboration</span><span data-lang="th">ความร่วมมือด้านเอ็นเตอร์เทนเมนต์ Hashtax / Climix</span></a></li>
+        <li><a href="news/25812.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 6 — 연구 및 논문</span><span data-lang="en">Dr. Pop 6 — Research</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 6) งานวิจัยและนวัตกรรม</span></a></li>
+        <li><a href="news/25807.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 5 — 주요 경력</span><span data-lang="en">Dr. Pop 5 — Career</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 5) ประสบการณ์การทำงาน</span></a></li>
+        <li><a href="news/25806.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 4 — 학회 회원</span><span data-lang="en">Dr. Pop 4 — Memberships</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 4) สมาคมวิชาชีพ</span></a></li>
+        <li><a href="news/25805.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 3 — 학력</span><span data-lang="en">Dr. Pop 3 — Education</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 3) ประวัติการศึกษา</span></a></li>
+        <li><a href="news/25804.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 2 — 주요 성과</span><span data-lang="en">Dr. Pop 2 — Achievements</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 2) ผลงานและความสำเร็จ</span></a></li>
+        <li><a href="news/25803.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 (카사딧 프라파야사톡) 프로필 1</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop) 1</span><span data-lang="th">นพ. กษิดิศ ประภายสาธก (ดร.ป๊อป) ตอนที่ 1</span></a></li>
+        <li><a href="news/25294.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-18</b> · <span data-lang="ko">리젠트 x MAKESTAR 협업</span><span data-lang="en">Regent x MAKESTAR</span><span data-lang="th">ความร่วมมือ Regent x MAKESTAR</span></a></li>
+        <li><a href="news/25228.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">발렌타인 프로모션</span><span data-lang="en">Valentine Promotion</span><span data-lang="th">โปรโมชั่นต้อนรับเทศกาลวาเลนไทน์</span></a></li>
+        <li><a href="news/25227.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">Tinn Temjai 시리즈 제작</span><span data-lang="en">Tinn Temjai Series Production</span><span data-lang="th">การผลิตซีรีส์ Tinn Temjai</span></a></li>
+        <li><a href="news/25226.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">2023 송크란 인사</span><span data-lang="en">Songkran 2023 Greeting</span><span data-lang="th">สวัสดีปีใหม่ไทย สงกรานต์ 2566</span></a></li>
+        <li><a href="news/25225.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">DR.KINVANE 굿리뷰 프로모션</span><span data-lang="en">Goodreview DR.KINVANE Promo</span><span data-lang="th">รีวิวและโปรโมชั่น DR.KINVANE</span></a></li>
+        <li><a href="news/25224.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">리젠트 애프터 파티</span><span data-lang="en">Regent After Party</span><span data-lang="th">งานเลี้ยงสังสรรค์ Regent After Party</span></a></li>
+        <li><a href="news/25208.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · <span data-lang="ko">리젠트 x K-뷰티 MOU 체결</span><span data-lang="en">Regent x K-Beauty MOU</span><span data-lang="th">ลงนาม MOU ความร่วมมือ Regent x K-Beauty</span></a></li>
+        <li><a href="news/25207.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · <span data-lang="ko">태국 아세안 뷰티 박람회 개최</span><span data-lang="en">Thailand ASEAN Beauty Host</span><span data-lang="th">ประเทศไทยเจ้าภาพงานแสดงความงามอาเซียน</span></a></li>
+        <li><a href="news/25139.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · <span data-lang="ko">JKN18 미디어 협업</span><span data-lang="en">JKN18 Partnership</span><span data-lang="th">ความร่วมมือสื่อโทรทัศน์ JKN18</span></a></li>
+        <li><a href="news/25138.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · <span data-lang="ko">Ai Long Nhai 시리즈 프로젝트</span><span data-lang="en">Ai Long Nhai Project</span><span data-lang="th">โปรเจกต์ซีรีส์ Ai Long Nhai</span></a></li>
+        <li><a href="news/20121102.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2012-11-02</b> · <span data-lang="ko">[이투데이] 리젠트 SCG 유영균 대표 인터뷰 — 유럽·동남아 축구 에이전시</span><span data-lang="en">[eToday] Regent SCG Interview — Bridging Korean Footballers to Europe &amp; ASEAN</span><span data-lang="th">[eToday] บทสัมภาษณ์ Regent SCG — ผลักดันนักฟุตบอลสู่ลีกยุโรปและอาเซียน</span></a></li>
       </ul>
     </details>
   </div>
@@ -2358,7 +2366,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
         <h4>DIRECT CONTACT</h4>
         <div class="p-item"><strong>E-mail</strong><span>info@regentinter.com</span></div>
         <div class="p-item"><strong>Korea HQ</strong><span>#3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span></div>
-        <div class="p-item"><strong>Bangkok Office</strong><span>REGENT INTERNATIONAL COMPANY LIMITED<br>Reg. No. 0105566099580 · Director: Gornrawan Khemkaw<br>382 Nice 1 Building, 4F (4C), Ratchadaphisek Rd., Samsennok, Huai Khwang, Bangkok 10310, Thailand</span></div>
+        <div class="p-item"><strong>Bangkok Office</strong><span>REGENT INTERNATIONAL COMPANY LIMITED<br>Registration No. 0105566099580 · Managing Director: Gornrawan Khemkaw<br>382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span></div>
       </div>
       <!-- 사업 협업 문의 (DIRECT CONTACT 아래로 이동, 채용은 EN/TH 전용) -->
     <div class="contact-collab" id="recruit-collab">
@@ -2443,7 +2451,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <span data-lang="th">ใบสมัครงาน — Regent International Thailand (เฉพาะประเทศไทยเท่านั้น)</span>
         </strong>
         <p style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6;">
-          <span data-lang="en">Recruiting is exclusively for our Thailand office (382 Nice 1 Building, 4F 4C, Ratchadapisek Rd., Samsennok, Huai Khwang, Bangkok 10310).</span>
+          <span data-lang="en">Recruiting is exclusively for our Thailand office (382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310).</span>
           <span data-lang="th">เปิดรับสมัครเฉพาะสำนักงานประเทศไทยเท่านั้น (382 อาคารไนซ์ 1 ชั้น 4 ห้อง 4C ถ.รัชดาภิเษก แขวงสามเสนนอก เขตห้วยขวาง กรุงเทพฯ 10310)</span>
         </p>
       </div>
@@ -2541,7 +2549,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
       </div>
       <div class="foot-box">
         <h4>THAILAND OFFICE · REGENT INTERNATIONAL COMPANY LIMITED</h4>
-        <p>Reg. No. 0105566099580 · Director: Gornrawan Khemkaw<br>382 Nice 1 Building, 4F (4C), Ratchadaphisek Rd., Samsennok, Huai Khwang, Bangkok 10310, Thailand</p>
+        <p>Registration No. 0105566099580 · Managing Director: Gornrawan Khemkaw<br>382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</p>
         <div class="sns-row">
           <a class="sns-icon" href="https://www.facebook.com/Regentinternationalth" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
             <svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1z"/></svg>

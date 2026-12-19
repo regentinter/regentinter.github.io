@@ -378,7 +378,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 
 /* ---------- toolbar (sort / filters) ---------- */
 .tools{display:flex;align-items:center;gap:10px;flex-wrap:wrap;margin-bottom:12px;min-width:0}
-.chips{display:flex;gap:6px;overflow-x:auto;scrollbar-width:none;flex:1 1 240px;min-width:0;padding:1px 0}
+.chips{display:flex;gap:6px;flex-wrap:wrap;overflow-x:visible;flex:1 1 240px;min-width:0;padding:1px 0}
 .chips::-webkit-scrollbar{display:none}
 .chip{
   border:1px solid var(--line);background:#fff;color:#4B5563;border-radius:999px;
@@ -1449,6 +1449,9 @@ html[lang="ko"] .hd-btn .cnt,html[lang="ko"] .alert-opt b,html[lang="ko"] .alert
 html[lang="ko"] .aka,html[lang="ko"] .aka b,html[lang="ko"] .aka i,html[lang="ko"] .hero-chips span,html[lang="ko"] .sort select,html[lang="ko"] .card-name,html[lang="ko"] .gb-meta,html[lang="ko"] .req-stat,html[lang="ko"] .svc-chips span,html[lang="ko"] .svc-step-t,html[lang="ko"] .ft-brandline small,html[lang="ko"] .ft-sns,html[lang="ko"] .ft-legal-links button,html[lang="ko"] .ft-biz b,html[lang="ko"] .ci-name,html[lang="ko"] .ci-del,html[lang="ko"] .pd-rc-star,html[lang="ko"] .rev-item-top,html[lang="ko"] .rev-item-top b,html[lang="ko"] .rev-del,html[lang="ko"] .pd-zoom-btn .tip,html[lang="ko"] .pd-zoomp-tag,html[lang="ko"] .pd-lb-title,html[lang="ko"] .pd-lb-hint,html[lang="ko"] .pd-lb-ctrl button,html[lang="ko"] .pdp-select select,html[lang="ko"] .btn-plain,html[lang="ko"] .err,html[lang="ko"] .order-no small,html[lang="ko"] .brand-hero .pending,html[lang="ko"] .toast,html[lang="ko"] .pd-sec-head em,html[lang="ko"] .pdp-tab em,html[lang="ko"] .qna-hint a,html[lang="ko"] .qna-item .q span,html[lang="ko"] .pd-reco-n{font-weight:500}
 html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-point,html[lang="ko"] .svc-sum,html[lang="ko"] .cartbar-c,html[lang="ko"] .free-hint,html[lang="ko"] .pdp-crumb,html[lang="ko"] .pd-rev-i,html[lang="ko"] .pd-rc-meta,html[lang="ko"] .rev-item-top span,html[lang="ko"] .pdp-lbl,html[lang="ko"] .pdp-static,html[lang="ko"] .pdp-qty .lbl,html[lang="ko"] .pdp-total span,html[lang="ko"] .pd-detail-sub,html[lang="ko"] .sheet-inapp,html[lang="ko"] .pd-sec-write{font-weight:400}
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
+/* [EN·TH 제목 굵기 통일 · 2026-12-19] 한국어(600)와 균형 — h1·h2·h3 700 (900 과굵음 해소) */
+html[lang="en"] h1,html[lang="en"] h2,html[lang="en"] h3,
+html[lang="th"] h1,html[lang="th"] h2,html[lang="th"] h3{font-weight:700}
 </style>
 </head>
 <body>
@@ -1821,7 +1824,7 @@ html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-po
         <span><b data-i18n="f.biz.ceo">대표</b> Gornrawan Khemkaw</span>
         <span><b data-i18n="f.biz.reg">사업자등록번호</b> 0105566099580</span>
         <br>
-        <span><b data-i18n="f.biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok Sub-district, Huai Khwang District, Bangkok, Thailand</span>
+        <span><b data-i18n="f.biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
         <br>
         <span><b data-i18n="f.biz.email">이메일</b> info@regentinter.com</span>
         <span><b data-i18n="f.biz.web">웹사이트</b> regentinter.com</span>
@@ -1997,6 +2000,11 @@ html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-po
    ========================================================= */
 var LANGS = ['th', 'en', 'ko'];
 var LANG_KEY = 'iam_lang';
+var PAGE_TITLES = {
+  ko: 'iamregent 아이엠리젠트 — 태국 K-라이프스타일 쇼핑몰 | K-Beauty · K-Fashion · K-POP · K-Food',
+  en: 'iamregent — Thailand K-Lifestyle Shop | K-Beauty · K-Fashion · K-POP · K-Food',
+  th: 'iamregent — ร้านค้า K-Lifestyle สไตล์เกาหลีสำหรับคนไทย | K-Beauty · K-Fashion · K-POP · K-Food'
+};
 var SHOP_MAIL = 'info@regentinter.com';
 var FREE_SHIP = 499;
 var BASE_SHIP = 35;
@@ -2104,7 +2112,7 @@ var STR = {
     'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
     'f.faqNote': '더 궁금한 점은 1:1 문의나 info@regentinter.com 으로 알려 주세요.',
-    'f.biz.name': '상호', 'f.biz.ceo': '대표', 'f.biz.reg': '사업자등록번호', 'f.biz.addr': '본점 주소',
+    'f.biz.name': '상호', 'f.biz.ceo': '대표이사', 'f.biz.reg': '사업자등록번호', 'f.biz.addr': '본점 주소',
     'f.biz.email': '이메일', 'f.biz.web': '웹사이트',
     'c.title': '1:1 문의', 'c.lead': '이름·연락처·문의 내용을 남겨 주세요. 확인 후 이메일로 답변드립니다.',
     'c.name': '이름', 'c.contact': '연락처 (휴대폰·LINE·이메일)', 'c.msg': '문의 내용',
@@ -2119,7 +2127,7 @@ var STR = {
     'tk.btn': '조회', 'tk.err': '주문일을 선택해 주세요.',
     'tk.note': '* 배송 기간은 상황에 따라 달라질 수 있습니다. 합포장은 주 1회 출고되며, 태국 내 배송은 Flash / J&T 1~2일입니다.',
 
-    'trust.1t': '방콕 현지 법인', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.1t': '방콕 현지 법인', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': '한국 정품', 'trust.2d': '한국 창고에서 직접 검수·취합해 정품만 발송합니다.',
     'trust.3t': '유연한 결제', 'trust.3d': '도착 확인 후 PromptPay·착불 결제, 요청·공동구매 선결제 시 할인 혜택도 드립니다.',
     'trust.4t': '한국 합포장 · 방콕 바로배송', 'trust.4d': '한국 주문은 합포장으로 배송비를 낮추고, 인기 상품은 방콕 창고에서 1~2일 내 보냅니다. ฿499 이상 무료.',
@@ -2221,7 +2229,7 @@ var STR = {
     'alert.doneT': '알림 신청이 접수되었습니다',
     'alert.doneD': '신청 내용을 이 브라우저에 저장했습니다. 담당자가 확인할 수 있게 아래 버튼으로 이메일도 보내 주세요.',
     'alert.mail': 'info@regentinter.com으로 신청 보내기', 'alert.hint': '언제든 수신을 그만두실 수 있습니다.',
-    'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · 대표 Gornrawan Khemkaw',
+    'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · 대표이사 Gornrawan Khemkaw',
     'sel.reg': '사업자등록번호', 'sel.addr': '본점 주소',
     'sel.email': '이메일', 'sel.web': '웹사이트', 'sel.retT': '교환·반품',
     'sel.retD': '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 주문은 목표에 미달하거나 취소하시면 전액 환불해 드립니다. 교환·반품 문의는 info@regentinter.com으로 보내 주세요.',
@@ -2361,7 +2369,7 @@ var STR = {
     'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth protection',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
     'f.faqNote': 'For anything else, use Contact us or write to info@regentinter.com.',
-    'f.biz.name': 'Company', 'f.biz.ceo': 'Director', 'f.biz.reg': 'Business registration no.', 'f.biz.addr': 'Head office',
+    'f.biz.name': 'Company', 'f.biz.ceo': 'Managing Director', 'f.biz.reg': 'Registration No.', 'f.biz.addr': 'Head office',
     'f.biz.email': 'Email', 'f.biz.web': 'Website',
     'c.title': 'Contact us', 'c.lead': 'Leave your name, contact and message. We reply by email.',
     'c.name': 'Name', 'c.contact': 'Contact (mobile, LINE, email)', 'c.msg': 'Message',
@@ -2376,7 +2384,7 @@ var STR = {
     'tk.btn': 'Check', 'tk.err': 'Please choose your order date.',
     'tk.note': '* Transit times can vary. Consolidated boxes leave once a week; delivery inside Thailand is Flash / J&T within 1–2 days.',
 
-    'trust.1t': 'Local company in Bangkok', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.1t': 'Local company in Bangkok', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': 'Genuine Korean products', 'trust.2d': 'Checked and consolidated directly at our Korea warehouse.',
     'trust.3t': 'Flexible payment', 'trust.3d': 'Pay on arrival via PromptPay or COD, or prepay a group buy or request for a lower price.',
     'trust.4t': 'Korea consolidated · Bangkok stock', 'trust.4d': 'Korea orders are pooled into consolidated shipments to cut freight, and bestsellers ship in 1–2 days from Bangkok. Free over ฿499.',
@@ -2478,8 +2486,8 @@ var STR = {
     'alert.doneT': 'Your alert request is saved',
     'alert.doneD': 'We saved it in this browser. Send it by email below so our team can add you.',
     'alert.mail': 'Send to info@regentinter.com', 'alert.hint': 'You can stop alerts at any time.',
-    'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · Director Gornrawan Khemkaw',
-    'sel.reg': 'Business registration no.', 'sel.addr': 'Head office',
+    'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · Managing Director Gornrawan Khemkaw',
+    'sel.reg': 'Registration No.', 'sel.addr': 'Head office',
     'sel.email': 'Email', 'sel.web': 'Website', 'sel.retT': 'Exchange · returns',
     'sel.retD': 'You can cancel any time before dispatch. Prepaid orders are refunded in full if the target is not met or you cancel. For an exchange or return, write to info@regentinter.com.',
     'pdsec.notice': 'Product information is checked and translated by iamregent (Regent International). Ask us via 1:1 inquiry if you need more.',
@@ -2633,7 +2641,7 @@ var STR = {
     'tk.btn': 'เช็ค', 'tk.err': 'กรุณาเลือกวันที่สั่ง',
     'tk.note': '* ระยะเวลาอาจเปลี่ยนแปลง พัสดุรวมออกสัปดาห์ละ 1 ครั้ง และส่งในไทยด้วย Flash / J&T 1–2 วัน',
 
-    'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand · Nice 1 Building 4F (4C), Huai Khwang, Bangkok',
+    'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': 'สินค้าเกาหลีของแท้', 'trust.2d': 'เราคัดและรวมแพ็คสินค้าจากคลังเกาหลีโดยตรง',
     'trust.3t': 'ชำระเงินยืดหยุ่น', 'trust.3d': 'จ่ายเมื่อของถึงผ่านพร้อมเพย์หรือปลายทาง และจ่ายล่วงหน้าสำหรับคำขอ/ซื้อร่วมกันเพื่อราคาพิเศษ',
     'trust.4t': 'รวมพัสดุเกาหลี · สต็อกกทม.', 'trust.4d': 'รวมออเดอร์จากเกาหลีช่วยลดค่าขนส่ง และสินค้าขายดีส่งจากคลังกรุงเทพฯ ใน 1–2 วัน ฟรีเมื่อครบ ฿499',
@@ -3239,6 +3247,7 @@ function setLang(l, manual) {
   lang = l;
   document.documentElement.lang = l;
   document.documentElement.setAttribute('data-lang-active', l);
+  document.title = PAGE_TITLES[l] || PAGE_TITLES.en;
   document.querySelectorAll('[data-i18n]').forEach(function (n) { n.textContent = t(n.getAttribute('data-i18n')); });
   document.querySelectorAll('[data-i18n-ph]').forEach(function (n) { n.setAttribute('placeholder', t(n.getAttribute('data-i18n-ph'))); });
   document.querySelectorAll('[data-i18n-aria]').forEach(function (n) { n.setAttribute('aria-label', t(n.getAttribute('data-i18n-aria'))); });
@@ -4381,7 +4390,7 @@ function renderPdSellerSection(p) {
     [t('f.biz.name'), 'REGENT INTERNATIONAL COMPANY LIMITED'],
     [t('f.biz.ceo'), 'Gornrawan Khemkaw'],
     [t('sel.reg'), '0105566099580'],
-    [t('sel.addr'), '382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok Sub-district, Huai Khwang District, Bangkok, Thailand'],
+    [t('sel.addr'), '382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand'],
     [t('sel.email'), 'info@regentinter.com'],
     [t('sel.web'), 'regentinter.com']
   ];
