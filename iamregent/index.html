@@ -1606,8 +1606,8 @@ html[lang] .svc .svc-arrow{font-weight:500}
         <div class="slide s2">
           <div class="slide-copy">
             <span class="kicker" data-i18n="h2.kicker">✈️ 한국 창고 합포장</span>
-            <h1 data-i18n="h2.title">주문을 모아 배송비를 낮춥니다</h1>
-            <p data-i18n="h2.sub">한국 창고에서 주문을 취합해 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.</p>
+            <h1 data-i18n="h2.title">주문을 모아 보내면 배송비가 내려가요</h1>
+            <p data-i18n="h2.sub">한국 창고에서 주문을 모아 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.</p>
             <button class="hero-cta" type="button" onclick="navGo('kr')" data-i18n="h2.cta">한국 합포장 보기</button>
             <div class="hero-chips">
               <span data-i18n="h2.c1">합포장 5~7일</span>
@@ -1770,8 +1770,8 @@ html[lang] .svc .svc-arrow{font-weight:500}
         <div class="panel">
           <h3 class="panel-h" data-i18n="rq.listTitle">내가 올린 요청</h3>
           <div class="req-stat">
-            <span><b id="myReqCount">0</b> <span data-i18n="rq.listCount">건</span></span>
-            <span data-i18n="rq.listHint">공유하면 함께 살 사람을 모을 수 있습니다</span>
+            <span><b id="myReqCount">0</b> <span id="myReqUnit" data-i18n="rq.listCount">건</span></span>
+            <span data-i18n="rq.listHint">공유해서 같이 살 사람을 모아 보세요</span>
           </div>
           <div class="myreq" id="myReqList"></div>
           <div class="trust-point" style="margin:12px 0 0" data-i18n="rq.trust">일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다. 선결제는 입금 확인 후 확정됩니다.</div>
@@ -1879,7 +1879,7 @@ html[lang] .svc .svc-arrow{font-weight:500}
       <div class="ft-copy" data-i18n="f.copy">Copyright © Regent International. All Rights Reserved.</div>
       <div class="ft-biz">
         <span><b data-i18n="f.biz.name">상호</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-        <span><b data-i18n="f.biz.ceo">대표</b> Gornrawan Khemkaw</span>
+        <span><b data-i18n="f.biz.ceo">대표이사</b> Gornrawan Khemkaw</span>
         <span><b data-i18n="f.biz.reg">사업자등록번호</b> 0105566099580</span>
         <br>
         <span><b data-i18n="f.biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
@@ -2048,7 +2048,7 @@ html[lang] .svc .svc-arrow{font-weight:500}
       <textarea id="ctMsg" maxlength="600" rows="4"></textarea>
       <div class="err" id="ctErr"></div>
       <button class="req-submit" type="button" onclick="sendContact()" data-i18n="c.send">이메일로 보내기</button>
-      <div class="req-note" data-i18n="c.note">메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다.</div>
+      <div class="req-note" data-i18n="c.note">메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다. 인스타그램 @iamregent.th DM으로 문의 내용을 보내 주셔도 돼요.</div>
     </div>
   </div>
 </div>
@@ -2091,8 +2091,8 @@ var STR = {
     'h1.c1': '1~2일 도착', 'h1.c2': '฿499 이상 무료배송', 'h1.c3': 'PromptPay · 착불',
     'h1.b1': '가방 키링', 'h1.b2': '룸 디퓨저', 'h1.b3': '네일·헤어 세트',
     'h2.kicker': '✈️ 한국 창고 합포장',
-    'h2.title': '주문을 모아 배송비를 낮춥니다',
-    'h2.sub': '한국 창고에서 주문을 취합해 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.',
+    'h2.title': '주문을 모아 보내면 배송비가 내려가요',
+    'h2.sub': '한국 창고에서 주문을 모아 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.',
     'h2.cta': '한국 합포장 보기',
     'h2.c1': '합포장 5~7일', 'h2.c2': '한국 정품 검수', 'h2.c3': '태국 내 1~2일',
     'h2.b1': '니트 가디건', 'h2.b2': '포카 바인더', 'h2.b3': '마스크팩',
@@ -2108,13 +2108,13 @@ var STR = {
     'sec.more': '전체 상품 보기',
     'rank.title': '실시간 인기 랭킹', 'rank.sub': 'iamregent에서 지금 많이 찾는 순서입니다',
     'rank.titleBkk': '⚡ 방콕 바로배송 상품', 'rank.subBkk': '방콕 창고에 있어 주문 다음 날 바로 출고됩니다',
-    'rank.titleKr': '✈️ 한국 합포장 상품', 'rank.subKr': '한국 창고에서 주문을 취합해 합포장으로 보냅니다',
+    'rank.titleKr': '✈️ 한국 합포장 상품', 'rank.subKr': '한국 창고에서 주문을 모아 합포장으로 보냅니다',
     'rank.titleNew': '🆕 신상품 · 출시 예정', 'rank.subNew': '신상품은 수입 신고를 마치는 대로 순서대로 판매합니다. 알림을 신청해 두시면 출시 시 가장 먼저 알려드립니다.',
     'sort.pop': '인기순', 'sort.low': '낮은가격순', 'sort.high': '높은가격순', 'sort.new': '신상순',
     'chip.all': '전체', 'chip.bkk': '⚡ 방콕 바로배송', 'chip.kr': '✈️ 한국 합포장',
     'chip.gb': '💎 공동구매', 'chip.soon': '🆕 출시 예정',
-    'grid.all': '전체 상품', 'grid.search': '“{q}” 검색 결과', 'grid.count': '{n}개 상품', 'grid.cat': '{c} 상품',
-    'grid.emptyT': '조건에 맞는 상품이 없습니다', 'grid.emptyD': '검색어나 필터를 바꿔 보세요.',
+    'grid.all': '전체 상품', 'grid.search': '“{q}” 검색 결과', 'grid.searchSub': '검색어와 맞는 상품을 모았어요', 'grid.count': '{n}개 상품', 'grid.countOne': '1개 상품', 'grid.cat': '{c} 상품',
+    'grid.emptyT': '조건에 맞는 상품이 없어요', 'grid.emptyD': '검색어나 필터를 바꿔 보세요.',
     'add': '+ 담기', 'add.long': '담기', 'soon.cta': '알림 신청',
     'card.bkk': '⚡ 방콕 1~2일', 'card.kr': '✈️ 합포장 5~7일',
     'card.thkr': '✈️ 태국→한국 직배송', 'card.krkr': '🚚 한국 국내 1~2일',
@@ -2129,7 +2129,7 @@ var STR = {
     'ship.thkr': '태국 창고 재고 · 태국에서 한국으로 직배송하며 일정과 배송비는 주문 후 안내드립니다',
     'ship.krkr': '한국 창고 재고 · 한국 국내배송 1~2일 · ฿499 이상 무료',
     'ship.bkk': '방콕 창고 재고 · 주문 다음 날 출고 · 태국 내 1~2일 (Flash / J&T) · ฿499 이상 무료',
-    'ship.kr': '한국 창고 취합 후 합포장 국제배송 약 5~7일 + 태국 내 1~2일 · ฿499 이상 무료',
+    'ship.kr': '한국 창고에서 모아 합포장 국제배송 약 5~7일 + 태국 내 1~2일 · ฿499 이상 무료',
 
     'gb.title': '공동구매 · Prepaid 특가',
     'gb.sub': '같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.',
@@ -2153,8 +2153,8 @@ var STR = {
     'rq.noLbl': '요청번호', 'rq.sendMail': '📧 이메일로 보내기', 'rq.copy': '📋 내용 복사',
     'rq.copyHint': '메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 됩니다.',
     'rq.again': '새 요청서 쓰기',
-    'rq.listTitle': '내가 올린 요청', 'rq.listCount': '건',
-    'rq.listHint': '공유하면 함께 살 사람을 모을 수 있습니다',
+    'rq.listTitle': '내가 올린 요청', 'rq.listCount': '건', 'rq.listCountOne': '건',
+    'rq.listHint': '공유해서 같이 살 사람을 모아 보세요',
     'rq.listEmpty': '아직 올린 요청이 없습니다',
     'rq.trust': '일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다. 선결제는 입금 확인 후 확정됩니다.',
     'rq.status': '접수 대기', 'rq.share': '공유 문구', 'rq.mail': '이메일', 'rq.del': '삭제',
@@ -2179,7 +2179,7 @@ var STR = {
     'f.biz.email': '이메일', 'f.biz.web': '웹사이트',
     'c.title': '1:1 문의', 'c.lead': '이름·연락처·문의 내용을 남겨 주세요. 확인 후 이메일로 답변드립니다.',
     'c.name': '이름', 'c.contact': '연락처 (휴대폰·LINE·이메일)', 'c.msg': '문의 내용',
-    'c.send': '이메일로 보내기', 'c.note': '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다.',
+    'c.send': '이메일로 보내기', 'c.note': '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다. 인스타그램 @iamregent.th DM으로 문의 내용을 보내 주셔도 돼요.',
     'c.err': '문의 내용을 입력해 주세요.',
     'c.subject': '[iamregent] 1:1 문의', 'c.body': '안녕하세요, 문의드립니다.\n\n이름: {name}\n연락처: {contact}\n\n{msg}\n',
 
@@ -2191,7 +2191,7 @@ var STR = {
     'tk.note': '* 배송 기간은 상황에 따라 달라질 수 있습니다. 합포장은 주 1회 출고되며, 태국 내 배송은 Flash / J&T 1~2일입니다.',
 
     'trust.1t': '방콕 현지 법인', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
-    'trust.2t': '한국 정품', 'trust.2d': '한국 창고에서 직접 검수·취합해 정품만 발송합니다.',
+    'trust.2t': '한국 정품', 'trust.2d': '한국 창고에서 직접 검수해 한 번에 모아 정품만 발송합니다.',
     'trust.3t': '유연한 결제', 'trust.3d': '도착 확인 후 PromptPay·착불 결제, 요청·공동구매 선결제 시 할인 혜택도 드립니다.',
     'trust.4t': '한국 합포장 · 방콕 바로배송', 'trust.4d': '한국 주문은 합포장으로 배송비를 낮추고, 인기 상품은 방콕 창고에서 1~2일 내 보냅니다. ฿499 이상 무료.',
 
@@ -2201,7 +2201,7 @@ var STR = {
     'cart.checkout': '주문하기', 'cart.remove': '삭제', 'cart.keep': '계속 쇼핑하기',
     'cart.freeHint': '฿{amt} 더 담으면 무료배송입니다', 'cart.freeDone': '무료배송이 적용되었습니다',
     'cart.gbBkk': '⚡ 방콕 바로배송 (1~2일)', 'cart.gbKr': '✈️ 한국 합포장 (5~7일)',
-    'cart.mixed': '* 배송 구분이 다른 상품은 각각 출고됩니다. 합포장 상품은 주문 취합 후 함께 발송됩니다.',
+    'cart.mixed': '* 배송 구분이 다른 상품은 각각 출고됩니다. 합포장 상품은 주문을 모은 뒤 함께 발송됩니다.',
 
     'co.title': '주문서 작성', 'co.yourOrder': '주문 상품',
     'co.name': '받는 분 이름 *', 'co.namePh': '예: Somchai P.',
@@ -2300,9 +2300,9 @@ var STR = {
     'share.msg': '{name} · {price}\niamregent — 태국 10~30대를 위한 한국 정품 셀렉트숍',
     'share.line': 'LINE로 보내기', 'share.copy': '링크 복사', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': '기기 공유 시트 열기', 'share.preview': '링크 미리보기',
-    'share.copied': '링크를 복사했습니다. 카카오톡·인스타 DM에 붙여넣어 주세요.',
+    'share.copied': '링크를 복사했습니다. LINE·인스타 DM에 붙여넣어 주세요.',
     'share.copyFail': '복사하지 못했습니다. 아래 링크를 길게 눌러 복사해 주세요.',
-    'share.hint': '받은 사람이 링크를 열면 이 상품 상세가 바로 열립니다. 카카오톡·LINE·인스타 DM 어디에 붙여넣어도 됩니다.',
+    'share.hint': '받은 사람이 링크를 열면 이 상품 상세가 바로 열립니다. LINE·인스타 DM 어디에 붙여넣어도 됩니다.',
 
     'lo.title': '주문·요청 조회', 'lo.lead': '주문번호(IAM-…) 또는 요청번호(REQ-…)를 넣고 조회를 눌러 주세요. 확인 후 이메일이나 인스타그램 @iamregent.th DM으로 답변드립니다.',
     'lo.noLbl': '주문·요청번호', 'lo.btn': '조회 요청 보내기', 'lo.err': '주문·요청번호를 입력해 주세요.',
@@ -2384,7 +2384,7 @@ var STR = {
     'sort.pop': 'Most popular', 'sort.low': 'Price: low to high', 'sort.high': 'Price: high to low', 'sort.new': 'Newest first',
     'chip.all': 'All', 'chip.bkk': '⚡ Bangkok stock', 'chip.kr': '✈️ Korea bundle',
     'chip.gb': '💎 Group deal', 'chip.soon': '🆕 Dropping soon',
-    'grid.all': 'All items', 'grid.search': 'Results for “{q}”', 'grid.count': '{n} items', 'grid.cat': '{c}',
+    'grid.all': 'All items', 'grid.search': 'Results for “{q}”', 'grid.searchSub': 'Items that match your search', 'grid.count': '{n} items', 'grid.countOne': '1 item', 'grid.cat': '{c} items',
     'grid.emptyT': 'Nothing matched that', 'grid.emptyD': 'Try another keyword or filter.',
     'add': '+ Add to Bag', 'add.long': 'Add', 'soon.cta': 'Notify me',
     'card.bkk': '⚡ Bangkok 1–2 days', 'card.kr': '✈️ Bundle 5–7 days',
@@ -2424,7 +2424,7 @@ var STR = {
     'rq.noLbl': 'Request no.', 'rq.sendMail': '📧 Send by email', 'rq.copy': '📋 Copy text',
     'rq.copyHint': 'If your mail app doesn\'t open, copy the text and send it to info@regentinter.com. You can also DM the request number to @iamregent.th on Instagram.',
     'rq.again': 'New request',
-    'rq.listTitle': 'My requests', 'rq.listCount': 'requests',
+    'rq.listTitle': 'My requests', 'rq.listCount': 'requests', 'rq.listCountOne': 'request',
     'rq.listHint': 'Share it to find buddies to buy with',
     'rq.listEmpty': 'No requests yet',
     'rq.trust': 'Order at the regular price, or prepay to join a group deal and get it for less. Prepay orders are confirmed once payment is verified.',
@@ -2435,7 +2435,7 @@ var STR = {
 
     'svc.title': 'How we ship',
     'svc.sub': 'Tap a card to see delivery time, payment and steps',
-    'svc.c1': '🏢 Bangkok-based company', 'svc.c2': '✅ Genuine Korean goods', 'svc.c3': '💳 Pay after you check', 'svc.c4': '🌐 TH · EN · KR',
+    'svc.c1': '🏢 Run directly by our Bangkok company', 'svc.c2': '✅ Genuine Korean goods', 'svc.c3': '💳 Pay after you check', 'svc.c4': '🌐 TH · EN · KR',
     'svc.stepsTitle': 'How it works', 'svc.payTitle': 'Payment', 'svc.notesTitle': 'Good to know', 'svc.detail': 'See details',
 
     'f.cs': 'Help Centre', 'f.hours': 'Mon–Fri 09:00 – 18:00 (Bangkok time)', 'f.order': 'Track my order',
@@ -2450,7 +2450,7 @@ var STR = {
     'f.biz.email': 'Email', 'f.biz.web': 'Website',
     'c.title': 'Chat with us', 'c.lead': 'Drop your name, contact and message — we\'ll reply by email.',
     'c.name': 'Name', 'c.contact': 'Contact (mobile, LINE, email)', 'c.msg': 'Message',
-    'c.send': 'Send by email', 'c.note': 'If your mail app opens, just hit send. If not, email info@regentinter.com.',
+    'c.send': 'Send by email', 'c.note': 'If your mail app opens, just hit send. If not, email info@regentinter.com. You can also send your message as a DM to @iamregent.th on Instagram.',
     'c.err': 'Please write a message.',
     'c.subject': '[iamregent] Contact', 'c.body': 'Hi iamregent team,\n\n{msg}\n\nName: {name}\nContact: {contact}\n',
 
@@ -2496,7 +2496,7 @@ var STR = {
     'done.lead': 'Your order is ready! Tap the button below to send it by email. You can also DM your order number to @iamregent.th on Instagram and we\'ll check it right away.',
     'done.no': 'Order no.', 'done.send': '📧 Send order by email', 'done.copy': '📋 Copy order',
     'done.hint': 'If your mail app doesn\'t open, copy the order and send it to info@regentinter.com. You can also DM your order number to @iamregent.th on Instagram.',
-    'done.after': 'We check stock as soon as it arrives and reply within a day. Please quote your order number.',
+    'done.after': 'We check stock as soon as we receive it and reply within a day. Please quote your order number.',
     'done.close': 'Close',
     'eml.subject': '[iamregent] Order {no}', 'eml.header': '[iamregent order]',
     'eml.items': '■ Items', 'eml.sum': 'Subtotal: ฿{sub}\nShipping: {ship}\nTotal: ฿{total}',
@@ -2571,9 +2571,9 @@ var STR = {
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'Open share sheet', 'share.preview': 'Link preview',
-    'share.copied': 'Link copied — paste it into LINE, KakaoTalk or an Instagram DM.',
+    'share.copied': 'Link copied — paste it into LINE or an Instagram DM.',
     'share.copyFail': 'Couldn\'t copy. Press and hold the link below to copy.',
-    'share.hint': 'Anyone who opens the link lands right on this product page. Paste it into LINE, KakaoTalk or an Instagram DM.',
+    'share.hint': 'Anyone who opens the link lands right on this product page. Paste it into LINE or an Instagram DM.',
 
     'lo.title': 'Track order · Request status', 'lo.lead': 'Enter your order number (IAM-…) or request number (REQ-…) and tap check. We\'ll reply by email or by DM to @iamregent.th on Instagram.',
     'lo.noLbl': 'Order or request number', 'lo.btn': 'Check status', 'lo.err': 'Please enter the number.',
@@ -2655,7 +2655,7 @@ var STR = {
     'sort.pop': 'ยอดนิยม', 'sort.low': 'ราคาต่ำ→สูง', 'sort.high': 'ราคาสูง→ต่ำ', 'sort.new': 'ใหม่ก่อน',
     'chip.all': 'ทั้งหมด', 'chip.bkk': '⚡ สต็อกกทม.', 'chip.kr': '✈️ รวมพัสดุ',
     'chip.gb': '💎 ซื้อร่วมกัน', 'chip.soon': '🆕 เร็ว ๆ นี้',
-    'grid.all': 'ไอเท็มทั้งหมด', 'grid.search': 'ผลการค้นหา “{q}”', 'grid.count': '{n} รายการ', 'grid.cat': 'สินค้าในหมวด {c}',
+    'grid.all': 'ไอเท็มทั้งหมด', 'grid.search': 'ผลการค้นหา “{q}”', 'grid.searchSub': 'ไอเท็มที่ตรงกับคำค้นหา', 'grid.count': '{n} รายการ', 'grid.countOne': '1 รายการ', 'grid.cat': 'สินค้าในหมวด {c}',
     'grid.emptyT': 'ไม่เจอไอเท็มที่ตรงเงื่อนไขเลย', 'grid.emptyD': 'ลองเปลี่ยนคำค้นหรือตัวกรองดูนะ',
     'add': '+ ใส่ตะกร้า', 'add.long': 'ใส่ตะกร้า', 'soon.cta': 'แจ้งเตือนฉัน',
     'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมพัสดุ 5–7 วัน',
@@ -2695,7 +2695,7 @@ var STR = {
     'rq.noLbl': 'เลขที่คำขอ', 'rq.sendMail': '📧 ส่งทางอีเมล', 'rq.copy': '📋 คัดลอกข้อความ',
     'rq.copyHint': 'ถ้าแอปอีเมลไม่เปิด ให้คัดลอกข้อความแล้วส่งมาที่ info@regentinter.com หรือส่งเลขที่คำขอมาที่ DM Instagram @iamregent.th ก็ได้',
     'rq.again': 'ฝากซื้อรายการใหม่',
-    'rq.listTitle': 'คำขอของฉัน', 'rq.listCount': 'รายการ',
+    'rq.listTitle': 'คำขอของฉัน', 'rq.listCount': 'รายการ', 'rq.listCountOne': 'รายการ',
     'rq.listHint': 'แชร์ไปชวนเพื่อนซื้อด้วยกันได้นะ',
     'rq.listEmpty': 'ยังไม่มีคำขอที่ส่งไว้',
     'rq.trust': 'จะสั่งในราคาปกติ หรือจ่ายล่วงหน้า (Prepaid) เพื่อร่วมซื้อแบบรวมออเดอร์ให้ได้ราคาถูกลงก็ได้ โดยคำสั่งซื้อ Prepaid จะยืนยันหลังตรวจสอบยอดโอน',
@@ -2710,18 +2710,18 @@ var STR = {
     'svc.stepsTitle': 'ขั้นตอนการสั่ง', 'svc.payTitle': 'การจ่ายเงิน', 'svc.notesTitle': 'รู้ไว้ก่อนช้อป', 'svc.detail': 'ดูรายละเอียด',
 
     'f.cs': 'ศูนย์ช่วยเหลือ', 'f.hours': 'จ.–ศ. 09:00 – 18:00 (เวลาไทย)', 'f.order': 'เช็กสถานะออเดอร์',
-    'f.shipinfo': 'จัดส่งและการจ่ายเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'ทักแชท 1:1',
+    'f.shipinfo': 'จัดส่งและการจ่ายเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'ติดต่อเรา',
     'f.shop': 'แนะนำการช้อป', 'f.company': 'เกี่ยวกับเรา', 'f.about': 'เกี่ยวกับ Regent International',
     'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
     'f.app': 'โหลดแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
     'f.copy': 'Copyright © Regent International. All Rights Reserved.',
-    'f.faqNote': 'ยังมีคำถามอยู่? ทักแชท 1:1 อีเมลมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th ได้เลย',
+    'f.faqNote': 'ยังมีคำถามอยู่? ติดต่อเรา อีเมลมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th ได้เลย',
     'f.biz.name': 'ชื่อบริษัท', 'f.biz.ceo': 'กรรมการผู้มีอำนาจ', 'f.biz.reg': 'เลขทะเบียนนิติบุคคล', 'f.biz.addr': 'ที่ตั้งสำนักงานใหญ่',
     'f.biz.email': 'อีเมล', 'f.biz.web': 'เว็บไซต์',
-    'c.title': 'ทักแชท 1:1', 'c.lead': 'ฝากชื่อ ช่องทางติดต่อ และข้อความไว้ได้เลย เดี๋ยวเราตอบกลับทางอีเมล',
+    'c.title': 'ติดต่อเรา', 'c.lead': 'ฝากชื่อ ช่องทางติดต่อ และข้อความไว้ได้เลย เดี๋ยวเราตอบกลับทางอีเมล',
     'c.name': 'ชื่อ', 'c.contact': 'ช่องทางติดต่อ (มือถือ LINE อีเมล)', 'c.msg': 'ข้อความ',
-    'c.send': 'ส่งทางอีเมล', 'c.note': 'ถ้าแอปอีเมลเปิดขึ้น กดส่งได้เลย ถ้าไม่เปิด ส่งมาที่ info@regentinter.com',
+    'c.send': 'ส่งทางอีเมล', 'c.note': 'ถ้าแอปอีเมลเปิดขึ้น กดส่งได้เลย ถ้าไม่เปิด ส่งมาที่ info@regentinter.com หรือส่งข้อความมาที่ DM Instagram @iamregent.th ก็ได้',
     'c.err': 'พิมพ์ข้อความก่อนน้า',
     'c.subject': '[iamregent] สอบถาม', 'c.body': 'สวัสดีทีม iamregent\n\n{msg}\n\nชื่อ: {name}\nช่องทางติดต่อ: {contact}\n',
 
@@ -2823,7 +2823,7 @@ var STR = {
     'qna.ph': 'ถามเรื่องไซซ์ วัสดุ หรือการจัดส่ง',
     'qna.hint': 'คำถามจะถูกเก็บไว้ในเบราว์เซอร์นี้ อยากได้คำตอบไว ส่งมาที่อีเมลด้านล่างด้วยนะ',
     'qna.mail': 'ส่งไปที่ info@regentinter.com', 'qna.pending': 'รอตอบกลับ', 'rev.del': 'ลบ',
-    'hd.my': 'หน้าของฉัน', 'hd.loginNeed': 'เข้าสู่ระบบก่อนน้า',
+    'hd.my': 'บัญชีของฉัน', 'hd.loginNeed': 'เข้าสู่ระบบก่อนน้า',
     'alert.btn': 'รับแจ้งเตือน', 'alert.title': 'แจ้งเตือนไอเท็มใหม่',
     'alert.lead': 'รู้ก่อนใครเรื่องไอเท็มใหม่ ดีลเด็ด และรอบซื้อร่วมกัน',
     'alert.newT': 'ไอเท็มใหม่ • เติมสต็อก', 'alert.newD': 'แจ้งเมื่อมีของใหม่หรือเติมสต็อก',
@@ -2842,9 +2842,9 @@ var STR = {
     'share.msg': '{name} • {price}\niamregent — ไอเท็มเกาหลีที่คัดมาเพื่อคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
-    'share.copied': 'คัดลอกลิงก์แล้ว วางใน LINE, KakaoTalk หรือ DM Instagram ได้เลย',
+    'share.copied': 'คัดลอกลิงก์แล้ว วางใน LINE หรือ DM Instagram ได้เลย',
     'share.copyFail': 'คัดลอกไม่ได้ กดลิงก์ด้านล่างค้างไว้เพื่อคัดลอกนะ',
-    'share.hint': 'ใครเปิดลิงก์นี้จะเห็นหน้ารายละเอียดไอเท็มนี้ทันที วางใน LINE, KakaoTalk หรือ DM Instagram ได้เลย',
+    'share.hint': 'ใครเปิดลิงก์นี้จะเห็นหน้ารายละเอียดไอเท็มนี้ทันที วางใน LINE หรือ DM Instagram ได้เลย',
 
     'lo.title': 'เช็กออเดอร์ • สถานะคำขอ', 'lo.lead': 'ใส่เลขที่คำสั่งซื้อ (IAM-…) หรือเลขที่คำขอ (REQ-…) แล้วกดเช็กเลย เราจะตอบกลับทางอีเมลหรือ DM Instagram @iamregent.th',
     'lo.noLbl': 'เลขที่คำสั่งซื้อหรือคำขอ', 'lo.btn': 'เช็กสถานะ', 'lo.err': 'ใส่เลขที่ก่อนน้า',
@@ -2883,7 +2883,7 @@ var STR = {
     'grid.soonEmptyD': 'ตอนนี้ยังไม่มีสินค้าที่พร้อมขายในหมวดนี้ ลองดูของที่กำลังจะมาก่อนได้เลย',
     'grid.soonEmptyBtn': 'ดูไอเท็มใหม่ • กำลังจะมา',
     'dm.label': '📷 ส่ง DM ถึง @iamregent.th ใน Instagram',
-    'f.famGoeunName': 'Goeunshop โกอึนช็อป', 'f.famGoeunRole': 'ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ', 'f.famGoeunOpt': 'Goeunshop โกอึนช็อป · ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ',
+    'f.famGoeunName': 'Goeunshop โกอึนช้อป', 'f.famGoeunRole': 'ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ', 'f.famGoeunOpt': 'Goeunshop โกอึนช้อป · ร้านเอาต์เล็ตแบบโกดังสำหรับครอบครัวที่กรุงเทพฯ',
     'install.qIos': 'แชร์ (□↑) → เพิ่มไปยังหน้าจอโฮม', 'install.qAnd': 'เมนู ⋮ → ติดตั้งแอป',
     'pdsec.complianceT': '🛡️ โปรดตรวจสอบก่อนใช้',
     'pdsec.compliance': 'สินค้าของแท้ตามล็อตการนำเข้า · iamregent ตรวจและแพ็กเองจากคลังเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนใช้ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
@@ -2924,7 +2924,7 @@ var PRODUCTS = [
     tag: { ko: '베스트', en: 'Bestseller', th: 'ขายดี' },
     name: { ko: '원사이즈 루즈핏 니트 가디건', en: 'One-Size Loose-Fit Knit Cardigan', th: 'เสื้อไนต์คาร์ดิแกนฟรีไซซ์ ทรงหลวม' },
     sub: { ko: '사이즈 고민 없는 기본 니트', en: 'The everyday knit that fits everyone', th: 'ไนต์พื้นฐานฟรีไซซ์ ใส่ง่ายได้ทุกคน' },
-    desc: { ko: '방콕 실내 냉방에 걸치기 좋은 원사이즈 루즈핏 니트 가디건입니다. 한국 창고에서 주문을 취합해 합포장으로 발송합니다.',
+    desc: { ko: '방콕 실내 냉방에 걸치기 좋은 원사이즈 루즈핏 니트 가디건입니다. 한국 창고에서 주문을 모아 합포장으로 발송합니다.',
       en: 'Your new go-to one-size cardigan — made for Bangkok’s chilly air-con rooms. Pooled at our Korea warehouse and sent in one bundle box.',
       th: 'เสื้อไนต์คาร์ดิแกนทรงหลวมฟรีไซซ์ ตัวเดียวเอาอยู่ทั้งห้องแอร์กรุงเทพฯ เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งมาเป็นกล่องเดียวให้เลย' },
     points: { ko: ['원사이즈 루즈핏 — 사이즈 교환 부담이 적습니다', '가볍고 구김이 적어 합포장에 적합합니다'],
@@ -3034,7 +3034,7 @@ var SHIP_STAGES = [
       en: 'We check stock and the dispatch schedule and confirm your order.',
       th: 'เราตรวจสต็อกและรอบออกของ แล้วยืนยันคำสั่งซื้อ' } },
   { t: { ko: '출고', en: 'Dispatch', th: 'ออกของ' },
-    d: { ko: '방콕 재고는 다음 날, 한국 창고 상품은 취합 후 합포장으로 출고합니다.',
+    d: { ko: '방콕 재고는 다음 날, 한국 창고 상품은 모아서 합포장으로 출고합니다.',
       en: 'Bangkok stock leaves the next day; Korea-warehouse items go out in one bundle box once pooled.',
       th: 'สต็อกกรุงเทพฯ ออกวันถัดไป ส่วนสินค้าจากคลังเกาหลีจะออกแบบรวมพัสดุเมื่อรวมออเดอร์ครบ' } },
   { t: { ko: '방콕 도착·결제 안내', en: 'Arrives in Bangkok', th: 'ถึงกรุงเทพฯ' },
@@ -3053,8 +3053,8 @@ var BRAND_BENEFITS = [
     d: { ko: 'K-Beauty·K-Fashion·K-POP·K-Food를 찾는 태국 젊은 고객에게 브랜드를 직접 보여 드립니다.',
       en: 'Put your brand in front of young Thai shoppers looking for K-Beauty, K-Fashion, K-POP and K-Food.',
       th: 'ให้แบรนด์ของคุณเข้าถึงลูกค้าวัยรุ่นไทยที่มองหา K-Beauty แฟชั่น K-POP และอาหารเกาหลี' } },
-  { no: '02', t: { ko: '한국 취합 · 방콕 물류', en: 'Korea pooling · Bangkok logistics', th: 'รวมพัสดุเกาหลี · โลจิสติกส์กทม.' },
-    d: { ko: '한국 창고에서 주문을 취합·합포장해 배송비를 낮추고, 잘 팔리는 상품은 방콕 창고에 대량 비축해 1~2일 배송으로 연결합니다.',
+  { no: '02', t: { ko: '한국에서 모아 · 방콕 물류', en: 'Korea pooling · Bangkok logistics', th: 'รวมพัสดุเกาหลี · โลจิสติกส์กทม.' },
+    d: { ko: '한국 창고에서 주문을 모아 합포장해 배송비를 낮추고, 잘 팔리는 상품은 방콕 창고에 대량 비축해 1~2일 배송으로 연결합니다.',
       en: 'Orders are pooled at our Korea warehouse to lower freight, and fast-moving items are stocked in Bangkok for 1–2 day delivery.',
       th: 'รวมออเดอร์ที่คลังเกาหลีเพื่อลดค่าขนส่ง และนำสินค้าขายดีมาสต็อกที่กรุงเทพฯ เพื่อส่งใน 1–2 วัน' } },
   { no: '03', t: { ko: '현지 결제 지원', en: 'Local payment support', th: 'รองรับการชำระเงินแบบไทย' },
@@ -3103,14 +3103,14 @@ var SERVICES = [
   { k: 'kr', cls: 'svc-kr', ico: 'plane', target: 'kr',
     kicker: { ko: '한국 여러 상품 한 번에', en: 'Several Korean items in one box', th: 'รวมสินค้าเกาหลีหลายชิ้นในกล่องเดียว' },
     title: { ko: '한국 합포장', en: 'Korea bundle', th: 'รวมพัสดุจากเกาหลี' },
-    summary: { ko: '주문 취합으로 국제배송비 절감', en: 'Pooled orders cut the freight', th: 'รวมออเดอร์ลดค่าขนส่ง' },
+    summary: { ko: '주문을 모아 국제배송비 절감', en: 'Pooled orders cut the freight', th: 'รวมออเดอร์ลดค่าขนส่ง' },
     detail: { ko: '합포장 주 1회 출고', en: 'One bundle box a week', th: 'พัสดุรวมสัปดาห์ละ 1 ครั้ง' },
     label: { ko: '물류 서비스', en: 'Logistics service', th: 'บริการโลจิสติกส์' },
-    lead: { ko: '한국 창고에서 주문을 취합해 한 상자로 보냅니다. 여러 상품을 담아도 배송비를 나눠 부담하니 훨씬 저렴합니다.',
+    lead: { ko: '한국 창고에서 주문을 모아 한 상자로 보냅니다. 여러 상품을 담아도 배송비를 나눠 부담하니 훨씬 저렴합니다.',
       en: 'We collect orders at our Korea warehouse and send them in one consolidated box, so the international freight is shared across everything you bought.',
       th: 'เรารวบคำสั่งซื้อที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ค่าขนส่งระหว่างประเทศจึงเฉลี่ยกันหลายชิ้น ทำให้ถูกลง' },
     steps: [
-      { d: 'D+0', t: { ko: '주문 접수 · 취합 시작', en: 'Order received · pooling starts', th: 'รับออเดอร์ · เริ่มรวมพัสดุ' } },
+      { d: 'D+0', t: { ko: '주문 접수 · 모으기 시작', en: 'Order received · pooling starts', th: 'รับออเดอร์ · เริ่มรวมพัสดุ' } },
       { d: 'D+2', t: { ko: '한국 창고 합포장 출고', en: 'Consolidated box leaves Korea', th: 'ออกของแบบรวมพัสดุจากเกาหลี' } },
       { d: 'D+7', t: { ko: '방콕 도착 · 사진과 금액 안내', en: 'Arrives in Bangkok · photo and amount', th: 'ถึงกรุงเทพฯ · แจ้งรูปและยอดเงิน' } },
       { d: 'D+8', t: { ko: '태국 내 배송 완료', en: 'Delivered in Thailand', th: 'ส่งถึงในไทย' } }
@@ -3128,7 +3128,7 @@ var SERVICES = [
     kicker: { ko: '선결제 특별 할인가', en: 'Special prepaid price', th: 'ราคาพิเศษสำหรับจ่ายล่วงหน้า' },
     title: { ko: '공동구매 특가', en: 'Group deal', th: 'ดีลซื้อร่วมกัน' },
     summary: { ko: '목표 인원 달성 시 즉시 발송', en: 'Ships as soon as the target is met', th: 'ส่งทันทีเมื่อครบเป้าหมาย' },
-    detail: { ko: '선결제 시 약 10% 할인', en: 'About 10% off with Prepay', th: 'พรีเพดถูกกว่าประมาณ 10%' },
+    detail: { ko: '선결제 시 최대 16% 할인', en: 'Up to 16% off with Prepay', th: 'พรีเพดถูกกว่าสูงสุด 16%' },
     label: { ko: '구매 서비스', en: 'Buying service', th: 'บริการสั่งซื้อ' },
     lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다. 모집 마감일까지 목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
       en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price. If the target isn’t reached by the closing date, we automatically refund 100% within 3 business days — no refund fees (on us).',
@@ -3147,7 +3147,7 @@ var SERVICES = [
       { ko: '모집은 매달 말일 23:59(방콕 시간)에 마감합니다', en: 'Each round closes at 23:59 (Bangkok time) on the last day of the month', th: 'แต่ละรอบปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย)' },
       { ko: '목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불됩니다', en: 'If the target is not met, the full amount is refunded automatically within 3 business days', th: 'หากไม่ถึงเป้าหมาย คืนเงินเต็มจำนวน 100% อัตโนมัติภายใน 3 วันทำการ' },
       { ko: '환불 수수료는 없습니다 — 송금·결제 수수료는 전액 당사 부담입니다', en: 'No refund fees — transfer and payment fees are on us', th: 'ไม่มีค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง' },
-      { ko: '일반가보다 약 10% 저렴한 선결제가로 안내드립니다', en: 'Prepaid prices run about 10% below the regular price', th: 'ราคาพรีเพดถูกกว่าราคาปกติประมาณ 10%' }
+      { ko: '일반가보다 최대 16% 저렴한 선결제가로 안내드립니다', en: 'Prepaid prices run up to 16% below the regular price', th: 'ราคาพรีเพดถูกกว่าราคาปกติสูงสุด 16%' }
     ],
     cta: { ko: '공동구매 참여하기', en: 'See group deals', th: 'ดูดีลซื้อร่วมกัน' } },
 
@@ -3269,6 +3269,12 @@ function t(key, vars) {
   var s = dict[key] !== undefined ? dict[key] : (STR.ko[key] !== undefined ? STR.ko[key] : key);
   if (!vars) return s;
   return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+}
+function countText(key, n) {
+  var dict = STR[lang] || {};
+  var one = key + 'One';
+  var hasOne = dict[one] !== undefined || (STR.ko && STR.ko[one] !== undefined);
+  return t(hasOne && Number(n) === 1 ? one : key, { n: n });
 }
 function pick(o) { if (!o) return ''; return o[lang] !== undefined ? o[lang] : (o.ko || o.en || ''); }
 function esc(s) {
@@ -3749,7 +3755,7 @@ function renderSoonTeaser() {
   var list = PRODUCTS.filter(function (p) { return p.status !== 'ready'; });
   box.innerHTML = list.map(function (p) { return cardHTML(p, false); }).join('');
   var cnt = el('soonCount');
-  if (cnt) cnt.textContent = t('grid.count', { n: list.length });
+  if (cnt) cnt.textContent = countText('grid.count', list.length);
 }
 
 /* ---------- deals ---------- */
@@ -3799,7 +3805,7 @@ function renderGrid() {
           '<div style="margin-top:12px"><button class="pd-rev-btn primary" type="button" onclick="scrollTo2(\'soon\')">' + esc(t('grid.soonEmptyBtn')) + '</button></div></div>'
         : '<div class="empty-note"><b>' + esc(t('grid.emptyT')) + '</b>' + esc(t('grid.emptyD')) + '</div>'));
   var title, sub;
-  if (curQuery) { title = t('grid.search', { q: curQuery }); sub = t('rank.sub'); }
+  if (curQuery) { title = t('grid.search', { q: curQuery }); sub = t('grid.searchSub'); }
   else if (curFilter === 'bkk') { title = t('rank.titleBkk'); sub = t('rank.subBkk'); }
   else if (curFilter === 'kr') { title = t('rank.titleKr'); sub = t('rank.subKr'); }
   else if (curFilter === 'thkr' || curFilter === 'krkr') { title = t('chip.r.' + curFilter); sub = t('route.sub'); }
@@ -3808,7 +3814,7 @@ function renderGrid() {
   else { title = t('rank.title'); sub = t('rank.sub'); }
   el('gridTitle').textContent = title;
   el('gridSub').textContent = sub;
-  el('gridCount').textContent = t('grid.count', { n: list.length });
+  el('gridCount').textContent = countText('grid.count', list.length);
 }
 
 /* ---------- group buy ---------- */
@@ -5009,6 +5015,8 @@ function resetReq() {
 function renderReqList() {
   var box = el('myReqList'), cnt = el('myReqCount');
   if (cnt) cnt.textContent = reqs.length;
+  var unit = el('myReqUnit');
+  if (unit) unit.textContent = countText('rq.listCount', reqs.length);
   if (!box) return;
   if (!reqs.length) {
     box.innerHTML = '<div class="empty-box" style="padding:18px 8px"><span class="big">🙋</span>' + esc(t('rq.listEmpty')) + '</div>';
