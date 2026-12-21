@@ -287,6 +287,14 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .hero-track{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
 .slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:16px;padding:34px 40px;min-height:330px}
 .slide.s1,.slide.s2,.slide.s3{background:#fff}
+.slide.s4{background:linear-gradient(118deg,#FFF1F7 0%,#FFFFFF 52%,#FFF8E1 100%)}
+.s4 .kicker{background:#fff;border-color:#F3C7DA;color:#A63C72}
+.s4 .hero-cta{background:var(--blue);box-shadow:0 10px 22px -14px rgba(59,109,252,.9)}
+.s4 .hero-cta:hover{background:var(--blue-dark)}
+.s4 .v1{z-index:3}
+.s4 .v3{width:34%;height:46%;right:3%;bottom:0;z-index:2}
+.s4 .v2{width:42%;height:62%;right:2%;top:0;z-index:1}
+@media (max-width:520px){.s4 .v1{width:50%;height:80%}.s4 .v3{width:36%;height:48%;right:0}}
 .slide-copy{min-width:0}
 .kicker{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);color:#4B5563;font-size:11px;font-weight:900;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
 .s3 .kicker{background:var(--surf);border-color:var(--line);color:#4B5563}
@@ -1584,6 +1592,25 @@ html[lang] .svc .svc-arrow{font-weight:500}
     <div class="hero" id="hero">
       <div class="hero-track" id="heroTrack">
 
+        <div class="slide s4">
+          <div class="slide-copy">
+            <span class="kicker" data-i18n="h0.kicker">✨ NEW DROP · 디즈니 플러피 마리 2차</span>
+            <h1 data-i18n="h0.title">가방에 매다는 작은 수면 안대, 플러피 마리 키링</h1>
+            <p data-i18n="h0.sub">디즈니 플러피 마리 2차 신상이 방콕에 도착했습니다. 꿀잠 자는 마리 키링부터 접이식 장바구니·헬로키티 파우치까지 — 한국 창고에서 모아 합포장으로 보내드려요.</p>
+            <button class="hero-cta" type="button" onclick="openDetail('mariekey')" data-i18n="h0.cta">플러피 마리 보기</button>
+            <div class="hero-chips">
+              <span data-i18n="h0.c1">한정 신상</span>
+              <span data-i18n="h0.c2">฿79부터</span>
+              <span data-i18n="h0.c3">한국 창고 합포장</span>
+            </div>
+          </div>
+          <div class="slide-visual" aria-hidden="true">
+            <figure class="v v1"><img src="img/mariekey.webp" alt=""><em data-i18n="h0.b1">수면 안대 키링</em></figure>
+            <figure class="v v2"><img src="img/mariebag.webp" alt=""><em data-i18n="h0.b2">접이식 가방</em></figure>
+            <figure class="v v3"><img src="img/kittypouch.webp" alt=""><em data-i18n="h0.b3">헬로키티 파우치</em></figure>
+          </div>
+        </div>
+
         <div class="slide s1">
           <div class="slide-copy">
             <span class="kicker" data-i18n="h1.kicker">⚡ 방콕 창고 바로배송</span>
@@ -1645,7 +1672,7 @@ html[lang] .svc .svc-arrow{font-weight:500}
       <div class="hero-dots" id="heroDots"></div>
       <div class="hero-nav">
         <button class="hn-btn" type="button" onclick="heroStep(-1)" aria-label="prev">‹</button>
-        <span class="hn-count" id="heroCount">1 / 3</span>
+        <span class="hn-count" id="heroCount">1 / 4</span>
         <button class="hn-btn" type="button" onclick="heroStep(1)" aria-label="next">›</button>
       </div>
     </div>
@@ -2096,6 +2123,12 @@ var STR = {
     'h2.cta': '한국 합포장 보기',
     'h2.c1': '합포장 5~7일', 'h2.c2': '한국 정품 검수', 'h2.c3': '태국 내 1~2일',
     'h2.b1': '니트 가디건', 'h2.b2': '포카 바인더', 'h2.b3': '마스크팩',
+    'h0.kicker': '✨ NEW DROP · 디즈니 플러피 마리 2차',
+    'h0.title': '가방에 매다는 작은 수면 안대, 플러피 마리 키링',
+    'h0.sub': '디즈니 플러피 마리 2차 신상이 방콕에 도착했습니다. 꿀잠 자는 마리 키링부터 접이식 장바구니·헬로키티 파우치까지 — 한국 창고에서 모아 합포장으로 보내드려요.',
+    'h0.cta': '플러피 마리 보기',
+    'h0.c1': '한정 신상', 'h0.c2': '฿79부터', 'h0.c3': '한국 창고 합포장',
+    'h0.b1': '수면 안대 키링', 'h0.b2': '접이식 가방', 'h0.b3': '헬로키티 파우치',
     'h3.kicker': '💎 공동구매 · Prepaid',
     'h3.title': '같이 사면 더 싸게, 선결제하면 한 번 더',
     'h3.sub': '같은 상품을 원하는 사람이 모이면 공동구매로 들여오고, 선결제하시면 일반가보다 저렴하게 우선 확보해 드립니다.',
@@ -2367,6 +2400,12 @@ var STR = {
     'h2.cta': 'Shop Korea bundle',
     'h2.c1': 'Arrives in 5–7 days', 'h2.c2': 'Checked in Korea', 'h2.c3': '1–2 days in Thailand',
     'h2.b1': 'Knit cardigan', 'h2.b2': 'Photocard binder', 'h2.b3': 'Sheet masks',
+    'h0.kicker': '✨ NEW DROP · Disney Fluffy Marie 2nd',
+    'h0.title': 'A tiny sleep mask for your bag — the Fluffy Marie keyring',
+    'h0.sub': 'The second Disney Fluffy Marie drop has landed. From the sleep-mask Marie keyring to the foldable market bag and Hello Kitty pouch, we pool orders at our Korea warehouse and send them in one bundle box.',
+    'h0.cta': 'See Fluffy Marie',
+    'h0.c1': 'Limited new drop', 'h0.c2': 'From ฿79', 'h0.c3': 'Korea bundle shipping',
+    'h0.b1': 'Sleep-mask keyring', 'h0.b2': 'Foldable bag', 'h0.b3': 'Hello Kitty pouch',
     'h3.kicker': '💎 Group Buy · Prepaid',
     'h3.title': 'Buy together, pay less — prepay and save even more',
     'h3.sub': 'When a few of you want the same item, we bring it in together. Prepay and you lock it in for less than the regular price.',
@@ -2638,6 +2677,12 @@ var STR = {
     'h2.cta': 'ดูสินค้ารวมส่ง',
     'h2.c1': 'รวมส่ง 5–7 วัน', 'h2.c2': 'ตรวจของแท้จากเกาหลี', 'h2.c3': 'ส่งในไทย 1–2 วัน',
     'h2.b1': 'เสื้อนิตคาร์ดิแกน', 'h2.b2': 'อัลบั้มโฟโต้การ์ด', 'h2.b3': 'มาส์กหน้า',
+    'h0.kicker': '✨ NEW DROP · ดิสนีย์ ฟลัฟฟี่ มารี รอบ 2',
+    'h0.title': 'ที่ปิดตาตัวจิ๋วห้อยกระเป๋า — พวงกุญแจฟลัฟฟี่ มารี',
+    'h0.sub': 'คอลเลกชันดิสนีย์ ฟลัฟฟี่ มารี รอบ 2 มาถึงกรุงเทพฯ แล้ว ตั้งแต่พวงกุญแจมารีรูปที่ปิดตา ไปจนถึงถุงช้อปปิ้งพับได้และกระเป๋าเฮลโลคิตตี้ เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว',
+    'h0.cta': 'ดูคอลเลกชันฟลัฟฟี่ มารี',
+    'h0.c1': 'ลิมิเต็ดใหม่', 'h0.c2': 'เริ่ม ฿79', 'h0.c3': 'รวมส่งจากคลังเกาหลี',
+    'h0.b1': 'พวงกุญแจทรงที่ปิดตา', 'h0.b2': 'ถุงพับได้', 'h0.b3': 'กระเป๋าเฮลโลคิตตี้',
     'h3.kicker': '💎 ซื้อร่วมกัน • พรีเพด',
     'h3.title': 'ซื้อด้วยกันยิ่งถูก จ่ายล่วงหน้าถูกกว่าเดิมอีก',
     'h3.sub': 'ถ้ามีคนอยากได้ไอเท็มเดียวกันหลายคน เรารวมออเดอร์นำเข้าให้ และถ้าจ่ายล่วงหน้า (Prepaid) จะล็อกราคาถูกกว่าปกติไว้ให้เลย',
@@ -2920,7 +2965,196 @@ var BRAND_OF = {
    표기 원칙: 판매자는 항상 iamregent (Regent International)로만 표기 (다른 몰·업체명 금지)
 --------------------------------------------------------------- */
 var PRODUCTS = [
-  { id: 'cardigan', cat: 'fashion', img: 'img/cardigan.webp', price: 299, was: 399, ship: 'kr', status: 'ready', rank: 1, added: 5,
+  { id: 'mariekey', cat: 'fashion', img: 'img/mariekey.webp', price: 79, was: 99, ship: 'kr', status: 'ready', rank: 1, added: 16,
+    tag: { ko: '히트템', en: 'Viral pick', th: 'ไอเท็มฮิต' },
+    name: { ko: 'Disney Fluffy Marie 수면 안대 키링', en: 'Disney Fluffy Marie Sleep-Mask Keyring', th: 'พวงกุญแจดิสนีย์ ฟลัฟฟี่ มารี ทรงที่ปิดตา' },
+    sub: { ko: '수면 안대로 변신한 미니 마리 키링', en: 'A tiny Marie sleep mask for your bag', th: 'ที่ปิดตาตัวจิ๋วรูปมารี ห้อยกระเป๋าได้' },
+    desc: { ko: '디즈니 플러피 마리 2차 신상에서 가장 눈에 띄는 미니 수면 안대 모양 키링입니다. 가방이나 파우치에 달아 두면 어디서든 마리가 톡 튀어나옵니다. 한국 창고에서 주문을 모아 합포장으로 보냅니다.',
+      en: 'The standout piece of the second Disney Fluffy Marie drop — a mini sleep-mask-shaped Marie charm for your bag or pouch. Pooled at our Korea warehouse and sent in one bundle box.',
+      th: 'ไอเท็มเด่นจากคอลเลกชันดิสนีย์ ฟลัฟฟี่ มารี รอบที่ 2 — พวงกุญแจมารีรูปที่ปิดตาตัวจิ๋ว ห้อยกระเป๋าหรือกระเป๋าดินสอแล้วมารีโผล่ออกมาเลย เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว' },
+    points: { ko: ['디즈니 플러피 마리 2차 신상', '작은 수면 안대 모양 키링 — 가방·파우치 포인트', '정품 라이선스 캐릭터 굿즈'],
+      en: ['Second Disney Fluffy Marie drop', 'Sleep-mask-shaped charm for bags and pouches', 'Official licensed character goods'],
+      th: ['ดิสนีย์ ฟลัฟฟี่ มารี รอบที่ 2', 'พวงกุญแจรูปที่ปิดตาตัวจิ๋ว ติดกระเป๋าหรือกระเป๋าดินสอ', 'สินค้าลิขสิทธิ์แท้'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '플러피 마리', en: 'Fluffy Marie', th: 'ฟลัฟฟี่ มารี' }] }],
+    detailImages: ['img/detail/mariekey-1.webp', 'img/detail/mariekey-2.webp'],
+    detail: {
+      badges: { ko: ['수면 안대 모양 플러시 키링', '가방·파우치에 딱', '정품 라이선스', '만 14세 이상'],
+        en: ['Sleep-mask-shaped plush charm', 'Clips onto bags and pouches', 'Official licensed goods', 'Ages 14+'],
+        th: ['พวงกุญแจผ้านุ่มทรงที่ปิดตา', 'ห้อยกระเป๋าหรือกระเป๋าดินสอได้', 'สินค้าลิขสิทธิ์แท้', 'สำหรับอายุ 14 ปีขึ้นไป'] },
+      specs: { ko: [['구성', '키링 1개'], ['재질', '섬유, 금속제'], ['사용연령', '만 14세 이상'], ['원산지', '중국 (디즈니 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 keyring'], ['Material', 'Polyester fabric, metal'], ['Age', '14+'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', 'พวงกุญแจ 1 ชิ้น'], ['วัสดุ', 'ผ้า, โลหะ'], ['อายุที่แนะนำ', '14 ปีขึ้นไป'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ดิสนีย์)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '가방, 파우치, 이어폰 케이스 등 고리에 걸어 사용하세요. 플러시 부분은 손으로 가볍게 세탁한 뒤 그늘에서 말려 주세요.',
+        en: 'Clip it onto a bag, pouch or earphone case. Gently hand-wash the plush part and dry it in the shade.',
+        th: 'คล้องกับกระเป๋า กระเป๋าดินสอ หรือเคสหูฟังได้เลย ส่วนผ้านุ่มซักมือเบา ๆ แล้วตากในร่ม' },
+      caution: { ko: '입에 넣지 마세요. 작은 부품이 있어 만 14세 미만에게는 적합하지 않습니다. 불 가까이 두지 마세요. 색상과 모양은 제조 과정에 따라 조금씩 다를 수 있습니다.',
+        en: 'Do not put it in your mouth. Small parts — not suitable for children under 14. Keep away from fire. Colour and shape may vary slightly by production.',
+        th: 'ห้ามนำเข้าปาก มีชิ้นส่วนเล็ก ๆ ไม่เหมาะกับเด็กอายุต่ำกว่า 14 ปี เก็บให้ห่างจากไฟ สีและรูปทรงอาจแตกต่างเล็กน้อยตามการผลิต' }
+    } },
+
+  { id: 'cornscrub', cat: 'living', img: 'img/cornscrub.webp', price: 79, was: 99, ship: 'kr', status: 'ready', rank: 2, added: 15,
+    tag: { ko: '33만 주문', en: '330k+ orders', th: '330,000+ ออเดอร์' },
+    name: { ko: '옥수수 망사 수세미 (1개입 / 2개입)', en: 'Corn-Fibre Mesh Dish Scrubber (1 pc / 2 pcs)', th: 'ฝอยขัดจานตาข่ายใยข้าวโพด (1 ชิ้น / 2 ชิ้น)' },
+    sub: { ko: '물기 잘 빠지고 거품 잘 나는 친환경 수세미', en: 'Quick-drying, foam-friendly eco scrubber', th: 'ฝอยขัดจานใยธรรมชาติ แห้งไว ฟองดี' },
+    desc: { ko: '옥수수 전분을 발효해 만든 PLA 섬유 수세미입니다. 약 18×18cm의 손바닥만 한 크기로 촉감이 부드럽고 그물 구조라 물기가 빨리 마릅니다. 적은 세제로도 거품이 풍성하게 나고 코팅 프라이팬에도 흠집 걱정이 적어요. 한국에서 누적 주문 33만 건을 넘긴 스테디 히트템입니다.',
+      en: 'A mesh dish scrubber made from corn-starch PLA fibre. At about 18 × 18 cm it fits in your palm, feels soft on dishes and dries fast thanks to the open mesh weave. It foams well with less detergent and goes easy on coated pans. A steady Korean hit with over 330,000 orders.',
+      th: 'ฝอยขัดจานตาข่ายใย PLA จากแป้งข้าวโพดหมัก ขนาดประมาณ 18 × 18 ซม. กำลังพอดีมือ นุ่มต่อผิวภาชนะ โครงตาข่ายระบายน้ำแห้งเร็ว ใช้สบู่เหลวน้อยก็ฟองเยอะ ไม่ค่อยขีดข่วนกระทะเคลือบ และเป็นไอเท็มขายดีที่มีออเดอร์สะสมในเกาหลีเกิน 330,000 รายการ' },
+    points: { ko: ['옥수수 전분 유래 PLA 소재', '약 18×18cm · 빠른 건조', '적은 세제로 풍성한 거품', '한국 제조 · 누적 주문 33만 건+'],
+      en: ['Corn-starch PLA fibre', 'Approx. 18 × 18 cm · quick-drying', 'Rich foam with less detergent', 'Made in Korea · 330k+ orders'],
+      th: ['เส้นใย PLA จากแป้งข้าวโพด', 'ขนาดประมาณ 18 × 18 ซม. · แห้งเร็ว', 'ฟองฟูด้วยน้ำยาน้อยลง', 'ผลิตในเกาหลี · ออเดอร์สะสม 330,000+'] },
+    opts: [{ label: { ko: '구성', en: 'Pack', th: 'แบบ' }, values: [{ ko: '1개입', en: '1 pc', th: '1 ชิ้น' }, { ko: '2개입', en: '2 pcs', th: '2 ชิ้น' }] }],
+    detailImages: ['img/detail/cornscrub-1.webp', 'img/detail/cornscrub-2.webp', 'img/detail/cornscrub-3.webp'],
+    detail: {
+      badges: { ko: ['옥수수 전분 발효 PLA', '빠른 건조 · 위생적', '코팅 프라이팬 OK', '한국 제조'],
+        en: ['Fermented corn-starch PLA', 'Dries fast and stays fresh', 'Safe for coated pans', 'Made in Korea'],
+        th: ['PLA จากแป้งข้าวโพดหมัก', 'แห้งเร็ว ถูกสุขอนามัย', 'ใช้กับกระทะเคลือบได้', 'ผลิตในเกาหลี'] },
+      specs: { ko: [['구성', '1개입 또는 2개입'], ['재질', 'PLA (옥수수 전분 유래)'], ['크기', '약 18 × 18 cm'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Pack', '1 pc or 2 pcs'], ['Material', 'PLA (corn-starch based)'], ['Size', 'Approx. 18 × 18 cm'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['แบบ', '1 ชิ้น หรือ 2 ชิ้น'], ['วัสดุ', 'PLA (จากแป้งข้าวโพด)'], ['ขนาด', 'ประมาณ 18 × 18 ซม.'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '세제를 묻혀 거품을 낸 뒤 가볍게 문질러 사용하세요. 사용 후 물로 깨끗이 헹궈 바람이 잘 통하는 곳에 말립니다. 처음 사용 전에는 물에 충분히 적셔 주세요.',
+        en: 'Add detergent, work up a foam and scrub gently. Rinse clean after use and hang it where air flows. Soak it well before the first use.',
+        th: 'ชโลมน้ำยาล้างจาน ตีจนเป็นฟอง แล้วขัดเบา ๆ หลังใช้ล้างน้ำสะอาดและตากในที่อากาศถ่ายเท ก่อนใช้ครั้งแรกแช่น้ำให้ชุ่ม' },
+      caution: { ko: '고온에서 수축할 수 있으니 삶거나 전자레인지·식기세척기에서 사용하지 마세요. 사용 후에는 충분히 건조해 주세요. 용도 외에는 사용하지 마세요.',
+        en: 'Do not boil it or put it in a microwave or dishwasher — it may shrink at high heat. Dry it fully after use. Use only for its intended purpose.',
+        th: 'ห้ามต้มหรือใช้ในไมโครเวฟและเครื่องล้างจาน เพราะอาจหดตัวที่อุณหภูมิสูง หลังใช้ต้องทำให้แห้งสนิท ห้ามใช้ผิดประเภท' }
+    } },
+
+  { id: 'kittypouch', cat: 'fashion', img: 'img/kittypouch.webp', price: 179, was: 229, ship: 'kr', status: 'ready', rank: 3, added: 14,
+    tag: { ko: '헬로키티', en: 'Hello Kitty', th: 'เฮลโลคิตตี้' },
+    name: { ko: '헬로키티 코듀로이 파우치 대형', en: 'Hello Kitty Corduroy Pouch — Large', th: 'กระเป๋าซิปผ้าคอร์ดรอย เฮลโลคิตตี้ ไซซ์ใหญ่' },
+    sub: { ko: '약 19×15×7cm · 얼굴 자수 코듀로이 파우치', en: 'Approx. 19 × 15 × 7 cm · embroidered corduroy pouch', th: 'ประมาณ 19 × 15 × 7 ซม. · กระเป๋าผ้าคอร์ดรอยปักหน้าเฮลโลคิตตี้' },
+    desc: { ko: '부드러운 코듀로이 소재에 헬로키티 얼굴을 큰 자수로 새긴 대형 파우치입니다. 약 19×15×7cm라 화장품·충전기·필통을 여유롭게 담을 수 있고, ㄷ자 지퍼라 물건을 꺼내기 편합니다. 브라운·블루 2가지 색상 중에서 골라 보세요.',
+      en: 'A roomy pouch in soft corduroy with a large Hello Kitty face embroidered on the front. At about 19 × 15 × 7 cm it fits makeup, chargers or pens with room to spare, and the U-shaped zip opens wide. Choose brown or blue.',
+      th: 'กระเป๋าซิปผ้าคอร์ดรอยนุ่ม ๆ ปักหน้าเฮลโลคิตตี้เด่น ๆ ขนาดประมาณ 19 × 15 × 7 ซม. จุเครื่องสำอาง ที่ชาร์จ หรือปากกาได้สบาย ซิปแบบตัวยูเปิดง่าย มีให้เลือก 2 สี น้ำตาลและน้ำเงิน' },
+    points: { ko: ['코듀로이 소재 · 헬로키티 얼굴 자수', '약 19×15×7cm 대형 사이즈', 'ㄷ자 지퍼로 꺼내기 편함', '브라운 / 블루 2컬러'],
+      en: ['Soft corduroy with Hello Kitty face embroidery', 'Large approx. 19 × 15 × 7 cm', 'Wide U-shaped zip', '2 colours: brown / blue'],
+      th: ['ผ้าคอร์ดรอยนุ่ม ปักหน้าเฮลโลคิตตี้', 'ไซซ์ใหญ่ประมาณ 19 × 15 × 7 ซม.', 'ซิปตัวยูเปิดกว้าง หยิบง่าย', '2 สี น้ำตาล / น้ำเงิน'] },
+    opts: [{ label: { ko: '색상', en: 'Colour', th: 'สี' }, values: [{ ko: '브라운', en: 'Brown', th: 'น้ำตาล' }, { ko: '블루', en: 'Blue', th: 'น้ำเงิน' }] }],
+    detailImages: ['img/detail/kittypouch-1.webp', 'img/detail/kittypouch-2.webp'],
+    detail: {
+      badges: { ko: ['헬로키티 얼굴 자수', '부드러운 코듀로이', '대형 19×15×7cm', '브라운 / 블루'],
+        en: ['Hello Kitty face embroidery', 'Soft corduroy', 'Large: 19 × 15 × 7 cm', 'Brown / Blue'],
+        th: ['ปักหน้าเฮลโลคิตตี้', 'ผ้าคอร์ดรอยนุ่ม', 'ไซซ์ใหญ่ 19 × 15 × 7 ซม.', 'น้ำตาล / น้ำเงิน'] },
+      specs: { ko: [['구성', '파우치 1개'], ['재질', '코듀로이 (폴리에스터)'], ['크기', '약 19 × 15 × 7 cm'], ['색상', '브라운 · 블루'], ['원산지', '중국 (산리오 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 pouch'], ['Material', 'Corduroy (polyester)'], ['Size', 'Approx. 19 × 15 × 7 cm'], ['Colours', 'Brown · Blue'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', 'กระเป๋า 1 ใบ'], ['วัสดุ', 'ผ้าคอร์ดรอย (โพลีเอสเตอร์)'], ['ขนาด', 'ประมาณ 19 × 15 × 7 ซม.'], ['สี', 'น้ำตาล · น้ำเงิน'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ซานริโอ)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '지퍼를 열어 화장품, 충전기, 필기구 등 소지품을 담아 사용하세요. 오염 시 중성세제와 찬물에 손세탁 후 그늘에서 말려 주세요.',
+        en: 'Open the zip and fill it with makeup, chargers, pens and other daily bits. For marks, hand-wash with mild detergent and cold water, then dry in the shade.',
+        th: 'เปิดซิปใส่เครื่องสำอาง ที่ชาร์จ ปากกา หรือของใช้ประจำวันได้เลย ถ้าเปื้อนให้ซักมือด้วยน้ำยาอ่อน ๆ กับน้ำเย็น แล้วตากในร่ม' },
+      caution: { ko: '세탁기 사용이나 건조기 사용은 피해 주세요. 날카로운 물건을 넣으면 원단이 손상될 수 있습니다. 색상은 화면과 실물에서 조금 다르게 보일 수 있습니다.',
+        en: 'Avoid machine washing and tumble drying. Sharp objects can damage the fabric. Colours may look slightly different on screen.',
+        th: 'หลีกเลี่ยงการซักเครื่องและอบแห้ง ของมีคมอาจทำให้ผ้าเสียหาย สีอาจต่างจากหน้าจอเล็กน้อย' }
+    } },
+
+  { id: 'mariebag', cat: 'fashion', img: 'img/mariebag.webp', price: 149, was: 199, ship: 'kr', status: 'ready', rank: 4, added: 13,
+    tag: { ko: '플러피 마리', en: 'Fluffy Marie', th: 'ฟลัฟฟี่ มารี' },
+    name: { ko: 'Disney Fluffy Marie 접이식 시장 가방', en: 'Disney Fluffy Marie Foldable Market Bag', th: 'ถุงผ้าพับได้ดิสนีย์ ฟลัฟฟี่ มารี' },
+    sub: { ko: '접어서 쏙, 마리 패턴 미니 장바구니', en: 'Folds into a tiny pouch — Marie-print shopping bag', th: 'พับเก็บจิ๋ว ถุงช้อปปิ้งลายมารี' },
+    desc: { ko: '마리와 리본 패턴을 가득 담은 접이식 시장 가방입니다. 평소에는 작게 접어 가방에 넣어 두고, 장 볼 때 꺼내 쓰세요. 펼친 크기는 약 40×36×5cm, 폴리에스터 100%로 가볍고 관리가 쉽습니다.',
+      en: 'A foldable market bag covered in Marie and ribbon prints. Fold it flat into your bag and pull it out when you shop. Unfolded size is about 40 × 36 × 5 cm, 100% polyester — light and easy to care for.',
+      th: 'ถุงช้อปปิ้งแบบพับได้ ลายมารีกับริบบิ้นเต็มผืน พับเก็บเล็ก ๆ ใส่กระเป๋าไว้ หยิบออกมาใช้ตอนช้อป ขนาดกางประมาณ 40 × 36 × 5 ซม. โพลีเอสเตอร์ 100% เบาและดูแลง่าย' },
+    points: { ko: ['마리·리본 패턴 · 폴리에스터 100%', '펼친 크기 약 40×36×5cm', '작게 접어 휴대 가능', '장 보기·편의점 장바구니로'],
+      en: ['Marie and ribbon print · 100% polyester', 'Unfolded approx. 40 × 36 × 5 cm', 'Folds small for your bag', 'Great for grocery runs and convenience stores'],
+      th: ['ลายมารีและริบบิ้น · โพลีเอสเตอร์ 100%', 'ขนาดกางประมาณ 40 × 36 × 5 ซม.', 'พับเล็กพกพาง่าย', 'ใช้ช้อปของหรือซื้อของร้านสะดวกซื้อ'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '화이트', en: 'White', th: 'สีขาว' }] }],
+    detailImages: ['img/detail/mariebag-1.webp', 'img/detail/mariebag-2.webp'],
+    detail: {
+      badges: { ko: ['마리 & 리본 패턴', '접어서 휴대', '약 40×36×5cm', '폴리에스터 100%'],
+        en: ['Marie and ribbon print', 'Folds up to carry', 'Approx. 40 × 36 × 5 cm', '100% polyester'],
+        th: ['ลายมารีและริบบิ้น', 'พับเก็บพกพาง่าย', 'ประมาณ 40 × 36 × 5 ซม.', 'โพลีเอสเตอร์ 100%'] },
+      specs: { ko: [['구성', '시장 가방 1개'], ['재질', '폴리에스터 100%'], ['크기', '약 40 × 36 × 5 cm'], ['원산지', '중국 (디즈니 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 market bag'], ['Material', '100% polyester'], ['Size', 'Approx. 40 × 36 × 5 cm'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', 'ถุงช้อปปิ้ง 1 ใบ'], ['วัสดุ', 'โพลีเอสเตอร์ 100%'], ['ขนาด', 'ประมาณ 40 × 36 × 5 ซม.'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ดิสนีย์)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '평소에는 접어서 보관하고, 필요할 때 펼쳐 사용하세요. 세탁 시 찬물에 손세탁 후 그늘에서 말려 주세요.',
+        en: 'Keep it folded away and unfold it when you need it. Hand-wash in cold water and dry in the shade.',
+        th: 'พับเก็บไว้แล้วค่อยกางออกมาใช้ตอนต้องการ ซักมือด้วยน้ำเย็นแล้วตากในร่ม' },
+      caution: { ko: '무거운 물건은 과도하게 넣지 마세요. 날카로운 물건에 찢어질 수 있습니다. 색상·패턴 위치는 제조에 따라 조금씩 다를 수 있습니다.',
+        en: 'Do not overload it with heavy items. Sharp objects may tear it. Colour and print placement may vary slightly.',
+        th: 'อย่าใส่ของหนักเกินไป ของมีคมอาจทำให้ถุงขาด สีและตำแหน่งลายอาจต่างกันเล็กน้อยตามการผลิต' }
+    } },
+
+  { id: 'melodycase', cat: 'living', img: 'img/melodycase.webp', price: 119, was: 149, ship: 'kr', status: 'ready', rank: 5, added: 12,
+    tag: { ko: '마이멜로디', en: 'My Melody', th: 'มายเมโลดี้' },
+    name: { ko: '산리오 마이멜로디 4칸 약통 케이스', en: 'Sanrio My Melody 4-Compartment Pill Case', th: 'กล่องยาพร้อมช่อง 4 ช่อง ซานริโอ มายเมโลดี้' },
+    sub: { ko: '한 손에 쏙 — 4칸으로 나눠 담는 휴대용 케이스', en: 'A palm-size 4-compartment case for pills or tiny bits', th: 'กล่องจิ๋วถนัดมือ 4 ช่อง แบ่งยาและของชิ้นเล็ก' },
+    desc: { ko: '마이멜로디 얼굴 모양의 휴대용 케이스입니다. 뚜껑을 열면 4칸으로 나뉘어 있어 약이나 비타민, 작은 액세서리를 종류별로 나눠 담을 수 있습니다. 가방에 넣기 좋은 아담한 사이즈입니다.',
+      en: 'A little My Melody-face case with a protective lid. Four compartments keep pills, vitamins or small accessories separate — compact enough for any bag.',
+      th: 'กล่องพกพาหน้าตามายเมโลดี้ เปิดฝาออกมาเป็น 4 ช่อง แบ่งยา วิตามิน หรือเครื่องประดับชิ้นเล็ก ๆ ได้เป็นสัดส่วน ขนาดกะทัดรัดพกในกระเป๋าง่าย' },
+    points: { ko: ['마이멜로디 캐릭터 얼굴 케이스', '4칸 분리 수납 구조', '이물질을 막는 덮개', '가방에 쏙 들어가는 휴대용 사이즈'],
+      en: ['My Melody character face case', '4 separate compartments', 'Cover keeps contents clean', 'Compact carry size for your bag'],
+      th: ['กล่องลายหน้าตามายเมโลดี้', 'แยกช่อง 4 ช่อง', 'มีฝาปิดกันฝุ่น', 'ไซซ์จิ๋วพกพาในกระเป๋า'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '마이멜로디', en: 'My Melody', th: 'มายเมโลดี้' }] }],
+    detailImages: ['img/detail/melodycase-1.webp', 'img/detail/melodycase-2.webp'],
+    detail: {
+      badges: { ko: ['마이멜로디 얼굴', '4칸 분리 수납', '덮개 포함', '가방에 쏙'],
+        en: ['My Melody face', '4 separate compartments', 'Protective lid', 'Fits in any bag'],
+        th: ['หน้ามายเมโลดี้', 'แยกช่อง 4 ช่อง', 'มีฝาปิด', 'พกในกระเป๋าได้'] },
+      specs: { ko: [['구성', '약통 케이스 1개'], ['구조', '4칸 분리 · 덮개 포함'], ['재질', '플라스틱'], ['원산지', '중국 (산리오 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 pill case'], ['Layout', '4 compartments with lid'], ['Material', 'Plastic'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', 'กล่องยา 1 ชิ้น'], ['รูปแบบ', '4 ช่อง พร้อมฝาปิด'], ['วัสดุ', 'พลาสติก'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ซานริโอ)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '뚜껑을 열어 약을 칸별로 나눠 담고 뚜껑을 닫아 사용하세요. 사용 후에는 깨끗한 천으로 닦아 주세요.',
+        en: 'Open the lid, sort your pills into the compartments and close it. Wipe clean with a soft cloth after use.',
+        th: 'เปิดฝาแบ่งยาใส่แต่ละช่องแล้วปิดฝาให้สนิท หลังใช้เช็ดด้วยผ้านุ่มสะอาด' },
+      caution: { ko: '약을 보관할 때는 직사광선과 습기를 피하고, 개봉 후에는 빠르게 사용하세요. 의약품을 꺼낼 때는 원래 처방 정보를 함께 확인하세요. 어린이 손이 닿지 않는 곳에 보관하세요.',
+        en: 'Keep away from direct sunlight and moisture, and use contents soon after opening. Check the original prescription details when taking medicine. Keep out of reach of children.',
+        th: 'หลีกเลี่ยงแสงแดดและความชื้น หลังเปิดใช้ควรใช้ให้เร็ว ตรวจสอบข้อมูลใบสั่งยาต้นฉบับเมื่อนำยาไปรับประทาน เก็บให้พ้นมือเด็ก' }
+    } },
+
+  { id: 'poetrynote', cat: 'living', img: 'img/poetrynote.webp', price: 79, was: 99, ship: 'kr', status: 'ready', rank: 6, added: 11,
+    tag: { ko: '한국 시 필사', en: 'Korean poetry', th: 'คัดกลอนเกาหลี' },
+    name: { ko: '어메이크 아름다운 한국 시 필사 노트', en: 'Amake Beautiful Korean Poetry Transcription Notebook', th: 'สมุดคัดลายมือบทกวีเกาหลี Amake' },
+    sub: { ko: '한국 대표 시 19편을 읽고 따라 쓰는 48쪽 노트', en: 'Read 19 Korean poems and copy them in a 48-page notebook', th: 'อ่านบทกวีเกาหลี 19 บท แล้วคัดลอกลงสมุด 48 หน้า' },
+    desc: { ko: '김소월부터 김영랑까지 한국을 대표하는 여섯 시인의 시 19편을 읽고 바로 따라 쓸 수 있도록 구성한 필사 노트입니다. 150×220mm, 48쪽의 가벼운 노트 형태로, 한국어와 한국 문학을 가까이하고 싶은 분께 잘 어울립니다. 대한민국 제조입니다.',
+      en: 'A transcription notebook that lets you read and copy 19 Korean poems by six landmark poets, from Kim Sowol to Kim Yeongnang. 150 × 220 mm, 48 pages — a light notebook for anyone who wants to get closer to Korean language and literature. Made in Korea.',
+      th: 'สมุดคัดลายมือที่รวมบทกวีเกาหลี 19 บทของกวีตัวแทน 6 ท่าน ตั้งแต่คิมโซวอลถึงคิมยองนัง อ่านแล้วคัดตามได้ทันที ขนาด 150 × 220 มม. 48 หน้า พกง่าย เหมาะกับคนที่อยากใกล้ชิดภาษาและวรรณกรรมเกาหลี ผลิตในเกาหลี' },
+    points: { ko: ['한국 대표 시 19편 수록 (6명 시인)', '읽고 바로 따라 쓰는 필사 구성', '150×220mm · 48쪽', '대한민국 제조'],
+      en: ['19 Korean poems by 6 poets', 'Read-then-copy transcription layout', '150 × 220 mm · 48 pages', 'Made in Korea'],
+      th: ['บทกวีเกาหลี 19 บท จากกวี 6 ท่าน', 'อ่านแล้วคัดตามทันที', '150 × 220 มม. · 48 หน้า', 'ผลิตในเกาหลี'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '한국 시 필사 노트', en: 'Korean Poetry Notebook', th: 'สมุดคัดบทกวีเกาหลี' }] }],
+    detailImages: ['img/detail/poetrynote-1.webp', 'img/detail/poetrynote-2.webp'],
+    detail: {
+      badges: { ko: ['한국 시 19편 수록', '김소월 ~ 김영랑', '48쪽 · 150×220mm', '대한민국 제조'],
+        en: ['19 Korean poems', 'From Kim Sowol to Kim Yeongnang', '48 pages · 150 × 220 mm', 'Made in Korea'],
+        th: ['บทกวีเกาหลี 19 บท', 'จากคิมโซวอลถึงคิมยองนัง', '48 หน้า · 150 × 220 มม.', 'ผลิตในเกาหลี'] },
+      specs: { ko: [['구성', '필사 노트 1권 (48쪽)'], ['크기', '150 × 220 mm'], ['재질', '종이'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 notebook (48 pages)'], ['Size', '150 × 220 mm'], ['Material', 'Paper'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', 'สมุด 1 เล่ม (48 หน้า)'], ['ขนาด', '150 × 220 มม.'], ['วัสดุ', 'กระดาษ'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '왼쪽에 실린 시를 읽고 오른쪽 유선 내지에 한 줄씩 따라 적어 보세요. 볼펜·연필 모두 사용할 수 있습니다.',
+        en: 'Read the poem on the left page and copy it line by line onto the ruled page beside it. Works with ballpoint pen or pencil.',
+        th: 'อ่านบทกวีด้านซ้าย แล้วคัดทีละบรรทัดลงกระดาษมีเส้นด้านขวา ใช้ปากกาหรือดินสอได้ทั้งคู่' },
+      caution: { ko: '물에 젖으면 종이가 울 수 있으니 습한 곳을 피해 보관하세요. 페이지가 넘치지 않도록 힘을 조절해 필사하세요.',
+        en: 'Keep it away from moisture — wet pages may wrinkle. Copy with a light hand so the page does not overflow.',
+        th: 'เก็บให้พ้นความชื้น กระดาษอาจย่นเมื่อโดนน้ำ คัดด้วยมือเบา ๆ เพื่อไม่ให้ล้นหน้า' }
+    } },
+
+  { id: 'disneyscrub', cat: 'living', img: 'img/disneyscrub.webp', price: 139, was: 179, ship: 'kr', status: 'ready', rank: 7, added: 10,
+    tag: { ko: '디즈니 주방', en: 'Disney kitchen', th: 'ดิสนีย์ในครัว' },
+    name: { ko: '디즈니 일회용 수세미 40매입', en: 'Disney Disposable Dish Scrubber (40 sheets)', th: 'ฝอยขัดจานใช้แล้วทิ้งดิสนีย์ 40 แผ่น' },
+    sub: { ko: '한 장씩 뽑아 쓰는 미키 엠보싱 수세미', en: 'Pull-one-at-a-time Mickey embossed scrubber', th: 'ดึงทีละแผ่น ฝอยขัดจานลายมิกกี้ ผิวปั๊มนูน' },
+    desc: { ko: '미키 마우스 패턴을 담은 일회용 수세미입니다. 롤처럼 한 장씩 뽑아 쓸 수 있어 위생적이고, 약 28×19cm의 넉넉한 크기와 오돌토돌한 엠보싱 표면이 기름때를 잘 닦아냅니다. 다 쓰고 버리면 돼서 수세미를 빨 일이 줄어듭니다. 대한민국 제조입니다.',
+      en: 'A roll of disposable dish scrubbers with a Mickey Mouse print. Tear off one sheet at a time for a fresh, hygienic scrubber — about 28 × 19 cm with an embossed texture that lifts grease well. Toss it after use, no more scrubbing the scrubber. Made in Korea.',
+      th: 'ฝอยขัดจานใช้แล้วทิ้งลายมิกกี้ เมาส์ ดึงออกทีละแผ่นจากม้วน สะอาดถูกสุขอนามัย ขนาดประมาณ 28 × 19 ซม. ผิวปั๊มนูนช่วยขัดคราบมันได้ดี ใช้เสร็จก็ทิ้ง ไม่ต้องซักฝอยขัดจานอีก ผลิตในเกาหลี' },
+    points: { ko: ['미키 마우스 패턴 디즈니 콜라보', '약 28×19cm · 40매입', '엠보싱 표면으로 기름때 쏙', '대한민국 제조'],
+      en: ['Disney Mickey Mouse print', 'Approx. 28 × 19 cm · 40 sheets', 'Embossed surface lifts grease', 'Made in Korea'],
+      th: ['ลายมิกกี้ เมาส์ คอลแลบดิสนีย์', 'ขนาดประมาณ 28 × 19 ซม. · 40 แผ่น', 'ผิวปั๊มนูนขจัดคราบมัน', 'ผลิตในเกาหลี'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '미키 40매입', en: 'Mickey · 40 sheets', th: 'มิกกี้ 40 แผ่น' }] }],
+    detailImages: ['img/detail/disneyscrub-1.webp', 'img/detail/disneyscrub-2.webp'],
+    detail: {
+      badges: { ko: ['디즈니 미키 콜라보', '40매입 롤', '엠보싱 표면', '대한민국 제조'],
+        en: ['Disney Mickey collab', 'Roll of 40 sheets', 'Embossed surface', 'Made in Korea'],
+        th: ['คอลแลบดิสนีย์ มิกกี้', 'ม้วน 40 แผ่น', 'ผิวปั๊มนูน', 'ผลิตในเกาหลี'] },
+      specs: { ko: [['구성', '40매입 1롤'], ['크기', '약 28 × 19 cm'], ['재질', '부직포'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Includes', '1 roll · 40 sheets'], ['Size', 'Approx. 28 × 19 cm'], ['Material', 'Non-woven fabric'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ในเซ็ต', '1 ม้วน · 40 แผ่น'], ['ขนาด', 'ประมาณ 28 × 19 ซม.'], ['วัสดุ', 'ผ้าไม่ทอ'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '점선을 따라 한 장씩 뽑아 세제와 함께 사용하세요. 설거지 후 버리거나, 깨끗하면 헹궈 한 번 더 사용할 수 있습니다.',
+        en: 'Tear off one sheet along the perforation and use it with detergent. Throw it away after washing up, or rinse and reuse once if still clean.',
+        th: 'ฉีกออกทีละแผ่นตามรอยปรุ ใช้คู่กับน้ำยาล้างจาน หลังล้างจานแล้วทิ้งได้ หรือถ้ายังสะอาดล้างแล้วใช้ต่อได้อีกรอบ' },
+      caution: { ko: '코팅된 표면에 강하게 문지르지 마세요. 용도 외에는 사용하지 마세요. 물에 젖은 채 오래 두지 말고 사용 후 버려 주세요.',
+        en: 'Do not scrub coated surfaces hard. Use only for its intended purpose. Do not leave it wet for long — discard after use.',
+        th: 'อย่าขัดผิวเคลือบแรงเกินไป ใช้ตามวัตถุประสงค์เท่านั้น อย่าแช่น้ำไว้นานและทิ้งหลังใช้' }
+    } },
+
+  { id: 'cardigan', cat: 'fashion', img: 'img/cardigan.webp', price: 299, was: 399, ship: 'kr', status: 'ready', rank: 8, added: 5,
     tag: { ko: '베스트', en: 'Bestseller', th: 'ขายดี' },
     name: { ko: '원사이즈 루즈핏 니트 가디건', en: 'One-Size Loose-Fit Knit Cardigan', th: 'เสื้อนิตคาร์ดิแกนฟรีไซซ์ ทรงหลวม' },
     sub: { ko: '사이즈 고민 없는 기본 니트', en: 'The everyday knit that fits everyone', th: 'เสื้อนิตพื้นฐานฟรีไซซ์ ใส่ง่ายได้ทุกคน' },
@@ -2931,7 +3165,7 @@ var PRODUCTS = [
       en: ['One size fits all — no size-swap stress', 'Light and wrinkle-resistant — bundle-friendly'],
       th: ['ฟรีไซซ์ทรงหลวม ไม่ต้องลุ้นเรื่องเปลี่ยนไซซ์', 'เบาและยับยาก เหมาะกับรวมพัสดุ'] } },
 
-  { id: 'kpop', cat: 'kpop', img: 'img/kpop.webp', price: 129, was: 169, ship: 'kr', status: 'ready', rank: 2, added: 3,
+  { id: 'kpop', cat: 'kpop', img: 'img/kpop.webp', price: 129, was: 169, ship: 'kr', status: 'ready', rank: 9, added: 3,
     tag: { ko: '팬덤 필수', en: 'Fandom pick', th: 'สายติ่งต้องมี' },
     name: { ko: 'K-pop 포카 바인더 + 탑로더 세트', en: 'K-pop Photocard Binder + Toploader Set', th: 'อัลบั้มโฟโต้การ์ด + ท็อปโหลดเดอร์ K-POP' },
     sub: { ko: '포토카드 보관 세트', en: 'Photocard storage set', th: 'ชุดเก็บโฟโต้การ์ด' },
@@ -2942,7 +3176,7 @@ var PRODUCTS = [
       en: ['Binder + toploaders included', 'Keeps cards flat even in humid weather'],
       th: ['ได้ทั้งอัลบั้มและท็อปโหลดเดอร์', 'เก็บการ์ดไม่บิดงอแม้อากาศชื้น'] } },
 
-  { id: 'keyring', cat: 'fashion', img: 'img/keyring.webp', price: 119, was: 149, ship: 'bkk', status: 'ready', rank: 3, added: 2,
+  { id: 'keyring', cat: 'fashion', img: 'img/keyring.webp', price: 119, was: 149, ship: 'bkk', status: 'ready', rank: 10, added: 2,
     tag: { ko: '선물 추천', en: 'Gift pick', th: 'เหมาะเป็นของขวัญ' },
     name: { ko: '가방 키링 인형 & 그립톡', en: 'Bag Charm Keyring & Phone Griptok', th: 'พวงกุญแจตุ๊กตาห้อยกระเป๋า + กริปโทค' },
     sub: { ko: '가방·휴대폰 액세서리', en: 'Bag and phone accessories', th: 'ของตกแต่งกระเป๋าและมือถือ' },
@@ -2953,7 +3187,7 @@ var PRODUCTS = [
       en: ['Bag charm + griptok', 'An easy little gift'],
       th: ['ได้ทั้งตุ๊กตาห้อยกระเป๋าและกริปโทค', 'ของขวัญชิ้นเล็กที่เหมาะมาก'] } },
 
-  { id: 'nailclaw', cat: 'living', img: 'img/nailclaw.webp', price: 79, was: 99, ship: 'bkk', status: 'ready', rank: 4, added: 1,
+  { id: 'nailclaw', cat: 'living', img: 'img/nailclaw.webp', price: 79, was: 99, ship: 'bkk', status: 'ready', rank: 11, added: 1,
     tag: { ko: '가성비', en: 'Best value', th: 'คุ้มสุด ๆ' },
     name: { ko: '젤네일 팁 & 헤어 집게핀 세트', en: 'Gel Nail Tips & Hair Claw Clip Set', th: 'ทิปเล็บเจล + กิ๊บหนีบผม' },
     sub: { ko: '셀프 네일 + 헤어 소품', en: 'At-home nails plus a hair clip', th: 'ทำเล็บเองที่บ้านพร้อมกิ๊บติดผม' },
@@ -2964,7 +3198,7 @@ var PRODUCTS = [
       en: ['Gel-nail tips + claw clip', 'A handy add-on to hit free shipping'],
       th: ['ได้ทั้งทิปเล็บเจลและกิ๊บหนีบผม', 'ราคาเบา ๆ หยิบมาเพิ่มให้ครบส่งฟรี'] } },
 
-  { id: 'diffuser', cat: 'living', img: 'img/diffuser.webp', price: 159, was: 199, ship: 'bkk', status: 'ready', rank: 5, added: 4,
+  { id: 'diffuser', cat: 'living', img: 'img/diffuser.webp', price: 159, was: 199, ship: 'bkk', status: 'ready', rank: 12, added: 4,
     tag: { ko: '리빙', en: 'Living', th: 'ของใช้ในบ้าน' },
     name: { ko: '한국 감성 룸 디퓨저', en: 'Korean-Style Room Diffuser', th: 'ก้านไม้หอมปรับอากาศสไตล์เกาหลี' },
     sub: { ko: '홈 프래그런스', en: 'Home fragrance', th: 'ของหอมในบ้าน' },
@@ -2975,7 +3209,7 @@ var PRODUCTS = [
       en: ['One room diffuser', 'Scent and volume confirmed with current stock'],
       th: ['ก้านไม้หอม 1 ชิ้น', 'กลิ่นและปริมาณตามสต็อกที่เข้ามา'] } },
 
-  { id: 'liptint', cat: 'skincare', img: 'img/liptint.webp', price: 149, was: 189, ship: 'kr', status: 'soon', rank: 6, added: 8,
+  { id: 'liptint', cat: 'skincare', img: 'img/liptint.webp', price: 149, was: 189, ship: 'kr', status: 'soon', rank: 13, added: 8,
     tag: { ko: '2차 라인업', en: 'Next lineup', th: 'ชุดที่ 2' },
     name: { ko: '벨벳/글로우 립틴트', en: 'Velvet / Glow Lip Tint', th: 'ลิปทินท์เนื้อกำมะหยี่/กลอส' },
     sub: { ko: '태국 화장품 신고 후 판매', en: 'Dropping soon — pending Thai cosmetic registration', th: 'เร็ว ๆ นี้ — หลังจดแจ้งเครื่องสำอางกับ อย. ไทย' },
@@ -2986,7 +3220,7 @@ var PRODUCTS = [
       en: ['Thai cosmetic registration in progress', 'Requesters get first dibs on arrival'],
       th: ['อยู่ระหว่างจดแจ้งเครื่องสำอางกับ อย. ไทย', 'คนที่ฝากคำขอได้ก่อนเมื่อของถึง'] } },
 
-  { id: 'maskpack', cat: 'skincare', img: 'img/maskpack.webp', price: 99, was: 129, ship: 'kr', status: 'soon', rank: 7, added: 7,
+  { id: 'maskpack', cat: 'skincare', img: 'img/maskpack.webp', price: 99, was: 129, ship: 'kr', status: 'soon', rank: 14, added: 7,
     tag: { ko: '2차 라인업', en: 'Next lineup', th: 'ชุดที่ 2' },
     name: { ko: '시트 마스크팩 5매 세트', en: 'Sheet Mask Pack (5 sheets)', th: 'ชุดมาส์กหน้า 5 แผ่น' },
     sub: { ko: '태국 화장품 신고 후 판매', en: 'Dropping soon — pending Thai cosmetic registration', th: 'เร็ว ๆ นี้ — หลังจดแจ้งเครื่องสำอางกับ อย. ไทย' },
@@ -2997,7 +3231,7 @@ var PRODUCTS = [
       en: ['Pack of 5 sheets', 'Requesters get first dibs on arrival'],
       th: ['แพ็ก 5 แผ่น', 'คนที่ฝากคำขอได้ก่อนเมื่อของถึง'] } },
 
-  { id: 'sauce', cat: 'food', img: 'img/sauce.webp', price: 69, was: 89, ship: 'kr', status: 'soon', rank: 8, added: 6,
+  { id: 'sauce', cat: 'food', img: 'img/sauce.webp', price: 69, was: 89, ship: 'kr', status: 'soon', rank: 15, added: 6,
     tag: { ko: '3차 라인업', en: 'Third lineup', th: 'ชุดที่ 3' },
     name: { ko: 'K-분말 소스 (떡볶이·불닭)', en: 'K-Powder Sauce (Tteokbokki · Buldak)', th: 'ผงซอสเกาหลี (ต๊อกบกกี·บูลดัก)' },
     sub: { ko: '태국 식품 수입 신고 후 판매', en: 'Dropping soon — pending Thai food import registration', th: 'เร็ว ๆ นี้ — หลังขึ้นทะเบียนนำเข้าอาหาร' },
@@ -3007,6 +3241,33 @@ var PRODUCTS = [
     points: { ko: ['상온 보관 가능한 분말 타입', '입고 시 요청 고객부터 안내'],
       en: ['Shelf-stable powder', 'Requesters get first dibs on arrival'],
       th: ['แบบผง เก็บที่อุณหภูมิห้องได้', 'คนที่ฝากคำขอได้ก่อนเมื่อของถึง'] } }
+
+  ,{ id: 'hairmask', cat: 'skincare', img: 'img/hairmask.webp', price: 299, was: 399, ship: 'kr', status: 'soon', rank: 16, added: 9,
+    tag: { ko: '1위 헤어마스크', en: 'No.1 hair mask', th: 'มาส์กผมอันดับ 1' },
+    name: { ko: 'K-살롱 너리싱 헤어마스크 250ml', en: 'K-Salon Nourishing Hair Mask 250 ml', th: 'มาส์กผมบำรุงเข้มข้นสไตล์ซาลอนเกาหลี 250 มล.' },
+    sub: { ko: '태국 화장품 신고 후 판매 · 프리미엄 살롱 케어', en: 'Dropping soon — pending Thai cosmetic registration', th: 'เร็ว ๆ นี้ — หลังจดแจ้งเครื่องสำอางกับ อย. ไทย' },
+    desc: { ko: '꾸덕한 크림 타입의 영양 헤어마스크입니다. 극손상·건조 모발에 풍부한 영양을 채워 머릿결을 부드럽게 정돈해 주며, 250ml 대용량으로 매일 듬뿍 사용하기 좋습니다. 태국 화장품 신고를 마친 뒤 판매를 시작합니다.',
+      en: 'A rich, creamy nourishing hair mask for very damaged or dry hair — it leaves hair soft and manageable. The generous 250 ml jar is made for generous everyday use. On sale once Thai cosmetic registration is complete.',
+      th: 'มาส์กผมเนื้อครีมเข้มข้นสำหรับผมเสียหรือแห้งมาก ช่วยเติมสารบำรุงให้เส้นผมเนียนนุ่มจัดทรงง่าย ขนาด 250 มล. ใช้ได้แบบไม่เสียดาย จะเริ่มขายหลังจดแจ้งเครื่องสำอางกับ อย. ไทยเรียบร้อย' },
+    points: { ko: ['꾸덕한 크림 타입 영양 헤어마스크', '250ml 대용량 · 대한민국 제조', '태국 화장품 신고 후 판매', '입고 시 요청 고객부터 안내'],
+      en: ['Rich, creamy nourishing formula', '250 ml value size · made in Korea', 'On sale after Thai cosmetic registration', 'Requesters get first dibs on arrival'],
+      th: ['เนื้อครีมเข้มข้น บำรุงลึก', 'ขนาด 250 มล. · ผลิตในเกาหลี', 'ขายหลังจดแจ้งเครื่องสำอางไทย', 'คนที่ฝากคำขอได้คิวก่อนเมื่อของถึง'] },
+    opts: [{ label: { ko: '타입', en: 'Type', th: 'แบบ' }, values: [{ ko: '250ml', en: '250 ml', th: '250 มล.' }] }],
+    detailImages: ['img/detail/hairmask-1.webp', 'img/detail/hairmask-2.webp'],
+    detail: {
+      badges: { ko: ['꾸덕한 크림 텍스처', '250ml 대용량', '대한민국 제조', '태국 화장품 신고 후 판매'],
+        en: ['Rich cream texture', '250 ml value size', 'Made in Korea', 'On sale after Thai cosmetic registration'],
+        th: ['เนื้อครีมเข้มข้น', 'ขนาด 250 มล.', 'ผลิตในเกาหลี', 'ขายหลังจดแจ้งเครื่องสำอางไทย'] },
+      specs: { ko: [['용량', '250 ml'], ['용도', '모발 영양 · 손상 모발 케어'], ['원산지', '대한민국'], ['판매 상태', '태국 화장품 신고 후 판매'], ['배송', '한국 창고 합포장 · 약 5~7일']],
+        en: [['Volume', '250 ml'], ['Use', 'Hair nourishment · damaged hair care'], ['Origin', 'South Korea'], ['Status', 'On sale after Thai cosmetic registration'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        th: [['ปริมาณ', '250 มล.'], ['การใช้งาน', 'บำรุงเส้นผม · ดูแลผมเสีย'], ['แหล่งผลิต', 'เกาหลีใต้'], ['สถานะการขาย', 'ขายหลังจดแจ้งเครื่องสำอางกับ อย. ไทย'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
+      usage: { ko: '샴푸 후 물기를 가볍게 제거하고 모발 중간부터 끝부분에 넉넉히 발라 3~5분 뒤 미온수로 깨끗이 헹궈 주세요. 주 1~2회 또는 모발이 푸석할 때 사용하면 좋습니다.',
+        en: 'After shampooing, squeeze out water and apply generously from mid-length to ends. Leave for 3–5 minutes, then rinse thoroughly with lukewarm water. Use once or twice a week, or whenever hair feels dry.',
+        th: 'หลังสระผม หมาด ๆ ชโลมตั้งแต่กลางเส้นผมถึงปลายให้ชุ่ม ทิ้งไว้ 3–5 นาที แล้วล้างออกด้วยน้ำอุ่นจนสะอาด ใช้สัปดาห์ละ 1–2 ครั้ง หรือเมื่อผมแห้งกระด้าง' },
+      caution: { ko: '두피 트러블이 있거나 상처가 있을 때는 사용하지 마세요. 눈에 들어갔을 때는 즉시 물로 씻어 내세요. 사용 후 이상이 생기면 사용을 멈추고 상담하세요. 어린이 손이 닿지 않는 곳에 보관하세요.',
+        en: 'Do not use on an irritated or wounded scalp. If it gets into your eyes, rinse right away. Stop using and consult if any reaction occurs. Keep out of reach of children.',
+        th: 'ห้ามใช้หากมีแผลหรือหนังศีรษะอักเสบ หากเข้าตาให้ล้างออกด้วยน้ำทันที หากมีอาการผิดปกติให้หยุดใช้และปรึกษาแพทย์ เก็บให้พ้นมือเด็ก' }
+    } }
 ];
 
 /* 오늘의 특가 = discount가 큰 상위 4개 (ready 우선) */
@@ -3412,20 +3673,22 @@ function setLang(l, manual) {
 }
 
 /* ---------- hero ---------- */
+function heroN() { var t = el('heroTrack'); var n = t ? t.querySelectorAll('.slide').length : 0; return n || 3; }
 function renderHeroDots() {
   var box = el('heroDots');
   if (!box) return;
-  box.innerHTML = [0, 1, 2].map(function (i) {
-    return '<button type="button" class="' + (i === heroIdx ? 'on' : '') + '" aria-label="slide ' + (i + 1) + '" onclick="goHero(' + i + ');restartHero()"></button>';
-  }).join('');
+  var n = heroN(), out = [];
+  for (var i = 0; i < n; i++) out.push('<button type="button" class="' + (i === heroIdx ? 'on' : '') + '" aria-label="slide ' + (i + 1) + '" onclick="goHero(' + i + ');restartHero()"></button>');
+  box.innerHTML = out.join('');
 }
 function goHero(i) {
   var track = el('heroTrack');
   if (!track) return;
-  heroIdx = (i + 3) % 3;
+  var n = heroN();
+  heroIdx = ((i % n) + n) % n;
   track.style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
-  el('heroCount').textContent = (heroIdx + 1) + ' / 3';
-  el('heroDots').querySelectorAll('button').forEach(function (b, n) { b.classList.toggle('on', n === heroIdx); });
+  el('heroCount').textContent = (heroIdx + 1) + ' / ' + n;
+  el('heroDots').querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === heroIdx); });
 }
 function heroStep(d) { goHero(heroIdx + d); restartHero(); }
 function restartHero() {
