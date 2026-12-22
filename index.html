@@ -577,11 +577,13 @@
 
   /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
-     Every CI/BI logo file is whitespace-trimmed (cibi-*.png). The vertical (세로형) logo sets the height
-     (--cibi-logo-h; Regent's stacked mark alone is 1.2× that → --cibi-ci-logo-h = 86.4px at 1440, because it
-     read smaller than the two BI marks). The horizontal (가로형) logo is scaled per brand by --cibi-h-ratio so
-     the three horizontal marks read as one size class — equal width at 1440 (logo-h 72px):
-       Regent 0.78 → 56.2×195.3px · iamregent 0.68 → 49.0×195.8px · Goeunshop 0.68 → 49.0×195.0px.
+     Every CI/BI logo file is whitespace-trimmed (cibi-*.png). Optical (perceived) sizing: the base unit is
+     --cibi-logo-h (clamp 30–72px; 72px at 1440, 49.3px at 390). The three vertical (세로형) logos use per-brand
+     multipliers so they read as one size class — Regent 1.08× (77.8×52.1px at 1440; was 1.2× = 86.4px tall and
+     looked largest), iamregent 1.05× (75.6×89.5px) and Goeunshop 1.05× (75.6×97.7px). The three horizontal
+     (가로형) logos use per-brand ratios so their heights match optically (~53–54px at 1440) and the BI marks do not
+     look lighter than Regent: Regent 0.75 (187.8×54.0px), iamregent 0.74 (213.1×53.3px), Goeunshop 0.73
+     (209.3×52.6px). All six stay inside their half-row (row height 120px desktop).
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 3-column grid (1fr · 1px · 1fr): a short, light vertical divider (::before, --cibi-div-h)
@@ -594,9 +596,11 @@
        palette+divider): CI occupies rows 1–4 in column 1; BI ①·② share rows 5–8, so every horizontal line
        lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
   #about-ci {
-    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* 세로형 logo height (iamregent · Goeunshop) */
-    --cibi-ci-logo-h: calc(var(--cibi-logo-h) * 1.2); /* Regent 세로형 only: 1.2× (1440 → 86.4×57.8px) */
-    --cibi-h-ratio: 0.78; /* 가로형 logo height = 세로형 height × ratio (three horizontal marks ≈ equal width) */
+    --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* optical size base: 72px at 1440, 49.3px at 390 */
+    --cibi-v-ci: 1.08; /* Regent 세로형 (was 1.20 → 86.4px tall, reduced so all three vertical marks read the same size) */
+    --cibi-v-ig: 1.05; /* iamregent 세로형: slightly raised from 1.0 (72 → 75.6px at 1440) */
+    --cibi-v-gs: 1.05; /* Goeunshop 세로형: slightly raised from 1.0 (72 → 75.6px at 1440) */
+    --cibi-h-ratio: 0.75; /* 가로형 logo height = base × ratio (per-brand overrides below keep all three ~53–54px tall) */
     --cibi-div-h: calc(var(--cibi-logo-h) * 0.7); /* centre vertical divider height ≈ 70% of logo-h (1440 → 50.4px, 390 → 34.5px) */
     --cibi-div-c: rgba(29, 60, 106, 0.16); /* light navy hairline separating 세로형 | 가로형 */
     --cibi-row-h: 120px; /* shared logo-row height on desktop (logo centered → 24px above/below) */
@@ -613,13 +617,15 @@
     content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: center;
     width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
   }
-  .ci-logos { --cibi-h-ratio: 0.78; } /* Regent 가로형 720×207 → 195.3px wide at 1440 */
-  .bi-logos-ig { --cibi-h-ratio: 0.68; } /* iamregent 가로형 720×180 → 195.8px wide at 1440 */
-  .bi-logos-gs { --cibi-h-ratio: 0.68; } /* Goeunshop 가로형 1159×291 → 195.0px wide at 1440 */
+  .ci-logos { --cibi-h-ratio: 0.75; } /* Regent 가로형 720×207 → 187.8×54.0px at 1440 */
+  .bi-logos-ig { --cibi-h-ratio: 0.74; } /* iamregent 가로형 720×180 → 213.1×53.3px at 1440 */
+  .bi-logos-gs { --cibi-h-ratio: 0.73; } /* Goeunshop 가로형 1159×291 → 209.3×52.6px at 1440 */
   .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: 100%; object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
-  .ci-logos img:first-child { height: var(--cibi-ci-logo-h); } /* Regent 세로형 241×360 → 86.4×57.8px at 1440 */
+  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 241×360 → 52.1×77.8px at 1440 */
+  .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 360×304 → 89.5×75.6px */
+  .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 624×483 → 97.7×75.6px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
   .bi-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
