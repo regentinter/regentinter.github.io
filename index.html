@@ -1025,6 +1025,8 @@
   .rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
   .rc-field { display: flex; flex-direction: column; gap: 6px; }
   .rc-field.full { grid-column: 1 / -1; }
+  .rc-field[hidden] { display: none; }
+  .rc-hint { font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.5; }
   .rc-field label { font-size: 13.5px; font-weight: 700; color: #1d3c6a; }
   .rc-field input, .rc-field select, .rc-field textarea {
     width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px;
@@ -2492,6 +2494,28 @@ html[lang="ko"] .sec-sub{font-weight:400}
               <option value="Distributor / Agency" data-ko="유통사 / 에이전시" data-en="Distributor / Agency" data-th="ตัวแทนจำหน่าย / เอเจนซี่">유통사 / 에이전시</option>
             </select>
           </div>
+          <div class="rc-field full">
+            <label for="rcRefCollab"><span data-lang="ko">리젠트 인터내셔널을 어떻게 알게 되셨나요?</span><span data-lang="en">How did you hear about Regent International?</span><span data-lang="th">คุณรู้จัก Regent International ได้อย่างไร?</span></label>
+            <select name="referral_source" id="rcRefCollab" onchange="rcRefChange(this, 'rcRefCollabDetail')">
+              <option value="" selected data-ko="선택해 주세요" data-en="Please select" data-th="กรุณาเลือก">선택해 주세요</option>
+              <option value="Website (Direct)" data-ko="공식 홈페이지 직접 방문" data-en="Official Website (Direct Visit)" data-th="เว็บไซต์ทางการ / เข้าชมโดยตรง">공식 홈페이지 직접 방문</option>
+              <option value="Google Search" data-ko="Google 검색" data-en="Google Search" data-th="ค้นหาผ่าน Google">Google 검색</option>
+              <option value="Naver Search" data-ko="Naver 검색" data-en="Naver Search" data-th="ค้นหาผ่าน Naver">Naver 검색</option>
+              <option value="Facebook" data-ko="SNS · Facebook" data-en="Social Media · Facebook" data-th="โซเชียลมีเดีย · Facebook">SNS · Facebook</option>
+              <option value="Instagram" data-ko="SNS · Instagram" data-en="Social Media · Instagram" data-th="โซเชียลมีเดีย · Instagram">SNS · Instagram</option>
+              <option value="TikTok" data-ko="SNS · TikTok" data-en="Social Media · TikTok" data-th="โซเชียลมีเดีย · TikTok">SNS · TikTok</option>
+              <option value="YouTube / LINE" data-ko="SNS · YouTube / LINE" data-en="Social Media · YouTube / LINE" data-th="โซเชียลมีเดีย · YouTube / LINE">SNS · YouTube / LINE</option>
+              <option value="Exhibition / Event / Seminar" data-ko="전시회·행사·학회" data-en="Exhibition / Event / Seminar" data-th="งานแสดงสินค้า · งานอีเวนต์ · สัมมนา">전시회·행사·학회</option>
+              <option value="Business Partner Referral" data-ko="거래처·파트너사 추천" data-en="Business Partner / Client Referral" data-th="แนะนำจากคู่ค้า / พันธมิตรทางธุรกิจ">거래처·파트너사 추천</option>
+              <option value="Personal Referral" data-ko="지인 소개" data-en="Personal Referral" data-th="แนะนำจากคนรู้จัก">지인 소개</option>
+              <option value="Other" data-ko="기타 (직접 입력)" data-en="Other" data-th="อื่น ๆ">기타 (직접 입력)</option>
+            </select>
+            <span class="rc-hint"><span data-lang="ko">협업·제휴 경로 파악을 위해 선택해 주세요. (선택 사항)</span><span data-lang="en">Optional — helps us understand how our partners find us.</span><span data-lang="th">ไม่บังคับ — ช่วยให้เราทราบว่าท่านรู้จักเราผ่านช่องทางใด</span></span>
+          </div>
+          <div class="rc-field full" id="rcRefCollabDetail" hidden>
+            <label for="rcRefCollabDetailInput"><span data-lang="ko">상세 경로 / 추천인 (선택)</span><span data-lang="en">Referral name or details (Optional)</span><span data-lang="th">รายละเอียดเพิ่มเติม / ผู้แนะนำ (ไม่บังคับ)</span></label>
+            <input name="referral_detail" id="rcRefCollabDetailInput" data-ph-ko="예: 추천인 성함·회사명, 검색 키워드 등" data-ph-en="e.g., partner name, referrer, or keyword" data-ph-th="เช่น ชื่อผู้แนะนำ บริษัท หรือคำค้นหา" placeholder="예: 추천인 성함·회사명, 검색 키워드 등">
+          </div>
           <div class="rc-field full"><label><span data-lang="ko">상세 문의 내용 *</span><span data-lang="en">Inquiry details *</span><span data-lang="th">รายละเอียดเพิ่มเติม *</span></label><textarea name="details" required></textarea></div>
         </div>
         <button type="submit" class="rc-submit">
@@ -2560,6 +2584,29 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <div class="rc-field"><label><span data-lang="en">Institution *</span><span data-lang="th">ชื่อสถาบัน *</span></label><input name="institution" required></div>
           <div class="rc-field"><label><span data-lang="en">Major / Field of Study *</span><span data-lang="th">สาขา/วิชา *</span></label><input name="major" required></div>
           <div class="rc-field"><label><span data-lang="en">Graduation Year *</span><span data-lang="th">ปีสำเร็จการศึกษา *</span></label><input name="grad_year" required></div>
+          <div class="rc-field full">
+            <label for="rcRefRecruit"><span data-lang="ko">리젠트 인터내셔널을 어떻게 알게 되셨나요?</span><span data-lang="en">How did you hear about Regent International?</span><span data-lang="th">คุณรู้จัก Regent International ได้อย่างไร?</span></label>
+            <select name="referral_source" id="rcRefRecruit" onchange="rcRefChange(this, 'rcRefRecruitDetail')">
+              <option value="" selected data-ko="선택해 주세요" data-en="Please select" data-th="กรุณาเลือก">선택해 주세요</option>
+              <option value="Website (Direct)" data-ko="공식 홈페이지 직접 방문" data-en="Official Website (Direct Visit)" data-th="เว็บไซต์ทางการ / เข้าชมโดยตรง">공식 홈페이지 직접 방문</option>
+              <option value="Google Search" data-ko="Google 검색" data-en="Google Search" data-th="ค้นหาผ่าน Google">Google 검색</option>
+              <option value="Naver Search" data-ko="Naver 검색" data-en="Naver Search" data-th="ค้นหาผ่าน Naver">Naver 검색</option>
+              <option value="Facebook" data-ko="SNS · Facebook" data-en="Social Media · Facebook" data-th="โซเชียลมีเดีย · Facebook">SNS · Facebook</option>
+              <option value="Instagram" data-ko="SNS · Instagram" data-en="Social Media · Instagram" data-th="โซเชียลมีเดีย · Instagram">SNS · Instagram</option>
+              <option value="TikTok" data-ko="SNS · TikTok" data-en="Social Media · TikTok" data-th="โซเชียลมีเดีย · TikTok">SNS · TikTok</option>
+              <option value="YouTube / LINE" data-ko="SNS · YouTube / LINE" data-en="Social Media · YouTube / LINE" data-th="โซเชียลมีเดีย · YouTube / LINE">SNS · YouTube / LINE</option>
+              <option value="Exhibition / Event / Seminar" data-ko="전시회·행사·학회" data-en="Exhibition / Event / Seminar" data-th="งานแสดงสินค้า · งานอีเวนต์ · สัมมนา">전시회·행사·학회</option>
+              <option value="Job Board / Recruitment Platform" data-ko="취업 플랫폼·구인 사이트" data-en="Job Board / Recruitment Platform" data-th="เว็บไซต์หางาน / แพลตฟอร์มรับสมัครงาน">취업 플랫폼·구인 사이트</option>
+              <option value="Business Partner Referral" data-ko="거래처·파트너사 추천" data-en="Business Partner / Client Referral" data-th="แนะนำจากคู่ค้า / พันธมิตรทางธุรกิจ">거래처·파트너사 추천</option>
+              <option value="Personal Referral" data-ko="지인 소개" data-en="Personal Referral" data-th="แนะนำจากคนรู้จัก">지인 소개</option>
+              <option value="Other" data-ko="기타 (직접 입력)" data-en="Other" data-th="อื่น ๆ">기타 (직접 입력)</option>
+            </select>
+            <span class="rc-hint"><span data-lang="ko">선택 사항 — 지원 경로 파악에 참고하겠습니다.</span><span data-lang="en">Optional — helps us understand where applicants find us.</span><span data-lang="th">ไม่บังคับ — ช่วยให้เราทราบว่าผู้สมัครรู้จักเราผ่านช่องทางใด</span></span>
+          </div>
+          <div class="rc-field full" id="rcRefRecruitDetail" hidden>
+            <label for="rcRefRecruitDetailInput"><span data-lang="ko">상세 경로 / 추천인 (선택)</span><span data-lang="en">Referral name or details (Optional)</span><span data-lang="th">รายละเอียดเพิ่มเติม / ผู้แนะนำ (ไม่บังคับ)</span></label>
+            <input name="referral_detail" id="rcRefRecruitDetailInput" data-ph-ko="예: 추천인 성함·회사명, 검색 키워드 등" data-ph-en="e.g., partner name, referrer, or keyword" data-ph-th="เช่น ชื่อผู้แนะนำ บริษัท หรือคำค้นหา" placeholder="e.g., partner name, referrer, or keyword">
+          </div>
           <div class="rc-field full"><label><span data-lang="en">Most Recent Work Experience *</span><span data-lang="th">ประวัติการทำงานล่าสุด *</span></label><input name="latest_exp" required></div>
           <div class="rc-field full"><label><span data-lang="en">Work Experience *</span><span data-lang="th">ประสบการณ์การทำงาน *</span></label><textarea name="work_exp" required></textarea></div>
           <div class="rc-field"><label><span data-lang="en">Languages Spoken</span><span data-lang="th">ภาษาที่สามารถพูดได้</span></label><input name="languages"></div>
@@ -2711,6 +2758,9 @@ function setLang(lang, manual) {
   }
   document.querySelectorAll('#recruit-collab select option[data-en]').forEach(opt => {
     opt.textContent = opt.getAttribute('data-' + lang) || opt.getAttribute('data-en') || opt.textContent;
+  });
+  document.querySelectorAll('#recruit-collab [data-ph-en]').forEach(inp => {
+    inp.placeholder = inp.getAttribute('data-ph-' + lang) || inp.getAttribute('data-ph-en') || '';
   });
   document.title = lang === 'th' ? 'Regent International | พันธมิตรธุรกิจเกาหลี–ไทย การนำเข้า–ส่งออก การขออนุญาตผลิตภัณฑ์ K-Beauty และการตลาดร่วม 3-Way' : (lang === 'en' ? 'Regent International | Korea–Thailand Trade, Licensing, K-Beauty & 3-Way Joint Marketing' : 'Regent International 리젠트 인터내셔널 | 한국·태국 수출입·인허가·K-뷰티·3-Way 공동마케팅');
   syncSiteCtas(lang);
@@ -3021,6 +3071,14 @@ function switchRcTab(tab, btn) {
   btn.classList.add('active');
   document.getElementById('rc-' + tab).classList.add('active');
 }
+const RC_REF_DETAIL = ['Exhibition / Event / Seminar', 'Job Board / Recruitment Platform', 'Business Partner Referral', 'Personal Referral', 'Other'];
+function rcRefChange(sel, detailId) {
+  const box = document.getElementById(detailId);
+  if (!box) return;
+  const show = RC_REF_DETAIL.indexOf(sel.value) !== -1;
+  box.hidden = !show;
+  if (!show) { const inp = box.querySelector('input'); if (inp) inp.value = ''; }
+}
 function setMobileMenu(open) {
   document.body.classList.toggle('m-menu-open', !!open);
   if (open) closeShopMenu();
@@ -3045,8 +3103,9 @@ function submitRcMail(e, kind) {
   e.preventDefault();
   const fd = new FormData(e.target);
   const lines = [];
+  const rcLabels = { referral_source: 'Referral Source', referral_detail: 'Referral Detail' };
   for (const [k, v] of fd.entries()) {
-    if (String(v).trim()) lines.push(`${k}: ${v}`);
+    if (String(v).trim()) lines.push(`${rcLabels[k] || k}: ${v}`);
   }
   const subject = kind === 'recruit'
     ? `[RECRUIT Thailand] ${fd.get('position') || ''} - ${fd.get('fullname') || ''}`

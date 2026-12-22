@@ -525,6 +525,10 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .form input:focus,.form select:focus,.form textarea:focus{outline:0;border-color:var(--blue);box-shadow:0 0 0 3px rgba(59,109,252,.1)}
 .form input[type="radio"],.form input[type="checkbox"]{width:auto;padding:0;border:0;background:none;box-shadow:none;accent-color:#101828}
 .form textarea{resize:vertical;min-height:64px}
+.ref-detail{display:flex;flex-direction:column;gap:6px}
+.ref-detail[hidden]{display:none}
+.ref-hint{font-size:11px;color:#6B7280;line-height:1.55}
+.brand-form{margin:12px 0 10px;padding-top:12px;border-top:1px solid var(--line)}
 .row2{display:flex;gap:8px;flex-wrap:wrap}
 .row2>*{flex:1 1 130px;min-width:0}
 .req-submit{
@@ -2010,6 +2014,30 @@ html[lang] .svc .svc-arrow{font-weight:500}
       <div class="pending" data-i18n="brand.pending">상세 조건·수수료·정산은 협의 후 진행됩니다</div>
     </div>
     <div class="benefit" id="brandBenefits"></div>
+    <div class="form brand-form">
+      <label class="fl" for="brandContact" data-i18n="brand.contactLbl">브랜드명 / 담당자 (선택)</label>
+      <input id="brandContact" type="text" maxlength="120" autocomplete="organization" data-i18n-ph="brand.contactPh" placeholder="예: 브랜드명 · 담당자 성함" oninput="wireBrandMail()">
+      <label class="fl" for="brandRef" data-i18n="brand.ref">iamregent를 어떻게 알게 되셨나요?</label>
+      <select id="brandRef" onchange="iamRefChange(this, 'brandRefDetail', 'brandRefDetailWrap');wireBrandMail()">
+        <option value="" data-i18n="ref.select">선택해 주세요</option>
+        <option value="Website (Direct)" data-i18n="ref.website">공식 홈페이지 직접 방문</option>
+        <option value="Google Search" data-i18n="ref.google">Google 검색</option>
+        <option value="Naver Search" data-i18n="ref.naver">Naver 검색</option>
+        <option value="Facebook" data-i18n="ref.facebook">SNS · Facebook</option>
+        <option value="Instagram" data-i18n="ref.instagram">SNS · Instagram</option>
+        <option value="TikTok" data-i18n="ref.tiktok">SNS · TikTok</option>
+        <option value="YouTube / LINE" data-i18n="ref.yl">SNS · YouTube / LINE</option>
+        <option value="Influencer / Creator" data-i18n="ref.influencer">인플루언서·크리에이터 추천</option>
+        <option value="Business Partner Referral" data-i18n="ref.partner">거래처·파트너사 추천</option>
+        <option value="Personal Referral" data-i18n="ref.personal">지인 소개</option>
+        <option value="Other" data-i18n="ref.other">기타 (직접 입력)</option>
+      </select>
+      <div class="ref-hint" data-i18n="brand.refHint"></div>
+      <div class="ref-detail" id="brandRefDetailWrap" hidden>
+        <label class="fl" for="brandRefDetail" data-i18n="ref.detailLbl">상세 경로 / 추천인 (선택)</label>
+        <input id="brandRefDetail" type="text" maxlength="120" data-i18n-ph="ref.detailPh" placeholder="예: 추천인 성함·회사명, 검색 키워드 등" oninput="wireBrandMail()">
+      </div>
+    </div>
     <div class="mail-line">✉️ <a href="mailto:info@regentinter.com" style="color:inherit">info@regentinter.com</a></div>
     <a class="btn-primary" id="brandMail" href="mailto:info@regentinter.com" data-i18n="brand.mailBtn">📧 입점 문의 메일 보내기</a>
     <div class="req-note" style="margin-top:8px;text-align:center" data-i18n="brand.mailHint">브랜드명·품목·희망 시기를 함께 적어 주시면 빠르게 답변드립니다.</div>
@@ -2071,6 +2099,26 @@ html[lang] .svc .svc-arrow{font-weight:500}
       <input id="ctName" type="text" maxlength="60" autocomplete="name">
       <label class="fl" for="ctContact" data-i18n="c.contact">연락처 (휴대폰·LINE·이메일)</label>
       <input id="ctContact" type="text" maxlength="80" autocomplete="tel">
+      <label class="fl" for="ctRef" data-i18n="c.ref">iamregent를 어디서 알게 되셨나요?</label>
+      <select id="ctRef" onchange="iamRefChange(this, 'ctRefDetail', 'ctRefDetailWrap')">
+        <option value="" data-i18n="ref.select">선택해 주세요</option>
+        <option value="Website (Direct)" data-i18n="ref.website">공식 홈페이지 직접 방문</option>
+        <option value="Google Search" data-i18n="ref.google">Google 검색</option>
+        <option value="Naver Search" data-i18n="ref.naver">Naver 검색</option>
+        <option value="Facebook" data-i18n="ref.facebook">SNS · Facebook</option>
+        <option value="Instagram" data-i18n="ref.instagram">SNS · Instagram</option>
+        <option value="TikTok" data-i18n="ref.tiktok">SNS · TikTok</option>
+        <option value="YouTube / LINE" data-i18n="ref.yl">SNS · YouTube / LINE</option>
+        <option value="Influencer / Creator" data-i18n="ref.influencer">인플루언서·크리에이터 추천</option>
+        <option value="Business Partner Referral" data-i18n="ref.partner">거래처·파트너사 추천</option>
+        <option value="Personal Referral" data-i18n="ref.personal">지인 소개</option>
+        <option value="Other" data-i18n="ref.other">기타 (직접 입력)</option>
+      </select>
+      <div class="ref-hint" data-i18n="c.refHint"></div>
+      <div class="ref-detail" id="ctRefDetailWrap" hidden>
+        <label class="fl" for="ctRefDetail" data-i18n="ref.detailLbl">상세 경로 / 추천인 (선택)</label>
+        <input id="ctRefDetail" type="text" maxlength="120" data-i18n-ph="ref.detailPh" placeholder="예: 추천인 성함·회사명, 검색 키워드 등">
+      </div>
       <label class="fl" for="ctMsg" data-i18n="c.msg">문의 내용</label>
       <textarea id="ctMsg" maxlength="600" rows="4"></textarea>
       <div class="err" id="ctErr"></div>
@@ -2214,7 +2262,12 @@ var STR = {
     'c.name': '이름', 'c.contact': '연락처 (휴대폰·LINE·이메일)', 'c.msg': '문의 내용',
     'c.send': '이메일로 보내기', 'c.note': '메일 앱이 열리면 그대로 보내 주세요. 열리지 않으면 info@regentinter.com 으로 보내 주셔도 됩니다. 인스타그램 @iamregent.th DM으로 문의 내용을 보내 주셔도 돼요.',
     'c.err': '문의 내용을 입력해 주세요.',
-    'c.subject': '[iamregent] 1:1 문의', 'c.body': '안녕하세요, 문의드립니다.\n\n이름: {name}\n연락처: {contact}\n\n{msg}\n',
+    'c.subject': '[iamregent] 1:1 문의', 'c.body': '안녕하세요, 문의드립니다.\n\n이름: {name}\n연락처: {contact}\n{ref}\n{msg}\n',
+    'c.ref': 'iamregent를 어디서 알게 되셨나요?', 'c.refHint': '선택 사항 — 더 나은 서비스를 위해 참고하겠습니다.',
+    'ref.select': '선택해 주세요', 'ref.website': '공식 홈페이지 직접 방문', 'ref.google': 'Google 검색', 'ref.naver': 'Naver 검색',
+    'ref.facebook': 'SNS · Facebook', 'ref.instagram': 'SNS · Instagram', 'ref.tiktok': 'SNS · TikTok', 'ref.yl': 'SNS · YouTube / LINE',
+    'ref.influencer': '인플루언서·크리에이터 추천', 'ref.partner': '거래처·파트너사 추천', 'ref.personal': '지인 소개', 'ref.other': '기타 (직접 입력)',
+    'ref.detailLbl': '상세 경로 / 추천인 (선택)', 'ref.detailPh': '예: 추천인 성함·회사명, 검색 키워드 등',
 
     'tk.title': '🚚 배송 일정 미리보기',
     'tk.sub': '주문일과 운송 방식을 넣으면 한국 출고부터 태국 도착·결제·국내 배송까지 날짜로 보여드립니다.',
@@ -2349,6 +2402,8 @@ var STR = {
     'brand.mailHint': '브랜드명·품목·희망 시기를 함께 적어 주시면 빠르게 답변드립니다.',
     'brand.subject': '[iamregent] 브랜드 입점 문의',
     'brand.body': '안녕하세요, iamregent 입점을 문의드립니다.\n\n브랜드명 / 회사명:\n담당자 성함:\n연락처 (이메일·LINE·전화):\n취급 품목:\n희망 입점 시기:\n기타 문의:\n',
+    'brand.contactLbl': '브랜드명 / 담당자 (선택)', 'brand.contactPh': '예: 브랜드명 · 담당자 성함',
+    'brand.ref': 'iamregent를 어떻게 알게 되셨나요?', 'brand.refHint': '선택 사항 — 입점 검토에 참고하겠습니다.',
 
     'foot.brand': '브랜드 입점 문의', 'foot.brandZone': '브랜드 입점 문의', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': '개인정보 처리 안내',
@@ -2491,7 +2546,12 @@ var STR = {
     'c.name': 'Name', 'c.contact': 'Contact (mobile, LINE, email)', 'c.msg': 'Message',
     'c.send': 'Send by email', 'c.note': 'If your mail app opens, just hit send. If not, email info@regentinter.com. You can also send your message as a DM to @iamregent.th on Instagram.',
     'c.err': 'Please write a message.',
-    'c.subject': '[iamregent] Contact', 'c.body': 'Hi iamregent team,\n\n{msg}\n\nName: {name}\nContact: {contact}\n',
+    'c.subject': '[iamregent] Contact', 'c.body': 'Hi iamregent team,\n\n{msg}\n\nName: {name}\nContact: {contact}\n{ref}',
+    'c.ref': 'How did you find iamregent?', 'c.refHint': 'Optional — helps us serve you better.',
+    'ref.select': 'Please select', 'ref.website': 'Official Website (Direct Visit)', 'ref.google': 'Google Search', 'ref.naver': 'Naver Search',
+    'ref.facebook': 'Social Media · Facebook', 'ref.instagram': 'Social Media · Instagram', 'ref.tiktok': 'Social Media · TikTok', 'ref.yl': 'Social Media · YouTube / LINE',
+    'ref.influencer': 'Influencer / Creator', 'ref.partner': 'Business Partner / Client Referral', 'ref.personal': 'Personal Referral', 'ref.other': 'Other',
+    'ref.detailLbl': 'Referral name or details (Optional)', 'ref.detailPh': 'e.g., partner name, referrer, or keyword',
 
     'tk.title': '🚚 Delivery date preview',
     'tk.sub': 'Pick your order date and shipping method to see the dates from Korea dispatch to Bangkok arrival, payment and delivery in Thailand.',
@@ -2626,6 +2686,8 @@ var STR = {
     'brand.mailHint': 'Tell us your brand, products and timing — we reply fast.',
     'brand.subject': '[iamregent] Brand partnership enquiry',
     'brand.body': 'Hi iamregent team,\n\nI\'d like to ask about selling on iamregent.\n\nBrand / company:\nContact name:\nContact (email, LINE, phone):\nProducts:\nPreferred timing:\nNotes:\n\n',
+    'brand.contactLbl': 'Brand / contact name (Optional)', 'brand.contactPh': 'e.g., brand name · contact name',
+    'brand.ref': 'How did you hear about iamregent?', 'brand.refHint': 'Optional — helps us understand how partner brands reach us.',
 
     'foot.brand': 'Sell on iamregent', 'foot.brandZone': 'Brand Partnership', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': 'How we use your details',
@@ -2768,7 +2830,12 @@ var STR = {
     'c.name': 'ชื่อ', 'c.contact': 'ช่องทางติดต่อ (มือถือ LINE อีเมล)', 'c.msg': 'ข้อความ',
     'c.send': 'ส่งทางอีเมล', 'c.note': 'ถ้าแอปอีเมลเปิดขึ้น กดส่งได้เลย ถ้าไม่เปิด ส่งมาที่ info@regentinter.com หรือส่งข้อความมาที่ DM Instagram @iamregent.th ก็ได้',
     'c.err': 'พิมพ์ข้อความก่อนน้า',
-    'c.subject': '[iamregent] สอบถาม', 'c.body': 'สวัสดีทีม iamregent\n\n{msg}\n\nชื่อ: {name}\nช่องทางติดต่อ: {contact}\n',
+    'c.subject': '[iamregent] สอบถาม', 'c.body': 'สวัสดีทีม iamregent\n\n{msg}\n\nชื่อ: {name}\nช่องทางติดต่อ: {contact}\n{ref}',
+    'c.ref': 'คุณรู้จัก iamregent จากช่องทางไหน?', 'c.refHint': 'ไม่บังคับ — ช่วยให้เราดูแลท่านได้ดีขึ้น',
+    'ref.select': 'กรุณาเลือก', 'ref.website': 'เว็บไซต์ทางการ / เข้าชมโดยตรง', 'ref.google': 'ค้นหาผ่าน Google', 'ref.naver': 'ค้นหาผ่าน Naver',
+    'ref.facebook': 'โซเชียลมีเดีย · Facebook', 'ref.instagram': 'โซเชียลมีเดีย · Instagram', 'ref.tiktok': 'โซเชียลมีเดีย · TikTok', 'ref.yl': 'โซเชียลมีเดีย · YouTube / LINE',
+    'ref.influencer': 'แนะนำจากอินฟลูเอนเซอร์ / ครีเอเตอร์', 'ref.partner': 'แนะนำจากคู่ค้า / พันธมิตรทางธุรกิจ', 'ref.personal': 'แนะนำจากคนรู้จัก', 'ref.other': 'อื่น ๆ',
+    'ref.detailLbl': 'รายละเอียดเพิ่มเติม / ผู้แนะนำ (ไม่บังคับ)', 'ref.detailPh': 'เช่น ชื่อผู้แนะนำ บริษัท หรือคำค้นหา',
 
     'tk.title': '🚚 เช็กกำหนดส่งล่วงหน้า',
     'tk.sub': 'เลือกวันที่สั่งกับวิธีขนส่ง ระบบจะคำนวณวันออกจากเกาหลี ถึงกรุงเทพฯ ชำระเงิน และส่งถึงในไทยให้',
@@ -2903,6 +2970,8 @@ var STR = {
     'brand.mailHint': 'แจ้งชื่อแบรนด์ สินค้า และช่วงเวลาที่ต้องการไว้ได้เลย เดี๋ยวเราตอบกลับไว ๆ',
     'brand.subject': '[iamregent] สอบถามการเปิดร้านแบรนด์',
     'brand.body': 'สวัสดีทีม iamregent\n\nสนใจสอบถามเรื่องการขายสินค้าบน iamregent\n\nชื่อแบรนด์ / บริษัท:\nชื่อผู้ติดต่อ:\nช่องทางติดต่อ (อีเมล LINE โทร):\nสินค้าที่สนใจ:\nช่วงเวลาที่ต้องการ:\nรายละเอียดเพิ่มเติม:\n\n',
+    'brand.contactLbl': 'ชื่อแบรนด์ / ผู้ติดต่อ (ไม่บังคับ)', 'brand.contactPh': 'เช่น ชื่อแบรนด์ · ชื่อผู้ติดต่อ',
+    'brand.ref': 'คุณรู้จัก iamregent ได้อย่างไร?', 'brand.refHint': 'ไม่บังคับ — ช่วยให้เราทราบว่าแบรนด์รู้จักเราผ่านช่องทางใด',
 
     'foot.brand': 'ขายบน iamregent', 'foot.brandZone': 'ติดต่อนำสินค้าเข้าขาย', 'foot.home': 'regentinter.com',
     'foot.noticeTitle': 'เราใช้ข้อมูลของคุณยังไง',
@@ -5394,6 +5463,19 @@ function openContact() {
   var e = el('ctErr'); if (e) e.classList.remove('on');
   openOv('contactOv');
 }
+var IAM_REF_DETAIL = ['Influencer / Creator', 'Business Partner Referral', 'Personal Referral', 'Other'];
+function iamRefChange(sel, detailId, wrapId) {
+  var show = IAM_REF_DETAIL.indexOf(sel.value) !== -1;
+  var wrap = el(wrapId);
+  if (wrap) wrap.hidden = !show;
+  if (!show) { var inp = el(detailId); if (inp) inp.value = ''; }
+}
+function refLines(src, detail) {
+  var out = [];
+  if (src) out.push('Referral Source: ' + src);
+  if (detail) out.push('Referral Detail: ' + detail);
+  return out.join('\n');
+}
 function sendContact() {
   var name = clean((el('ctName') || {}).value);
   var contact = clean((el('ctContact') || {}).value);
@@ -5403,7 +5485,8 @@ function sendContact() {
     if (el('ctMsg')) el('ctMsg').focus();
     return;
   }
-  var body = t('c.body', { name: name || '-', contact: contact || '-', msg: msg });
+  var rf = refLines((el('ctRef') || {}).value || '', clean((el('ctRefDetail') || {}).value));
+  var body = t('c.body', { name: name || '-', contact: contact || '-', msg: msg, ref: rf ? rf + '\n' : '' });
   location.href = mailto(SHOP_MAIL, t('c.subject'), body);
   toast(t('toast.mail'));
 }
@@ -5421,7 +5504,14 @@ function renderBrandBenefits() {
 }
 function wireBrandMail() {
   var a = el('brandMail'); if (!a) return;
-  a.setAttribute('href', mailto(SHOP_MAIL, t('brand.subject'), t('brand.body')));
+  var body = t('brand.body');
+  var extras = [];
+  var bc = clean((el('brandContact') || {}).value);
+  if (bc) extras.push('Brand / Contact: ' + bc);
+  var rf = refLines((el('brandRef') || {}).value || '', clean((el('brandRefDetail') || {}).value));
+  if (rf) extras.push(rf);
+  if (extras.length) body = body.replace(/\s+$/, '') + '\n\n' + extras.join('\n') + '\n';
+  a.setAttribute('href', mailto(SHOP_MAIL, t('brand.subject'), body));
 }
 
 /* ---------- deadline clock (Bangkok midnight) ---------- */
@@ -5441,6 +5531,7 @@ function tickClock() {
 var openStack = [];
 function openOv(id) {
   var o = el(id); if (!o) return;
+  if (id === 'brandOv') wireBrandMail();
   o.classList.add('open');
   if (openStack.indexOf(id) === -1) openStack.push(id);
   document.body.classList.add('lock');
