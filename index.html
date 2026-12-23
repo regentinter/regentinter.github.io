@@ -20,14 +20,14 @@
 <meta property="og:url" content="https://regentinter.com/">
 <meta property="og:title" content="Regent International 리젠트 인터내셔널 — 한국·태국 비즈니스 파트너">
 <meta property="og:description" content="2009년부터 한국과 태국 방콕을 잇는 수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅 파트너. 직영 쇼핑몰 iamregent, 한국식 창고형 아웃렛 Goeunshop 운영.">
-<meta property="og:image" content="https://regentinter.com/og-regent-logo-v3.png">
+<meta property="og:image" content="https://regentinter.com/og-regent-logo-v3.png?v=4">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
 <meta property="og:image:alt" content="Regent International 리젠트 인터내셔널 — 한국과 태국을 잇는 비즈니스 파트너">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="Regent International 리젠트 인터내셔널 — 한국·태국 비즈니스 파트너">
 <meta name="twitter:description" content="수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅. 2009년부터 한국과 태국 방콕을 잇습니다.">
-<meta name="twitter:image" content="https://regentinter.com/og-regent-logo-v3.png">
+<meta name="twitter:image" content="https://regentinter.com/og-regent-logo-v3.png?v=4">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700;800&display=swap">
@@ -44,9 +44,9 @@
       "url": "https://regentinter.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://regentinter.com/regent-logo.png"
+        "url": "https://regentinter.com/regent-logo.png?v=4"
       },
-      "image": "https://regentinter.com/og-regent-logo-v3.png",
+      "image": "https://regentinter.com/og-regent-logo-v3.png?v=4",
       "description": "리젠트 인터내셔널(Regent International)은 2009년 설립 이래 한국과 태국 방콕을 잇는 종합 비즈니스 파트너로, 수출입 무역·컨설팅·인허가·K-뷰티·의료·3-Way 공동 마케팅을 수행합니다.",
       "foundingDate": "2009",
       "email": "info@regentinter.com",
@@ -577,14 +577,18 @@
 
   /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
-     Every CI/BI logo file is whitespace-trimmed (cibi-*.png). Optical (perceived) sizing: the base unit is
-     --cibi-logo-h (clamp 30–72px; 72px at 1440, 49.3px at 390). The three vertical (세로형) logos use per-brand
-     multipliers so they read as one size class — Regent 1.08× (67.6×77.8px at 1440; was 1.2× = 86.4px tall and
-     looked largest), iamregent 1.05× (75.6×89.9px) and Goeunshop 1.05× (75.6×97.7px). The three horizontal
-     (가로형) logos use per-brand ratios so their heights match optically (~53–54px at 1440) and the BI marks do not
-     look lighter than Regent: Regent 0.68 (221.2×49.0px), iamregent 0.74 (218.5×53.3px), Goeunshop 0.73
-     (217.3×52.6px). All six stay inside their half-row (row height 120px desktop). v4 logo files (2026-12-23):
-     cibi-iamregent-h 1066×260, cibi-iamregent-v 422×355, cibi-goeunshop-h 1075×260, cibi-goeunshop-v 500×387.
+     Every CI/BI logo file is tight-cropped (ink bbox = file canvas, 0px built-in margin). All six get the SAME
+     white padding from CSS only: --cibi-pad (6.5% of the size base = 4.68px at 1440, 3.2px at 390) with
+     box-sizing: content-box, so every mark carries an identical outer margin and sits dead-centre in its cell
+     (no left/right skew). Optical (perceived) sizing: the base unit is --cibi-logo-h (clamp 30–72px; 72px at
+     1440, 49.3px at 390). The three vertical (세로형) logos share ONE multiplier 1.06× → identical visible height
+     76.3px at 1440 (52.3px at 390): Regent 1000×1150 → 66.4×76.3px, iamregent 422×354 → 91.0×76.3px,
+     Goeunshop 500×387 → 98.6×76.3px. The three horizontal (가로형) logos use per-brand ratios tuned to the same
+     visible area class (11.40k / 11.47k / 11.50k px² at 1440 → widths 212.9–226.3px = ±3.3%, heights
+     50.4–54.0px = ±3.4% around 220×52): Regent 0.70 (226.2×50.4px), iamregent 0.72 (221.3×51.8px), Goeunshop
+     0.75 (212.9×54.0px). All six stay inside their half-row (row height 120px desktop). FINAL v8 logo files
+     (2026-12-23): cibi-regent-h 1194×266, cibi-iamregent-h 1110×260, cibi-iamregent-v 422×354,
+     cibi-goeunshop-h 1025×260, cibi-goeunshop-v 500×387 (unchanged), cibi-regent-v 1000×1150 (unchanged).
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 3-column grid (1fr · 1px · 1fr): a short, light vertical divider (::before, --cibi-div-h)
@@ -598,10 +602,11 @@
        lines up 1:1 between BI ① and BI ② in KR/EN/TH whatever the description line count. */
   #about-ci {
     --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* optical size base: 72px at 1440, 49.3px at 390 */
-    --cibi-v-ci: 1.08; /* Regent 세로형 (was 1.20 → 86.4px tall, reduced so all three vertical marks read the same size) */
-    --cibi-v-ig: 1.05; /* iamregent 세로형: slightly raised from 1.0 (72 → 75.6px at 1440) */
-    --cibi-v-gs: 1.05; /* Goeunshop 세로형: slightly raised from 1.0 (72 → 75.6px at 1440) */
-    --cibi-h-ratio: 0.75; /* 가로형 logo height = base × ratio (per-brand overrides below keep all three ~53–54px tall) */
+    --cibi-pad: calc(var(--cibi-logo-h) * 0.065); /* SAME white padding on all 4 sides of all 6 logos — 1440 → 4.68px, 390 → 3.2px */
+    --cibi-v-ci: 1.06; /* 세로형 3종 공통 배율 → 동일한 보이는 높이 76.3px at 1440 (52.3px at 390) */
+    --cibi-v-ig: 1.06;
+    --cibi-v-gs: 1.06;
+    --cibi-h-ratio: 0.75; /* 가로형 logo height = base × ratio (per-brand overrides below: one area class, 220×52 ±3.4%) */
     --cibi-div-h: calc(var(--cibi-logo-h) * 0.7); /* centre vertical divider height ≈ 70% of logo-h (1440 → 50.4px, 390 → 34.5px) */
     --cibi-div-c: rgba(29, 60, 106, 0.16); /* light navy hairline separating 세로형 | 가로형 */
     --cibi-row-h: 120px; /* shared logo-row height on desktop (logo centered → 24px above/below) */
@@ -618,15 +623,15 @@
     content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: center;
     width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
   }
-  .ci-logos { --cibi-h-ratio: 0.68; } /* Regent 가로형 1202×266 → 221.2×49.0px at 1440 */
-  .bi-logos-ig { --cibi-h-ratio: 0.74; } /* iamregent 가로형 1066×260 → 218.5×53.3px at 1440 */
-  .bi-logos-gs { --cibi-h-ratio: 0.73; } /* Goeunshop 가로형 1075×260 → 217.3×52.6px at 1440 */
-  .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: 100%; object-fit: contain; justify-self: center; background: #fff; }
+  .ci-logos { --cibi-h-ratio: 0.70; } /* Regent 가로형 1194×266 → 226.2×50.4px at 1440 (area 11.40k) */
+  .bi-logos-ig { --cibi-h-ratio: 0.72; } /* iamregent 가로형 1110×260 → 221.3×51.8px at 1440 (area 11.47k) */
+  .bi-logos-gs { --cibi-h-ratio: 0.75; } /* Goeunshop 가로형 1025×260 → 212.9×54.0px at 1440 (area 11.50k) */
+  .ci-logos img, .bi-logos img { display: block; box-sizing: content-box; padding: var(--cibi-pad); height: var(--cibi-logo-h); width: auto; max-width: calc(100% - 2 * var(--cibi-pad)); object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
-  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 1000×1150 → 67.6×77.8px at 1440 */
-  .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 422×355 → 89.9×75.6px */
-  .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 500×387 → 97.7×75.6px */
+  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 1000×1150 → 66.4×76.3px at 1440 */
+  .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 422×354 → 91.0×76.3px */
+  .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 500×387 → 98.6×76.3px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
   .bi-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
@@ -1459,7 +1464,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
-      <img src="regent-logo.png?v=3" alt="REGENT INTERNATIONAL">
+      <img src="regent-logo.png?v=4" alt="REGENT INTERNATIONAL">
     </a>
     <div class="nav-shop m-shop" id="mShop">
       <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop menu">
@@ -1499,7 +1504,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <div class="m-backdrop" id="m-backdrop" onclick="closeMobileMenu()"></div>
 <aside class="m-drawer" id="m-drawer" aria-hidden="true" aria-label="Mobile menu">
   <div class="m-drawer-head">
-    <img src="regent-logo.png?v=3" alt="REGENT INTERNATIONAL">
+    <img src="regent-logo.png?v=4" alt="REGENT INTERNATIONAL">
     <button class="m-drawer-close" type="button" onclick="closeMobileMenu()" aria-label="메뉴 닫기">&times;</button>
   </div>
   <nav class="m-drawer-links">
@@ -1955,7 +1960,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="ig-split">
       <div>
         <div class="gs-logo-card ig-logo-card" style="margin-bottom:16px;">
-          <img src="iamregent-h-trim.png?v=2" alt="iamregent">
+          <img src="iamregent-h-trim.png?v=4" alt="iamregent">
           <div class="gs-logo-cap">iamregent · ONLINE MALL</div>
         </div>
         <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #facc15;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
@@ -2043,7 +2048,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="ig-split">
       <div>
         <div class="gs-logo-card">
-          <img src="goeunshop-logo-horizontal.png?v=3" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png?v=2';">
+          <img src="goeunshop-logo-horizontal.png?v=4" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png?v=2';">
           <div class="gs-logo-cap">Goeunshop · WAREHOUSE OUTLET</div>
         </div>
 
@@ -2364,7 +2369,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
           <div class="bi-logos ci-logos">
             <img src="cibi-regent-v.png?v=2" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
-            <img src="cibi-regent-h.png?v=2" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
+            <img src="cibi-regent-h.png?v=4" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Regent brand colors">
             <span class="bi-color"><i style="background:#1D3C6A;"></i>#1D3C6A</span>
@@ -2377,8 +2382,8 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
           <div class="bi-logos bi-logos-ig">
-            <img src="cibi-iamregent-v.png?v=2" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
-            <img src="cibi-iamregent-h.png?v=2" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">
+            <img src="cibi-iamregent-v.png?v=4" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
+            <img src="cibi-iamregent-h.png?v=4" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="iamregent brand colors">
             <span class="bi-color"><i style="background:#FDC121;"></i>#FDC121</span>
@@ -2392,7 +2397,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ของ Goeunshop ถ่ายทอดสัญลักษณ์รุ้งและดอกไม้ด้วยโทนสีชมพูมาเจนตา สีทอง และสีพาสเทลอันเป็นเอกลักษณ์ของ Goeunshop</p>
           <div class="bi-logos bi-logos-gs">
             <img src="cibi-goeunshop-v.png?v=2" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고" fetchpriority="high" decoding="sync">
-            <img src="cibi-goeunshop-h.png?v=3" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고" fetchpriority="high" decoding="sync">
+            <img src="cibi-goeunshop-h.png?v=4" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Goeunshop brand colors">
             <span class="bi-color"><i style="background:#E11D74;"></i>#E11D74</span>
@@ -2652,7 +2657,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <footer>
   <div class="wrap">
     <div style="margin-bottom:24px;">
-      <img src="regent-logo-gold.png?v=2" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
+      <img src="regent-logo-gold.png?v=4" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
     </div>
     <div class="foot-grid">
       <div class="foot-box">
@@ -2978,7 +2983,7 @@ window.addEventListener('scroll', function () {
 
 const BRAND_SITES = {
   iamregent: {
-    logo: '<img src="iamregent-h-trim.png?v=2" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
+    logo: '<img src="iamregent-h-trim.png?v=4" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
     kicker: 'iamregent · K-LIFESTYLE SHOP',
     msg: {
       ko: 'iamregent 공식 몰 iamregent.com 도메인을 다시 준비 중입니다. 도메인이 열리는 대로 쇼핑몰을 열고, 준비 과정은 홈페이지와 SNS로 알려드립니다. 그동안 제품·입점 문의는 아래 연락처로 주시면 빠르게 안내해 드립니다.',
