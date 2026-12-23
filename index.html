@@ -1460,9 +1460,9 @@ html[lang="ko"] .sec-sub{font-weight:400}
 </style>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
-.brand img.is-xmas-logo{height:68px;width:auto;aspect-ratio:1168/387;max-width:none}
-@media (max-width:768px){.brand img.is-xmas-logo{height:38px}}
-@media (max-width:360px){.brand img.is-xmas-logo{height:34px}}
+.brand img.is-xmas-logo{height:48px;width:auto;aspect-ratio:1079/266;max-width:none}
+@media (max-width:768px){.brand img.is-xmas-logo{height:30px}}
+@media (max-width:360px){.brand img.is-xmas-logo{height:26px}}
 </style>
 </head>
 <body class="lang-ko">
@@ -1471,7 +1471,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
       <img src="regent-logo.png?v=4" alt="REGENT INTERNATIONAL">
-      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png?v=2';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </a>
     <div class="nav-shop m-shop" id="mShop">
       <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop menu">
