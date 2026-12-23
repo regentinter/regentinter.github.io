@@ -580,10 +580,11 @@
      Every CI/BI logo file is whitespace-trimmed (cibi-*.png). Optical (perceived) sizing: the base unit is
      --cibi-logo-h (clamp 30–72px; 72px at 1440, 49.3px at 390). The three vertical (세로형) logos use per-brand
      multipliers so they read as one size class — Regent 1.08× (67.6×77.8px at 1440; was 1.2× = 86.4px tall and
-     looked largest), iamregent 1.05× (75.6×89.5px) and Goeunshop 1.05× (75.6×97.7px). The three horizontal
+     looked largest), iamregent 1.05× (75.6×89.9px) and Goeunshop 1.05× (75.6×97.7px). The three horizontal
      (가로형) logos use per-brand ratios so their heights match optically (~53–54px at 1440) and the BI marks do not
-     look lighter than Regent: Regent 0.68 (221.2×49.0px), iamregent 0.74 (213.1×53.3px), Goeunshop 0.73
-     (209.3×52.6px). All six stay inside their half-row (row height 120px desktop).
+     look lighter than Regent: Regent 0.68 (221.2×49.0px), iamregent 0.74 (218.5×53.3px), Goeunshop 0.73
+     (222.3×52.6px). All six stay inside their half-row (row height 120px desktop). v4 logo files (2026-12-23):
+     cibi-iamregent-h 1066×260, cibi-iamregent-v 422×355, cibi-goeunshop-h 1099×260, cibi-goeunshop-v 500×387.
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 3-column grid (1fr · 1px · 1fr): a short, light vertical divider (::before, --cibi-div-h)
@@ -618,14 +619,14 @@
     width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
   }
   .ci-logos { --cibi-h-ratio: 0.68; } /* Regent 가로형 1202×266 → 221.2×49.0px at 1440 */
-  .bi-logos-ig { --cibi-h-ratio: 0.74; } /* iamregent 가로형 720×180 → 213.1×53.3px at 1440 */
-  .bi-logos-gs { --cibi-h-ratio: 0.73; } /* Goeunshop 가로형 1159×291 → 209.3×52.6px at 1440 */
+  .bi-logos-ig { --cibi-h-ratio: 0.74; } /* iamregent 가로형 1066×260 → 218.5×53.3px at 1440 */
+  .bi-logos-gs { --cibi-h-ratio: 0.73; } /* Goeunshop 가로형 1099×260 → 222.3×52.6px at 1440 */
   .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: 100%; object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
   .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 1000×1150 → 67.6×77.8px at 1440 */
-  .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 360×304 → 89.5×75.6px */
-  .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 624×483 → 97.7×75.6px */
+  .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 422×355 → 89.9×75.6px */
+  .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 500×387 → 97.7×75.6px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
   .bi-card {
     position: relative; overflow: hidden; display: flex; flex-direction: column; min-width: 0;
@@ -1954,7 +1955,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="ig-split">
       <div>
         <div class="gs-logo-card ig-logo-card" style="margin-bottom:16px;">
-          <img src="iamregent-h-trim.png?v=1" alt="iamregent">
+          <img src="iamregent-h-trim.png?v=2" alt="iamregent">
           <div class="gs-logo-cap">iamregent · ONLINE MALL</div>
         </div>
         <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #facc15;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
@@ -2042,7 +2043,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
     <div class="ig-split">
       <div>
         <div class="gs-logo-card">
-          <img src="goeunshop-logo-horizontal.png?v=1" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png';">
+          <img src="goeunshop-logo-horizontal.png?v=2" alt="Goeun Ibnida · 고은이네" onerror="this.onerror=null;this.src='goeunshop-logo.png?v=2';">
           <div class="gs-logo-cap">Goeunshop · WAREHOUSE OUTLET</div>
         </div>
 
@@ -2376,8 +2377,8 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
           <div class="bi-logos bi-logos-ig">
-            <img src="cibi-iamregent-v.png?v=1" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
-            <img src="cibi-iamregent-h.png?v=1" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">
+            <img src="cibi-iamregent-v.png?v=2" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
+            <img src="cibi-iamregent-h.png?v=2" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="iamregent brand colors">
             <span class="bi-color"><i style="background:#FDC121;"></i>#FDC121</span>
@@ -2390,8 +2391,8 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The Goeunshop brand identity pairs a rainbow-and-flower symbol with its signature magenta pink, gold, and pastel palette.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ของ Goeunshop ถ่ายทอดสัญลักษณ์รุ้งและดอกไม้ด้วยโทนสีชมพูมาเจนตา สีทอง และสีพาสเทลอันเป็นเอกลักษณ์ของ Goeunshop</p>
           <div class="bi-logos bi-logos-gs">
-            <img src="cibi-goeunshop-v.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고" fetchpriority="high" decoding="sync">
-            <img src="cibi-goeunshop-h.png?v=1" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고" fetchpriority="high" decoding="sync">
+            <img src="cibi-goeunshop-v.png?v=2" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고" fetchpriority="high" decoding="sync">
+            <img src="cibi-goeunshop-h.png?v=2" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Goeunshop brand colors">
             <span class="bi-color"><i style="background:#E11D74;"></i>#E11D74</span>
@@ -2977,7 +2978,7 @@ window.addEventListener('scroll', function () {
 
 const BRAND_SITES = {
   iamregent: {
-    logo: '<img src="iamregent-h-trim.png?v=1" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
+    logo: '<img src="iamregent-h-trim.png?v=2" alt="iamregent" style="height:44px;width:auto;display:inline-block;">',
     kicker: 'iamregent · K-LIFESTYLE SHOP',
     msg: {
       ko: 'iamregent 공식 몰 iamregent.com 도메인을 다시 준비 중입니다. 도메인이 열리는 대로 쇼핑몰을 열고, 준비 과정은 홈페이지와 SNS로 알려드립니다. 그동안 제품·입점 문의는 아래 연락처로 주시면 빠르게 안내해 드립니다.',
@@ -2986,7 +2987,7 @@ const BRAND_SITES = {
     }
   },
   goeunshop: {
-    logo: '<img src="goeunshop-logo.png?v=1" alt="Goeun Ibnida" style="height:56px;width:auto;display:inline-block;">',
+    logo: '<img src="goeunshop-logo.png?v=2" alt="Goeun Ibnida" style="height:56px;width:auto;display:inline-block;">',
     kicker: { ko: 'Goeun Ibnida · 고은이네', en: 'Goeun Ibnida', th: 'Goeun Ibnida' },
     msg: {
       ko: '고은이네(Goeunshop) 온라인 스토어 goeunshop.com과 방콕 근교 한국식 창고형 아웃렛 매장을 준비 중입니다. 매장·입점·제휴 문의는 아래 연락처로 주시면 빠르게 안내해 드립니다.',
