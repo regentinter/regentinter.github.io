@@ -1513,6 +1513,13 @@ html[lang] .svc .svc-arrow{font-weight:500}
   .svc-arrow{width:22px;height:22px;font-size:11px;right:11px;bottom:12px}
 }
 </style>
+<style id="xmas-logo-css">
+/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
+.logo img.is-xmas-logo{height:70px;width:auto;max-width:none;aspect-ratio:931/359}
+@media (min-width:1001px) and (max-width:1100px){.logo img.is-xmas-logo{height:60px}}
+@media (max-width:1000px){.logo img.is-xmas-logo{height:58px}}
+@media (max-width:560px){.logo img.is-xmas-logo{height:38px}}
+</style>
 </head>
 <body>
 
@@ -1540,6 +1547,7 @@ html[lang] .svc .svc-arrow{font-weight:500}
   <div class="hd-in">
     <div class="brand-wrap">
       <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.webp?v=4" alt="iamregent" width="1110" height="260"></a>
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.webp';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
       <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><b class="aka-kr">아이엠리젠트</b><i>·</i><b class="aka-en">I am Regent</b><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span>
     </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
