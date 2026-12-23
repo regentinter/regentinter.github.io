@@ -579,10 +579,10 @@
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
      Every CI/BI logo file is whitespace-trimmed (cibi-*.png). Optical (perceived) sizing: the base unit is
      --cibi-logo-h (clamp 30–72px; 72px at 1440, 49.3px at 390). The three vertical (세로형) logos use per-brand
-     multipliers so they read as one size class — Regent 1.08× (77.8×52.1px at 1440; was 1.2× = 86.4px tall and
+     multipliers so they read as one size class — Regent 1.08× (67.6×77.8px at 1440; was 1.2× = 86.4px tall and
      looked largest), iamregent 1.05× (75.6×89.5px) and Goeunshop 1.05× (75.6×97.7px). The three horizontal
      (가로형) logos use per-brand ratios so their heights match optically (~53–54px at 1440) and the BI marks do not
-     look lighter than Regent: Regent 0.75 (187.8×54.0px), iamregent 0.74 (213.1×53.3px), Goeunshop 0.73
+     look lighter than Regent: Regent 0.68 (221.2×49.0px), iamregent 0.74 (213.1×53.3px), Goeunshop 0.73
      (209.3×52.6px). All six stay inside their half-row (row height 120px desktop).
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
@@ -617,13 +617,13 @@
     content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: center;
     width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
   }
-  .ci-logos { --cibi-h-ratio: 0.75; } /* Regent 가로형 720×207 → 187.8×54.0px at 1440 */
+  .ci-logos { --cibi-h-ratio: 0.68; } /* Regent 가로형 1202×266 → 221.2×49.0px at 1440 */
   .bi-logos-ig { --cibi-h-ratio: 0.74; } /* iamregent 가로형 720×180 → 213.1×53.3px at 1440 */
   .bi-logos-gs { --cibi-h-ratio: 0.73; } /* Goeunshop 가로형 1159×291 → 209.3×52.6px at 1440 */
   .ci-logos img, .bi-logos img { display: block; height: var(--cibi-logo-h); width: auto; max-width: 100%; object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
-  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 241×360 → 52.1×77.8px at 1440 */
+  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 1000×1150 → 67.6×77.8px at 1440 */
   .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 360×304 → 89.5×75.6px */
   .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 624×483 → 97.7×75.6px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
@@ -1458,7 +1458,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
-      <img src="regent-logo.png?v=2" alt="REGENT INTERNATIONAL">
+      <img src="regent-logo.png?v=3" alt="REGENT INTERNATIONAL">
     </a>
     <div class="nav-shop m-shop" id="mShop">
       <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop menu">
@@ -1498,7 +1498,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <div class="m-backdrop" id="m-backdrop" onclick="closeMobileMenu()"></div>
 <aside class="m-drawer" id="m-drawer" aria-hidden="true" aria-label="Mobile menu">
   <div class="m-drawer-head">
-    <img src="regent-logo.png?v=2" alt="REGENT INTERNATIONAL">
+    <img src="regent-logo.png?v=3" alt="REGENT INTERNATIONAL">
     <button class="m-drawer-close" type="button" onclick="closeMobileMenu()" aria-label="메뉴 닫기">&times;</button>
   </div>
   <nav class="m-drawer-links">
@@ -2362,8 +2362,8 @@ html[lang="ko"] .sec-sub{font-weight:400}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official Regent International CI, featuring a minimalist elephant—a symbol of wisdom and trust—bridging Korea and Thailand.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
           <div class="bi-logos ci-logos">
-            <img src="cibi-regent-v.png?v=1" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
-            <img src="cibi-regent-h.png?v=1" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
+            <img src="cibi-regent-v.png?v=2" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
+            <img src="cibi-regent-h.png?v=2" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Regent brand colors">
             <span class="bi-color"><i style="background:#1D3C6A;"></i>#1D3C6A</span>
@@ -2651,7 +2651,7 @@ html[lang="ko"] .sec-sub{font-weight:400}
 <footer>
   <div class="wrap">
     <div style="margin-bottom:24px;">
-      <img src="regent-logo-gold.png" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
+      <img src="regent-logo-gold.png?v=2" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
     </div>
     <div class="foot-grid">
       <div class="foot-box">
