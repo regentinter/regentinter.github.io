@@ -78,16 +78,16 @@
 <style>
   :root {
     --bg: #ffffff;
-    --surface: #faf8f4;
-    --ink: #1d3c6a;
-    --muted: #525b6c;
-    --line: #e6dfd3;
-    --dark: #1d3c6a;
+    --surface: #f5f7fa;
+    --ink: #0f2544;
+    --muted: #526071;
+    --line: #e2e8f0;
+    --dark: #0f2544;
     --dark-ink: #ffffff;
-    --accent: #c59b27;
-    --navy: #1d3c6a;
-    --gold: #c59b27;
-    --gold-light: #d9b64e;
+    --accent: #efea38;
+    --navy: #0f2544;
+    --gold: #efea38;
+    --gold-light: #f5f278;
   }
   * { box-sizing: border-box; margin: 0; padding: 0; }
   html { scroll-behavior: smooth; }
@@ -124,7 +124,7 @@
     font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     transition: color 0.18s ease;
   }
-  .nav-links a:hover { color: #c59b27; }
+  .nav-links a:hover { color: var(--navy); }
   /* 상단 메뉴 호버 — SHOP 드롭다운·06 ABOUT 탭과 같은 골드 슬라이드 밑줄(배경색 없음, 왼쪽→오른쪽으로 쭈~욱) */
   .nav-links > a:not(.nav-iamregent):not(.nav-shop-item) { position: relative; }
   .nav-links > .nav-shop > .nav-shop-btn { position: relative; }
@@ -177,11 +177,11 @@
     transition: color 0.18s ease;
   }
   .nav-shop-btn { color: var(--ink); -webkit-tap-highlight-color: transparent; touch-action: manipulation; }
-  .nav-shop.open .nav-shop-btn { color: #c59b27; }
-  .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn { color: #c59b27; }
+  .nav-shop.open .nav-shop-btn { color: var(--navy); }
+  .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn { color: var(--navy); }
   /* hover only where a real pointer can hover — on touch the menu is tap-driven */
   @media (hover: hover) and (pointer: fine) {
-    .nav-shop:not(.dismissed):hover .nav-shop-btn { color: #c59b27; }
+    .nav-shop:not(.dismissed):hover .nav-shop-btn { color: var(--navy); }
   }
   /* hover bridge — keeps :hover alive while the pointer crosses the gap into the menu */
   .nav-shop::after {
@@ -192,7 +192,7 @@
     position: absolute; top: calc(100% + 8px); left: 50%; transform: translate(-50%, 6px);
     width: max-content; min-width: 168px; padding: 6px; z-index: 60;
     background: #fff; border: 1px solid var(--line); border-radius: 12px;
-    box-shadow: 0 22px 44px -18px rgba(13,37,66,0.28);
+    box-shadow: 0 22px 44px -18px rgba(15,37,68,0.28);
     opacity: 0; visibility: hidden; pointer-events: none;
     transition: opacity 0.18s ease, transform 0.18s ease, visibility 0.18s;
   }
@@ -226,7 +226,7 @@
   }
   .nav-shop-item:hover, .nav-shop-item:focus-visible,
   .nav-links .nav-shop-item:hover, .nav-links .nav-shop-item:focus-visible {
-    background: transparent; color: var(--gold);
+    background: transparent; color: var(--navy);
   }
   .nav-shop-item:hover .nav-shop-lbl::after, .nav-shop-item:focus-visible .nav-shop-lbl::after {
     transform: scaleX(1);
@@ -274,7 +274,7 @@
   .hero-slider {
     position: relative;
     min-height: 540px;
-    background: #1d3c6a;
+    background: #0f2544;
     color: #ffffff;
     overflow: hidden;
     border-bottom: 3px solid var(--gold);
@@ -307,7 +307,7 @@
   .hero-slider .hero-actions .btn-o, .hero-slider .hero-eyebrow, .hero-slider .hero-btn {
     text-shadow: 0 2px 10px rgba(0, 0, 0, 0.55), 0 1px 3px rgba(0, 0, 0, 0.45);
   }
-  #hero-slider .eyebrow { color: #FFE066; }
+  #hero-slider .eyebrow { color: #efea38; }
   #hero-slider .hero-sub { color: #F1F5F9; }
   #hero-slider .hero-quote { color: #FCE9BE; }
   .hero-inner {
@@ -348,8 +348,8 @@
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-w {
     display: inline-block; text-decoration: none; border-radius: 999px;
-    background: var(--gold-light); color: #1d3c6a; font-size: 12px; font-weight: 800;
-    letter-spacing: 0.05em; padding: 11px 24px; border: 1px solid var(--gold-light);
+    background: var(--accent); color: var(--navy); font-size: 12px; font-weight: 800;
+    letter-spacing: 0.05em; padding: 11px 24px; border: 1px solid var(--accent);
     cursor: pointer;
   }
   .btn-o {
@@ -359,7 +359,7 @@
     cursor: pointer;
   }
   .hero-slider .btn-o {
-    background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(212,175,106,0.55);
+    background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(239,234,56,0.55);
   }
   /* [YELLOW CTA CLARITY · 2026-12-19] 노란 CTA — 사진·스크림 위에서도 색과 글자가 선명하게
      (투명 스크린 영향 없이 불투명 노랑 + 진한 남색 글자, text-shadow 제거) */
@@ -367,7 +367,7 @@
   .hero-slider .hero-actions .btn-w,
   .vpanel-content .btn-w,
   .nmodal-foot .btn-w {
-    background: #FFD24A; border-color: #EFB61B; color: #0F172A !important;
+    background: var(--accent); border-color: var(--accent); color: var(--navy) !important;
     font-weight: 700 !important; text-shadow: none !important;
     position: relative; z-index: 3;
     -webkit-font-smoothing: antialiased; -moz-osx-font-smoothing: grayscale;
@@ -377,7 +377,7 @@
   .hero-slider .hero-actions .btn-w:hover,
   .vpanel-content .btn-w:hover,
   .nmodal-foot .btn-w:hover {
-    background: #FFDE73; border-color: #DDA800; color: #0F172A !important; text-shadow: none !important;
+    background: var(--gold-light); border-color: var(--accent); color: var(--navy) !important; text-shadow: none !important;
   }
   .hero-controls {
     display: flex; align-items: center; gap: 12px; margin-top: 26px;
@@ -399,7 +399,7 @@
   .highlight-card {
     background: rgba(11,25,44,0.72);
     backdrop-filter: blur(12px);
-    border: 1px solid rgba(212,175,106,0.35);
+    border: 1px solid rgba(239,234,56,0.35);
     border-radius: 16px;
     padding: 18px;
     color: #fff;
@@ -427,7 +427,7 @@
 
   /* CJ-style Vertical Expanding Menu */
   .vmenu-wrap {
-    padding: 0; border-bottom: 1px solid var(--line); background: #1d3c6a;
+    padding: 0; border-bottom: 1px solid var(--line); background: #0f2544;
   }
   .vmenu {
     display: flex; width: 100%; height: 500px; overflow: hidden;
@@ -464,7 +464,7 @@
   .vpanel-top, .vpanel-content { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
   .vpanel-content .btn-w, .vpanel-content .vpanel-pill { text-shadow: none; }
   .vpanel-num {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #d9b64e;
+    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #f5f278;
     margin-bottom: 6px;
   }
   .vpanel-title {
@@ -491,11 +491,11 @@
   }
   .vpanel-pill {
     border: 1px solid rgba(11,25,44,0.28); background: rgba(255,255,255,0.88);
-    color: #1d3c6a; border-radius: 999px; padding: 7px 15px;
+    color: #0f2544; border-radius: 999px; padding: 7px 15px;
     font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
     transition: all 0.2s ease;
   }
-  .vpanel-pill:hover { background: #1d3c6a; color: #fff; border-color: #1d3c6a; }
+  .vpanel-pill:hover { background: #0f2544; color: #fff; border-color: #0f2544; }
   @media (max-width: 820px) {
     .vmenu { flex-direction: column; height: auto; }
     .vpanel { flex: none; height: 84px; padding: 18px 20px; border-right: 0; border-bottom: 1px solid rgba(255,255,255,0.14); }
@@ -512,7 +512,7 @@
     width: 12px; height: 12px; border-radius: 50%;
     background: var(--gold-light); border: 2px solid var(--navy);
   }
-  .tl-year { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: var(--gold); margin-bottom: 4px; }
+  .tl-year { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 4px; }
   .tl-title { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
   .tl-desc { font-size: 15px; color: var(--muted); line-height: 1.6; }
 
@@ -526,11 +526,11 @@
   }
   .sec-kicker {
     font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
-    text-transform: uppercase; color: var(--gold);
+    text-transform: uppercase; color: var(--navy);
   }
   /* brand names keep their own casing inside upper-cased labels */
   .brand-lc { text-transform: none; }
-  section.dark .sec-kicker { color: var(--gold); }
+  section.dark .sec-kicker { color: var(--navy); }
   h2 {
     font-size: clamp(22px, 3.2vw, 32px);
     font-weight: 900; letter-spacing: -0.025em; color: var(--navy);
@@ -568,12 +568,12 @@
     transition: transform .26s ease;
     pointer-events: none;
   }
-  .about-tab:hover, .about-tab:focus-visible { color: var(--gold); outline: none; }
+  .about-tab:hover, .about-tab:focus-visible { color: var(--navy); outline: none; }
   .about-tab:hover::after, .about-tab:focus-visible::after, .about-tab.active::after { transform: scaleX(1); }
   .about-tab.active, .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); }
   .about-panel { display: block; scroll-margin-top: 84px; }
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
-  .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold); margin-bottom: 12px; text-transform: uppercase; }
+  .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
 
   /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
@@ -595,7 +595,7 @@
        stands at the exact horizontal centre of the logo area, the 세로형 logo is centred in the left 1fr half and
        the 가로형 logo is centred in the right 1fr half — the same arrangement in the CI card and both BI cards.
      - All three cards share the .bi-card look: border, 14px radius, 4px top colour bar (Regent Liverpool navy·gold
-       #1D3C6A/#C59B27; iamregent #FDC121/#3B6DFC; Goeunshop 5 colours) and bottom .bi-palette colour chips.
+       #0F2544/#EFEA38; iamregent #FDC121/#3B6DFC; Goeunshop 5 colours) and bottom .bi-palette colour chips.
        The CI card is half width (one grid column) like the BI cards, with the top-right cell left empty.
      - The CI card and the two BI cards are subgrids over 4 shared rows each (title / description / logo row /
        palette+divider): CI occupies rows 1–4 in column 1; BI ①·② share rows 5–8, so every horizontal line
@@ -639,7 +639,7 @@
   }
   .bi-card h3 { word-break: keep-all; }
   .bi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
-  .bi-card-ci::before { background: linear-gradient(90deg, #1D3C6A 0 50%, #C59B27 50% 100%); } /* Liverpool navy · gold */
+  .bi-card-ci::before { background: linear-gradient(90deg, #0f2544 0 50%, #efea38 50% 100%); } /* Liverpool navy · gold */
   .bi-card-ig::before { background: linear-gradient(90deg, #FDC121 0 50%, #3B6DFC 50% 100%); }
   .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #E11D74 80% 100%); }
   .bi-logos { margin-top: auto; }
@@ -704,7 +704,7 @@
     background: #fff;
   }
   .biz-num {
-    font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold);
+    font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
     margin-bottom: 10px;
   }
   .biz-cell h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
@@ -721,7 +721,7 @@
   @media (max-width: 520px) { .biz-cats { grid-template-columns: 1fr; } }
   .biz-cat strong {
     display: block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.1em;
-    color: var(--gold); text-transform: uppercase; margin-bottom: 5px;
+    color: var(--navy); text-transform: uppercase; margin-bottom: 5px;
   }
   .biz-cat span { font-size: 13px; color: var(--muted); line-height: 1.6; }
 
@@ -730,11 +730,11 @@
   @media (max-width: 860px) { .ig-split { grid-template-columns: 1fr; gap: 26px; } }
   .ig-feature { display: flex; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
   .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
-  .ig-num { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; color: var(--gold); flex: 0 0 auto; padding-top: 4px; }
+  .ig-num { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
   .ig-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
   .ig-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
   .ig-mock { background: #fff; border: 1px solid rgba(15,23,42,0.09); border-radius: 18px; padding: 10px;
-    box-shadow: 0 30px 64px -34px rgba(13,37,66,0.42), 0 8px 20px -12px rgba(13,37,66,0.20); }
+    box-shadow: 0 30px 64px -34px rgba(15,37,68,0.42), 0 8px 20px -12px rgba(15,37,68,0.20); }
   .ig-mock-bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 10px; }
   .ig-dot { width: 9px; height: 9px; border-radius: 50%; background: #e2e8f0; display: block; }
   .ig-dot:first-child { background: #f2c7c2; }
@@ -743,8 +743,8 @@
   .ig-mock-url { margin-left: 8px; font-size: 11px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
   .ig-mock-link { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-  .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(13,37,66,0.5); }
-  .ig-mock-link:focus-visible { outline: 2px solid var(--gold); outline-offset: 3px; }
+  .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(15,37,68,0.5); }
+  .ig-mock-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
   .ig-cap { margin-top: 10px; font-size: 12px; color: #64748B; text-align: right; }
   /* iamregent (04): storefront mock at the top of the right column; 01/02/03 sales methods as one full-width 3-column row beneath */
   #iamregent-platform .ig-split { align-items: start; }
@@ -760,7 +760,7 @@
   }
 
   /* iamregent: 3 sales areas · 4 categories · trust & delivery */
-  .ig-kicker2 { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--gold); margin-bottom: 12px; }
+  .ig-kicker2 { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: #1f56d6; margin-bottom: 12px; }
   .ig-bottom { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 26px; margin-top: 36px;
     padding-top: 26px; border-top: 1px solid var(--line); align-items: start; }
   @media (max-width: 860px) { .ig-bottom { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; padding-top: 20px; } }
@@ -769,7 +769,7 @@
   .ig-cat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
   .ig-cat strong { display: block; font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
   .ig-cat span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-  .ig-trust { background: #1d3c6a; color: #fff; border-radius: 14px; padding: 22px 24px; }
+  .ig-trust { background: #0f2544; color: #fff; border-radius: 14px; padding: 22px 24px; }
   .ig-trust .ig-kicker2 { color: var(--gold-light); margin-bottom: 14px; }
   .ig-trust-item { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16); }
   .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
@@ -820,7 +820,7 @@
     transform: translateY(-2px);
     box-shadow: 0 20px 34px -14px rgba(245,158,11,0.72), 0 5px 12px rgba(253,193,33,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
   }
-  #iamregent-platform .ig-cta:focus-visible { outline: 2px solid #1d3c6a; outline-offset: 3px; }
+  #iamregent-platform .ig-cta:focus-visible { outline: 2px solid #0f2544; outline-offset: 3px; }
   #iamregent-platform .ig-cta:active { transform: translateY(0); }
   #iamregent-platform .ig-pill {
     font-size: 11px; font-weight: 800; white-space: nowrap;
@@ -831,7 +831,7 @@
   }
 
   /* Goeunshop showcase — pastel palette from the Goeun Ibnida logo */
-  .gs-sec { background: linear-gradient(180deg, #faf8f4 0%, #fdf3f0 48%, #eef5fd 100%); border-top: 1px solid var(--line); }
+  .gs-sec { background: linear-gradient(180deg, #f5f7fa 0%, #fdf3f0 48%, #eef5fd 100%); border-top: 1px solid var(--line); }
   .gs-kicker { color: #e5328d !important; }
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
@@ -851,7 +851,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative;
     min-height: 166.36px;
-    box-shadow: 0 30px 64px -34px rgba(229,50,141,0.4), 0 8px 20px -12px rgba(13,37,66,0.14); }
+    box-shadow: 0 30px 64px -34px rgba(229,50,141,0.4), 0 8px 20px -12px rgba(15,37,68,0.14); }
   @media (min-width: 861px) and (max-width: 1103px) { .gs-logo-card { min-height: calc(31.156px + 12.25vw); } }
   @media (max-width: 501px) { .gs-logo-card { min-height: calc(32.679px + 26.63vw); } }
   .gs-logo-card img { display: block; width: 50%; max-width: 220px; height: auto; margin: 0 auto; object-fit: contain; }
@@ -859,7 +859,7 @@
   .gs-logo-card::after { content: ''; display: block; height: 16px; flex: 0 0 auto; }
   .gs-logo-cap { position: absolute; left: 12px; right: 12px; bottom: 8px; margin-top: 0;
     font-size: 12px; line-height: 1.3; color: #64748B; text-align: center; }
-  .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(13,37,66,0.14); }
+  .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(15,37,68,0.14); }
   .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
 
   /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
@@ -913,7 +913,7 @@
 
   /* Footer */
   footer {
-    background: #1d3c6a; color: #cbd5e1; padding: 52px 0 38px;
+    background: #0f2544; color: #cbd5e1; padding: 52px 0 38px;
     border-top: 3px solid var(--gold);
   }
   .foot-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 28px; }
@@ -928,17 +928,17 @@
     width: 40px; height: 40px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
     color: #ffffff; background: rgba(255,255,255,0.06);
-    border: 1px solid rgba(212,175,106,0.45);
+    border: 1px solid rgba(239,234,56,0.45);
     text-decoration: none; transition: all 0.2s ease;
   }
-  .sns-icon:hover { background: var(--gold-light); color: #1d3c6a; border-color: var(--gold-light); transform: translateY(-2px); }
+  .sns-icon:hover { background: var(--gold-light); color: #0f2544; border-color: var(--gold-light); transform: translateY(-2px); }
   .sns-icon svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   .copy {
     margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
-    font-size: 11px; color: #737373; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   .foot-legal { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #cbd5e1; }
-  .foot-legal button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(212,175,106,0.6); }
+  .foot-legal button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(239,234,56,0.6); }
   .foot-legal button:hover { color: var(--gold-light); }
   .foot-legal-sep { color: #64748b; }
   .rc-privacy { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 10px; }
@@ -954,7 +954,7 @@
   /* News Article Modal */
   .news-card { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
   .news-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(11,25,44,0.09); border-color: var(--gold); }
-  .news-more-hint { font-size: 11px; font-weight: 800; color: var(--gold); margin-top: 8px; display: inline-block; }
+  .news-more-hint { font-size: 11px; font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
   .nmodal-backdrop {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(11,25,44,0.72); backdrop-filter: blur(4px);
@@ -968,7 +968,7 @@
     box-shadow: 0 24px 60px rgba(0,0,0,0.35); border: 1px solid var(--line);
   }
   .nmodal-head {
-    background: #1d3c6a; color: #fff; padding: 18px 22px;
+    background: #0f2544; color: #fff; padding: 18px 22px;
     display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
     border-bottom: 2px solid var(--gold);
   }
@@ -979,16 +979,16 @@
     width: 34px; height: 34px; border-radius: 50%; font-size: 20px;
     cursor: pointer; flex-shrink: 0; line-height: 1;
   }
-  .nmodal-close:hover { background: var(--gold-light); color: #1d3c6a; }
+  .nmodal-close:hover { background: var(--gold-light); color: #0f2544; }
   .nmodal-body { padding: 22px; overflow-y: auto; }
   .nmodal-text { font-size: 14.5px; line-height: 1.75; color: #1e293b; white-space: pre-line; margin-bottom: 20px; }
   .nmodal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
-  .nmodal-gallery img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; object-fit: contain; background: #faf8f4; }
+  .nmodal-gallery img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; object-fit: contain; background: #f5f7fa; }
   .nmodal-foot {
     padding: 12px 22px; border-top: 1px solid var(--line); background: var(--surface);
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
   }
-  section { border-top: 2px solid #cbd5e1; }
+  section { border-top: 2px solid var(--accent); }
   #news { background: #ffffff; }
   #business { background: #eef2f7; }
   #special-project { background: #ffffff; }
@@ -999,22 +999,22 @@
   .cc-toggle {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
     padding: 16px 20px; border-radius: 12px; cursor: pointer; text-align: left;
-    font-family: inherit; background: #FFD24A;
-    border: 1.5px solid #EFB61B; color: #0F172A;
+    font-family: inherit; background: var(--accent);
+    border: 1.5px solid var(--accent); color: var(--navy);
     box-shadow: 0 2px 8px rgba(239,182,27,0.32);
     transition: background-color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease, color 0.22s ease;
   }
   .cc-toggle:hover, .cc-toggle:focus-visible {
-    background: #ffffff; border-color: #c9a227; color: #0e2240;
-    box-shadow: 0 6px 18px rgba(201,162,39,0.22);
+    background: #ffffff; border-color: var(--navy); color: var(--navy);
+    box-shadow: 0 6px 18px rgba(15,37,68,0.16);
   }
-  .cc-toggle-label { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: #0F172A; }
+  .cc-toggle-label { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: var(--navy); }
   .cc-chevron {
     flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
-    border-radius: 50%; background: rgba(14,34,64,0.12); color: #0e2240;
+    border-radius: 50%; background: rgba(15,37,68,0.12); color: var(--navy);
     transition: transform 0.25s ease, background-color 0.22s ease;
   }
-  .cc-toggle:hover .cc-chevron, .cc-toggle:focus-visible .cc-chevron { background: rgba(201,162,39,0.18); }
+  .cc-toggle:hover .cc-chevron, .cc-toggle:focus-visible .cc-chevron { background: rgba(239,234,56,0.55); }
   .cc-chevron svg { width: 17px; height: 17px; display: block; }
   .contact-collab.open .cc-chevron { transform: rotate(180deg); }
   .cc-body { display: none; padding-top: 26px; }
@@ -1022,22 +1022,22 @@
   .contact-collab .cc-title { font-size: 21px; font-weight: 900; color: var(--navy); line-height: 1.35; margin: 0 0 20px; }
   .contact-collab .rc-tabs { margin-top: 6px; }
   .contact-collab .rc-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
-  .contact-collab .rc-panel { box-shadow: 0 6px 20px rgba(29,60,106,0.06); }
+  .contact-collab .rc-panel { box-shadow: 0 6px 20px rgba(15,37,68,0.06); }
   .contact-collab .rc-close-btn { display: none; }
   body.lang-ko #recruit-collab .rc-tabs { display: none; }
   body.lang-ko #rc-recruit { display: none !important; }
   .rc-close-btn {
     padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1d3c6a; font-size: 13px; font-weight: 800; cursor: pointer;
+    background: #fff; color: #0f2544; font-size: 13px; font-weight: 800; cursor: pointer;
   }
   .rc-close-btn:hover { background: #eef2f7; }
   .rc-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
   .rc-tab {
     padding: 10px 20px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1d3c6a; font-size: 14px; font-weight: 800; cursor: pointer;
+    background: #fff; color: #0f2544; font-size: 14px; font-weight: 800; cursor: pointer;
     transition: all 0.2s ease;
   }
-  .rc-tab.active { background: #1d3c6a; color: #fff; border-color: #1d3c6a; }
+  .rc-tab.active { background: #0f2544; color: #fff; border-color: #0f2544; }
   .rc-panel { display: none; background: #fff; border: 1.5px solid #cbd5e1; border-radius: 16px; padding: 28px; }
   .rc-panel.active { display: block; }
   .rc-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
@@ -1045,7 +1045,7 @@
   .rc-field.full { grid-column: 1 / -1; }
   .rc-field[hidden] { display: none; }
   .rc-hint { font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.5; }
-  .rc-field label { font-size: 13.5px; font-weight: 700; color: #1d3c6a; }
+  .rc-field label { font-size: 13.5px; font-weight: 700; color: #0f2544; }
   .rc-field input, .rc-field select, .rc-field textarea {
     width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px;
     font-size: 14.5px; font-family: inherit; color: #0f172a; background: #f8fafc;
@@ -1053,9 +1053,9 @@
   .rc-field textarea { min-height: 96px; resize: vertical; }
   .rc-submit {
     margin-top: 20px; padding: 13px 28px; border-radius: 10px; border: 0;
-    background: #1d3c6a; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    background: #0f2544; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
   }
-  .rc-submit:hover { background: #284e85; }
+  .rc-submit:hover { background: #1b3a63; }
   @media (max-width: 720px) { .rc-grid { grid-template-columns: 1fr; } }
 
   /* =========================================================
@@ -1124,18 +1124,18 @@
       display: flex; align-items: baseline; gap: 12px;
       padding: 16px 20px; text-decoration: none; color: var(--navy);
       font-size: 17px; font-weight: 900; letter-spacing: 0.08em;
-      border-bottom: 1px solid #f1ece2;
+      border-bottom: 1px solid #e2e8f0;
     }
-    .m-drawer-links a:active { background: #faf8f4; }
+    .m-drawer-links a:active { background: #f5f7fa; }
     .m-drawer-links a .n {
-      font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--gold);
+      font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--navy);
     }
     .m-drawer-note {
       margin: 4px 16px 0; padding: 14px 14px; border-radius: 12px;
-      background: #faf8f4; border: 1px solid var(--line);
+      background: #f5f7fa; border: 1px solid var(--line);
     }
     .m-drawer-note-kicker {
-      font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--gold);
+      font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
       margin-bottom: 6px;
     }
     .m-drawer-note p { font-size: 12px; line-height: 1.6; color: var(--muted); }
@@ -1296,10 +1296,10 @@
      [3개 언어 타이포그래피 통일 — 굵기 Amazon 기준 유지 · 글자색 리젠트 네이비 복원 · 2026-12-18]
      사용자 지시: "모든 색깔이랑 굵기를 영문 아마존으로 다 맞춰죠"
      후속(2026-12-18): 굵기(본문 400 · 카드 제목/강조 500 · 대제목/소제목/버튼 600)와 Inter 영문 폰트는
-     그대로 유지하고, 글자색만 리젠트 브랜드 짙은 남색(--ink #1D3C6A)·보조 네이비그레이(--muted #525B6C)로 복원합니다.
+     그대로 유지하고, 글자색만 리젠트 브랜드 짙은 남색(--ink #0f2544)·보조 네이비그레이(--muted #526071)로 복원합니다.
      KR / EN / TH 어느 언어에서도 글자색·굵기가 똑같이 보입니다.
-       본문 400 · #1D3C6A / 보조 #525B6C / 카드 제목·강조 500 / 대제목·소제목·버튼 600
-     브랜드 포인트(네이비 #1D3C6A · 골드 #C59B27 / #D9B64E)는 세 언어 모두 그대로 유지합니다.
+       본문 400 · #0f2544 / 보조 #526071 / 카드 제목·강조 500 / 대제목·소제목·버튼 600
+     브랜드 포인트(네이비 #0f2544 · 골드 #efea38 / #f5f278)는 세 언어 모두 그대로 유지합니다.
      언어별로 다른 것은 글꼴(font-family)과 태국어 줄간격(line-height)뿐입니다.
      ============================================================ */
 
@@ -1312,12 +1312,12 @@
   html[lang="th"] h1,html[lang="th"] .hero-title,html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4,html[lang="th"] .vpanel-title,html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-num,html[lang="th"] .eyebrow,html[lang="th"] .sec-kicker,html[lang="th"] .sec-sub,html[lang="th"] .about-subkicker,html[lang="th"] .about-tab,html[lang="th"] .tl-year,html[lang="th"] .tl-title,html[lang="th"] .biz-num,html[lang="th"] .biz-cell h3,html[lang="th"] .biz-cell-wide h3,html[lang="th"] .biz-cat strong,html[lang="th"] .biz-sell-item b,html[lang="th"] .ig-num,html[lang="th"] .ig-title,html[lang="th"] .ig-kicker2,html[lang="th"] .ig-cat strong,html[lang="th"] .ig-trust-h,html[lang="th"] .gs-chip h4,html[lang="th"] .p-group h4,html[lang="th"] .p-item strong,html[lang="th"] .news-date,html[lang="th"] .news-title,html[lang="th"] .btn-w,html[lang="th"] .btn-o,html[lang="th"] .ig-cta,html[lang="th"] .vpanel-pill,html[lang="th"] .nav-links a,html[lang="th"] .nav-shop-btn,html[lang="th"] .nav-shop-item,html[lang="th"] .lang-btn,html[lang="th"] .rc-tab,html[lang="th"] .rc-submit,html[lang="th"] .cc-toggle-label,html[lang="th"] .contact-collab .cc-title,html[lang="th"] .nmodal-title,html[lang="th"] .nmodal-date,html[lang="th"] .foot-box h4,html[lang="th"] .m-drawer-links a,html[lang="th"] .m-ig,html[lang="th"] .m-drawer-ig,html[lang="th"] [style*="font-weight:800"],html[lang="th"] [style*="font-weight:900"]{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
 
   /* ---------- 3개 언어 공통 타이포그래피 (영문 Amazon 스타일 그대로) ---------- */
-  html[lang]{--ink:#1D3C6A;--muted:#525B6C}
-  html[lang] body{font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#1D3C6A}
+  html[lang]{--ink:#0f2544;--muted:#526071}
+  html[lang] body{font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#0f2544}
   html[lang] h1,html[lang] .hero-title{font-weight:600;letter-spacing:-.01em;line-height:1.25}
   html[lang] h2{font-weight:600;letter-spacing:-.01em;line-height:1.3}
   html[lang] h3,html[lang] h4{font-weight:500;letter-spacing:0;line-height:1.4}
-  html[lang] .sec-sub{font-weight:400;letter-spacing:0;color:#525B6C}
+  html[lang] .sec-sub{font-weight:400;letter-spacing:0;color:#526071}
   html[lang] .eyebrow,html[lang] .sec-kicker,html[lang] .about-subkicker,html[lang] .biz-num,html[lang] .ig-num,html[lang] .ig-kicker2,html[lang] .tl-year,html[lang] .news-date,html[lang] .vpanel-num,html[lang] .foot-box h4{font-weight:600;letter-spacing:.08em}
   html[lang] .nav-links a,html[lang] .nav-shop-btn,html[lang] .nav-shop-item{font-weight:600;letter-spacing:.04em}
   html[lang] .btn-w,html[lang] .btn-o,html[lang] .ig-cta,html[lang] .rc-submit,html[lang] .rc-tab,html[lang] .vpanel-pill,html[lang] .about-tab,html[lang] .lang-btn,html[lang] .cc-toggle-label,html[lang] .p-group h4{font-weight:600}
@@ -1326,10 +1326,10 @@
   html[lang] .news-title,html[lang] .tl-title,html[lang] .ig-title,html[lang] .biz-cell h3,html[lang] .biz-cell-wide h3,html[lang] .ig-cat strong,html[lang] .ig-trust-h,html[lang] .biz-sell-item b,html[lang] .gs-chip h4,html[lang] .p-item strong{font-weight:500}
   html[lang] .vpanel-title{font-weight:600}
   html[lang] .nmodal-title,html[lang] .contact-collab .cc-title{font-weight:600}
-  html[lang] .news-desc,html[lang] .tl-desc,html[lang] .ig-desc,html[lang] .biz-cell p,html[lang] .biz-cat span,html[lang] .biz-sell-item span,html[lang] .gs-chip p,html[lang] .p-item span{font-weight:400;color:#525B6C}
+  html[lang] .news-desc,html[lang] .tl-desc,html[lang] .ig-desc,html[lang] .biz-cell p,html[lang] .biz-cat span,html[lang] .biz-sell-item span,html[lang] .gs-chip p,html[lang] .p-item span{font-weight:400;color:#526071}
   html[lang] .hero-sub{font-weight:400}
   html[lang] .vpanel-desc{font-weight:400}
-  html[lang] .tl-title,html[lang] .gs-chip h4{color:#1D3C6A}
+  html[lang] .tl-title,html[lang] .gs-chip h4{color:#0f2544}
   html[lang] .m-drawer-links a,html[lang] .m-ig,html[lang] .m-drawer-ig{font-weight:600;letter-spacing:.02em}
 
   /* 태국어는 글리프가 길어 줄간격만 조금 더 여유 있게 유지 */
@@ -1350,7 +1350,7 @@
      [상단 메뉴 3개 언어 통일 · 2026-12-18] — KR / EN / TH 어느 언어에서도
      상단 메인 메뉴(NEWS · BUSINESS · SHOP · ABOUT · CONTACT) · SHOP 드롭다운 ·
      모바일 메뉴 · 언어 버튼의 폰트·크기·굵기·자간·줄간격·색상이 100% 동일합니다.
-     Amazon 폰트 기준: Inter · 600 · #1D3C6A (호버 #C59B27)
+     Amazon 폰트 기준: Inter · 600 · #0f2544 (호버 시 텍스트 #0f2544 · 노란 밑줄)
      ============================================================ */
   html body .nav-links > a,
   html body .nav-links .nav-shop-btn {
@@ -1366,7 +1366,7 @@
   html body .nav-links > a:focus-visible,
   html body .nav-links .nav-shop.open .nav-shop-btn,
   html body .nav-links .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn {
-    color: #c59b27 !important;
+    color: var(--navy) !important;
   }
   html body .m-shop .nav-shop-btn {
     font-family: 'Inter', 'Noto Sans', Arial, sans-serif !important;
@@ -1378,12 +1378,12 @@
   }
   html body .m-shop.open .nav-shop-btn,
   html body .m-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn {
-    color: #c59b27 !important;
+    color: var(--navy) !important;
   }
   @media (hover: hover) and (pointer: fine) {
     html body .nav-links .nav-shop:not(.dismissed):hover .nav-shop-btn,
     html body .m-shop:not(.dismissed):hover .nav-shop-btn {
-      color: #c59b27 !important;
+      color: var(--navy) !important;
     }
   }
   html body .nav-shop-menu .nav-shop-item {
@@ -1397,7 +1397,7 @@
   }
   html body .nav-shop-menu .nav-shop-item:hover,
   html body .nav-shop-menu .nav-shop-item:focus-visible {
-    color: #c59b27 !important;
+    color: var(--navy) !important;
     background: transparent !important;
   }
   html body .m-drawer-links a {
@@ -1431,7 +1431,7 @@
 /* ============================================================
    [한국어(KO) 화면 통일 · 2026-12-18]
    - 글꼴: Pretendard 단일 (한글·영문·숫자 모두)
-   - 글자색: 본문·제목 #1D3C6A · 보조 #525B6C / 어두운 배경 #FFFFFF · #CBD5E1
+   - 글자색: 본문·제목 #0f2544 · 보조 #526071 / 어두운 배경 #FFFFFF · #CBD5E1
    - 굵기: 제목 600 · 소제목 500 · 본문 400
    EN·TH 화면은 기존 언어별 설정 그대로 유지합니다.
    ============================================================ */
@@ -1446,15 +1446,15 @@ html[lang="ko"] body .nav-links .nav-shop-menu .nav-shop-item,
 html[lang="ko"] body .m-shop .nav-shop-btn,
 html[lang="ko"] body .m-drawer-links a,
 html[lang="ko"] body .lang-btn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
-html[lang="ko"]{--ink:#1D3C6A;--muted:#525B6C}
-html[lang="ko"] body{color:#1D3C6A}
+html[lang="ko"]{--ink:#0f2544;--muted:#526071}
+html[lang="ko"] body{color:#0f2544}
 html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .ig-trust p,html[lang="ko"] .copy{color:#CBD5E1}
 /* [04·05 캡션 가독성 · 2026-12-19] 흰 배경 위 캡션은 세 언어 모두 #64748B */
 html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cap,html[lang="ko"] .gs-logo-cap{color:#64748B}
-html[lang="ko"] .gs-chip h4,html[lang="ko"] .nmodal-text,html[lang="ko"] .cc-toggle,html[lang="ko"] .cc-toggle:hover,html[lang="ko"] .cc-toggle:focus-visible,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .cc-chevron,html[lang="ko"] .rc-field input,html[lang="ko"] .rc-field select,html[lang="ko"] .rc-field textarea{color:#1D3C6A}
-html[lang="ko"] .gs-chip p{color:#525B6C}
+html[lang="ko"] .gs-chip h4,html[lang="ko"] .nmodal-text,html[lang="ko"] .cc-toggle,html[lang="ko"] .cc-toggle:hover,html[lang="ko"] .cc-toggle:focus-visible,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .cc-chevron,html[lang="ko"] .rc-field input,html[lang="ko"] .rc-field select,html[lang="ko"] .rc-field textarea{color:#0f2544}
+html[lang="ko"] .gs-chip p{color:#526071}
 html[lang="ko"] .hero-quote{font-style:normal}
-html[lang="ko"] p[style*="color:#475569"]{color:#525B6C !important}
+html[lang="ko"] p[style*="color:#475569"]{color:#526071 !important}
 html[lang="ko"] h3,html[lang="ko"] h4{font-weight:500 !important}
 html[lang="ko"] h3[style*="font-weight:900"],html[lang="ko"] h3[style*="font-weight:800"]{font-weight:500 !important}
 html[lang="ko"] .foot-box h4{font-weight:600 !important}
@@ -1785,54 +1785,54 @@ html.xmas-season header{top:36px}
     <details class="news-all-links" style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px;">
       <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:0.02em;"><span data-lang="ko">뉴스 전체 목록 (48건 · 개별 페이지)</span><span data-lang="en">All news list (48 · individual pages)</span><span data-lang="th">รายการข่าวทั้งหมด (48 รายการ · หน้าแยก)</span></summary>
       <ul style="list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px;font-size:13.5px;line-height:1.7;">
-        <li><a href="news/26820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-06-25</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2025 방콕 참가</span><span data-lang="en">Cosmoprof CBE ASEAN 2025</span><span data-lang="th">Cosmoprof CBE ASEAN 2025 กรุงเทพฯ</span></a></li>
-        <li><a href="news/26819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2025-02-24</b> · <span data-lang="ko">리젠트 x MODERN Pilates International</span><span data-lang="en">Regent x MODERN Pilates International</span><span data-lang="th">Regent International x MODERN Pilates International</span></a></li>
-        <li><a href="news/26800.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-28</b> · <span data-lang="ko">ASLS &amp; PERDWERI BANTEN 국제 학술대회</span><span data-lang="en">INTERNATIONAL CONGRESS OF ASLS &amp; PERDWERI BANTEN</span><span data-lang="th">การประชุมวิชาการนานาชาติ ASLS &amp; PERDWERI BANTEN</span></a></li>
-        <li><a href="news/26799.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-10-08</b> · <span data-lang="ko">PRISM 기술 (차세대 PDRN)</span><span data-lang="en">PRISM Technology (PDRN)</span><span data-lang="th">เทคโนโลยี PRISM สำหรับกรดนิวคลีอิก PDRN</span></a></li>
-        <li><a href="news/26797.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·계명대·KBSI 폐질환 공동 연구</span><span data-lang="en">Zerone Cellvane + Keimyung Univ + KBSI</span><span data-lang="th">Zerone Cellvane ร่วมมือมหาวิทยาลัยคเยมยองและ KBSI วิจัยการรักษาโรคปอด</span></a></li>
-        <li><a href="news/26796.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·동방메디컬 PN 필러 협력</span><span data-lang="en">Zerone Cellvane + Dongbang Medical</span><span data-lang="th">Zerone Cellvane ร่วมลงนาม Dongbang Medical พัฒนาฟิลเลอร์ PN</span></a></li>
-        <li><a href="news/26795.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">김덕규 원장 베트남 후에 중앙병원 방문</span><span data-lang="en">Dr. Kim Duk-gyu Visits Hue Central Hospital</span><span data-lang="th">นพ. คิม ด็อกกยู เยือนโรงพยาบาล Hue Central Hospital เมืองเว้ ประเทศเวียดนาม</span></a></li>
-        <li><a href="news/26794.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·청두 츠루이디 MOU 체결</span><span data-lang="en">Zerone Cellvane Signs MOU with Chengdu Tsuruidi</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Chengdu Tsuruidi</span></a></li>
-        <li><a href="news/26793.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-28</b> · <span data-lang="ko">제19회 대한민국 베스트브랜드 대상 수상</span><span data-lang="en">19th Korea Best Brand Awards</span><span data-lang="th">รับรางวัล Korea Best Brand Awards ครั้งที่ 19</span></a></li>
-        <li><a href="news/26792.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-27</b> · <span data-lang="ko">ASLS BANGKOK 2024 학술대회</span><span data-lang="en">ASLS BANGKOK 2024</span><span data-lang="th">การประชุม ASLS BANGKOK 2024</span></a></li>
-        <li><a href="news/26790.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-06-05</b> · <span data-lang="ko">GAMEX 2023 셀베인 참가</span><span data-lang="en">Cellvane at GAMEX 2023</span><span data-lang="th">Cellvane ร่วมงาน GAMEX 2023</span></a></li>
-        <li><a href="news/26781.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-25</b> · <span data-lang="ko">리젠트 투어 공식 론칭</span><span data-lang="en">Regent Tour Officially Launches</span><span data-lang="th">เปิดตัวบริการ Regent Tour สำหรับการท่องเที่ยวและธุรกิจไทย–เกาหลี</span></a></li>
-        <li><a href="news/26780.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-23</b> · <span data-lang="ko">태국 Y 시리즈 한국 수출</span><span data-lang="en">Thai Y Series Exported to Korea</span><span data-lang="th">ส่งออกซีรีส์ Y ของไทยสู่ตลาดเกาหลี</span></a></li>
-        <li><a href="news/26779.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-22</b> · <span data-lang="ko">리젠트 + KT 패키지</span><span data-lang="en">Regent + KT Partnership Package</span><span data-lang="th">แพ็กเกจความร่วมมือ Regent + KT</span></a></li>
-        <li><a href="news/26778.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-03-13</b> · <span data-lang="ko">제론셀베인·코스맥스엔비티 MOU</span><span data-lang="en">Zerone Cellvane + Cosmax NBT MOU</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Cosmax NBT</span></a></li>
-        <li><a href="news/26765.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-02-13</b> · <span data-lang="ko">태국 매파루앙 대학교 방문</span><span data-lang="en">Mae Fah Luang University Visit</span><span data-lang="th">เยี่ยมชมและหารือความร่วมมือ มหาวิทยาลัยแม่ฟ้าหลวง</span></a></li>
-        <li><a href="news/26740.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2024-01-27</b> · <span data-lang="ko">논타부리 유나이티드 FC 스폰서</span><span data-lang="en">Sponsor of Nonthaburi United FC</span><span data-lang="th">ผู้สนับสนุนสโมสรฟุตบอลนนทบุรี ยูไนเต็ด</span></a></li>
-        <li><a href="news/26718.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-29</b> · <span data-lang="ko">제론셀베인 대전 수상</span><span data-lang="en">Zerone Cellvane Receives Daejeon Award</span><span data-lang="th">Zerone Cellvane รับรางวัลเกียรติคุณเมืองแทจอน</span></a></li>
-        <li><a href="news/26702.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · <span data-lang="ko">아폴로타이어 ABC 2023</span><span data-lang="en">Apollo Tyres ABC 2023</span><span data-lang="th">ร่วมงาน Apollo Tyres ABC 2023</span></a></li>
-        <li><a href="news/26701.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-11-03</b> · <span data-lang="ko">MyDO 하이드로겐 에센스</span><span data-lang="en">MyDO Hydrogen Essence</span><span data-lang="th">เอสเซนส์ไฮโดรเจน MyDO</span></a></li>
-        <li><a href="news/26697.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-31</b> · <span data-lang="ko">수지 Hello Hi List Glamour Nature</span><span data-lang="en">Susie Featured in Hello Hi List Glamour Nature</span><span data-lang="th">ซูซี่ ให้สัมภาษณ์ Hello Hi List Glamour Nature</span></a></li>
-        <li><a href="news/26695.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-25</b> · <span data-lang="ko">리젠트 + AAA 안티에이징 아시아</span><span data-lang="en">Regent + AAA Anti-Aging Asia</span><span data-lang="th">Regent International x AAA Anti-Aging Asia</span></a></li>
-        <li><a href="news/26651.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-10-14</b> · <span data-lang="ko">하이소 수지 x 닥터킨베인</span><span data-lang="en">Hi-So Susie x Dr. Kinvane</span><span data-lang="th">ไฮโซ ซูซี่ x Dr. Kinvane</span></a></li>
-        <li><a href="news/26546.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-18</b> · <span data-lang="ko">한–태 학생 교류 프로그램 1기</span><span data-lang="en">Thai–Korean Student Exchange Program, 1st Cohort</span><span data-lang="th">โครงการแลกเปลี่ยนนักศึกษาไทย-เกาหลี รุ่นที่ 1</span></a></li>
-        <li><a href="news/26515.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-09-09</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2023 메디주얼리</span><span data-lang="en">Cosmoprof CBE ASEAN 2023 MEDI JEWELRY</span><span data-lang="th">ร่วมงาน Cosmoprof CBE ASEAN 2023 กับ MEDI JEWELRY</span></a></li>
-        <li><a href="news/25960.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-28</b> · <span data-lang="ko">김덕규 원장 프로필</span><span data-lang="en">Dr. Kim Duk-gyu Profile</span><span data-lang="th">ประวัตินพ. คิม ด็อกกยู</span></a></li>
-        <li><a href="news/25956.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-26</b> · <span data-lang="ko">하이소 수지 스페셜</span><span data-lang="en">Hi-So Susie Special Feature</span><span data-lang="th">ไฮโซ ซูซี่ (กิจกรรมพิเศษ)</span></a></li>
-        <li><a href="news/25822.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-14</b> · <span data-lang="ko">PDRN 피부 재생 기술 소식</span><span data-lang="en">PDRN Skin Regeneration Technology</span><span data-lang="th">ข่าวเปรียบเทียบเทคโนโลยีฟื้นฟูผิวด้วย PDRN</span></a></li>
-        <li><a href="news/25821.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Y Moment 프로젝트 2023 라인업</span><span data-lang="en">Y Moment Project Lineup 2023</span><span data-lang="th">ไลน์อัปโปรเจกต์ Y Moment ประจำปี 2023</span></a></li>
-        <li><a href="news/25820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">MAKESTAR 파트너십 미팅</span><span data-lang="en">MAKESTAR Partnership Meeting</span><span data-lang="th">การประชุมความร่วมมือกับ MAKESTAR</span></a></li>
-        <li><a href="news/25819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Hashtax / Climix 협업</span><span data-lang="en">Hashtax / Climix Collaboration</span><span data-lang="th">ความร่วมมือด้านเอ็นเตอร์เทนเมนต์ Hashtax / Climix</span></a></li>
-        <li><a href="news/25812.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 6 — 연구 및 논문</span><span data-lang="en">Dr. Pop 6 — Research</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 6) งานวิจัยและนวัตกรรม</span></a></li>
-        <li><a href="news/25807.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 5 — 주요 경력</span><span data-lang="en">Dr. Pop 5 — Career</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 5) ประสบการณ์การทำงาน</span></a></li>
-        <li><a href="news/25806.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 4 — 학회 회원</span><span data-lang="en">Dr. Pop 4 — Memberships</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 4) สมาคมวิชาชีพ</span></a></li>
-        <li><a href="news/25805.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 3 — 학력</span><span data-lang="en">Dr. Pop 3 — Education</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 3) ประวัติการศึกษา</span></a></li>
-        <li><a href="news/25804.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 2 — 주요 성과</span><span data-lang="en">Dr. Pop 2 — Achievements</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 2) ผลงานและความสำเร็จ</span></a></li>
-        <li><a href="news/25803.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 (카사딧 프라파야사톡) 프로필 1</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop) 1</span><span data-lang="th">นพ. กษิดิศ ประภายสาธก (ดร.ป๊อป) ตอนที่ 1</span></a></li>
-        <li><a href="news/25294.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-18</b> · <span data-lang="ko">리젠트 x MAKESTAR 협업</span><span data-lang="en">Regent x MAKESTAR</span><span data-lang="th">ความร่วมมือ Regent x MAKESTAR</span></a></li>
-        <li><a href="news/25228.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">발렌타인 프로모션</span><span data-lang="en">Valentine’s Day Promotion</span><span data-lang="th">โปรโมชั่นต้อนรับเทศกาลวาเลนไทน์</span></a></li>
-        <li><a href="news/25227.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">Tinn Temjai 시리즈 제작</span><span data-lang="en">Tinn Temjai Series Production</span><span data-lang="th">การผลิตซีรีส์ Tinn Temjai</span></a></li>
-        <li><a href="news/25226.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">2023 송크란 인사</span><span data-lang="en">Songkran 2023 Greeting</span><span data-lang="th">สวัสดีปีใหม่ไทย สงกรานต์ 2566</span></a></li>
-        <li><a href="news/25225.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">DR.KINVANE 굿리뷰 프로모션</span><span data-lang="en">DR.KINVANE Review &amp; Promotion</span><span data-lang="th">รีวิวและโปรโมชั่น DR.KINVANE</span></a></li>
-        <li><a href="news/25224.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-08</b> · <span data-lang="ko">리젠트 애프터 파티</span><span data-lang="en">Regent After Party</span><span data-lang="th">งานเลี้ยงสังสรรค์ Regent After Party</span></a></li>
-        <li><a href="news/25208.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · <span data-lang="ko">리젠트 x K-뷰티 MOU 체결</span><span data-lang="en">Regent x K-Beauty MOU</span><span data-lang="th">ลงนาม MOU ความร่วมมือ Regent x K-Beauty</span></a></li>
-        <li><a href="news/25207.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-05-06</b> · <span data-lang="ko">태국 아세안 뷰티 박람회 개최</span><span data-lang="en">Thailand Hosts ASEAN Beauty Expo</span><span data-lang="th">ไทยเจ้าภาพงานแสดงความงามอาเซียน</span></a></li>
-        <li><a href="news/25139.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · <span data-lang="ko">JKN18 미디어 협업</span><span data-lang="en">JKN18 Partnership</span><span data-lang="th">ความร่วมมือสื่อโทรทัศน์ JKN18</span></a></li>
-        <li><a href="news/25138.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2023-04-25</b> · <span data-lang="ko">Ai Long Nhai 시리즈 프로젝트</span><span data-lang="en">Ai Long Nhai Project</span><span data-lang="th">โปรเจกต์ซีรีส์ Ai Long Nhai</span></a></li>
-        <li><a href="news/20121102.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--gold);font-weight:800;">2012-11-02</b> · <span data-lang="ko">[이투데이] 리젠트 SCG 유영균 대표 인터뷰 — 유럽·동남아 축구 에이전시</span><span data-lang="en">[eToday] Regent SCG Interview — Bridging Korean Footballers to Europe &amp; ASEAN</span><span data-lang="th">[eToday] บทสัมภาษณ์ Regent SCG — ผลักดันนักฟุตบอลสู่ลีกยุโรปและอาเซียน</span></a></li>
+        <li><a href="news/26820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2025-06-25</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2025 방콕 참가</span><span data-lang="en">Cosmoprof CBE ASEAN 2025</span><span data-lang="th">Cosmoprof CBE ASEAN 2025 กรุงเทพฯ</span></a></li>
+        <li><a href="news/26819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2025-02-24</b> · <span data-lang="ko">리젠트 x MODERN Pilates International</span><span data-lang="en">Regent x MODERN Pilates International</span><span data-lang="th">Regent International x MODERN Pilates International</span></a></li>
+        <li><a href="news/26800.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-10-28</b> · <span data-lang="ko">ASLS &amp; PERDWERI BANTEN 국제 학술대회</span><span data-lang="en">INTERNATIONAL CONGRESS OF ASLS &amp; PERDWERI BANTEN</span><span data-lang="th">การประชุมวิชาการนานาชาติ ASLS &amp; PERDWERI BANTEN</span></a></li>
+        <li><a href="news/26799.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-10-08</b> · <span data-lang="ko">PRISM 기술 (차세대 PDRN)</span><span data-lang="en">PRISM Technology (PDRN)</span><span data-lang="th">เทคโนโลยี PRISM สำหรับกรดนิวคลีอิก PDRN</span></a></li>
+        <li><a href="news/26797.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·계명대·KBSI 폐질환 공동 연구</span><span data-lang="en">Zerone Cellvane + Keimyung Univ + KBSI</span><span data-lang="th">Zerone Cellvane ร่วมมือมหาวิทยาลัยคเยมยองและ KBSI วิจัยการรักษาโรคปอด</span></a></li>
+        <li><a href="news/26796.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·동방메디컬 PN 필러 협력</span><span data-lang="en">Zerone Cellvane + Dongbang Medical</span><span data-lang="th">Zerone Cellvane ร่วมลงนาม Dongbang Medical พัฒนาฟิลเลอร์ PN</span></a></li>
+        <li><a href="news/26795.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-07-10</b> · <span data-lang="ko">김덕규 원장 베트남 후에 중앙병원 방문</span><span data-lang="en">Dr. Kim Duk-gyu Visits Hue Central Hospital</span><span data-lang="th">นพ. คิม ด็อกกยู เยือนโรงพยาบาล Hue Central Hospital เมืองเว้ ประเทศเวียดนาม</span></a></li>
+        <li><a href="news/26794.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-07-10</b> · <span data-lang="ko">제론셀베인·청두 츠루이디 MOU 체결</span><span data-lang="en">Zerone Cellvane Signs MOU with Chengdu Tsuruidi</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Chengdu Tsuruidi</span></a></li>
+        <li><a href="news/26793.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-06-28</b> · <span data-lang="ko">제19회 대한민국 베스트브랜드 대상 수상</span><span data-lang="en">19th Korea Best Brand Awards</span><span data-lang="th">รับรางวัล Korea Best Brand Awards ครั้งที่ 19</span></a></li>
+        <li><a href="news/26792.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-06-27</b> · <span data-lang="ko">ASLS BANGKOK 2024 학술대회</span><span data-lang="en">ASLS BANGKOK 2024</span><span data-lang="th">การประชุม ASLS BANGKOK 2024</span></a></li>
+        <li><a href="news/26790.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-06-05</b> · <span data-lang="ko">GAMEX 2023 셀베인 참가</span><span data-lang="en">Cellvane at GAMEX 2023</span><span data-lang="th">Cellvane ร่วมงาน GAMEX 2023</span></a></li>
+        <li><a href="news/26781.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-03-25</b> · <span data-lang="ko">리젠트 투어 공식 론칭</span><span data-lang="en">Regent Tour Officially Launches</span><span data-lang="th">เปิดตัวบริการ Regent Tour สำหรับการท่องเที่ยวและธุรกิจไทย–เกาหลี</span></a></li>
+        <li><a href="news/26780.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-03-23</b> · <span data-lang="ko">태국 Y 시리즈 한국 수출</span><span data-lang="en">Thai Y Series Exported to Korea</span><span data-lang="th">ส่งออกซีรีส์ Y ของไทยสู่ตลาดเกาหลี</span></a></li>
+        <li><a href="news/26779.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-03-22</b> · <span data-lang="ko">리젠트 + KT 패키지</span><span data-lang="en">Regent + KT Partnership Package</span><span data-lang="th">แพ็กเกจความร่วมมือ Regent + KT</span></a></li>
+        <li><a href="news/26778.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-03-13</b> · <span data-lang="ko">제론셀베인·코스맥스엔비티 MOU</span><span data-lang="en">Zerone Cellvane + Cosmax NBT MOU</span><span data-lang="th">Zerone Cellvane ลงนาม MOU กับ Cosmax NBT</span></a></li>
+        <li><a href="news/26765.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-02-13</b> · <span data-lang="ko">태국 매파루앙 대학교 방문</span><span data-lang="en">Mae Fah Luang University Visit</span><span data-lang="th">เยี่ยมชมและหารือความร่วมมือ มหาวิทยาลัยแม่ฟ้าหลวง</span></a></li>
+        <li><a href="news/26740.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2024-01-27</b> · <span data-lang="ko">논타부리 유나이티드 FC 스폰서</span><span data-lang="en">Sponsor of Nonthaburi United FC</span><span data-lang="th">ผู้สนับสนุนสโมสรฟุตบอลนนทบุรี ยูไนเต็ด</span></a></li>
+        <li><a href="news/26718.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-11-29</b> · <span data-lang="ko">제론셀베인 대전 수상</span><span data-lang="en">Zerone Cellvane Receives Daejeon Award</span><span data-lang="th">Zerone Cellvane รับรางวัลเกียรติคุณเมืองแทจอน</span></a></li>
+        <li><a href="news/26702.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-11-03</b> · <span data-lang="ko">아폴로타이어 ABC 2023</span><span data-lang="en">Apollo Tyres ABC 2023</span><span data-lang="th">ร่วมงาน Apollo Tyres ABC 2023</span></a></li>
+        <li><a href="news/26701.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-11-03</b> · <span data-lang="ko">MyDO 하이드로겐 에센스</span><span data-lang="en">MyDO Hydrogen Essence</span><span data-lang="th">เอสเซนส์ไฮโดรเจน MyDO</span></a></li>
+        <li><a href="news/26697.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-10-31</b> · <span data-lang="ko">수지 Hello Hi List Glamour Nature</span><span data-lang="en">Susie Featured in Hello Hi List Glamour Nature</span><span data-lang="th">ซูซี่ ให้สัมภาษณ์ Hello Hi List Glamour Nature</span></a></li>
+        <li><a href="news/26695.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-10-25</b> · <span data-lang="ko">리젠트 + AAA 안티에이징 아시아</span><span data-lang="en">Regent + AAA Anti-Aging Asia</span><span data-lang="th">Regent International x AAA Anti-Aging Asia</span></a></li>
+        <li><a href="news/26651.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-10-14</b> · <span data-lang="ko">하이소 수지 x 닥터킨베인</span><span data-lang="en">Hi-So Susie x Dr. Kinvane</span><span data-lang="th">ไฮโซ ซูซี่ x Dr. Kinvane</span></a></li>
+        <li><a href="news/26546.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-09-18</b> · <span data-lang="ko">한–태 학생 교류 프로그램 1기</span><span data-lang="en">Thai–Korean Student Exchange Program, 1st Cohort</span><span data-lang="th">โครงการแลกเปลี่ยนนักศึกษาไทย-เกาหลี รุ่นที่ 1</span></a></li>
+        <li><a href="news/26515.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-09-09</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2023 메디주얼리</span><span data-lang="en">Cosmoprof CBE ASEAN 2023 MEDI JEWELRY</span><span data-lang="th">ร่วมงาน Cosmoprof CBE ASEAN 2023 กับ MEDI JEWELRY</span></a></li>
+        <li><a href="news/25960.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-28</b> · <span data-lang="ko">김덕규 원장 프로필</span><span data-lang="en">Dr. Kim Duk-gyu Profile</span><span data-lang="th">ประวัตินพ. คิม ด็อกกยู</span></a></li>
+        <li><a href="news/25956.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-26</b> · <span data-lang="ko">하이소 수지 스페셜</span><span data-lang="en">Hi-So Susie Special Feature</span><span data-lang="th">ไฮโซ ซูซี่ (กิจกรรมพิเศษ)</span></a></li>
+        <li><a href="news/25822.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-14</b> · <span data-lang="ko">PDRN 피부 재생 기술 소식</span><span data-lang="en">PDRN Skin Regeneration Technology</span><span data-lang="th">ข่าวเปรียบเทียบเทคโนโลยีฟื้นฟูผิวด้วย PDRN</span></a></li>
+        <li><a href="news/25821.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Y Moment 프로젝트 2023 라인업</span><span data-lang="en">Y Moment Project Lineup 2023</span><span data-lang="th">ไลน์อัปโปรเจกต์ Y Moment ประจำปี 2023</span></a></li>
+        <li><a href="news/25820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-13</b> · <span data-lang="ko">MAKESTAR 파트너십 미팅</span><span data-lang="en">MAKESTAR Partnership Meeting</span><span data-lang="th">การประชุมความร่วมมือกับ MAKESTAR</span></a></li>
+        <li><a href="news/25819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-13</b> · <span data-lang="ko">Hashtax / Climix 협업</span><span data-lang="en">Hashtax / Climix Collaboration</span><span data-lang="th">ความร่วมมือด้านเอ็นเตอร์เทนเมนต์ Hashtax / Climix</span></a></li>
+        <li><a href="news/25812.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 6 — 연구 및 논문</span><span data-lang="en">Dr. Pop 6 — Research</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 6) งานวิจัยและนวัตกรรม</span></a></li>
+        <li><a href="news/25807.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 5 — 주요 경력</span><span data-lang="en">Dr. Pop 5 — Career</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 5) ประสบการณ์การทำงาน</span></a></li>
+        <li><a href="news/25806.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 4 — 학회 회원</span><span data-lang="en">Dr. Pop 4 — Memberships</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 4) สมาคมวิชาชีพ</span></a></li>
+        <li><a href="news/25805.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 3 — 학력</span><span data-lang="en">Dr. Pop 3 — Education</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 3) ประวัติการศึกษา</span></a></li>
+        <li><a href="news/25804.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 2 — 주요 성과</span><span data-lang="en">Dr. Pop 2 — Achievements</span><span data-lang="th">ดร.ป๊อป (ตอนที่ 2) ผลงานและความสำเร็จ</span></a></li>
+        <li><a href="news/25803.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-07-11</b> · <span data-lang="ko">닥터 팝 (카사딧 프라파야사톡) 프로필 1</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop) 1</span><span data-lang="th">นพ. กษิดิศ ประภายสาธก (ดร.ป๊อป) ตอนที่ 1</span></a></li>
+        <li><a href="news/25294.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-18</b> · <span data-lang="ko">리젠트 x MAKESTAR 협업</span><span data-lang="en">Regent x MAKESTAR</span><span data-lang="th">ความร่วมมือ Regent x MAKESTAR</span></a></li>
+        <li><a href="news/25228.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-08</b> · <span data-lang="ko">발렌타인 프로모션</span><span data-lang="en">Valentine’s Day Promotion</span><span data-lang="th">โปรโมชั่นต้อนรับเทศกาลวาเลนไทน์</span></a></li>
+        <li><a href="news/25227.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-08</b> · <span data-lang="ko">Tinn Temjai 시리즈 제작</span><span data-lang="en">Tinn Temjai Series Production</span><span data-lang="th">การผลิตซีรีส์ Tinn Temjai</span></a></li>
+        <li><a href="news/25226.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-08</b> · <span data-lang="ko">2023 송크란 인사</span><span data-lang="en">Songkran 2023 Greeting</span><span data-lang="th">สวัสดีปีใหม่ไทย สงกรานต์ 2566</span></a></li>
+        <li><a href="news/25225.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-08</b> · <span data-lang="ko">DR.KINVANE 굿리뷰 프로모션</span><span data-lang="en">DR.KINVANE Review &amp; Promotion</span><span data-lang="th">รีวิวและโปรโมชั่น DR.KINVANE</span></a></li>
+        <li><a href="news/25224.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-08</b> · <span data-lang="ko">리젠트 애프터 파티</span><span data-lang="en">Regent After Party</span><span data-lang="th">งานเลี้ยงสังสรรค์ Regent After Party</span></a></li>
+        <li><a href="news/25208.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-06</b> · <span data-lang="ko">리젠트 x K-뷰티 MOU 체결</span><span data-lang="en">Regent x K-Beauty MOU</span><span data-lang="th">ลงนาม MOU ความร่วมมือ Regent x K-Beauty</span></a></li>
+        <li><a href="news/25207.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-05-06</b> · <span data-lang="ko">태국 아세안 뷰티 박람회 개최</span><span data-lang="en">Thailand Hosts ASEAN Beauty Expo</span><span data-lang="th">ไทยเจ้าภาพงานแสดงความงามอาเซียน</span></a></li>
+        <li><a href="news/25139.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-04-25</b> · <span data-lang="ko">JKN18 미디어 협업</span><span data-lang="en">JKN18 Partnership</span><span data-lang="th">ความร่วมมือสื่อโทรทัศน์ JKN18</span></a></li>
+        <li><a href="news/25138.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2023-04-25</b> · <span data-lang="ko">Ai Long Nhai 시리즈 프로젝트</span><span data-lang="en">Ai Long Nhai Project</span><span data-lang="th">โปรเจกต์ซีรีส์ Ai Long Nhai</span></a></li>
+        <li><a href="news/20121102.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2012-11-02</b> · <span data-lang="ko">[이투데이] 리젠트 SCG 유영균 대표 인터뷰 — 유럽·동남아 축구 에이전시</span><span data-lang="en">[eToday] Regent SCG Interview — Bridging Korean Footballers to Europe &amp; ASEAN</span><span data-lang="th">[eToday] บทสัมภาษณ์ Regent SCG — ผลักดันนักฟุตบอลสู่ลีกยุโรปและอาเซียน</span></a></li>
       </ul>
     </details>
   </div>
@@ -1847,40 +1847,40 @@ html.xmas-season header{top:36px}
       </div>
     </div>
 
-    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;">
+    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
       <span data-lang="ko">CORE SERVICES · 주요 업무 (5-STEP ONE-STOP)</span>
       <span data-lang="en">CORE SERVICES · ONE-STOP EXECUTION IN 5 STEPS</span>
       <span data-lang="th">5 บริการหลักครบวงจร</span>
     </div>
     <div class="core-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">01 · CONSULTING</div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">01 · CONSULTING</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">컨설팅</span><span data-lang="en">Consulting</span><span data-lang="th">ที่ปรึกษาด้านตลาดไทย</span></div>
         <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 구조·규제·진출 전략 자문</span><span data-lang="en">In-depth Thai market &amp; regulatory insights</span><span data-lang="th">วิเคราะห์ตลาดและกฎระเบียบไทยอย่างเจาะลึก</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">02 · TRADE</div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">02 · TRADE</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 통관 대행</span><span data-lang="en">Export / Import &amp; Customs</span><span data-lang="th">นำเข้า–ส่งออกและศุลกากร</span></div>
         <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–방콕 직영 수출입 및 통관 실행</span><span data-lang="en">Direct Korea–Bangkok shipping &amp; customs clearance</span><span data-lang="th">ดำเนินพิธีการศุลกากรและขนส่งครบวงจร</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">03 · LICENSING</div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">03 · LICENSING</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 FDA 인허가</span><span data-lang="en">Thai FDA Licensing</span><span data-lang="th">ขึ้นทะเบียน อย. ไทย</span></div>
         <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">화장품·의료기기·의약품·식품 허가 대행</span><span data-lang="en">Cosmetics, medical devices, pharmaceuticals &amp; food registration</span><span data-lang="th">จดแจ้งเครื่องสำอาง เครื่องมือแพทย์ ยา และอาหาร</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">유통 · 바이어 연결</span><span data-lang="en">Distribution &amp; Buyer Matching</span><span data-lang="th">จัดจำหน่ายและจับคู่พันธมิตรทางธุรกิจ</span></div>
         <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">클리닉·리테일·이커머스 판로 매칭</span><span data-lang="en">Clinic, retail, and e-commerce channel matching</span><span data-lang="th">เชื่อมโยงคลินิก ค้าปลีก และอีคอมเมิร์ซ</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--gold);letter-spacing:0.08em;">05 · MARKETING</div>
+        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">05 · MARKETING</div>
         <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">현지 맞춤형 SNS 마케팅</span><span data-lang="en">Localized SNS Marketing</span><span data-lang="th">การตลาด SNS สำหรับตลาดไทย</span></div>
         <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">Key Doctor·인플루언서·SNS 브랜딩</span><span data-lang="en">Key Doctor, influencer &amp; SNS branding</span><span data-lang="th">โปรโมตผ่าน Key Doctor อินฟลูเอนเซอร์และ SNS</span></div>
       </div>
     </div>
 
-    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;">
+    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
       <span data-lang="ko">BUSINESS AREAS · 사업 영역</span>
       <span data-lang="en">BUSINESS AREAS · 4 CORE SECTORS</span>
       <span data-lang="th">4 กลุ่มธุรกิจหลัก</span>
@@ -1910,7 +1910,7 @@ html.xmas-season header{top:36px}
   </div>
 </section>
 
-<section id="special-project" style="background:#faf8f4;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
+<section id="special-project" style="background:#f5f7fa;border-top:1px solid var(--line);border-bottom:1px solid var(--line);">
   <div class="wrap">
     <div class="sec-head">
       <div>
@@ -1921,7 +1921,7 @@ html.xmas-season header{top:36px}
           <span data-lang="th">โครงการพิเศษ: การตลาดร่วม 3-Way เชื่อมโรงพยาบาล แพทย์ และผลิตภัณฑ์</span>
         </h2>
       </div>
-      <span style="font-size:11px;font-weight:800;background:#1d3c6a;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
+      <span style="font-size:11px;font-weight:800;background:#0f2544;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
     </div>
 
     <p style="font-size:16px;color:var(--muted);max-width:860px;line-height:1.75;margin-bottom:24px;">
@@ -1931,36 +1931,36 @@ html.xmas-season header{top:36px}
     </p>
 
     <div class="step-grid">
-      <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#c59b27;margin-bottom:8px;">STEP 01 · BRAND &amp; CLINIC ALIGNMENT</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1d3c6a;"><span data-lang="ko">자체 브랜드 + 병원·원장님 스토리텔링</span><span data-lang="en">Proprietary Brand + Hospital &amp; Physician Storytelling</span><span data-lang="th">แบรนด์ของเรา + การเล่าเรื่องของโรงพยาบาลและแพทย์</span></div>
-        <p style="font-size:15px;color:#525b6c;line-height:1.7;"><span data-lang="ko">“한국 원장님이 직접 개발하고 실제 병원에서 시술·사용하는 브랜드”라는 신뢰 구조를 태국어로 정교하게 현지화합니다.</span><span data-lang="en">Localizing into Thai the high-trust story of a brand developed by Korean physicians and used in their own practice.</span><span data-lang="th">ถ่ายทอดเรื่องราวความน่าเชื่อถือของแบรนด์ที่แพทย์เกาหลีพัฒนาขึ้นและใช้จริงในโรงพยาบาลให้ผู้บริโภคไทยเข้าใจ</span></p>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#0f2544;margin-bottom:8px;">STEP 01 · BRAND &amp; CLINIC ALIGNMENT</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#0f2544;"><span data-lang="ko">자체 브랜드 + 병원·원장님 스토리텔링</span><span data-lang="en">Proprietary Brand + Hospital &amp; Physician Storytelling</span><span data-lang="th">แบรนด์ของเรา + การเล่าเรื่องของโรงพยาบาลและแพทย์</span></div>
+        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">“한국 원장님이 직접 개발하고 실제 병원에서 시술·사용하는 브랜드”라는 신뢰 구조를 태국어로 정교하게 현지화합니다.</span><span data-lang="en">Localizing into Thai the high-trust story of a brand developed by Korean physicians and used in their own practice.</span><span data-lang="th">ถ่ายทอดเรื่องราวความน่าเชื่อถือของแบรนด์ที่แพทย์เกาหลีพัฒนาขึ้นและใช้จริงในโรงพยาบาลให้ผู้บริโภคไทยเข้าใจ</span></p>
       </div>
-      <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#c59b27;margin-bottom:8px;">STEP 02 · FDA &amp; CONTENT PRODUCTION</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1d3c6a;"><span data-lang="ko">태국 FDA 인허가 · 통합 홍보 콘텐츠 제작</span><span data-lang="en">Thai FDA Registration &amp; Integrated Content Production</span><span data-lang="th">การขึ้นทะเบียน อย. ไทย · สื่อโปรโมตแบบครบวงจร</span></div>
-        <p style="font-size:15px;color:#525b6c;line-height:1.7;"><span data-lang="ko">제품의 태국 FDA 인허가 및 수입자 지정과 함께, SNS 홍보에 활용할 병원·의사의 이미지와 제품을 하나로 녹여낸 통합 홍보 콘텐츠를 제작합니다.</span><span data-lang="en">Completing Thai FDA registration and importer designation alongside unified SNS promotional materials that seamlessly combine the hospital, physician, and product.</span><span data-lang="th">จดแจ้ง อย. ไทย ควบคู่กับการผลิตสื่อโปรโมตบนโซเชียลมีเดียที่ผสานภาพลักษณ์ของโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันอย่างลงตัว</span></p>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#0f2544;margin-bottom:8px;">STEP 02 · FDA &amp; CONTENT PRODUCTION</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#0f2544;"><span data-lang="ko">태국 FDA 인허가 · 통합 홍보 콘텐츠 제작</span><span data-lang="en">Thai FDA Registration &amp; Integrated Content Production</span><span data-lang="th">การขึ้นทะเบียน อย. ไทย · สื่อโปรโมตแบบครบวงจร</span></div>
+        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">제품의 태국 FDA 인허가 및 수입자 지정과 함께, SNS 홍보에 활용할 병원·의사의 이미지와 제품을 하나로 녹여낸 통합 홍보 콘텐츠를 제작합니다.</span><span data-lang="en">Completing Thai FDA registration and importer designation alongside unified SNS promotional materials that seamlessly combine the hospital, physician, and product.</span><span data-lang="th">จดแจ้ง อย. ไทย ควบคู่กับการผลิตสื่อโปรโมตบนโซเชียลมีเดียที่ผสานภาพลักษณ์ของโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันอย่างลงตัว</span></p>
       </div>
-      <div style="background:#fff;border:1px solid #e6dfd3;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#c59b27;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; KEY DOCTOR</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1d3c6a;"><span data-lang="ko">공동 SNS 확산 · 태국 Key Doctor 세미나</span><span data-lang="en">Joint SNS Expansion &amp; Thai Key Doctor Seminars</span><span data-lang="th">ขยายผลบน SNS ร่วมกัน · สัมมนา Key Doctor ในไทย</span></div>
-        <p style="font-size:15px;color:#525b6c;line-height:1.7;"><span data-lang="ko">태국 의사 리뷰·학술 세미나·MOU 및 Facebook·Instagram·TikTok 마케팅으로 제품과 원장님·병원 인지도를 함께 끌어올립니다.</span><span data-lang="en">Building awareness for the product, the physician, and the hospital through Thai physician reviews, academic seminars, MOUs, and Facebook·Instagram·TikTok marketing.</span><span data-lang="th">สร้างการรับรู้ร่วมกันทั้งผลิตภัณฑ์ แพทย์ และโรงพยาบาล ผ่านรีวิวจากแพทย์ไทย งานสัมมนาวิชาการ พิธีลงนาม MOU และการตลาดบน Facebook·Instagram·TikTok</span></p>
+      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#0f2544;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; KEY DOCTOR</div>
+        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#0f2544;"><span data-lang="ko">공동 SNS 확산 · 태국 Key Doctor 세미나</span><span data-lang="en">Joint SNS Expansion &amp; Thai Key Doctor Seminars</span><span data-lang="th">ขยายผลบน SNS ร่วมกัน · สัมมนา Key Doctor ในไทย</span></div>
+        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">태국 의사 리뷰·학술 세미나·MOU 및 Facebook·Instagram·TikTok 마케팅으로 제품과 원장님·병원 인지도를 함께 끌어올립니다.</span><span data-lang="en">Building awareness for the product, the physician, and the hospital through Thai physician reviews, academic seminars, MOUs, and Facebook·Instagram·TikTok marketing.</span><span data-lang="th">สร้างการรับรู้ร่วมกันทั้งผลิตภัณฑ์ แพทย์ และโรงพยาบาล ผ่านรีวิวจากแพทย์ไทย งานสัมมนาวิชาการ พิธีลงนาม MOU และการตลาดบน Facebook·Instagram·TikTok</span></p>
       </div>
-      <div style="background:#1d3c6a;color:#fff;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#d9b64e;margin-bottom:8px;">STEP 04 · PROVEN DUAL OUTCOME</div>
+      <div style="background:#0f2544;color:#fff;border-radius:14px;padding:24px 26px;">
+        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#f5f278;margin-bottom:8px;">STEP 04 · PROVEN DUAL OUTCOME</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">브랜드 인지도 향상 &gt; 외국인 환자 유치 달성 &gt; 매출 확대</span><span data-lang="en">Brand Awareness &gt; International Patient Attraction &gt; Revenue Growth</span><span data-lang="th">สร้างการรับรู้แบรนด์ &gt; ดึงดูดผู้ป่วยต่างชาติ &gt; ยอดขายเติบโต</span></div>
         <p style="font-size:15px;color:#cbd5e1;line-height:1.7;"><span data-lang="ko">태국 클리닉·리테일 납품 매출 증대와 함께, 원장님 진료를 찾아 한국을 찾는 태국 환자 유치를 동시에 실현합니다.</span><span data-lang="en">Growing product sales through Thai clinics and retail channels while bringing Thai patients to your practice in Korea.</span><span data-lang="th">ขยายยอดขายผลิตภัณฑ์ในคลินิกและช่องทางค้าปลีกในไทย ควบคู่กับการส่งต่อลูกค้าชาวไทยเข้ารับการรักษากับแพทย์เจ้าของแบรนด์ที่เกาหลี</span></p>
       </div>
     </div>
 
-    <div style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e6dfd3;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
-      <span style="background:#f5efe2;color:#1d3c6a;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🏥 자체 브랜드 보유 병원 · 원장님</span><span data-lang="en">🏥 Brand-Owning Hospital &amp; Doctor</span><span data-lang="th">🏥 โรงพยาบาลและแพทย์เจ้าของแบรนด์</span></span>
-      <span style="color:#1d3c6a;">+</span>
-      <span style="background:#f5efe2;color:#1d3c6a;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🧴 자체 의료기기 · 화장품</span><span data-lang="en">🧴 Proprietary Device / Cosmeceuticals</span><span data-lang="th">🧴 เครื่องมือแพทย์ / เวชสำอางของคลินิก</span></span>
-      <span style="color:#1d3c6a;">→</span>
-      <span style="background:#f5efe2;color:#1d3c6a;padding:5px 12px;border-radius:8px;"><span data-lang="ko">📱 태국 FDA · Key Doctor · SNS</span><span data-lang="en">📱 Thai FDA · Key Doctor · SNS</span><span data-lang="th">📱 อย. ไทย · Key Doctor · SNS</span></span>
-      <span style="color:#1d3c6a;">→</span>
-      <span style="background:#1d3c6a;color:#fff;padding:5px 12px;border-radius:8px;"><span data-lang="ko">✨ 브랜드 매출 &amp; 외국인 환자 유치 동시 성장</span><span data-lang="en">✨ Dual Growth: Sales &amp; International Patients</span><span data-lang="th">✨ เติบโตพร้อมกันทั้งยอดขายและผู้ป่วยต่างชาติ</span></span>
+    <div style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
+      <span style="background:#f5f7fa;color:#0f2544;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🏥 자체 브랜드 보유 병원 · 원장님</span><span data-lang="en">🏥 Brand-Owning Hospital &amp; Doctor</span><span data-lang="th">🏥 โรงพยาบาลและแพทย์เจ้าของแบรนด์</span></span>
+      <span style="color:#0f2544;">+</span>
+      <span style="background:#f5f7fa;color:#0f2544;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🧴 자체 의료기기 · 화장품</span><span data-lang="en">🧴 Proprietary Device / Cosmeceuticals</span><span data-lang="th">🧴 เครื่องมือแพทย์ / เวชสำอางของคลินิก</span></span>
+      <span style="color:#0f2544;">→</span>
+      <span style="background:#f5f7fa;color:#0f2544;padding:5px 12px;border-radius:8px;"><span data-lang="ko">📱 태국 FDA · Key Doctor · SNS</span><span data-lang="en">📱 Thai FDA · Key Doctor · SNS</span><span data-lang="th">📱 อย. ไทย · Key Doctor · SNS</span></span>
+      <span style="color:#0f2544;">→</span>
+      <span style="background:#0f2544;color:#fff;padding:5px 12px;border-radius:8px;"><span data-lang="ko">✨ 브랜드 매출 &amp; 외국인 환자 유치 동시 성장</span><span data-lang="en">✨ Dual Growth: Sales &amp; International Patients</span><span data-lang="th">✨ เติบโตพร้อมกันทั้งยอดขายและผู้ป่วยต่างชาติ</span></span>
     </div>
   </div>
 </section>
@@ -2145,7 +2145,7 @@ html.xmas-season header{top:36px}
 
     <div class="about-panel active" id="about-style">
       <div class="about-subkicker">01 · REGENT STYLE</div>
-      <div style="background:#1d3c6a;color:#fff;padding:26px 28px;margin-bottom:20px;border-left:4px solid var(--gold-light);">
+      <div style="background:#0f2544;color:#fff;padding:26px 28px;margin-bottom:20px;border-left:4px solid var(--gold-light);">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:var(--gold-light);margin-bottom:6px;">SLOGAN · MISSION &amp; VISION</div>
         <div style="font-size:19px;font-weight:900;line-height:1.5;margin-bottom:8px;">
           <span data-lang="ko">“태국 시장의 막막한 순간, 혼자 넘기 힘든 현지의 벽, Regent가 길로 만듭니다.<span style="display:block;height:8px;"></span>도움이 필요한 바로 그 순간, 가장 든든한 파트너 Regent.”</span>
@@ -2157,7 +2157,7 @@ html.xmas-season header{top:36px}
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px;">
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:6px;">MISSION</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">건강과 아름다움을 통해 고객에게 자신감과 행복을 전달합니다.</span>
             <span data-lang="en">Delivering confidence and happiness to clients through health and beauty.</span>
@@ -2165,7 +2165,7 @@ html.xmas-season header{top:36px}
           </p>
         </div>
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:6px;">VISION</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">진정한 Wellness를 통해 삶의 생동감을 깨우고, 고객의 내일을 밝은 희망으로 채웁니다.</span>
             <span data-lang="en">Awakening vitality through true wellness and filling tomorrow with bright hope.</span>
@@ -2173,7 +2173,7 @@ html.xmas-season header{top:36px}
           </p>
         </div>
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--gold);margin-bottom:6px;">OVERVIEW</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;">
             <span data-lang="ko"><strong>리젠트 인터내셔널 (REGENT INTERNATIONAL)</strong><br>한국 법인 설립: 2009. 07. 07<br>태국 법인 설립: 2023. 04. 25</span>
             <span data-lang="en"><strong>REGENT INTERNATIONAL</strong><br>Korea Corporation — Established July 7, 2009<br>Thailand Corporation — Established April 25, 2023</span>
@@ -2241,7 +2241,7 @@ html.xmas-season header{top:36px}
     <div class="about-panel" id="about-advisory">
       <div class="about-subkicker">03 · MEDICAL ADVISORY</div>
       <div style="background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;">
-        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--gold);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL ADVISORY</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
+        <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL ADVISORY</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
         <div class="doc-split" style="grid-template-columns:220px 1fr;gap:24px;">
           <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok" style="border-radius:14px;border:1px solid #e2e8f0;">
           <div>
@@ -2262,7 +2262,7 @@ html.xmas-season header{top:36px}
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">임상 전문 분야 &amp; 장비 시술</span><span data-lang="en">Aesthetic &amp; Anti-Aging Practice</span><span data-lang="th">ความเชี่ยวชาญทางคลินิก</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 보톡스·필러·메조테라피 기반 안면 리모델링 30년 이상<br>• Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF 등 고도 레이저·에너지 시술<br>• 킬레이션·세포치료·통합 웰니스 항노화 18년 이상<br>• Pan-Rajdhevee 그룹 의사·간호사 교육 총괄 20년 이상</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• 30+ years in facial remodeling with Botox, dermal fillers, and mesotherapy<br>• Advanced laser and energy-based devices (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• 18+ years in chelation, cell therapy, and integrative anti-aging<br>• 20+ years leading physician and staff training at Pan-Rajdhevee Group</p>
@@ -2270,7 +2270,7 @@ html.xmas-season header{top:36px}
         </div>
 
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">의학 학력 · 국제 수련</span><span data-lang="en">Academic &amp; Global Training</span><span data-lang="th">ประวัติการศึกษาและการฝึกอบรมสากล</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 치앙마이대학교 의과대학(MD) 및 산부인과 레지던트<br>• 방콕 Lion Supannahong 피부과 전문 수련<br>• 미국 Mount Sinai(마이애미) 피부외과·NY/FL 미용 수련<br>• 영국 Swansea Univ. 레이저 · 네덜란드 Velthius 연부조직 증대술<br>• 방콕 국제 킬레이션·줄기세포·세포치료 학회 수료</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• M.D. &amp; Obstetrics–Gynecology Residency, Faculty of Medicine, Chiang Mai University<br>• Residency in Dermatology, Lion Supannahong Institute, Bangkok<br>• Dermatologic Surgery, Mount Sinai Medical Institute (Miami) &amp; New York / Florida<br>• Laser Training, Swansea University (UK) &amp; Velthius Institute (Netherlands)<br>• Chelation &amp; Cell Therapy, Medical Councils of Bangkok</p>
@@ -2278,7 +2278,7 @@ html.xmas-season header{top:36px}
         </div>
 
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">주요 경력 · 산업 리더십</span><span data-lang="en">Executive &amp; Clinical Career</span><span data-lang="th">ประสบการณ์การทำงานและความเป็นผู้นำ</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 1998년 태국 최초 미용 보툴리눔 톡신 시술 도입<br>• 1997–2015 Rajdhevee · Pan Clinic 진료 및 R&amp;D 총괄<br>• 1999–2002 PanDerma(싱가포르) 총괄매니저<br>• 2014–현재 POP HEALTH 설립 · Thai Fenix Trading CEO</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• 1998: Pioneered the aesthetic use of Botulinum Toxin in Thailand<br>• 1997–2015: Dermatologist, Trainer &amp; R&amp;D, Pan-Rajdhevee Group<br>• 1999–2002: General Manager, PanDerma (Singapore)<br>• 2014–Present: Founder of POP HEALTH &amp; CEO of Thai Fenix Trading</p>
@@ -2286,7 +2286,7 @@ html.xmas-season header{top:36px}
         </div>
 
         <div style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--gold);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
+          <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">학회 회원 · 공동 연구</span><span data-lang="en">Societies &amp; Medical Research</span><span data-lang="th">สมาชิกสมาคมและงานวิจัย</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 태국 의사협회·피부과학회, 미국 항노화의학회·피부외과학회 정회원<br>• Johns Hopkins · Mahidol 대학교 줄기세포·미토콘드리아 기능 공동 연구<br>• 치앙마이대학교 Oxyresveratrol 세포 연구 및 다층 리포좀 R&amp;D<br>• AI 디지털 헬스 및 한–태 임상 자문 협력</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• Member: Medical Council of Thailand, Dermatological Society of Thailand, American Academy of Anti-Aging Medicine, and Dermatologic Surgery Council (USA)<br>• Joint Stem Cell &amp; Mitochondria Research (Johns Hopkins · Mahidol Univ.)<br>• Oxyresveratrol &amp; multi-layer liposome (Nuencap) R&amp;D (Chiang Mai Univ.)<br>• Collaboration on AI digital health and Korea–Thailand clinical advisory</p>
@@ -2396,8 +2396,8 @@ html.xmas-season header{top:36px}
             <img src="cibi-regent-h.png?v=4" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Regent brand colors">
-            <span class="bi-color"><i style="background:#1D3C6A;"></i>#1D3C6A</span>
-            <span class="bi-color"><i style="background:#C59B27;"></i>#C59B27</span>
+            <span class="bi-color"><i style="background:#0F2544;"></i>#0F2544</span>
+            <span class="bi-color"><i style="background:#EFEA38;"></i>#EFEA38</span>
           </div>
         </div>
         <div class="bi-card bi-card-ig">
@@ -2564,8 +2564,8 @@ html.xmas-season header{top:36px}
     </div>
 
     <div class="rc-panel" id="rc-recruit">
-      <div style="background:#f1f5f9;border-left:4px solid #c59b27;padding:14px 16px;border-radius:8px;margin-bottom:20px;">
-        <strong style="color:#1d3c6a;font-size:15px;">
+      <div style="background:#f1f5f9;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin-bottom:20px;">
+        <strong style="color:#0f2544;font-size:15px;">
           <span data-lang="en">Application Form — Regent International Thailand (Thailand Office Only)</span>
           <span data-lang="th">ใบสมัครงาน — Regent International Thailand (เฉพาะสำนักงานประเทศไทย)</span>
         </strong>
@@ -2657,7 +2657,7 @@ html.xmas-season header{top:36px}
           </div>
           <div class="rc-field full"><label><span data-lang="en">Employee Name (If applicable)</span><span data-lang="th">ชื่อพนักงาน (ถ้ามี)</span></label><input name="reference_name"></div>
           <div class="rc-field full" style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:14px;">
-            <span style="font-size:13.5px;color:#1d3c6a;font-weight:700;">
+            <span style="font-size:13.5px;color:#0f2544;font-weight:700;">
               <span data-lang="en">Required Attachments (Please attach to your email before sending):</span>
               <span data-lang="th">เอกสารแนบ (โปรดแนบในอีเมลเมื่อกดส่ง):</span>
             </span>
@@ -2900,7 +2900,7 @@ function renderNews() {
     const t = currentLang === 'th' ? (n.title_th || n.title) : (currentLang === 'en' ? (n.title_en || n.title) : (n.title_ko || n.title));
     return `
     <div class="news-card" style="padding:0;overflow:hidden;" onclick="openNewsModal('${n.id}')">
-      <div style="width:100%;height:220px;background:#faf8f4;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);padding:6px;">
+      <div style="width:100%;height:220px;background:#f5f7fa;display:flex;align-items:center;justify-content:center;border-bottom:1px solid var(--line);padding:6px;">
         <img src="${n.img}" alt="${t.replace(/"/g,'')}" loading="lazy" decoding="async" style="max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;display:block;">
       </div>
       <div style="padding:16px;">
@@ -2908,7 +2908,7 @@ function renderNews() {
         <div class="news-title" style="margin-top:6px;">${t}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
           <span class="news-more-hint">${currentLang==='th'?'อ่านรายละเอียด →':(currentLang==='en'?'Read article →':'자세히 보기 →')}</span>
-          <a href="news/${n.id}.html" onclick="event.stopPropagation()" style="font-size:12px;font-weight:800;color:var(--gold);text-decoration:none;white-space:nowrap;">${currentLang==='th'?'หน้าโพสต์ →':(currentLang==='en'?'Article page →':'개별 페이지 →')}</a>
+          <a href="news/${n.id}.html" onclick="event.stopPropagation()" style="font-size:12px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap;">${currentLang==='th'?'หน้าโพสต์ →':(currentLang==='en'?'Article page →':'개별 페이지 →')}</a>
         </div>
       </div>
     </div>
