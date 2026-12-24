@@ -1519,8 +1519,12 @@ html[lang] .svc .svc-arrow{font-weight:500}
 @media (min-width:1001px) and (max-width:1100px){.logo img.is-xmas-logo{height:42px}}
 @media (max-width:1000px){.logo img.is-xmas-logo{height:42px}}
 @media (max-width:560px){.logo img.is-xmas-logo{height:30px}}
-.xmas-garland-bar{height:36px;width:100%;background-image:url('/xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
-@media (max-width:720px){.xmas-garland-bar{height:26px}}
+/* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
+html.xmas-season{scroll-padding-top:36px}
+html.xmas-season body{padding-top:36px}
+.xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:50;height:36px;width:100%;background-color:#fff;background-image:url('/xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
+html.xmas-season .hd{top:36px}
+@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:26px}html.xmas-season body{padding-top:26px}html.xmas-season .hd{top:26px}}
 </style>
 </head>
 <body>
@@ -4250,7 +4254,7 @@ function scrollTo2(id) {
   var n = el(id);
   if (!n) return;
   var hd = document.querySelector('.hd');
-  var off = (hd ? hd.offsetHeight : 70) + 14;
+  var off = (hd ? hd.offsetHeight : 70) + 14 + (document.documentElement.classList.contains('xmas-season') ? (window.matchMedia('(max-width:720px)').matches ? 26 : 36) : 0);
   var y = n.getBoundingClientRect().top + window.pageYOffset - off;
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
 }
