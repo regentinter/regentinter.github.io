@@ -640,8 +640,8 @@
   .bi-card h3 { word-break: keep-all; }
   .bi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
   .bi-card-ci::before { background: linear-gradient(90deg, #212b58 0 50%, #ffd100 50% 100%); } /* Liverpool navy · gold */
-  .bi-card-ig::before { background: linear-gradient(90deg, #FDC121 0 50%, #3B6DFC 50% 100%); }
-  .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #E11D74 80% 100%); }
+  .bi-card-ig::before { background: #3B6DFC; }
+  .bi-card-gs::before { background: #E5328D; }
   .bi-logos { margin-top: auto; }
   .bi-palette { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
   .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
@@ -774,7 +774,7 @@
   .ig-trust-item { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16); }
   .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
   .ig-trust-h { font-size: 15.5px; font-weight: 800; line-height: 1.45; margin-bottom: 7px; color: #fff; }
-  .ig-trust p { font-size: 13px; color: #c3cfe0; line-height: 1.66; margin: 0; }
+  .ig-trust p { font-size: 13px; color: #ffffff; line-height: 1.66; margin: 0; }
   /* trust & delivery box (04 iamregent, bottom right): on desktop (861px+) the blue box is
      stretched to the row height so its top/bottom lines align exactly with the left
      4-category block; its type, line-height and inner padding are compacted a little so
@@ -801,17 +801,17 @@
   .biz-sell-item { background: #f3f7ff; border-left: 3px solid #1f56d6; border-radius: 8px; padding: 12px 14px; }
   .biz-sell-item b { display: block; font-size: 13.5px; font-weight: 800; color: #123f9e; margin-bottom: 3px; }
   .biz-sell-item span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
-  .biz-trust { margin-top: 14px; padding: 13px 16px; background: linear-gradient(135deg, #2461e8, #0d2f86); color: #dbe7fb; border-radius: 10px;
+  .biz-trust { margin-top: 14px; padding: 13px 16px; background: #1f56d6; color: #dbe7fb; border-radius: 10px;
     font-size: 12.5px; line-height: 1.7; }
-  .biz-trust b { color: #facc15; font-weight: 800; }
+  .biz-trust b { color: #fdc121; font-weight: 800; }
 
   /* iamregent brand colors (yellow · blue) inside its own showcase */
   #iamregent-platform .ig-num { color: #1f56d6; }
-  #iamregent-platform .ig-trust { background: linear-gradient(135deg, #2461e8, #0d2f86); }
-  #iamregent-platform .ig-trust .ig-kicker2 { color: #facc15; }
+  #iamregent-platform .ig-trust { background: #1f56d6; }
+  #iamregent-platform .ig-trust .ig-kicker2 { color: #ffffff; }
   #iamregent-platform .ig-cta {
-    color: #0F1111;
-    background: linear-gradient(135deg, #FFD84D 0%, #FDC121 55%, #F59E0B 100%);
+    color: #0F172A;
+    background: #FDC121;
     box-shadow: 0 14px 28px -14px rgba(245,158,11,0.62), 0 3px 8px rgba(253,193,33,0.32), inset 0 1px 0 rgba(255,255,255,0.5);
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
   }
@@ -825,13 +825,13 @@
   #iamregent-platform .ig-pill {
     font-size: 11px; font-weight: 800; white-space: nowrap;
     padding: 6px 14px; border-radius: 999px;
-    color: #0F1111;
-    background: linear-gradient(135deg, #FFD84D 0%, #FDC121 55%, #F59E0B 100%);
+    color: #0F172A;
+    background: #FDC121;
     box-shadow: 0 8px 18px -10px rgba(245,158,11,0.65), inset 0 1px 0 rgba(255,255,255,0.5);
   }
 
   /* Goeunshop showcase — pastel palette from the Goeun Ibnida logo */
-  .gs-sec { background: linear-gradient(180deg, #f5f7fa 0%, #fdf3f0 48%, #eef5fd 100%); border-top: 1px solid var(--line); }
+  .gs-sec { background: #fff7f6; border-top: 1px solid var(--line); }
   .gs-kicker { color: #e5328d !important; }
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
@@ -843,7 +843,7 @@
     font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #1f56d6;
     box-shadow: 0 14px 28px -16px rgba(31,86,214,0.65); cursor: pointer; text-decoration: none; }
   .ig-cta:hover { filter: brightness(1.06); }
-  .gs-cta { background: linear-gradient(90deg, #f2695c, #e5328d); box-shadow: 0 14px 28px -16px rgba(229,50,141,0.7); }
+  .gs-cta { background: #e5328d; box-shadow: 0 14px 28px -16px rgba(229,50,141,0.7); }
   /* Brand logo badge — shared by 04 iamregent & 05 Goeunshop.
      Outer white box keeps the original iamregent card size at every width (flat horizontal rectangle,
      same padding/radius/border) while the inner horizontal logo sits at half its former size, centred. */
@@ -860,17 +860,17 @@
   .gs-logo-cap { position: absolute; left: 12px; right: 12px; bottom: 8px; margin-top: 0;
     font-size: 12px; line-height: 1.3; color: #64748B; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(31,86,214,0.38), 0 8px 20px -12px rgba(33, 43, 88,0.14); }
-  .gs-pill { font-size: 11px; font-weight: 800; background: linear-gradient(90deg, #f2695c, #e5328d); color: #fff; padding: 6px 14px; border-radius: 999px; }
+  .gs-pill { font-size: 11px; font-weight: 800; background: #e5328d; color: #fff; padding: 6px 14px; border-radius: 999px; }
 
   /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
   .biz-cell-gs { position: relative; }
   .biz-cell-gs::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
-    background: linear-gradient(90deg, #f2695c 0%, #f5a623 18%, #f7d046 34%, #5cbf7a 50%, #2b7fb8 66%, #7a4fd0 82%, #e5328d 100%); }
+    background: #e5328d; }
   .biz-cell-gs .biz-num { color: #e5328d; }
   .biz-cell-gs .biz-sell-item { background: #fdf1f6; border-left-color: #e5328d; }
   .biz-cell-gs .biz-sell-item b { color: #b0226a; }
   .biz-cell-gs .biz-cat strong { color: #e5328d; }
-  .biz-cell-gs .biz-trust { background: linear-gradient(135deg, #f2695c, #e5328d); color: #fff2f8; }
+  .biz-cell-gs .biz-trust { background: #e5328d; color: #fff2f8; }
   .biz-cell-gs .biz-trust b { color: #fff3bd; }
 
   /* Dr. Pop editorial split */
@@ -1448,7 +1448,7 @@ html[lang="ko"] body .m-drawer-links a,
 html[lang="ko"] body .lang-btn{font-family:'Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
 html[lang="ko"]{--ink:#212b58;--muted:#526071}
 html[lang="ko"] body{color:#212b58}
-html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .ig-trust p,html[lang="ko"] .copy{color:#CBD5E1}
+html[lang="ko"] .hero-sub,html[lang="ko"] .hl-date,html[lang="ko"] .hl-links a,html[lang="ko"] .vpanel-sub,html[lang="ko"] .copy{color:#CBD5E1}
 /* [04·05 캡션 가독성 · 2026-12-19] 흰 배경 위 캡션은 세 언어 모두 #64748B */
 html[lang="ko"] .ig-mock-url,html[lang="ko"] .ig-cap,html[lang="ko"] .gs-logo-cap{color:#64748B}
 html[lang="ko"] .gs-chip h4,html[lang="ko"] .nmodal-text,html[lang="ko"] .cc-toggle,html[lang="ko"] .cc-toggle:hover,html[lang="ko"] .cc-toggle:focus-visible,html[lang="ko"] .cc-toggle-label,html[lang="ko"] .cc-chevron,html[lang="ko"] .rc-field input,html[lang="ko"] .rc-field select,html[lang="ko"] .rc-field textarea{color:#212b58}
@@ -1475,6 +1475,45 @@ html.xmas-season body{padding-top:36px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:40;height:36px;width:100%;background-color:#fff;background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
 html.xmas-season header{top:36px}
 @media (max-width:768px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:26px}html.xmas-season body{padding-top:26px}html.xmas-season header{top:26px}}
+<style id="business-twotone-c-css">
+/* [2026-12-25] #business C안 · 투톤 리듬 — CORE SERVICES 5장(리버풀 딥 네이비 #212B58 + 옐로우 #FFD100 톱바) / BUSINESS AREAS 4장(화이트 + 네이비 레프트바 + 옐로우 번호 배지). 마크업·문구·번역·폰트·구조 무변경, 스타일 전용 블록. */
+#business { background: #eef2f7; }
+/* ---- CORE SERVICES 01~05 (인라인 스타일 카드 5장) ---- */
+#business .core-grid { gap: 13px !important; }
+#business .core-grid > div {
+  background: #212b58 !important;
+  border: 1px solid rgba(255,255,255,0.08) !important;
+  border-top: 4px solid #ffd100 !important;
+  border-radius: 8px !important;
+  box-shadow: 0 10px 24px rgba(33,43,88,0.14);
+}
+#business .core-grid > div > div:first-child { color: #ffd100 !important; }
+#business .core-grid > div > div:nth-child(2) { color: #ffffff !important; }
+#business .core-grid > div > div:nth-child(3) { color: #d7dff0 !important; }
+/* ---- BUSINESS AREAS 01~04 (2×2 화이트 카드) ---- */
+#business .biz-grid {
+  gap: 14px;
+  border: 0;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+}
+#business .biz-cell {
+  background: #ffffff;
+  border: 1px solid #c8d2e1;
+  border-left: 4px solid #212b58;
+  border-radius: 8px;
+  box-shadow: 0 6px 18px rgba(33,43,88,0.06);
+}
+#business .biz-num {
+  display: inline-flex; align-items: center; justify-content: center;
+  padding: 3px 8px; border-radius: 4px;
+  background: #ffd100; color: #212b58; font-weight: 800;
+}
+#business .biz-cell h3 { color: #212b58; }
+#business .biz-cell p { color: #475569; }
+@media (max-width: 720px) {
+  #business .core-grid { gap: 12px !important; }
+  #business .biz-grid { grid-template-columns: 1fr; gap: 12px; }
+}
 </style>
 </head>
 <body class="lang-ko">
@@ -1982,7 +2021,7 @@ html.xmas-season header{top:36px}
           <img src="iamregent-h-trim.png?v=4" alt="iamregent">
           <div class="gs-logo-cap">iamregent · ONLINE MALL</div>
         </div>
-        <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #facc15;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
+        <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
 
         <p style="font-size:16px;line-height:1.8;color:var(--muted);">
           <span data-lang="ko">iamregent는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
