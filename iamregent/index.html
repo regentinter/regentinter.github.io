@@ -146,15 +146,15 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0}
 .logo img{height:52px;width:auto;max-width:none}
 /* [2026-12-18] 로고 옆 3개국어 배지(.aka): 회색 박스·테두리 제거 → 고은이네처럼 배경 없는 인라인 텍스트(브랜드 블루), 로고 'REGENT' 하단선에 맞춤 */
-.brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:4px;min-width:0}
+.brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .aka{
   display:inline-flex;align-items:baseline;gap:6px;flex-wrap:nowrap;
   border:0;border-radius:0;padding:0;
   background:linear-gradient(90deg,#1E40AF 0%,#3B6DFC 55%,#0EA5E9 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  font-size:12.5px;font-weight:800;
-  letter-spacing:.01em;white-space:nowrap;line-height:1.25;
+  font-size:11px;font-weight:800;
+  letter-spacing:.02em;white-space:nowrap;line-height:1.25;
   margin-bottom:0;
 }
 .aka b{font-weight:800}
@@ -163,12 +163,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .aka b.aka-kr{font-family:'Pretendard',sans-serif !important}
 .aka b.aka-en{font-family:'Inter',sans-serif !important}
 .aka b.aka-th{font-family:'Prompt','Noto Sans Thai',sans-serif !important}
-@media (max-width:1200px){ .aka{font-size:10.5px;gap:4px} }
+@media (max-width:1200px){ .aka{font-size:10px;gap:4px} }
 @media (max-width:1000px){
-  .brand-wrap{flex-direction:column;align-items:flex-start;gap:4px}
+  .brand-wrap{flex-direction:column;align-items:flex-start;gap:5px}
   .aka{font-size:10px;gap:4px;margin-bottom:0}
 }
-@media (max-width:560px){ .aka{font-size:9.4px;gap:3px} }
+@media (max-width:560px){ .aka{font-size:9.2px;gap:3px} }
 @media (max-width:1000px){ .logo img{height:44px} .hd-in{min-height:80px;gap:14px} }
 @media (min-width:1001px) and (max-width:1100px){ .logo img{height:40px} } /* v4 tight-cropped logo: keeps the search field wide enough for its placeholder at 1001–1100 */
 .search{position:relative;display:flex;align-items:center;min-width:0;max-width:560px;width:100%;justify-self:center}
@@ -1603,7 +1603,7 @@ html.xmas-season .hd{top:36px}
 </nav>
 
 <div class="launch-band" role="note">
-  <div class="launch-band-in"><i aria-hidden="true"></i><span data-i18n="launch.banner">2027년 1월 중 정식 오픈 예정 · www.iamregent.com 도메인 개설 후 시작합니다</span></div>
+  <div class="launch-band-in"><i aria-hidden="true"></i><span data-i18n="launch.banner">2027년 1월 중 정식 오픈 예정</span></div>
 </div>
 
 <div id="catPanel" class="ov" onclick="if(event.target===this)toggleCatPanel(false)">
@@ -2187,7 +2187,7 @@ var WISH_KEY = 'iam_wish';
 
 var STR = {
   ko: {
-    'launch.banner': '2027년 1월 중 정식 오픈 예정 · www.iamregent.com 도메인 개설 후 시작합니다',
+    'launch.banner': '2027년 1월 중 정식 오픈 예정',
     'util.note': '방콕 법인 직영 · 100% 정품 한국 상품',
     'util.order': '주문 조회', 'util.brand': '입점 문의', 'util.home': 'regentinter.com',
     'search.ph': '상품·카테고리 검색', 'cart.label': '장바구니',
@@ -2472,7 +2472,7 @@ var STR = {
   },
 
   en: {
-    'launch.banner': 'Official launch expected around January 2027 · Full service opens on www.iamregent.com',
+    'launch.banner': 'Official launch expected around January 2027',
     'util.note': 'Bangkok-operated · 100% genuine Korean goods',
     'util.order': 'Track order', 'util.brand': 'Brand inquiry', 'util.home': 'regentinter.com',
     'search.ph': 'Search K-beauty, fashion & more', 'cart.label': 'Cart',
@@ -2757,7 +2757,7 @@ var STR = {
   },
 
   th: {
-    'launch.banner': 'เตรียมเปิดตัวอย่างเป็นทางการราว ม.ค. 2027 · เริ่มให้บริการเต็มรูปแบบที่ www.iamregent.com',
+    'launch.banner': 'เตรียมเปิดตัวอย่างเป็นทางการราว ม.ค. 2027',
     'util.note': 'ดูแลโดยบริษัทเราที่กรุงเทพฯ · สินค้าเกาหลีแท้ 100%',
     'util.order': 'เช็กคำสั่งซื้อ', 'util.brand': 'สำหรับแบรนด์', 'util.home': 'regentinter.com',
     'search.ph': 'ค้นหาไอเท็มเกาหลี แบรนด์ หรือหมวดหมู่', 'cart.label': 'ตะกร้า',
