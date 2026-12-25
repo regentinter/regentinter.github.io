@@ -91,10 +91,9 @@ section[id],div[id]{scroll-margin-top:130px}
 .brand-wrap{display:flex;align-items:flex-end;gap:10px;min-width:0;--logo-h:64px}
 .logo{display:flex;align-items:flex-end;text-decoration:none;flex:0 0 auto;min-width:0}
 .logo img{height:var(--logo-h);width:auto;max-width:none;aspect-ratio:1200/360}
-/* steering #33998 — "by [Regent]" sits flush on the SAMYANG logo ink bottom baseline (Lens Thailand baseline = 294/360 from top) */
-.by{display:inline-flex;align-items:flex-end;gap:6px;flex:0 0 auto;padding-left:12px;border-left:1px solid var(--line);line-height:1;margin-bottom:calc(var(--logo-h) * 0.18333 - 0.45px)}
-.by-lbl{font-family:'Inter',sans-serif;font-size:11px;font-weight:500;color:var(--muted);letter-spacing:.02em}
-.by img{height:26px;width:auto;max-width:none;opacity:.92}
+/* steering — one-line "by REGENT INTERNATIONAL" baked into by-regent-text.png (931x85, caps baseline y=55/85); baseline sits flush on the SAMYANG logo ink baseline (294/360) */
+.by{display:inline-flex;align-items:flex-end;flex:0 0 auto;padding-left:12px;border-left:1px solid var(--line);line-height:1;margin-bottom:calc(var(--logo-h) * 0.18333 - 5.65px)}
+.by img{height:16px;width:auto;max-width:none}
 @media (max-width:1300px){ .by{display:none} }
 @media (max-width:1000px){
   .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:10px 14px 12px;row-gap:10px;min-height:0;gap:14px}
@@ -622,7 +621,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
   <div class="hd-in">
     <div class="brand-wrap">
       <a class="logo" href="#top" aria-label="SAMYANG Lens Thailand — top"><img src="samyang-lens-thailand-logo.png" alt="SAMYANG Lens Thailand" width="1200" height="360"></a>
-      <span class="by" aria-label="by Regent International"><span class="by-lbl">by</span><img src="by-regent-text.png" alt="Regent International" width="788" height="224"></span>
+      <span class="by" aria-label="by Regent International"><img src="by-regent-text.png" alt="by Regent International" width="931" height="85"></span>
     </div>
     <form class="search" id="searchForm" role="search" onsubmit="return false">
       <input id="q" type="search" autocomplete="off" placeholder="Search lenses — e.g. 85mm, 24-70, VCM" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70, VCM" data-ph-en="Search lenses — e.g. 85mm, 24-70, VCM" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
