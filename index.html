@@ -1515,6 +1515,19 @@ html.xmas-season header{top:36px}
   #business .biz-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
+<style id="misswoo-top3-1225-css">
+/* [2026-12-25] 미스우 컬러 자문 TOP 3 반영 — ① 고은이네 CTA·소형 핑크 텍스트 가독성 ② BUSINESS CORE SERVICES 상단 바 2px ③ 히어로 슬라이드 2 기능적 스크림. 색 토큰·문구·마크업 무변경. */
+/* ② BUSINESS CORE SERVICES 5장 — 상단 옐로우 바 4px → 2px (투톤 리듬 유지) */
+#business .core-grid > div { border-top-width: 2px !important; }
+/* ①-a 고은이네 메인 CTA — #FFFFFF on #E5328D(4.06:1) → 19px Bold(700): WCAG 대형 텍스트 3:1 통과. 배경·글자색·패딩 유지 */
+#goeunshop-platform .ig-cta.gs-cta { font-size: 19px; font-weight: 700; }
+/* ①-b 고은이네 소형 핑크 텍스트(#E5328D on #FFF7F6, 3.84:1) — eyebrow·번호 16px Bold(700), 배지 16px 800 */
+#goeunshop-platform .gs-kicker { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; }
+#goeunshop-platform .ig-num { font-size: 16px; font-weight: 700; padding-top: 1px; }
+#goeunshop-platform .gs-pill { font-size: 16px; font-weight: 800; }
+/* ③ 히어로 슬라이드 2 (노랑 인용문) — 밝은 사진 구간 위 기능적 스크림: rgba(33,43,88) 0.28~0.35 선형 그라데이션 */
+.hero-slide[data-slide="1"] .hero-scrim { background: linear-gradient(90deg, rgba(33,43,88,0.28) 0%, rgba(33,43,88,0.35) 22%, rgba(33,43,88,0.35) 70%, rgba(33,43,88,0.20) 100%); }
+</style>
 </head>
 <body class="lang-ko">
 
