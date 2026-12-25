@@ -106,7 +106,7 @@ body{
 }
 body.lock{overflow:hidden}
 html[lang="ko"] body{word-break:keep-all}
-html[lang="ko"] .slide h1,html[lang="ko"] .sec-t,html[lang="ko"] .card-name{word-break:keep-all}
+html[lang="ko"] .slide h1,html[lang="ko"] .slide h2,html[lang="ko"] .sec-t,html[lang="ko"] .card-name{word-break:keep-all}
 img{max-width:100%;display:block}
 button{font-family:inherit}
 a{color:inherit}
@@ -308,7 +308,7 @@ html[lang="th"] .launch-band-in{font-weight:600}
 .slide-copy{min-width:0}
 .kicker{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);color:#4B5563;font-size:11px;font-weight:900;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
 .s3 .kicker{background:var(--surf);border-color:var(--line);color:#4B5563}
-.slide h1{font-size:clamp(22px,3.4vw,38px);line-height:1.24;font-weight:900;letter-spacing:-.02em;margin:14px 0 0;color:var(--ink)}
+.slide h1,.slide h2{font-size:clamp(22px,3.4vw,38px);line-height:1.24;font-weight:900;letter-spacing:-.02em;margin:14px 0 0;color:var(--ink)}
 .slide p{font-size:13.5px;line-height:1.65;color:#4b5563;margin:10px 0 0;max-width:440px}
 .hero-cta{
   margin-top:18px;border:0;background:var(--blue);color:#fff;font-size:13.5px;font-weight:900;
@@ -342,7 +342,7 @@ html[lang="th"] .launch-band-in{font-weight:600}
 @media (max-width:900px){
   .slide{grid-template-columns:1fr;padding:26px 24px 64px;min-height:0;gap:18px}
   .slide-visual{height:200px;order:-1}
-  .slide h1{font-size:clamp(21px,5.4vw,28px);margin-top:10px}
+  .slide h1,.slide h2{font-size:clamp(21px,5.4vw,28px);margin-top:10px}
   .slide p{font-size:13px}
   .hero-dots{left:24px;bottom:16px}
   .hero-nav{right:12px;bottom:12px}
@@ -1467,7 +1467,7 @@ html[lang="ko"] .ft-hours,html[lang="ko"] .ft-links li button,html[lang="ko"] .f
 html[lang="ko"] .brand-hero .kicker2{color:#C3CAD8}
 html[lang="ko"] .rcrm-root h2,html[lang="ko"] .rcrm-root h3{font-weight:600}
 html[lang="ko"] strong,html[lang="ko"] b{font-weight:500}
-html[lang="ko"] .hd-btn .cnt,html[lang="ko"] .alert-opt b,html[lang="ko"] .alert-fld label,html[lang="ko"] .alert-done b,html[lang="ko"] .kicker,html[lang="ko"] .slide h1,html[lang="ko"] .hero-cta,html[lang="ko"] .v em,html[lang="ko"] .hn-btn,html[lang="ko"] .hn-count,html[lang="ko"] .sec-t,html[lang="ko"] .countdown,html[lang="ko"] .rank,html[lang="ko"] .shiptag,html[lang="ko"] .quick-add,html[lang="ko"] .card-brand,html[lang="ko"] .price-stack .p-off,html[lang="ko"] .price-stack .p-now,html[lang="ko"] .add-mini,html[lang="ko"] .gb-name,html[lang="ko"] .gb-price .p-off,html[lang="ko"] .gb-pre,html[lang="ko"] .gb-tag,html[lang="ko"] .gb-join,html[lang="ko"] .panel-h,html[lang="ko"] .form label.fl,html[lang="ko"] .req-submit,html[lang="ko"] .mr-name,html[lang="ko"] .mr-st,html[lang="ko"] .mr-btn,html[lang="ko"] .ticket-title,html[lang="ko"] .badge-g,html[lang="ko"] .tk-field label,html[lang="ko"] .tk-btn,html[lang="ko"] .tk-dot,html[lang="ko"] .tk-t,html[lang="ko"] .tk-date,html[lang="ko"] .trust-t,html[lang="ko"] .svc-kicker,html[lang="ko"] .svc-title,html[lang="ko"] .svc-detail,html[lang="ko"] .svc-arrow,html[lang="ko"] .svc-label,html[lang="ko"] .svc-hero h3,html[lang="ko"] .svc-block h4,html[lang="ko"] .svc-day,html[lang="ko"] .ft-c h4,html[lang="ko"] .ft-mail,html[lang="ko"] .ft-fam label,html[lang="ko"] .ft-brandline,html[lang="ko"] .ft-app,html[lang="ko"] .ft-zone,html[lang="ko"] .faq-item summary,html[lang="ko"] .faq-item summary::after,html[lang="ko"] .cartbar-t,html[lang="ko"] .checkout-btn,html[lang="ko"] .sheet-head strong,html[lang="ko"] .drawer-head strong,html[lang="ko"] .cart-group-h,html[lang="ko"] .qty button,html[lang="ko"] .qty span,html[lang="ko"] .sum-line b,html[lang="ko"] .sh-preview .nm,html[lang="ko"] .sh-preview .pr .p-off,html[lang="ko"] .sh-preview .pr .p-now,html[lang="ko"] .sh-tile,html[lang="ko"] .sh-url .lbl,html[lang="ko"] .pdp-back,html[lang="ko"] .pd-brand,html[lang="ko"] .pd-name,html[lang="ko"] .pd-price .p-off,html[lang="ko"] .pd-price .p-now,html[lang="ko"] .pd-rev-head,html[lang="ko"] .pd-rev-head b,html[lang="ko"] .pd-rev-head em,html[lang="ko"] .pd-rc-top,html[lang="ko"] .pd-rev-btn,html[lang="ko"] .rev-sub,html[lang="ko"] .pd-act,html[lang="ko"] .pd-detail-btn,html[lang="ko"] .pd-zoom-btn,html[lang="ko"] .pd-lb-ctrl .pd-lb-reset,html[lang="ko"] .pd-lb-val,html[lang="ko"] .pdp-lbl .req,html[lang="ko"] .pdp-qty .qty span,html[lang="ko"] .pdp-total b,html[lang="ko"] .pdp-shipsum .row b,html[lang="ko"] .pdp-buybig,html[lang="ko"] .pdp-buy2 button,html[lang="ko"] .gift-box .gh,html[lang="ko"] .pdp-side-h,html[lang="ko"] .pdp-tab,html[lang="ko"] .pdp-sec-h,html[lang="ko"] .pd-detail-kicker,html[lang="ko"] .pd-detail-badges span,html[lang="ko"] .pd-detail-tbl th,html[lang="ko"] .pd-detail-block b,html[lang="ko"] .pdp-shiprow> b,html[lang="ko"] .pdp-shiprow strong,html[lang="ko"] .pdp-mbar button,html[lang="ko"] .btn-primary,html[lang="ko"] .btn-secondary,html[lang="ko"] .pay-opt .pt,html[lang="ko"] .order-no,html[lang="ko"] .brand-hero .kicker2,html[lang="ko"] .brand-hero h3,html[lang="ko"] .benefit-no,html[lang="ko"] .benefit-t,html[lang="ko"] .mail-line,html[lang="ko"] .step-block h3,html[lang="ko"] .pdp-sub-h,html[lang="ko"] .qna-box h4,html[lang="ko"] .qna-btn,html[lang="ko"] .qna-item .q,html[lang="ko"] .pd-seller-top b,html[lang="ko"] .pd-seller-row b{font-weight:600}
+html[lang="ko"] .hd-btn .cnt,html[lang="ko"] .alert-opt b,html[lang="ko"] .alert-fld label,html[lang="ko"] .alert-done b,html[lang="ko"] .kicker,html[lang="ko"] .slide h1,html[lang="ko"] .slide h2,html[lang="ko"] .hero-cta,html[lang="ko"] .v em,html[lang="ko"] .hn-btn,html[lang="ko"] .hn-count,html[lang="ko"] .sec-t,html[lang="ko"] .countdown,html[lang="ko"] .rank,html[lang="ko"] .shiptag,html[lang="ko"] .quick-add,html[lang="ko"] .card-brand,html[lang="ko"] .price-stack .p-off,html[lang="ko"] .price-stack .p-now,html[lang="ko"] .add-mini,html[lang="ko"] .gb-name,html[lang="ko"] .gb-price .p-off,html[lang="ko"] .gb-pre,html[lang="ko"] .gb-tag,html[lang="ko"] .gb-join,html[lang="ko"] .panel-h,html[lang="ko"] .form label.fl,html[lang="ko"] .req-submit,html[lang="ko"] .mr-name,html[lang="ko"] .mr-st,html[lang="ko"] .mr-btn,html[lang="ko"] .ticket-title,html[lang="ko"] .badge-g,html[lang="ko"] .tk-field label,html[lang="ko"] .tk-btn,html[lang="ko"] .tk-dot,html[lang="ko"] .tk-t,html[lang="ko"] .tk-date,html[lang="ko"] .trust-t,html[lang="ko"] .svc-kicker,html[lang="ko"] .svc-title,html[lang="ko"] .svc-detail,html[lang="ko"] .svc-arrow,html[lang="ko"] .svc-label,html[lang="ko"] .svc-hero h3,html[lang="ko"] .svc-block h4,html[lang="ko"] .svc-day,html[lang="ko"] .ft-c h4,html[lang="ko"] .ft-mail,html[lang="ko"] .ft-fam label,html[lang="ko"] .ft-brandline,html[lang="ko"] .ft-app,html[lang="ko"] .ft-zone,html[lang="ko"] .faq-item summary,html[lang="ko"] .faq-item summary::after,html[lang="ko"] .cartbar-t,html[lang="ko"] .checkout-btn,html[lang="ko"] .sheet-head strong,html[lang="ko"] .drawer-head strong,html[lang="ko"] .cart-group-h,html[lang="ko"] .qty button,html[lang="ko"] .qty span,html[lang="ko"] .sum-line b,html[lang="ko"] .sh-preview .nm,html[lang="ko"] .sh-preview .pr .p-off,html[lang="ko"] .sh-preview .pr .p-now,html[lang="ko"] .sh-tile,html[lang="ko"] .sh-url .lbl,html[lang="ko"] .pdp-back,html[lang="ko"] .pd-brand,html[lang="ko"] .pd-name,html[lang="ko"] .pd-price .p-off,html[lang="ko"] .pd-price .p-now,html[lang="ko"] .pd-rev-head,html[lang="ko"] .pd-rev-head b,html[lang="ko"] .pd-rev-head em,html[lang="ko"] .pd-rc-top,html[lang="ko"] .pd-rev-btn,html[lang="ko"] .rev-sub,html[lang="ko"] .pd-act,html[lang="ko"] .pd-detail-btn,html[lang="ko"] .pd-zoom-btn,html[lang="ko"] .pd-lb-ctrl .pd-lb-reset,html[lang="ko"] .pd-lb-val,html[lang="ko"] .pdp-lbl .req,html[lang="ko"] .pdp-qty .qty span,html[lang="ko"] .pdp-total b,html[lang="ko"] .pdp-shipsum .row b,html[lang="ko"] .pdp-buybig,html[lang="ko"] .pdp-buy2 button,html[lang="ko"] .gift-box .gh,html[lang="ko"] .pdp-side-h,html[lang="ko"] .pdp-tab,html[lang="ko"] .pdp-sec-h,html[lang="ko"] .pd-detail-kicker,html[lang="ko"] .pd-detail-badges span,html[lang="ko"] .pd-detail-tbl th,html[lang="ko"] .pd-detail-block b,html[lang="ko"] .pdp-shiprow> b,html[lang="ko"] .pdp-shiprow strong,html[lang="ko"] .pdp-mbar button,html[lang="ko"] .btn-primary,html[lang="ko"] .btn-secondary,html[lang="ko"] .pay-opt .pt,html[lang="ko"] .order-no,html[lang="ko"] .brand-hero .kicker2,html[lang="ko"] .brand-hero h3,html[lang="ko"] .benefit-no,html[lang="ko"] .benefit-t,html[lang="ko"] .mail-line,html[lang="ko"] .step-block h3,html[lang="ko"] .pdp-sub-h,html[lang="ko"] .qna-box h4,html[lang="ko"] .qna-btn,html[lang="ko"] .qna-item .q,html[lang="ko"] .pd-seller-top b,html[lang="ko"] .pd-seller-row b{font-weight:600}
 html[lang="ko"] .aka,html[lang="ko"] .aka b,html[lang="ko"] .aka i{font-weight:800 !important}
 html[lang="ko"] .hero-chips span,html[lang="ko"] .sort select,html[lang="ko"] .card-name,html[lang="ko"] .gb-meta,html[lang="ko"] .req-stat,html[lang="ko"] .svc-chips span,html[lang="ko"] .svc-step-t,html[lang="ko"] .ft-brandline small,html[lang="ko"] .ft-sns,html[lang="ko"] .ft-legal-links button,html[lang="ko"] .ft-biz b,html[lang="ko"] .ci-name,html[lang="ko"] .ci-del,html[lang="ko"] .pd-rc-star,html[lang="ko"] .rev-item-top,html[lang="ko"] .rev-item-top b,html[lang="ko"] .rev-del,html[lang="ko"] .pd-zoom-btn .tip,html[lang="ko"] .pd-zoomp-tag,html[lang="ko"] .pd-lb-title,html[lang="ko"] .pd-lb-hint,html[lang="ko"] .pd-lb-ctrl button,html[lang="ko"] .pdp-select select,html[lang="ko"] .btn-plain,html[lang="ko"] .err,html[lang="ko"] .order-no small,html[lang="ko"] .brand-hero .pending,html[lang="ko"] .toast,html[lang="ko"] .pd-sec-head em,html[lang="ko"] .pdp-tab em,html[lang="ko"] .qna-hint a,html[lang="ko"] .qna-item .q span,html[lang="ko"] .pd-reco-n{font-weight:500}
 html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-point,html[lang="ko"] .svc-sum,html[lang="ko"] .cartbar-c,html[lang="ko"] .free-hint,html[lang="ko"] .pdp-crumb,html[lang="ko"] .pd-rev-i,html[lang="ko"] .pd-rc-meta,html[lang="ko"] .rev-item-top span,html[lang="ko"] .pdp-lbl,html[lang="ko"] .pdp-static,html[lang="ko"] .pdp-qty .lbl,html[lang="ko"] .pdp-total span,html[lang="ko"] .pd-detail-sub,html[lang="ko"] .sheet-inapp,html[lang="ko"] .pd-sec-write{font-weight:400}
@@ -1656,7 +1656,7 @@ html.xmas-season .aka i{
         <div class="slide s1">
           <div class="slide-copy">
             <span class="kicker" data-i18n="h1.kicker">⚡ 방콕 창고 바로배송</span>
-            <h1 data-i18n="h1.title">방콕에서 1~2일, 한국 인기 상품 그대로</h1>
+            <h2 data-i18n="h1.title">방콕에서 1~2일, 한국 인기 상품 그대로</h2>
             <p data-i18n="h1.sub">이미 방콕 창고에 있는 상품은 주문 다음 날 출고되어 태국 어디든 1~2일 안에 도착합니다.</p>
             <button class="hero-cta" type="button" onclick="navGo('bkk')" data-i18n="h1.cta">방콕 바로배송 보기</button>
             <div class="hero-chips">
@@ -1675,7 +1675,7 @@ html.xmas-season .aka i{
         <div class="slide s2">
           <div class="slide-copy">
             <span class="kicker" data-i18n="h2.kicker">✈️ 한국 창고 합포장</span>
-            <h1 data-i18n="h2.title">주문을 모아 보내면 배송비가 내려가요</h1>
+            <h2 data-i18n="h2.title">주문을 모아 보내면 배송비가 내려가요</h2>
             <p data-i18n="h2.sub">한국 창고에서 주문을 모아 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.</p>
             <button class="hero-cta" type="button" onclick="navGo('kr')" data-i18n="h2.cta">한국 합포장 보기</button>
             <div class="hero-chips">
@@ -1694,7 +1694,7 @@ html.xmas-season .aka i{
         <div class="slide s3">
           <div class="slide-copy">
             <span class="kicker" data-i18n="h3.kicker">💎 공동구매 · Prepaid</span>
-            <h1 data-i18n="h3.title">같이 사면 더 싸게, 선결제하면 한 번 더</h1>
+            <h2 data-i18n="h3.title">같이 사면 더 싸게, 선결제하면 한 번 더</h2>
             <p data-i18n="h3.sub">같은 상품을 원하는 사람이 모이면 공동구매로 들여오고, 선결제하시면 일반가보다 저렴하게 우선 확보해 드립니다.</p>
             <button class="hero-cta" type="button" onclick="navGo('groupbuy')" data-i18n="h3.cta">공동구매 보기</button>
             <div class="hero-chips">
@@ -1911,15 +1911,14 @@ html.xmas-season .aka i{
         <div class="ft-c">
           <h4 data-i18n="f.company">회사소개</h4>
           <ul class="ft-links">
-            <li><a href="../" data-i18n="f.about">Regent International 소개</a></li>
-            <li><a href="https://www.regentinter.com" target="_blank" rel="noopener">regentinter.com</a></li>
+            <li><a href="https://regentinter.com/" data-i18n="f.about">Regent International 소개</a></li>
             <li><a href="https://www.goeunshop.com" target="_blank" rel="noopener"><span data-i18n="f.famGoeunName">Goeunshop 고은이네</span><small class="ft-role" data-i18n="f.famGoeunRole">방콕 한국식 창고형 아웃렛</small></a></li>
           </ul>
           <div class="ft-fam">
             <label for="famSel" data-i18n="f.fam">패밀리사이트</label>
             <select id="famSel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
               <option value="" data-i18n="f.fam">패밀리사이트</option>
-              <option value="https://www.regentinter.com">Regent International</option>
+              <option value="https://regentinter.com/">Regent International</option>
               <option value="https://www.goeunshop.com" data-i18n="f.famGoeunOpt">Goeunshop 고은이네 · 방콕 한국식 창고형 아웃렛</option>
             </select>
           </div>
@@ -2183,7 +2182,7 @@ var PAGE_TITLES = {
 };
 var META_DESC = {
   ko: 'iamregent 아이엠리젠트 — 태국 K-라이프스타일 쇼핑몰. K-Beauty · K-Fashion · K-POP · K-Food를 방콕 창고에서 1~2일 바로배송, 한국 합포장 국제배송, Prepaid 공동구매, 이거 사주세요 요청 구매로 만나보세요. ฿499 이상 무료배송.',
-  en: 'K-Beauty · K-Fashion · K-POP · K-Food. Bangkok stock in 1–2 days, Korea consolidated shipping, Prepaid group buys and Buy for Me requests. Free delivery over ฿499.',
+  en: 'K-Beauty · K-Fashion · K-POP · K-Food. Bangkok Express in 1–2 days, Korea consolidated shipping, Prepaid group buys and Buy for Me requests. Free delivery over ฿499.',
   th: 'K-Beauty · K-Fashion · K-POP · K-Food ส่งไวจากสต็อกกรุงเทพฯ ใน 1–2 วัน รวมส่งจากเกาหลี ซื้อร่วมกันแบบพรีเพด และฝากซื้อจากเกาหลี ฟรีค่าส่งเมื่อครบ ฿499'
 };
 var OG_LOCALES = { ko: 'ko_KR', en: 'en_US', th: 'th_TH' };
@@ -2330,7 +2329,7 @@ var STR = {
     'cart.items': '장바구니 {n}개', 'cart.item1': '장바구니 1개',
     'cart.sub': '상품 합계', 'cart.ship': '배송비', 'cart.free': '무료', 'cart.total': '결제 예정 금액',
     'cart.checkout': '주문하기', 'cart.remove': '삭제', 'cart.keep': '쇼핑 계속하기',
-    'cart.freeHint': '฿{amt} 더 담으면 무료배송입니다', 'cart.freeDone': '무료배송이 적용되었습니다',
+    'cart.freeHint': '฿{amt} 더 담으면 무료배송입니다', 'cart.freeDone': '무료배송 적용 완료! 🎉',
     'cart.gbBkk': '⚡ 방콕 바로배송 (1~2일)', 'cart.gbKr': '✈️ 한국 합포장 (5~7일)',
     'cart.mixed': '* 배송 구분이 다른 상품은 각각 출고됩니다. 합포장 상품은 주문을 모은 뒤 함께 발송됩니다.',
 
@@ -2486,32 +2485,32 @@ var STR = {
     'util.order': 'Track order', 'util.brand': 'Brand inquiry', 'util.home': 'regentinter.com',
     'search.ph': 'Search K-beauty, fashion & more', 'cart.label': 'Cart',
     'nav.cat': 'Categories', 'nav.rank': 'Rankings', 'nav.deal': 'Deals',
-    'nav.bkk': 'Bangkok express', 'nav.kr': 'Korea bundle', 'nav.group': 'Group Buy', 'nav.groupPill': 'Prepay',
+    'nav.bkk': 'Bangkok Express', 'nav.kr': 'Korea Bundle', 'nav.group': 'Group Buy', 'nav.groupPill': 'Prepaid',
     'nav.req': 'Buy for Me', 'nav.reqPill': 'Ask', 'nav.new': 'New & dropping soon',
 
-    'h1.kicker': '⚡ Ready to ship from Bangkok',
+    'h1.kicker': '⚡ Bangkok Express',
     'h1.title': 'Korea\'s hottest picks, at your door in 1–2 days',
     'h1.sub': 'Already in our Bangkok stock — order today, it leaves the next day and lands anywhere in Thailand within 1–2 days.',
     'h1.cta': 'Shop ready-to-ship',
     'h1.c1': 'At your door in 1–2 days', 'h1.c2': 'Free shipping over ฿499', 'h1.c3': 'PromptPay • Cash on delivery',
     'h1.b1': 'Bag charm', 'h1.b2': 'Room diffuser', 'h1.b3': 'Nail & hair set',
-    'h2.kicker': '✈️ Korea bundle',
+    'h2.kicker': '✈️ Korea Bundle',
     'h2.title': 'Order together, ship together — and save',
-    'h2.sub': 'We pool your orders at our Korea warehouse and send them in one box, so the shipping is split across everything you buy. Bestsellers are stocked in bulk in Bangkok for instant dispatch.',
-    'h2.cta': 'Shop Korea bundle',
+    'h2.sub': 'We pool your orders at our Korea warehouse and send them in one consolidated shipment, so the shipping is split across everything you buy. Bestsellers are stocked in bulk in Bangkok for instant dispatch.',
+    'h2.cta': 'Shop Korea Bundle',
     'h2.c1': 'Arrives in 5–7 days', 'h2.c2': 'Checked in Korea', 'h2.c3': '1–2 days in Thailand',
     'h2.b1': 'Knit cardigan', 'h2.b2': 'Photocard binder', 'h2.b3': 'Sheet masks',
     'h0.kicker': '✨ NEW DROP · Disney Fluffy Marie 2nd',
     'h0.title': 'A tiny sleep mask for your bag — the Fluffy Marie keyring',
-    'h0.sub': 'The second Disney Fluffy Marie drop has landed. From the sleep-mask Marie keyring to the foldable market bag and Hello Kitty pouch, we pool orders at our Korea warehouse and send them in one bundle box.',
+    'h0.sub': 'The second Disney Fluffy Marie drop has landed. From the sleep-mask Marie keyring to the foldable market bag and Hello Kitty pouch, we pool orders at our Korea warehouse and send them in one consolidated shipment.',
     'h0.cta': 'See Fluffy Marie',
-    'h0.c1': 'Limited new drop', 'h0.c2': 'From ฿79', 'h0.c3': 'Korea bundle shipping',
+    'h0.c1': 'Limited new drop', 'h0.c2': 'From ฿79', 'h0.c3': 'Korea Bundle shipping',
     'h0.b1': 'Sleep-mask keyring', 'h0.b2': 'Foldable bag', 'h0.b3': 'Hello Kitty pouch',
     'h3.kicker': '💎 Group Buy · Prepaid',
     'h3.title': 'Buy together, pay less — prepay and save even more',
-    'h3.sub': 'When a few of you want the same item, we bring it in together. Prepay and you lock it in for less than the regular price.',
+    'h3.sub': 'When several shoppers want the same item, we import it together. Prepay and you lock it in for less than the regular price.',
     'h3.cta': 'See group buys',
-    'h3.c1': 'Extra discount with Prepay', 'h3.c2': 'Ships once the target is met', 'h3.c3': 'Buy for Me requests welcome',
+    'h3.c1': 'Extra discount with Prepaid', 'h3.c2': 'Ships once the target is met', 'h3.c3': 'Buy for Me requests welcome',
     'h3.b1': 'Lip tint', 'h3.b2': 'Sauce powder', 'h3.b3': 'Keyring',
 
     'deal.title': 'Today\'s deals', 'deal.left': 'ends in',
@@ -2519,10 +2518,10 @@ var STR = {
     'sec.more': 'View all',
     'rank.title': 'Trending now', 'rank.sub': 'What shoppers are viewing most on iamregent',
     'rank.titleBkk': '⚡ Ready to ship from Bangkok', 'rank.subBkk': 'Already in our Bangkok warehouse — leaves the next day',
-    'rank.titleKr': '✈️ Korea bundle picks', 'rank.subKr': 'Pooled at our Korea warehouse and sent in one box',
+    'rank.titleKr': '✈️ Korea Bundle picks', 'rank.subKr': 'Pooled at our Korea warehouse and sent in a single consolidated package',
     'rank.titleNew': '🆕 New & dropping soon', 'rank.subNew': 'New picks go on sale in order as import registration wraps up. Tap Notify me and we\'ll ping you first when they drop.',
     'sort.pop': 'Popular', 'sort.low': 'Price: low to high', 'sort.high': 'Price: high to low', 'sort.new': 'Newest',
-    'chip.all': 'All', 'chip.bkk': '⚡ Bangkok stock', 'chip.kr': '✈️ Korea bundle',
+    'chip.all': 'All', 'chip.bkk': '⚡ Bangkok Express', 'chip.kr': '✈️ Korea Bundle',
     'chip.gb': '💎 Group Buy', 'chip.soon': '🆕 Dropping soon',
     'grid.all': 'All items', 'grid.search': 'Results for “{q}”', 'grid.searchSub': 'Items that match your search', 'grid.count': '{n} items', 'grid.countOne': '1 item', 'grid.cat': '{c} items',
     'grid.emptyT': 'Nothing matched that', 'grid.emptyD': 'Try another keyword or filter.',
@@ -2540,20 +2539,20 @@ var STR = {
     'ship.thkr': 'In stock at our Thailand warehouse, shipped straight to Korea — timing and shipping are confirmed after you order',
     'ship.krkr': 'In stock in Korea · 1–2 days within Korea · free over ฿499',
     'ship.bkk': 'Ready stock in Bangkok · leaves the next day · 1–2 days across Thailand (Flash / J&T) · free over ฿499',
-    'ship.kr': 'Pooled at our Korea warehouse and sent in one box — about 5–7 days + 1–2 days in Thailand · free over ฿499',
+    'ship.kr': 'Pooled at our Korea warehouse and sent in a single consolidated package — about 5–7 days + 1–2 days in Thailand · free over ฿499',
 
-    'gb.title': 'Group Buy · Prepay price',
+    'gb.title': 'Group Buy · Prepaid price',
     'gb.sub': 'When enough people want the same item, we bring it in together — and you pay less than the regular price.',
     'gb.reqLink': 'Can\'t find what you want?',
-    'gb.foot': '* Each round closes at 23:59 (Bangkok time) on the last day of the month. If the target isn\'t reached, 100% of the full amount is automatically refunded within 3 business days — no refund fees (on us). Prepay orders are confirmed once your transfer is verified.',
+    'gb.foot': '* Each round closes at 23:59 (Bangkok time) on the last day of the month. If the target isn\'t reached, 100% of the full amount is automatically refunded within 3 business days — no refund fees — transfer and payment fees are covered by us. Prepay orders are confirmed once your transfer is verified.',
     'gb.goal': 'Target {n}', 'gb.taken': '{n} joined', 'gb.start': 'Open now',
-    'gb.prepaid': 'Prepay', 'gb.regular': 'Regular', 'gb.join': 'Join this group buy',
-    'gb.note': 'Prepay and pay less than the regular price. If the target isn\'t reached by the closing date (month-end, 23:59 Bangkok time), the full amount is automatically refunded within 3 business days — no refund fees (on us).',
+    'gb.prepaid': 'Prepaid', 'gb.regular': 'Regular', 'gb.join': 'Join this group buy',
+    'gb.note': 'Prepay and pay less than the regular price. If the target isn\'t reached by the closing date (month-end, 23:59 Bangkok time), the full amount is automatically refunded within 3 business days — no refund fees — transfer and payment fees are covered by us.',
 
     'rq.title': 'Buy for Me',
     'rq.sub': 'Want something from Korea? Just tell us. Order at the regular price, or prepay to join a group buy and get it for less.',
     'rq.formTitle': 'Item request',
-    'rq.formSub': 'Just a product name and your contact — that\'s all we need. A photo or link makes it spot-on.',
+    'rq.formSub': 'Just a product name and your contact — that\'s all we need. A photo or link makes for an accurate search.',
     'rq.nameLbl': 'Product name *', 'rq.namePh': 'e.g. Torriden Serum 50ml',
     'rq.brandLbl': 'Brand', 'rq.brandPh': 'e.g. Torriden',
     'rq.linkLbl': 'Link or note', 'rq.linkPh': 'Product link, colour, size or notes (optional)',
@@ -2602,22 +2601,22 @@ var STR = {
     'tk.title': '🚚 Delivery date preview',
     'tk.sub': 'Pick your order date and shipping method to see the dates from Korea dispatch to Bangkok arrival, payment and delivery in Thailand.',
     'tk.badge': 'Weekly shipping table', 'tk.dateLbl': 'Order date', 'tk.modeLbl': 'Shipping method',
-    'tk.modeBkk': 'Bangkok stock, ships now (1–2 days)', 'tk.modeConsol': 'Korea bundle (about 5 days)', 'tk.modeAir': 'Air express (about 3 days)',
+    'tk.modeBkk': 'Bangkok Express, ships now (1–2 days)', 'tk.modeConsol': 'Korea Bundle (about 5 days)', 'tk.modeAir': 'Air express (about 3 days)',
     'tk.btn': 'Check', 'tk.err': 'Please pick your order date.',
-    'tk.note': '* Times may vary. Bundle boxes go out once a week; delivery in Thailand is Flash / J&T within 1–2 days.',
+    'tk.note': '* Times may vary. Consolidated shipments go out once a week; delivery in Thailand is Flash / J&T within 1–2 days.',
 
     'trust.1t': 'A local company in Bangkok', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': 'Genuine Korean products', 'trust.2d': 'Hand-picked and packed straight from our Korea warehouse.',
     'trust.3t': 'Pay your way', 'trust.3d': 'Pay on arrival with PromptPay or cash on delivery — or prepay to lock in a better price.',
-    'trust.4t': 'Korea bundle · Bangkok stock', 'trust.4d': 'Orders from Korea are pooled into one box to cut shipping, and bestsellers go out from Bangkok in 1–2 days. Free shipping over ฿499.',
+    'trust.4t': 'Korea Bundle · Bangkok Express', 'trust.4d': 'Orders from Korea are pooled into one consolidated shipment to cut shipping costs, and bestsellers go out from Bangkok in 1–2 days. Free shipping over ฿499.',
 
     'cart.title': '🛒 Cart', 'cart.empty': 'Your cart is empty', 'cart.emptyT': 'Add something you like to get started.',
     'cart.items': 'Cart · {n} items', 'cart.item1': 'Cart · 1 item',
     'cart.sub': 'Subtotal', 'cart.ship': 'Shipping', 'cart.free': 'Free', 'cart.total': 'Total',
     'cart.checkout': 'Checkout', 'cart.remove': 'Remove', 'cart.keep': 'Keep shopping',
     'cart.freeHint': 'Add ฿{amt} more to unlock free shipping', 'cart.freeDone': 'Free shipping unlocked!',
-    'cart.gbBkk': '⚡ Bangkok stock (1–2 days)', 'cart.gbKr': '✈️ Korea bundle (5–7 days)',
-    'cart.mixed': '* Items in different shipping groups ship separately. Bundle items go out together once your order is pooled.',
+    'cart.gbBkk': '⚡ Bangkok Express (1–2 days)', 'cart.gbKr': '✈️ Korea Bundle (5–7 days)',
+    'cart.mixed': '* Items in different shipping groups ship separately. Korea Bundle items go out together in one consolidated shipment once pooled.',
 
     'co.title': 'Order details', 'co.yourOrder': 'Your items',
     'co.name': 'Recipient name *', 'co.namePh': 'e.g. Somchai P.',
@@ -2702,7 +2701,7 @@ var STR = {
     'alert.lead': 'Be first to know about new drops, deals and group buys.',
     'alert.newT': 'New & restocked', 'alert.newD': 'New arrivals and restock news',
     'alert.dealT': 'Today\'s deals', 'alert.dealD': 'One hot deal a day, refreshed at midnight',
-    'alert.gbT': 'Group buy closing', 'alert.gbD': 'A nudge before a group buy closes',
+    'alert.gbT': 'Group Buy closing', 'alert.gbD': 'A nudge before a group buy closes',
     'alert.label': 'Email or LINE ID', 'alert.ph': 'you@example.com or LINE ID',
     'alert.submit': 'Sign me up', 'alert.need': 'Please add an email or LINE ID',
     'alert.doneT': 'You\'re on the list!',
@@ -2711,7 +2710,7 @@ var STR = {
     'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · Managing Director Gornrawan Khemkaw',
     'sel.reg': 'Registration No.', 'sel.addr': 'Head office',
     'sel.email': 'Email', 'sel.web': 'Website', 'sel.retT': 'Exchanges & returns',
-    'sel.retD': 'Cancel anytime before dispatch. Prepaid group buys are fully refunded automatically within 3 business days if the target isn\'t met or you cancel — no refund fees (on us). If an item arrives damaged or you receive the wrong one, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram and we\'ll resend it or refund you in full (for COD, please check in front of the courier).',
+    'sel.retD': 'Cancel anytime before dispatch. Prepaid group buys are fully refunded automatically within 3 business days if the target isn\'t met or you cancel — no refund fees — transfer and payment fees are covered by us. If an item arrives damaged or you receive the wrong one, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram and we\'ll resend it or refund you in full (for COD, please check in front of the courier).',
     'pdsec.notice': 'Genuine product info checked and translated by iamregent (Regent International). If an item is ever not genuine, we refund you in full. Need more? Ask us in the Q&A.',
     'share.msg': '{name} · {price}\niamregent — Korean picks for Thailand, shipped from Bangkok',
     'share.line': 'Send on LINE', 'share.copy': 'Copy link', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
@@ -2750,10 +2749,10 @@ var STR = {
     'install.desktopTitle': 'Desktop · Chrome / Edge', 'install.desktop1': '① Click the install icon in the address bar.',
     'install.desktop2': '② Choose “Install” and it opens in its own window.', 'install.gotit': 'Got it',
     'gb.closeLabel': 'Closes', 'gb.closeAt': '23:59 (Bangkok time)',
-    'gb.refundShort': 'If the target isn\'t met: 100% auto-refund within 3 business days · no refund fee (on us)',
+    'gb.refundShort': 'If the target isn\'t met: 100% auto-refund within 3 business days · no refund fees — transfer and payment fees are covered by us',
     'gb.rule1t': 'Closing date', 'gb.rule1d': 'This round closes on {date} at 23:59 (Bangkok time).',
     'gb.rule2t': '100% auto-refund if missed', 'gb.rule2d': 'If the target quantity isn\'t reached, we automatically refund the full amount you paid within 3 business days.',
-    'gb.rule3t': 'Zero refund fees', 'gb.rule3d': 'No refund fee — transfer and payment fees are on us.',
+    'gb.rule3t': 'Zero refund fees', 'gb.rule3d': 'No refund fees — transfer and payment fees are covered by us.',
     'soonT.note': '* Dropping-soon items aren\'t on sale yet — tap Notify me and we\'ll ping you first when they land.',
     'grid.soonEmptyT': 'New picks in this category are dropping soon',
     'grid.soonEmptyD': 'Nothing ready to buy here just yet — meet the ones on the way first.',
@@ -2783,8 +2782,8 @@ var STR = {
     'h2.kicker': '✈️ รวมส่งจากเกาหลี',
     'h2.title': 'สั่งรวมกันเป็นกล่องเดียว ประหยัดค่าส่งสุด ๆ',
     'h2.sub': 'เรารวมออเดอร์ของคุณที่คลังเกาหลีแล้วส่งมาเป็นกล่องเดียว ค่าส่งเลยถูกกว่า ส่วนไอเท็มขายดีเราสต็อกไว้ที่กรุงเทพฯ พร้อมส่งทันที',
-    'h2.cta': 'ดูสินค้ารวมส่ง',
-    'h2.c1': 'รวมส่ง 5–7 วัน', 'h2.c2': 'ตรวจของแท้จากเกาหลี', 'h2.c3': 'ส่งในไทย 1–2 วัน',
+    'h2.cta': 'ดูสินค้ารวมส่งจากเกาหลี',
+    'h2.c1': 'รวมส่งจากเกาหลี 5–7 วัน', 'h2.c2': 'ตรวจของแท้จากเกาหลี', 'h2.c3': 'ส่งในไทย 1–2 วัน',
     'h2.b1': 'เสื้อนิตคาร์ดิแกน', 'h2.b2': 'อัลบั้มโฟโต้การ์ด', 'h2.b3': 'มาส์กหน้า',
     'h0.kicker': '✨ NEW DROP · ดิสนีย์ ฟลัฟฟี่ มารี รอบ 2',
     'h0.title': 'ที่ปิดตาตัวจิ๋วห้อยกระเป๋า — พวงกุญแจฟลัฟฟี่ มารี',
@@ -2805,14 +2804,14 @@ var STR = {
     'rank.title': 'อันดับยอดนิยม', 'rank.sub': 'สินค้าที่คนเปิดดูเยอะที่สุดบน iamregent',
     'rank.titleBkk': '⚡ ของพร้อมส่งจาก กทม.', 'rank.subBkk': 'มีของรออยู่ในคลังกรุงเทพฯ ออกของวันถัดไป',
     'rank.titleKr': '✈️ ไอเท็มรวมส่งจากเกาหลี', 'rank.subKr': 'รวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว',
-    'rank.titleNew': '🆕 ใหม่ • กำลังจะมา', 'rank.subNew': 'ไอเท็มใหม่จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อน',
+    'rank.titleNew': '🆕 สินค้าใหม่ • เร็วๆ นี้', 'rank.subNew': 'ไอเท็มใหม่จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อน',
     'sort.pop': 'ยอดนิยม', 'sort.low': 'ราคาต่ำไปสูง', 'sort.high': 'ราคาสูงไปต่ำ', 'sort.new': 'มาใหม่',
     'chip.all': 'ทั้งหมด', 'chip.bkk': '⚡ สต็อก กทม.', 'chip.kr': '✈️ รวมส่ง',
     'chip.gb': '💎 ซื้อร่วมกัน', 'chip.soon': '🆕 เร็ว ๆ นี้',
     'grid.all': 'ไอเท็มทั้งหมด', 'grid.search': 'ผลการค้นหา “{q}”', 'grid.searchSub': 'ไอเท็มที่ตรงกับคำค้นหา', 'grid.count': '{n} รายการ', 'grid.countOne': '1 รายการ', 'grid.cat': 'สินค้าในหมวด {c}',
     'grid.emptyT': 'ไม่เจอไอเท็มที่ตรงเงื่อนไขเลย', 'grid.emptyD': 'ลองเปลี่ยนคำค้นหรือตัวกรองดูนะ',
     'add': '+ หยิบใส่ตะกร้า', 'add.long': 'หยิบใส่ตะกร้า', 'soon.cta': 'แจ้งเตือนฉัน',
-    'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมส่ง 5–7 วัน',
+    'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมส่งจากเกาหลี 5–7 วัน',
     'card.thkr': '✈️ ส่งตรงจากไทย', 'card.krkr': '🚚 ส่งในเกาหลี 1–2 วัน',
     'route.bkk': '⚡ ไทย→ไทย • ส่งด่วนจากกทม.', 'route.kr': '✈️ เกาหลี→ไทย • รวมส่งจากเกาหลี',
     'route.thkr': '✈️ ไทย→เกาหลี • ส่งตรงจากไทย', 'route.krkr': '🚚 เกาหลี→เกาหลี • ส่งในเกาหลี',
@@ -2835,7 +2834,7 @@ var STR = {
     'gb.prepaid': 'ราคาพรีเพด', 'gb.regular': 'ราคาปกติ', 'gb.join': 'ร่วมซื้อดีลนี้',
     'gb.note': 'จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ หากถึงวันปิดรับ (สิ้นเดือน 23:59 เวลาไทย) แล้วยังไม่ครบเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)',
 
-    'rq.title': 'ฝากซื้อสินค้าเกาหลี',
+    'rq.title': 'ฝากซื้อจากเกาหลี',
     'rq.sub': 'อยากได้อะไรจากเกาหลี บอกมาได้เลย จะสั่งในราคาปกติ หรือจ่ายล่วงหน้า (Prepaid) เพื่อร่วมซื้อแบบรวมออเดอร์ให้ได้ราคาถูกลงก็ได้',
     'rq.formTitle': 'ฝากซื้อไอเท็ม',
     'rq.formSub': 'บอกแค่ชื่อสินค้ากับช่องทางติดต่อก็พอ ถ้ามีรูปหรือลิงก์จะเป๊ะขึ้นเยอะ',
@@ -2893,7 +2892,7 @@ var STR = {
 
     'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand • 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': 'ของแท้จากเกาหลี', 'trust.2d': 'เราคัดและแพ็กจากคลังเกาหลีโดยตรง',
-    'trust.3t': 'จ่ายเงินแบบที่คุณถนัด', 'trust.3d': 'จ่ายเมื่อของมาถึงผ่านพร้อมเพย์หรือเก็บเงินปลายทาง หรือจ่ายล่วงหน้าเพื่อล็อกราคาพิเศษ',
+    'trust.3t': 'เลือกชำระเงินได้ตามสะดวก', 'trust.3d': 'จ่ายเมื่อของมาถึงผ่านพร้อมเพย์หรือเก็บเงินปลายทาง หรือจ่ายล่วงหน้าเพื่อล็อกราคาพิเศษ',
     'trust.4t': 'รวมส่งจากเกาหลี • สต็อก กทม.', 'trust.4d': 'รวมออเดอร์จากเกาหลีเป็นกล่องเดียวช่วยลดค่าส่ง และไอเท็มขายดีส่งจากคลังกรุงเทพฯ ใน 1–2 วัน ฟรีเมื่อครบ ฿499',
 
     'cart.title': '🛒 ตะกร้าสินค้า', 'cart.empty': 'ยังไม่มีสินค้าในตะกร้า', 'cart.emptyT': 'เลือกสินค้าที่ถูกใจแล้วเริ่มช้อปกันเลย',
@@ -2911,7 +2910,7 @@ var STR = {
     'co.zip': 'รหัสไปรษณีย์', 'co.zipPh': 'เช่น 10310',
     'co.memo': 'หมายเหตุ', 'co.memoPh': 'เวลาส่ง จุดส่งของ (ไม่บังคับ)',
     'co.payTitle': 'วิธีจ่ายเงิน',
-    'co.pay1': 'พร้อมเพย์ QR หลังตรวจของ',
+    'co.pay1': 'พร้อมเพย์ QR (หลังตรวจของ)',
     'co.pay1d': 'พอของถึงกรุงเทพฯ เราจะส่งรูปกับยอดเงินให้ตรวจก่อน แล้วค่อยจ่ายผ่านพร้อมเพย์',
     'co.pay2': 'เก็บเงินปลายทาง (Flash / J&T)',
     'co.pay2d': 'จ่ายกับพนักงานส่งของตอนรับสินค้า เหมาะกับที่อยู่ต่างจังหวัด',
@@ -2932,17 +2931,17 @@ var STR = {
     'eml.items': '■ สินค้า', 'eml.sum': 'ยอดสินค้า: ฿{sub}\nค่าส่ง: {ship}\nยอดรวม: ฿{total}',
     'eml.free': 'ฟรี (ครบ ฿499)', 'eml.customer': '■ ข้อมูลผู้สั่ง', 'eml.pay': '■ วิธีจ่ายเงิน',
     'eml.foot': 'หมายเหตุ: ยังไม่ชำระเงิน เราจะตรวจสต็อกเกาหลี/กรุงเทพฯ และรอบจัดส่งก่อนติดต่อกลับ',
-    'pay.name1': 'พร้อมเพย์ QR (หลังตรวจสินค้า)', 'pay.name2': 'เก็บเงินปลายทาง (Flash / J&T)',
+    'pay.name1': 'พร้อมเพย์ QR (หลังตรวจของ)', 'pay.name2': 'เก็บเงินปลายทาง (Flash / J&T)',
 
     'detail.qty': 'จำนวน', 'detail.add': 'หยิบใส่ตะกร้า', 'detail.buy': 'ซื้อเลย', 'detail.request': 'หรือฝากซื้อแทน',
     'detail.shipT': 'การจัดส่ง', 'detail.payT': 'การจ่ายเงิน',
-    'detail.pay': 'พร้อมเพย์ QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจของ ถ้าจ่ายล่วงหน้า (Prepaid) ได้ราคาถูกกว่า',
+    'detail.pay': 'พร้อมเพย์ QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจของ จ่ายล่วงหน้า (Prepaid) รับส่วนลดพิเศษ',
     'detail.soon': 'จะเริ่มขายหลังขึ้นทะเบียนนำเข้าไทยเรียบร้อย ฝากคำขอไว้ตอนนี้ เดี๋ยวเราทักหาคุณก่อนเลยตอนของถึง',
     'pdp.back': 'กลับไปช้อปต่อ', 'pdp.tab1': 'รายละเอียด', 'pdp.tab2': 'ข้อมูลสินค้า', 'pdp.tab3': 'จัดส่ง & จ่ายเงิน',
     'pdp.optTitle': 'ตัวเลือก', 'pdp.optReq': 'จำเป็น', 'pdp.optPick': 'เลือกตัวเลือก', 'pdp.optNone': 'สินค้าเดียว • ไม่มีตัวเลือก',
     'pdp.optNeed': 'เลือกตัวเลือกก่อนน้า', 'pdp.buy': 'ซื้อเลย', 'pdp.cart': 'หยิบใส่ตะกร้า', 'pdp.wish': 'ถูกใจ',
     'pdp.total': 'ยอดรวม', 'pdp.infoT': 'ข้อมูลสินค้า', 'pdp.detailT': 'รายละเอียดสินค้า', 'pdp.shipT': 'จัดส่ง & จ่ายเงิน',
-    'pdp.buyT': 'การซื้อ', 'pdp.payShort': 'พร้อมเพย์หรือเก็บเงินปลายทาง (จ่ายหลังตรวจสินค้า)',
+    'pdp.buyT': 'การซื้อ', 'pdp.payShort': 'พร้อมเพย์หรือเก็บเงินปลายทาง (จ่ายหลังตรวจของ)',
 
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
     'toast.copied': 'คัดลอกแล้ว วางในอีเมลหรือแชทได้เลย',
@@ -3038,7 +3037,7 @@ var STR = {
     'gb.refundShort': 'ถ้าไม่ครบเป้าหมาย: คืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ · ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)',
     'gb.rule1t': 'วันปิดรับ', 'gb.rule1d': 'รอบนี้ปิดรับวันที่ {date} เวลา 23:59 (เวลาไทย)',
     'gb.rule2t': 'ไม่ถึงเป้า คืนเงิน 100% อัตโนมัติ', 'gb.rule2d': 'หากไม่ครบจำนวนเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ',
-    'gb.rule3t': 'ไม่มีค่าธรรมเนียมคืนเงิน', 'gb.rule3d': 'ไม่มีหักค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง',
+    'gb.rule3t': 'ไม่มีค่าธรรมเนียมคืนเงิน', 'gb.rule3d': 'ไม่มีค่าธรรมเนียมการคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้',
     'soonT.note': '* สินค้าเร็ว ๆ นี้ยังไม่เปิดขาย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อนเมื่อของถึง',
     'grid.soonEmptyT': 'ไอเท็มใหม่ในหมวดนี้กำลังจะมา',
     'grid.soonEmptyD': 'ตอนนี้ยังไม่มีสินค้าที่พร้อมขายในหมวดนี้ ลองดูของที่กำลังจะมาก่อนได้เลย',
@@ -3086,7 +3085,7 @@ var PRODUCTS = [
     name: { ko: 'Disney Fluffy Marie 수면 안대 키링', en: 'Disney Fluffy Marie Sleep-Mask Keyring', th: 'พวงกุญแจดิสนีย์ ฟลัฟฟี่ มารี ทรงที่ปิดตา' },
     sub: { ko: '수면 안대로 변신한 미니 마리 키링', en: 'A tiny Marie sleep mask for your bag', th: 'ที่ปิดตาตัวจิ๋วรูปมารี ห้อยกระเป๋าได้' },
     desc: { ko: '디즈니 플러피 마리 2차 신상에서 가장 눈에 띄는 미니 수면 안대 모양 키링입니다. 가방이나 파우치에 달아 두면 어디서든 마리가 톡 튀어나옵니다. 한국 창고에서 주문을 모아 합포장으로 보냅니다.',
-      en: 'The standout piece of the second Disney Fluffy Marie drop — a mini sleep-mask-shaped Marie charm for your bag or pouch. Pooled at our Korea warehouse and sent in one bundle box.',
+      en: 'The standout piece of the second Disney Fluffy Marie drop — a mini sleep-mask-shaped Marie charm for your bag or pouch. Pooled at our Korea warehouse and sent in a single consolidated package.',
       th: 'ไอเท็มเด่นจากคอลเลกชันดิสนีย์ ฟลัฟฟี่ มารี รอบที่ 2 — พวงกุญแจมารีรูปที่ปิดตาตัวจิ๋ว ห้อยกระเป๋าหรือกระเป๋าดินสอแล้วมารีโผล่ออกมาเลย เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว' },
     points: { ko: ['디즈니 플러피 마리 2차 신상', '작은 수면 안대 모양 키링 — 가방·파우치 포인트', '정품 라이선스 캐릭터 굿즈'],
       en: ['Second Disney Fluffy Marie drop', 'Sleep-mask-shaped charm for bags and pouches', 'Official licensed character goods'],
@@ -3098,7 +3097,7 @@ var PRODUCTS = [
         en: ['Sleep-mask-shaped plush charm', 'Clips onto bags and pouches', 'Official licensed goods', 'Ages 14+'],
         th: ['พวงกุญแจผ้านุ่มทรงที่ปิดตา', 'ห้อยกระเป๋าหรือกระเป๋าดินสอได้', 'สินค้าลิขสิทธิ์แท้', 'สำหรับอายุ 14 ปีขึ้นไป'] },
       specs: { ko: [['구성', '키링 1개'], ['재질', '섬유, 금속제'], ['사용연령', '만 14세 이상'], ['원산지', '중국 (디즈니 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 keyring'], ['Material', 'Polyester fabric, metal'], ['Age', '14+'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 keyring'], ['Material', 'Polyester fabric, metal'], ['Age', '14+'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', 'พวงกุญแจ 1 ชิ้น'], ['วัสดุ', 'ผ้า, โลหะ'], ['อายุที่แนะนำ', '14 ปีขึ้นไป'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ดิสนีย์)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '가방, 파우치, 이어폰 케이스 등 고리에 걸어 사용하세요. 플러시 부분은 손으로 가볍게 세탁한 뒤 그늘에서 말려 주세요.',
         en: 'Clip it onto a bag, pouch or earphone case. Gently hand-wash the plush part and dry it in the shade.',
@@ -3110,11 +3109,11 @@ var PRODUCTS = [
 
   { id: 'cornscrub', cat: 'living', img: 'img/cornscrub.webp', price: 79, was: 99, ship: 'kr', status: 'ready', rank: 2, added: 15,
     tag: { ko: '33만 주문', en: '330k+ orders', th: '330,000+ ออเดอร์' },
-    name: { ko: '옥수수 망사 수세미 (1개입 / 2개입)', en: 'Corn-Fibre Mesh Dish Scrubber (1 pc / 2 pcs)', th: 'ฝอยขัดจานตาข่ายใยข้าวโพด (1 ชิ้น / 2 ชิ้น)' },
-    sub: { ko: '물기 잘 빠지고 거품 잘 나는 친환경 수세미', en: 'Quick-drying, foam-friendly eco scrubber', th: 'ฝอยขัดจานใยธรรมชาติ แห้งไว ฟองดี' },
+    name: { ko: '옥수수 망사 수세미 (1개입 / 2개입)', en: 'Corn-Fibre Mesh Dish Scrubber (1 pc / 2 pcs)', th: 'แผ่นขัดจานตาข่ายใยข้าวโพด (1 ชิ้น / 2 ชิ้น)' },
+    sub: { ko: '물기 잘 빠지고 거품 잘 나는 친환경 수세미', en: 'Quick-drying, foam-friendly eco scrubber', th: 'แผ่นขัดจานใยธรรมชาติ แห้งไว ฟองดี' },
     desc: { ko: '옥수수 전분을 발효해 만든 PLA 섬유 수세미입니다. 약 18×18cm의 손바닥만 한 크기로 촉감이 부드럽고 그물 구조라 물기가 빨리 마릅니다. 적은 세제로도 거품이 풍성하게 나고 코팅 프라이팬에도 흠집 걱정이 적어요. 한국에서 누적 주문 33만 건을 넘긴 스테디 히트템입니다.',
       en: 'A mesh dish scrubber made from corn-starch PLA fibre. At about 18 × 18 cm it fits in your palm, feels soft on dishes and dries fast thanks to the open mesh weave. It foams well with less detergent and goes easy on coated pans. A steady Korean hit with over 330,000 orders.',
-      th: 'ฝอยขัดจานตาข่ายใย PLA จากแป้งข้าวโพดหมัก ขนาดประมาณ 18 × 18 ซม. กำลังพอดีมือ นุ่มต่อผิวภาชนะ โครงตาข่ายระบายน้ำแห้งเร็ว ใช้สบู่เหลวน้อยก็ฟองเยอะ ไม่ค่อยขีดข่วนกระทะเคลือบ และเป็นไอเท็มขายดีที่มีออเดอร์สะสมในเกาหลีเกิน 330,000 รายการ' },
+      th: 'แผ่นขัดจานตาข่ายใย PLA จากแป้งข้าวโพดหมัก ขนาดประมาณ 18 × 18 ซม. กำลังพอดีมือ นุ่มต่อผิวภาชนะ โครงตาข่ายระบายน้ำแห้งเร็ว ใช้สบู่เหลวน้อยก็ฟองเยอะ ไม่ค่อยขีดข่วนกระทะเคลือบ และเป็นไอเท็มขายดีที่มีออเดอร์สะสมในเกาหลีเกิน 330,000 รายการ' },
     points: { ko: ['옥수수 전분 유래 PLA 소재', '약 18×18cm · 빠른 건조', '적은 세제로 풍성한 거품', '한국 제조 · 누적 주문 33만 건+'],
       en: ['Corn-starch PLA fibre', 'Approx. 18 × 18 cm · quick-drying', 'Rich foam with less detergent', 'Made in Korea · 330k+ orders'],
       th: ['เส้นใย PLA จากแป้งข้าวโพด', 'ขนาดประมาณ 18 × 18 ซม. · แห้งเร็ว', 'ฟองฟูด้วยน้ำยาน้อยลง', 'ผลิตในเกาหลี · ออเดอร์สะสม 330,000+'] },
@@ -3125,7 +3124,7 @@ var PRODUCTS = [
         en: ['Fermented corn-starch PLA', 'Dries fast and stays fresh', 'Safe for coated pans', 'Made in Korea'],
         th: ['PLA จากแป้งข้าวโพดหมัก', 'แห้งเร็ว ถูกสุขอนามัย', 'ใช้กับกระทะเคลือบได้', 'ผลิตในเกาหลี'] },
       specs: { ko: [['구성', '1개입 또는 2개입'], ['재질', 'PLA (옥수수 전분 유래)'], ['크기', '약 18 × 18 cm'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Pack', '1 pc or 2 pcs'], ['Material', 'PLA (corn-starch based)'], ['Size', 'Approx. 18 × 18 cm'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Pack', '1 pc or 2 pcs'], ['Material', 'PLA (corn-starch based)'], ['Size', 'Approx. 18 × 18 cm'], ['Origin', 'South Korea'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['แบบ', '1 ชิ้น หรือ 2 ชิ้น'], ['วัสดุ', 'PLA (จากแป้งข้าวโพด)'], ['ขนาด', 'ประมาณ 18 × 18 ซม.'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '세제를 묻혀 거품을 낸 뒤 가볍게 문질러 사용하세요. 사용 후 물로 깨끗이 헹궈 바람이 잘 통하는 곳에 말립니다. 처음 사용 전에는 물에 충분히 적셔 주세요.',
         en: 'Add detergent, work up a foam and scrub gently. Rinse clean after use and hang it where air flows. Soak it well before the first use.',
@@ -3152,7 +3151,7 @@ var PRODUCTS = [
         en: ['Hello Kitty face embroidery', 'Soft corduroy', 'Large: 19 × 15 × 7 cm', 'Brown / Blue'],
         th: ['ปักหน้าเฮลโลคิตตี้', 'ผ้าคอร์ดรอยนุ่ม', 'ไซซ์ใหญ่ 19 × 15 × 7 ซม.', 'น้ำตาล / น้ำเงิน'] },
       specs: { ko: [['구성', '파우치 1개'], ['재질', '코듀로이 (폴리에스터)'], ['크기', '약 19 × 15 × 7 cm'], ['색상', '브라운 · 블루'], ['원산지', '중국 (산리오 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 pouch'], ['Material', 'Corduroy (polyester)'], ['Size', 'Approx. 19 × 15 × 7 cm'], ['Colours', 'Brown · Blue'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 pouch'], ['Material', 'Corduroy (polyester)'], ['Size', 'Approx. 19 × 15 × 7 cm'], ['Colours', 'Brown · Blue'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', 'กระเป๋า 1 ใบ'], ['วัสดุ', 'ผ้าคอร์ดรอย (โพลีเอสเตอร์)'], ['ขนาด', 'ประมาณ 19 × 15 × 7 ซม.'], ['สี', 'น้ำตาล · น้ำเงิน'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ซานริโอ)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '지퍼를 열어 화장품, 충전기, 필기구 등 소지품을 담아 사용하세요. 오염 시 중성세제와 찬물에 손세탁 후 그늘에서 말려 주세요.',
         en: 'Open the zip and fill it with makeup, chargers, pens and other daily bits. For marks, hand-wash with mild detergent and cold water, then dry in the shade.',
@@ -3179,7 +3178,7 @@ var PRODUCTS = [
         en: ['Marie and ribbon print', 'Folds up to carry', 'Approx. 40 × 36 × 5 cm', '100% polyester'],
         th: ['ลายมารีและริบบิ้น', 'พับเก็บพกพาง่าย', 'ประมาณ 40 × 36 × 5 ซม.', 'โพลีเอสเตอร์ 100%'] },
       specs: { ko: [['구성', '시장 가방 1개'], ['재질', '폴리에스터 100%'], ['크기', '약 40 × 36 × 5 cm'], ['원산지', '중국 (디즈니 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 market bag'], ['Material', '100% polyester'], ['Size', 'Approx. 40 × 36 × 5 cm'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 market bag'], ['Material', '100% polyester'], ['Size', 'Approx. 40 × 36 × 5 cm'], ['Origin', 'China (Disney licensed product)'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', 'ถุงช้อปปิ้ง 1 ใบ'], ['วัสดุ', 'โพลีเอสเตอร์ 100%'], ['ขนาด', 'ประมาณ 40 × 36 × 5 ซม.'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ดิสนีย์)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '평소에는 접어서 보관하고, 필요할 때 펼쳐 사용하세요. 세탁 시 찬물에 손세탁 후 그늘에서 말려 주세요.',
         en: 'Keep it folded away and unfold it when you need it. Hand-wash in cold water and dry in the shade.',
@@ -3206,7 +3205,7 @@ var PRODUCTS = [
         en: ['My Melody face', '4 separate compartments', 'Protective lid', 'Fits in any bag'],
         th: ['หน้ามายเมโลดี้', 'แยกช่อง 4 ช่อง', 'มีฝาปิด', 'พกในกระเป๋าได้'] },
       specs: { ko: [['구성', '약통 케이스 1개'], ['구조', '4칸 분리 · 덮개 포함'], ['재질', '플라스틱'], ['원산지', '중국 (산리오 라이선스 제품)'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 pill case'], ['Layout', '4 compartments with lid'], ['Material', 'Plastic'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 pill case'], ['Layout', '4 compartments with lid'], ['Material', 'Plastic'], ['Origin', 'China (Sanrio licensed product)'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', 'กล่องยา 1 ชิ้น'], ['รูปแบบ', '4 ช่อง พร้อมฝาปิด'], ['วัสดุ', 'พลาสติก'], ['แหล่งผลิต', 'จีน (สินค้าลิขสิทธิ์ซานริโอ)'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '뚜껑을 열어 약을 칸별로 나눠 담고 뚜껑을 닫아 사용하세요. 사용 후에는 깨끗한 천으로 닦아 주세요.',
         en: 'Open the lid, sort your pills into the compartments and close it. Wipe clean with a soft cloth after use.',
@@ -3233,23 +3232,23 @@ var PRODUCTS = [
         en: ['19 Korean poems', 'From Kim Sowol to Kim Yeongnang', '48 pages · 150 × 220 mm', 'Made in Korea'],
         th: ['บทกวีเกาหลี 19 บท', 'จากคิมโซวอลถึงคิมยองนัง', '48 หน้า · 150 × 220 มม.', 'ผลิตในเกาหลี'] },
       specs: { ko: [['구성', '필사 노트 1권 (48쪽)'], ['크기', '150 × 220 mm'], ['재질', '종이'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 notebook (48 pages)'], ['Size', '150 × 220 mm'], ['Material', 'Paper'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 notebook (48 pages)'], ['Size', '150 × 220 mm'], ['Material', 'Paper'], ['Origin', 'South Korea'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', 'สมุด 1 เล่ม (48 หน้า)'], ['ขนาด', '150 × 220 มม.'], ['วัสดุ', 'กระดาษ'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '왼쪽에 실린 시를 읽고 오른쪽 유선 내지에 한 줄씩 따라 적어 보세요. 볼펜·연필 모두 사용할 수 있습니다.',
         en: 'Read the poem on the left page and copy it line by line onto the ruled page beside it. Works with ballpoint pen or pencil.',
         th: 'อ่านบทกวีด้านซ้าย แล้วคัดทีละบรรทัดลงกระดาษมีเส้นด้านขวา ใช้ปากกาหรือดินสอได้ทั้งคู่' },
       caution: { ko: '물에 젖으면 종이가 울 수 있으니 습한 곳을 피해 보관하세요. 페이지가 넘치지 않도록 힘을 조절해 필사하세요.',
-        en: 'Keep it away from moisture — wet pages may wrinkle. Copy with a light hand so the page does not overflow.',
+        en: 'Keep it away from moisture — wet pages may wrinkle. Write lightly so ink does not bleed through the page.',
         th: 'เก็บให้พ้นความชื้น กระดาษอาจย่นเมื่อโดนน้ำ คัดด้วยมือเบา ๆ เพื่อไม่ให้ล้นหน้า' }
     } },
 
   { id: 'disneyscrub', cat: 'living', img: 'img/disneyscrub.webp', price: 139, was: 179, ship: 'kr', status: 'ready', rank: 7, added: 10,
     tag: { ko: '디즈니 주방', en: 'Disney kitchen', th: 'ดิสนีย์ในครัว' },
-    name: { ko: '디즈니 일회용 수세미 40매입', en: 'Disney Disposable Dish Scrubber (40 sheets)', th: 'ฝอยขัดจานใช้แล้วทิ้งดิสนีย์ 40 แผ่น' },
-    sub: { ko: '한 장씩 뽑아 쓰는 미키 엠보싱 수세미', en: 'Pull-one-at-a-time Mickey embossed scrubber', th: 'ดึงทีละแผ่น ฝอยขัดจานลายมิกกี้ ผิวปั๊มนูน' },
+    name: { ko: '디즈니 일회용 수세미 40매입', en: 'Disney Disposable Dish Scrubber (40 sheets)', th: 'แผ่นขัดจานใช้แล้วทิ้งดิสนีย์ 40 แผ่น' },
+    sub: { ko: '한 장씩 뽑아 쓰는 미키 엠보싱 수세미', en: 'Pull-one-at-a-time Mickey embossed scrubber', th: 'ดึงทีละแผ่น แผ่นขัดจานลายมิกกี้ ผิวปั๊มนูน' },
     desc: { ko: '미키 마우스 패턴을 담은 일회용 수세미입니다. 롤처럼 한 장씩 뽑아 쓸 수 있어 위생적이고, 약 28×19cm의 넉넉한 크기와 오돌토돌한 엠보싱 표면이 기름때를 잘 닦아냅니다. 다 쓰고 버리면 돼서 수세미를 빨 일이 줄어듭니다. 대한민국 제조입니다.',
       en: 'A roll of disposable dish scrubbers with a Mickey Mouse print. Tear off one sheet at a time for a fresh, hygienic scrubber — about 28 × 19 cm with an embossed texture that lifts grease well. Toss it after use, no more scrubbing the scrubber. Made in Korea.',
-      th: 'ฝอยขัดจานใช้แล้วทิ้งลายมิกกี้ เมาส์ ดึงออกทีละแผ่นจากม้วน สะอาดถูกสุขอนามัย ขนาดประมาณ 28 × 19 ซม. ผิวปั๊มนูนช่วยขัดคราบมันได้ดี ใช้เสร็จก็ทิ้ง ไม่ต้องซักฝอยขัดจานอีก ผลิตในเกาหลี' },
+      th: 'แผ่นขัดจานใช้แล้วทิ้งลายมิกกี้ เมาส์ ดึงออกทีละแผ่นจากม้วน สะอาดถูกสุขอนามัย ขนาดประมาณ 28 × 19 ซม. ผิวปั๊มนูนช่วยขัดคราบมันได้ดี ใช้เสร็จก็ทิ้ง ไม่ต้องซักแผ่นขัดจานอีก ผลิตในเกาหลี' },
     points: { ko: ['미키 마우스 패턴 디즈니 콜라보', '약 28×19cm · 40매입', '엠보싱 표면으로 기름때 쏙', '대한민국 제조'],
       en: ['Disney Mickey Mouse print', 'Approx. 28 × 19 cm · 40 sheets', 'Embossed surface lifts grease', 'Made in Korea'],
       th: ['ลายมิกกี้ เมาส์ คอลแลบดิสนีย์', 'ขนาดประมาณ 28 × 19 ซม. · 40 แผ่น', 'ผิวปั๊มนูนขจัดคราบมัน', 'ผลิตในเกาหลี'] },
@@ -3260,7 +3259,7 @@ var PRODUCTS = [
         en: ['Disney Mickey collab', 'Roll of 40 sheets', 'Embossed surface', 'Made in Korea'],
         th: ['คอลแลบดิสนีย์ มิกกี้', 'ม้วน 40 แผ่น', 'ผิวปั๊มนูน', 'ผลิตในเกาหลี'] },
       specs: { ko: [['구성', '40매입 1롤'], ['크기', '약 28 × 19 cm'], ['재질', '부직포'], ['원산지', '대한민국'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Includes', '1 roll · 40 sheets'], ['Size', 'Approx. 28 × 19 cm'], ['Material', 'Non-woven fabric'], ['Origin', 'South Korea'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Includes', '1 roll · 40 sheets'], ['Size', 'Approx. 28 × 19 cm'], ['Material', 'Non-woven fabric'], ['Origin', 'South Korea'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ในเซ็ต', '1 ม้วน · 40 แผ่น'], ['ขนาด', 'ประมาณ 28 × 19 ซม.'], ['วัสดุ', 'ผ้าไม่ทอ'], ['แหล่งผลิต', 'เกาหลีใต้'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '점선을 따라 한 장씩 뽑아 세제와 함께 사용하세요. 설거지 후 버리거나, 깨끗하면 헹궈 한 번 더 사용할 수 있습니다.',
         en: 'Tear off one sheet along the perforation and use it with detergent. Throw it away after washing up, or rinse and reuse once if still clean.',
@@ -3275,7 +3274,7 @@ var PRODUCTS = [
     name: { ko: '원사이즈 루즈핏 니트 가디건', en: 'One-Size Loose-Fit Knit Cardigan', th: 'เสื้อนิตคาร์ดิแกนฟรีไซซ์ ทรงหลวม' },
     sub: { ko: '사이즈 고민 없는 기본 니트', en: 'The everyday knit that fits everyone', th: 'เสื้อนิตพื้นฐานฟรีไซซ์ ใส่ง่ายได้ทุกคน' },
     desc: { ko: '방콕 실내 냉방에 걸치기 좋은 원사이즈 루즈핏 니트 가디건입니다. 한국 창고에서 주문을 모아 합포장으로 발송합니다.',
-      en: 'Your new go-to one-size cardigan — made for Bangkok’s chilly air-con rooms. Pooled at our Korea warehouse and sent in one bundle box.',
+      en: 'Your new go-to one-size cardigan — made for Bangkok’s chilly air-con rooms. Pooled at our Korea warehouse and sent in a single consolidated package.',
       th: 'เสื้อนิตคาร์ดิแกนทรงหลวมฟรีไซซ์ ตัวเดียวเอาอยู่ทั้งห้องแอร์กรุงเทพฯ เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งมาเป็นกล่องเดียวให้เลย' },
     points: { ko: ['원사이즈 루즈핏 — 사이즈 교환 부담이 적습니다', '가볍고 구김이 적어 합포장에 적합합니다'],
       en: ['One size fits all — no size-swap stress', 'Light and wrinkle-resistant — bundle-friendly'],
@@ -3351,7 +3350,7 @@ var PRODUCTS = [
     tag: { ko: '3차 라인업', en: 'Third lineup', th: 'ชุดที่ 3' },
     name: { ko: 'K-분말 소스 (떡볶이·불닭)', en: 'K-Powder Sauce (Tteokbokki · Buldak)', th: 'ผงซอสเกาหลี (ต๊อกบกกี·บูลดัก)' },
     sub: { ko: '태국 식품 수입 신고 후 판매', en: 'Dropping soon — pending Thai food import registration', th: 'เร็ว ๆ นี้ — หลังขึ้นทะเบียนนำเข้าอาหาร' },
-    desc: { ko: '떡볶이·불닭 맛을 집에서 내는 분말 소스입니다. 태국 식품 수입 신고를 마친 뒤 판매를 시작합니다.',
+    desc: { ko: '집에서 떡볶이·불닭 맛을 간편하게 내는 분말 소스입니다. 태국 식품 수입 신고를 마친 뒤 판매를 시작합니다.',
       en: 'Powder sauce for tteokbokki or buldak at home — on sale once Thai food import registration is complete.',
       th: 'ผงซอสสำหรับทำต๊อกบกกีหรือบูลดักกินเองที่บ้าน จะเริ่มขายหลังขึ้นทะเบียนนำเข้าอาหารเรียบร้อย' },
     points: { ko: ['상온 보관 가능한 분말 타입', '입고 시 요청 고객부터 안내'],
@@ -3375,7 +3374,7 @@ var PRODUCTS = [
         en: ['Rich cream texture', '250 ml value size', 'Made in Korea', 'On sale after Thai cosmetic registration'],
         th: ['เนื้อครีมเข้มข้น', 'ขนาด 250 มล.', 'ผลิตในเกาหลี', 'ขายหลังจดแจ้งเครื่องสำอางไทย'] },
       specs: { ko: [['용량', '250 ml'], ['용도', '모발 영양 · 손상 모발 케어'], ['원산지', '대한민국'], ['판매 상태', '태국 화장품 신고 후 판매'], ['배송', '한국 창고 합포장 · 약 5~7일']],
-        en: [['Volume', '250 ml'], ['Use', 'Hair nourishment · damaged hair care'], ['Origin', 'South Korea'], ['Status', 'On sale after Thai cosmetic registration'], ['Shipping', 'Korea warehouse bundle · approx. 5–7 days']],
+        en: [['Volume', '250 ml'], ['Use', 'Hair nourishment · damaged hair care'], ['Origin', 'South Korea'], ['Status', 'On sale after Thai cosmetic registration'], ['Shipping', 'Korea Bundle · approx. 5–7 days']],
         th: [['ปริมาณ', '250 มล.'], ['การใช้งาน', 'บำรุงเส้นผม · ดูแลผมเสีย'], ['แหล่งผลิต', 'เกาหลีใต้'], ['สถานะการขาย', 'ขายหลังจดแจ้งเครื่องสำอางกับ อย. ไทย'], ['การจัดส่ง', 'รวมส่งจากคลังเกาหลี · ประมาณ 5–7 วัน']] },
       usage: { ko: '샴푸 후 물기를 가볍게 제거하고 모발 중간부터 끝부분에 넉넉히 발라 3~5분 뒤 미온수로 깨끗이 헹궈 주세요. 주 1~2회 또는 모발이 푸석할 때 사용하면 좋습니다.',
         en: 'After shampooing, squeeze out water and apply generously from mid-length to ends. Leave for 3–5 minutes, then rinse thoroughly with lukewarm water. Use once or twice a week, or whenever hair feels dry.',
@@ -3412,7 +3411,7 @@ var SHIP_STAGES = [
       th: 'เราตรวจสต็อกและรอบออกของ แล้วยืนยันคำสั่งซื้อ' } },
   { t: { ko: '출고', en: 'Dispatch', th: 'ออกของ' },
     d: { ko: '방콕 재고는 다음 날, 한국 창고 상품은 모아서 합포장으로 출고합니다.',
-      en: 'Bangkok stock leaves the next day; Korea-warehouse items go out in one bundle box once pooled.',
+      en: 'Bangkok Express leaves the next day; Korea-warehouse items go out in one consolidated shipment once pooled.',
       th: 'สต็อกกรุงเทพฯ ออกวันถัดไป ส่วนสินค้าจากคลังเกาหลีจะออกแบบรวมพัสดุเมื่อรวมออเดอร์ครบ' } },
   { t: { ko: '방콕 도착·결제 안내', en: 'Arrives in Bangkok', th: 'ถึงกรุงเทพฯ' },
     d: { ko: '도착하면 실물 사진과 금액을 보내드립니다. 확인 후 PromptPay 또는 착불로 결제합니다.',
@@ -3430,9 +3429,9 @@ var BRAND_BENEFITS = [
     d: { ko: 'K-Beauty·K-Fashion·K-POP·K-Food를 찾는 태국 젊은 고객에게 브랜드를 직접 보여 드립니다.',
       en: 'Put your brand in front of young Thai shoppers looking for K-Beauty, K-Fashion, K-POP and K-Food.',
       th: 'ให้แบรนด์ของคุณเข้าถึงลูกค้าวัยรุ่นไทยที่มองหา K-Beauty แฟชั่น K-POP และอาหารเกาหลี' } },
-  { no: '02', t: { ko: '한국 합포장 · 방콕 물류', en: 'Korea bundle & Bangkok stock', th: 'รวมส่งจากเกาหลี + สต็อก กทม.' },
+  { no: '02', t: { ko: '한국 합포장 · 방콕 물류', en: 'Korea Bundle & Bangkok Express', th: 'รวมส่งจากเกาหลี + สต็อก กทม.' },
     d: { ko: '한국 창고에서 주문을 모아 합포장해 배송비를 낮추고, 잘 팔리는 상품은 방콕 창고에 대량 비축해 1~2일 배송으로 연결합니다.',
-      en: 'Orders are pooled at our Korea warehouse to lower freight, and fast-moving items are stocked in Bangkok for 1–2 day delivery.',
+      en: 'Orders are pooled at our Korea warehouse to lower shipping costs, and fast-moving items are stocked in Bangkok for 1–2 day delivery.',
       th: 'รวมออเดอร์ที่คลังเกาหลีเพื่อลดค่าขนส่ง และนำสินค้าขายดีมาสต็อกที่กรุงเทพฯ เพื่อส่งใน 1–2 วัน' } },
   { no: '03', t: { ko: '현지 결제 지원', en: 'Local payment support', th: 'รองรับการชำระเงินแบบไทย' },
     d: { ko: 'PromptPay QR, 모바일뱅킹, Flash / J&T 착불 등 태국 고객이 쓰는 방식으로 결제를 받습니다.',
@@ -3456,7 +3455,7 @@ var SVC_ICON = {
 var SERVICES = [
   { k: 'bkk', cls: 'svc-bkk', ico: 'truck', target: 'bkk',
     kicker: { ko: '태국 현지 창고 보유 상품', en: 'Stocked in our Bangkok warehouse', th: 'มีสินค้าพร้อมที่คลังกรุงเทพฯ' },
-    title: { ko: '방콕 바로배송', en: 'Bangkok express', th: 'ส่งด่วนจากกรุงเทพฯ' },
+    title: { ko: '방콕 바로배송', en: 'Bangkok Express', th: 'ส่งด่วนจากกรุงเทพฯ' },
     summary: { ko: '당일~익일 빠른 도착', en: 'At your door in 1–2 days', th: 'ถึงมือไวใน 1–2 วัน' },
     detail: { ko: '฿499 이상 무료배송', en: 'Free shipping over ฿499', th: 'ส่งฟรีเมื่อครบ ฿499' },
     label: { ko: '배송 서비스', en: 'Delivery service', th: 'บริการจัดส่ง' },
@@ -3470,7 +3469,7 @@ var SERVICES = [
     ],
     pay: { ko: 'PromptPay QR 또는 현금 착불 — 물건을 확인한 뒤 결제합니다.',
       en: 'PromptPay QR or cash on delivery — you pay after checking the item.',
-      th: 'PromptPay QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจสินค้า' },
+      th: 'PromptPay QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจของ' },
     notes: [
       { ko: '฿499 이상 무료배송 (기본 배송비 ฿35)', en: 'Free delivery over ฿499 (฿35 flat under that)', th: 'ส่งฟรีเมื่อครบ ฿499 (ต่ำกว่านั้น ฿35)' },
       { ko: '방콕 외 지역도 1~3일 안에 도착합니다', en: 'Upcountry addresses arrive within 1–3 days', th: 'ต่างจังหวัดถึงภายใน 1–3 วัน' }
@@ -3479,13 +3478,13 @@ var SERVICES = [
 
   { k: 'kr', cls: 'svc-kr', ico: 'plane', target: 'kr',
     kicker: { ko: '한국 여러 상품 한 번에', en: 'Several Korean items in one box', th: 'รวมสินค้าเกาหลีหลายชิ้นในกล่องเดียว' },
-    title: { ko: '한국 합포장', en: 'Korea bundle', th: 'รวมส่งจากเกาหลี' },
-    summary: { ko: '주문을 모아 국제배송비 절감', en: 'Pooled orders cut the freight', th: 'รวมออเดอร์ลดค่าขนส่ง' },
-    detail: { ko: '합포장 주 1회 출고', en: 'One bundle box a week', th: 'พัสดุรวมสัปดาห์ละ 1 ครั้ง' },
+    title: { ko: '한국 합포장', en: 'Korea Bundle', th: 'รวมส่งจากเกาหลี' },
+    summary: { ko: '주문을 모아 국제배송비 절감', en: 'Pooled orders cut shipping costs', th: 'รวมออเดอร์ลดค่าขนส่ง' },
+    detail: { ko: '합포장 주 1회 출고', en: 'One consolidated shipment a week', th: 'พัสดุรวมสัปดาห์ละ 1 ครั้ง' },
     label: { ko: '물류 서비스', en: 'Logistics service', th: 'บริการโลจิสติกส์' },
     lead: { ko: '한국 창고에서 주문을 모아 한 상자로 보냅니다. 여러 상품을 담아도 배송비를 나눠 부담하니 훨씬 저렴합니다.',
-      en: 'We collect orders at our Korea warehouse and send them in one consolidated box, so the international freight is shared across everything you bought.',
-      th: 'เรารวบคำสั่งซื้อที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ค่าขนส่งระหว่างประเทศจึงเฉลี่ยกันหลายชิ้น ทำให้ถูกลง' },
+      en: 'We collect orders at our Korea warehouse and send them in one consolidated shipment, so international shipping costs are shared across everything you bought.',
+      th: 'เรารวมคำสั่งซื้อที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ค่าขนส่งระหว่างประเทศจึงเฉลี่ยกันหลายชิ้น ทำให้ถูกลง' },
     steps: [
       { d: 'D+0', t: { ko: '주문 접수 · 모으기 시작', en: 'Order received · pooling starts', th: 'รับออเดอร์ · เริ่มรวมพัสดุ' } },
       { d: 'D+2', t: { ko: '한국 창고 합포장 출고', en: 'Consolidated box leaves Korea', th: 'ออกของแบบรวมพัสดุจากเกาหลี' } },
@@ -3493,26 +3492,26 @@ var SERVICES = [
       { d: 'D+8', t: { ko: '태국 내 배송 완료', en: 'Delivered in Thailand', th: 'ส่งถึงในไทย' } }
     ],
     pay: { ko: '방콕 도착 확인 후 PromptPay 또는 착불 · 선결제(Prepaid) 시 할인가',
-      en: 'PromptPay or pay on delivery after arrival · less with Prepay',
+      en: 'PromptPay or pay on delivery after arrival · less with Prepaid',
       th: 'พร้อมเพย์หรือเก็บปลายทางหลังของถึง · ถูกกว่าถ้าจ่ายล่วงหน้า' },
     notes: [
       { ko: '합포장은 주 1회 출고됩니다', en: 'Consolidated boxes leave once a week', th: 'พัสดุรวมออกสัปดาห์ละ 1 ครั้ง' },
-      { ko: '잘 나가는 상품은 방콕 창고로 비축해 바로배송으로 전환합니다', en: 'Bestsellers move to Bangkok stock for 1–2 day delivery', th: 'สินค้าขายดีจะย้ายมาสต็อกที่กรุงเทพฯ เพื่อส่งไวขึ้น' }
+      { ko: '잘 나가는 상품은 방콕 창고로 비축해 바로배송으로 전환합니다', en: 'Bestsellers move to Bangkok Express for 1–2 day delivery', th: 'สินค้าขายดีจะย้ายมาสต็อกที่กรุงเทพฯ เพื่อส่งไวขึ้น' }
     ],
-    cta: { ko: '한국 합포장 상품 보기', en: 'Shop Korea bundle', th: 'ช้อปไอเท็มรวมส่ง' } },
+    cta: { ko: '한국 합포장 상품 보기', en: 'Shop Korea Bundle', th: 'ช้อปไอเท็มรวมส่ง' } },
 
   { k: 'gb', cls: 'svc-gb', ico: 'users', target: 'groupbuy',
     kicker: { ko: '선결제 특별 할인가', en: 'Special prepaid price', th: 'ราคาพิเศษสำหรับจ่ายล่วงหน้า' },
     title: { ko: '공동구매 특가', en: 'Group Buy', th: 'ดีลซื้อร่วมกัน' },
     summary: { ko: '목표 인원 달성 시 즉시 발송', en: 'Ships as soon as the target is met', th: 'ส่งทันทีเมื่อครบเป้าหมาย' },
-    detail: { ko: '선결제 시 최대 16% 할인', en: 'Up to 16% off with Prepay', th: 'พรีเพดถูกกว่าสูงสุด 16%' },
+    detail: { ko: '선결제 시 최대 16% 할인', en: 'Up to 16% off with Prepaid', th: 'พรีเพดถูกกว่าสูงสุด 16%' },
     label: { ko: '구매 서비스', en: 'Buying service', th: 'บริการสั่งซื้อ' },
     lead: { ko: '같은 상품을 원하는 분들이 모이면 함께 들여와 가격을 낮춥니다. 선결제(Prepaid)하시면 일반가보다 저렴하게 확보해 드립니다. 모집 마감일까지 목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
-      en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price. If the target isn’t reached by the closing date, we automatically refund 100% within 3 business days — no refund fees (on us).',
+      en: 'When enough people want the same item we bring it in together and lower the price. Prepaying reserves it below the usual price. If the target isn’t reached by the closing date, we automatically refund 100% within 3 business days — no refund fees — transfer and payment fees are covered by us.',
       th: 'เมื่อมีคนอยากได้สินค้าเดียวกันหลายคน เราจะนำเข้าแบบรวมและลดราคาให้ การจ่ายล่วงหน้าช่วยล็อกราคาที่ถูกกว่าปกติไว้ หากถึงวันปิดรับแล้วยังไม่ครบเป้าหมาย เราคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' },
     steps: [
       { d: '1', t: { ko: '참여 신청', en: 'Join the group buy', th: 'สมัครร่วมซื้อ' } },
-      { d: '2', t: { ko: '모집 마감 (매달 말일 23:59 방콕 시간)', en: 'Recruitment closes (month-end, 23:59 Bangkok time)', th: 'ปิดรับสมัคร (สิ้นเดือน 23:59 เวลาไทย)' } },
+      { d: '2', t: { ko: '모집 마감 (매달 말일 23:59 방콕 시간)', en: 'Order period closes (month-end, 23:59 Bangkok time)', th: 'ปิดรับสมัคร (สิ้นเดือน 23:59 เวลาไทย)' } },
       { d: '3', t: { ko: '미달 시 영업일 3일 이내 100% 전액 자동 환불 · 수수료 없음', en: 'If missed: 100% auto-refund within 3 business days · no fees', th: 'ถ้าไม่ครบเป้า: คืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ · ไม่มีค่าธรรมเนียม' } },
       { d: 'D+7', t: { ko: '한국 출고 · 방콕 도착', en: 'Ships from Korea · arrives in Bangkok', th: 'ออกจากเกาหลี · ถึงกรุงเทพฯ' } },
       { d: 'D+8', t: { ko: '개별 배송 완료', en: 'Delivered to each buyer', th: 'ส่งถึงผู้ร่วมซื้อแต่ละคน' } }
@@ -3523,14 +3522,14 @@ var SERVICES = [
     notes: [
       { ko: '모집은 매달 말일 23:59(방콕 시간)에 마감합니다', en: 'Each round closes at 23:59 (Bangkok time) on the last day of the month', th: 'แต่ละรอบปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย)' },
       { ko: '목표 수량에 못 미치면 영업일 3일 이내 100% 전액 자동 환불됩니다', en: 'If the target is not met, the full amount is refunded automatically within 3 business days', th: 'หากไม่ถึงเป้าหมาย คืนเงินเต็มจำนวน 100% อัตโนมัติภายใน 3 วันทำการ' },
-      { ko: '환불 수수료는 없습니다 — 송금·결제 수수료는 전액 당사 부담입니다', en: 'No refund fees — transfer and payment fees are on us', th: 'ไม่มีค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง' },
+      { ko: '환불 수수료는 없습니다 — 송금·결제 수수료는 전액 당사 부담입니다', en: 'No refund fees — transfer and payment fees are covered by us', th: 'ไม่มีค่าธรรมเนียมคืนเงิน ค่าธรรมเนียมโอน/ชำระเราออกให้เอง' },
       { ko: '일반가보다 최대 16% 저렴한 선결제가로 안내드립니다', en: 'Prepaid prices run up to 16% below the regular price', th: 'ราคาพรีเพดถูกกว่าราคาปกติสูงสุด 16%' }
     ],
     cta: { ko: '공동구매 참여하기', en: 'See group buys', th: 'ดูดีลซื้อร่วมกัน' } },
 
   { k: 'req', cls: 'svc-req', ico: 'search', target: 'request',
     kicker: { ko: '한국 상품 맞춤 소싱', en: 'Sourced to order from Korea', th: 'หาสินค้าเกาหลีตามต้องการ' },
-    title: { ko: '이거 사주세요', en: 'Buy for Me', th: 'ฝากซื้อสินค้าเกาหลี' },
+    title: { ko: '이거 사주세요', en: 'Buy for Me', th: 'ฝากซื้อจากเกาหลี' },
     summary: { ko: '원하는 제품 링크·이름 접수', en: 'Send a link or a name', th: 'ส่งลิงก์หรือชื่อสินค้า' },
     detail: { ko: '접수 후 1일 내 연락', en: 'We reply within a day', th: 'ติดต่อกลับภายใน 1 วัน' },
     label: { ko: '요청 서비스', en: 'Request service', th: 'บริการฝากซื้อ' },
@@ -3565,19 +3564,19 @@ var FAQ = [
       th: 'สร้างใบสั่งซื้อได้โดยยังไม่ต้องจ่าย พอของถึงกรุงเทพฯ เราจะส่งรูปกับยอดเงินให้ตรวจ แล้วค่อยจ่ายผ่านพร้อมเพย์หรือเก็บเงินปลายทาง' } },
   { q: { ko: '배송은 얼마나 걸리나요?', en: 'How long does delivery take?', th: 'ใช้เวลาส่งนานแค่ไหน' },
     a: { ko: '방콕 창고 재고는 1~2일, 한국 합포장은 약 5~7일 뒤 방콕에 도착해 태국 내 1~2일 더 걸립니다.',
-      en: 'Bangkok stock arrives in 1–2 days. Korea bundle orders reach Bangkok in about 5–7 days, plus 1–2 days within Thailand.',
+      en: 'Bangkok Express arrives in 1–2 days. Korea Bundle orders reach Bangkok in about 5–7 days, plus 1–2 days within Thailand.',
       th: 'สต็อกกรุงเทพฯ ถึงใน 1–2 วัน ส่วนรวมพัสดุจากเกาหลีถึงกรุงเทพฯ ประมาณ 5–7 วัน และส่งในไทยอีก 1–2 วัน' } },
   { q: { ko: '주문을 취소하거나 환불받을 수 있나요?', en: 'Can I cancel or get a refund?', th: 'ยกเลิกหรือขอคืนเงินได้ไหม' },
     a: { ko: '출고 전에는 언제든 취소할 수 있습니다. 선결제(Prepaid) 공동구매는 모집 마감일까지 목표에 미달하거나 취소하시면 영업일 3일 이내 100% 전액 자동으로 환불해 드리며, 환불 수수료는 없습니다(당사 부담).',
-      en: 'You can cancel any time before dispatch. Prepaid group buys are automatically refunded 100% within 3 business days if the target isn\'t met by the closing date or you cancel — no refund fees (on us).',
+      en: 'You can cancel any time before dispatch. Prepaid group buys are automatically refunded 100% within 3 business days if the target isn\'t met by the closing date or you cancel — no refund fees — transfer and payment fees are covered by us.',
       th: 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อซื้อร่วมกันแบบพรีเพดหากไม่ถึงเป้าหมายภายในวันปิดรับหรือยกเลิก จะคืนเงินเต็มจำนวน 100% ให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' } },
   { q: { ko: '공동구매는 언제 마감되고, 목표에 못 미치면 어떻게 되나요?', en: 'When does a group buy close, and what happens if the target isn\'t met?', th: 'ซื้อร่วมกันปิดรับเมื่อไหร่ ถ้ายอดไม่ครบเป้าหมายจะทำอย่างไร?' },
     a: { ko: '공동구매 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 결제 금액을 100% 전액 자동 환불해 드리고, 환불 수수료는 없습니다(당사 부담).',
-      en: 'Group buys close at 23:59 (Bangkok time) on the last day of each month. If the target quantity isn\'t reached, we automatically refund 100% of what you paid within 3 business days — no refund fees (on us).',
+      en: 'Group buys close at 23:59 (Bangkok time) on the last day of each month. If the target quantity isn\'t reached, we automatically refund 100% of what you paid within 3 business days — no refund fees — transfer and payment fees are covered by us.',
       th: 'รอบซื้อร่วมกันปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย) หากไม่ครบจำนวนเป้าหมาย เราคืนเงินให้อัตโนมัติ 100% ภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)' } },
   { q: { ko: '정말 정품인가요?', en: 'Is everything genuine?', th: 'สินค้าเป็นของแท้ไหม?' },
     a: { ko: '네. iamregent는 태국 방콕 법인 REGENT INTERNATIONAL COMPANY LIMITED가 직접 운영하며, 한국 창고에서 직접 확인·검수한 정품만 판매합니다. 정품이 아닌 상품이 확인되면 전액 환불해 드립니다. 수령 후에는 유통기한·전성분·라벨 주의사항을 확인해 주세요.',
-      en: 'Yes. iamregent is run directly by REGENT INTERNATIONAL COMPANY LIMITED in Bangkok, and we only sell genuine items checked and packed at our Korea warehouse. If an item ever turns out not to be genuine, we refund you in full. After delivery, please check the expiry date, full ingredients and label cautions.',
+      en: 'Yes. iamregent is run directly by REGENT INTERNATIONAL COMPANY LIMITED in Bangkok, and we only sell genuine items checked and packed at our Korea warehouse. If an item ever turns out to be counterfeit, we refund you in full. After delivery, please check the expiry date, full ingredients and label cautions.',
       th: 'ของแท้แน่นอน iamregent ดูแลโดยบริษัท REGENT INTERNATIONAL COMPANY LIMITED ที่กรุงเทพฯ เราขายเฉพาะสินค้าของแท้ที่ตรวจและแพ็กเองจากคลังเกาหลี หากพบว่าไม่ใช่ของแท้ เราคืนเงินเต็มจำนวน หลังได้รับสินค้าโปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลาก' } },
   { q: { ko: '뷰티·건기식·식품은 사용 전에 무엇을 확인해야 하나요?', en: 'What should I check before using beauty, supplement or food items?', th: 'สินค้าความงาม อาหารเสริม และอาหาร ต้องตรวจสอบอะไรก่อนใช้?' },
     a: { ko: '수령 후 유통기한·전성분·라벨 주의사항을 꼭 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있으니 성분을 확인한 뒤 사용해 주세요. 해당 상품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.',
@@ -3585,7 +3584,7 @@ var FAQ = [
       th: 'หลังได้รับสินค้า โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนใช้ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมก่อนใช้ สินค้าเหล่านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค' } },
   { q: { ko: '통관과 태국어 라벨은 어떻게 되나요?', en: 'What about customs clearance and Thai labels?', th: 'ผ่านพิธีการศุลกากรและฉลากภาษาไทยอย่างไร?' },
     a: { ko: '한국에서 보내는 합포장 상품은 태국 수입 통관 절차를 거칩니다. 태국어 라벨·성분 표시나 태국 FDA(อย.) 신고가 필요한 화장품·식품은 법령상 표시 기준을 갖춘 상품만 판매합니다. 통관이 지연되면 일정을 바로 안내드립니다.',
-      en: 'Korea bundle orders go through Thai import customs. Cosmetics and food that need Thai-language labelling or Thai FDA (อย.) registration are sold only once the required labelling and registration are in place. If customs causes a delay, we let you know right away.',
+      en: 'Korea Bundle orders go through Thai import customs. Cosmetics and food that need Thai-language labelling or Thai FDA (อย.) registration are sold only once the required labelling and registration are in place. If customs causes a delay, we let you know right away.',
       th: 'สินค้ารวมพัสดุจากเกาหลีต้องผ่านพิธีการนำเข้าไทย เครื่องสำอางและอาหารที่ต้องมีฉลากภาษาไทยหรือจดแจ้ง อย. ไทย เราขายเฉพาะสินค้าที่มีฉลากและเอกสารตามกฎหมายเรียบร้อยแล้ว หากศุลกากรล่าช้า เราจะแจ้งกำหนดใหม่ให้ทราบทันที' } },
   { q: { ko: '배송 중 파손되거나 다른 상품이 왔어요.', en: 'My item arrived damaged or I got the wrong one.', th: 'สินค้าเสียหายระหว่างส่งหรือส่งผิดชิ้น?' },
     a: { ko: '받으신 날 사진을 찍어 info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 보내 주세요. 확인 후 재발송 또는 전액 환불해 드립니다. 특히 착불(COD)은 택배기사 앞에서 박스와 상품을 확인하고 사진을 접수해 주시면 처리가 빠릅니다.',
@@ -3594,7 +3593,7 @@ var FAQ = [
   { q: { ko: '찾는 상품이 없어요.', en: 'I cannot find what I want.', th: 'หาสินค้าที่ต้องการไม่เจอ' },
     a: { ko: "'이거 사주세요'에서 상품명이나 링크를 남겨 주세요. 저희가 찾아 가격과 일정을 안내드립니다.",
       en: 'Leave the name or a link in “Buy for Me”. We find it and come back with the price and timing.',
-      th: 'ฝากชื่อหรือลิงก์ไว้ที่ “ฝากซื้อสินค้าเกาหลี” เราจะหาให้แล้วแจ้งราคาและกำหนดส่ง' } }
+      th: 'ฝากชื่อหรือลิงก์ไว้ที่ “ฝากซื้อจากเกาหลี” เราจะหาให้แล้วแจ้งราคาและกำหนดส่ง' } }
 ];
 
 /* ---------- store policies (draft, for review) ---------- */
@@ -3603,7 +3602,7 @@ var POLICIES = {
     title: { ko: '서비스 이용약관', en: 'Terms of Service', th: 'ข้อกำหนดการใช้บริการ' },
     body: {
       ko: '1. 본 사이트는 REGENT INTERNATIONAL COMPANY LIMITED가 운영하는 iamregent 쇼핑몰입니다.\n2. 주문은 주문서를 이메일(info@regentinter.com)이나 인스타그램 @iamregent.th DM으로 보내 주신 뒤 당사가 재고와 일정을 확인하고 회신하는 방식으로 확정됩니다.\n3. 가격은 태국 바트(฿)로 표시하며, 국제 배송과 태국 내 배송비가 포함되거나 별도로 안내됩니다.\n4. 상품의 색상·포장은 제조사 사정에 따라 달라질 수 있습니다.\n5. 기재된 배송 기간은 예상치이며, 통관·기상 등 부득이한 사정으로 지연될 수 있습니다.\n6. 회원 가입 없이 이용할 수 있으며, 주문·요청을 위해 이름·연락처·주소를 받습니다.\n7. [정품 보증] iamregent가 판매하는 모든 상품은 한국 창고에서 직접 확인·검수한 정품입니다. 정품이 아닌 것으로 확인된 상품은 전액 환불해 드립니다.\n8. [통관·라벨] 해외 배송 상품은 태국 수입 통관 절차를 거칩니다. 태국어 라벨·성분 표시나 태국 FDA(อย.) 신고가 필요한 화장품·식품은 법령상 표시 기준을 갖춘 상품만 판매하며, 통관이 지연되면 일정을 별도로 안내드립니다.\n9. [배송 파손·오배송] 수령한 상품이 파손되었거나 주문과 다른 상품이 온 경우, 수령 당일 사진을 info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 접수해 주시면 확인 후 재발송 또는 전액 환불해 드립니다. 특히 착불(COD) 수령 시에는 택배기사 앞에서 상품을 확인하고 사진을 접수해 주세요.\n10. [교환·환불] 출고 전에는 언제든 취소할 수 있습니다. 배송 완료 후 단순 변심에 의한 교환·환불은 미개봉 상품에 한해 문의해 주세요.\n11. [공동구매] 선결제(Prepaid) 공동구매는 모집 마감일(매달 말일 23:59 방콕 시간)까지 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불해 드리며, 환불 수수료는 없습니다(당사 부담).\n12. [뷰티·식품 안내] 뷰티·건기식·식품은 수령 후 유통기한·전성분·라벨 주의사항을 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있습니다. 해당 상품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.',
-      en: '1. This site is the iamregent shop operated by REGENT INTERNATIONAL COMPANY LIMITED.\n2. An order is confirmed when you send the order by email (info@regentinter.com) or as a DM to @iamregent.th on Instagram and we confirm stock and the delivery schedule.\n3. Prices are shown in Thai baht (฿). International and domestic delivery may be included or quoted separately.\n4. Product colours and packaging may vary by manufacturer.\n5. Delivery times are estimates and may be delayed by customs, weather or other circumstances.\n6. No account is required. We collect your name, contact and address to process orders and requests.\n7. [Genuine products] Every item we sell is genuine and checked and packed at our Korea warehouse. If an item is ever found not to be genuine, we refund you in full.\n8. [Customs & labels] Imported orders go through Thai customs. Cosmetics and food that require Thai-language labelling or Thai FDA (อย.) registration are sold only when the required labelling and registration are in place. If customs delays an order, we will let you know the new schedule.\n9. [Damaged or wrong items] If your item arrives damaged or you receive the wrong product, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram. After we check it, we will resend the item or refund you in full. For cash on delivery (COD), please check the item in front of the courier and send us a photo.\n10. [Exchanges & returns] You can cancel anytime before dispatch. Change-of-mind exchanges or returns after delivery are accepted for unopened items — just contact us.\n11. [Group buys] Prepaid group buys are automatically refunded 100% within 3 business days if the target quantity isn\'t reached by the closing date (month-end, 23:59 Bangkok time). There are no refund fees — fees are on us.\n12. [Beauty & food notice] For beauty, health supplement and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur. These products are not medicines and are not intended to diagnose, treat or cure any disease.',
+      en: '1. This site is the iamregent shop operated by REGENT INTERNATIONAL COMPANY LIMITED.\n2. An order is confirmed when you send the order by email (info@regentinter.com) or as a DM to @iamregent.th on Instagram and we confirm stock and the delivery schedule.\n3. Prices are shown in Thai baht (฿). International and domestic delivery may be included or quoted separately.\n4. Product colours and packaging may vary by manufacturer.\n5. Delivery times are estimates and may be delayed by customs, weather or other circumstances.\n6. No account is required. We collect your name, contact and address to process orders and requests.\n7. [Genuine products] Every item we sell is genuine and checked and packed at our Korea warehouse. If an item is ever found to be counterfeit, we refund you in full.\n8. [Customs & labels] Imported orders go through Thai customs. Cosmetics and food that require Thai-language labelling or Thai FDA (อย.) registration are sold only when the required labelling and registration are in place. If customs delays an order, we will let you know the new schedule.\n9. [Damaged or wrong items] If your item arrives damaged or you receive the wrong product, send a photo on the day of delivery to info@regentinter.com or DM @iamregent.th on Instagram. After we check it, we will resend the item or refund you in full. For cash on delivery (COD), please check the item in front of the courier and send us a photo.\n10. [Exchanges & returns] You can cancel anytime before dispatch. Change-of-mind exchanges or returns after delivery are accepted for unopened items — just contact us.\n11. [Group buys] Prepaid group buys are automatically refunded 100% within 3 business days if the target quantity isn\'t reached by the closing date (month-end, 23:59 Bangkok time). There are no refund fees — transfer and payment fees are covered by us.\n12. [Beauty & food notice] For beauty, health supplement and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur. These products are not medicines and are not intended to diagnose, treat or cure any disease.',
       th: '1. เว็บไซต์นี้เป็นร้าน iamregent บริหารโดย REGENT INTERNATIONAL COMPANY LIMITED\n2. คำสั่งซื้อจะยืนยันเมื่อคุณส่งใบสั่งซื้อทางอีเมล (info@regentinter.com) หรือ DM Instagram @iamregent.th แล้วเราตรวจสต็อกและกำหนดส่งให้\n3. ราคาแสดงเป็นเงินบาทไทย (฿) ค่าขนส่งระหว่างประเทศและในไทยอาจรวมอยู่หรือแจ้งแยก\n4. สีและบรรจุภัณฑ์อาจแตกต่างตามผู้ผลิต\n5. ระยะเวลาส่งเป็นเพียงการประมาณ อาจล่าช้าจากพิธีการศุลกากรหรือสภาพอากาศ\n6. ไม่ต้องสมัครสมาชิก เราเก็บชื่อ ช่องทางติดต่อ และที่อยู่เพื่อดำเนินการสั่งซื้อ\n7. [รับประกันของแท้] สินค้าทุกชิ้นเป็นของแท้ที่เราตรวจและแพ็กเองจากคลังเกาหลี หากพบว่าไม่ใช่ของแท้ เราคืนเงินเต็มจำนวน\n8. [ศุลกากรและฉลาก] สินค้านำเข้าต้องผ่านพิธีการศุลกากรไทย เครื่องสำอางและอาหารที่ต้องมีฉลากภาษาไทยหรือจดแจ้ง อย. ไทย จะวางขายเฉพาะสินค้าที่มีฉลากและเอกสารตามกฎหมายเท่านั้น หากศุลกากรล่าช้า เราจะแจ้งกำหนดใหม่ให้ทราบ\n9. [สินค้าเสียหายหรือส่งผิด] หากได้รับสินค้าเสียหายหรือไม่ตรงกับคำสั่งซื้อ ให้ถ่ายรูปในวันที่ได้รับส่งมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th เราจะตรวจสอบแล้วส่งใหม่หรือคืนเงินเต็มจำนวนให้ (กรณีเก็บเงินปลายทาง (COD) ตรวจสินค้าต่อหน้าพนักงานส่งของและถ่ายรูปส่งมา)\n10. [เปลี่ยนหรือคืนสินค้า] ยกเลิกได้ตลอดก่อนออกของ หลังได้รับสินค้าแล้วขอเปลี่ยนหรือคืนเพราะเปลี่ยนใจได้สำหรับสินค้ายังไม่แกะซีล ติดต่อเราได้เลย\n11. [ซื้อร่วมกัน] คำสั่งซื้อพรีเพด (Prepaid) หากไม่ครบจำนวนเป้าหมายภายในวันปิดรับ (สิ้นเดือน 23:59 เวลาไทย) จะได้รับคืนเงิน 100% อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)\n12. [สินค้าความงามและอาหาร] สินค้าความงาม อาหารเสริม และอาหาร โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากหลังได้รับสินค้า ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ สินค้าเหล่านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
     }
   },
@@ -3843,8 +3842,8 @@ function restartHero() {
 
 /* ---------- quick categories ---------- */
 var QUICK_SPECIAL = [
-  { k: 'bkk', ico: '⚡', label: { ko: '방콕 바로배송', en: 'Bangkok stock', th: 'สต็อก กทม.' } },
-  { k: 'kr', ico: '✈️', label: { ko: '한국 합포장', en: 'Korea bundle', th: 'รวมส่ง' } },
+  { k: 'bkk', ico: '⚡', label: { ko: '방콕 바로배송', en: 'Bangkok Express', th: 'สต็อก กทม.' } },
+  { k: 'kr', ico: '✈️', label: { ko: '한국 합포장', en: 'Korea Bundle', th: 'รวมส่งจากเกาหลี' } },
   { k: 'gb', ico: '💎', label: { ko: '공동구매', en: 'Group Buy', th: 'ซื้อร่วมกัน' } },
   { k: 'req', ico: '🙋', label: { ko: '이거 사주세요', en: 'Buy for Me', th: 'ฝากซื้อ' } }
 ];
@@ -4490,7 +4489,7 @@ function renderDetail() {
         '</div></div>' +
         '<div class="pdp-info">' +
           '<div class="pd-brand">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) + (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
-          '<h1 class="pd-name">' + esc(pick(p.name)) + '</h1>' +
+          '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
           '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
           '<div class="pd-price">' + priceRows(p.price, p.was) + '</div>' +
           '<div class="pd-acts boxed">' +
