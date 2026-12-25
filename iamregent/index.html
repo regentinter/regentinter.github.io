@@ -79,6 +79,7 @@
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;600;700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Jua&family=Krub:wght@600&display=swap"> <!-- [2026-12-25] .aka 3개국어 부제를 고은이네 배지와 같은 글꼴로 -->
 <style>
 :root{
   /* 60-30-10 · 60% white & off-white surfaces, 30% charcoal ink, 10% accent */
@@ -147,28 +148,33 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .logo img{height:64px;width:auto;max-width:none;aspect-ratio:1200/360} /* [2026-12-25] 헤더 로고 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) · 기본 로고도 1200×360 통일 캔버스 */
 /* [2026-12-18] 로고 옆 3개국어 배지(.aka): 회색 박스·테두리 제거 → 고은이네처럼 배경 없는 인라인 텍스트(브랜드 블루), 로고 'REGENT' 하단선에 맞춤 */
 .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
+/* [2026-12-25] .aka 3개국어 부제 글꼴을 고은이네 헤더 배지(Goeunshop · 고은이네)와 통일 —
+   한 Jua 400 · 영 Fredoka 600 · 태 Krub 600(Fredoka에 맞는 둥근 획) · 구분점 Fredoka 700.
+   크기는 고은이네 배지(1390×178 → 17px 높이로 표시) 실측 그대로: 영 15.3px · 한 14.9px(.975em) · 점 13px(.85em) */
 .aka{
-  display:inline-flex;align-items:baseline;gap:6px;flex-wrap:nowrap;
+  display:inline-flex;align-items:baseline;gap:.22em;flex-wrap:wrap;row-gap:1px;max-width:100%;
   border:0;border-radius:0;padding:0;
   background:linear-gradient(90deg,#1E40AF 0%,#3B6DFC 55%,#0EA5E9 100%);
   -webkit-background-clip:text;background-clip:text;
   -webkit-text-fill-color:transparent;color:transparent;
-  font-size:11px;font-weight:800;
-  letter-spacing:.02em;white-space:nowrap;line-height:1.25;
+  font-size:15.3px;font-weight:600;
+  letter-spacing:-.01em;line-height:1.25;
   margin-bottom:0;
 }
-.aka b{font-weight:800}
-.aka i{font-style:normal;color:#93C5FD;-webkit-text-fill-color:#93C5FD;font-weight:800}
-/* [2026-12-23] .aka 3개국어 표기: 글자별 브랜드 글꼴 고정 — 한 Pretendard · 영 Inter · 태 Prompt/Noto Sans Thai (ko 통일 규칙보다 우선) */
-.aka b.aka-kr{font-family:'Pretendard',sans-serif !important}
-.aka b.aka-en{font-family:'Inter',sans-serif !important}
-.aka b.aka-th{font-family:'Prompt','Noto Sans Thai',sans-serif !important}
-@media (max-width:1200px){ .aka{font-size:10px;gap:4px} }
+.aka b{font-weight:600;white-space:nowrap}
+.aka i{font-style:normal;font-family:'Fredoka','Inter',sans-serif !important;color:#93C5FD;-webkit-text-fill-color:#93C5FD;font-weight:700;font-size:.85em;letter-spacing:0}
+.aka-w{display:inline-flex;align-items:baseline;gap:.22em} /* 줄바꿈 단위: 구분점은 뒤 글자에 붙어 한 줄 끝에 점만 남지 않는다 */
+.aka b.aka-kr{font-family:'Jua','Pretendard',sans-serif !important;font-weight:400 !important;font-size:.975em;letter-spacing:-.01em}
+.aka b.aka-en{font-family:'Fredoka','Inter',sans-serif !important;font-weight:600 !important;letter-spacing:-.01em}
+.aka b.aka-th{font-family:'Krub','Noto Sans Thai',sans-serif !important;font-weight:600 !important;letter-spacing:0}
+@media (max-width:640px){ .aka{font-size:13.5px} }
 @media (max-width:1000px){
   .brand-wrap{flex-direction:column;align-items:flex-start;gap:5px}
-  .aka{font-size:10px;gap:4px;margin-bottom:0}
+  .aka{margin-bottom:0}
 }
-@media (max-width:560px){ .aka{font-size:9.2px;gap:3px} }
+@media (max-width:430px){ .aka{font-size:11.5px} }
+@media (max-width:385px){ .aka{font-size:9.2px} }
+@media (max-width:344px){ .aka{font-size:8.8px} }
 @media (max-width:1000px){ .logo img{height:54px} .hd-in{min-height:80px;gap:14px} }
 @media (min-width:1001px) and (max-width:1024px){ .logo img{height:54px} }
 @media (max-width:768px){ .logo img{height:42px} }
@@ -1474,7 +1480,9 @@ html[lang="ko"] .brand-hero .kicker2{color:#C3CAD8}
 html[lang="ko"] .rcrm-root h2,html[lang="ko"] .rcrm-root h3{font-weight:600}
 html[lang="ko"] strong,html[lang="ko"] b{font-weight:500}
 html[lang="ko"] .hd-btn .cnt,html[lang="ko"] .alert-opt b,html[lang="ko"] .alert-fld label,html[lang="ko"] .alert-done b,html[lang="ko"] .kicker,html[lang="ko"] .slide h1,html[lang="ko"] .slide h2,html[lang="ko"] .hero-cta,html[lang="ko"] .v em,html[lang="ko"] .hn-btn,html[lang="ko"] .hn-count,html[lang="ko"] .sec-t,html[lang="ko"] .countdown,html[lang="ko"] .rank,html[lang="ko"] .shiptag,html[lang="ko"] .quick-add,html[lang="ko"] .card-brand,html[lang="ko"] .price-stack .p-off,html[lang="ko"] .price-stack .p-now,html[lang="ko"] .add-mini,html[lang="ko"] .gb-name,html[lang="ko"] .gb-price .p-off,html[lang="ko"] .gb-pre,html[lang="ko"] .gb-tag,html[lang="ko"] .gb-join,html[lang="ko"] .panel-h,html[lang="ko"] .form label.fl,html[lang="ko"] .req-submit,html[lang="ko"] .mr-name,html[lang="ko"] .mr-st,html[lang="ko"] .mr-btn,html[lang="ko"] .ticket-title,html[lang="ko"] .badge-g,html[lang="ko"] .tk-field label,html[lang="ko"] .tk-btn,html[lang="ko"] .tk-dot,html[lang="ko"] .tk-t,html[lang="ko"] .tk-date,html[lang="ko"] .trust-t,html[lang="ko"] .svc-kicker,html[lang="ko"] .svc-title,html[lang="ko"] .svc-detail,html[lang="ko"] .svc-arrow,html[lang="ko"] .svc-label,html[lang="ko"] .svc-hero h3,html[lang="ko"] .svc-block h4,html[lang="ko"] .svc-day,html[lang="ko"] .ft-c h4,html[lang="ko"] .ft-mail,html[lang="ko"] .ft-fam label,html[lang="ko"] .ft-brandline,html[lang="ko"] .ft-app,html[lang="ko"] .ft-zone,html[lang="ko"] .faq-item summary,html[lang="ko"] .faq-item summary::after,html[lang="ko"] .cartbar-t,html[lang="ko"] .checkout-btn,html[lang="ko"] .sheet-head strong,html[lang="ko"] .drawer-head strong,html[lang="ko"] .cart-group-h,html[lang="ko"] .qty button,html[lang="ko"] .qty span,html[lang="ko"] .sum-line b,html[lang="ko"] .sh-preview .nm,html[lang="ko"] .sh-preview .pr .p-off,html[lang="ko"] .sh-preview .pr .p-now,html[lang="ko"] .sh-tile,html[lang="ko"] .sh-url .lbl,html[lang="ko"] .pdp-back,html[lang="ko"] .pd-brand,html[lang="ko"] .pd-name,html[lang="ko"] .pd-price .p-off,html[lang="ko"] .pd-price .p-now,html[lang="ko"] .pd-rev-head,html[lang="ko"] .pd-rev-head b,html[lang="ko"] .pd-rev-head em,html[lang="ko"] .pd-rc-top,html[lang="ko"] .pd-rev-btn,html[lang="ko"] .rev-sub,html[lang="ko"] .pd-act,html[lang="ko"] .pd-detail-btn,html[lang="ko"] .pd-zoom-btn,html[lang="ko"] .pd-lb-ctrl .pd-lb-reset,html[lang="ko"] .pd-lb-val,html[lang="ko"] .pdp-lbl .req,html[lang="ko"] .pdp-qty .qty span,html[lang="ko"] .pdp-total b,html[lang="ko"] .pdp-shipsum .row b,html[lang="ko"] .pdp-buybig,html[lang="ko"] .pdp-buy2 button,html[lang="ko"] .gift-box .gh,html[lang="ko"] .pdp-side-h,html[lang="ko"] .pdp-tab,html[lang="ko"] .pdp-sec-h,html[lang="ko"] .pd-detail-kicker,html[lang="ko"] .pd-detail-badges span,html[lang="ko"] .pd-detail-tbl th,html[lang="ko"] .pd-detail-block b,html[lang="ko"] .pdp-shiprow> b,html[lang="ko"] .pdp-shiprow strong,html[lang="ko"] .pdp-mbar button,html[lang="ko"] .btn-primary,html[lang="ko"] .btn-secondary,html[lang="ko"] .pay-opt .pt,html[lang="ko"] .order-no,html[lang="ko"] .brand-hero .kicker2,html[lang="ko"] .brand-hero h3,html[lang="ko"] .benefit-no,html[lang="ko"] .benefit-t,html[lang="ko"] .mail-line,html[lang="ko"] .step-block h3,html[lang="ko"] .pdp-sub-h,html[lang="ko"] .qna-box h4,html[lang="ko"] .qna-btn,html[lang="ko"] .qna-item .q,html[lang="ko"] .pd-seller-top b,html[lang="ko"] .pd-seller-row b{font-weight:600}
-html[lang="ko"] .aka,html[lang="ko"] .aka b,html[lang="ko"] .aka i{font-weight:800 !important}
+html[lang="ko"] .aka b.aka-kr{font-weight:400 !important} /* [2026-12-25] Jua는 400 한 가지 굵기라 가짜 굵게 방지 */
+html[lang="ko"] .aka b.aka-en,html[lang="ko"] .aka b.aka-th{font-weight:600 !important}
+html[lang="ko"] .aka i{font-family:'Fredoka','Inter',sans-serif !important;font-weight:700 !important} /* 구분점도 ko 통일 글꼴(Pretendard) 대신 Fredoka 유지 */
 html[lang="ko"] .hero-chips span,html[lang="ko"] .sort select,html[lang="ko"] .card-name,html[lang="ko"] .gb-meta,html[lang="ko"] .req-stat,html[lang="ko"] .svc-chips span,html[lang="ko"] .svc-step-t,html[lang="ko"] .ft-brandline small,html[lang="ko"] .ft-sns,html[lang="ko"] .ft-legal-links button,html[lang="ko"] .ft-biz b,html[lang="ko"] .ci-name,html[lang="ko"] .ci-del,html[lang="ko"] .pd-rc-star,html[lang="ko"] .rev-item-top,html[lang="ko"] .rev-item-top b,html[lang="ko"] .rev-del,html[lang="ko"] .pd-zoom-btn .tip,html[lang="ko"] .pd-zoomp-tag,html[lang="ko"] .pd-lb-title,html[lang="ko"] .pd-lb-hint,html[lang="ko"] .pd-lb-ctrl button,html[lang="ko"] .pdp-select select,html[lang="ko"] .btn-plain,html[lang="ko"] .err,html[lang="ko"] .order-no small,html[lang="ko"] .brand-hero .pending,html[lang="ko"] .toast,html[lang="ko"] .pd-sec-head em,html[lang="ko"] .pdp-tab em,html[lang="ko"] .qna-hint a,html[lang="ko"] .qna-item .q span,html[lang="ko"] .pd-reco-n{font-weight:500}
 html[lang="ko"] .grid-count,html[lang="ko"] .card-ship,html[lang="ko"] .trust-point,html[lang="ko"] .svc-sum,html[lang="ko"] .cartbar-c,html[lang="ko"] .free-hint,html[lang="ko"] .pdp-crumb,html[lang="ko"] .pd-rev-i,html[lang="ko"] .pd-rc-meta,html[lang="ko"] .rev-item-top span,html[lang="ko"] .pdp-lbl,html[lang="ko"] .pdp-static,html[lang="ko"] .pdp-qty .lbl,html[lang="ko"] .pdp-total span,html[lang="ko"] .pd-detail-sub,html[lang="ko"] .sheet-inapp,html[lang="ko"] .pd-sec-write{font-weight:400}
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
@@ -1574,7 +1582,7 @@ html.xmas-season .aka i{
     <div class="brand-wrap">
       <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
-      <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><b class="aka-kr">아이엠리젠트</b><i>·</i><b class="aka-en">I am Regent</b><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span>
+      <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><span class="aka-w"><b class="aka-kr">아이엠리젠트</b></span><span class="aka-w"><i>·</i><b class="aka-en">I am Regent</b></span><span class="aka-w"><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span></span>
     </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
       <input id="q" type="search" autocomplete="off" data-i18n-ph="search.ph" placeholder="상품·카테고리 검색" aria-label="search">
