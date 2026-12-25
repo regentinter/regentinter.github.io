@@ -109,17 +109,17 @@
   }
   .nav {
     display: flex; align-items: center; justify-content: space-between;
-    height: 76px; gap: 16px;
+    height: 84px; gap: 16px;
   }
-  /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 56px · 태블릿(≤1024) 48px · 모바일(≤768) 38px · 초소형(≤360) 32px (기본·시즌 동일) */
-  /* [2026-12-25] 기본 로고도 1200×360 통일 캔버스 자산 — aspect-ratio 1200/360 (헤더 높이 사다리 56/48/38/32px 유지) */
-  .brand img { height: 56px; width: auto; display: block; aspect-ratio: 1200 / 360; }
+  /* [2026-12-25] 헤더 로고 높이 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) */
+  /* [2026-12-25] 기본 로고도 1200×360 통일 캔버스 자산 — aspect-ratio 1200/360 (헤더 높이 사다리 64/54/42/34px) */
+  .brand img { height: 64px; width: auto; display: block; aspect-ratio: 1200 / 360; }
   @media (max-width: 1024px) {
-    .brand img { height: 48px; }
+    .brand img { height: 54px; }
   }
   @media (max-width: 640px) {
     .nav { height: 68px; }
-    .brand img { height: 48px; }
+    .brand img { height: 54px; }
   }
   .nav-links {
     display: flex; gap: 26px; align-items: center;
@@ -255,12 +255,12 @@
     .nav-shop-item { touch-action: manipulation; }
   }
   @media (max-width: 1000px) { .nav-links { gap: 16px; } }
-  section[id] { scroll-margin-top: 86px; }
+  section[id] { scroll-margin-top: 94px; }
   @media (max-width: 900px) {
     .nav { flex-wrap: wrap; height: auto; padding: 10px 22px; }
     /* overflow-x:auto also clips vertically — that cut the SHOP dropdown off in tablet / phone-desktop widths */
     .nav-links { order: 3; width: 100%; flex-wrap: wrap; overflow: visible; padding-top: 8px; border-top: 1px solid var(--line); gap: 12px 16px; }
-    section[id] { scroll-margin-top: 124px; }
+    section[id] { scroll-margin-top: 130px; }
   }
 
   .lang-switch {
@@ -576,7 +576,7 @@
   .about-tab:hover, .about-tab:focus-visible { color: var(--navy); outline: none; }
   .about-tab:hover::after, .about-tab:focus-visible::after, .about-tab.active::after { transform: scaleX(1); }
   .about-tab.active, .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); }
-  .about-panel { display: block; scroll-margin-top: 84px; }
+  .about-panel { display: block; scroll-margin-top: 92px; }
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
   .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
 
@@ -1005,8 +1005,8 @@
   #business { background: #eef2f7; }
   #special-project { background: #ffffff; }
   #about { background: #eef2f7; }
-  #about-contact-tab { scroll-margin-top: 92px; }
-  .contact-collab { scroll-margin-top: 92px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
+  #about-contact-tab { scroll-margin-top: 100px; }
+  .contact-collab { scroll-margin-top: 100px; margin-top: 34px; padding-top: 28px; border-top: 1px solid var(--line); }
   /* 사업 협업 문의 — 기본 접힘, 바를 누르면 펼침 (밝은 DIRECT CONTACT 배경용 색) */
   .cc-toggle {
     width: 100%; display: flex; align-items: center; justify-content: space-between; gap: 14px;
@@ -1084,7 +1084,7 @@
       flex-wrap: nowrap; height: 56px; padding: 0 14px; gap: 6px; align-items: center;
       justify-content: flex-start;
     }
-    .brand img { height: 38px; }
+    .brand img { height: 42px; }
     .nav-links { display: none; }
     .lang-switch { margin-left: auto; flex: none; border-color: #cbd5e1; }
     .lang-btn { padding: 4px 7px; font-size: 10px; letter-spacing: 0; }
@@ -1297,7 +1297,7 @@
     .m-ig { font-size: 10.5px; padding: 0 9px; }
     .m-shop .nav-shop-btn { font-size: 11.5px; letter-spacing: 0.04em; }
     .lang-btn { padding: 4px 5px; font-size: 9.5px; }
-    .brand img { height: 32px; }
+    .brand img { height: 34px; }
     h1, .hero-title { font-size: 22px; }
   }
 
@@ -1478,10 +1478,10 @@ html[lang="ko"] .sec-sub{font-weight:400}
 </style>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
-.brand img.is-xmas-logo{height:56px;width:auto;aspect-ratio:1200/360;max-width:none}
-@media (max-width:1024px){.brand img.is-xmas-logo{height:48px}}
-@media (max-width:768px){.brand img.is-xmas-logo{height:38px}}
-@media (max-width:360px){.brand img.is-xmas-logo{height:32px}}
+.brand img.is-xmas-logo{height:64px;width:auto;aspect-ratio:1200/360;max-width:none}
+@media (max-width:1024px){.brand img.is-xmas-logo{height:54px}}
+@media (max-width:768px){.brand img.is-xmas-logo{height:42px}}
+@media (max-width:360px){.brand img.is-xmas-logo{height:34px}}
 /* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
 html.xmas-season{scroll-padding-top:36px}
 html.xmas-season body{padding-top:36px}
