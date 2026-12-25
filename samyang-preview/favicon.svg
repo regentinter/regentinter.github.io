@@ -1,7 +1,7 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64" role="img" aria-label="SAMYANG Lens Thailand">
   <style>
     .blade{fill:#1F2B7B}
-    .core{fill:#98742E}
+    .core{fill:#D4AF37}
     @media (prefers-color-scheme: dark){.blade{fill:#FFFFFF}}
   </style>
   <mask id="ap">
