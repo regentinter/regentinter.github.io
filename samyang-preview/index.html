@@ -14,25 +14,17 @@
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
 :root{
-  --bg:#0B0B0C; --bg2:#161618; --panel:#161618;
-  --line:rgba(255,255,255,.10); --line2:rgba(255,255,255,.19);
-  --text:#F5F5F7; --text2:#c6c8cd; --muted:#989ba1; --dim:#6d7076;
-  --red:#e3261e; --red2:#ff5a4f;
-  --r:14px; --maxw:1180px;
+  --bg:#FFFFFF; --bg2:#F5F5F7; --well:#F5F5F7; --well2:#F8F9FA;
+  --line:#E5E7EB; --line2:#ECEEF1; --line3:#D1D5DB;
+  --text:#111827; --text2:#374151; --muted:#6B7280; --dim:#9CA3AF;
+  --red:#D9232E; --red2:#B81B26;
+  --ink:#111827; --ink-h:#000000; --green:#06C755;
+  --r:18px; --maxw:1200px;
 }
-/* light (white) section scope — product store, promotions, forms */
-.light{
-  --text:#0B0B0C; --text2:#2a2c30; --muted:#54585f; --dim:#6e727a;
-  --line:rgba(11,11,12,.11); --line2:rgba(11,11,12,.20);
-  --bg:#FFFFFF; --bg2:#F5F5F7; --panel:#FFFFFF;
-  --red:#e3261e; --red2:#c91c14;
-  color:var(--text); background:var(--bg);
-}
-.light.alt{background:var(--bg2);border-block:1px solid var(--line)}
 *{box-sizing:border-box}
 html{scroll-behavior:smooth;-webkit-text-size-adjust:100%}
 body{margin:0;background:var(--bg);color:var(--text);font-family:'Inter','Noto Sans Thai',system-ui,-apple-system,'Segoe UI',sans-serif;font-size:16px;line-height:1.62;-webkit-font-smoothing:antialiased;overflow-x:hidden}
-html[data-ui-lang="th"] h1,html[data-ui-lang="th"] h2,html[data-ui-lang="th"] h3{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;font-weight:600;letter-spacing:0}
+html[data-ui-lang="th"] h1,html[data-ui-lang="th"] h2,html[data-ui-lang="th"] h3,html[data-ui-lang="th"] h4{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;font-weight:600;letter-spacing:0}
 html[data-ui-lang="ko"] body{font-family:'Pretendard Variable','Pretendard','Inter','Noto Sans Thai',system-ui,sans-serif;word-break:keep-all;overflow-wrap:anywhere}
 html[data-ui-lang="ko"] h1,html[data-ui-lang="ko"] h2,html[data-ui-lang="ko"] h3,html[data-ui-lang="ko"] h4{font-family:'Pretendard Variable','Pretendard','Inter','Noto Sans Thai',sans-serif;font-weight:700;letter-spacing:-.02em;word-break:keep-all}
 img,svg{max-width:100%}
@@ -47,379 +39,432 @@ html[data-ui-lang="ko"] [data-lang]:not([data-lang="ko"]){display:none !importan
 body.lock{overflow:hidden}
 
 .wrap{width:min(var(--maxw),100% - 48px);margin-inline:auto}
-.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.22em;color:var(--red2);text-transform:uppercase;font-family:'Inter',sans-serif}
+.eyebrow{display:inline-flex;align-items:center;gap:10px;font-size:12px;font-weight:700;letter-spacing:.2em;color:var(--red);text-transform:uppercase;font-family:'Inter',sans-serif}
 .eyebrow::before{content:"";width:22px;height:2px;background:var(--red);display:inline-block}
-.sec{padding:84px 0;position:relative}
-.sec.small{padding:56px 0}
-.sec-head{max-width:760px;margin-bottom:36px}
-.sec-head h2{font-size:clamp(28px,3.4vw,42px);margin:14px 0 12px}
+.sec{padding:88px 0;position:relative;background:#fff}
+.sec.band{background:var(--bg2);border-block:1px solid var(--line2);padding:76px 0}
+.sec-head{max-width:760px;margin-bottom:34px}
+.sec-head h2{font-size:clamp(28px,3vw,40px);margin:12px 0 12px;color:var(--text)}
 .sec-head p{color:var(--muted);font-size:16px;max-width:680px}
+section[id],div[id]{scroll-margin-top:86px}
 
-/* top announcement bar */
-.topbar{background:#0B0B0C;color:#F5F5F7;font-size:12.5px;line-height:1.4;border-bottom:1px solid var(--line)}
-.topbar-in{display:flex;align-items:center;justify-content:center;gap:10px;min-height:36px;padding:6px 0;text-align:center;flex-wrap:wrap}
-.tb-badge{font-family:'Inter',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.16em;border:1px solid rgba(255,255,255,.35);border-radius:2px;padding:1px 6px;white-space:nowrap}
-
-/* header */
-.hdr{position:sticky;top:0;z-index:60;background:rgba(11,12,14,.9);backdrop-filter:blur(14px);-webkit-backdrop-filter:blur(14px);border-bottom:1px solid var(--line)}
-.hdr-in{display:flex;align-items:center;gap:16px;height:72px}
-.brand{display:flex;align-items:center;gap:11px;text-decoration:none;flex:0 0 auto}
+/* ===== sticky white header ===== */
+.hdr{position:sticky;top:0;z-index:60;background:rgba(255,255,255,.86);backdrop-filter:saturate(180%) blur(18px);-webkit-backdrop-filter:saturate(180%) blur(18px);border-bottom:1px solid var(--line2)}
+.hdr-in{display:flex;align-items:center;gap:18px;height:68px}
+.brand{display:flex;align-items:center;gap:10px;text-decoration:none;color:var(--text);flex:0 0 auto}
 .brand-ico{width:30px;height:30px;flex:0 0 auto}
-.brand-t b{display:block;font-family:'Inter',sans-serif;font-size:17px;font-weight:800;letter-spacing:.2em;line-height:1}
-.brand-t i{display:block;font-style:normal;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.32em;color:var(--red2);margin-top:4px;line-height:1}
-.brand-sub{font-size:10.5px;color:var(--dim);border-left:1px solid var(--line2);padding-left:14px;line-height:1.35;letter-spacing:.02em}
-.nav{display:flex;gap:17px;margin-left:auto;align-items:center}
-.nav a{color:var(--text2);text-decoration:none;font-size:13.5px;font-weight:500;white-space:nowrap;transition:color .15s}
-.nav a:hover{color:#fff}
-.nav-ev{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--text);font-size:12.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;white-space:nowrap;line-height:1.4}
-.nav-ev:hover{border-color:rgba(255,255,255,.55);color:#fff}
-.nav-ev .ev-live{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
-.lang{display:inline-flex;border:1px solid var(--line2);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
-.lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.05em;padding:5px 9px;border-radius:999px;cursor:pointer;line-height:1.4}
-.lang button[aria-pressed="true"]{background:#F5F5F7;color:#0B0B0C}
+.brand-t b{display:block;font-family:'Inter',sans-serif;font-size:17px;font-weight:800;letter-spacing:.18em;line-height:1;color:var(--text)}
+.brand-t i{display:block;font-style:normal;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.3em;color:var(--red);margin-top:4px;line-height:1}
+.brand-sub{font-size:10.5px;color:var(--dim);border-left:1px solid var(--line);padding-left:14px;line-height:1.35;letter-spacing:.02em}
+.nav{display:flex;gap:24px;margin-left:auto;align-items:center}
+.nav a{color:#4B5563;text-decoration:none;font-size:14px;font-weight:500;white-space:nowrap;transition:color .15s}
+.nav a:hover{color:var(--text)}
+.lang{display:inline-flex;background:#F3F4F6;border:1px solid var(--line);border-radius:999px;padding:3px;gap:2px;flex:0 0 auto}
+.lang button{background:transparent;border:0;color:var(--muted);font-size:12px;font-weight:700;letter-spacing:.05em;padding:5px 10px;border-radius:999px;cursor:pointer;line-height:1.4}
+.lang button[aria-pressed="true"]{background:#fff;color:var(--text);box-shadow:0 1px 3px rgba(17,24,39,.14)}
 .lang button[hidden]{display:none !important}
-.cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;border-radius:10px;border:1px solid var(--line2);background:transparent;cursor:pointer;padding:0}
-.cart-btn:hover{border-color:rgba(255,255,255,.55)}
-.cart-btn svg{width:20px;height:20px;stroke:#F5F5F7;fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
+.cart-btn{position:relative;display:inline-flex;align-items:center;justify-content:center;width:42px;height:42px;flex:0 0 auto;border-radius:12px;border:1px solid var(--line);background:#fff;cursor:pointer;padding:0;transition:background .15s,border-color .15s}
+.cart-btn:hover{background:var(--bg2);border-color:var(--line3)}
+.cart-btn svg{width:20px;height:20px;stroke:var(--ink);fill:none;stroke-width:1.7;stroke-linecap:round;stroke-linejoin:round}
 .cart-count{position:absolute;top:-7px;right:-7px;min-width:20px;height:20px;padding:0 5px;border-radius:999px;background:var(--red);color:#fff;font-family:'Inter',sans-serif;font-size:11px;font-weight:800;line-height:20px;text-align:center;display:none}
 .cart-count.show{display:block}
-.burger{display:none;width:40px;height:40px;border:1px solid var(--line2);border-radius:10px;background:transparent;cursor:pointer;padding:0;align-items:center;justify-content:center;flex:0 0 auto}
-.burger span{display:block;width:16px;height:1.6px;background:#fff;position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:#fff}
+.burger{display:none;width:42px;height:42px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;flex:0 0 auto}
+.burger span{display:block;width:16px;height:1.6px;background:var(--ink);position:relative}
+.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--ink)}
 .burger span::before{top:-5px}.burger span::after{top:5px}
-.drawer{display:none;border-top:1px solid var(--line);background:#0d0f12}
+.drawer{display:none;border-top:1px solid var(--line2);background:#fff}
 .drawer.open{display:block}
-.drawer a,.drawer button.ev-drawer{display:block;width:100%;text-align:left;padding:14px 24px;color:var(--text2);text-decoration:none;border:0;border-bottom:1px solid var(--line);background:transparent;font-size:15px;cursor:pointer}
+.drawer a,.drawer button.ev-drawer{display:block;width:100%;text-align:left;padding:14px 24px;color:var(--text);text-decoration:none;border:0;border-bottom:1px solid #F1F2F5;background:transparent;font-size:15px;font-weight:500;cursor:pointer}
 .drawer > :last-child{border-bottom:0}
 
-/* hero */
-.hero{position:relative;overflow:hidden;border-bottom:1px solid var(--line)}
-.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(760px 520px at 82% 42%,rgba(227,38,30,.06),transparent 66%)}
-.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.04fr) minmax(0,.96fr);gap:28px;align-items:center;padding:70px 0 58px}
-.hero h1{font-size:clamp(30px,2.95vw,42px);line-height:1.1;letter-spacing:-.025em}
-html[data-ui-lang="th"] .hero h1{font-size:clamp(28px,3.4vw,46px);line-height:1.3;font-weight:600;letter-spacing:0}
-html[data-ui-lang="ko"] .hero h1{font-size:clamp(30px,3.1vw,46px);line-height:1.24;letter-spacing:-.025em}
-.hero h1 .accent{color:var(--red2)}
-.hero-kicker{margin-bottom:20px}
-.hero-sub{margin-top:22px;color:var(--text2);font-size:17px;max-width:580px;line-height:1.7}
-.hero-cta{display:flex;flex-wrap:wrap;gap:10px;margin-top:28px}
+/* ===== light studio hero ===== */
+.hero{position:relative;overflow:hidden;background:linear-gradient(180deg,#FBFBFD 0%,#F5F5F7 100%);border-bottom:1px solid var(--line2)}
+.hero::before{content:"";position:absolute;inset:0;pointer-events:none;background:radial-gradient(680px 480px at 80% 44%,rgba(255,255,255,.95),transparent 70%)}
+.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:36px;align-items:center;padding:86px 0 80px}
+.hero-badge{display:inline-flex;align-items:center;gap:8px;background:#fff;border:1px solid var(--line);border-radius:999px;padding:7px 14px;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.16em;color:var(--text2);box-shadow:0 1px 2px rgba(17,24,39,.04)}
+.hero-badge .hdot{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+.hero h1{font-size:clamp(32px,3.3vw,52px);line-height:1.08;letter-spacing:-.03em;color:var(--text)}
+html[data-ui-lang="th"] .hero h1{font-size:clamp(30px,3.5vw,48px);line-height:1.26;font-weight:600;letter-spacing:0}
+html[data-ui-lang="ko"] .hero h1{font-size:clamp(32px,3.4vw,50px);line-height:1.2;letter-spacing:-.03em}
+.hero h1 .accent{color:var(--red)}
+.hero-kicker{margin-bottom:22px}
+.hero-badges{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+.hero-soon{display:inline-flex;align-items:center;border-radius:999px;padding:7px 14px;background:var(--red);color:#fff;font-family:'Inter','Noto Sans Thai',sans-serif;font-size:11px;font-weight:700;letter-spacing:.08em;line-height:1.35}
+html[data-ui-lang="th"] .hero-soon{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif;letter-spacing:.02em}
+html[data-ui-lang="ko"] .hero-soon{font-family:'Pretendard Variable','Pretendard','Inter',sans-serif;letter-spacing:-.01em}
+.hero-sub{margin-top:22px;color:#4B5563;font-size:16.5px;max-width:600px;line-height:1.72}
+.hero-trust{list-style:none;margin:20px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px 20px}
+.hero-trust li{display:flex;align-items:center;gap:7px;font-size:13px;color:var(--text2);font-weight:500;line-height:1.45}
+.hero-trust li svg{width:15px;height:15px;flex:0 0 auto;color:var(--red)}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:22px;margin-top:30px}
 .hero-art{position:relative;display:flex;justify-content:flex-end}
-.hero-art svg{width:min(100%,440px);height:auto;display:block;filter:drop-shadow(0 30px 70px rgba(0,0,0,.55))}
+.hero-art svg{width:min(100%,470px);height:auto;display:block;filter:drop-shadow(0 30px 60px rgba(17,24,39,.10))}
 .spin-slow{transform-origin:280px 280px;animation:spin 90s linear infinite}
 @keyframes spin{to{transform:rotate(360deg)}}
 @media (prefers-reduced-motion:reduce){.spin-slow{animation:none}}
-.hero-strip{position:relative;border-top:1px solid var(--line)}
-.hero-strip ul{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr))}
-.hero-strip li{display:flex;align-items:center;gap:10px;padding:18px 20px 18px 0;color:var(--text2);font-size:13.5px;line-height:1.45}
-.hero-strip li + li{border-left:1px solid var(--line);padding-left:20px}
-.hero-strip .dot{width:5px;height:5px;border-radius:50%;background:rgba(255,255,255,.34);flex:0 0 auto}
 
-/* buttons */
-.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:10px;padding:13px 18px;font-weight:700;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,filter .15s,border-color .15s,background .15s;line-height:1.3;text-align:center}
+/* ===== buttons ===== */
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:12px;padding:14px 22px;font-weight:700;font-size:14.5px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;line-height:1.3;text-align:center}
 .btn:hover{transform:translateY(-1px)}
-.btn-primary{background:#F5F5F7;color:#0B0B0C}
-.btn-primary:hover{filter:brightness(.9)}
-.btn-ghost{border-color:var(--line2);color:var(--text);background:transparent}
-.btn-ghost:hover{border-color:rgba(255,255,255,.45)}
-.light .btn-primary{background:#0B0B0C;color:#fff}
-.light .btn-ghost{background:transparent;border-color:var(--line2);color:var(--text)}
-.light .btn-ghost:hover{border-color:#0B0B0C}
-.btn-sm{padding:9px 12px;font-size:12.5px;border-radius:8px}
+.btn-primary{background:var(--ink);color:#fff}
+.btn-primary:hover{background:var(--ink-h)}
+.btn-ghost{background:#fff;border-color:var(--line3);color:var(--text)}
+.btn-ghost:hover{border-color:var(--ink)}
+.btn-sm{padding:9px 14px;font-size:12.5px;border-radius:10px}
 .btn-block{width:100%}
-.dot{width:8px;height:8px;border-radius:50%;display:inline-block;flex:0 0 auto}
+.hero-link{background:none;border:0;padding:0 0 2px;cursor:pointer;font:inherit;font-size:14.5px;font-weight:700;color:var(--text);text-decoration:none;border-bottom:1px solid var(--dim);line-height:1.4}
+.hero-link:hover{color:var(--red);border-bottom-color:var(--red)}
 
 /* ===== store: bestsellers ===== */
-.range-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--muted)}
-.range-bar .rb-tag{font-family:'Inter',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line2);border-radius:2px;padding:2px 7px}
+.range-bar{display:flex;align-items:center;gap:12px;flex-wrap:wrap;border:1px solid var(--line);background:var(--well2);border-radius:14px;padding:12px 16px;margin-bottom:20px;font-size:13px;color:var(--muted)}
+.range-bar .rb-tag{font-family:'Inter',sans-serif;font-weight:700;font-size:10.5px;letter-spacing:.16em;color:var(--muted);border:1px solid var(--line3);border-radius:999px;padding:2px 9px}
 .range-bar b{font-family:'Inter',sans-serif;font-size:15px;color:var(--text);letter-spacing:.01em}
-.best-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.pcard{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:border-color .18s,transform .18s,box-shadow .18s;outline:none}
-.pcard:hover,.pcard:focus-visible{border-color:rgba(11,11,12,.5);transform:translateY(-2px);box-shadow:0 14px 32px rgba(11,11,12,.10)}
+.best-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:20px}
+.pcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:10px 10px 0;overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .2s,box-shadow .2s,border-color .2s;outline:none}
+.pcard:hover,.pcard:focus-visible{transform:translateY(-4px);box-shadow:0 18px 40px rgba(17,24,39,.10);border-color:#DADDE4}
 .pcard.is-soon{border-style:dashed}
-.pimg{position:relative;aspect-ratio:4/3;background:radial-gradient(120% 120% at 70% 20%,#23262c 0%,#101216 55%,#07080a 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
-.pimg::before{content:"";position:absolute;inset:0;background:radial-gradient(220px 160px at 20% 100%,rgba(227,38,30,.20),transparent 70%)}
-.pimg-svg{position:relative;width:58%;height:auto;max-height:70%}
-.pimg-chip{position:absolute;left:10px;bottom:10px;font-size:10px;font-weight:600;letter-spacing:.02em;color:rgba(255,255,255,.72);background:rgba(0,0,0,.45);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:2px 8px;line-height:1.5}
-.pflag{position:absolute;top:10px;right:10px;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.06em;color:#fff;background:var(--red,#e3261e);border-radius:999px;padding:2px 8px;line-height:1.5}
-.pbody{padding:15px 16px 14px;display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
+.pimg{position:relative;aspect-ratio:4/3;background:var(--well);border-radius:12px;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.pimg-svg{position:relative;width:62%;height:auto;max-height:72%}
+.pimg-chip{position:absolute;left:9px;bottom:9px;font-size:10px;font-weight:600;letter-spacing:.02em;color:var(--muted);background:rgba(255,255,255,.78);border:1px solid var(--line);border-radius:999px;padding:2px 8px;line-height:1.5}
+.pflag{position:absolute;top:9px;right:9px;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:var(--red);border-radius:999px;padding:3px 9px;line-height:1.45}
+.pbody{padding:14px 8px 15px;display:flex;flex-direction:column;flex:1 1 auto;min-width:0}
 .pmeta{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
-.rank{font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:.12em;color:var(--red);white-space:nowrap;line-height:1.6}
-.mount{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.05em;font-weight:700;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 8px;line-height:1.6;white-space:nowrap}
-.pname{font-family:'Inter',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;margin-top:10px;line-height:1.3;overflow-wrap:anywhere}
+.rank{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.12em;color:var(--red);white-space:nowrap;line-height:1.6}
+.mount{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.04em;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:999px;padding:1px 8px;line-height:1.6;white-space:nowrap}
+.pname{font-family:'Inter',sans-serif;font-size:17px;font-weight:700;letter-spacing:-.01em;margin-top:10px;line-height:1.3;overflow-wrap:anywhere;color:var(--text)}
 .pdesc{margin-top:4px;color:var(--muted);font-size:13px;line-height:1.5}
-.pprice{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line2);display:flex;flex-direction:column;gap:2px}
+.pprice{margin-top:auto;padding-top:11px;border-top:1px dashed var(--line);display:flex;flex-direction:column;gap:2px}
 .pp-tba{font-size:13px;font-weight:700;color:var(--text);line-height:1.4}
-.pp-ref{font-family:'Inter',sans-serif;font-size:12px;color:var(--muted);line-height:1.4}
+.pp-ref{font-family:'Inter',sans-serif;font-size:12px;color:var(--dim);line-height:1.4}
 .pcta{display:flex;justify-content:flex-end;margin-top:9px}
-.pview{font-size:12px;font-weight:700;color:var(--text);border-bottom:1px solid var(--line2);padding-bottom:1px}
-.pcard:hover .pview{border-bottom-color:var(--text)}
+.pview{font-size:12px;font-weight:700;color:var(--text);border-bottom:1px solid transparent;padding-bottom:1px;transition:color .15s,border-color .15s}
+.pcard:hover .pview{color:var(--red);border-bottom-color:var(--red)}
 
-/* ===== special order (compact) ===== */
-.sp-compact{display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:36px;align-items:start}
-.sp-head h2{font-size:clamp(24px,2.6vw,32px);margin:12px 0 10px;line-height:1.28}
-.sp-head p{color:var(--muted);font-size:15px;line-height:1.68;max-width:480px}
-.sp-panel{background:#fff;border:1px solid var(--line);border-radius:16px;padding:22px}
-.sp-grid{display:grid;grid-template-columns:1fr 1fr;gap:12px}
-.field{display:flex;flex-direction:column;gap:6px;min-width:0}
+/* ===== special order (compact bar) ===== */
+#special{padding:0 0 88px}
+.sp-bar{background:var(--well);border-radius:22px;padding:30px 32px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:34px;align-items:start}
+.sp-head .eyebrow{font-size:11px}
+.sp-head h2{font-size:clamp(22px,2.2vw,28px);margin:10px 0 8px;line-height:1.3;color:var(--text)}
+.sp-head p{color:var(--muted);font-size:14.5px;line-height:1.68;max-width:420px}
+.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field.full{grid-column:1/-1}
-.field label{font-size:12px;color:var(--muted);font-weight:600;letter-spacing:.02em}
+.field label{font-size:11.5px;color:var(--muted);font-weight:600;letter-spacing:.02em}
 .field .req{color:var(--red)}
-input,select,textarea{width:100%;background:#0c0e11;border:1px solid rgba(255,255,255,.15);color:var(--text);border-radius:10px;padding:11px 13px;font:inherit;font-size:15px;outline:none;min-width:0;line-height:1.4}
+input,select,textarea{width:100%;background:#fff;border:1px solid var(--line);color:var(--text);border-radius:10px;padding:10px 12px;font:inherit;font-size:14.5px;outline:none;min-width:0;line-height:1.4}
 textarea{resize:vertical;min-height:84px}
-input::placeholder,textarea::placeholder{color:#8b9199}
-input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(227,38,30,.18)}
-select{appearance:none;-webkit-appearance:none;padding-right:34px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%239aa0a8' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 13px center}
-.light input,.light select,.light textarea{background-color:#fff;border-color:var(--line2);color:var(--text)}
-.light input::placeholder,.light textarea::placeholder{color:#9aa0a8}
-.light select{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23575e68' stroke-width='1.6'/%3E%3C/svg%3E")}
-.form-actions{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
-.form-note{margin-top:12px;color:var(--dim);font-size:12px;line-height:1.6}
-.result{margin-top:14px;border:1px solid var(--line2);background:#F5F5F7;border-radius:12px;padding:13px 15px;font-size:13.5px;display:none;line-height:1.6;color:var(--text2)}
+input::placeholder,textarea::placeholder{color:var(--dim)}
+input:focus,select:focus,textarea:focus{border-color:var(--red);box-shadow:0 0 0 3px rgba(217,35,46,.14)}
+select{appearance:none;-webkit-appearance:none;padding-right:32px;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%236B7280' stroke-width='1.6'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center}
+.sp-row{display:flex;gap:10px;align-items:flex-end;margin-top:10px}
+.sp-row .field{flex:1 1 auto}
+.sp-row .btn{flex:0 0 auto;padding:10px 18px}
+.form-note{margin-top:10px;color:var(--dim);font-size:12px;line-height:1.6}
+.result{margin-top:12px;border:1px solid var(--line);background:#fff;border-radius:12px;padding:12px 14px;font-size:13.5px;display:none;line-height:1.6;color:var(--text2)}
 .result.show{display:block;overflow-wrap:anywhere}
 .result .r-h{font-weight:700;color:var(--text);margin-bottom:3px;display:block}
 
 /* ===== promotions & review events tabs ===== */
-.tabs{display:flex;gap:8px;border-bottom:1px solid var(--line);margin-bottom:24px;flex-wrap:wrap}
-.tab-btn{background:transparent;border:1px solid var(--line2);border-bottom:0;border-radius:12px 12px 0 0;padding:11px 20px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.4}
-.tab-btn[aria-selected="true"]{background:#0B0B0C;color:#fff;border-color:#0B0B0C}
+.tabs{display:inline-flex;gap:4px;background:var(--well);border:1px solid var(--line2);border-radius:999px;padding:5px;margin-bottom:26px;flex-wrap:wrap}
+.tab-btn{background:transparent;border:0;border-radius:999px;padding:9px 20px;font-size:14px;font-weight:700;color:var(--muted);cursor:pointer;line-height:1.4;transition:background .15s,color .15s}
+.tab-btn:hover{color:var(--text)}
+.tab-btn[aria-selected="true"]{background:var(--ink);color:#fff;box-shadow:0 4px 12px rgba(17,24,39,.18)}
 .tab-panel[hidden]{display:none}
-.promo-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
+.promo-grid{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:18px}
+.promo-grid > .promo-card{grid-column:span 2}
+.promo-grid > .promo-feature{grid-column:1/-1}
 .promo-grid.review{grid-template-columns:repeat(4,minmax(0,1fr))}
-.promo-card{background:#fff;border:1px solid var(--line);border-radius:14px;overflow:hidden;display:flex;flex-direction:column}
-.promo-art{position:relative;aspect-ratio:16/9;background:#0B0B0C;color:#F5F5F7;overflow:hidden;display:flex;align-items:flex-end;padding:14px}
-.promo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 190px at 84% 10%,rgba(227,38,30,.42),transparent 70%)}
-.promo-art::after{content:"";position:absolute;right:-34px;bottom:-46px;width:150px;height:150px;border-radius:50%;border:18px solid rgba(255,255,255,.09)}
-.promo-chip{position:absolute;top:11px;left:13px;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.16em;border:1px solid rgba(255,255,255,.35);border-radius:4px;padding:2px 7px;z-index:1}
-.promo-slot{position:absolute;top:10px;right:12px;max-width:58%;text-align:right;font-size:10px;line-height:1.35;color:rgba(255,255,255,.6);border:1px dashed rgba(255,255,255,.3);border-radius:8px;padding:2px 7px;z-index:1}
-.pa-big{position:relative;z-index:1;font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(17px,1.8vw,24px);line-height:1.15;overflow-wrap:anywhere}
+.promo-grid.review > .promo-card{grid-column:auto}
+.promo-card{background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;display:flex;flex-direction:column}
+.promo-art{position:relative;aspect-ratio:16/9;background:linear-gradient(135deg,#F8F9FA 0%,#ECEEF3 100%);color:var(--text);overflow:hidden;display:flex;align-items:flex-end;padding:15px}
+.promo-art::before{content:"";position:absolute;inset:0;background:radial-gradient(240px 180px at 86% 8%,rgba(217,35,46,.10),transparent 70%)}
+.promo-art::after{content:"";position:absolute;right:-34px;bottom:-46px;width:150px;height:150px;border-radius:50%;border:16px solid rgba(17,24,39,.05)}
+.promo-chip{position:absolute;top:11px;left:13px;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.14em;border:1px solid var(--line3);background:rgba(255,255,255,.65);color:var(--muted);border-radius:999px;padding:2px 8px;z-index:1}
+.promo-slot{position:absolute;top:10px;right:12px;max-width:56%;text-align:right;font-size:10px;line-height:1.35;color:var(--dim);border:1px dashed #CBD5E1;border-radius:8px;padding:2px 7px;z-index:1}
+.pa-big{position:relative;z-index:1;font-family:'Inter',sans-serif;font-weight:800;letter-spacing:-.02em;font-size:clamp(17px,1.8vw,24px);line-height:1.15;overflow-wrap:anywhere;color:var(--text)}
 .promo-body{padding:16px 16px 18px;display:flex;flex-direction:column;gap:6px;flex:1 1 auto}
-.promo-body h3{font-size:16.5px;line-height:1.35}
+.promo-body h3{font-size:16.5px;line-height:1.35;color:var(--text)}
 .promo-body p{color:var(--muted);font-size:13.5px;line-height:1.6}
-.promo-tag{align-self:flex-start;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red);border:1px solid rgba(227,38,30,.4);border-radius:999px;padding:1px 8px;line-height:1.6}
+.promo-tag{align-self:flex-start;font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.1em;color:var(--red);border:1px solid rgba(217,35,46,.32);border-radius:999px;padding:1px 8px;line-height:1.6}
+/* featured 4-part launch package card */
+.promo-feature{background:#fff}
+.pf-head{display:grid;grid-template-columns:minmax(0,340px) minmax(0,1fr)}
+.pf-art{aspect-ratio:auto;min-height:196px}
+.pf-copy{padding:26px 28px;display:flex;flex-direction:column;justify-content:center;gap:8px;min-width:0}
+.pf-copy h3{font-size:clamp(19px,1.9vw,24px);line-height:1.3;color:var(--text)}
+.pf-copy p{color:var(--muted);font-size:14px;line-height:1.62}
+.lp-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:1px solid var(--line2);background:#FBFBFC}
+.lp-item{padding:20px 20px 22px;border-left:1px solid var(--line2);min-width:0}
+.lp-item:first-child{border-left:0}
+.lp-num{display:inline-block;font-family:'Inter',sans-serif;font-size:11px;font-weight:800;letter-spacing:.1em;color:var(--red)}
+.lp-item h4{font-size:15px;font-weight:700;color:var(--text);margin:8px 0 6px;line-height:1.35}
+.lp-item p{font-size:13px;color:var(--muted);line-height:1.6}
 
-/* ===== where to buy (purchase channels) ===== */
-.buy-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
-.ch-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 20px;display:flex;flex-direction:column;gap:8px;min-width:0}
-.ch-card.is-active{border-color:#0B0B0C;box-shadow:0 12px 28px rgba(11,11,12,.08)}
-.ch-cap{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.16em;font-weight:700;color:var(--muted)}
-.ch-card h3{font-size:17px;line-height:1.35;overflow-wrap:anywhere}
-.ch-card p{color:var(--muted);font-size:13.5px;line-height:1.6;flex:1 1 auto}
-.ch-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
-.chip-live{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.04em;color:#fff;background:#0B0B0C;border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.6}
-.chip-soon{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.04em;border-radius:999px;padding:2px 9px;background:rgba(12,16,20,.08);color:var(--text2);white-space:nowrap;line-height:1.6}
-
-/* ===== payment methods ===== */
-.pay-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
-.pay-card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 22px;display:flex;flex-direction:column;gap:8px}
-.pay-card.is-live{border-color:#0B0B0C;box-shadow:0 12px 28px rgba(11,11,12,.08)}
-.pay-card.is-soon{border-style:dashed}
-.pc-tag{font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
+/* ===== 03 where to buy + 04 payment (side-by-side band) ===== */
+.duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:24px;align-items:stretch}
+.duo-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:30px 28px;display:flex;flex-direction:column;min-width:0}
+.duo-panel h2{font-size:clamp(23px,2.3vw,30px);margin:12px 0 8px;color:var(--text)}
+.duo-panel > p{color:var(--muted);font-size:14.5px;line-height:1.65;margin-bottom:20px}
+.buy-list{display:flex;flex-direction:column;gap:10px}
+.ch-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:14px;padding:12px 16px;background:var(--well2);min-width:0}
+.ch-card.is-active{background:#fff;border-color:var(--ink);box-shadow:0 8px 20px rgba(17,24,39,.06)}
+.ch-main{flex:1 1 auto;min-width:0}
+.ch-cap{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.16em;font-weight:700;color:var(--dim);line-height:1.5}
+.ch-card h3{font-size:15.5px;line-height:1.35;overflow-wrap:anywhere;color:var(--text);font-family:'Inter',sans-serif;font-weight:700}
+.ch-card p{color:var(--muted);font-size:12.5px;line-height:1.45;margin-top:1px}
+.ch-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;flex:0 0 auto;justify-content:flex-end}
+.chip-live{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.03em;color:#fff;background:var(--ink);border-radius:999px;padding:2px 10px;white-space:nowrap;line-height:1.6}
+.chip-soon{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.03em;border-radius:999px;padding:2px 10px;background:#F3F4F6;border:1px solid var(--line);color:var(--muted);white-space:nowrap;line-height:1.6}
+.pay-grid{display:flex;flex-direction:column;gap:10px;flex:1 1 auto}
+.pay-card{background:var(--well2);border:1px solid var(--line2);border-radius:14px;padding:16px 18px;display:flex;flex-direction:column;gap:6px}
+.pay-card.is-live{background:#fff;border-color:var(--ink);box-shadow:0 8px 20px rgba(17,24,39,.06);flex:1 1 auto}
+.pay-card.is-soon{border-style:dashed;border-color:var(--line3)}
+.pc-tag{font-family:'Inter',sans-serif;font-size:10px;font-weight:700;letter-spacing:.14em;text-transform:uppercase;color:var(--red)}
 .pc-title{font-family:'Inter',sans-serif;font-size:19px;font-weight:800;color:var(--text);line-height:1.3}
-.pay-card p{color:var(--muted);font-size:13.5px;line-height:1.65;flex:1 1 auto}
+.pay-card p{color:var(--muted);font-size:13.5px;line-height:1.62}
 .pc-foot{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:4px}
 
-/* footer */
-footer{border-top:1px solid var(--line);background:#0B0B0C;padding:52px 0 32px;color:var(--muted);font-size:13.5px;line-height:1.7}
+/* ===== light footer ===== */
+footer{border-top:1px solid var(--line2);background:#fff;padding:52px 0 30px;color:var(--muted);font-size:13px;line-height:1.7}
 .foot-grid{display:grid;grid-template-columns:1.3fr 1fr 1fr;gap:32px}
-footer h4{font-family:'Inter',sans-serif;color:#e3e6ea;font-size:11.5px;letter-spacing:.18em;text-transform:uppercase;margin:14px 0 12px;font-weight:700}
+footer h4{font-family:'Inter',sans-serif;color:var(--text);font-size:11px;letter-spacing:.18em;text-transform:uppercase;margin:16px 0 10px;font-weight:700}
 footer h4:first-child{margin-top:0}
-.foot-brand{display:flex;align-items:center;gap:11px;margin-bottom:16px}
-.foot-brand b{font-family:'Inter',sans-serif;font-size:16px;letter-spacing:.2em;font-weight:800;color:#fff}
-.foot-brand i{font-style:normal;font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--red2);font-weight:700;display:block;margin-top:3px}
-footer a{color:var(--text2);text-decoration:none}
-footer a:hover{color:#fff}
-.foot-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:8px}
+.foot-brand{display:flex;align-items:center;gap:10px;margin-bottom:14px}
+.foot-brand b{font-family:'Inter',sans-serif;font-size:16px;letter-spacing:.18em;font-weight:800;color:var(--text)}
+.foot-brand i{font-style:normal;font-family:'Inter',sans-serif;font-size:9.5px;letter-spacing:.3em;color:var(--red);font-weight:700;display:block;margin-top:3px}
+footer a{color:#4B5563;text-decoration:none}
+footer a:hover{color:var(--text)}
+.foot-links{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:7px}
 .foot-pend{color:var(--text2)}
 .foot-pend small{color:var(--dim);font-size:11.5px;margin-left:6px}
-.foot-legal{border-top:1px solid var(--line);margin-top:34px;padding-top:18px;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:6px}
-.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:10px}
-.foot-policy{display:inline-flex;align-items:center;gap:18px;flex-wrap:wrap}
+.foot-legal{border-top:1px solid var(--line2);margin-top:34px;padding-top:18px;font-size:12px;color:var(--dim);display:flex;flex-direction:column;gap:8px}
+.foot-bottom{display:flex;justify-content:space-between;align-items:center;gap:12px 18px;flex-wrap:wrap;margin-top:6px}
+.foot-policy{display:inline-flex;align-items:center;gap:8px 10px;flex-wrap:wrap}
 .foot-policy a{color:var(--text2);font-size:12px;text-decoration:none}
-.foot-policy a:hover{color:#fff;text-decoration:underline}
-.preview-chip{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.08em;color:var(--muted);border:1px solid rgba(255,255,255,.25);border-radius:999px;padding:2px 10px}
+.foot-policy a:hover{color:var(--text);text-decoration:underline}
+.foot-dot{color:var(--line3)}
+.preview-chip{display:inline-block;font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.06em;color:var(--dim);border:1px solid var(--line);border-radius:999px;padding:2px 10px}
 
 /* toast */
-.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:#fff;color:#0b0c0e;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:300;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 40px rgba(0,0,0,.5)}
+.toast{position:fixed;left:50%;bottom:26px;transform:translate(-50%,18px);background:var(--ink);color:#fff;padding:12px 20px;border-radius:999px;font-size:13.5px;font-weight:600;opacity:0;pointer-events:none;transition:opacity .22s,transform .22s;z-index:300;max-width:calc(100vw - 32px);text-align:center;box-shadow:0 12px 40px rgba(17,24,39,.30)}
 .toast.show{opacity:1;transform:translate(-50%,0)}
 
 /* ===== product detail modal ===== */
 .pmodal{position:fixed;inset:0;z-index:180;display:none;align-items:center;justify-content:center;padding:18px}
 .pmodal.open{display:flex}
-.pmodal-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.66);backdrop-filter:blur(4px)}
-.pmodal-dialog{position:relative;width:min(880px,100%);max-height:90vh;overflow-y:auto;border-radius:18px;border:1px solid rgba(11,11,12,.14);box-shadow:0 28px 80px rgba(0,0,0,.45);background:#fff;color:#0B0B0C}
-.pmodal-x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid rgba(11,11,12,.2);background:#fff;color:#0B0B0C;font-size:22px;line-height:1;cursor:pointer}
-.pmodal-x:hover{background:#0B0B0C;color:#fff}
+.pmodal-backdrop{position:absolute;inset:0;background:rgba(17,24,39,.45);backdrop-filter:blur(4px)}
+.pmodal-dialog{position:relative;width:min(880px,100%);max-height:90vh;overflow-y:auto;border-radius:20px;border:1px solid var(--line);box-shadow:0 28px 80px rgba(17,24,39,.22);background:#fff;color:var(--text)}
+.pmodal-x{position:absolute;top:12px;right:12px;z-index:2;width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);font-size:22px;line-height:1;cursor:pointer}
+.pmodal-x:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .pm-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.06fr)}
-.pm-media{padding:18px;display:flex;flex-direction:column;gap:10px;background:#F5F5F7;border-radius:18px 0 0 18px}
-.pm-img{border-radius:12px;aspect-ratio:4/3}
-.pm-sample{border:1px dashed rgba(11,11,12,.25);border-radius:10px;padding:12px 12px;text-align:center;font-size:12px;color:#54585f;background:#fff}
+.pm-media{padding:18px;display:flex;flex-direction:column;gap:10px;background:var(--well);border-radius:20px 0 0 20px}
+.pm-img{border-radius:12px;aspect-ratio:4/3;border:1px solid var(--line2)}
+.pm-sample{border:1px dashed #CBD5E1;border-radius:10px;padding:12px 12px;text-align:center;font-size:12px;color:var(--muted);background:#fff}
 .pm-info{padding:24px 24px 22px;min-width:0}
 .pm-meta{display:flex;align-items:center;gap:6px;flex-wrap:wrap;padding-right:30px}
-.pm-title{font-family:'Inter',sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2;margin:10px 0 6px;overflow-wrap:anywhere}
-.pm-desc{color:#54585f;font-size:14.5px;line-height:1.6}
+.pm-title{font-family:'Inter',sans-serif;font-size:clamp(22px,2.6vw,28px);font-weight:800;line-height:1.2;margin:10px 0 6px;overflow-wrap:anywhere;color:var(--text)}
+.pm-desc{color:var(--muted);font-size:14.5px;line-height:1.6}
 .pm-block{margin-top:16px}
-.pm-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:#6e727a;margin-bottom:6px}
+.pm-label{font-size:11.5px;font-weight:700;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:6px}
 .pm-mounts{display:flex;gap:8px;flex-wrap:wrap}
-.pm-mount{background:#fff;border:1px solid rgba(11,11,12,.22);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:#2a2c30;cursor:pointer;line-height:1.5}
-.pm-mount.sel{background:#0B0B0C;border-color:#0B0B0C;color:#fff}
-.pm-price{margin-top:14px;padding:12px 14px;border:1px solid rgba(11,11,12,.12);border-radius:12px;background:#F5F5F7;display:flex;flex-direction:column;gap:2px}
-.pm-sell{font-size:15px;font-weight:800;color:#0B0B0C}
-.pm-ref{font-family:'Inter',sans-serif;font-size:12.5px;color:#54585f}
+.pm-mount{background:#fff;border:1px solid var(--line3);border-radius:999px;padding:6px 14px;font-size:13px;font-weight:700;color:var(--text2);cursor:pointer;line-height:1.5}
+.pm-mount.sel{background:var(--ink);border-color:var(--ink);color:#fff}
+.pm-price{margin-top:14px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;background:var(--well);display:flex;flex-direction:column;gap:2px}
+.pm-sell{font-size:15px;font-weight:800;color:var(--text)}
+.pm-ref{font-family:'Inter',sans-serif;font-size:12.5px;color:var(--muted)}
 .pm-hl{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-direction:column;gap:7px}
-.pm-hl li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:#2a2c30}
-.pm-hl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:#e3261e}
+.pm-hl li{position:relative;padding-left:16px;font-size:13.5px;line-height:1.55;color:var(--text2)}
+.pm-hl li::before{content:"";position:absolute;left:0;top:8px;width:6px;height:6px;border-radius:50%;background:var(--red)}
 .pm-actions{display:flex;flex-direction:column;gap:8px;margin-top:18px}
 .pm-actions .btn{width:100%}
 .pm-hq{font-size:13px;padding:11px 14px}
-.pm-note{margin-top:10px;color:#6e727a;font-size:11.5px;line-height:1.55}
+.pm-note{margin-top:10px;color:var(--dim);font-size:11.5px;line-height:1.55}
 
 /* ===== cart drawer ===== */
 .cart-wrap{position:fixed;inset:0;z-index:190;display:none}
 .cart-wrap.open{display:block}
-.cart-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62);backdrop-filter:blur(3px)}
-.cdrawer{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;color:#0B0B0C;display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(0,0,0,.4)}
-.cd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid rgba(11,11,12,.12)}
+.cart-backdrop{position:absolute;inset:0;background:rgba(17,24,39,.45);backdrop-filter:blur(3px)}
+.cdrawer{position:absolute;top:0;right:0;bottom:0;width:min(440px,100%);background:#fff;color:var(--text);display:flex;flex-direction:column;box-shadow:-20px 0 60px rgba(17,24,39,.18)}
+.cd-head{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:18px 20px;border-bottom:1px solid var(--line2)}
 .cd-head h2{font-size:19px;font-weight:800;line-height:1.3}
-.cd-x{width:36px;height:36px;border-radius:50%;border:1px solid rgba(11,11,12,.2);background:#fff;color:#0B0B0C;font-size:22px;line-height:1;cursor:pointer;flex:0 0 auto}
-.cd-x:hover{background:#0B0B0C;color:#fff}
+.cd-x{width:36px;height:36px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);font-size:22px;line-height:1;cursor:pointer;flex:0 0 auto}
+.cd-x:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
 .cd-body{padding:16px 20px 22px;overflow-y:auto;flex:1 1 auto}
-.cd-empty{padding:40px 0;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;color:#54585f;font-size:14.5px}
-.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid rgba(11,11,12,.1)}
-.ci-thumb{width:74px;height:58px;flex:0 0 auto;border-radius:8px;background:radial-gradient(120% 120% at 70% 20%,#23262c 0%,#101216 55%,#07080a 100%);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.cd-empty{padding:40px 0;text-align:center;display:flex;flex-direction:column;gap:14px;align-items:center;color:var(--muted);font-size:14.5px}
+.ci{display:flex;gap:12px;padding:14px 0;border-bottom:1px solid var(--line2)}
+.ci-thumb{width:74px;height:58px;flex:0 0 auto;border-radius:10px;background:var(--well);border:1px solid var(--line2);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .ci-thumb svg{width:64%;height:auto}
 .ci-main{flex:1 1 auto;min-width:0}
 .ci-name{font-family:'Inter',sans-serif;font-size:14px;font-weight:700;line-height:1.3;overflow-wrap:anywhere}
-.ci-meta{font-size:12px;color:#54585f;margin-top:2px}
-.ci-meta b{color:#0B0B0C;font-weight:700}
-.ci-ref{font-family:'Inter',sans-serif;font-size:11.5px;color:#6e727a;margin-top:2px}
+.ci-meta{font-size:12px;color:var(--muted);margin-top:2px}
+.ci-meta b{color:var(--text);font-weight:700}
+.ci-ref{font-family:'Inter',sans-serif;font-size:11.5px;color:var(--dim);margin-top:2px}
 .ci-row{display:flex;align-items:center;gap:10px;margin-top:8px;flex-wrap:wrap}
-.qty{display:inline-flex;align-items:center;border:1px solid rgba(11,11,12,.22);border-radius:8px;overflow:hidden}
-.qty button{width:30px;height:30px;border:0;background:#fff;font-size:17px;line-height:1;cursor:pointer;color:#0B0B0C}
-.qty button:hover{background:#F5F5F7}
+.qty{display:inline-flex;align-items:center;border:1px solid var(--line3);border-radius:8px;overflow:hidden;background:#fff}
+.qty button{width:30px;height:30px;border:0;background:#fff;font-size:17px;line-height:1;cursor:pointer;color:var(--text)}
+.qty button:hover{background:var(--bg2)}
 .qty span{min-width:30px;text-align:center;font-family:'Inter',sans-serif;font-size:13px;font-weight:700}
-.ci-remove{background:transparent;border:0;color:#54585f;font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 2px}
-.ci-remove:hover{color:#e3261e}
+.ci-remove{background:transparent;border:0;color:var(--muted);font-size:12px;text-decoration:underline;cursor:pointer;padding:4px 2px}
+.ci-remove:hover{color:var(--red)}
 .ci-price{flex:0 0 auto;text-align:right;font-family:'Inter',sans-serif}
-.ci-tbd{display:block;font-size:12.5px;font-weight:800;color:#0B0B0C}
-.cd-sum{border:1px solid rgba(11,11,12,.12);border-radius:12px;padding:14px 15px;margin-top:16px;background:#F5F5F7;font-size:13px;color:#2a2c30}
+.ci-tbd{display:block;font-size:12.5px;font-weight:800;color:var(--text)}
+.cd-sum{border:1px solid var(--line);border-radius:12px;padding:14px 15px;margin-top:16px;background:var(--well);font-size:13px;color:var(--text2)}
 .sum-row{display:flex;justify-content:space-between;gap:12px;padding:3px 0}
 .sum-row b{font-family:'Inter',sans-serif}
-.sum-total{font-size:15px;font-weight:800;color:#0B0B0C;border-top:1px solid rgba(11,11,12,.16);margin-top:6px;padding-top:9px}
-.sum-note{color:#54585f;font-size:11.5px;line-height:1.5;margin-top:3px}
-.sum-ref{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed rgba(11,11,12,.2);margin-top:9px;padding-top:9px;font-size:12px;color:#54585f}
-.sum-ref b{font-family:'Inter',sans-serif;color:#0B0B0C}
+.sum-total{font-size:15px;font-weight:800;color:var(--text);border-top:1px solid var(--line);margin-top:6px;padding-top:9px}
+.sum-note{color:var(--muted);font-size:11.5px;line-height:1.5;margin-top:3px}
+.sum-ref{display:flex;justify-content:space-between;gap:12px;border-top:1px dashed var(--line);margin-top:9px;padding-top:9px;font-size:12px;color:var(--muted)}
+.sum-ref b{font-family:'Inter',sans-serif;color:var(--text)}
 .cd-actions{display:flex;flex-direction:column;gap:8px;margin-top:16px}
-.co-lead{font-size:13.5px;color:#54585f;line-height:1.6;margin-bottom:14px}
+.co-lead{font-size:13.5px;color:var(--muted);line-height:1.6;margin-bottom:14px}
 .co-form .field{margin-bottom:12px}
 .co-form .co-actions{display:flex;flex-direction:column;gap:8px;margin-top:12px}
-.co-mini{background:#F5F5F7;border:1px solid rgba(11,11,12,.12);border-radius:10px;padding:10px 12px;font-size:12.5px;color:#2a2c30;margin-bottom:12px;line-height:1.55}
+.co-mini{background:var(--well);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:12.5px;color:var(--text2);margin-bottom:12px;line-height:1.55}
 .co-mini b{font-family:'Inter',sans-serif}
-.co-note{margin-top:10px;color:#6e727a;font-size:11.5px;line-height:1.55}
+.co-note{margin-top:10px;color:var(--dim);font-size:11.5px;line-height:1.55}
 .co-done h3{font-size:18px;margin:8px 0 12px;line-height:1.3}
-.co-refbox{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid rgba(11,11,12,.16);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:#54585f}
-.co-refbox b{font-family:'Inter',sans-serif;font-size:14px;color:#0B0B0C;letter-spacing:.02em;overflow-wrap:anywhere}
-.qr-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px;border:1px dashed rgba(11,11,12,.3);border-radius:12px;background:#F5F5F7;margin-bottom:12px}
-.qr-code{width:132px;height:132px;flex:1 0 132px;max-width:132px;border:1px solid rgba(11,11,12,.2);border-radius:8px;background:#fff;color:#0B0B0C;display:flex;align-items:center;justify-content:center;overflow:hidden}
+.co-refbox{display:flex;justify-content:space-between;align-items:center;gap:10px;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.co-refbox b{font-family:'Inter',sans-serif;font-size:14px;color:var(--text);letter-spacing:.02em;overflow-wrap:anywhere}
+.qr-box{display:flex;gap:14px;align-items:center;flex-wrap:wrap;padding:12px;border:1px dashed var(--line3);border-radius:12px;background:var(--well);margin-bottom:12px}
+.qr-code{width:132px;height:132px;flex:1 0 132px;max-width:132px;border:1px solid var(--line);border-radius:8px;background:#fff;color:#111827;display:flex;align-items:center;justify-content:center;overflow:hidden}
 .qr-code svg{display:block;width:100%;height:100%}
-.qr-meta{flex:1 1 150px;min-width:0;font-size:12px;color:#54585f;line-height:1.55}
-.qr-meta b{display:block;color:#0B0B0C;font-size:13.5px;margin-bottom:2px}
-.qr-stamp{display:inline-block;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#fff;background:#e3261e;border-radius:4px;padding:1px 6px;margin-bottom:5px}
-.ord-sum{list-style:none;margin:0 0 10px;padding:0;font-size:12.5px;color:#2a2c30}
-.ord-sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed rgba(11,11,12,.2);padding:6px 0}
+.qr-meta{flex:1 1 150px;min-width:0;font-size:12px;color:var(--muted);line-height:1.55}
+.qr-meta b{display:block;color:var(--text);font-size:13.5px;margin-bottom:2px}
+.qr-stamp{display:inline-block;font-family:'Inter',sans-serif;font-size:9.5px;font-weight:800;letter-spacing:.12em;color:#fff;background:var(--red);border-radius:4px;padding:1px 6px;margin-bottom:5px}
+.ord-sum{list-style:none;margin:0 0 10px;padding:0;font-size:12.5px;color:var(--text2)}
+.ord-sum li{display:flex;justify-content:space-between;gap:12px;border-bottom:1px dashed var(--line);padding:6px 0}
 .ord-sum li b{font-family:'Inter',sans-serif;text-align:right}
-.ord-sum .tot{border-bottom:0;font-weight:700;color:#0B0B0C}
-.ship-box{font-size:12.5px;color:#2a2c30;line-height:1.55;border:1px solid rgba(11,11,12,.12);border-radius:10px;padding:10px 12px;margin-bottom:10px;overflow-wrap:anywhere}
-.ship-box b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:#6e727a;margin-bottom:2px}
+.ord-sum .tot{border-bottom:0;font-weight:700;color:var(--text)}
+.ship-box{font-size:12.5px;color:var(--text2);line-height:1.55;border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin-bottom:10px;overflow-wrap:anywhere}
+.ship-box b{display:block;font-size:11px;letter-spacing:.08em;text-transform:uppercase;color:var(--dim);margin-bottom:2px}
 
-/* ===== events popup (Grand Opening & Events) ===== */
+/* ===== bright white events popup ===== */
 .ev-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
 .ev-modal.open{display:flex}
-.ev-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
-.ev-dialog{position:relative;width:min(620px,100%);max-height:88vh;overflow-y:auto;background:#0A0A0A;color:#F5F5F7;border:1px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.6);padding:26px 24px 20px}
-.ev-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
-.ev-x:hover{background:#F5F5F7;color:#0B0B0C}
-.ev-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-family:'Inter','Noto Sans Thai',sans-serif}
+.ev-backdrop{position:absolute;inset:0;background:rgba(17,24,39,.45);backdrop-filter:blur(5px)}
+.ev-dialog{position:relative;width:min(680px,100%);max-height:90vh;overflow-y:auto;background:#fff;color:var(--text);border:1px solid var(--line);border-radius:20px;box-shadow:0 24px 80px rgba(17,24,39,.22),0 2px 8px rgba(17,24,39,.06);padding:26px 24px 20px}
+.ev-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;color:var(--text);font-size:20px;line-height:1;cursor:pointer}
+.ev-x:hover{background:var(--ink);color:#fff;border-color:var(--ink)}
+.ev-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red);font-family:'Inter','Noto Sans Thai',sans-serif}
 .ev-kicker::before{content:"";width:18px;height:2px;background:var(--red);display:inline-block}
-.ev-title{font-size:clamp(21px,3.4vw,27px);margin:10px 0 6px;letter-spacing:-.01em;line-height:1.2}
-.ev-lead{color:var(--text2);font-size:13.5px;line-height:1.6;margin:0 0 16px}
-.ev-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
-.ev-item{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.09)}
-.ev-num{flex:0 0 auto;width:26px;font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--red2);padding-top:2px}
-.ev-name{font-size:14.5px;font-weight:700;line-height:1.35;color:#fff}
+.ev-title{font-size:clamp(21px,3.4vw,27px);margin:10px 0 6px;letter-spacing:-.01em;line-height:1.25;color:var(--text)}
+.ev-lead{color:var(--muted);font-size:13.5px;line-height:1.6;margin:0 0 16px}
+.ev-sub{display:flex;align-items:center;gap:8px;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:800;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);margin:16px 0 8px}
+.ev-sub:first-of-type{margin-top:2px}
+.ev-sub::after{content:"";flex:1 1 auto;height:1px;background:var(--line2)}
+.ev-grid{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.ev-card{display:flex;gap:10px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:var(--well2);min-width:0}
+.ev-card .ev-num{flex:0 0 auto;width:24px;font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--red);padding-top:2px}
+.ev-name{font-size:14px;font-weight:700;line-height:1.35;color:var(--text)}
 .ev-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
-.ev-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
-.ev-today{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);cursor:pointer;user-select:none}
-.ev-today input{width:15px;height:15px;accent-color:#e3261e}
-.ev-cta{background:#F5F5F7;color:#0B0B0C;border:0;border-radius:999px;padding:9px 20px;font-size:13px;font-weight:800;cursor:pointer}
-.ev-cta:hover{filter:brightness(.9)}
+.ev-list{margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));column-gap:18px}
+.ev-item{display:flex;gap:10px;padding:9px 0;border-top:1px solid var(--line2);min-width:0}
+.ev-item .ev-num{flex:0 0 auto;width:24px;font-family:'Inter',sans-serif;font-size:11.5px;font-weight:800;letter-spacing:.04em;color:var(--red);padding-top:2px}
+.ev-item .ev-name{font-size:13px;font-weight:700}
+.ev-item .ev-desc{font-size:11.5px;line-height:1.45;margin-top:1px}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid var(--line2)}
+.ev-today{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--muted);cursor:pointer;user-select:none}
+.ev-today input{width:15px;height:15px;accent-color:var(--red)}
+.ev-cta{background:var(--ink);color:#fff;border:0;border-radius:999px;padding:9px 22px;font-size:13px;font-weight:800;cursor:pointer}
+.ev-cta:hover{background:var(--ink-h)}
+
+/* ===== floating LINE button + consultation sheet ===== */
+.line-fab{position:fixed;right:22px;bottom:22px;z-index:120;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 16px 11px 12px;font-family:'Inter','Noto Sans Thai',sans-serif;font-size:13px;font-weight:800;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 24px rgba(6,199,85,.30),0 2px 6px rgba(17,24,39,.10);transition:transform .15s,background .15s}
+.line-fab:hover{background:#05B34C;transform:translateY(-1px)}
+.line-fab svg{width:22px;height:22px;flex:0 0 auto}
+.line-pop{position:fixed;right:22px;bottom:82px;z-index:121;width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(17,24,39,.18);padding:18px 18px 16px;display:none}
+.line-pop.open{display:block}
+.lp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
+.lp-ico{width:34px;height:34px;border-radius:10px;background:var(--green);display:flex;align-items:center;justify-content:center;flex:0 0 auto}
+.lp-ico svg{width:20px;height:20px}
+.lp-top b{display:block;font-family:'Inter','Noto Sans Thai',sans-serif;font-size:14.5px;font-weight:800;color:var(--text);line-height:1.3}
+.lp-top span{display:block;font-family:'Inter',sans-serif;font-size:10.5px;font-weight:700;letter-spacing:.06em;color:var(--green);margin-top:1px}
+.line-pop p{font-size:12.5px;color:var(--muted);line-height:1.6;margin-bottom:12px;word-break:keep-all;overflow-wrap:anywhere}
+.lp-actions{display:flex;gap:8px;flex-wrap:wrap}
+.lp-actions .btn{flex:1 1 auto;padding:10px 14px;font-size:12.5px}
+.line-pop-x{position:absolute;top:10px;right:12px;border:0;background:transparent;color:var(--dim);font-size:20px;line-height:1;cursor:pointer;padding:2px 4px}
+.line-pop-x:hover{color:var(--text)}
+html[data-ui-lang="th"] .line-pop p,html[data-ui-lang="th"] .lp-top b{font-family:'IBM Plex Sans Thai','Noto Sans Thai',sans-serif}
 
 /* ===== responsive ===== */
-@media (max-width:1100px){
+@media (max-width:1120px){
+  .brand-sub{display:none}
+}
+@media (max-width:960px){
   .nav{display:none}
   .burger{display:inline-flex}
-  .brand-sub{display:none}
   .hdr-in{gap:10px}
   .lang{margin-left:auto}
 }
 @media (max-width:1024px){
-  .hero-in{grid-template-columns:1fr;padding:48px 0 40px;gap:22px}
+  .hero-in{grid-template-columns:1fr;padding:56px 0 48px;gap:24px}
   .hero-art{justify-content:center}
-  .hero-art svg{width:min(68vw,300px)}
-  .hero-strip ul{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .hero-strip li:nth-child(3){border-left:0;padding-left:0}
-  .hero-strip li:nth-child(n+3){border-top:1px solid var(--line)}
-  .best-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .sp-compact{grid-template-columns:1fr;gap:22px}
+  .hero-art svg{width:min(64vw,320px)}
+  .best-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:16px}
+  .sp-bar{grid-template-columns:1fr;gap:20px;padding:24px}
+  .pf-head{grid-template-columns:1fr}
+  .pf-art{min-height:170px}
+  .lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .lp-item:nth-child(3){border-left:0}
+  .lp-item:nth-child(n+3){border-top:1px solid var(--line2)}
+  .duo{grid-template-columns:1fr;gap:18px}
   .promo-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .promo-grid > .promo-card{grid-column:auto}
+  .promo-grid > .promo-feature{grid-column:1/-1}
   .promo-grid.review{grid-template-columns:repeat(2,minmax(0,1fr))}
-  .buy-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .foot-grid{grid-template-columns:1fr 1fr}
   .pm-grid{grid-template-columns:1fr}
-  .pm-media{border-radius:18px 18px 0 0;flex-direction:row;align-items:stretch}
+  .pm-media{border-radius:20px 20px 0 0;flex-direction:row;align-items:stretch}
   .pm-media .pm-img{flex:1 1 58%;aspect-ratio:16/10}
   .pm-sample{flex:1 1 42%;display:flex;align-items:center;justify-content:center}
 }
 @media (max-width:640px){
   .wrap{width:calc(100% - 32px)}
   .sec{padding:56px 0}
-  .sec.small{padding:40px 0}
+  .sec.band{padding:48px 0}
+  #special{padding:0 0 56px}
   .hdr-in{height:60px}
   .brand{gap:8px}
   .brand-ico{width:26px;height:26px}
   .brand-t b{font-size:15px}
-  .lang button{font-size:11px;padding:4px 7px}
+  .lang button{font-size:11px;padding:4px 8px}
   .cart-btn{width:38px;height:38px}
   .cart-btn svg{width:18px;height:18px}
   .burger{width:38px;height:38px}
-  .hero h1{font-size:clamp(25px,6.6vw,34px)}
-  html[data-ui-lang="th"] .hero h1{font-size:clamp(27px,7.8vw,34px)}
-  html[data-ui-lang="ko"] .hero h1{font-size:clamp(26px,7vw,34px)}
+  .hero h1{font-size:clamp(26px,6.8vw,34px)}
+  html[data-ui-lang="th"] .hero h1{font-size:clamp(26px,7.4vw,34px)}
+  html[data-ui-lang="ko"] .hero h1{font-size:clamp(27px,7.2vw,34px)}
   .hero-sub{font-size:15.5px}
-  .hero-cta .btn{flex:1 1 100%}
-  .hero-strip ul{grid-template-columns:1fr}
-  .hero-strip li{border-left:0 !important;padding-left:0 !important;padding:12px 0}
-  .hero-strip li + li{border-top:1px solid var(--line)}
+  .hero-cta{gap:14px}
+  .hero-cta .btn{flex:0 1 auto}
   .best-grid{gap:10px}
-  .pcard{border-radius:12px}
-  .pbody{padding:12px 12px 12px}
+  .pcard{border-radius:14px;padding:8px 8px 0}
+  .pbody{padding:12px 6px 12px}
   .pname{font-size:14.5px;margin-top:8px}
   .pdesc{font-size:12px}
   .pp-tba{font-size:12px}
   .pp-ref{font-size:11px}
   .pview{font-size:11px}
   .pimg-chip{font-size:9px;padding:1px 6px;left:7px;bottom:7px;max-width:calc(100% - 14px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-  .pflag{font-size:9px;padding:1px 6px;top:7px;right:7px}
+  .pflag{font-size:9px;padding:2px 7px;top:7px;right:7px}
+  .sp-bar{padding:18px 16px;border-radius:18px}
   .sp-grid{grid-template-columns:1fr}
-  .sp-panel{padding:16px}
+  .sp-row{flex-direction:column;align-items:stretch}
   .promo-grid,.promo-grid.review{grid-template-columns:1fr}
-  .buy-grid{grid-template-columns:1fr}
-  .pay-grid{grid-template-columns:1fr}
-  .tab-btn{padding:9px 14px;font-size:13px}
-  .foot-grid{grid-template-columns:1fr}
+  .promo-grid > .promo-card,.promo-grid.review > .promo-card{grid-column:auto}
+  .pf-copy{padding:18px 16px}
+  .lp-grid{grid-template-columns:1fr}
+  .lp-item{border-left:0 !important;border-top:1px solid var(--line2)}
+  .lp-item:first-child{border-top:0}
+  .duo-panel{padding:22px 16px;border-radius:18px}
+  .ch-card{flex-wrap:wrap}
+  .ch-foot{justify-content:flex-start}
+  .tab-btn{padding:8px 14px;font-size:13px}
+  .foot-grid{grid-template-columns:1fr;gap:22px}
   .sec-head{margin-bottom:24px}
   .pmodal{padding:10px}
-  .pmodal-dialog{border-radius:14px;max-height:94vh}
-  .pm-media{flex-direction:column;padding:12px;border-radius:14px 14px 0 0}
+  .pmodal-dialog{border-radius:16px;max-height:94vh}
+  .pm-media{flex-direction:column;padding:12px;border-radius:16px 16px 0 0}
   .pm-media .pm-img{aspect-ratio:16/9}
   .pm-info{padding:18px 16px 18px}
   .pmodal-x{top:8px;right:8px;width:32px;height:32px;font-size:20px}
@@ -429,8 +474,14 @@ footer a:hover{color:#fff}
   .ci-thumb{width:62px;height:50px}
   .qr-code{width:120px;height:120px;flex-basis:120px;max-width:120px}
   .ev-dialog{padding:22px 16px 16px;max-height:92vh}
+  .ev-title{padding-right:28px}
+  .ev-grid{grid-template-columns:1fr}
+  .ev-list{grid-template-columns:1fr}
   .ev-name{font-size:13.5px}
-  .nav-ev{padding:4px 8px;font-size:11px}
+  .toast{bottom:84px}
+  footer{padding-bottom:92px}
+  .line-fab{right:14px;bottom:16px;padding:10px 14px 10px 11px;font-size:12.5px}
+  .line-pop{right:14px;bottom:72px}
 }
 @media (max-width:380px){
   .best-grid{grid-template-columns:1fr}
@@ -442,35 +493,25 @@ footer a:hover{color:#fff}
 </head>
 <body>
 
-<!-- ================= TOP ANNOUNCEMENT ================= -->
-<div class="topbar">
-  <div class="wrap topbar-in">
-    <span class="tb-badge">GENUINE SAMYANG · THAILAND</span>
-    <span data-lang="th">เลนส์ Samyang ของแท้ในประเทศไทย · ดูแลโดย Regent International</span><span data-lang="en">Dedicated to Genuine Samyang Lenses in Thailand · Operated by Regent International</span><span data-lang="ko">태국 정품 삼양 렌즈 · 리젠트 인터내셔널 운영</span>
-  </div>
-</div>
-
-<!-- ================= HEADER ================= -->
+<!-- ================= STICKY WHITE HEADER ================= -->
 <header class="hdr">
   <div class="wrap hdr-in">
     <a class="brand" href="#top" aria-label="SAMYANG Thailand — top">
       <svg class="brand-ico" viewBox="0 0 40 40" aria-hidden="true">
-        <circle cx="20" cy="20" r="18.2" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.2"/>
-        <circle cx="20" cy="20" r="13.2" fill="none" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-        <circle cx="20" cy="20" r="6.4" fill="none" stroke="#e3261e" stroke-width="1.9"/>
-        <circle cx="20" cy="20" r="2.1" fill="#e3261e"/>
-        <path d="M20 1.8v5.6M20 32.6v5.6M1.8 20h5.6M32.6 20h5.6" stroke="rgba(255,255,255,.4)" stroke-width="1.3"/>
+        <circle cx="20" cy="20" r="18.2" fill="none" stroke="#111827" stroke-opacity=".18" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="13.2" fill="none" stroke="#111827" stroke-opacity=".12" stroke-width="1.2"/>
+        <circle cx="20" cy="20" r="6.4" fill="none" stroke="#D9232E" stroke-width="1.9"/>
+        <circle cx="20" cy="20" r="2.1" fill="#D9232E"/>
+        <path d="M20 1.8v5.6M20 32.6v5.6M1.8 20h5.6M32.6 20h5.6" stroke="#111827" stroke-opacity=".3" stroke-width="1.3"/>
       </svg>
       <span class="brand-t"><b>SAMYANG</b><i>THAILAND</i></span>
     </a>
     <span class="brand-sub"><span data-lang="th">ดำเนินการโดย Regent International</span><span data-lang="en">Operated by Regent International</span><span data-lang="ko">리젠트 인터내셔널 운영</span></span>
     <nav class="nav" aria-label="Main">
-      <a href="#catalog"><span data-lang="th">สินค้าขายดี</span><span data-lang="en">Bestsellers</span><span data-lang="ko">베스트셀러</span></a>
+      <a href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a>
       <a href="#promotions"><span data-lang="th">โปรโมชั่น</span><span data-lang="en">Promotions</span><span data-lang="ko">프로모션</span></a>
-      <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매 채널</span></a>
-      <a href="#payment"><span data-lang="th">การชำระเงิน</span><span data-lang="en">Payment</span><span data-lang="ko">결제 방법</span></a>
-      <a href="#special">Special Order</a>
-      <button type="button" class="nav-ev" id="openEvents"><span class="ev-live"></span><span data-lang="th">กิจกรรม</span><span data-lang="en">Events</span><span data-lang="ko">이벤트</span></button>
+      <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매처</span></a>
+      <a href="#payment"><span data-lang="th">การชำระเงิน</span><span data-lang="en">Payment</span><span data-lang="ko">결제</span></a>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-setlang="th" aria-pressed="true">TH</button>
@@ -484,10 +525,10 @@ footer a:hover{color:#fff}
     <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
   </div>
   <div class="drawer" id="drawer">
-    <a href="#catalog"><span data-lang="th">สินค้าขายดี</span><span data-lang="en">Bestsellers</span><span data-lang="ko">베스트셀러</span></a>
+    <a href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a>
     <a href="#promotions"><span data-lang="th">โปรโมชั่น</span><span data-lang="en">Promotions</span><span data-lang="ko">프로모션</span></a>
-    <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매 채널</span></a>
-    <a href="#payment"><span data-lang="th">การชำระเงิน</span><span data-lang="en">Payment</span><span data-lang="ko">결제 방법</span></a>
+    <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매처</span></a>
+    <a href="#payment"><span data-lang="th">การชำระเงิน</span><span data-lang="en">Payment</span><span data-lang="ko">결제</span></a>
     <a href="#special">Special Order</a>
     <button type="button" class="ev-drawer" id="drawerEvents"><span data-lang="th">กิจกรรมพิเศษ</span><span data-lang="en">Events</span><span data-lang="ko">이벤트</span></button>
   </div>
@@ -495,11 +536,11 @@ footer a:hover{color:#fff}
 
 <main id="top">
 
-<!-- ================= HERO ================= -->
+<!-- ================= LIGHT STUDIO HERO ================= -->
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <div class="eyebrow hero-kicker">SAMYANG THAILAND · GENUINE SAMYANG</div>
+      <div class="hero-kicker hero-badges"><span class="hero-badge"><span class="hdot"></span>GENUINE SAMYANG · THAILAND</span><span class="hero-soon"><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027</span><span data-lang="en">COMING SOON · JANUARY 2027</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정</span></span></div>
       <h1>
         <span data-lang="th">เลนส์ Samyang ของแท้<br><span class="accent">ในประเทศไทย</span><br>คัดสรรเฉพาะเพื่อตลาดไทย</span>
         <span data-lang="en">Dedicated to<br><span class="accent">Genuine Samyang Lenses</span><br>in Thailand</span>
@@ -510,91 +551,89 @@ footer a:hover{color:#fff}
         <span data-lang="en">Regent International delivers selected Korean products to Thailand. In optics, we offer only genuine Samyang lenses—supporting your journey from PromptPay direct payment and HQ product registration to A/S repair services through Korea HQ. All items are shipped directly from Korea via DHL.</span>
         <span data-lang="ko">리젠트 인터내셔널은 태국 시장에 엄선된 한국 제품만을 선보입니다. 광학 분야에서는 삼양(Samyang) 정품 렌즈만을 취급하며, PromptPay 결제부터 본사 정품 등록, 한국 본사를 통한 A/S 수리 지원까지 투명하게 연결합니다. 모든 제품은 한국에서 고객님께 DHL 직배송으로 안전하게 전달됩니다.</span>
       </p>
+      <ul class="hero-trust">
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">ลงทะเบียนสินค้าของแท้</span><span data-lang="en">Genuine product registration</span><span data-lang="ko">정품 등록</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">จัดส่งตรงจากเกาหลีด้วย DHL</span><span data-lang="en">Direct shipping from Korea via DHL</span><span data-lang="ko">한국 DHL 직배송</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">A/S ผ่านสำนักงานใหญ่เกาหลี</span><span data-lang="en">A/S via Korea HQ</span><span data-lang="ko">한국 본사 A/S</span></li>
+      </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#catalog"><span data-lang="th">ดูสินค้าขายดี</span><span data-lang="en">Shop bestsellers</span><span data-lang="ko">베스트셀러 보기</span></a>
-        <a class="btn btn-ghost" href="#promotions"><span data-lang="th">โปรโมชั่น &amp; กิจกรรมรีวิว</span><span data-lang="en">Promotions &amp; Review Events</span><span data-lang="ko">프로모션 &amp; 리뷰 이벤트</span></a>
-        <a class="btn btn-ghost" href="#special"><span data-lang="th">สั่งซื้อรุ่นอื่น (Special Order)</span><span data-lang="en">Special Order — other models</span><span data-lang="ko">스페셜 오더 — 다른 모델</span></a>
+        <button type="button" class="hero-link" id="heroEvents"><span data-lang="th">กิจกรรมเปิดตัว 2027 →</span><span data-lang="en">2027 Launch Events →</span><span data-lang="ko">2027 런칭 이벤트 →</span></button>
       </div>
     </div>
     <div class="hero-art" aria-hidden="true">
       <svg viewBox="0 0 560 560" role="img">
         <defs>
-          <radialGradient id="gGlass" cx="36%" cy="30%" r="72%">
-            <stop offset="0%" stop-color="#5b6a80"/>
-            <stop offset="35%" stop-color="#1c2330"/>
-            <stop offset="72%" stop-color="#090c11"/>
-            <stop offset="100%" stop-color="#04060a"/>
+          <radialGradient id="gDisc" cx="34%" cy="26%" r="80%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="46%" stop-color="#F3F4F7"/>
+            <stop offset="100%" stop-color="#E1E4EA"/>
           </radialGradient>
+          <radialGradient id="gGlass" cx="38%" cy="30%" r="75%">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="42%" stop-color="#E8ECF3"/>
+            <stop offset="100%" stop-color="#C4CDDA"/>
+          </radialGradient>
+          <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0%" stop-color="#FFFFFF"/>
+            <stop offset="48%" stop-color="#D3D8DF"/>
+            <stop offset="100%" stop-color="#EEF0F3"/>
+          </linearGradient>
           <radialGradient id="gHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(227,38,30,.28)"/>
-            <stop offset="100%" stop-color="rgba(227,38,30,0)"/>
+            <stop offset="0%" stop-color="rgba(217,35,46,.12)"/>
+            <stop offset="100%" stop-color="rgba(217,35,46,0)"/>
           </radialGradient>
           <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#1d222a"/>
-            <stop offset="100%" stop-color="#0e1116"/>
+            <stop offset="0%" stop-color="#FAFBFC"/>
+            <stop offset="100%" stop-color="#E3E6EC"/>
           </linearGradient>
           <linearGradient id="gBlade2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#171b22"/>
-            <stop offset="100%" stop-color="#0b0e12"/>
-          </linearGradient>
-          <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#4a5260"/>
-            <stop offset="45%" stop-color="#1b1f26"/>
-            <stop offset="100%" stop-color="#363d49"/>
+            <stop offset="0%" stop-color="#F0F2F5"/>
+            <stop offset="100%" stop-color="#DCE0E7"/>
           </linearGradient>
           <filter id="fBlur" x="-30%" y="-30%" width="160%" height="160%">
             <feGaussianBlur stdDeviation="18"/>
           </filter>
         </defs>
         <circle cx="280" cy="280" r="252" fill="url(#gHalo)"/>
-        <circle cx="280" cy="280" r="268" fill="none" stroke="rgba(255,255,255,.07)" stroke-width="1"/>
-        <circle cx="280" cy="280" r="258" fill="none" stroke="rgba(255,255,255,.12)" stroke-width="1.2" stroke-dasharray="2 9"/>
+        <circle cx="280" cy="280" r="268" fill="none" stroke="#D5D9E0" stroke-width="1"/>
+        <circle cx="280" cy="280" r="258" fill="none" stroke="#C3C8D1" stroke-width="1.2" stroke-dasharray="2 9"/>
         <circle cx="280" cy="280" r="234" fill="none" stroke="url(#gRing)" stroke-width="16"/>
-        <circle cx="280" cy="280" r="226" fill="none" stroke="rgba(255,255,255,.08)" stroke-width="1"/>
-        <circle cx="280" cy="280" r="242" fill="none" stroke="rgba(255,255,255,.06)" stroke-width="1"/>
+        <circle cx="280" cy="280" r="226" fill="none" stroke="#D9DCE2" stroke-width="1"/>
+        <circle cx="280" cy="280" r="242" fill="none" stroke="#DDE0E6" stroke-width="1"/>
+        <circle cx="280" cy="280" r="212" fill="url(#gDisc)" stroke="#D9DCE2" stroke-width="1"/>
         <g class="spin-slow">
           <defs>
             <path id="txtCircle" d="M 280,280 m -214,0 a 214,214 0 1,1 428,0 a 214,214 0 1,1 -428,0"/>
           </defs>
-          <text fill="rgba(255,255,255,.34)" font-family="Inter, sans-serif" font-size="11.5" letter-spacing="4.2" font-weight="600">
+          <text fill="#98A0AB" font-family="Inter, sans-serif" font-size="11.5" letter-spacing="4.2" font-weight="600">
             <textPath href="#txtCircle" startOffset="0">SAMYANG THAILAND · GENUINE SAMYANG · SINCE 1972 · AUTHENTIC OPTICS · </textPath>
           </text>
         </g>
-        <g fill="url(#gBlade)" stroke="#232a33" stroke-width="1.1">
-          <path d="M 280.0 162.0 L 363.4 196.6 L 472.1 190.4 A 212 212 0 0 0 352.5 80.8 Z" fill="url(#gBlade)"/>
+        <g fill="url(#gBlade)" stroke="#D0D4DC" stroke-width="1.1">
+          <path d="M 280.0 162.0 L 363.4 196.6 L 472.1 190.4 A 212 212 0 0 0 352.5 80.8 Z"/>
           <path d="M 363.4 196.6 L 398.0 280.0 L 479.2 352.5 A 212 212 0 0 0 472.1 190.4 Z" fill="url(#gBlade2)"/>
-          <path d="M 398.0 280.0 L 363.4 363.4 L 369.6 472.1 A 212 212 0 0 0 479.2 352.5 Z" fill="url(#gBlade)"/>
+          <path d="M 398.0 280.0 L 363.4 363.4 L 369.6 472.1 A 212 212 0 0 0 479.2 352.5 Z"/>
           <path d="M 363.4 363.4 L 280.0 398.0 L 207.5 479.2 A 212 212 0 0 0 369.6 472.1 Z" fill="url(#gBlade2)"/>
-          <path d="M 280.0 398.0 L 196.6 363.4 L 87.9 369.6 A 212 212 0 0 0 207.5 479.2 Z" fill="url(#gBlade)"/>
+          <path d="M 280.0 398.0 L 196.6 363.4 L 87.9 369.6 A 212 212 0 0 0 207.5 479.2 Z"/>
           <path d="M 196.6 363.4 L 162.0 280.0 L 80.8 207.5 A 212 212 0 0 0 87.9 369.6 Z" fill="url(#gBlade2)"/>
-          <path d="M 162.0 280.0 L 196.6 196.6 L 190.4 87.9 A 212 212 0 0 0 80.8 207.5 Z" fill="url(#gBlade)"/>
+          <path d="M 162.0 280.0 L 196.6 196.6 L 190.4 87.9 A 212 212 0 0 0 80.8 207.5 Z"/>
           <path d="M 196.6 196.6 L 280.0 162.0 L 352.5 80.8 A 212 212 0 0 0 190.4 87.9 Z" fill="url(#gBlade2)"/>
         </g>
-        <polygon points="319.8,183.9 376.1,240.2 376.1,319.8 319.8,376.1 240.2,376.1 183.9,319.8 183.9,240.2 240.2,183.9" fill="#07090c" stroke="rgba(255,255,255,.16)" stroke-width="1.2"/>
-        <circle cx="280" cy="280" r="96" fill="url(#gGlass)"/>
-        <circle cx="280" cy="280" r="96" fill="none" stroke="rgba(255,255,255,.22)" stroke-width="1.1"/>
-        <circle cx="280" cy="280" r="72" fill="none" stroke="rgba(120,160,210,.22)" stroke-width="1"/>
-        <circle cx="280" cy="280" r="46" fill="none" stroke="rgba(120,160,210,.16)" stroke-width="1"/>
-        <ellipse cx="246" cy="240" rx="34" ry="20" transform="rotate(-32 246 240)" fill="rgba(190,215,255,.22)" filter="url(#fBlur)"/>
-        <path d="M 214 308 A 84 84 0 0 0 306 360" fill="none" stroke="rgba(227,38,30,.55)" stroke-width="2.4" stroke-linecap="round"/>
-        <circle cx="336" cy="240" r="5.5" fill="rgba(255,255,255,.7)"/>
+        <polygon points="319.8,183.9 376.1,240.2 376.1,319.8 319.8,376.1 240.2,376.1 183.9,319.8 183.9,240.2 240.2,183.9" fill="#FFFFFF" stroke="#D0D4DC" stroke-width="1.2"/>
+        <circle cx="280" cy="280" r="96" fill="url(#gGlass)" stroke="#D0D4DC" stroke-width="1.1"/>
+        <circle cx="280" cy="280" r="72" fill="none" stroke="rgba(100,116,139,.24)" stroke-width="1"/>
+        <circle cx="280" cy="280" r="46" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="1"/>
+        <ellipse cx="246" cy="240" rx="34" ry="20" transform="rotate(-32 246 240)" fill="rgba(255,255,255,.9)" filter="url(#fBlur)"/>
+        <path d="M 214 308 A 84 84 0 0 0 306 360" fill="none" stroke="#D9232E" stroke-width="2.4" stroke-linecap="round" opacity=".8"/>
+        <circle cx="336" cy="240" r="5.5" fill="#FFFFFF" stroke="#D0D4DC" stroke-width="1"/>
       </svg>
-    </div>
-  </div>
-  <div class="hero-strip">
-    <div class="wrap">
-      <ul>
-        <li><span class="dot"></span><span data-lang="th">เลนส์ผลิตจากเกาหลีตั้งแต่ปี 1972</span><span data-lang="en">Optics made in Korea since 1972</span><span data-lang="ko">1972년부터 한국에서 만드는 렌즈</span></li>
-        <li><span class="dot"></span><span data-lang="th">ต้องลงทะเบียนสินค้า</span><span data-lang="en">Product registration required</span><span data-lang="ko">정품 등록 필수</span></li>
-        <li><span class="dot"></span><span data-lang="th">ซ่อมที่สำนักงานใหญ่เกาหลี</span><span data-lang="en">Repair at Korea HQ</span><span data-lang="ko">한국 본사 수리</span></li>
-        <li><span class="dot"></span><span data-lang="th">จัดส่งทั่วประเทศไทย · B2B สั่งจำนวนน้อย</span><span data-lang="en">Delivery across Thailand · Small-batch B2B</span><span data-lang="ko">태국 전역 배송 · B2B 소량 납품</span></li>
-      </ul>
     </div>
   </div>
 </section>
 
-<!-- ================= 01 BESTSELLERS (light) ================= -->
-<section class="sec light" id="catalog">
+<!-- ================= 01 BESTSELLERS (white) ================= -->
+<section class="sec" id="catalog">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">01 · BESTSELLERS IN THAILAND</div>
@@ -615,58 +654,60 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ================= SPECIAL ORDER (compact, light alt) ================= -->
-<section class="sec small light alt" id="special">
-  <div class="wrap sp-compact">
-    <div class="sp-head">
-      <div class="eyebrow">SPECIAL ORDER</div>
-      <h2><span data-lang="th">สั่งซื้อรุ่นอื่น / สอบถามสเปก</span><span data-lang="en">Request another model / specs</span><span data-lang="ko">다른 모델 주문 / 스펙 문의</span></h2>
-      <p><span data-lang="th">เลนส์ Samyang หรือเมาท์ที่ไม่อยู่ในรายการ TOP 8 ส่งคำขอได้เลย — เราจะแจ้งสเปกและใบเสนอราคาให้ก่อน</span><span data-lang="en">Any Samyang lens or mount not in the Top 8 — just send a request. We will share the specs and a quotation first.</span><span data-lang="ko">TOP 8 목록에 없는 삼양 렌즈나 마운트도 편하게 요청하세요 — 먼저 스펙과 견적을 안내해 드립니다</span></p>
-    </div>
-    <div class="sp-panel">
-      <form id="specialForm" novalidate>
-        <div class="sp-grid">
-          <div class="field">
-            <label for="spModel"><span data-lang="th">รุ่นเลนส์ที่ต้องการ</span><span data-lang="en">Lens model</span><span data-lang="ko">원하는 렌즈 모델</span> <span class="req">*</span></label>
-            <input id="spModel" name="model" type="text" placeholder="AF 75mm F1.8 X / V-AF 35mm T1.9" required>
+<!-- ================= SPECIAL ORDER (compact horizontal bar) ================= -->
+<section class="sec" id="special">
+  <div class="wrap">
+    <div class="sp-bar">
+      <div class="sp-head">
+        <div class="eyebrow">SPECIAL ORDER</div>
+        <h2><span data-lang="th">สั่งซื้อรุ่นอื่น / สอบถามสเปก</span><span data-lang="en">Request another model / specs</span><span data-lang="ko">다른 모델 주문 / 스펙 문의</span></h2>
+        <p><span data-lang="th">เลนส์ Samyang หรือเมาท์ที่ไม่อยู่ในรายการ TOP 8 ส่งคำขอได้เลย — เราจะแจ้งสเปกและใบเสนอราคาให้ก่อน</span><span data-lang="en">Any Samyang lens or mount not in the Top 8 — just send a request. We will share the specs and a quotation first.</span><span data-lang="ko">TOP 8 목록에 없는 삼양 렌즈나 마운트도 편하게 요청하세요 — 먼저 스펙과 견적을 안내해 드립니다</span></p>
+      </div>
+      <div class="sp-form-wrap">
+        <form id="specialForm" novalidate>
+          <div class="sp-grid">
+            <div class="field">
+              <label for="spModel"><span data-lang="th">รุ่นเลนส์ที่ต้องการ</span><span data-lang="en">Lens model</span><span data-lang="ko">원하는 렌즈 모델</span> <span class="req">*</span></label>
+              <input id="spModel" name="model" type="text" placeholder="AF 75mm F1.8 X / V-AF 35mm T1.9" required>
+            </div>
+            <div class="field">
+              <label for="spMount"><span data-lang="th">เมาท์</span><span data-lang="en">Mount</span><span data-lang="ko">마운트</span> <span class="req">*</span></label>
+              <select id="spMount" name="mount" required>
+                <option value="" data-k="spSelectMount"></option>
+                <option value="Sony E">Sony E</option>
+                <option value="Canon RF">Canon RF</option>
+                <option value="Fujifilm X">Fujifilm X</option>
+                <option value="Nikon Z">Nikon Z</option>
+                <option value="L-mount">L-mount</option>
+                <option value="not-sure" data-k="spNotSure"></option>
+              </select>
+            </div>
+            <div class="field">
+              <label for="spName"><span data-lang="th">ชื่อ-นามสกุล</span><span data-lang="en">Name</span><span data-lang="ko">이름</span> <span class="req">*</span></label>
+              <input id="spName" name="name" type="text" autocomplete="name" required>
+            </div>
+            <div class="field">
+              <label for="spContact"><span data-lang="th">อีเมล หรือ LINE ID</span><span data-lang="en">Email or LINE ID</span><span data-lang="ko">이메일 또는 LINE ID</span> <span class="req">*</span></label>
+              <input id="spContact" name="contact" type="text" placeholder="name@example.com / your_line_id" required>
+            </div>
           </div>
-          <div class="field">
-            <label for="spMount"><span data-lang="th">เมาท์</span><span data-lang="en">Mount</span><span data-lang="ko">마운트</span> <span class="req">*</span></label>
-            <select id="spMount" name="mount" required>
-              <option value="" data-k="spSelectMount"></option>
-              <option value="Sony E">Sony E</option>
-              <option value="Canon RF">Canon RF</option>
-              <option value="Fujifilm X">Fujifilm X</option>
-              <option value="Nikon Z">Nikon Z</option>
-              <option value="L-mount">L-mount</option>
-              <option value="not-sure" data-k="spNotSure"></option>
-            </select>
+          <div class="sp-row">
+            <div class="field">
+              <label for="spNote"><span data-lang="th">รายละเอียดเพิ่มเติม</span><span data-lang="en">Additional details</span><span data-lang="ko">추가 요청 사항</span></label>
+              <input id="spNote" name="note" type="text">
+            </div>
+            <button type="submit" class="btn btn-primary"><span data-lang="th">ส่งคำขอ (เดโม)</span><span data-lang="en">Send request (demo)</span><span data-lang="ko">요청 보내기 (데모)</span></button>
           </div>
-          <div class="field">
-            <label for="spName"><span data-lang="th">ชื่อ-นามสกุล</span><span data-lang="en">Name</span><span data-lang="ko">이름</span> <span class="req">*</span></label>
-            <input id="spName" name="name" type="text" autocomplete="name" required>
-          </div>
-          <div class="field">
-            <label for="spContact"><span data-lang="th">อีเมล หรือ LINE ID</span><span data-lang="en">Email or LINE ID</span><span data-lang="ko">이메일 또는 LINE ID</span> <span class="req">*</span></label>
-            <input id="spContact" name="contact" type="text" placeholder="name@example.com / your_line_id" required>
-          </div>
-          <div class="field full">
-            <label for="spNote"><span data-lang="th">รายละเอียดเพิ่มเติม</span><span data-lang="en">Additional details</span><span data-lang="ko">추가 요청 사항</span></label>
-            <input id="spNote" name="note" type="text">
-          </div>
-        </div>
-        <div class="form-actions">
-          <button type="submit" class="btn btn-primary"><span data-lang="th">ส่งคำขอ (เดโม)</span><span data-lang="en">Send request (demo)</span><span data-lang="ko">요청 보내기 (데모)</span></button>
-        </div>
-        <p class="form-note"><span data-lang="th">ฟอร์มนี้ยังไม่ส่งข้อมูลจริง — เป็นหน้าตัวอย่างก่อนเชื่อมต่อระบบ</span><span data-lang="en">This form does not send data yet — it is a demo screen before the system is connected.</span><span data-lang="ko">이 양식은 아직 실제로 전송되지 않습니다 — 시스템 연결 전 데모 화면입니다</span></p>
-        <div class="result" id="specialResult" role="status"></div>
-      </form>
+          <p class="form-note"><span data-lang="th">ฟอร์มนี้ยังไม่ส่งข้อมูลจริง — เป็นหน้าตัวอย่างก่อนเชื่อมต่อระบบ</span><span data-lang="en">This form does not send data yet — it is a demo screen before the system is connected.</span><span data-lang="ko">이 양식은 아직 실제로 전송되지 않습니다 — 시스템 연결 전 데모 화면입니다</span></p>
+          <div class="result" id="specialResult" role="status"></div>
+        </form>
+      </div>
     </div>
   </div>
 </section>
 
-<!-- ================= 02 PROMOTIONS & EVENTS (tabs, light) ================= -->
-<section class="sec light" id="promotions">
+<!-- ================= 02 PROMOTIONS & EVENTS (2 pill tabs) ================= -->
+<section class="sec" id="promotions">
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">02 · PROMOTIONS &amp; EVENTS</div>
@@ -682,18 +723,45 @@ footer a:hover{color:#fff}
     <!-- Tab 1 — Promotions -->
     <div class="tab-panel" id="tab-promo" role="tabpanel" aria-labelledby="tabBtnPromo">
       <div class="promo-grid">
-        <article class="promo-card">
-          <div class="promo-art" aria-hidden="true">
-            <span class="promo-chip">PROMOTION</span>
-            <span class="promo-slot"><span data-lang="th">แบนเนอร์ทางการ · กำลังอัปเดต</span><span data-lang="en">Official banner · updating</span><span data-lang="ko">공식 배너 · 업데이트 예정</span></span>
-            <div class="pa-big">2027.01.01<br>GRAND OPENING</div>
+
+        <!-- Featured: COMING SOON · JANUARY 2027 — 4-part Launch Package -->
+        <article class="promo-card promo-feature" id="launchPackage">
+          <div class="pf-head">
+            <div class="promo-art pf-art" aria-hidden="true">
+              <span class="promo-chip">PROMOTION</span>
+              <span class="promo-slot"><span data-lang="th">แบนเนอร์ทางการ · กำลังอัปเดต</span><span data-lang="en">Official banner · updating</span><span data-lang="ko">공식 배너 · 업데이트 예정</span></span>
+              <div class="pa-big">COMING SOON<br>JANUARY 2027</div>
+            </div>
+            <div class="pf-copy">
+              <span class="promo-tag"><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027</span><span data-lang="en">COMING SOON · JANUARY 2027</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정</span></span>
+              <h3><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027 — แพ็กเกจเปิดตัว 4 ส่วน</span><span data-lang="en">COMING SOON · JANUARY 2027 — 4-Part Launch Package</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정 — 4단 런칭 패키지</span></h3>
+              <p><span data-lang="th">กิจกรรมเปิดตัวเลนส์ Samyang ของแท้โดย Regent — ร่วมได้ 4 แบบ ทั้งซื้อ ชาเลนจ์ แนะนำเพื่อน และร่วมยินดี มูลค่าวอยเชอร์จะแจ้งหลังยืนยันราคา</span><span data-lang="en">Regent's launch events for genuine Samyang lenses — four ways to join: purchase, challenge, referral and celebration. Voucher amounts will be announced once pricing is confirmed.</span><span data-lang="ko">삼양 정품 렌즈 판매를 시작하는 리젠트의 런칭 이벤트 — 구매·참여·추천·축하까지 4가지로 함께합니다. 바우처 금액은 단가 확정 후 공지됩니다.</span></p>
+            </div>
           </div>
-          <div class="promo-body">
-            <span class="promo-tag">2027.01.01</span>
-            <h3><span data-lang="th">2027.01.01 GRAND OPENING</span><span data-lang="en">2027.01.01 GRAND OPENING</span><span data-lang="ko">2027.01.01 그랜드 오프닝</span></h3>
-            <p><span data-lang="th">รับวอยเชอร์ Early-bird เมื่อลงทะเบียนสินค้าของแท้และรีวิวพร้อมภาพ</span><span data-lang="en">Early-bird voucher when you register your genuine lens and post a photo review.</span><span data-lang="ko">정품 등록 + 포토 리뷰 시 얼리버드 바우처</span></p>
-          </div>
+          <ol class="lp-grid">
+            <li class="lp-item">
+              <span class="lp-num">01</span>
+              <h4><span data-lang="th">สิทธิ์ Early-Bird 20 ท่านแรก</span><span data-lang="en">First 20 Early-Bird Buyers</span><span data-lang="ko">첫 구매 얼리버드 (선착순 20명)</span></h4>
+              <p><span data-lang="th">ลงทะเบียนสินค้าของแท้และรีวิวพร้อมภาพถ่าย รับวอยเชอร์ส่วนลดสำหรับการซื้อครั้งถัดไป (มูลค่าจะแจ้งภายหลัง)</span><span data-lang="en">Register your genuine lens and leave a photo review to receive a discount voucher for your next purchase. (Amount TBD)</span><span data-lang="ko">정품 등록과 실사용 사진 리뷰를 남기면 다음 구매에 쓸 수 있는 할인 바우처를 드립니다. (금액 추후 공지)</span></p>
+            </li>
+            <li class="lp-item">
+              <span class="lp-num">02</span>
+              <h4><span data-lang="th">ชาเลนจ์ภาพถ่ายกรุงเทพฯ</span><span data-lang="en">Bangkok Photo Challenge</span><span data-lang="ko">방콕 포토 챌린지</span></h4>
+              <p><span data-lang="th">ติดตาม + แท็กเพื่อน + คอมเมนต์หรือโพสต์ "ทำเลกรุงเทพฯ ที่อยากไปถ่าย" → 3 อันดับแรกได้วอยเชอร์ส่วนลด + ภาพถูกแนะนำบน @samyanglensmallth ไม่มีเลนส์ก็ร่วมได้</span><span data-lang="en">Follow + tag a friend + comment or post your "Bangkok spot I want to shoot" → Top 3 win a discount voucher + a feature on @samyanglensmallth. No lens needed to join.</span><span data-lang="ko">팔로우 + 친구 태그 + "내가 찍고 싶은 방콕 스팟" 댓글·사진으로 참여 → 베스트 3명 할인 바우처 + @samyanglensmallth 공식 피처드. 렌즈가 없어도 참여할 수 있습니다.</span></p>
+            </li>
+            <li class="lp-item">
+              <span class="lp-num">03</span>
+              <h4><span data-lang="th">ชวนเพื่อน รับวอยเชอร์ทั้งคู่</span><span data-lang="en">Friend Referral — Double Voucher</span><span data-lang="ko">친구 추천 쌍방 바우처</span></h4>
+              <p><span data-lang="th">เมื่อเพื่อนซื้อด้วยโค้ดแนะนำของคุณและลงทะเบียนสินค้าของแท้ครบ ทั้งคุณและเพื่อนรับวอยเชอร์ส่วนลด (มูลค่าจะแจ้งภายหลัง)</span><span data-lang="en">When a friend purchases with your referral code and completes genuine registration, both you and your friend get a discount voucher. (Amount TBD)</span><span data-lang="ko">내 추천 코드로 친구가 구매하고 정품 등록까지 마치면 추천인과 친구 모두 할인 바우처를 받습니다. (금액 추후 공지)</span></p>
+            </li>
+            <li class="lp-item">
+              <span class="lp-num">04</span>
+              <h4><span data-lang="th">ทักทายฉลองเปิดตัวจากครีเอเตอร์</span><span data-lang="en">Creator &amp; Influencer Congratulatory Relay</span><span data-lang="ko">크리에이터·인플루언서 축하 릴레이</span></h4>
+              <p><span data-lang="th">ข้อความหรือคลิปสั้น 10–15 วินาที แสดงความยินดีเนื่องในโอกาสเปิดตัวจากครีเอเตอร์สายภาพถ่ายไทย ที่เผยแพร่บนฟีดเปิดตัวของเรา</span><span data-lang="en">10–15 second opening shoutout messages and clips from Thai photography creators, featured on our launch feed.</span><span data-lang="ko">태국 사진·영상 크리에이터들이 보내 주신 10–15초 오프닝 축하 메시지와 클립을 런칭 피드에 소개합니다.</span></p>
+            </li>
+          </ol>
         </article>
+
         <article class="promo-card">
           <div class="promo-art" aria-hidden="true">
             <span class="promo-chip">PROMOTION</span>
@@ -716,6 +784,18 @@ footer a:hover{color:#fff}
             <span class="promo-tag">THAILAND</span>
             <h3><span data-lang="th">ปฏิทินแคมเปญไทย</span><span data-lang="en">Thailand Season Calendar</span><span data-lang="ko">태국 시즌 캘린더</span></h3>
             <p><span data-lang="th">Payday 25 · Double Days · BIG 4 — แคมเปญตามวันช้อปปิ้งสำคัญของไทย</span><span data-lang="en">Payday 25th · Double Days · BIG 4 — campaigns around Thailand's key shopping days.</span><span data-lang="ko">페이데이 25일 · 더블 데이 · BIG 4 — 태국 주요 쇼핑 데이에 맞춘 캠페인</span></p>
+          </div>
+        </article>
+        <article class="promo-card" id="preLaunchFollow">
+          <div class="promo-art" aria-hidden="true">
+            <span class="promo-chip">PROMOTION</span>
+            <span class="promo-slot"><span data-lang="th">แบนเนอร์ทางการ · กำลังอัปเดต</span><span data-lang="en">Official banner · updating</span><span data-lang="ko">공식 배너 · 업데이트 예정</span></span>
+            <div class="pa-big">FOLLOW &amp;<br>LIKE</div>
+          </div>
+          <div class="promo-body">
+            <span class="promo-tag">PRE-LAUNCH · JAN 2027</span>
+            <h3><span data-lang="th">กิจกรรมกดไลก์·ติดตามล่วงหน้า</span><span data-lang="en">Pre-Launch Follow &amp; Like Event</span><span data-lang="ko">사전 좋아요·팔로우 이벤트</span></h3>
+            <p><span data-lang="th">ติดตาม @samyanglensmallth และกดไลก์โพสต์เปิดตัวก่อนเปิดร้าน (มกราคม 2027) รับวอยเชอร์ส่วนลดเมื่อเปิดตัว — มูลค่าจะแจ้งภายหลัง</span><span data-lang="en">Follow @samyanglensmallth and like our launch post before we open (January 2027) to receive a discount voucher at launch — amount TBD.</span><span data-lang="ko">정식 오픈(2027년 1월) 전에 @samyanglensmallth 팔로우 + 런칭 게시물 좋아요를 누르면 오픈 시 할인 바우처를 드립니다 — 금액 추후 공지</span></p>
           </div>
         </article>
       </div>
@@ -773,83 +853,88 @@ footer a:hover{color:#fff}
   </div>
 </section>
 
-<!-- ================= 03 WHERE TO BUY · PURCHASE CHANNELS (light alt) ================= -->
-<section class="sec light alt" id="buy">
+<!-- ================= 03 WHERE TO BUY + 04 PAYMENT METHODS (side-by-side band) ================= -->
+<section class="sec band" id="buy">
   <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">03 · WHERE TO BUY · PURCHASE CHANNELS</div>
-      <h2><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to buy — purchase channels</span><span data-lang="ko">구매 채널</span></h2>
-      <p><span data-lang="th">ช่องทางที่คุณซื้อเลนส์ Samyang ของแท้ได้ — แยกจากวิธีการชำระเงินด้านล่าง</span><span data-lang="en">The channels where you can buy genuine Samyang lenses — separate from the payment methods below.</span><span data-lang="ko">정품 삼양 렌즈를 구매할 수 있는 채널입니다 — 아래 결제 방법과는 별개입니다</span></p>
-    </div>
-    <div class="buy-grid">
-      <article class="ch-card is-active">
-        <div class="ch-cap">DIRECT</div>
-        <h3>samyanglensmallth.com</h3>
-        <p><span data-lang="th">สั่งซื้อโดยตรงจากเว็บไซต์ทางการของเราในประเทศไทย</span><span data-lang="en">Order directly from our official Thailand website.</span><span data-lang="ko">태국 공식 웹사이트에서 직접 주문합니다</span></p>
-        <div class="ch-foot">
-          <span class="chip-live"><span data-lang="th">เปิดแล้ว</span><span data-lang="en">Active</span><span data-lang="ko">운영 중</span></span>
-          <a class="btn btn-primary btn-sm" href="#catalog"><span data-lang="th">ดูสินค้า</span><span data-lang="en">Shop now</span><span data-lang="ko">제품 보기</span></a>
+    <div class="duo">
+      <div class="duo-panel">
+        <div class="eyebrow">03 · WHERE TO BUY</div>
+        <h2><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to buy</span><span data-lang="ko">구매처</span></h2>
+        <p><span data-lang="th">ช่องทางที่คุณซื้อเลนส์ Samyang ของแท้ได้ — แยกจากวิธีการชำระเงินด้านขวา</span><span data-lang="en">The channels where you can buy genuine Samyang lenses — separate from the payment methods on the right.</span><span data-lang="ko">정품 삼양 렌즈를 구매할 수 있는 채널입니다 — 오른쪽 결제 방법과는 별개입니다</span></p>
+        <div class="buy-list">
+          <article class="ch-card is-active">
+            <div class="ch-main">
+              <div class="ch-cap">DIRECT</div>
+              <h3>samyanglensmallth.com</h3>
+              <p><span data-lang="th">สั่งซื้อโดยตรงจากเว็บไซต์ทางการของเราในประเทศไทย</span><span data-lang="en">Order directly from our official Thailand website.</span><span data-lang="ko">태국 공식 웹사이트에서 직접 주문합니다</span></p>
+            </div>
+            <div class="ch-foot">
+              <span class="chip-live"><span data-lang="th">เปิดแล้ว</span><span data-lang="en">Active</span><span data-lang="ko">운영 중</span></span>
+              <a class="btn btn-primary btn-sm" href="#catalog"><span data-lang="th">ดูสินค้า</span><span data-lang="en">Shop now</span><span data-lang="ko">제품 보기</span></a>
+            </div>
+          </article>
+          <article class="ch-card">
+            <div class="ch-main">
+              <div class="ch-cap">MARKETPLACE</div>
+              <h3>Shopee</h3>
+              <p><span data-lang="th">ร้าน Regent บน Shopee</span><span data-lang="en">Regent Store on Shopee</span><span data-lang="ko">Shopee 리젠트 스토어</span></p>
+            </div>
+            <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
+          </article>
+          <article class="ch-card">
+            <div class="ch-main">
+              <div class="ch-cap">MARKETPLACE</div>
+              <h3>Lazada</h3>
+              <p><span data-lang="th">ร้าน Regent บน Lazada</span><span data-lang="en">Regent Store on Lazada</span><span data-lang="ko">Lazada 리젠트 스토어</span></p>
+            </div>
+            <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
+          </article>
+          <article class="ch-card">
+            <div class="ch-main">
+              <div class="ch-cap">MARKETPLACE</div>
+              <h3>TikTok Shop</h3>
+              <p><span data-lang="th">ร้าน Regent บน TikTok Shop</span><span data-lang="en">Regent Store on TikTok Shop</span><span data-lang="ko">TikTok Shop 리젠트 스토어</span></p>
+            </div>
+            <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
+          </article>
         </div>
-      </article>
-      <article class="ch-card">
-        <div class="ch-cap">MARKETPLACE</div>
-        <h3>Shopee</h3>
-        <p><span data-lang="th">ร้าน Regent บน Shopee</span><span data-lang="en">Regent Store on Shopee</span><span data-lang="ko">Shopee 리젠트 스토어</span></p>
-        <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
-      </article>
-      <article class="ch-card">
-        <div class="ch-cap">MARKETPLACE</div>
-        <h3>Lazada</h3>
-        <p><span data-lang="th">ร้าน Regent บน Lazada</span><span data-lang="en">Regent Store on Lazada</span><span data-lang="ko">Lazada 리젠트 스토어</span></p>
-        <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
-      </article>
-      <article class="ch-card">
-        <div class="ch-cap">MARKETPLACE</div>
-        <h3>TikTok Shop</h3>
-        <p><span data-lang="th">ร้าน Regent บน TikTok Shop</span><span data-lang="en">Regent Store on TikTok Shop</span><span data-lang="ko">TikTok Shop 리젠트 스토어</span></p>
-        <div class="ch-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
-      </article>
-    </div>
-  </div>
-</section>
+      </div>
 
-<!-- ================= 04 PAYMENT METHODS (light) ================= -->
-<section class="sec light" id="payment">
-  <div class="wrap">
-    <div class="sec-head">
-      <div class="eyebrow">04 · PAYMENT METHODS</div>
-      <h2><span data-lang="th">วิธีการชำระเงิน</span><span data-lang="en">Payment methods</span><span data-lang="ko">결제 방법</span></h2>
-      <p><span data-lang="th">แยกจากช่องทางซื้อ — เลือกวิธีชำระเงินที่คุณสะดวก</span><span data-lang="en">Separate from where you buy — choose how you prefer to pay.</span><span data-lang="ko">구매 채널과 별개로, 편한 결제 방법을 선택하세요</span></p>
-    </div>
-    <div class="pay-grid">
-      <article class="pay-card is-live">
-        <div class="pc-tag">ACTIVE · 0% PLATFORM FEE</div>
-        <h3 class="pc-title">PromptPay QR</h3>
-        <p><span data-lang="th">ชำระผ่าน PromptPay QR โดยตรง ไม่ผ่านแพลตฟอร์ม · ค่าธรรมเนียม 0% — หลังยืนยันคำสั่งซื้อ ทีมงานจะยืนยันราคาสุดท้ายและส่งขั้นตอนชำระเงินให้ทาง LINE / อีเมล</span><span data-lang="en">Pay directly by PromptPay QR with no platform in between · 0% platform fee — after you place an order, our team confirms the final price and sends the payment step via LINE / email.</span><span data-lang="ko">플랫폼을 거치지 않고 PromptPay QR로 직접 결제 · 플랫폼 수수료 0% — 주문 후 팀에서 최종 가격을 확인하고 LINE/이메일로 결제 절차를 안내합니다</span></p>
-        <div class="pc-foot">
-          <span class="chip-live"><span data-lang="th">เปิดใช้งาน</span><span data-lang="en">Available now</span><span data-lang="ko">사용 가능</span></span>
-          <button type="button" class="btn btn-primary btn-sm" data-open-cart><span data-lang="th">เปิดตะกร้า — PromptPay QR</span><span data-lang="en">Open cart — PromptPay QR</span><span data-lang="ko">장바구니 열기 — PromptPay QR</span></button>
+      <div class="duo-panel" id="payment">
+        <div class="eyebrow">04 · PAYMENT METHODS</div>
+        <h2><span data-lang="th">วิธีการชำระเงิน</span><span data-lang="en">Payment methods</span><span data-lang="ko">결제 방법</span></h2>
+        <p><span data-lang="th">แยกจากช่องทางซื้อ — เลือกวิธีชำระเงินที่คุณสะดวก</span><span data-lang="en">Separate from where you buy — choose how you prefer to pay.</span><span data-lang="ko">구매처와 별개로, 편한 결제 방법을 선택하세요</span></p>
+        <div class="pay-grid">
+          <article class="pay-card is-live">
+            <div class="pc-tag">ACTIVE · 0% PLATFORM FEE</div>
+            <h3 class="pc-title">PromptPay QR</h3>
+            <p><span data-lang="th">ชำระผ่าน PromptPay QR โดยตรง ไม่ผ่านแพลตฟอร์ม · ค่าธรรมเนียม 0% — หลังยืนยันคำสั่งซื้อ ทีมงานจะยืนยันราคาสุดท้ายและส่งขั้นตอนชำระเงินให้ทาง LINE / อีเมล</span><span data-lang="en">Pay directly by PromptPay QR with no platform in between · 0% platform fee — after you place an order, our team confirms the final price and sends the payment step via LINE / email.</span><span data-lang="ko">플랫폼을 거치지 않고 PromptPay QR로 직접 결제 · 플랫폼 수수료 0% — 주문 후 팀에서 최종 가격을 확인하고 LINE/이메일로 결제 절차를 안내합니다</span></p>
+            <div class="pc-foot">
+              <span class="chip-live"><span data-lang="th">เปิดใช้งาน</span><span data-lang="en">Available now</span><span data-lang="ko">사용 가능</span></span>
+              <button type="button" class="btn btn-primary btn-sm" data-open-cart><span data-lang="th">เปิดตะกร้า — PromptPay QR</span><span data-lang="en">Open cart — PromptPay QR</span><span data-lang="ko">장바구니 열기 — PromptPay QR</span></button>
+            </div>
+          </article>
+          <article class="pay-card is-soon">
+            <div class="pc-tag">PHASE 2</div>
+            <h3 class="pc-title">Credit Card / Installment</h3>
+            <p><span data-lang="th">บัตรเครดิต / ผ่อนชำระ — กำลังเตรียมเปิดให้บริการในระยะที่ 2</span><span data-lang="en">Credit card / instalment payments — preparing to launch in Phase 2.</span><span data-lang="ko">신용카드 / 할부 결제 — 2단계로 준비 중입니다</span></p>
+            <div class="pc-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
+          </article>
         </div>
-      </article>
-      <article class="pay-card is-soon">
-        <div class="pc-tag">PHASE 2</div>
-        <h3 class="pc-title">Credit Card / Installment</h3>
-        <p><span data-lang="th">บัตรเครดิต / ผ่อนชำระ — กำลังเตรียมเปิดให้บริการในระยะที่ 2</span><span data-lang="en">Credit card / instalment payments — preparing to launch in Phase 2.</span><span data-lang="ko">신용카드 / 할부 결제 — 2단계로 준비 중입니다</span></p>
-        <div class="pc-foot"><span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Coming soon</span><span data-lang="ko">곧 오픈</span></span></div>
-      </article>
+      </div>
     </div>
   </div>
 </section>
 
 </main>
 
-<!-- ================= FOOTER ================= -->
+<!-- ================= LIGHT MINIMAL FOOTER ================= -->
 <footer>
   <div class="wrap">
     <div class="foot-grid">
       <div>
         <div class="foot-brand">
-          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="rgba(255,255,255,.25)" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="none" stroke="#e3261e" stroke-width="1.9"/><circle cx="20" cy="20" r="2.1" fill="#e3261e"/></svg>
+          <svg width="28" height="28" viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="18.2" fill="none" stroke="#111827" stroke-opacity=".2" stroke-width="1.2"/><circle cx="20" cy="20" r="6.4" fill="none" stroke="#D9232E" stroke-width="1.9"/><circle cx="20" cy="20" r="2.1" fill="#D9232E"/></svg>
           <span><b>SAMYANG</b><i>THAILAND</i></span>
         </div>
         <p><span data-lang="th">เลนส์ Samyang ของแท้ในประเทศไทย — ดำเนินการโดย REGENT INTERNATIONAL COMPANY LIMITED</span><span data-lang="en">Genuine Samyang lenses in Thailand — operated by REGENT INTERNATIONAL COMPANY LIMITED</span><span data-lang="ko">태국 정품 삼양 렌즈 — 리젠트 인터내셔널 주식회사 운영</span></p>
@@ -871,10 +956,10 @@ footer a:hover{color:#fff}
       <div>
         <h4>Explore</h4>
         <ul class="foot-links">
-          <li><a href="#catalog"><span data-lang="th">สินค้าขายดี</span><span data-lang="en">Bestsellers</span><span data-lang="ko">베스트셀러</span></a></li>
+          <li><a href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a></li>
           <li><a href="#promotions"><span data-lang="th">โปรโมชั่น &amp; กิจกรรมรีวิว</span><span data-lang="en">Promotions &amp; Review Events</span><span data-lang="ko">프로모션 &amp; 리뷰 이벤트</span></a></li>
           <li><a href="#special">Special Order</a></li>
-          <li><a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매 채널</span></a></li>
+          <li><a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매처</span></a></li>
           <li><a href="#payment"><span data-lang="th">การชำระเงิน</span><span data-lang="en">Payment Methods</span><span data-lang="ko">결제 방법</span></a></li>
         </ul>
       </div>
@@ -882,12 +967,14 @@ footer a:hover{color:#fff}
     <div class="foot-legal">
       <p>SAMYANG is a trademark of LK SAMYANG Co., Ltd. This website is operated by REGENT INTERNATIONAL COMPANY LIMITED.</p>
       <div class="foot-bottom">
-        <span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span>
         <div class="foot-policy">
+          <span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED</span>
+          <span class="foot-dot">·</span>
           <a href="#privacy" data-toast-th="นโยบายความเป็นส่วนตัว (PDPA) — ฉบับเต็มจะประกาศก่อนเปิดใช้งานจริง" data-toast-en="Privacy Policy — full text will be published prior to public launch" data-toast-ko="개인정보 처리방침 (PDPA) — 전문은 공개 전에 게시됩니다">Privacy Policy</a>
+          <span class="foot-dot">·</span>
           <a href="#terms" data-toast-th="ข้อกำหนดการใช้งาน — ฉบับจริงจะประกาศก่อนเปิดใช้งานจริง" data-toast-en="Terms of Use — full text will be published prior to public launch" data-toast-ko="이용약관 — 전문은 공개 전에 게시됩니다">Terms of Use</a>
-          <span class="preview-chip">PREVIEW v0.5 · 2026-12-25 · NOT PUBLISHED — internal review only</span>
         </div>
+        <span class="preview-chip">PREVIEW v0.6 · 2026-12-25 · NOT PUBLISHED — internal review only</span>
       </div>
     </div>
   </div>
@@ -895,10 +982,31 @@ footer a:hover{color:#fff}
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
+<!-- ================= FLOATING LINE 1-CLICK CONSULTATION ================= -->
+<button type="button" class="line-fab" id="lineFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="linePop">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2C7 3.2 2.9 6.5 2.9 10.7c0 3.7 3.2 6.7 7.6 7.3.3.1.7.2.8.4.1.2.1.5.1.8l-.1.7c0 .2-.1.8.7.5.8-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.7 1.8-4.5 0-4.2-4.1-7.5-9.1-7.5z" fill="#fff"/><circle cx="8.2" cy="10.7" r="1.15" fill="#06C755"/><circle cx="12" cy="10.7" r="1.15" fill="#06C755"/><circle cx="15.8" cy="10.7" r="1.15" fill="#06C755"/></svg>
+  <span>LINE</span>
+</button>
+<div class="line-pop" id="linePop" role="dialog" aria-labelledby="linePopTitle">
+  <button type="button" class="line-pop-x" id="linePopX" aria-label="Close">&times;</button>
+  <div class="lp-top">
+    <span class="lp-ico" aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M12 3.2C7 3.2 2.9 6.5 2.9 10.7c0 3.7 3.2 6.7 7.6 7.3.3.1.7.2.8.4.1.2.1.5.1.8l-.1.7c0 .2-.1.8.7.5.8-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.7 1.8-4.5 0-4.2-4.1-7.5-9.1-7.5z" fill="#fff"/><circle cx="8.2" cy="10.7" r="1.15" fill="#06C755"/><circle cx="12" cy="10.7" r="1.15" fill="#06C755"/><circle cx="15.8" cy="10.7" r="1.15" fill="#06C755"/></svg></span>
+    <div>
+      <b id="linePopTitle"><span data-lang="th">ปรึกษาผ่าน LINE</span><span data-lang="en">LINE consultation</span><span data-lang="ko">LINE 1:1 상담</span></b>
+      <span>LINE Official · Opening soon</span>
+    </div>
+  </div>
+  <p><span data-lang="th">บัญชี LINE Official ทางการกำลังจะเปิดเร็ว ๆ นี้ — เมื่อเปิดแล้วจะเชื่อมต่อได้ทันทีจากปุ่มนี้ ระหว่างนี้ติดต่อเราทางอีเมลได้เลย</span><span data-lang="en">Our official LINE account is opening soon — once it is live, this button will connect you right away. In the meantime, reach us by email.</span><span data-lang="ko">공식 LINE 계정을 준비 중입니다 — 개설되면 이 버튼으로 바로 연결됩니다. 그동안은 이메일로 문의해 주세요.</span></p>
+  <div class="lp-actions">
+    <a class="btn btn-primary" href="mailto:info@regentinter.com?subject=Samyang%20Thailand%20inquiry">info@regentinter.com</a>
+    <button type="button" class="btn btn-ghost" id="linePopClose"><span data-lang="th">ปิด</span><span data-lang="en">Close</span><span data-lang="ko">닫기</span></button>
+  </div>
+</div>
+
 <!-- ================= PRODUCT DETAIL MODAL ================= -->
 <div class="pmodal" id="pModal" aria-hidden="true">
   <div class="pmodal-backdrop" data-pm-close></div>
-  <div class="pmodal-dialog light" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
+  <div class="pmodal-dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
     <button type="button" class="pmodal-x" data-pm-close aria-label="Close">&times;</button>
     <div id="pmBody"></div>
   </div>
@@ -907,7 +1015,7 @@ footer a:hover{color:#fff}
 <!-- ================= CART DRAWER ================= -->
 <div class="cart-wrap" id="cartWrap" aria-hidden="true">
   <div class="cart-backdrop" data-cart-close></div>
-  <aside class="cdrawer light" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
+  <aside class="cdrawer" role="dialog" aria-modal="true" aria-labelledby="cartTitle">
     <div class="cd-head">
       <h2 id="cartTitle"></h2>
       <button type="button" class="cd-x" data-cart-close aria-label="Close">&times;</button>
@@ -915,7 +1023,6 @@ footer a:hover{color:#fff}
     <div class="cd-body" id="cartBody"></div>
   </aside>
 </div>
-
 <script>
 (function(){
   'use strict';
@@ -1027,7 +1134,7 @@ footer a:hover{color:#fff}
       soonMsg: 'Coming soon — details and links will be posted here.'
     },
     ko: {
-      tba: '판매가 · 확정 예정',
+      tba: '가격 미정 (TBD)',
       tbaShort: '확정 예정',
       refShort: '시장 참고가',
       refEstimate: '참고가 합계 (판매가 아님)',
@@ -1165,11 +1272,12 @@ footer a:hover{color:#fff}
   ];
 
   var LENS_SVG = '<svg class="pimg-svg" viewBox="0 0 240 160" aria-hidden="true" focusable="false">' +
-    '<circle cx="120" cy="80" r="58" fill="none" stroke="rgba(255,255,255,.20)" stroke-width="1.2"/>' +
-    '<circle cx="120" cy="80" r="44" fill="none" stroke="rgba(255,255,255,.28)" stroke-width="1.2"/>' +
-    '<circle cx="120" cy="80" r="22" fill="none" stroke="#e3261e" stroke-width="2"/>' +
-    '<circle cx="120" cy="80" r="7" fill="#e3261e" fill-opacity=".85"/>' +
-    '<path d="M120 10v14M120 136v14M50 80H36M204 80h-14" stroke="rgba(255,255,255,.32)" stroke-width="1.2"/>' +
+    '<circle cx="120" cy="80" r="58" fill="none" stroke="#D5D9E0" stroke-width="1.4"/>' +
+    '<circle cx="120" cy="80" r="44" fill="none" stroke="#C3C8D1" stroke-width="1.4"/>' +
+    '<circle cx="120" cy="80" r="22" fill="none" stroke="#D9232E" stroke-width="2"/>' +
+    '<circle cx="120" cy="80" r="7" fill="#D9232E" fill-opacity=".9"/>' +
+    '<path d="M120 10v14M120 136v14M50 80H36M204 80h-14" stroke="#CBD0D8" stroke-width="1.4"/>' +
+    '<path d="M120 34l7 16M120 126l-7-16" stroke="#D5D9E0" stroke-width="1.2"/>' +
     '</svg>';
 
   var lang = 'th';
@@ -1286,7 +1394,7 @@ footer a:hover{color:#fff}
       return '<button type="button" class="pm-mount' + (m === sel ? ' sel' : '') + '" data-pm-mount="' + esc(m) + '" aria-pressed="' + (m === sel ? 'true' : 'false') + '">' + esc(m) + '</button>';
     }).join('');
     var hl = (p.h[lang] || []).map(function(x){ return '<li>' + esc(x) + '</li>'; }).join('');
-    var soonNote = p.cat === 'soon' ? '<p class="pm-desc" style="margin-top:6px;font-weight:700;color:#0B0B0C">' + esc(t.preorderNote) + '</p>' : '';
+    var soonNote = p.cat === 'soon' ? '<p class="pm-desc" style="margin-top:6px;font-weight:700;color:#111827">' + esc(t.preorderNote) + '</p>' : '';
     body.innerHTML =
       '<div class="pm-grid">' +
         '<div class="pm-media">' +
@@ -1294,7 +1402,7 @@ footer a:hover{color:#fff}
           '<div class="pm-sample">' + esc(t.sampleTbd) + '</div>' +
         '</div>' +
         '<div class="pm-info">' +
-          '<div class="pm-meta"><span class="rank">BEST ' + esc(p.rank) + '</span><span class="mount">' + esc(p.mount) + '</span>' + (p.badge ? '<span class="rank" style="color:#0B0B0C">' + esc(t[p.badge] || '') + '</span>' : '') + '</div>' +
+          '<div class="pm-meta"><span class="rank">BEST ' + esc(p.rank) + '</span><span class="mount">' + esc(p.mount) + '</span>' + (p.badge ? '<span class="rank" style="color:#111827">' + esc(t[p.badge] || '') + '</span>' : '') + '</div>' +
           '<h2 class="pm-title" id="pmTitle">' + esc(p.name) + '</h2>' +
           '<p class="pm-desc">' + esc(p.d[lang] || '') + '</p>' + soonNote +
           '<div class="pm-block"><div class="pm-label">' + esc(t.mountLabel) + '</div><div class="pm-mounts">' + mounts + '</div></div>' +
@@ -1727,50 +1835,102 @@ footer a:hover{color:#fff}
       });
     });
 
+    /* floating LINE consultation sheet */
+    var lf = $('#lineFab'), lpop = $('#linePop');
+    if(lf && lpop){
+      var setLinePop = function(open){
+        lpop.classList.toggle('open', open);
+        lf.setAttribute('aria-expanded', open ? 'true' : 'false');
+      };
+      lf.addEventListener('click', function(ev){ ev.stopPropagation(); setLinePop(!lpop.classList.contains('open')); });
+      var lpx = $('#linePopX'), lpc = $('#linePopClose');
+      if(lpx) lpx.addEventListener('click', function(){ setLinePop(false); });
+      if(lpc) lpc.addEventListener('click', function(){ setLinePop(false); });
+      document.addEventListener('click', function(ev){
+        if(lpop.classList.contains('open') && !lpop.contains(ev.target) && ev.target !== lf && !lf.contains(ev.target)) setLinePop(false);
+      });
+      document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && lpop.classList.contains('open')) setLinePop(false); });
+    }
+
     initSpecial();
     updateBadge();
   });
 })();
 </script>
 
-<!-- ===== Grand Opening & Events popup (customer-facing titles) ===== -->
+<!-- ===== Bright white Events popup (customer-facing, 4-part launch package) ===== -->
 <div class="ev-modal" id="evModal" aria-hidden="true">
   <div class="ev-backdrop" data-ev-close></div>
   <div class="ev-dialog" role="dialog" aria-modal="true" aria-labelledby="evTitle">
     <button type="button" class="ev-x" data-ev-close aria-label="Close">&times;</button>
     <div class="ev-kicker"><span data-lang="th">กิจกรรมเปิดตัว</span><span data-lang="en">Grand Opening &amp; Events</span><span data-lang="ko">그랜드 오프닝 &amp; 이벤트</span></div>
     <h2 class="ev-title" id="evTitle"><span data-lang="th">กิจกรรมพิเศษฉลองเปิดตัว 2027</span><span data-lang="en">2027 Launch Special Events</span><span data-lang="ko">2027 런칭 특별 이벤트</span></h2>
-    <p class="ev-lead"><span data-lang="th">ร่วมเปิดตัวเลนส์ Samyang ของแท้ในประเทศไทยกับ Regent International</span><span data-lang="en">Join the launch of genuine Samyang lenses in Thailand with Regent International.</span><span data-lang="ko">리젠트 인터내셔널과 함께하는 태국 정품 삼양 렌즈 런칭에 함께해 주세요.</span></p>
-    <ol class="ev-list">
-      <li class="ev-item"><div class="ev-num">01</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">2027.01.01 GRAND OPENING</span><span data-lang="th">2027.01.01 GRAND OPENING</span><span data-lang="ko">2027.01.01 그랜드 오프닝</span></div>
-        <div class="ev-desc"><span data-lang="en">Early-bird voucher on genuine registration + photo review.</span><span data-lang="th">รับวอยเชอร์ Early-bird เมื่อลงทะเบียนสินค้าของแท้และรีวิวพร้อมภาพ</span><span data-lang="ko">정품 등록 + 포토 리뷰 시 얼리버드 바우처</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">02</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">Monthly Photo Contest</span><span data-lang="th">ประกวดภาพถ่ายรายเดือน</span><span data-lang="ko">월간 포토 콘테스트</span></div>
-        <div class="ev-desc"><span data-lang="en">Submit a photo taken with your Samyang lens each month.</span><span data-lang="th">ส่งภาพที่ถ่ายด้วยเลนส์ Samyang ของคุณทุกเดือน</span><span data-lang="ko">매달 삼양 렌즈로 찍은 사진을 응모</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">03</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">Monthly Best Review</span><span data-lang="th">รีวิวยอดเยี่ยมรายเดือน</span><span data-lang="ko">월간 베스트 리뷰</span></div>
-        <div class="ev-desc"><span data-lang="en">Reward voucher — TBD.</span><span data-lang="th">วอยเชอร์รางวัล — อยู่ระหว่างการกำหนด (TBD)</span><span data-lang="ko">리워드 바우처 — 추후 공지(TBD)</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">04</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">Thailand Supporters</span><span data-lang="th">Thailand Supporters</span><span data-lang="ko">태국 서포터즈</span></div>
-        <div class="ev-desc"><span data-lang="en">Circulating HQ sample lenses.</span><span data-lang="th">หมุนเวียนเลนส์ตัวอย่างจากสำนักงานใหญ่</span><span data-lang="ko">본사 샘플 렌즈 순환 대여</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">05</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="th">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="ko">AF 28-135mm F2.8 VCM FE — 얼리버드</span></div>
-        <div class="ev-desc"><span data-lang="en">Pre-order January 2027 → release February 4.</span><span data-lang="th">พรีออเดอร์มกราคม 2027 → วางจำหน่าย 4 กุมภาพันธ์</span><span data-lang="ko">2027년 1월 예약 판매 → 2월 4일 출시</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">06</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">Thailand Season Calendar</span><span data-lang="th">ปฏิทินแคมเปญไทย</span><span data-lang="ko">태국 시즌 캘린더</span></div>
-        <div class="ev-desc"><span data-lang="en">Payday 25th · Double Days · BIG 4</span><span data-lang="th">Payday 25 · Double Days · BIG 4</span><span data-lang="ko">페이데이 25일 · 더블 데이 · BIG 4</span></div>
-      </div></li>
-      <li class="ev-item"><div class="ev-num">07</div><div class="ev-body">
-        <div class="ev-name"><span data-lang="en">Creator Affiliate Program</span><span data-lang="th">Creator Affiliate Program</span><span data-lang="ko">크리에이터 제휴 프로그램</span></div>
-        <div class="ev-desc"><span data-lang="en">Earn commission when a sale comes through your creator code.</span><span data-lang="th">รับค่าคอมมิชชันเมื่อมียอดขายผ่านโค้ดครีเอเตอร์ของคุณ</span><span data-lang="ko">크리에이터 코드로 판매되면 커미션을 지급합니다</span></div>
-      </div></li>
+    <p class="ev-lead"><span data-lang="th">ร่วมเปิดตัวเลนส์ Samyang ของแท้ในประเทศไทยกับ Regent International — แพ็กเกจเปิดตัว 4 ส่วน</span><span data-lang="en">Join the launch of genuine Samyang lenses in Thailand with Regent International — our 4-part launch package.</span><span data-lang="ko">리젠트 인터내셔널과 함께하는 태국 정품 삼양 렌즈 런칭 — 4단 런칭 패키지입니다.</span></p>
+
+    <div class="ev-sub"><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027 · แพ็กเกจเปิดตัว 4 ส่วน</span><span data-lang="en">COMING SOON · JANUARY 2027 · 4-PART LAUNCH PACKAGE</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정 · 4단 런칭 패키지</span></div>
+    <ol class="ev-list ev-grid">
+      <li class="ev-card">
+        <div class="ev-num">01</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">สิทธิ์ Early-Bird 20 ท่านแรก</span><span data-lang="en">First 20 Early-Bird Buyers</span><span data-lang="ko">첫 구매 얼리버드 (선착순 20명)</span></div>
+          <div class="ev-desc"><span data-lang="th">ลงทะเบียนสินค้าของแท้และรีวิวพร้อมภาพถ่าย รับวอยเชอร์ส่วนลดสำหรับการซื้อครั้งถัดไป (มูลค่าจะแจ้งภายหลัง)</span><span data-lang="en">Register your genuine lens and leave a photo review to receive a discount voucher for your next purchase. (Amount TBD)</span><span data-lang="ko">정품 등록과 실사용 사진 리뷰를 남기면 다음 구매에 쓸 수 있는 할인 바우처를 드립니다. (금액 추후 공지)</span></div>
+        </div>
+      </li>
+      <li class="ev-card">
+        <div class="ev-num">02</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">ชาเลนจ์ภาพถ่ายกรุงเทพฯ</span><span data-lang="en">Bangkok Photo Challenge</span><span data-lang="ko">방콕 포토 챌린지</span></div>
+          <div class="ev-desc"><span data-lang="th">ติดตาม + แท็กเพื่อน + คอมเมนต์หรือโพสต์ "ทำเลกรุงเทพฯ ที่อยากไปถ่าย" → 3 อันดับแรกได้วอยเชอร์ส่วนลด + ภาพถูกแนะนำบน @samyanglensmallth ไม่มีเลนส์ก็ร่วมได้</span><span data-lang="en">Follow + tag a friend + comment or post your "Bangkok spot I want to shoot" → Top 3 win a discount voucher + a feature on @samyanglensmallth. No lens needed to join.</span><span data-lang="ko">팔로우 + 친구 태그 + "내가 찍고 싶은 방콕 스팟" 댓글·사진으로 참여 → 베스트 3명 할인 바우처 + @samyanglensmallth 공식 피처드. 렌즈가 없어도 참여할 수 있습니다.</span></div>
+        </div>
+      </li>
+      <li class="ev-card">
+        <div class="ev-num">03</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">ชวนเพื่อน รับวอยเชอร์ทั้งคู่</span><span data-lang="en">Friend Referral — Double Voucher</span><span data-lang="ko">친구 추천 쌍방 바우처</span></div>
+          <div class="ev-desc"><span data-lang="th">เมื่อเพื่อนซื้อด้วยโค้ดแนะนำของคุณและลงทะเบียนสินค้าของแท้ครบ ทั้งคุณและเพื่อนรับวอยเชอร์ส่วนลด (มูลค่าจะแจ้งภายหลัง)</span><span data-lang="en">When a friend purchases with your referral code and completes genuine registration, both you and your friend get a discount voucher. (Amount TBD)</span><span data-lang="ko">내 추천 코드로 친구가 구매하고 정품 등록까지 마치면 추천인과 친구 모두 할인 바우처를 받습니다. (금액 추후 공지)</span></div>
+        </div>
+      </li>
+      <li class="ev-card">
+        <div class="ev-num">04</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">ทักทายฉลองเปิดตัวจากครีเอเตอร์</span><span data-lang="en">Creator &amp; Influencer Congratulatory Relay</span><span data-lang="ko">크리에이터·인플루언서 축하 릴레이</span></div>
+          <div class="ev-desc"><span data-lang="th">ข้อความหรือคลิปสั้น 10–15 วินาที แสดงความยินดีเนื่องในโอกาสเปิดตัวจากครีเอเตอร์สายภาพถ่ายไทย ที่เผยแพร่บนฟีดเปิดตัวของเรา</span><span data-lang="en">10–15 second opening shoutout messages and clips from Thai photography creators, featured on our launch feed.</span><span data-lang="ko">태국 사진·영상 크리에이터들이 보내 주신 10–15초 오프닝 축하 메시지와 클립을 런칭 피드에 소개합니다.</span></div>
+        </div>
+      </li>
     </ol>
+
+    <div class="ev-sub"><span data-lang="th">แคมเปญเปิดตัว &amp; ปฏิทินซีซัน</span><span data-lang="en">More launch &amp; season events</span><span data-lang="ko">추가 런칭 &amp; 시즌 이벤트</span></div>
+    <ol class="ev-list" start="5">
+      <li class="ev-item">
+        <div class="ev-num">05</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">กิจกรรมกดไลก์·ติดตามล่วงหน้า</span><span data-lang="en">Pre-Launch Follow &amp; Like Event</span><span data-lang="ko">사전 좋아요·팔로우 이벤트</span></div>
+          <div class="ev-desc"><span data-lang="th">ติดตาม @samyanglensmallth และกดไลก์โพสต์เปิดตัวก่อนเปิดร้าน (มกราคม 2027) รับวอยเชอร์ส่วนลดเมื่อเปิดตัว — มูลค่าจะแจ้งภายหลัง</span><span data-lang="en">Follow @samyanglensmallth and like our launch post before we open (January 2027) — discount voucher at launch, amount TBD.</span><span data-lang="ko">정식 오픈(2027년 1월) 전에 @samyanglensmallth 팔로우 + 런칭 게시물 좋아요 → 오픈 시 할인 바우처 (금액 추후 공지)</span></div>
+        </div>
+      </li>
+      <li class="ev-item">
+        <div class="ev-num">06</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="en">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="ko">AF 28-135mm F2.8 VCM FE — 얼리버드</span></div>
+          <div class="ev-desc"><span data-lang="th">พรีออเดอร์มกราคม 2027 → วางจำหน่าย 4 กุมภาพันธ์</span><span data-lang="en">Pre-order January 2027 → release February 4.</span><span data-lang="ko">2027년 1월 예약 판매 → 2월 4일 출시</span></div>
+        </div>
+      </li>
+      <li class="ev-item">
+        <div class="ev-num">07</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">ปฏิทินแคมเปญไทย</span><span data-lang="en">Thailand Season Calendar</span><span data-lang="ko">태국 시즌 캘린더</span></div>
+          <div class="ev-desc"><span data-lang="th">Payday 25 · Double Days · BIG 4</span><span data-lang="en">Payday 25th · Double Days · BIG 4</span><span data-lang="ko">페이데이 25일 · 더블 데이 · BIG 4</span></div>
+        </div>
+      </li>
+      <li class="ev-item">
+        <div class="ev-num">08</div>
+        <div class="ev-body">
+          <div class="ev-name"><span data-lang="th">Creator Affiliate Program</span><span data-lang="en">Creator Affiliate Program</span><span data-lang="ko">크리에이터 제휴 프로그램</span></div>
+          <div class="ev-desc"><span data-lang="th">รับค่าคอมมิชชันเมื่อมียอดขายผ่านโค้ดครีเอเตอร์ของคุณ</span><span data-lang="en">Earn commission when a sale comes through your creator code.</span><span data-lang="ko">크리에이터 코드로 판매되면 커미션을 지급합니다</span></div>
+        </div>
+      </li>
+    </ol>
+
     <div class="ev-foot">
       <label class="ev-today"><input type="checkbox" id="evToday"><span data-lang="th">ไม่ต้องแสดงอีกวันนี้</span><span data-lang="en">Don't show today</span><span data-lang="ko">오늘 하루 보지 않기</span></label>
       <button type="button" class="ev-cta" data-ev-close><span data-lang="th">ปิด</span><span data-lang="en">Close</span><span data-lang="ko">닫기</span></button>
@@ -1797,7 +1957,7 @@ footer a:hover{color:#fff}
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-ev-close]'), function(el){ el.addEventListener('click', closeEv); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeEv(); });
-  Array.prototype.forEach.call(document.querySelectorAll('#openEvents, #drawerEvents'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('#openEvents, #drawerEvents, #heroEvents'), function(b){
     if(b) b.addEventListener('click', function(e){ e.preventDefault(); openEv(); });
   });
   if(stored() !== todayStr()) setTimeout(openEv, 600);
