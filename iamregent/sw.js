@@ -1,7 +1,7 @@
 /* iamregent shop · service worker
    Scope is /iamregent/ — the whole storefront plus its images.
    Network first, cache as fallback, safe offline page. */
-var CACHE = 'iamregent-v15';
+var CACHE = 'iamregent-v17';
 var CORE = [
   './',
   './index.html',
