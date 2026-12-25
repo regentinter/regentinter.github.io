@@ -73,6 +73,7 @@ section[id],div[id]{scroll-margin-top:130px}
 .util-note i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
 .util-note.util-hide{color:var(--muted);font-weight:500}
 .util-note.util-hide i{background:#94A3B8}
+@media (max-width:900px){ .util-route{display:none} }
 .util-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
 .lang{display:inline-flex;border:1px solid var(--line);border-radius:7px;overflow:hidden;background:#fff}
 .lang button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:600;letter-spacing:.02em;padding:4px 8px;cursor:pointer;line-height:1.1;transition:background .15s ease,color .15s ease}
@@ -91,23 +92,18 @@ section[id],div[id]{scroll-margin-top:130px}
 .brand-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;--logo-h:64px}
 .logo{display:flex;align-items:flex-end;text-decoration:none;flex:0 0 auto;min-width:0}
 .logo img{height:var(--logo-h);width:auto;max-width:none;aspect-ratio:1200/360}
-/* steering #34249/#34259/#34267 — "by REGENT INTERNATIONAL" (one-line wordmark, 931x85) stacked under the logo, centered, subtle slate; -6px cancels the logo PNG's transparent bottom margin (294/360 ink baseline) */
-.by{display:flex;align-items:center;justify-content:center;flex:0 0 auto;line-height:1;margin-top:-6px}
-.by img{height:12px;width:auto;max-width:none;filter:grayscale(1) opacity(.72)}
 @media (max-width:1000px){
   .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:10px 14px 12px;row-gap:10px;min-height:0;gap:14px}
   .brand-wrap{grid-area:logo}
   .hd-actions{grid-area:act}
   .search{grid-area:search;max-width:none;justify-self:stretch}
   .brand-wrap{--logo-h:54px}
-  .by img{height:10px}
   .search input{height:42px;font-size:13.5px}
   .search button{top:3px;right:3px;width:36px;height:36px}
   section[id],div[id]{scroll-margin-top:150px}
 }
 @media (max-width:560px){
   .brand-wrap{--logo-h:42px}
-  .by img{height:9px}
   .hd-in{padding:10px 14px 10px;gap:10px}
   .hd-btn .lbl{display:none}
   .hd-btn{padding:5px 7px}
@@ -606,8 +602,8 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
 <!-- ================= 2-TIER SHOPPING-MALL HEADER (iamregent clone) ================= -->
 <div class="util">
   <div class="util-in">
-    <span class="util-note"><i aria-hidden="true"></i><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027</span><span data-lang="en">COMING SOON · JANUARY 2027</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정</span></span>
-    <span class="util-note util-hide"><i aria-hidden="true"></i><span data-lang="th">เลนส์ Samyang ของแท้ในประเทศไทย</span><span data-lang="en">Dedicated to Genuine Samyang Lenses in Thailand</span><span data-lang="ko">태국 정품 삼양 렌즈</span></span>
+    <span class="util-note"><i aria-hidden="true"></i><span data-lang="th">by Regent International · เลนส์ Samyang ของแท้ 100%</span><span data-lang="en">by Regent International · 100% Genuine Samyang Lenses</span><span data-lang="ko">by Regent International · 100% 정품 삼양 렌즈</span></span>
+    <span class="util-note util-route"><i aria-hidden="true"></i><span data-lang="th">📍 ส่งตรงจากเกาหลีด้วย DHL</span><span data-lang="en">📍 DHL Direct from Korea</span><span data-lang="ko">📍 한국 본사 DHL 직배송</span></span>
     <div class="util-right">
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-setlang="th" aria-pressed="true">TH</button>
@@ -622,7 +618,6 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
   <div class="hd-in">
     <div class="brand-wrap">
       <a class="logo" href="#top" aria-label="SAMYANG Lens Thailand — top"><img src="samyang-lens-thailand-logo.png" alt="SAMYANG Lens Thailand" width="1200" height="360"></a>
-      <span class="by" aria-label="by Regent International"><img src="by-regent-text.png" alt="by Regent International" width="931" height="85"></span>
     </div>
     <form class="search" id="searchForm" role="search" onsubmit="return false">
       <input id="q" type="search" autocomplete="off" placeholder="Search lenses — e.g. 85mm, 24-70, VCM" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70, VCM" data-ph-en="Search lenses — e.g. 85mm, 24-70, VCM" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
