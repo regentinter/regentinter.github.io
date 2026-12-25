@@ -108,22 +108,22 @@ section[id],div[id]{scroll-margin-top:130px}
   section[id],div[id]{scroll-margin-top:160px}
 }
 @media (max-width:1000px){
-  .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:10px 14px 12px;row-gap:10px;min-height:0;column-gap:14px}
+  /* v11 — 3rd row: always-visible single-line horizontal menu strip (iamregent mall style); no burger/drawer */
+  .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search" "nav nav nav";padding:10px 14px 0;row-gap:10px;min-height:0;column-gap:14px}
   .brand-wrap{grid-area:logo}
-  .hd-nav{display:none}
   .hd-actions{grid-area:act}
   .search{grid-area:search;max-width:none;justify-self:stretch}
   .brand-wrap{--logo-h:54px}
   .search input{height:42px;font-size:13.5px}
   .search button{top:3px;right:3px;width:36px;height:36px}
-  section[id],div[id]{scroll-margin-top:150px}
+  section[id],div[id]{scroll-margin-top:190px}
 }
 @media (max-width:560px){
   .brand-wrap{--logo-h:42px}
-  .hd-in{padding:10px 14px 10px;column-gap:10px;row-gap:10px}
+  .hd-in{padding:10px 14px 0;column-gap:10px;row-gap:10px}
   .hd-btn .lbl{display:none}
   .hd-btn{padding:5px 7px}
-  section[id],div[id]{scroll-margin-top:140px}
+  section[id],div[id]{scroll-margin-top:180px}
 }
 @media (max-width:385px){
   .brand-wrap{--logo-h:34px}
@@ -153,7 +153,7 @@ section[id],div[id]{scroll-margin-top:130px}
 .burger span{display:block;width:16px;height:1.6px;background:var(--ink);position:relative}
 .burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--ink)}
 .burger span::before{top:-5px}.burger span::after{top:5px}
-@media (max-width:1000px){ .burger{display:inline-flex} }
+@media (max-width:1000px){ .burger{display:none !important} }
 .drawer{display:none;border-top:1px solid var(--line2);background:#fff}
 .drawer.open{display:block}
 .drawer a,.drawer button.ev-drawer{display:block;width:100%;text-align:left;padding:13px 18px;color:var(--text);text-decoration:none;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-size:14px;font-weight:600;cursor:pointer}
@@ -169,7 +169,14 @@ section[id],div[id]{scroll-margin-top:130px}
 .nav-item:hover::after,.nav-item:focus-visible::after{width:calc(100% - 16px)}
 .nav-item.hot{color:var(--ink);font-weight:600}
 @media (max-width:1000px){
-  .hd-nav{display:none}
+  /* v11 — always-visible horizontal scroll strip below the search bar (no burger / 7-row drawer) */
+  .hd-nav{display:block;grid-area:nav;justify-self:start;width:calc(100% + 28px);margin:0 -14px;border-top:1px solid var(--line2);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hd-nav::-webkit-scrollbar{display:none}
+  .nav-in{gap:2px;justify-content:flex-start;flex-wrap:nowrap;width:max-content;min-width:100%;padding:0 14px}
+  .nav-in .nav-item:first-child{margin-left:auto}
+  .nav-in .nav-item:last-child{margin-right:auto}
+  .nav-item{padding:10px 12px;font-size:13.5px}
+  .drawer,.drawer.open{display:none !important}
 }
 
 /* ===== hero (iamregent mall band + rounded hero card) ===== */
