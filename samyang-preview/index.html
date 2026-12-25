@@ -400,6 +400,34 @@ footer a:hover{color:#fff}
 .pay-card p{color:var(--muted);font-size:13px;line-height:1.6}
 .pc-soon{align-self:flex-start;font-family:'Inter',sans-serif;font-size:11px;font-weight:700;letter-spacing:.06em;color:var(--muted);border:1px solid var(--line2);border-radius:999px;padding:1px 9px}
 @media (max-width:640px){.pay-grid{grid-template-columns:1fr}}
+
+/* ===== [2026-12-25] Grand Opening & Events popup (matte black / white / restrained red) ===== */
+.nav-ev{display:inline-flex;align-items:center;gap:6px;background:transparent;border:1px solid var(--line2);border-radius:999px;padding:5px 11px;color:var(--text);font-size:12.5px;font-weight:700;letter-spacing:.04em;cursor:pointer;white-space:nowrap;line-height:1.4}
+.nav-ev:hover{border-color:rgba(255,255,255,.55);color:#fff}
+.nav-ev .ev-live{width:6px;height:6px;border-radius:50%;background:var(--red);display:inline-block}
+.drawer .ev-drawer{width:100%;text-align:left;background:transparent;border:0;border-bottom:1px solid var(--line);color:var(--text2);font-size:15px;padding:14px 24px;cursor:pointer}
+.ev-modal{position:fixed;inset:0;z-index:200;display:none;align-items:center;justify-content:center;padding:18px}
+.ev-modal.open{display:flex}
+.ev-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.72);backdrop-filter:blur(5px)}
+.ev-dialog{position:relative;width:min(620px,100%);max-height:88vh;overflow-y:auto;background:#0A0A0A;color:#F5F5F7;border:1px solid rgba(255,255,255,.16);border-radius:16px;box-shadow:0 28px 80px rgba(0,0,0,.6);padding:26px 24px 20px}
+.ev-x{position:absolute;top:12px;right:14px;width:34px;height:34px;border-radius:50%;border:1px solid rgba(255,255,255,.2);background:rgba(255,255,255,.06);color:#fff;font-size:20px;line-height:1;cursor:pointer}
+.ev-x:hover{background:#F5F5F7;color:#0B0B0C}
+.ev-kicker{display:inline-flex;align-items:center;gap:8px;font-size:11px;font-weight:700;letter-spacing:.2em;text-transform:uppercase;color:var(--red2);font-family:'Inter','Noto Sans Thai',sans-serif}
+.ev-kicker::before{content:"";width:18px;height:2px;background:var(--red);display:inline-block}
+.ev-title{font-size:clamp(21px,3.4vw,27px);margin:10px 0 6px;letter-spacing:-.01em;line-height:1.2}
+.ev-lead{color:var(--text2);font-size:13.5px;line-height:1.6;margin:0 0 16px}
+.ev-list{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:0}
+.ev-item{display:flex;gap:12px;padding:11px 0;border-top:1px solid rgba(255,255,255,.09)}
+.ev-num{flex:0 0 auto;width:26px;font-family:'Inter',sans-serif;font-size:12px;font-weight:800;letter-spacing:.04em;color:var(--red2);padding-top:2px}
+.ev-name{font-size:14.5px;font-weight:700;line-height:1.35;color:#fff}
+.ev-desc{font-size:12.5px;color:var(--muted);line-height:1.5;margin-top:3px}
+.ev-foot{display:flex;align-items:center;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-top:16px;padding-top:14px;border-top:1px solid rgba(255,255,255,.14)}
+.ev-today{display:inline-flex;align-items:center;gap:8px;font-size:12.5px;color:var(--text2);cursor:pointer;user-select:none}
+.ev-today input{width:15px;height:15px;accent-color:#e3261e}
+.ev-cta{background:#F5F5F7;color:#0B0B0C;border:0;border-radius:999px;padding:9px 20px;font-size:13px;font-weight:800;cursor:pointer}
+.ev-cta:hover{filter:brightness(.9)}
+@media (max-width:640px){.ev-dialog{padding:22px 16px 16px;max-height:92vh}.ev-name{font-size:13.5px}.nav-ev{padding:4px 8px;font-size:11px}}
+
 </style>
 </head>
 <body>
@@ -434,6 +462,7 @@ footer a:hover{color:#fff}
       <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매처</span></a>
       <a href="#creator"><span data-lang="th">ครีเอเตอร์</span><span data-lang="en">Creators</span><span data-lang="ko">크리에이터</span></a>
       <a href="#b2b">B2B</a>
+      <button type="button" class="nav-ev" id="openEvents"><span class="ev-live"></span><span data-lang="th">กิจกรรม</span><span data-lang="en">Events</span><span data-lang="ko">이벤트</span></button>
     </nav>
     <div class="lang" role="group" aria-label="Language">
       <button type="button" data-setlang="th" aria-pressed="true">TH</button>
@@ -450,6 +479,7 @@ footer a:hover{color:#fff}
     <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to Buy</span><span data-lang="ko">구매처</span></a>
     <a href="#creator"><span data-lang="th">ครีเอเตอร์</span><span data-lang="en">Creators</span><span data-lang="ko">크리에이터</span></a>
     <a href="#b2b">B2B</a>
+    <button type="button" class="ev-drawer" id="drawerEvents"><span data-lang="th">กิจกรรมเปิดตัว</span><span data-lang="en">Grand Opening &amp; Events</span><span data-lang="ko">그랜드 오프닝 &amp; 이벤트</span></button>
   </div>
 </header>
 
@@ -467,9 +497,9 @@ footer a:hover{color:#fff}
         
       </h1>
       <p class="hero-sub">
-        <span data-lang="th">Regent International ดูแลสินค้าระดับสากลในตลาดไทย และจำหน่ายเฉพาะเลนส์ Samyang ของแท้ — ลงทะเบียนสินค้า ตรวจสอบของแท้ สั่งซื้อตรงผ่าน PromptPay และส่งซ่อมที่สำนักงานใหญ่เกาหลี จัดส่งตรงจากเกาหลีผ่าน DHL ถึงมือคุณ</span>
-        <span data-lang="en">Regent International works with international brands in Thailand and carries genuine Samyang lenses only — register your lens, confirm it is genuine, order direct with PromptPay, and send it for repair at Korea HQ, shipped directly from Korea via DHL.</span>
-        <span data-lang="ko">리젠트 인터내셔널은 태국에서 국제 제품만 다루는 회사이며, 삼양 정품 렌즈만 유통·판매합니다 — 렌즈 등록, 정품 확인, PromptPay 직접 주문, 한국 본사 수리까지. 한국에서 DHL로 직배송합니다.</span>
+        <span data-lang="th">Regent International นำเสนอเฉพาะสินค้าเกาหลีในประเทศไทย สำหรับหมวดอุปกรณ์ออปติกส์ จำหน่ายเฉพาะเลนส์ Samyang ของแท้เท่านั้น พร้อมดูแลทุกขั้นตอน ตั้งแต่การสั่งซื้อตรงผ่าน PromptPay การลงทะเบียนสินค้าของแท้ ไปจนถึงการรับบริการซ่อม A/S ผ่านสำนักงานใหญ่ในเกาหลี สินค้าทุกชิ้นจัดส่งตรงจากเกาหลีถึงมือคุณด้วย DHL</span>
+        <span data-lang="en">Regent International delivers selected Korean products to Thailand. In optics, we offer only genuine Samyang lenses—supporting your journey from PromptPay direct payment and HQ product registration to A/S repair services through Korea HQ. All items are shipped directly from Korea via DHL.</span>
+        <span data-lang="ko">리젠트 인터내셔널은 태국 시장에 엄선된 한국 제품만을 선보입니다. 광학 분야에서는 삼양(Samyang) 정품 렌즈만을 취급하며, PromptPay 결제부터 본사 정품 등록, 한국 본사를 통한 A/S 수리 지원까지 투명하게 연결합니다. 모든 제품은 한국에서 고객님께 DHL 직배송으로 안전하게 전달됩니다.</span>
         
       </p>
       <div class="hero-cta">
@@ -1667,5 +1697,77 @@ footer a:hover{color:#fff}
   });
 })();
 </script>
+
+<!-- ===== [2026-12-25] Grand Opening & Events popup ===== -->
+<div class="ev-modal" id="evModal" aria-hidden="true">
+  <div class="ev-backdrop" data-ev-close></div>
+  <div class="ev-dialog" role="dialog" aria-modal="true" aria-labelledby="evTitle">
+    <button type="button" class="ev-x" data-ev-close aria-label="Close">&times;</button>
+    <div class="ev-kicker"><span data-lang="th">กิจกรรมเปิดตัว</span><span data-lang="en">Grand Opening &amp; Events</span><span data-lang="ko">그랜드 오프닝 &amp; 이벤트</span></div>
+    <h2 class="ev-title" id="evTitle"><span data-lang="th">7 กิจกรรมเปิดตัว ที่ไม่มีค่าใช้จ่ายล่วงหน้า</span><span data-lang="en">7 launch events — zero upfront cash</span><span data-lang="ko">선불 비용 0원, 7가지 런칭 이벤트</span></h2>
+    <p class="ev-lead"><span data-lang="th">ร่วมเปิดตัวเลนส์ Samyang ของแท้ในประเทศไทยกับ Regent International</span><span data-lang="en">Join the launch of genuine Samyang lenses in Thailand with Regent International.</span><span data-lang="ko">리젠트 인터내셔널과 함께하는 태국 정품 삼양 렌즈 런칭에 함께해 주세요.</span></p>
+    <ol class="ev-list">
+      <li class="ev-item"><div class="ev-num">01</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">2027.01.01 GRAND OPENING</span><span data-lang="th">2027.01.01 GRAND OPENING</span><span data-lang="ko">2027.01.01 그랜드 오프닝</span></div>
+        <div class="ev-desc"><span data-lang="en">Early-bird voucher on genuine registration + photo review.</span><span data-lang="th">รับวอยเชอร์ Early-bird เมื่อลงทะเบียนสินค้าของแท้และรีวิวพร้อมภาพ</span><span data-lang="ko">정품 등록 + 포토 리뷰 시 얼리버드 바우처</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">02</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">Monthly Photo Contest</span><span data-lang="th">ประกวดภาพถ่ายรายเดือน</span><span data-lang="ko">월간 포토 콘테스트</span></div>
+        <div class="ev-desc"><span data-lang="en">Submit a photo taken with your Samyang lens each month.</span><span data-lang="th">ส่งภาพที่ถ่ายด้วยเลนส์ Samyang ของคุณทุกเดือน</span><span data-lang="ko">매달 삼양 렌즈로 찍은 사진을 응모</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">03</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">Monthly Best Review</span><span data-lang="th">รีวิวยอดเยี่ยมรายเดือน</span><span data-lang="ko">월간 베스트 리뷰</span></div>
+        <div class="ev-desc"><span data-lang="en">Reward voucher — TBD.</span><span data-lang="th">วอยเชอร์รางวัล — อยู่ระหว่างการกำหนด (TBD)</span><span data-lang="ko">리워드 바우처 — 추후 공지(TBD)</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">04</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">Thailand Supporters</span><span data-lang="th">Thailand Supporters</span><span data-lang="ko">태국 서포터즈</span></div>
+        <div class="ev-desc"><span data-lang="en">Circulating HQ sample lenses.</span><span data-lang="th">หมุนเวียนเลนส์ตัวอย่างจากสำนักงานใหญ่</span><span data-lang="ko">본사 샘플 렌즈 순환 대여</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">05</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="th">AF 28-135mm F2.8 VCM FE — Early Bird</span><span data-lang="ko">AF 28-135mm F2.8 VCM FE — 얼리버드</span></div>
+        <div class="ev-desc"><span data-lang="en">Pre-order January 2027 → release February 4.</span><span data-lang="th">พรีออเดอร์มกราคม 2027 → วางจำหน่าย 4 กุมภาพันธ์</span><span data-lang="ko">2027년 1월 예약 판매 → 2월 4일 출시</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">06</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">Thailand Season Calendar</span><span data-lang="th">ปฏิทินแคมเปญไทย</span><span data-lang="ko">태국 시즌 캘린더</span></div>
+        <div class="ev-desc"><span data-lang="en">Payday 25th · Double Days · BIG 4</span><span data-lang="th">Payday 25 · Double Days · BIG 4</span><span data-lang="ko">페이데이 25일 · 더블 데이 · BIG 4</span></div>
+      </div></li>
+      <li class="ev-item"><div class="ev-num">07</div><div class="ev-body">
+        <div class="ev-name"><span data-lang="en">Creator Affiliate Code</span><span data-lang="th">โค้ดครีเอเตอร์ Affiliate</span><span data-lang="ko">크리에이터 제휴 코드</span></div>
+        <div class="ev-desc"><span data-lang="en">3–5% commission on completed sales only — zero upfront ad spend.</span><span data-lang="th">ค่าคอมมิชชัน 3–5% เฉพาะยอดขายที่สำเร็จ — ไม่มีค่าโฆษณาล่วงหน้า</span><span data-lang="ko">완료된 판매에만 3–5% 커미션 — 선불 광고비 0원</span></div>
+      </div></li>
+    </ol>
+    <div class="ev-foot">
+      <label class="ev-today"><input type="checkbox" id="evToday"><span data-lang="th">ไม่ต้องแสดงอีกวันนี้</span><span data-lang="en">Don't show today</span><span data-lang="ko">오늘 하루 보지 않기</span></label>
+      <button type="button" class="ev-cta" data-ev-close><span data-lang="th">ปิด</span><span data-lang="en">Close</span><span data-lang="ko">닫기</span></button>
+    </div>
+  </div>
+</div>
+
+<script>
+(function(){
+  'use strict';
+  var modal = document.getElementById('evModal');
+  if(!modal) return;
+  var KEY = 'samyang_events_hide_date';
+  function todayStr(){
+    var d = new Date();
+    return d.getFullYear() + '-' + String(d.getMonth()+1).padStart(2,'0') + '-' + String(d.getDate()).padStart(2,'0');
+  }
+  function stored(){ try { return localStorage.getItem(KEY); } catch(e){ return null; } }
+  function openEv(){ modal.classList.add('open'); modal.setAttribute('aria-hidden','false'); }
+  function closeEv(){
+    var chk = document.getElementById('evToday');
+    if(chk && chk.checked){ try { localStorage.setItem(KEY, todayStr()); } catch(e){} }
+    modal.classList.remove('open'); modal.setAttribute('aria-hidden','true');
+  }
+  Array.prototype.forEach.call(document.querySelectorAll('[data-ev-close]'), function(el){ el.addEventListener('click', closeEv); });
+  document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeEv(); });
+  Array.prototype.forEach.call(document.querySelectorAll('#openEvents, #drawerEvents'), function(b){
+    if(b) b.addEventListener('click', function(e){ e.preventDefault(); openEv(); });
+  });
+  if(stored() !== todayStr()) setTimeout(openEv, 600);
+})();
+</script>
+
 </body>
 </html>
