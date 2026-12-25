@@ -144,7 +144,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
 }
 .logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0}
-.logo img{height:44px;width:auto;max-width:none} /* [2026-12-25] 헤더 로고 단일 규격 — PC 44px · 태블릿(≤1024) 40px · 모바일(≤768) 32px · 초소형(≤360) 28px (기본·시즌 동일) */
+.logo img{height:56px;width:auto;max-width:none;aspect-ratio:1200/360} /* [2026-12-25] 헤더 로고 단일 규격 — PC 56px · 태블릿(≤1024) 48px · 모바일(≤768) 38px · 초소형(≤360) 32px (기본·시즌 동일) · 기본 로고도 1200×360 통일 캔버스 */
 /* [2026-12-18] 로고 옆 3개국어 배지(.aka): 회색 박스·테두리 제거 → 고은이네처럼 배경 없는 인라인 텍스트(브랜드 블루), 로고 'REGENT' 하단선에 맞춤 */
 .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
 .aka{
@@ -169,9 +169,9 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .aka{font-size:10px;gap:4px;margin-bottom:0}
 }
 @media (max-width:560px){ .aka{font-size:9.2px;gap:3px} }
-@media (max-width:1000px){ .logo img{height:40px} .hd-in{min-height:80px;gap:14px} }
-@media (min-width:1001px) and (max-width:1024px){ .logo img{height:40px} }
-@media (max-width:768px){ .logo img{height:32px} }
+@media (max-width:1000px){ .logo img{height:48px} .hd-in{min-height:80px;gap:14px} }
+@media (min-width:1001px) and (max-width:1024px){ .logo img{height:48px} }
+@media (max-width:768px){ .logo img{height:38px} }
 .search{position:relative;display:flex;align-items:center;min-width:0;max-width:560px;width:100%;justify-self:center}
 .search input{
   width:100%;height:46px;border:1px solid var(--line);border-radius:999px;
@@ -212,12 +212,12 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .search button{top:3px;right:3px;width:36px;height:36px}
 }
 @media (max-width:560px){
-  .logo img{height:32px}
+  .logo img{height:38px}
   .hd-btn svg{width:22px;height:22px}
   .hd-btn{padding:5px 7px}
   .hd-btn span.lbl{display:none}
 }
-@media (max-width:380px){ .logo img{height:28px} } /* 초소형: 361~380px는 3버튼 액션바(205px) 옆 32px 기본 로고가 겹쳐 28px로 내림(390px 이상은 32px 유지) */
+@media (max-width:380px){ .logo img{height:32px} } /* 초소형: 3버튼 액션바(205px) 옆 38px 로고(126.7px)가 겹치지 않도록 32px로 내림 */
 
 /* ---------- header login (RegentCRM) ---------- */
 .hd-acct{
@@ -687,9 +687,10 @@ html[lang="th"] .launch-band-in{font-weight:600}
 }
 .ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .ft-brandline{font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em}
-/* [2026-12-25] 푸터 브랜드 로고 이미지 — 어두운 푸터(#0d1421)에서 v8 로고가 보이도록 흰색 라운드 박스(#fff) + 높이 34px */
-.ft-logo{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:8px 14px;max-width:100%}
-.ft-logo img{display:block;height:34px;width:auto;max-width:100%;object-fit:contain}
+/* [2026-12-25] 푸터 브랜드 로고 — 3사이트 공통 높이 PC 44px · 모바일(≤768) 36px. 어두운 푸터(#0d1421) 위 흰색 라운드 박스(#fff) 안 1200×360 통일 캔버스 로고 */
+.ft-logo{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:5px 12px;max-width:100%}
+.ft-logo img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360}
+@media (max-width:768px){.ft-logo{padding:4px 10px}.ft-logo img{height:36px}}
 .ft-brandline small{display:block;font-size:10.5px;font-weight:700;color:#868fa3;margin-top:4px;line-height:1.6}
 .ft-sns{
   display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);
@@ -1525,10 +1526,10 @@ html[lang] .svc .svc-arrow{font-weight:500}
 </style>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
-.logo img.is-xmas-logo{height:44px;width:auto;max-width:none;aspect-ratio:1200/360}
-@media (max-width:1024px){.logo img.is-xmas-logo{height:40px}}
-@media (max-width:768px){.logo img.is-xmas-logo{height:32px}}
-@media (max-width:380px){.logo img.is-xmas-logo{height:28px}}
+.logo img.is-xmas-logo{height:56px;width:auto;max-width:none;aspect-ratio:1200/360}
+@media (max-width:1024px){.logo img.is-xmas-logo{height:48px}}
+@media (max-width:768px){.logo img.is-xmas-logo{height:38px}}
+@media (max-width:380px){.logo img.is-xmas-logo{height:32px}}
 /* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
 html.xmas-season{scroll-padding-top:36px}
 html.xmas-season body{padding-top:36px}
@@ -1571,7 +1572,7 @@ html.xmas-season .aka i{
 <header class="hd">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.webp?v=4" alt="iamregent" width="1110" height="260"></a>
+      <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
       <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><b class="aka-kr">아이엠리젠트</b><i>·</i><b class="aka-en">I am Regent</b><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span>
     </div>
@@ -1925,7 +1926,7 @@ html.xmas-season .aka i{
         </div>
         <div class="ft-c ft-right">
           <div class="ft-brandline">
-            <span class="ft-logo"><img src="img/iamregent-logo.webp?v=4" alt="iamregent" width="1110" height="260" loading="lazy" decoding="async"></span>
+            <span class="ft-logo"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360" loading="lazy" decoding="async"></span>
             <small data-i18n="f.tagline">아이엠리젠트 · I am Regent · ไอแอมรีเจนท์</small>
           </div>
           <a class="ft-sns" href="https://www.instagram.com/iamregent.th" target="_blank" rel="noopener">
@@ -2299,7 +2300,7 @@ var STR = {
     'f.fam': '패밀리사이트', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
     'f.app': '모바일 앱 설치',
     'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
-    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
     'f.faqNote': '더 궁금한 점은 1:1 문의, info@regentinter.com 또는 인스타그램 @iamregent.th DM으로 알려 주세요.',
     'f.biz.name': '상호', 'f.biz.ceo': '대표이사', 'f.biz.reg': '사업자등록번호', 'f.biz.addr': '본점 주소',
     'f.biz.email': '이메일', 'f.biz.web': '웹사이트',
@@ -2584,7 +2585,7 @@ var STR = {
     'f.fam': 'Our sites', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
     'f.app': 'Get the app',
     'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth Protection',
-    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
     'f.faqNote': 'Still got a question? Chat with us, email info@regentinter.com or DM @iamregent.th on Instagram.',
     'f.biz.name': 'Company', 'f.biz.ceo': 'Managing Director', 'f.biz.reg': 'Registration No.', 'f.biz.addr': 'Head office',
     'f.biz.email': 'Email', 'f.biz.web': 'Website',
@@ -2869,7 +2870,7 @@ var STR = {
     'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
     'f.app': 'โหลดแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
-    'f.copy': 'Copyright © Regent International. All Rights Reserved.',
+    'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
     'f.faqNote': 'ยังมีคำถามอยู่? ติดต่อเรา อีเมลมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th ได้เลย',
     'f.biz.name': 'ชื่อบริษัท', 'f.biz.ceo': 'กรรมการผู้มีอำนาจ', 'f.biz.reg': 'เลขทะเบียนนิติบุคคล', 'f.biz.addr': 'ที่ตั้งสำนักงานใหญ่',
     'f.biz.email': 'อีเมล', 'f.biz.web': 'เว็บไซต์',

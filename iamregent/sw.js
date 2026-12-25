@@ -1,7 +1,7 @@
 /* iamregent shop · service worker
    Scope is /iamregent/ — the whole storefront plus its images.
    Network first, cache as fallback, safe offline page. */
-var CACHE = 'iamregent-v17';
+var CACHE = 'iamregent-v18';
 var CORE = [
   './',
   './index.html',
@@ -9,7 +9,7 @@ var CORE = [
   './icon-192.png',
   './icon-512.png',
   './apple-touch-icon.png',
-  './img/iamregent-logo.webp'
+  './img/iamregent-logo.png'
 ];
 
 self.addEventListener('install', function (event) {
