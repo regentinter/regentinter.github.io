@@ -44,7 +44,7 @@
       "url": "https://regentinter.com/",
       "logo": {
         "@type": "ImageObject",
-        "url": "https://regentinter.com/regent-logo.png?v=4"
+        "url": "https://regentinter.com/regent-logo.png?v=9"
       },
       "image": "https://regentinter.com/og-regent-logo-v3.png?v=4",
       "description": "리젠트 인터내셔널(Regent International)은 2009년 설립 이래 한국과 태국 방콕을 잇는 종합 비즈니스 파트너로, 수출입 무역·컨설팅·인허가·K-뷰티·의료·3-Way 공동 마케팅을 수행합니다.",
@@ -582,13 +582,13 @@
      box-sizing: content-box, so every mark carries an identical outer margin and sits dead-centre in its cell
      (no left/right skew). Optical (perceived) sizing: the base unit is --cibi-logo-h (clamp 30–72px; 72px at
      1440, 49.3px at 390). The three vertical (세로형) logos share ONE multiplier 1.06× → identical visible height
-     76.3px at 1440 (52.3px at 390): Regent 1000×1150 → 66.4×76.3px, iamregent 422×354 → 91.0×76.3px,
+     76.3px at 1440 (52.3px at 390): Regent 998×1380 → 55.2×76.3px, iamregent 422×354 → 91.0×76.3px,
      Goeunshop 500×387 → 98.6×76.3px. The three horizontal (가로형) logos use per-brand ratios tuned to the same
-     visible area class (11.40k / 11.47k / 11.50k px² at 1440 → widths 212.9–226.3px = ±3.3%, heights
-     50.4–54.0px = ±3.4% around 220×52): Regent 0.70 (226.2×50.4px), iamregent 0.72 (221.3×51.8px), Goeunshop
-     0.75 (212.9×54.0px). All six stay inside their half-row (row height 120px desktop). FINAL v8 logo files
-     (2026-12-23): cibi-regent-h 1194×266, cibi-iamregent-h 1110×260, cibi-iamregent-v 422×354,
-     cibi-goeunshop-h 1025×260, cibi-goeunshop-v 500×387 (unchanged), cibi-regent-v 1000×1150 (unchanged).
+     visible area class (11.49k / 11.47k / 11.50k px² at 1440 → widths 212.9–227.9px = ±3.5%, heights
+     50.4–54.0px = ±3.4% around 220×52): Regent 0.70 (227.9×50.4px), iamregent 0.72 (221.3×51.8px), Goeunshop
+     0.75 (212.9×54.0px). All six stay inside their half-row (row height 120px desktop). FINAL brand logos: Regent A master
+     (2026-12-25) cibi-regent-h 2406×532, cibi-regent-v 998×1380; cibi-iamregent-h 1110×260, cibi-iamregent-v 422×354,
+     cibi-goeunshop-h 1025×260, cibi-goeunshop-v 500×387.
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
      evenly weighted set at any width. Each brand's vertical + horizontal pair always stays on a single row. Alignment rules:
      - The logo row is a 3-column grid (1fr · 1px · 1fr): a short, light vertical divider (::before, --cibi-div-h)
@@ -623,13 +623,13 @@
     content: ""; grid-column: 2; grid-row: 1; justify-self: center; align-self: center;
     width: 1px; height: var(--cibi-div-h); background: var(--cibi-div-c); border-radius: 1px;
   }
-  .ci-logos { --cibi-h-ratio: 0.70; } /* Regent 가로형 1194×266 → 226.2×50.4px at 1440 (area 11.40k) */
+  .ci-logos { --cibi-h-ratio: 0.70; } /* Regent 가로형 2406×532 → 227.9×50.4px at 1440 (area 11.49k) */
   .bi-logos-ig { --cibi-h-ratio: 0.72; } /* iamregent 가로형 1110×260 → 221.3×51.8px at 1440 (area 11.47k) */
   .bi-logos-gs { --cibi-h-ratio: 0.75; } /* Goeunshop 가로형 1025×260 → 212.9×54.0px at 1440 (area 11.50k) */
   .ci-logos img, .bi-logos img { display: block; box-sizing: content-box; padding: var(--cibi-pad); height: var(--cibi-logo-h); width: auto; max-width: calc(100% - 2 * var(--cibi-pad)); object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
-  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 1000×1150 → 66.4×76.3px at 1440 */
+  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 998×1380 → 55.2×76.3px at 1440 */
   .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 422×354 → 91.0×76.3px */
   .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 500×387 → 98.6×76.3px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
@@ -640,8 +640,8 @@
   .bi-card h3 { word-break: keep-all; }
   .bi-card::before { content: ""; position: absolute; top: 0; left: 0; right: 0; height: 4px; }
   .bi-card-ci::before { background: linear-gradient(90deg, #212b58 0 50%, #ffd100 50% 100%); } /* Liverpool navy · gold */
-  .bi-card-ig::before { background: #3B6DFC; }
-  .bi-card-gs::before { background: #E5328D; }
+  .bi-card-ig::before { background: linear-gradient(90deg, #FDC121 0 50%, #3B6DFC 50% 100%); } /* iamregent yellow · blue */
+  .bi-card-gs::before { background: linear-gradient(90deg, #E11D74 0 20%, #F27D7D 20% 40%, #F7DF67 40% 60%, #7FC6EE 60% 80%, #A382BD 80% 100%); } /* Goeunshop 5-colour rainbow */
   .bi-logos { margin-top: auto; }
   .bi-palette { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
   .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
@@ -1521,7 +1521,7 @@ html.xmas-season header{top:36px}
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
-      <img src="regent-logo.png?v=4" alt="REGENT INTERNATIONAL">
+      <img src="regent-logo.png?v=9" alt="REGENT INTERNATIONAL">
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png?v=3';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </a>
     <div class="nav-shop m-shop" id="mShop">
@@ -1562,7 +1562,7 @@ html.xmas-season header{top:36px}
 <div class="m-backdrop" id="m-backdrop" onclick="closeMobileMenu()"></div>
 <aside class="m-drawer" id="m-drawer" aria-hidden="true" aria-label="Mobile menu">
   <div class="m-drawer-head">
-    <img src="regent-logo.png?v=4" alt="REGENT INTERNATIONAL">
+    <img src="regent-logo.png?v=9" alt="REGENT INTERNATIONAL">
     <button class="m-drawer-close" type="button" onclick="closeMobileMenu()" aria-label="메뉴 닫기">&times;</button>
   </div>
   <nav class="m-drawer-links">
@@ -2431,8 +2431,8 @@ html.xmas-season header{top:36px}
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official Regent International CI, featuring a minimalist elephant—a symbol of wisdom and trust—bridging Korea and Thailand.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
           <div class="bi-logos ci-logos">
-            <img src="cibi-regent-v.png?v=2" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
-            <img src="cibi-regent-h.png?v=4" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
+            <img src="cibi-regent-v.png?v=9" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
+            <img src="cibi-regent-h.png?v=9" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
           </div>
           <div class="bi-palette" aria-label="Regent brand colors">
             <span class="bi-color"><i style="background:#212B58;"></i>#212B58</span>
@@ -2722,7 +2722,7 @@ html.xmas-season header{top:36px}
 <footer>
   <div class="wrap">
     <div style="margin-bottom:24px;">
-      <img src="regent-logo-gold.png?v=4" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
+      <img src="regent-logo-white.png?v=9" alt="REGENT INTERNATIONAL" style="height:44px;width:auto;display:block;">
     </div>
     <div class="foot-grid">
       <div class="foot-box">
