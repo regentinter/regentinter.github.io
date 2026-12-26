@@ -906,21 +906,26 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   .acct-card .btn{align-self:stretch;text-align:center}
 }
 </style>
+<style id="opBadgeCss">
+/* [2026-12-26] 운영사 배지 — 회색 util-note 문구 → 골드 테두리 공식 운영사 pill */
+.util-note.op-pill{display:inline-flex;align-items:center;gap:6px;padding:2px 10px 2px 7px;border:1px solid #C59B27;border-radius:999px;background:rgba(31,43,123,.05);color:#1F2B7B;font-weight:700;font-size:11.5px;line-height:1.45;letter-spacing:.01em;white-space:nowrap;min-width:0;overflow:hidden;text-overflow:ellipsis}
+.util-note.op-pill img.op-ele{height:16px;width:auto;flex:0 0 auto;display:block}
+.util-note.op-pill b{font-weight:800;letter-spacing:.03em}
+.util-note.op-pill>.op-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+@media (max-width:760px){.util-note.op-pill{font-size:10px;padding:2px 8px 2px 5px;gap:4px}.util-note.op-pill img.op-ele{height:14px}}
+</style>
 </head>
 <body>
 
 <!-- ================= SAMSUNG-STYLE HEADER: ultra-slim utility bar (30px) + sticky main row (76px) ================= -->
 <div class="util">
   <div class="util-in">
-    <span class="util-note"><i aria-hidden="true"></i><span>Samyang Official Lineup in Thailand by Regent International</span></span>
+    <span class="util-note op-pill" aria-label="Operated by REGENT INTERNATIONAL"><img class="op-ele" src="regent-elephant-navy.png" alt="" width="18" height="18" loading="eager"><span class="op-t"><span data-lang="th">ดำเนินการโดย <b>REGENT INTERNATIONAL</b></span><span data-lang="en">Operated by <b>REGENT INTERNATIONAL</b></span><span data-lang="ko"><b>REGENT INTERNATIONAL</b> 운영</span></span></span>
     <div class="util-right">
       <nav class="util-links" aria-label="Support and family sites">
         <a class="util-link" href="#" data-sup-open="as">A/S</a>
         <a class="util-link" href="#" data-sup-open="firmware"><span data-lang="th">เฟิร์มแวร์</span><span data-lang="en">Firmware</span><span data-lang="ko">펌웨어</span></a>
         <a class="util-link" href="#special"><span data-lang="th">สั่งซื้อพิเศษ</span><span data-lang="en">Special Order</span><span data-lang="ko">스페셜 오더</span></a>
-        <a class="util-link util-fam" href="https://www.regentinter.com" target="_blank" rel="noopener">Regent <span class="xar" aria-hidden="true">↗</span></a>
-        <a class="util-link util-fam" href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent <span class="xar" aria-hidden="true">↗</span></a>
-        <a class="util-link util-fam" href="https://www.goeunshop.com" target="_blank" rel="noopener">Goeunshop <span class="xar" aria-hidden="true">↗</span></a>
       </nav>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-setlang="th" aria-pressed="true" aria-label="ภาษาไทย" title="ภาษาไทย"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-th)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="16" fill="#F4F5F8"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></button>
@@ -1718,56 +1723,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
      ref/refHi= reference Thai market price for models whose selling price is still TBD            */
   var PRODUCTS = [
     {
-      id:"af-35-150-f2-28-fe",
-      rank:"01",
-      isNew:false,
-      name:"AF 35-150mm F2-2.8 FE",
-      mount:"Sony FE",
-      mounts:["Sony FE"],
-      path:"115/af-35-150mm-f2-28-fe",
-      hqSeq:null,
-      notice:null,
-      price:45800,
-      listPrice:50900,
-      ref:null,
-      refHi:null,
-      usd:1299,
-      thbMid:44087,
-      thbFx:45500,
-      global:"https://global.samyanglens.com/products/p00000cy-76",
-      d:{"th": "ซูมเรือธงออลอินวัน F2–2.8", "en": "The Fast All-Rounder Zoom", "ko": "올인원 F2–2.8 플래그십 줌"},
-      lead:{"th": "ซูมเรือธงตัวเดียวจบของ Samyang — รูรับแสง F2 ที่ 35 มม. ไล่ไปถึง F2.8 ที่ 150 มม. ครอบคลุม 5 ระยะยอดนิยม (35/50/85/135/150 มม.) ครบทั้งงานบุคคล ท่องเที่ยว อีเวนต์ และวิดีโอ", "en": "Samyang's fast all-rounder zoom: F2 at 35mm and F2.8 at 150mm in one body, covering five everyday focal lengths — 35, 50, 85, 135 and 150mm — for portraits, travel, events and video.", "ko": "35mm에서 F2, 150mm에서 F2.8의 밝은 조리개를 갖춘 삼양의 올인원 줌. 35·50·85·135·150mm 다섯 화각을 한 렌즈로 아우릅니다."},
-      h:{"th": ["ครอบคลุม 35–150 มม. ที่ F2–F2.8 — เลนส์เดียวจบ 5 ระยะยอดนิยม (35/50/85/135/150 มม.)", "เลนส์ 21 ชิ้น 18 กลุ่ม พร้อมเลนส์พิเศษ 12 ชิ้น (ASP 2, H-ASP 1, HR 3, ED 6) คมชัดตั้งแต่กลางถึงขอบภาพ", "มอเตอร์ Linear STM โฟกัสเร็วและเงียบ · ระยะโฟกัสใกล้สุด 0.33 ม. (35 มม.) / 0.85 ม. (150 มม.)", "สวิตช์กำหนดเอง 3 โหมด รองรับ Dolly shot และ Linear MF · ซีลกันฝุ่นละออง · 1,231 กรัม · ฟิลเตอร์ 82 มม."], "en": ["35–150mm at F2–F2.8 — one lens covering five key focal lengths (35/50/85/135/150mm)", "21 elements in 18 groups with 12 special elements (2 ASP, 1 H-ASP, 3 HR, 6 ED) — edge-to-edge sharpness", "Linear STM AF — fast and quiet · minimum focus 0.33m (35mm) / 0.85m (150mm)", "3-mode custom switch incl. Dolly Shot and Linear MF · weather-sealed · 1,231g · 82mm filter"], "ko": ["35–150mm F2–F2.8 — 35/50/85/135/150mm 다섯 화각을 한 렌즈로", "21매 18군·특수 렌즈 12매(ASP 2, H-ASP 1, HR 3, ED 6)로 화면 끝까지 선명", "Linear STM AF — 빠르고 조용 · 최단 초점 0.33m(35mm) / 0.85m(150mm)", "3모드 커스텀 스위치(Dolly Shot·Linear MF) · 방진방적 · 1,231g · 82mm 필터"]},
-      img:["img/af-35-150-f2-28-fe.webp", "img/af-35-150-f2-28-fe-g1.webp", "img/af-35-150-f2-28-fe-g2.webp", "img/af-35-150-f2-28-fe-g3.webp"],
-      sp:{"th": [["ความยาวโฟกัส", "35-150mm"], ["ช่วงรูรับแสง", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["โครงสร้างเลนส์", "21 ชิ้น 18 กลุ่ม"], ["เลนส์พิเศษ", "ASP 2, H-ASP 1, HR 3, ED 6"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["อัตราขยายสูงสุด", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 82.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 92.8"], ["ความยาว", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["น้ำหนัก", "1,231g / 43.4oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]], "en": [["Focal Length", "35-150mm"], ["Aperture Range", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["Lens Construction", "21 Elements in 18 Groups"], ["Special Elements", "ASP 2, H-ASP 1, HR 3, ED 6"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["Maximum Magnification", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 82.0"], ["Maximum Diameter", "Φ 92.8"], ["Length", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["Weight", "1,231g / 43.4oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]], "ko": [["초점거리", "35-150mm"], ["조리개 범위", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["렌즈 구성", "21매 18군"], ["특수 렌즈", "ASP 2, H-ASP 1, HR 3, ED 6"], ["코팅", "UMC"], ["최단 초점 거리", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["최대 배율", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["조리개 날 수", "9"], ["필터 구경", "Φ 82.0"], ["최대 지름", "Φ 92.8"], ["길이", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["무게", "1,231g / 43.4oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]]}
-    },
-    {
-      id:"af-85-f1-4-fe-ii",
-      rank:"02",
-      isNew:false,
-      name:"AF 85mm F1.4 FE II",
-      mount:"Sony FE",
-      mounts:["Sony FE"],
-      path:"107/af-85mm-f14-fe-ii",
-      hqSeq:null,
-      notice:null,
-      price:null,
-      listPrice:null,
-      ref:28900,
-      refHi:null,
-      usd:799,
-      thbMid:27117,
-      thbFx:28000,
-      global:"https://global.samyanglens.com/products/p00000cu-72",
-      d:{"th": "พอร์ตเทรต F1.4 รุ่นที่ 2 — เล็กลง เบาขึ้น", "en": "The 2nd Generation", "ko": "2세대 F1.4 포트레이트"},
-      lead:{"th": "AF 85mm F1.4 FE รุ่นที่ 2 — เล็กลงและเบาลงเหลือ 509 กรัม พร้อม AF Linear STM, ซีลกันฝุ่นละออง และเบลอนุ่มจากม่าน 9 ใบ", "en": "The second generation of Samyang's beloved 85mm F1.4 — smaller and lighter at 509g, with Linear STM AF, full weather sealing and creamy 9-blade bokeh.", "ko": "삼양의 스테디셀러 85mm F1.4의 2세대. 509g으로 더 작고 가벼워졌으며 Linear STM AF와 방진방적, 9매 조리개의 부드러운 보케를 갖췄습니다."},
-      h:{"th": ["รูรับแสง F1.4 กว้าง พร้อมม่าน 9 ใบ ให้เบลอนุ่มละมุน", "เลนส์ 11 ชิ้น 8 กลุ่ม (HR 4, ED 1) — คมชัดและคอนทราสต์สูงตั้งแต่ F1.4", "Linear STM โฟกัสเงียบ เร็ว แม่นยำ ทั้งภาพนิ่งและวิดีโอ", "ตัวเล็กเบา 509 กรัม · ซีลกันฝุ่นละออง · ฟิลเตอร์ 72 มม. · ระยะโฟกัสใกล้สุด 0.85 ม."], "en": ["Bright F1.4 aperture with 9-blade creamy bokeh", "11 elements in 8 groups (4 HR, 1 ED) — sharp and high-contrast even wide open", "Linear STM AF — quiet, fast and accurate for stills and video", "Compact 509g body · weather-sealed · 72mm filter · 0.85m minimum focus"], "ko": ["F1.4 밝은 조리개, 9매 조리개의 부드러운 보케", "11매 8군(HR 4, ED 1) — 개방에서도 선명한 해상력과 콘트라스트", "Linear STM AF — 사진과 영상 모두 조용하고 정확하게", "509g 경량 바디 · 방진방적 · 72mm 필터 · 최단 초점 0.85m"]},
-      img:["img/af-85-f1-4-fe-ii.webp", "img/af-85-f1-4-fe-ii-g1.webp", "img/af-85-f1-4-fe-ii-g2.webp", "img/af-85-f1-4-fe-ii-g3.webp"],
-      sp:{"th": [["ความยาวโฟกัส", "85mm"], ["ช่วงรูรับแสง", "F1.4–F16"], ["โครงสร้างเลนส์", "11 ชิ้น 8 กลุ่ม"], ["เลนส์พิเศษ", "HR 4, ED 1"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.85m (2.79ft)"], ["อัตราขยายสูงสุด", "x 0.12"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 72.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 83.4"], ["ความยาว", "99.5mm / 3.9in"], ["น้ำหนัก", "509g / 18.0oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "28.9˚ Full Frame / 19.1˚ APS-C"]], "en": [["Focal Length", "85mm"], ["Aperture Range", "F1.4–F16"], ["Lens Construction", "11 Elements in 8 Groups"], ["Special Elements", "HR 4, ED 1"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.85m (2.79ft)"], ["Maximum Magnification", "x 0.12"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 72.0"], ["Maximum Diameter", "Φ 83.4"], ["Length", "99.5mm / 3.9in"], ["Weight", "509g / 18.0oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "28.9˚ Full Frame / 19.1˚ APS-C"]], "ko": [["초점거리", "85mm"], ["조리개 범위", "F1.4–F16"], ["렌즈 구성", "11매 8군"], ["특수 렌즈", "HR 4, ED 1"], ["코팅", "UMC"], ["최단 초점 거리", "0.85m (2.79ft)"], ["최대 배율", "x 0.12"], ["조리개 날 수", "9"], ["필터 구경", "Φ 72.0"], ["최대 지름", "Φ 83.4"], ["길이", "99.5mm / 3.9in"], ["무게", "509g / 18.0oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "28.9˚ Full Frame / 19.1˚ APS-C"]]}
-    },
-    {
       id:"af-135-f1-8-fe",
-      rank:"03",
+      rank:"01",
       isNew:false,
       name:"AF 135mm F1.8 FE",
       mount:"Sony FE",
@@ -1790,32 +1747,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sp:{"th": [["ความยาวโฟกัส", "135mm"], ["ช่วงรูรับแสง", "F1.8–F22"], ["โครงสร้างเลนส์", "13 ชิ้น 11 กลุ่ม"], ["เลนส์พิเศษ", "U-ASP 1, HR 2, ED 3"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.69m (2.26ft)"], ["อัตราขยายสูงสุด", "x 0.243"], ["จำนวนใบเบลด", "11"], ["ขนาดฟิลเตอร์", "Φ 82.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 93.4"], ["ความยาว", "129.6mm / 5.1in"], ["น้ำหนัก", "772g / 27.2oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["มุมรับภาพ", "18.9˚ Full Frame / 12.5˚ APS-C"]], "en": [["Focal Length", "135mm"], ["Aperture Range", "F1.8–F22"], ["Lens Construction", "13 Elements in 11 Groups"], ["Special Elements", "U-ASP 1, HR 2, ED 3"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.69m (2.26ft)"], ["Maximum Magnification", "x 0.243"], ["Diaphragm Blades", "11"], ["Filter Size", "Φ 82.0"], ["Maximum Diameter", "Φ 93.4"], ["Length", "129.6mm / 5.1in"], ["Weight", "772g / 27.2oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["Angle of View", "18.9˚ Full Frame / 12.5˚ APS-C"]], "ko": [["초점거리", "135mm"], ["조리개 범위", "F1.8–F22"], ["렌즈 구성", "13매 11군"], ["특수 렌즈", "U-ASP 1, HR 2, ED 3"], ["코팅", "UMC"], ["최단 초점 거리", "0.69m (2.26ft)"], ["최대 배율", "x 0.243"], ["조리개 날 수", "11"], ["필터 구경", "Φ 82.0"], ["최대 지름", "Φ 93.4"], ["길이", "129.6mm / 5.1in"], ["무게", "772g / 27.2oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["화각", "18.9˚ Full Frame / 12.5˚ APS-C"]]}
     },
     {
-      id:"af-24-60-f2-8-fe",
-      rank:"04",
-      isNew:false,
-      name:"AF 24-60mm F2.8 FE",
-      mount:"Sony FE",
-      mounts:["Sony FE"],
-      path:"129/af-24-60mm-f28-fe",
-      hqSeq:null,
-      notice:null,
-      price:28900,
-      listPrice:null,
-      ref:null,
-      refHi:null,
-      usd:799,
-      thbMid:27117,
-      thbFx:28000,
-      global:"https://global.samyanglens.com/products/p00000cw-74",
-      d:{"th": "ซูมมาตรฐาน F2.8 น้ำหนักเบา", "en": "A New Standard in Compact Zooms", "ko": "경량 F2.8 표준 줌"},
-      lead:{"th": "ซูมตัวที่ 2 จากการร่วมพัฒนาของ LK Samyang และ Schneider-Kreuznach — ซูมมาตรฐาน F2.8 คงที่ หนักเพียง 494 กรัม โฟกัสใกล้สุด 0.18 ม. ที่ 24 มม.", "en": "The second zoom co-developed with Schneider-Kreuznach: a constant F2.8 standard zoom just 494g, focusing as close as 0.18m at 24mm.", "ko": "슈나이더 크로이츠나흐와 공동 개발한 두 번째 줌. 494g의 경량 바디에 F2.8 고정 조리개, 24mm에서 0.18m 최단 초점을 갖췄습니다."},
-      h:{"th": ["พัฒนาร่วมกับ Schneider-Kreuznach (เยอรมนี) — ซูมตัวที่ 2 จากการร่วมมือ", "รูรับแสงคงที่ F2.8 ตลอด 24–60 มม. หนักเพียง 494 กรัม", "โฟกัสใกล้สุด 0.18 ม. (ไวด์) / 0.32 ม. (เทเล) ขยายได้ถึง 0.27 เท่า", "Linear STM · ซีลกันฝุ่นละออง · ฟิลเตอร์ 72 มม. · ม่าน 9 ใบ · เลนส์ 14 ชิ้น 11 กลุ่ม"], "en": ["Co-developed with Schneider-Kreuznach (Germany) — their second zoom with LK Samyang", "Constant F2.8 across 24–60mm in a 494g body", "0.18m (wide) / 0.32m (tele) minimum focus, up to 0.27x magnification", "Linear STM · weather-sealed · 72mm filter · 9 blades · 14 elements in 11 groups"], "ko": ["슈나이더 크로이츠나흐(독일)와 공동 개발한 두 번째 줌", "24–60mm 전 구간 F2.8 고정 조리개 · 494g 경량", "최단 초점 0.18m(광각) / 0.32m(망원), 최대 0.27배 확대", "Linear STM · 방진방적 · 72mm 필터 · 9매 조리개 · 14매 11군"]},
-      img:["img/af-24-60-f2-8-fe.webp", "img/af-24-60-f2-8-fe-g1.webp", "img/af-24-60-f2-8-fe-g2.webp", "img/af-24-60-f2-8-fe-g3.webp"],
-      sp:{"th": [["ความยาวโฟกัส", "24-60mm"], ["ช่วงรูรับแสง", "F2.8–F22"], ["โครงสร้างเลนส์", "14 ชิ้น 11 กลุ่ม"], ["เลนส์พิเศษ", "HR 3, ED 2, ASP 3"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["อัตราขยายสูงสุด", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 72"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 78"], ["ความยาว", "102mm / 4.02in / 126mm / 4.96in"], ["น้ำหนัก", "494g / 17.4oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]], "en": [["Focal Length", "24-60mm"], ["Aperture Range", "F2.8–F22"], ["Lens Construction", "14 Elements in 11 Groups"], ["Special Elements", "HR 3, ED 2, ASP 3"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["Maximum Magnification", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 72"], ["Maximum Diameter", "Φ 78"], ["Length", "102mm / 4.02in / 126mm / 4.96in"], ["Weight", "494g / 17.4oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]], "ko": [["초점거리", "24-60mm"], ["조리개 범위", "F2.8–F22"], ["렌즈 구성", "14매 11군"], ["특수 렌즈", "HR 3, ED 2, ASP 3"], ["코팅", "UMC"], ["최단 초점 거리", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["최대 배율", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["조리개 날 수", "9"], ["필터 구경", "Φ 72"], ["최대 지름", "Φ 78"], ["길이", "102mm / 4.02in / 126mm / 4.96in"], ["무게", "494g / 17.4oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]]}
-    },
-    {
       id:"af-14-24-f2-8-fe",
-      rank:"05",
+      rank:"02",
       isNew:false,
       name:"AF 14-24mm F2.8 FE",
       mount:"Sony FE",
@@ -1838,8 +1771,32 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sp:{"th": [["ความยาวโฟกัส", "14-24mm"], ["ช่วงรูรับแสง", "F2.8–F22"], ["โครงสร้างเลนส์", "15 ชิ้น 11 กลุ่ม"], ["เลนส์พิเศษ", "ASP 3, HR 5, ED 3"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.18m (0.59ft)"], ["อัตราขยายสูงสุด", "x0.17 (1:5.84) / x0.26 (1:3.92)"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 77"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 84"], ["ความยาว", "98.63mm / 3.9in / 88.8mm / 3.5in"], ["น้ำหนัก", "445g / 15.7oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "114.2˚ / 84.1˚ Full Frame / 91.7˚ / 62.0˚ APS-C"]], "en": [["Focal Length", "14-24mm"], ["Aperture Range", "F2.8–F22"], ["Lens Construction", "15 Elements in 11 Groups"], ["Special Elements", "ASP 3, HR 5, ED 3"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.18m (0.59ft)"], ["Maximum Magnification", "x0.17 (1:5.84) / x0.26 (1:3.92)"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 77"], ["Maximum Diameter", "Φ 84"], ["Length", "98.63mm / 3.9in / 88.8mm / 3.5in"], ["Weight", "445g / 15.7oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "114.2˚ / 84.1˚ Full Frame / 91.7˚ / 62.0˚ APS-C"]], "ko": [["초점거리", "14-24mm"], ["조리개 범위", "F2.8–F22"], ["렌즈 구성", "15매 11군"], ["특수 렌즈", "ASP 3, HR 5, ED 3"], ["코팅", "UMC"], ["최단 초점 거리", "0.18m (0.59ft)"], ["최대 배율", "x0.17 (1:5.84) / x0.26 (1:3.92)"], ["조리개 날 수", "9"], ["필터 구경", "Φ 77"], ["최대 지름", "Φ 84"], ["길이", "98.63mm / 3.9in / 88.8mm / 3.5in"], ["무게", "445g / 15.7oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "114.2˚ / 84.1˚ Full Frame / 91.7˚ / 62.0˚ APS-C"]]}
     },
     {
+      id:"af-24-60-f2-8-fe",
+      rank:"03",
+      isNew:false,
+      name:"AF 24-60mm F2.8 FE",
+      mount:"Sony FE",
+      mounts:["Sony FE"],
+      path:"129/af-24-60mm-f28-fe",
+      hqSeq:null,
+      notice:null,
+      price:28900,
+      listPrice:null,
+      ref:null,
+      refHi:null,
+      usd:799,
+      thbMid:27117,
+      thbFx:28000,
+      global:"https://global.samyanglens.com/products/p00000cw-74",
+      d:{"th": "ซูมมาตรฐาน F2.8 น้ำหนักเบา", "en": "A New Standard in Compact Zooms", "ko": "경량 F2.8 표준 줌"},
+      lead:{"th": "ซูมตัวที่ 2 จากการร่วมพัฒนาของ LK Samyang และ Schneider-Kreuznach — ซูมมาตรฐาน F2.8 คงที่ หนักเพียง 494 กรัม โฟกัสใกล้สุด 0.18 ม. ที่ 24 มม.", "en": "The second zoom co-developed with Schneider-Kreuznach: a constant F2.8 standard zoom just 494g, focusing as close as 0.18m at 24mm.", "ko": "슈나이더 크로이츠나흐와 공동 개발한 두 번째 줌. 494g의 경량 바디에 F2.8 고정 조리개, 24mm에서 0.18m 최단 초점을 갖췄습니다."},
+      h:{"th": ["พัฒนาร่วมกับ Schneider-Kreuznach (เยอรมนี) — ซูมตัวที่ 2 จากการร่วมมือ", "รูรับแสงคงที่ F2.8 ตลอด 24–60 มม. หนักเพียง 494 กรัม", "โฟกัสใกล้สุด 0.18 ม. (ไวด์) / 0.32 ม. (เทเล) ขยายได้ถึง 0.27 เท่า", "Linear STM · ซีลกันฝุ่นละออง · ฟิลเตอร์ 72 มม. · ม่าน 9 ใบ · เลนส์ 14 ชิ้น 11 กลุ่ม"], "en": ["Co-developed with Schneider-Kreuznach (Germany) — their second zoom with LK Samyang", "Constant F2.8 across 24–60mm in a 494g body", "0.18m (wide) / 0.32m (tele) minimum focus, up to 0.27x magnification", "Linear STM · weather-sealed · 72mm filter · 9 blades · 14 elements in 11 groups"], "ko": ["슈나이더 크로이츠나흐(독일)와 공동 개발한 두 번째 줌", "24–60mm 전 구간 F2.8 고정 조리개 · 494g 경량", "최단 초점 0.18m(광각) / 0.32m(망원), 최대 0.27배 확대", "Linear STM · 방진방적 · 72mm 필터 · 9매 조리개 · 14매 11군"]},
+      img:["img/af-24-60-f2-8-fe.webp", "img/af-24-60-f2-8-fe-g1.webp", "img/af-24-60-f2-8-fe-g2.webp", "img/af-24-60-f2-8-fe-g3.webp"],
+      sp:{"th": [["ความยาวโฟกัส", "24-60mm"], ["ช่วงรูรับแสง", "F2.8–F22"], ["โครงสร้างเลนส์", "14 ชิ้น 11 กลุ่ม"], ["เลนส์พิเศษ", "HR 3, ED 2, ASP 3"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["อัตราขยายสูงสุด", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 72"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 78"], ["ความยาว", "102mm / 4.02in / 126mm / 4.96in"], ["น้ำหนัก", "494g / 17.4oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]], "en": [["Focal Length", "24-60mm"], ["Aperture Range", "F2.8–F22"], ["Lens Construction", "14 Elements in 11 Groups"], ["Special Elements", "HR 3, ED 2, ASP 3"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["Maximum Magnification", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 72"], ["Maximum Diameter", "Φ 78"], ["Length", "102mm / 4.02in / 126mm / 4.96in"], ["Weight", "494g / 17.4oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]], "ko": [["초점거리", "24-60mm"], ["조리개 범위", "F2.8–F22"], ["렌즈 구성", "14매 11군"], ["특수 렌즈", "HR 3, ED 2, ASP 3"], ["코팅", "UMC"], ["최단 초점 거리", "0.18m (0.59ft) / 0.32m (1.05ft)"], ["최대 배율", "x0.27 (1:3.73) / x0.25 (1:4.01)"], ["조리개 날 수", "9"], ["필터 구경", "Φ 72"], ["최대 지름", "Φ 78"], ["길이", "102mm / 4.02in / 126mm / 4.96in"], ["무게", "494g / 17.4oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "84.1˚ / 39.6˚ Full Frame / 62.0˚ / 27.0˚ APS-C"]]}
+    },
+    {
       id:"af-24-70-f2-8-fe",
-      rank:"06",
+      rank:"04",
       isNew:false,
       name:"AF 24-70mm F2.8 FE",
       mount:"Sony FE",
@@ -1862,33 +1819,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sp:{"th": [["ความยาวโฟกัส", "24-70mm"], ["ช่วงรูรับแสง", "F2.8–F22"], ["โครงสร้างเลนส์", "17 ชิ้น 14 กลุ่ม"], ["เลนส์พิเศษ", "ASP 2, H-ASP 1, HR3, ED3"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.35m (1.15ft)"], ["อัตราขยายสูงสุด", "0.1x - 0.27x"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 82.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 88.0"], ["ความยาว", "128.5mm / 5.1in"], ["น้ำหนัก", "1,027g / 36.2oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "34.4˚ - 85.6˚ Full Frame / 23.4˚ - 61.7˚ APS-C"]], "en": [["Focal Length", "24-70mm"], ["Aperture Range", "F2.8–F22"], ["Lens Construction", "17 Elements in 14 Groups"], ["Special Elements", "ASP 2, H-ASP 1, HR3, ED3"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.35m (1.15ft)"], ["Maximum Magnification", "0.1x - 0.27x"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 82.0"], ["Maximum Diameter", "Φ 88.0"], ["Length", "128.5mm / 5.1in"], ["Weight", "1,027g / 36.2oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "34.4˚ - 85.6˚ Full Frame / 23.4˚ - 61.7˚ APS-C"]], "ko": [["초점거리", "24-70mm"], ["조리개 범위", "F2.8–F22"], ["렌즈 구성", "17매 14군"], ["특수 렌즈", "ASP 2, H-ASP 1, HR3, ED3"], ["코팅", "UMC"], ["최단 초점 거리", "0.35m (1.15ft)"], ["최대 배율", "0.1x - 0.27x"], ["조리개 날 수", "9"], ["필터 구경", "Φ 82.0"], ["최대 지름", "Φ 88.0"], ["길이", "128.5mm / 5.1in"], ["무게", "1,027g / 36.2oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "34.4˚ - 85.6˚ Full Frame / 23.4˚ - 61.7˚ APS-C"]]}
     },
     {
-      id:"remaster-slim-kit",
-      rank:"07",
-      isNew:false,
-      name:"AF Remaster Slim Kit",
-      mount:"Sony FE",
-      mounts:["Sony FE"],
-      path:"123/remaster-slim",
-      hqSeq:null,
-      notice:null,
-      price:null,
-      listPrice:null,
-      ref:13900,
-      refHi:null,
-      usd:399,
-      thbMid:13542,
-      thbFx:14000,
-      global:null,
-      d:{"th": "เลนส์โมดูลาร์ 3 ระยะในกระเป๋าเดียว", "en": "Where Modularity Meets Inspiration", "ko": "3가지 화각을 갈아 끼우는 모듈형 슬림 렌즈"},
-      lead:{"th": "ระบบ AF แบบโมดูลาร์พกพาง่าย — โมดูล AF หนัก 58.1 กรัม หนา 19.5 มม. พร้อมชิ้นเลนส์แม่เหล็ก 3 ระยะ (21mm F3.5 / 28mm F3.5 / 32mm F2.8) สลับได้ในพริบตา", "en": "A pocketable modular AF system: one 58.1g AF module (19.5mm thin) plus three magnetic lens cells — 21mm F3.5, 28mm F3.5 and 32mm F2.8 — with an AF/MF switch and USB-C for firmware updates.", "ko": "58.1g·두께 19.5mm의 AF 모듈에 21mm F3.5, 28mm F3.5, 32mm F2.8 렌즈 셀 3개를 자석으로 갈아 끼우는 모듈형 슬림 AF 시스템."},
-      h:{"th": ["เปลี่ยนชิ้นเลนส์ได้ 3 ระยะ: 21mm F3.5 / 28mm F3.5 / 32mm F2.8", "โมดูล AF หนาเพียง 19.5 มม. หนัก 58.1 กรัม", "ล็อกชิ้นเลนส์ด้วยแม่เหล็ก สลับได้ทันที พร้อม AF/MF Switch และพอร์ต USB-C อัปเดตเฟิร์มแวร์", "ฟิลเตอร์ 49 มม. · ม่าน 7 ใบ · มาพร้อม Hard Case · โฟกัสใกล้สุด 0.15–0.28 ม. (โหมด MF)"], "en": ["Three interchangeable focal lengths: 21mm F3.5, 28mm F3.5, 32mm F2.8", "AF module is just 19.5mm thin and 58.1g", "Magnetic bayonet swaps lens cells instantly · AF/MF switch · USB-C firmware port", "49mm filter · 7 blades · hard case included · 0.15–0.28m close focus in MF"], "ko": ["21mm F3.5 / 28mm F3.5 / 32mm F2.8 세 가지 화각 교체", "AF 모듈 두께 19.5mm·무게 58.1g", "자석 바요넷으로 즉시 교체 · AF/MF 스위치 · USB-C 펌웨어 포트", "49mm 필터 · 7매 조리개 · 하드 케이스 포함 · MF 시 최단 초점 0.15–0.28m"]},
-      img:["img/remaster-slim-kit.webp", "img/remaster-slim-kit-g1.webp", "img/remaster-slim-kit-g2.webp", "img/remaster-slim-kit-g3.webp"],
-      sp:{"th": [["ความยาวโฟกัส", "3 เลนส์เปลี่ยนได้: 21 / 28 / 32 มม."], ["ขนาดฟิลเตอร์", "Φ 49.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 63.0mm"], ["ความยาว", "19.5mm"], ["น้ำหนัก", "58.1g (โมดูล AF)"], ["มอเตอร์ออโต้โฟกัส", "STM"], ["สวิตช์ AF/MF", "มี"]], "en": [["Focal Length", "3 interchangeable cells: 21 / 28 / 32mm"], ["Filter Size", "Φ 49.0mm"], ["Maximum Diameter", "Φ 63.0mm"], ["Length", "19.5mm"], ["Weight", "58.1g (AF module)"], ["AF Motor", "STM"], ["AF/MF Mode Switch", "Yes"]], "ko": [["초점거리", "교체형 렌즈 셀 3종: 21 / 28 / 32mm"], ["필터 구경", "Φ 49.0mm"], ["최대 지름", "Φ 63.0mm"], ["길이", "19.5mm"], ["무게", "58.1g (AF 모듈)"], ["AF 모터", "STM"], ["AF/MF 스위치", "있음"]]},
-      sp3:{"cols": {"th": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"], "en": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"], "ko": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"]}, "rows": {"th": [["ช่วงรูรับแสง", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["โครงสร้างเลนส์", "7 ชิ้น 6 กลุ่ม", "6 ชิ้น 6 กลุ่ม", "6 ชิ้น 6 กลุ่ม"], ["เลนส์พิเศษ", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["ระยะโฟกัสใกล้สุด", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["อัตราขยายสูงสุด", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["มุมรับภาพ", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["น้ำหนัก", "12.6g", "12.5g", "8.4g"], ["เคลือบเลนส์", "UMC", "UMC", "UMC"], ["จำนวนใบเบลด", "7", "7", "7"]], "en": [["Aperture Range", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["Lens Construction", "7 Elements in 6 Groups", "6 Elements in 6 Groups", "6 Elements in 6 Groups"], ["Special Elements", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["Minimum Focus Distance", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["Maximum Magnification", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["Angle of View", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["Weight", "12.6g", "12.5g", "8.4g"], ["Coating", "UMC", "UMC", "UMC"], ["Diaphragm Blades", "7", "7", "7"]], "ko": [["조리개 범위", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["렌즈 구성", "7매 6군", "6매 6군", "6매 6군"], ["특수 렌즈", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["최단 초점 거리", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["최대 배율", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["화각", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["무게", "12.6g", "12.5g", "8.4g"], ["코팅", "UMC", "UMC", "UMC"], ["조리개 날 수", "7", "7", "7"]]}}
-    },
-    {
       id:"af-28-135-f2-8-vcm-fe",
-      rank:"08",
+      rank:"05",
       isNew:false,
       cat:"soon",
       badge:"flagSoon",
@@ -1910,6 +1842,30 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       h:{"th": ["ซูม F2.8 คงที่ 28–135 มม. — เลนส์ AF ตัวแรกของ Samyang ที่ใช้มอเตอร์ VCM", "เลนส์ 20 ชิ้น 16 กลุ่ม · เคลือบ UMC และเคลือบกันน้ำ-กันน้ำมัน", "ซีลกันฝุ่นละออง · ฟิลเตอร์ 82 มม. · หนัก 858 กรัม (ไม่รวมฝาและฮูด)", "เปิดตัวทั่วโลก 4 ก.พ. 2027 · พรีออร์เดอร์ ม.ค. 2027 · ราคายังไม่ประกาศ"], "en": ["Constant F2.8 across 28–135mm — Samyang's first AF lens with a VCM", "20 elements in 16 groups · UMC plus water- and oil-repellent coating", "Weather-sealed · 82mm filter · 858g (without cap and hood)", "Worldwide launch 4 Feb 2027 · pre-order from Jan 2027 · price not announced yet"], "ko": ["28–135mm 전 구간 F2.8 고정 조리개 — 삼양 최초 VCM AF 렌즈", "20매 16군 · UMC 및 발수·발유 코팅", "방진방적 · 82mm 필터 · 858g(캡·후드 제외)", "2027년 2월 4일 출시 · 2027년 1월 예약 판매 · 가격 미공개"]},
       img:["img/af-28-135-f2-8-vcm-fe.webp"],
       sp:{"th": [["ความยาวโฟกัส", "28-135mm"], ["ช่วงรูรับแสง", "F2.8–F22"], ["โครงสร้างเลนส์", "20 ชิ้น 16 กลุ่ม"], ["เคลือบเลนส์", "Water- & oil-repellent coating / UMC"], ["ระยะโฟกัสใกล้สุด", "รอประกาศ"], ["อัตราขยายสูงสุด", "รอประกาศ"], ["จำนวนใบเบลด", "รอประกาศ"], ["ขนาดฟิลเตอร์", "82mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "รอประกาศ"], ["ความยาว", "รอประกาศ"], ["น้ำหนัก", "858g (without lens cap, hood)"], ["มอเตอร์ออโต้โฟกัส", "VCM"], ["ซีลกันฝุ่นละออง", "มี"], ["มุมรับภาพ", "รอประกาศ"]], "en": [["Focal Length", "28-135mm"], ["Aperture Range", "F2.8–F22"], ["Lens Construction", "20 elements in 16 groups"], ["Coating", "Water- & oil-repellent coating / UMC"], ["Minimum Focus Distance", "TBA"], ["Maximum Magnification", "TBA"], ["Diaphragm Blades", "TBA"], ["Filter Size", "82mm"], ["Maximum Diameter", "TBA"], ["Length", "TBA"], ["Weight", "858g (without lens cap, hood)"], ["AF Motor", "VCM"], ["Weather Sealing", "Yes"], ["Angle of View", "TBA"]], "ko": [["초점거리", "28-135mm"], ["조리개 범위", "F2.8–F22"], ["렌즈 구성", "20매 16군"], ["코팅", "Water- & oil-repellent coating / UMC"], ["최단 초점 거리", "추후 공개"], ["최대 배율", "추후 공개"], ["조리개 날 수", "추후 공개"], ["필터 구경", "82mm"], ["최대 지름", "추후 공개"], ["길이", "추후 공개"], ["무게", "858g (without lens cap, hood)"], ["AF 모터", "VCM"], ["방진방적", "있음"], ["화각", "추후 공개"]]}
+    },
+    {
+      id:"af-35-150-f2-28-fe",
+      rank:"06",
+      isNew:false,
+      name:"AF 35-150mm F2-2.8 FE",
+      mount:"Sony FE",
+      mounts:["Sony FE"],
+      path:"115/af-35-150mm-f2-28-fe",
+      hqSeq:null,
+      notice:null,
+      price:45800,
+      listPrice:50900,
+      ref:null,
+      refHi:null,
+      usd:1299,
+      thbMid:44087,
+      thbFx:45500,
+      global:"https://global.samyanglens.com/products/p00000cy-76",
+      d:{"th": "ซูมเรือธงออลอินวัน F2–2.8", "en": "The Fast All-Rounder Zoom", "ko": "올인원 F2–2.8 플래그십 줌"},
+      lead:{"th": "ซูมเรือธงตัวเดียวจบของ Samyang — รูรับแสง F2 ที่ 35 มม. ไล่ไปถึง F2.8 ที่ 150 มม. ครอบคลุม 5 ระยะยอดนิยม (35/50/85/135/150 มม.) ครบทั้งงานบุคคล ท่องเที่ยว อีเวนต์ และวิดีโอ", "en": "Samyang's fast all-rounder zoom: F2 at 35mm and F2.8 at 150mm in one body, covering five everyday focal lengths — 35, 50, 85, 135 and 150mm — for portraits, travel, events and video.", "ko": "35mm에서 F2, 150mm에서 F2.8의 밝은 조리개를 갖춘 삼양의 올인원 줌. 35·50·85·135·150mm 다섯 화각을 한 렌즈로 아우릅니다."},
+      h:{"th": ["ครอบคลุม 35–150 มม. ที่ F2–F2.8 — เลนส์เดียวจบ 5 ระยะยอดนิยม (35/50/85/135/150 มม.)", "เลนส์ 21 ชิ้น 18 กลุ่ม พร้อมเลนส์พิเศษ 12 ชิ้น (ASP 2, H-ASP 1, HR 3, ED 6) คมชัดตั้งแต่กลางถึงขอบภาพ", "มอเตอร์ Linear STM โฟกัสเร็วและเงียบ · ระยะโฟกัสใกล้สุด 0.33 ม. (35 มม.) / 0.85 ม. (150 มม.)", "สวิตช์กำหนดเอง 3 โหมด รองรับ Dolly shot และ Linear MF · ซีลกันฝุ่นละออง · 1,231 กรัม · ฟิลเตอร์ 82 มม."], "en": ["35–150mm at F2–F2.8 — one lens covering five key focal lengths (35/50/85/135/150mm)", "21 elements in 18 groups with 12 special elements (2 ASP, 1 H-ASP, 3 HR, 6 ED) — edge-to-edge sharpness", "Linear STM AF — fast and quiet · minimum focus 0.33m (35mm) / 0.85m (150mm)", "3-mode custom switch incl. Dolly Shot and Linear MF · weather-sealed · 1,231g · 82mm filter"], "ko": ["35–150mm F2–F2.8 — 35/50/85/135/150mm 다섯 화각을 한 렌즈로", "21매 18군·특수 렌즈 12매(ASP 2, H-ASP 1, HR 3, ED 6)로 화면 끝까지 선명", "Linear STM AF — 빠르고 조용 · 최단 초점 0.33m(35mm) / 0.85m(150mm)", "3모드 커스텀 스위치(Dolly Shot·Linear MF) · 방진방적 · 1,231g · 82mm 필터"]},
+      img:["img/af-35-150-f2-28-fe.webp", "img/af-35-150-f2-28-fe-g1.webp", "img/af-35-150-f2-28-fe-g2.webp", "img/af-35-150-f2-28-fe-g3.webp"],
+      sp:{"th": [["ความยาวโฟกัส", "35-150mm"], ["ช่วงรูรับแสง", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["โครงสร้างเลนส์", "21 ชิ้น 18 กลุ่ม"], ["เลนส์พิเศษ", "ASP 2, H-ASP 1, HR 3, ED 6"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["อัตราขยายสูงสุด", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 82.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 92.8"], ["ความยาว", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["น้ำหนัก", "1,231g / 43.4oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]], "en": [["Focal Length", "35-150mm"], ["Aperture Range", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["Lens Construction", "21 Elements in 18 Groups"], ["Special Elements", "ASP 2, H-ASP 1, HR 3, ED 6"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["Maximum Magnification", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 82.0"], ["Maximum Diameter", "Φ 92.8"], ["Length", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["Weight", "1,231g / 43.4oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]], "ko": [["초점거리", "35-150mm"], ["조리개 범위", "F2.0–F16 (wide) / F2.8–F22 (tele)"], ["렌즈 구성", "21매 18군"], ["특수 렌즈", "ASP 2, H-ASP 1, HR 3, ED 6"], ["코팅", "UMC"], ["최단 초점 거리", "0.33m (1.08ft) / 0.85m (2.79ft)"], ["최대 배율", "0.175x (1:5.7) / 0.18x (1:5.5)"], ["조리개 날 수", "9"], ["필터 구경", "Φ 82.0"], ["최대 지름", "Φ 92.8"], ["길이", "157.4mm / 6.2in / 197.9mm / 7.79in"], ["무게", "1,231g / 43.4oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "61.8˚ / 16.4˚ Full Frame / 43.3˚ / 11.0˚ APS-C"]]}
     },
     {
       id:"af-35-f1-4-p-fe",
@@ -1935,29 +1891,6 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sp:{"th": [["ความยาวโฟกัส", "35mm"], ["ช่วงรูรับแสง", "F1.4–F16"], ["โครงสร้างเลนส์", "12 ชิ้น 10 กลุ่ม"], ["เลนส์พิเศษ", "ASP 3, HR 1, ED 1"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.30m (0.98ft)"], ["อัตราขยายสูงสุด", "0.17x"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 67.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 75.0"], ["ความยาว", "99.2mm / 3.9in"], ["น้ำหนัก", "470g / 16.6oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "ไม่มี"], ["มุมรับภาพ", "63.4˚ Full Frame / 44.2˚ APS-C"]], "en": [["Focal Length", "35mm"], ["Aperture Range", "F1.4–F16"], ["Lens Construction", "12 Elements in 10 Groups"], ["Special Elements", "ASP 3, HR 1, ED 1"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.30m (0.98ft)"], ["Maximum Magnification", "0.17x"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 67.0"], ["Maximum Diameter", "Φ 75.0"], ["Length", "99.2mm / 3.9in"], ["Weight", "470g / 16.6oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "No"], ["Angle of View", "63.4˚ Full Frame / 44.2˚ APS-C"]], "ko": [["초점거리", "35mm"], ["조리개 범위", "F1.4–F16"], ["렌즈 구성", "12매 10군"], ["특수 렌즈", "ASP 3, HR 1, ED 1"], ["코팅", "UMC"], ["최단 초점 거리", "0.30m (0.98ft)"], ["최대 배율", "0.17x"], ["조리개 날 수", "9"], ["필터 구경", "Φ 67.0"], ["최대 지름", "Φ 75.0"], ["길이", "99.2mm / 3.9in"], ["무게", "470g / 16.6oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "없음"], ["화각", "63.4˚ Full Frame / 44.2˚ APS-C"]]}
     },
     {
-      id:"vdslr-135-t2-2-ed-umc",
-      isNew:true,
-      name:"VDSLR 135mm T2.2 ED UMC",
-      mount:"Cinema · 9 mounts",
-      mounts:["Sony E", "Canon EF", "Nikon F", "Canon M", "Pentax K", "Sony A", "Fujifilm X", "Samsung NX", "MFT"],
-      path:"27/135mm-t22-vdslr-ed-umc",
-      hqSeq:null,
-      notice:null,
-      price:23300,
-      listPrice:null,
-      ref:null,
-      refHi:null,
-      usd:599,
-      thbMid:20329,
-      thbFx:21000,
-      global:null,
-      d:{"th": "เลนส์ซีนีมาเทเลโฟโต้ MF 135 มม.", "en": "The ideal telephoto cine lens", "ko": "망원 시네마 렌즈 · 수동 초점"},
-      lead:{"th": "เลนส์ซีนีมาเทเลโฟโต้ 135 มม. T2.2 แบบโฟกัสแมนนวล พร้อมเฟืองโฟกัสและเฟืองรูรับแสงแบบ Uncoupled (0.8 มม.) เลนส์ ED และโฟกัสใกล้สุด 0.8 ม. มี 9 เมาท์", "en": "A manual-focus 135mm T2.2 cinema lens with geared focus and uncoupled aperture rings (0.8mm pitch), ED glass and a 0.8m close focus, available in nine mounts.", "ko": "수동 초점 135mm T2.2 시네마 렌즈. 포커스·조리개 기어(0.8mm 피치), ED 렌즈, 0.8m 최단 초점을 갖췄고 9개 마운트로 출시됩니다."},
-      h:{"th": ["135 มม. T2.2–T22 · เลนส์ 11 ชิ้น 7 กลุ่ม (ED) · โฟกัสใกล้สุด 0.8 ม.", "เฟืองโฟกัสและเฟืองรูรับแสงแบบ Uncoupled (0.8 มม.) รองรับ Follow Focus · ปรับรูรับแสงเงียบ", "สเกลระยะและเลข T ทั้งสองด้าน · ฟิลเตอร์ 77 มม. · เส้นผ่านศูนย์กลาง 82 มม.", "มี 9 เมาท์ (Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · หนัก 820–885 กรัม"], "en": ["135mm T2.2–T22 · 11 elements in 7 groups (ED) · 0.8m minimum focus", "Geared focus ring and uncoupled aperture gear (0.8mm module) for follow-focus work", "Distance scale and T numbers on both sides · 77mm filter · 82mm diameter", "Nine mounts (Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · 820–885g"], "ko": ["135mm T2.2–T22 · 11매 7군(ED) · 최단 초점 0.8m", "포커스 기어 및 언커플드 조리개 기어(0.8mm 모듈)로 팔로우 포커스 대응", "양쪽에 거리 스케일과 T 넘버 표기 · 77mm 필터 · 최대 지름 82mm", "9개 마운트(Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · 820–885g"]},
-      img:["img/vdslr-135-t2-2-ed-umc.webp", "img/vdslr-135-t2-2-ed-umc-g1.webp", "img/vdslr-135-t2-2-ed-umc-g2.webp", "img/vdslr-135-t2-2-ed-umc-g3.webp"],
-      sp:{"th": [["ความยาวโฟกัส", "135mm"], ["ช่วงรูรับแสง", "T2.2–T22"], ["โครงสร้างเลนส์", "11 ชิ้น 7 กลุ่ม"], ["ระยะโฟกัสใกล้สุด", "0.8m (2.62ft)"], ["ขนาดฟิลเตอร์", "77.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "82.0mm"], ["ความยาว", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["น้ำหนัก", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["โฟกัส", "โฟกัสแมนนวล (MF)"], ["มุมรับภาพ", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]], "en": [["Focal Length", "135mm"], ["Aperture Range", "T2.2–T22"], ["Lens Construction", "11 ELEMENTS IN 7 GROUPS"], ["Minimum Focus Distance", "0.8m (2.62ft)"], ["Filter Size", "77.0mm"], ["Maximum Diameter", "82.0mm"], ["Length", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["Weight", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["Focus", "Manual focus (MF)"], ["Angle of View", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]], "ko": [["초점거리", "135mm"], ["조리개 범위", "T2.2–T22"], ["렌즈 구성", "11매 7군"], ["최단 초점 거리", "0.8m (2.62ft)"], ["필터 구경", "77.0mm"], ["최대 지름", "82.0mm"], ["길이", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["무게", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["초점 방식", "수동 초점 (MF)"], ["화각", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]]}
-    },
-    {
       id:"af-35-f1-8-fe",
       isNew:true,
       name:"AF 35mm F1.8 FE",
@@ -1981,6 +1914,55 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sp:{"th": [["ความยาวโฟกัส", "35mm"], ["ช่วงรูรับแสง", "F1.8–F22"], ["โครงสร้างเลนส์", "10 ชิ้น 8 กลุ่ม"], ["เลนส์พิเศษ", "ASP 2, HR 2"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.29m (0.95ft)"], ["อัตราขยายสูงสุด", "X 0.17"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ58.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ65.0mm"], ["ความยาว", "63.5 mm / 2.5 in"], ["น้ำหนัก", "210g / 7.4oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "63.6˚ Full Frame / 43.8˚ APS-C"]], "en": [["Focal Length", "35mm"], ["Aperture Range", "F1.8–F22"], ["Lens Construction", "10 Elements in 8 Groups"], ["Special Elements", "ASP 2, HR 2"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.29m (0.95ft)"], ["Maximum Magnification", "X 0.17"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ58.0mm"], ["Maximum Diameter", "Φ65.0mm"], ["Length", "63.5 mm / 2.5 in"], ["Weight", "210g / 7.4oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "63.6˚ Full Frame / 43.8˚ APS-C"]], "ko": [["초점거리", "35mm"], ["조리개 범위", "F1.8–F22"], ["렌즈 구성", "10매 8군"], ["특수 렌즈", "ASP 2, HR 2"], ["코팅", "UMC"], ["최단 초점 거리", "0.29m (0.95ft)"], ["최대 배율", "X 0.17"], ["조리개 날 수", "9"], ["필터 구경", "Φ58.0mm"], ["최대 지름", "Φ65.0mm"], ["길이", "63.5 mm / 2.5 in"], ["무게", "210g / 7.4oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "63.6˚ Full Frame / 43.8˚ APS-C"]]}
     },
     {
+      id:"af-85-f1-4-fe-ii",
+      rank:"07",
+      isNew:false,
+      name:"AF 85mm F1.4 FE II",
+      mount:"Sony FE",
+      mounts:["Sony FE"],
+      path:"107/af-85mm-f14-fe-ii",
+      hqSeq:null,
+      notice:null,
+      price:null,
+      listPrice:null,
+      ref:28900,
+      refHi:null,
+      usd:799,
+      thbMid:27117,
+      thbFx:28000,
+      global:"https://global.samyanglens.com/products/p00000cu-72",
+      d:{"th": "พอร์ตเทรต F1.4 รุ่นที่ 2 — เล็กลง เบาขึ้น", "en": "The 2nd Generation", "ko": "2세대 F1.4 포트레이트"},
+      lead:{"th": "AF 85mm F1.4 FE รุ่นที่ 2 — เล็กลงและเบาลงเหลือ 509 กรัม พร้อม AF Linear STM, ซีลกันฝุ่นละออง และเบลอนุ่มจากม่าน 9 ใบ", "en": "The second generation of Samyang's beloved 85mm F1.4 — smaller and lighter at 509g, with Linear STM AF, full weather sealing and creamy 9-blade bokeh.", "ko": "삼양의 스테디셀러 85mm F1.4의 2세대. 509g으로 더 작고 가벼워졌으며 Linear STM AF와 방진방적, 9매 조리개의 부드러운 보케를 갖췄습니다."},
+      h:{"th": ["รูรับแสง F1.4 กว้าง พร้อมม่าน 9 ใบ ให้เบลอนุ่มละมุน", "เลนส์ 11 ชิ้น 8 กลุ่ม (HR 4, ED 1) — คมชัดและคอนทราสต์สูงตั้งแต่ F1.4", "Linear STM โฟกัสเงียบ เร็ว แม่นยำ ทั้งภาพนิ่งและวิดีโอ", "ตัวเล็กเบา 509 กรัม · ซีลกันฝุ่นละออง · ฟิลเตอร์ 72 มม. · ระยะโฟกัสใกล้สุด 0.85 ม."], "en": ["Bright F1.4 aperture with 9-blade creamy bokeh", "11 elements in 8 groups (4 HR, 1 ED) — sharp and high-contrast even wide open", "Linear STM AF — quiet, fast and accurate for stills and video", "Compact 509g body · weather-sealed · 72mm filter · 0.85m minimum focus"], "ko": ["F1.4 밝은 조리개, 9매 조리개의 부드러운 보케", "11매 8군(HR 4, ED 1) — 개방에서도 선명한 해상력과 콘트라스트", "Linear STM AF — 사진과 영상 모두 조용하고 정확하게", "509g 경량 바디 · 방진방적 · 72mm 필터 · 최단 초점 0.85m"]},
+      img:["img/af-85-f1-4-fe-ii.webp", "img/af-85-f1-4-fe-ii-g1.webp", "img/af-85-f1-4-fe-ii-g2.webp", "img/af-85-f1-4-fe-ii-g3.webp"],
+      sp:{"th": [["ความยาวโฟกัส", "85mm"], ["ช่วงรูรับแสง", "F1.4–F16"], ["โครงสร้างเลนส์", "11 ชิ้น 8 กลุ่ม"], ["เลนส์พิเศษ", "HR 4, ED 1"], ["เคลือบเลนส์", "UMC"], ["ระยะโฟกัสใกล้สุด", "0.85m (2.79ft)"], ["อัตราขยายสูงสุด", "x 0.12"], ["จำนวนใบเบลด", "9"], ["ขนาดฟิลเตอร์", "Φ 72.0"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 83.4"], ["ความยาว", "99.5mm / 3.9in"], ["น้ำหนัก", "509g / 18.0oz"], ["มอเตอร์ออโต้โฟกัส", "Linear STM"], ["ซีลกันฝุ่นละออง", "มี"], ["สวิตช์ AF/MF", "มี"], ["มุมรับภาพ", "28.9˚ Full Frame / 19.1˚ APS-C"]], "en": [["Focal Length", "85mm"], ["Aperture Range", "F1.4–F16"], ["Lens Construction", "11 Elements in 8 Groups"], ["Special Elements", "HR 4, ED 1"], ["Coating", "UMC"], ["Minimum Focus Distance", "0.85m (2.79ft)"], ["Maximum Magnification", "x 0.12"], ["Diaphragm Blades", "9"], ["Filter Size", "Φ 72.0"], ["Maximum Diameter", "Φ 83.4"], ["Length", "99.5mm / 3.9in"], ["Weight", "509g / 18.0oz"], ["AF Motor", "Linear STM"], ["Weather Sealing", "Yes"], ["AF/MF Mode Switch", "Yes"], ["Angle of View", "28.9˚ Full Frame / 19.1˚ APS-C"]], "ko": [["초점거리", "85mm"], ["조리개 범위", "F1.4–F16"], ["렌즈 구성", "11매 8군"], ["특수 렌즈", "HR 4, ED 1"], ["코팅", "UMC"], ["최단 초점 거리", "0.85m (2.79ft)"], ["최대 배율", "x 0.12"], ["조리개 날 수", "9"], ["필터 구경", "Φ 72.0"], ["최대 지름", "Φ 83.4"], ["길이", "99.5mm / 3.9in"], ["무게", "509g / 18.0oz"], ["AF 모터", "Linear STM"], ["방진방적", "있음"], ["AF/MF 스위치", "있음"], ["화각", "28.9˚ Full Frame / 19.1˚ APS-C"]]}
+    },
+    {
+      id:"remaster-slim-kit",
+      rank:"08",
+      isNew:false,
+      name:"AF Remaster Slim Kit",
+      mount:"Sony FE",
+      mounts:["Sony FE"],
+      path:"123/remaster-slim",
+      hqSeq:null,
+      notice:null,
+      price:null,
+      listPrice:null,
+      ref:13900,
+      refHi:null,
+      usd:399,
+      thbMid:13542,
+      thbFx:14000,
+      global:null,
+      d:{"th": "เลนส์โมดูลาร์ 3 ระยะในกระเป๋าเดียว", "en": "Where Modularity Meets Inspiration", "ko": "3가지 화각을 갈아 끼우는 모듈형 슬림 렌즈"},
+      lead:{"th": "ระบบ AF แบบโมดูลาร์พกพาง่าย — โมดูล AF หนัก 58.1 กรัม หนา 19.5 มม. พร้อมชิ้นเลนส์แม่เหล็ก 3 ระยะ (21mm F3.5 / 28mm F3.5 / 32mm F2.8) สลับได้ในพริบตา", "en": "A pocketable modular AF system: one 58.1g AF module (19.5mm thin) plus three magnetic lens cells — 21mm F3.5, 28mm F3.5 and 32mm F2.8 — with an AF/MF switch and USB-C for firmware updates.", "ko": "58.1g·두께 19.5mm의 AF 모듈에 21mm F3.5, 28mm F3.5, 32mm F2.8 렌즈 셀 3개를 자석으로 갈아 끼우는 모듈형 슬림 AF 시스템."},
+      h:{"th": ["เปลี่ยนชิ้นเลนส์ได้ 3 ระยะ: 21mm F3.5 / 28mm F3.5 / 32mm F2.8", "โมดูล AF หนาเพียง 19.5 มม. หนัก 58.1 กรัม", "ล็อกชิ้นเลนส์ด้วยแม่เหล็ก สลับได้ทันที พร้อม AF/MF Switch และพอร์ต USB-C อัปเดตเฟิร์มแวร์", "ฟิลเตอร์ 49 มม. · ม่าน 7 ใบ · มาพร้อม Hard Case · โฟกัสใกล้สุด 0.15–0.28 ม. (โหมด MF)"], "en": ["Three interchangeable focal lengths: 21mm F3.5, 28mm F3.5, 32mm F2.8", "AF module is just 19.5mm thin and 58.1g", "Magnetic bayonet swaps lens cells instantly · AF/MF switch · USB-C firmware port", "49mm filter · 7 blades · hard case included · 0.15–0.28m close focus in MF"], "ko": ["21mm F3.5 / 28mm F3.5 / 32mm F2.8 세 가지 화각 교체", "AF 모듈 두께 19.5mm·무게 58.1g", "자석 바요넷으로 즉시 교체 · AF/MF 스위치 · USB-C 펌웨어 포트", "49mm 필터 · 7매 조리개 · 하드 케이스 포함 · MF 시 최단 초점 0.15–0.28m"]},
+      img:["img/remaster-slim-kit.webp", "img/remaster-slim-kit-g1.webp", "img/remaster-slim-kit-g2.webp", "img/remaster-slim-kit-g3.webp"],
+      sp:{"th": [["ความยาวโฟกัส", "3 เลนส์เปลี่ยนได้: 21 / 28 / 32 มม."], ["ขนาดฟิลเตอร์", "Φ 49.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "Φ 63.0mm"], ["ความยาว", "19.5mm"], ["น้ำหนัก", "58.1g (โมดูล AF)"], ["มอเตอร์ออโต้โฟกัส", "STM"], ["สวิตช์ AF/MF", "มี"]], "en": [["Focal Length", "3 interchangeable cells: 21 / 28 / 32mm"], ["Filter Size", "Φ 49.0mm"], ["Maximum Diameter", "Φ 63.0mm"], ["Length", "19.5mm"], ["Weight", "58.1g (AF module)"], ["AF Motor", "STM"], ["AF/MF Mode Switch", "Yes"]], "ko": [["초점거리", "교체형 렌즈 셀 3종: 21 / 28 / 32mm"], ["필터 구경", "Φ 49.0mm"], ["최대 지름", "Φ 63.0mm"], ["길이", "19.5mm"], ["무게", "58.1g (AF 모듈)"], ["AF 모터", "STM"], ["AF/MF 스위치", "있음"]]},
+      sp3:{"cols": {"th": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"], "en": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"], "ko": ["RS 21mm F3.5 FE", "RS 28mm F3.5 FE", "RS 32mm F2.8 FE"]}, "rows": {"th": [["ช่วงรูรับแสง", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["โครงสร้างเลนส์", "7 ชิ้น 6 กลุ่ม", "6 ชิ้น 6 กลุ่ม", "6 ชิ้น 6 กลุ่ม"], ["เลนส์พิเศษ", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["ระยะโฟกัสใกล้สุด", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["อัตราขยายสูงสุด", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["มุมรับภาพ", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["น้ำหนัก", "12.6g", "12.5g", "8.4g"], ["เคลือบเลนส์", "UMC", "UMC", "UMC"], ["จำนวนใบเบลด", "7", "7", "7"]], "en": [["Aperture Range", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["Lens Construction", "7 Elements in 6 Groups", "6 Elements in 6 Groups", "6 Elements in 6 Groups"], ["Special Elements", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["Minimum Focus Distance", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["Maximum Magnification", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["Angle of View", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["Weight", "12.6g", "12.5g", "8.4g"], ["Coating", "UMC", "UMC", "UMC"], ["Diaphragm Blades", "7", "7", "7"]], "ko": [["조리개 범위", "F3.5 ~ F22", "F3.5 ~ F22", "F2.8 ~ F22"], ["렌즈 구성", "7매 6군", "6매 6군", "6매 6군"], ["특수 렌즈", "PMo 2, ED 1", "PMo 2, HR 1, ED 1", "PMo 2, HR 1"], ["최단 초점 거리", "0.18m (AF) / 0.15m (MF)", "0.30m (AF) / 0.23m (MF)", "0.37m (AF) / 0.28m (MF)"], ["최대 배율", "0.16x (AF) / 0.23x (MF)", "0.12x (AF) / 0.17x (MF)", "0.11x (AF) / 0.15x (MF)"], ["화각", "93.6˚ FF / 69.0˚ APS-C", "73.0˚ FF / 52.2˚ APS-C", "64.6˚ FF / 46.2˚ APS-C"], ["무게", "12.6g", "12.5g", "8.4g"], ["코팅", "UMC", "UMC", "UMC"], ["조리개 날 수", "7", "7", "7"]]}}
+    },
+    {
       id:"mf-85-f1-4-z-rf",
       isNew:true,
       name:"MF 85mm F1.4 (Z / RF)",
@@ -2002,6 +1984,29 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       img:["img/mf-85-f1-4-z-rf.webp", "img/mf-85-f1-4-z-rf-g1.webp", "img/mf-85-f1-4-z-rf-g2.webp", "img/mf-85-f1-4-z-rf-g3.webp"],
       spCols:{"th": ["Nikon Z", "Canon RF"], "en": ["Nikon Z", "Canon RF"], "ko": ["Nikon Z", "Canon RF"]},
       spRows:{"th": [["ความยาวโฟกัส", "85mm", "85mm"], ["ช่วงรูรับแสง", "F1.4–F22", "F1.4–F22"], ["โครงสร้างเลนส์", "9 ชิ้น 7 กลุ่ม (H-ASP 1)", "9 ชิ้น 7 กลุ่ม (H-ASP 1)"], ["เลนส์พิเศษ", "H-ASP 1", "H-ASP 1"], ["เคลือบเลนส์", "UMC", "UMC"], ["ระยะโฟกัสใกล้สุด", "1.1m (3.6ft)", "1.1m (3.6ft)"], ["อัตราขยายสูงสุด", "x 0.09", "x 0.09"], ["จำนวนใบเบลด", "8", "8"], ["ขนาดฟิลเตอร์", "72.0mm", "72.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "78.0mm", "78.0mm"], ["ความยาว", "102.7mm", "98.7mm"], ["น้ำหนัก", "740g", "730g"], ["โฟกัส", "โฟกัสแมนนวล (MF)", "โฟกัสแมนนวล (MF)"], ["ซีลกันฝุ่นละออง", "มี", "มี"], ["มุมรับภาพ", "28.3˚ Full Frame / 19.1˚ APS-C", "28.3˚"]], "en": [["Focal Length", "85mm", "85mm"], ["Aperture Range", "F1.4–F22", "F1.4–F22"], ["Lens Construction", "9 Elements in 7 Groups (H-ASP 1)", "9 Elements in 7 Groups (H-ASP 1)"], ["Special Elements", "H-ASP 1", "H-ASP 1"], ["Coating", "UMC", "UMC"], ["Minimum Focus Distance", "1.1m (3.6ft)", "1.1m (3.6ft)"], ["Maximum Magnification", "x 0.09", "x 0.09"], ["Diaphragm Blades", "8", "8"], ["Filter Size", "72.0mm", "72.0mm"], ["Maximum Diameter", "78.0mm", "78.0mm"], ["Length", "102.7mm", "98.7mm"], ["Weight", "740g", "730g"], ["Focus", "Manual focus (MF)", "Manual focus (MF)"], ["Weather Sealing", "Yes", "Yes"], ["Angle of View", "28.3˚ Full Frame / 19.1˚ APS-C", "28.3˚"]], "ko": [["초점거리", "85mm", "85mm"], ["조리개 범위", "F1.4–F22", "F1.4–F22"], ["렌즈 구성", "9매 7군 (H-ASP 1)", "9매 7군 (H-ASP 1)"], ["특수 렌즈", "H-ASP 1", "H-ASP 1"], ["코팅", "UMC", "UMC"], ["최단 초점 거리", "1.1m (3.6ft)", "1.1m (3.6ft)"], ["최대 배율", "x 0.09", "x 0.09"], ["조리개 날 수", "8", "8"], ["필터 구경", "72.0mm", "72.0mm"], ["최대 지름", "78.0mm", "78.0mm"], ["길이", "102.7mm", "98.7mm"], ["무게", "740g", "730g"], ["초점 방식", "수동 초점 (MF)", "수동 초점 (MF)"], ["방진방적", "있음", "있음"], ["화각", "28.3˚ Full Frame / 19.1˚ APS-C", "28.3˚"]]}
+    },
+    {
+      id:"vdslr-135-t2-2-ed-umc",
+      isNew:true,
+      name:"VDSLR 135mm T2.2 ED UMC",
+      mount:"Cinema · 9 mounts",
+      mounts:["Sony E", "Canon EF", "Nikon F", "Canon M", "Pentax K", "Sony A", "Fujifilm X", "Samsung NX", "MFT"],
+      path:"27/135mm-t22-vdslr-ed-umc",
+      hqSeq:null,
+      notice:null,
+      price:23300,
+      listPrice:null,
+      ref:null,
+      refHi:null,
+      usd:599,
+      thbMid:20329,
+      thbFx:21000,
+      global:null,
+      d:{"th": "เลนส์ซีนีมาเทเลโฟโต้ MF 135 มม.", "en": "The ideal telephoto cine lens", "ko": "망원 시네마 렌즈 · 수동 초점"},
+      lead:{"th": "เลนส์ซีนีมาเทเลโฟโต้ 135 มม. T2.2 แบบโฟกัสแมนนวล พร้อมเฟืองโฟกัสและเฟืองรูรับแสงแบบ Uncoupled (0.8 มม.) เลนส์ ED และโฟกัสใกล้สุด 0.8 ม. มี 9 เมาท์", "en": "A manual-focus 135mm T2.2 cinema lens with geared focus and uncoupled aperture rings (0.8mm pitch), ED glass and a 0.8m close focus, available in nine mounts.", "ko": "수동 초점 135mm T2.2 시네마 렌즈. 포커스·조리개 기어(0.8mm 피치), ED 렌즈, 0.8m 최단 초점을 갖췄고 9개 마운트로 출시됩니다."},
+      h:{"th": ["135 มม. T2.2–T22 · เลนส์ 11 ชิ้น 7 กลุ่ม (ED) · โฟกัสใกล้สุด 0.8 ม.", "เฟืองโฟกัสและเฟืองรูรับแสงแบบ Uncoupled (0.8 มม.) รองรับ Follow Focus · ปรับรูรับแสงเงียบ", "สเกลระยะและเลข T ทั้งสองด้าน · ฟิลเตอร์ 77 มม. · เส้นผ่านศูนย์กลาง 82 มม.", "มี 9 เมาท์ (Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · หนัก 820–885 กรัม"], "en": ["135mm T2.2–T22 · 11 elements in 7 groups (ED) · 0.8m minimum focus", "Geared focus ring and uncoupled aperture gear (0.8mm module) for follow-focus work", "Distance scale and T numbers on both sides · 77mm filter · 82mm diameter", "Nine mounts (Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · 820–885g"], "ko": ["135mm T2.2–T22 · 11매 7군(ED) · 최단 초점 0.8m", "포커스 기어 및 언커플드 조리개 기어(0.8mm 모듈)로 팔로우 포커스 대응", "양쪽에 거리 스케일과 T 넘버 표기 · 77mm 필터 · 최대 지름 82mm", "9개 마운트(Nikon F, Canon EF, Pentax K, Sony A, Canon M, Fujifilm X, Samsung NX, Sony E, MFT) · 820–885g"]},
+      img:["img/vdslr-135-t2-2-ed-umc.webp", "img/vdslr-135-t2-2-ed-umc-g1.webp", "img/vdslr-135-t2-2-ed-umc-g2.webp", "img/vdslr-135-t2-2-ed-umc-g3.webp"],
+      sp:{"th": [["ความยาวโฟกัส", "135mm"], ["ช่วงรูรับแสง", "T2.2–T22"], ["โครงสร้างเลนส์", "11 ชิ้น 7 กลุ่ม"], ["ระยะโฟกัสใกล้สุด", "0.8m (2.62ft)"], ["ขนาดฟิลเตอร์", "77.0mm"], ["เส้นผ่านศูนย์กลางสูงสุด", "82.0mm"], ["ความยาว", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["น้ำหนัก", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["โฟกัส", "โฟกัสแมนนวล (MF)"], ["มุมรับภาพ", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]], "en": [["Focal Length", "135mm"], ["Aperture Range", "T2.2–T22"], ["Lens Construction", "11 ELEMENTS IN 7 GROUPS"], ["Minimum Focus Distance", "0.8m (2.62ft)"], ["Filter Size", "77.0mm"], ["Maximum Diameter", "82.0mm"], ["Length", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["Weight", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["Focus", "Manual focus (MF)"], ["Angle of View", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]], "ko": [["초점거리", "135mm"], ["조리개 범위", "T2.2–T22"], ["렌즈 구성", "11매 7군"], ["최단 초점 거리", "0.8m (2.62ft)"], ["필터 구경", "77.0mm"], ["최대 지름", "82.0mm"], ["길이", "NIKON F 119.6mm, CANON EF 122.1mm, PENTAX K 120.6mm, SONY A 121.6mm, CANON M 148.0mm, FUJIFILM X 148.4mm, SAMSUNG NX 140.6mm, SONY E 148.1mm, MICRO FOUR -THIRDS 146.9mm"], ["무게", "NIKON F 820g, CANON EF 835g, PENTAX K 825g, SONY A 830g, CANON M 845g, FUJIFILM X 885g, SAMSUNG NX 835g, SONY E 845g, MICRO FOUR -THIRDS 840g"], ["초점 방식", "수동 초점 (MF)"], ["화각", "18.8˚ 35mm / APS-C (NIKON F 12.4˚, CANON EF 11.7˚, PENTAX K 12.4˚, SONY A 12.4˚, CANON M 12.4˚, FUJIFILM X 11.7˚, SAMSUNG NX 12.4˚, SONY E 12.4˚) / 9.5˚ FOUR-THIRDS 4/3”"]]}
     }
   ];
 
@@ -3321,5 +3326,18 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 })();
 </script>
 
+<script>window.REGENT_AUTH={"brand": "samyang", "cartKey": "st_cart_v05", "products": {"af-135-f1-8-fe": {"name": "AF 135mm F1.8 FE", "price": null, "ref": 34900}, "af-14-24-f2-8-fe": {"name": "AF 14-24mm F2.8 FE", "price": null, "ref": 39900}, "af-24-60-f2-8-fe": {"name": "AF 24-60mm F2.8 FE", "price": 28900, "ref": null}, "af-24-70-f2-8-fe": {"name": "AF 24-70mm F2.8 FE", "price": null, "ref": 29900}, "af-28-135-f2-8-vcm-fe": {"name": "AF 28-135mm F2.8 VCM FE", "price": null, "ref": null}, "af-35-150-f2-28-fe": {"name": "AF 35-150mm F2-2.8 FE", "price": 45800, "ref": null}, "af-35-f1-4-p-fe": {"name": "AF 35mm F1.4 P FE", "price": 25900, "ref": null}, "af-35-f1-8-fe": {"name": "AF 35mm F1.8 FE", "price": 15900, "ref": null}, "af-85-f1-4-fe-ii": {"name": "AF 85mm F1.4 FE II", "price": null, "ref": 28900}, "remaster-slim-kit": {"name": "AF Remaster Slim Kit", "price": null, "ref": 13900}, "mf-85-f1-4-z-rf": {"name": "MF 85mm F1.4 (Z / RF)", "price": 9700, "ref": null}, "vdslr-135-t2-2-ed-umc": {"name": "VDSLR 135mm T2.2 ED UMC", "price": 23300, "ref": null}}, "warrantyProducts": ["AF 135mm F1.8 FE", "AF 14-24mm F2.8 FE", "AF 24-60mm F2.8 FE", "AF 24-70mm F2.8 FE", "AF 28-135mm F2.8 VCM FE", "AF 35-150mm F2-2.8 FE", "AF 35mm F1.4 P FE", "AF 35mm F1.8 FE", "AF 85mm F1.4 FE II", "AF Remaster Slim Kit", "MF 85mm F1.4 (Z / RF)", "VDSLR 135mm T2.2 ED UMC"]};</script>
+<script src="regent-auth.js?v=1" defer></script>
+<script>
+/* [2026-12-26] 장바구니 체크아웃 → Supabase orders/order_items 실제 저장 (regent-auth.js) */
+(function(){
+  document.addEventListener('submit', function(ev){
+    var f = ev.target;
+    if(!f || f.id !== 'coForm') return;
+    ev.preventDefault(); ev.stopImmediatePropagation();
+    if(window.RegentAuth) window.RegentAuth.checkoutSamyang(f);
+  }, true);
+})();
+</script>
 </body>
 </html>

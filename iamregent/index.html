@@ -1687,6 +1687,28 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
   .nav .nav-cat{font-size:12.5px}
 }
 </style>
+<style id="iam-soldout-css">
+/* [2026-12-26] iamregent 전 상품 SOLD OUT + 한사모 사전예약 */
+.soldout-b{position:absolute;left:8px;bottom:8px;z-index:3;display:inline-flex;align-items:center;gap:4px;padding:4px 9px;border-radius:999px;background:#111827;color:#fff;font-size:10.5px;font-weight:800;letter-spacing:.06em;line-height:1.3;box-shadow:0 2px 6px rgba(15,23,42,.25)}
+.soldout-b:before{content:"";width:6px;height:6px;border-radius:50%;background:#F87171;display:inline-block}
+.card.is-soldout .thumb img{filter:grayscale(.45);opacity:.72}
+.card.is-soldout .price-stack{opacity:.55}
+.add-mini.is-off,.pdp-buybig.is-off,.pdp-buy2 button.is-off,.pdp-mbar button.is-off,.gb-join.is-off{background:#E5E7EB!important;color:#6B7280!important;border-color:#E5E7EB!important;cursor:default!important;opacity:1!important}
+.pdp-soldout{display:inline-flex;align-items:center;gap:6px;margin:6px 0 2px;padding:5px 12px;border-radius:999px;background:#111827;color:#fff;font-size:12px;font-weight:800;letter-spacing:.05em}
+.pdp-soldout i{width:6px;height:6px;border-radius:50%;background:#F87171;display:inline-block}
+.gb.is-soldout .gb-img{filter:grayscale(.45);opacity:.72}
+.gb.is-soldout .gb-price{opacity:.55}
+.hs-wrap{display:grid;grid-template-columns:1.05fr .95fr;gap:16px}
+@media (max-width:860px){.hs-wrap{grid-template-columns:1fr}}
+.hs-card{border:1px solid var(--line,#E2E8F0);border-radius:16px;padding:18px;background:#fff;min-width:0}
+.hs-badge{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;padding:4px 10px;border-radius:999px;background:rgba(59,109,252,.08);color:#1D4ED8;border:1px solid rgba(59,109,252,.35);white-space:nowrap}
+.hs-badge i{width:6px;height:6px;border-radius:50%;background:#FDC121;display:inline-block}
+.hs-list{margin:10px 0 0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
+.hs-list li{font-size:12.5px;color:#334155;line-height:1.55;display:flex;gap:6px}
+.hs-list li:before{content:"\2713";color:#3B6DFC;font-weight:800}
+.hs-note{margin-top:10px;font-size:11.5px;color:#64748B;line-height:1.55}
+.hs-ok{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;font-size:12.5px;line-height:1.55}
+</style>
 </head>
 <body>
 
@@ -1699,9 +1721,6 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
       <button class="util-a util-alert-link" type="button" onclick="openAlertSheet()" aria-haspopup="dialog" aria-label="알림받기" data-i18n-aria="alert.btn"><svg class="ubell" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M6 9a6 6 0 0 1 12 0c0 5 2 6 2 7H4c0-1 2-2 2-7z"/><path d="M10 20a2.2 2.2 0 0 0 4 0"/></svg><span class="util-alert-lbl" data-i18n="alert.btn">알림받기</span></button>
       <button class="util-a util-hide" type="button" onclick="openOv('orderOv')" data-i18n="util.order">주문 조회</button>
       <button class="util-a util-hide" type="button" onclick="openOv('brandOv')" data-i18n="util.brand">입점 문의</button>
-      <a class="util-a util-fam" href="https://regentinter.com/" target="_blank" rel="noopener">Regent<svg class="ne" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8l5.6-5.6M4.6 3.2h4.2v4.2"/></svg></a>
-      <a class="util-a util-fam" href="https://www.goeunshop.com/" target="_blank" rel="noopener">Goeunshop<svg class="ne" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8l5.6-5.6M4.6 3.2h4.2v4.2"/></svg></a>
-      <a class="util-a util-fam" href="https://www.samyanglensmallth.com/" target="_blank" rel="noopener">SAMYANG<svg class="ne" viewBox="0 0 12 12" aria-hidden="true" focusable="false"><path d="M3.2 8.8l5.6-5.6M4.6 3.2h4.2v4.2"/></svg></a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="th" onclick="setLang('th',true)" aria-label="ภาษาไทย" title="ภาษาไทย"><span class="fl"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-th)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="16" fill="#F4F5F8"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></span></button>
         <button type="button" data-lang="en" onclick="setLang('en',true)" aria-label="English" title="English"><span class="fl"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-us"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-us)"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0.00" width="24" height="1.95" fill="#B22234"/><rect y="3.69" width="24" height="1.95" fill="#B22234"/><rect y="7.38" width="24" height="1.95" fill="#B22234"/><rect y="11.08" width="24" height="1.95" fill="#B22234"/><rect y="14.77" width="24" height="1.95" fill="#B22234"/><rect y="18.46" width="24" height="1.95" fill="#B22234"/><rect y="22.15" width="24" height="1.95" fill="#B22234"/><rect width="12.8" height="12.92" fill="#3C3B6E"/><circle cx="1.40" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></span></button>
@@ -1928,6 +1947,58 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
       <div class="gb-rules" id="gbRules"></div>
       <div class="gb-grid" id="gbGrid"></div>
       <p class="req-note" style="margin-top:10px" data-i18n="gb.foot">* 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불되고, 환불 수수료는 없습니다(당사 부담). 선결제(Prepaid)는 입금 확인 후 확정됩니다.</p>
+    </div>
+  </section>
+
+  <!-- ================= 한사모 사전예약 (공동구매/사전예약 · 예약금 일부 납부) [2026-12-26] ================= -->
+  <section class="sec band" id="hansamo">
+    <div class="wrap">
+      <div class="sec-head">
+        <div>
+          <h2 class="sec-t"><span class="em">💃</span> <span data-i18n="hs.title">한사모 사전예약 접수 중</span></h2>
+          <p class="sec-sub" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모(공동구매·사전예약) 예약만 받습니다 — 예약금 일부 납부.</p>
+        </div>
+        <span class="hs-badge"><i></i><span data-i18n="hs.badge">사전예약 접수 중 · 예약금 일부 납부</span></span>
+      </div>
+      <div class="hs-wrap">
+        <div class="hs-card">
+          <div class="panel-h" data-i18n="hs.cardT">한사모 K-전통무용 체험 사전예약</div>
+          <p class="sec-sub" style="margin:6px 0 0" data-i18n="hs.cardS">서울 압구정에서 한국 전통무용을 배우고 한복 입고 사진·영상을 남기는 한사모 댄스컴퍼니 체험 프로그램을 미리 예약해 두세요.</p>
+          <ul class="hs-list">
+            <li data-i18n="hs.li1">한사모 댄스컴퍼니(2007년 설립) — 한국무용 전문교육기관 · 압구정 신사점</li>
+            <li data-i18n="hs.li2">원데이 · 2~3일 · 1주일 코스 중 선택 (일정은 상담 후 확정)</li>
+            <li data-i18n="hs.li3">예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내</li>
+            <li data-i18n="hs.li4">예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내</li>
+          </ul>
+          <p class="hs-note" data-i18n="hs.depositNote">예약금 비율은 확정 전입니다 — 금액을 임의로 안내하지 않고, 접수 후 담당자가 예약금(현금·이체·PromptPay QR)과 일정을 안내드립니다.</p>
+        </div>
+        <div class="hs-card">
+          <form class="form" id="hsForm" onsubmit="return submitHansamoPreorder(event)">
+            <label class="fl" for="hsName" data-i18n="hs.name">이름 *</label>
+            <input id="hsName" type="text" maxlength="60" autocomplete="name">
+            <div class="row2">
+              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPhone" data-i18n="hs.phone">연락처 (전화·LINE·WhatsApp) *</label><input id="hsPhone" type="text" maxlength="60"></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPeople" data-i18n="hs.people">인원 *</label><input id="hsPeople" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+            </div>
+            <div class="row2">
+              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsDate" data-i18n="hs.date">희망 날짜</label><input id="hsDate" type="date"></div>
+              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsProgram" data-i18n="hs.program">희망 프로그램</label>
+                <select id="hsProgram">
+                  <option value="oneday" data-i18n="hs.p1">원데이 체험</option>
+                  <option value="multi" data-i18n="hs.p2">2~3일 과정</option>
+                  <option value="week" data-i18n="hs.p3">1주일 과정</option>
+                  <option value="ask" data-i18n="hs.p4">상담 후 결정</option>
+                </select></div>
+            </div>
+            <label class="fl" for="hsMemo" data-i18n="hs.memo">메모 (선택)</label>
+            <textarea id="hsMemo" maxlength="300" rows="2" data-i18n-ph="hs.memoPh" placeholder="함께 오는 분, 한국어 가능 여부 등 (선택)"></textarea>
+            <div class="err" id="hsErr"></div>
+            <button class="req-submit" type="submit" id="hsSubmit" data-i18n="hs.submit">사전예약 접수하기</button>
+            <div class="req-note" data-i18n="hs.note">회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.</div>
+            <div id="hsDone" hidden class="hs-ok"></div>
+          </form>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -2511,6 +2582,24 @@ var STR = {
     'pdp.buyT': '구매 정보', 'pdp.payShort': 'PromptPay · 착불 (도착 확인 후 결제)',
 
     'toast.added': '장바구니에 담았어요', 'toast.removed': '삭제했습니다',
+    'soldout.badge': '품절', 'soldout.cta': '오픈 준비 중 · SOLD OUT', 'soldout.toast': '품절된 상품입니다 — 오픈 준비 중이에요',
+    'soldout.coBlocked': '현재 모든 상품이 품절(SOLD OUT)입니다 — 한사모 사전예약만 접수 중이에요',
+    'hs.title': '한사모 사전예약 접수 중', 'hs.sub': '일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모(공동구매·사전예약) 예약만 받습니다 — 예약금 일부 납부.',
+    'hs.badge': '사전예약 접수 중 · 예약금 일부 납부', 'hs.cardT': '한사모 K-전통무용 체험 사전예약',
+    'hs.cardS': '서울 압구정에서 한국 전통무용을 배우고 한복 입고 사진·영상을 남기는 한사모 댄스컴퍼니 체험 프로그램을 미리 예약해 두세요.',
+    'hs.li1': '한사모 댄스컴퍼니(2007년 설립) — 한국무용 전문교육기관 · 압구정 신사점',
+    'hs.li2': '원데이 · 2~3일 · 1주일 코스 중 선택 (일정은 상담 후 확정)',
+    'hs.li3': '예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내',
+    'hs.li4': '예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내',
+    'hs.depositNote': '예약금 비율은 확정 전입니다 — 금액을 임의로 안내하지 않고, 접수 후 담당자가 예약금(현금·이체·PromptPay QR)과 일정을 안내드립니다.',
+    'hs.name': '이름 *', 'hs.phone': '연락처 (전화·LINE·WhatsApp) *', 'hs.people': '인원 *', 'hs.date': '희망 날짜', 'hs.program': '희망 프로그램',
+    'hs.p1': '원데이 체험', 'hs.p2': '2~3일 과정', 'hs.p3': '1주일 과정', 'hs.p4': '상담 후 결정',
+    'hs.memo': '메모 (선택)', 'hs.memoPh': '함께 오는 분, 한국어 가능 여부 등 (선택)',
+    'hs.submit': '사전예약 접수하기', 'hs.note': '회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.',
+    'hs.needName': '이름과 연락처를 입력해 주세요.', 'hs.needLogin': '사전예약 접수는 로그인 후 가능합니다. 로그인 / 회원가입을 눌러 주세요.',
+    'hs.working': '접수 중…', 'hs.doneT': '사전예약이 접수되었습니다',
+    'hs.doneS': '접수번호 {no} · 예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내드립니다.',
+    'hs.fail': '접수에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'hs.item': '한사모 K-전통무용 체험 사전예약',
     'toast.copied': '복사했습니다. 메일이나 메시지에 붙여넣어 주세요.',
     'toast.copyFail': '복사하지 못했습니다. 내용을 길게 눌러 직접 복사해 주세요.',
     'toast.mail': '메일 앱이 열립니다. 보내기까지 눌러 주세요.',
@@ -2784,6 +2873,24 @@ var STR = {
     'pdp.buyT': 'Your purchase', 'pdp.payShort': 'PromptPay or cash on delivery (pay after you check)',
 
     'toast.added': 'Added to cart', 'toast.removed': 'Removed',
+    'soldout.badge': 'SOLD OUT', 'soldout.cta': 'Opening soon · SOLD OUT', 'soldout.toast': 'Sold out — opening soon',
+    'soldout.coBlocked': 'Every product is SOLD OUT right now — only Hansamo preorders are being received',
+    'hs.title': 'Hansamo preorders are open', 'hs.sub': 'Every regular product is SOLD OUT. For now we are taking Hansamo (group buy / preorder) reservations only — with a partial deposit.',
+    'hs.badge': 'Preorders open · partial deposit', 'hs.cardT': 'Hansamo K-Traditional Dance Experience — Preorder',
+    'hs.cardS': 'Reserve a Hansamo Dance Company experience in Seoul: learn Korean traditional dance, wear hanbok and take photos and videos.',
+    'hs.li1': 'Hansamo Dance Company (est. 2007) — Korean traditional dance school in Sinsa, Apgujeong',
+    'hs.li2': 'Choose a one-day, 2–3 day or 1-week course (dates confirmed after a consultation)',
+    'hs.li3': 'Your reservation is confirmed after a partial deposit — the deposit is advised separately after you register',
+    'hs.li4': 'Deposit (cash · transfer · PromptPay QR) is advised separately after your reservation is received',
+    'hs.depositNote': 'The deposit rate is not fixed yet — we do not quote an amount here; after you register, our team will advise the deposit (cash · transfer · PromptPay QR) and the schedule.',
+    'hs.name': 'Name *', 'hs.phone': 'Contact (phone · LINE · WhatsApp) *', 'hs.people': 'Guests *', 'hs.date': 'Preferred date', 'hs.program': 'Preferred program',
+    'hs.p1': 'One-day experience', 'hs.p2': '2–3 day course', 'hs.p3': '1-week course', 'hs.p4': 'Decide after consultation',
+    'hs.memo': 'Memo (optional)', 'hs.memoPh': 'Who is coming with you, Korean language ability, etc. (optional)',
+    'hs.submit': 'Reserve my preorder', 'hs.note': 'Sign in to register. After you register, the deposit (cash · transfer · PromptPay QR) is advised separately.',
+    'hs.needName': 'Please enter your name and contact.', 'hs.needLogin': 'Please sign in to register your preorder — use Sign in / Join.',
+    'hs.working': 'Sending…', 'hs.doneT': 'Your preorder is received',
+    'hs.doneS': 'Reference {no} · the deposit (cash · transfer · PromptPay QR) will be advised separately after we receive it.',
+    'hs.fail': 'Could not register. Please try again in a moment.', 'hs.item': 'Hansamo K-Traditional Dance Experience — Preorder',
     'toast.copied': 'Copied — paste it into your mail or chat.',
     'toast.copyFail': 'Couldn\'t copy. Press and hold the text to copy.',
     'toast.mail': 'Opening your mail app — just hit send.',
@@ -3057,6 +3164,24 @@ var STR = {
     'pdp.buyT': 'การซื้อ', 'pdp.payShort': 'พร้อมเพย์หรือเก็บเงินปลายทาง (จ่ายหลังตรวจของ)',
 
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
+    'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'เปิดเร็ว ๆ นี้ · สินค้าหมด', 'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
+    'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดสินค้าหมด (SOLD OUT) — รับเฉพาะจองล่วงหน้า Hansamo',
+    'hs.title': 'เปิดรับจองล่วงหน้า Hansamo แล้ว', 'hs.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) ทั้งหมด ตอนนี้รับจองเฉพาะ Hansamo (ซื้อร่วมกัน/จองล่วงหน้า) — ชำระเงินมัดจำบางส่วน',
+    'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'จองล่วงหน้า ประสบการณ์นาฏศิลป์เกาหลีแบบ Hansamo',
+    'hs.cardS': 'จองประสบการณ์กับ Hansamo Dance Company ที่โซล เรียนนาฏศิลป์เกาหลี ใส่ฮันบก ถ่ายรูปและวิดีโอ',
+    'hs.li1': 'Hansamo Dance Company (ก่อตั้งปี 2007) — สถาบันสอนนาฏศิลป์เกาหลี ย่านชินซา อับกูจอง',
+    'hs.li2': 'เลือกคอร์ส 1 วัน · 2–3 วัน · 1 สัปดาห์ (ยืนยันวันหลังปรึกษา)',
+    'hs.li3': 'ยืนยันการจองหลังชำระเงินมัดจำบางส่วน — รายละเอียดเงินมัดจำจะแจ้งหลังรับการจอง',
+    'hs.li4': 'เงินมัดจำ (เงินสด · โอน · PromptPay QR) จะแจ้งให้ทราบหลังรับการจอง',
+    'hs.depositNote': 'ยังไม่ยืนยันอัตราเงินมัดจำ — เราจะไม่ระบุตัวเลขเอง หลังรับการจอง เจ้าหน้าที่จะแจ้งเงินมัดจำ (เงินสด · โอน · PromptPay QR) และวันเวลาให้ทราบ',
+    'hs.name': 'ชื่อ *', 'hs.phone': 'ช่องทางติดต่อ (โทร · LINE · WhatsApp) *', 'hs.people': 'จำนวนคน *', 'hs.date': 'วันที่ต้องการ', 'hs.program': 'หลักสูตรที่สนใจ',
+    'hs.p1': 'คอร์ส 1 วัน', 'hs.p2': 'คอร์ส 2–3 วัน', 'hs.p3': 'คอร์ส 1 สัปดาห์', 'hs.p4': 'ตัดสินใจหลังปรึกษา',
+    'hs.memo': 'หมายเหตุ (ไม่บังคับ)', 'hs.memoPh': 'มากับใคร สื่อสารภาษาเกาหลีได้หรือไม่ ฯลฯ (ไม่บังคับ)',
+    'hs.submit': 'ส่งคำขอจองล่วงหน้า', 'hs.note': 'ต้องเข้าสู่ระบบก่อนจึงจะส่งได้ หลังรับการจอง เราจะแจ้งเงินมัดจำ (เงินสด · โอน · PromptPay QR) แยกต่างหาก',
+    'hs.needName': 'กรุณากรอกชื่อและช่องทางติดต่อ', 'hs.needLogin': 'กรุณาเข้าสู่ระบบก่อนจึงจะจองล่วงหน้าได้ กด เข้าสู่ระบบ / สมัครสมาชิก',
+    'hs.working': 'กำลังส่ง…', 'hs.doneT': 'ได้รับการจองล่วงหน้าแล้ว',
+    'hs.doneS': 'เลขที่อ้างอิง {no} · เงินมัดจำ (เงินสด · โอน · PromptPay QR) จะแจ้งให้ทราบหลังรับการจอง',
+    'hs.fail': 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'hs.item': 'จองล่วงหน้า ประสบการณ์นาฏศิลป์เกาหลี Hansamo',
     'toast.copied': 'คัดลอกแล้ว วางในอีเมลหรือแชทได้เลย',
     'toast.copyFail': 'คัดลอกไม่สำเร็จ กดค้างที่ข้อความเพื่อคัดลอกเองนะ',
     'toast.mail': 'กำลังเปิดแอปอีเมล กดส่งเพื่อเสร็จสิ้น',
@@ -4288,14 +4413,15 @@ function cardHTML(p, showRank) {
     esc(shipBadge(p)) + '</span>';
   if (soon) badges += '<span class="shiptag soon">' + esc(t('chip.soon').replace(/^🆕 /, '')) + '</span>';
   else if (isDeal(p)) badges += '<span class="shiptag deal">' + esc(lang === 'ko' ? '특가' : lang === 'th' ? 'ดีล' : 'Deal') + '</span>';
+  /* [2026-12-26] 판매중 상품 전 품절(SOLD OUT) — 오픈 준비 중 · 3개국어 배지 + 버튼 비활성 */
   var cta = soon
     ? '<button type="button" class="add-mini ghost" onclick="requestFor(\'' + p.id + '\')">' + esc(t('soon.cta')) + '</button>'
-    : '<button type="button" class="add-mini" onclick="addToCart(\'' + p.id + '\',1)">' + esc(t('add.long')) + '</button>';
-  return '<article class="card" data-crm-product data-crm-id="' + esc(p.id) + '" data-crm-name="' + esc(pick(p.name)) + '" data-crm-category="' + esc(catLabel(p.cat) || p.cat) + '">' +
+    : '<button type="button" class="add-mini is-off" disabled aria-disabled="true">' + esc(t('soldout.cta')) + '</button>';
+  return '<article class="card' + (soon ? '' : ' is-soldout') + '" data-crm-product data-crm-id="' + esc(p.id) + '" data-crm-name="' + esc(pick(p.name)) + '" data-crm-category="' + esc(catLabel(p.cat) || p.cat) + '">' +
     '<div class="thumb">' +
       '<button class="thumblink" type="button" onclick="openDetail(\'' + p.id + '\',1)" aria-label="' + esc(pick(p.name)) + '">' +
         '<img src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy" width="900" height="900">' +
-      '</button>' + badges +
+      '</button>' + badges + (soon ? '' : '<span class="soldout-b">' + esc(t('soldout.badge')) + '</span>') +
       '<button type="button" class="wish-mini' + (wishHas(p.id) ? ' on' : '') + '" data-id="' + esc(p.id) + '" aria-label="' + esc(t('wish.btn')) + '" title="' + esc(t('wish.btn')) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '</button>' +
       '<button type="button" class="share-mini" aria-label="' + esc(t('share.btn')) + '" title="' + esc(t('share.btn')) + '" onclick="shareProduct(\'' + p.id + '\',event)">' + SHARE_SVG + '</button>' +
     '</div>' +
@@ -4415,7 +4541,7 @@ function renderGroupBuys() {
     var p = byId(g.id); if (!p) return '';
     var rate = Math.min(100, Math.round((g.taken / g.goal) * 100));
     var started = g.taken > 0;
-    return '<div class="gb">' +
+    return '<div class="gb is-soldout">' +
       '<img class="gb-img" src="' + p.img + '" alt="' + esc(pick(p.name)) + '" loading="lazy">' +
       '<div style="min-width:0">' +
         '<p class="gb-name">' + esc(pick(p.name)) + '</p>' +
@@ -4426,7 +4552,7 @@ function renderGroupBuys() {
           '<div class="gb-meta"><span>' + (started ? esc(t('gb.taken', { n: g.taken })) : esc(t('gb.start'))) + '</span>' +
           '<span>' + esc(t('gb.goal', { n: g.goal })) + '</span></div></div>' +
       '</div>' +
-      '<button class="gb-join" type="button" onclick="joinGroup(\'' + g.id + '\',\'' + g.prepaid + '\')">' + esc(t('gb.join')) + '</button>' +
+      '<button class="gb-join is-off" type="button" disabled aria-disabled="true">' + esc(t('soldout.badge')) + ' · ' + esc(t('soldout.cta')) + '</button>' +
       '<div class="gb-close">🗓️ ' + esc(t('gb.closeLabel')) + ' <b>' + esc(gbDeadline()) + ' ' + esc(t('gb.closeAt')) + '</b></div>' +
       '<p class="gb-refund">' + esc(t('gb.refundShort')) + '</p>' +
     '</div>';
@@ -4558,6 +4684,8 @@ function loadCart() {
 function addToCart(id, qty, opt) {
   var p = byId(id);
   if (!p || p.status !== 'ready') { requestFor(id); return; }
+  /* [2026-12-26] 전 상품 SOLD OUT — 오픈 준비 중: 장바구니 담기 차단 */
+  toast(t('soldout.toast')); return;
   var n = Math.max(1, Math.min(99, parseInt(qty, 10) || 1));
   opt = clean(opt || '');
   var hit = cart.filter(function (x) { return x.id === id && (x.opt || '') === opt; })[0];
@@ -4728,11 +4856,12 @@ function pdpBuyBlock(p, soon, where) {
       '<div class="row"><b>' + esc(t('detail.shipT')) + '</b><span>' + esc(t('route.' + routeKey(p))) + '</span></div>' +
       '<div class="row"><b>' + esc(t('detail.payT')) + '</b><span>' + esc(t('pdp.payShort')) + '</span></div>' +
     '</div>' +
+    '<div class="pdp-soldout"><i></i>' + esc(t('soldout.badge')) + ' · ' + esc(t('soldout.cta')) + '</div>' +
     '<div class="pdp-buybox">' +
-      '<button class="pdp-buybig" type="button" onclick="buyDetail()">' + esc(t('pdp.buy')) + '</button>' +
+      '<button class="pdp-buybig is-off" type="button" disabled aria-disabled="true">' + esc(t('soldout.cta')) + '</button>' +
       '<div class="pdp-buy2">' +
         '<button class="pdp-wish2' + (wishHas(p.id) ? ' on' : '') + '" type="button" data-id="' + esc(p.id) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '<span>' + esc(t('wish.btn')) + '</span></button>' +
-        '<button type="button" onclick="addDetail()">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
+        '<button type="button" class="is-off" disabled aria-disabled="true">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
       '</div>' +
     '</div>';
   return h;
@@ -5207,8 +5336,8 @@ function pdpMobileBar(p, soon) {
     '</div>';
   }
   return '<div class="pdp-mbar">' + wish +
-    '<button class="pdp-mcart" type="button" onclick="pdpCart(event)">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
-    '<button class="pdp-mbuy" type="button" onclick="buyDetail()">' + esc(t('pdp.buy')) + '</button>' +
+    '<button class="pdp-mcart is-off" type="button" disabled aria-disabled="true">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
+    '<button class="pdp-mbuy is-off" type="button" disabled aria-disabled="true">' + esc(t('soldout.badge')) + '</button>' +
   '</div>';
 }
 
@@ -5372,6 +5501,8 @@ function copyShareLink() {
 
 /* ---------- checkout ---------- */
 function openCheckout(isGift) {
+  /* [2026-12-26] 전 상품 SOLD OUT — 일반 결제 중지 (한사모 사전예약만 접수) */
+  toast(t('soldout.coBlocked')); return;
   if (!cart.length) { toast(t('co.errEmpty')); return; }
   giftMode = !!isGift;
   var crmTt = totals();
@@ -5439,6 +5570,7 @@ function stamp() {
   return d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + ' ' + p(d.getHours()) + ':' + p(d.getMinutes());
 }
 function submitOrder() {
+  coErr(t('soldout.coBlocked')); return;
   var name = clean((el('coName') || {}).value), phone = clean((el('coPhone') || {}).value);
   var addr = clean((el('coAddr') || {}).value), zip = clean((el('coZip') || {}).value);
   var memo = clean((el('coMemo') || {}).value);
@@ -5949,5 +6081,39 @@ function registerSW() {
   };
 </script>
 <script src="regent-crm.js?v=20261218-lang1" defer></script>
+<script>window.REGENT_AUTH={brand:'iamregent'};</script>
+<script src="regent-auth.js?v=1" defer></script>
+<script>
+/* [2026-12-26] 한사모 사전예약 → Supabase orders(order_type=preorder, status=deposit_pending) + order_items */
+function submitHansamoPreorder(ev){
+  if(ev && ev.preventDefault) ev.preventDefault();
+  var nm = clean((el('hsName')||{}).value||''), ph = clean((el('hsPhone')||{}).value||'');
+  var ppl = Math.max(1, Math.min(20, parseInt((el('hsPeople')||{}).value,10)||1));
+  var dt = (el('hsDate')||{}).value || '';
+  var pg = (el('hsProgram')||{}).value || 'ask';
+  var memo = clean((el('hsMemo')||{}).value||'');
+  var err = el('hsErr'), done = el('hsDone'), btn = el('hsSubmit');
+  if(err){ err.classList.remove('on'); err.textContent=''; }
+  if(!nm || !ph){ if(err){ err.textContent = t('hs.needName'); err.classList.add('on'); } return false; }
+  if(!window.RegentAuth){ if(err){ err.textContent = t('hs.fail'); err.classList.add('on'); } return false; }
+  if(!RegentAuth.user()){ if(err){ err.textContent = t('hs.needLogin'); err.classList.add('on'); } RegentAuth.open('login'); return false; }
+  var pgLabel = t(pg === 'oneday' ? 'hs.p1' : pg === 'multi' ? 'hs.p2' : pg === 'week' ? 'hs.p3' : 'hs.p4');
+  if(btn){ btn.disabled = true; btn.textContent = t('hs.working'); }
+  RegentAuth.placeOrder({
+    prefix: 'HSM', brand: 'iamregent', orderType: 'preorder', status: 'deposit_pending', paymentMethod: null,
+    currency: 'THB', subtotal: 0, shipping: 0, total: 0, depositAmount: 0, balanceAmount: 0,
+    shippingInfo: { kind: 'hansamo-preorder', name: nm, phone: ph, people: ppl, date: dt || null, program: pg, program_label: pgLabel, memo: memo || null, lang: (window.lang || 'th'), surface: 'iamregent' },
+    items: [{ sku: 'hansamo-preorder', name: t('hs.item'), option_text: pgLabel + ' · ' + ppl + ' · ' + (dt || '-'), qty: ppl, unit_price: 0 }]
+  }).then(function(ord){
+    if(btn){ btn.disabled = false; btn.textContent = t('hs.submit'); }
+    if(done){ done.hidden = false; done.innerHTML = '<b>' + esc(t('hs.doneT')) + '</b><br>' + esc(t('hs.doneS', { no: ord.order_no })); }
+    if(err){ err.classList.remove('on'); }
+  }).catch(function(){
+    if(btn){ btn.disabled = false; btn.textContent = t('hs.submit'); }
+    if(err){ err.textContent = t('hs.fail'); err.classList.add('on'); }
+  });
+  return false;
+}
+</script>
 </body>
 </html>
