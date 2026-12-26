@@ -948,10 +948,10 @@
   }
   .foot-box p { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
   .sns-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
-  /* [2026-12-25] 패밀리사이트 드롭다운 — iamregent·고은이네 푸터와 통일된 단일 패밀리 선택 메뉴(나머지 2개 브랜드만) */
-  .foot-fam-select { width: 100%; max-width: 260px; background: rgba(255,255,255,0.06); color: #e2e8f0; border: 1px solid rgba(255,255,255,0.22); border-radius: 10px; padding: 10px 12px; font: inherit; font-size: 13px; line-height: 1.4; cursor: pointer; }
-  .foot-fam-select:hover, .foot-fam-select:focus { border-color: var(--gold-light); outline: none; }
-  .foot-fam-select option { color: #0f172a; background: #fff; }
+  /* [2026-12-26 #38307] 패밀리 사이트 드롭다운 — 4개 사이트 100% 공통 규격: #1F2B7B 바탕 · 흰 글씨 · 우측 흰 ∨ 화살표 · 호버/포커스 #C59B27 테두리 · 펼친 option 흰 바탕 + #1F2B7B 글씨 */
+  .foot-fam-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; max-width: 260px; min-width: 210px; background-color: #1F2B7B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.32); border-radius: 8px; padding: 10px 36px 10px 14px; font: inherit; font-size: 13px; line-height: 1.4; font-weight: 500; cursor: pointer; }
+  .foot-fam-select:hover, .foot-fam-select:focus { border-color: #C59B27; outline: none; }
+  .foot-fam-select option { background: #FFFFFF; color: #1F2B7B; }
   .sns-icon {
     width: 40px; height: 40px; border-radius: 50%;
     display: inline-flex; align-items: center; justify-content: center;
@@ -3127,11 +3127,12 @@ section[id] { scroll-margin-top: 90px; }
         </div>
       </div>
       <div class="foot-box">
-        <h4><span data-lang="ko">패밀리사이트</span><span data-lang="en">FAMILY SITES</span><span data-lang="th">เว็บไซต์ในเครือ</span></h4>
-        <select class="foot-fam-select" id="regentFamSel" aria-label="Family sites" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
-          <option value="" selected data-ko="패밀리사이트" data-en="Family sites" data-th="เว็บไซต์ในเครือ">패밀리사이트</option>
-          <option value="https://regentinter.com/iamregent/" data-ko="iamregent — 온라인 쇼핑 · 공동구매 · 합배송" data-en="iamregent — Online shop · group buying · combined shipping" data-th="iamregent — ช้อปออนไลน์ · ซื้อแบบกลุ่ม · รวมส่ง">iamregent — 온라인 쇼핑 · 공동구매 · 합배송</option>
-          <option value="https://www.goeunshop.com/" data-ko="Goeunshop 고은이네 — 방콕 한국식 창고형 아웃렛" data-en="Goeunshop — Korean-style warehouse outlet in Bangkok" data-th="Goeunshop โกอึนช้อป — เอาท์เล็ตสไตล์โกดังสินค้าเกาหลีในกรุงเทพฯ">Goeunshop 고은이네 — 방콕 한국식 창고형 아웃렛</option>
+        <h4><span data-lang="ko">패밀리 사이트</span><span data-lang="en">Family Site</span><span data-lang="th">เว็บไซต์ในเครือ</span></h4>
+        <select class="foot-fam-select" id="regentFamSel" aria-label="Family Site" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
+          <option value="" selected data-ko="패밀리 사이트" data-en="Family Site" data-th="เว็บไซต์ในเครือ">패밀리 사이트</option>
+          <option value="https://regentinter.com/iamregent/">iamregent</option>
+          <option value="https://www.goeunshop.com/">Goeunshop</option>
+          <option value="https://www.samyanglensmallth.com/">SAMYANG Lens Thailand</option>
         </select>
       </div>
     </div>
