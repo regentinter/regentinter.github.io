@@ -97,13 +97,13 @@
   --font-price:'AmazonLatin','Prompt','Noto Sans Thai','Sarabun','Malgun Gothic','Apple SD Gothic Neo',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif;
 }
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:6px}
 html,body{max-width:100%}
 body{
   margin:0; background:var(--bg); color:var(--text);
   font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","Noto Sans Thai","Sarabun","Malgun Gothic","Apple SD Gothic Neo",Roboto,sans-serif;
   font-size:15px; line-height:1.5; -webkit-font-smoothing:antialiased;
-  overflow-wrap:break-word; padding-bottom:calc(78px + env(safe-area-inset-bottom));
+  overflow-wrap:break-word; padding-top:6px; padding-bottom:calc(78px + env(safe-area-inset-bottom)); /* [2026-12-26] 상단 고정 컬러 바(6px)만큼 본문을 내려 맨 위 콘텐츠 가림 방지 (xmas-season 규칙이 우선) */
 }
 body.lock{overflow:hidden}
 html[lang="ko"] body{word-break:keep-all}
@@ -140,9 +140,13 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 
 /* ---------- header ---------- */
 /* [2026-12-26] 헤더 2단 구조 — 1단(.hd-in: 로고 | 검색 | 마이·장바구니·로그인) 아래 아주 연한 구분선(#EFF1F5)을 두고 2단(.nav: .aka 3개국어 표기 | 메인메뉴)이 이어진다 */
-.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02)}
+/* [2026-12-26] 스크롤 고정 — 1단(.hd)+2단(.nav)을 .site-hd-wrap 하나로 묶어 sticky. 폭별 .hd 높이가 달라도 틈 0px·겹침 0px */
+/* [2026-12-26] 상단 6px 공식 컬러 바 — 스크롤해도 화면 맨 위에 항상 고정(고은이네 .rainbow-bar 와 같은 6px·fixed 방식). 공식 블루 #3B6DFC · 화이트 #FFFFFF · 옐로우 #FDC121 */
+.iam-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:6px;pointer-events:none;background:linear-gradient(90deg,#3B6DFC 0 47%,#FFFFFF 47% 53%,#FDC121 53% 100%)}
+.site-hd-wrap{position:sticky;top:6px;z-index:40;background:#fff}
+.hd{position:relative;background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02)}
 .hd-in{
-  max-width:var(--max);margin:0 auto;padding:14px 18px;min-height:92px;
+  max-width:var(--max);margin:0 auto;padding:6px 18px;min-height:76px; /* [2026-12-26] 1단 위아래 여백 축소 — 로고(64px)가 연한 구분선에 쫀쫀하게 붙는다 */
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
 }
 @media (min-width:1240px){ .hd-in{grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr)} .hd-actions{justify-self:end} } /* [2026-12-26] 로고·액션 칸을 같은 1fr 로 두어 검색창이 화면 정가운데 */
@@ -156,9 +160,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .aka{
   display:inline-flex;align-items:baseline;gap:.22em;flex-wrap:wrap;row-gap:1px;max-width:100%;
   border:0;border-radius:0;padding:0;
-  background:linear-gradient(90deg,#1E40AF 0%,#3B6DFC 55%,#0EA5E9 100%);
-  -webkit-background-clip:text;background-clip:text;
-  -webkit-text-fill-color:transparent;color:transparent;
+  background:none; /* [2026-12-26] 3개국어 표기(.aka) 그라데이션 제거 — 공식 블루 #3B6DFC 단색 */
+  color:#3B6DFC;-webkit-text-fill-color:#3B6DFC;
   font-size:15.3px;font-weight:600;
   letter-spacing:-.01em;line-height:1.25;
   margin-bottom:0;
@@ -211,7 +214,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   background:var(--ink);color:#fff;font-size:10px;font-weight:900;line-height:17px;text-align:center;padding:0 4px;
 }
 @media (max-width:1000px){
-  .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:12px 14px 12px;row-gap:10px;min-height:0}
+  .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search";padding:8px 14px 8px;row-gap:8px;min-height:0}
   .logo{grid-area:logo}
   .brand-wrap{grid-area:logo}
   .hd-actions{grid-area:act}
@@ -278,19 +281,19 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .nav-cat{
   position:relative;
   display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;
-  font-size:14px;font-weight:500;color:var(--ink);padding:15px 10px 15px 0;white-space:nowrap;flex:0 0 auto;
+  font-size:14px;font-weight:500;color:var(--ink);padding:9px 10px 9px 0;white-space:nowrap;flex:0 0 auto;
   transition:color .18s ease,transform .18s ease;
 }
 .nav-cat svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .nav-item{
   border:0;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--char);
-  padding:15px 10px;white-space:nowrap;flex:0 0 auto;position:relative;
+  padding:9px 10px;white-space:nowrap;flex:0 0 auto;position:relative;
   transition:color .18s ease,transform .18s ease;
 }
 .nav-item.hot{color:var(--ink);font-weight:600}
 /* [2026-12-26] '오늘의 특가' 파란 점은 ::before 로 옮겨(모양·위치 동일) — ::after 는 메뉴 호버 밑줄이 쓴다 */
 .nav-item.hot::before{
-  content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:5px;height:5px;border-radius:50%;background:var(--blue);
+  content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:2px;width:5px;height:5px;border-radius:50%;background:var(--blue);
 }
 .nav-item .pill{
   display:inline-block;margin-left:5px;background:var(--surf);color:#4B5563;border:1px solid var(--line);border-radius:999px;
@@ -299,8 +302,8 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .nav-item .pill.blue{background:var(--surf);color:#4B5563}
 @media (max-width:1000px){
   .nav-in{padding:0 12px}
-  .nav-cat{font-size:13px;padding:12px 10px 12px 0}
-  .nav-item{font-size:13px;padding:12px 10px}
+  .nav-cat{font-size:13px;padding:9px 10px 9px 0}
+  .nav-item{font-size:13px;padding:9px 10px}
 }
 
 /* ---------- hero ---------- */
@@ -1547,7 +1550,7 @@ html[lang] .svc .svc-arrow{font-weight:500}
 /* [2026-12-26] 상단 메인메뉴 호버 — 공식 블루 #3B6DFC 2px 밑줄 쫙(왼쪽→오른쪽, 고은이네·리젠트와 같은 두께) + 글자 들썩(translateY -2px) + 글자색 #3B6DFC.
    터치 기기에서 들린 채 고정되지 않도록 :hover 는 @media (hover:hover) and (pointer:fine) 안에서만, 키보드 :focus-visible 은 동일 효과. */
 .nav-item::after,.nav-cat::after{
-  content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#3B6DFC;
+  content:"";position:absolute;left:0;right:0;bottom:4px;height:2px;border-radius:2px;background:#3B6DFC;
   transform:scaleX(0);transform-origin:left center;transition:transform .26s ease;pointer-events:none;
 }
 html[lang] .nav-item:focus-visible,html[lang] .nav-cat:focus-visible{color:#3B6DFC;transform:translateY(-2px)}
@@ -1565,11 +1568,12 @@ html[lang] .nav-item:focus-visible,html[lang] .nav-cat:focus-visible{color:#3B6D
 @media (max-width:768px){.logo img.is-xmas-logo{height:42px}}
 @media (max-width:385px){.logo img.is-xmas-logo{height:34px}}
 /* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/25에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
-html.xmas-season{scroll-padding-top:36px}
-html.xmas-season body{padding-top:36px}
+html.xmas-season{scroll-padding-top:42px}
+html.xmas-season body{padding-top:42px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:50;height:36px;width:100%;background-color:#fff;background-image:url('/xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
-html.xmas-season .hd{top:36px}
-@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:26px}html.xmas-season body{padding-top:26px}html.xmas-season .hd{top:26px}}
+html.xmas-season .iam-bar{top:36px}
+html.xmas-season .site-hd-wrap{top:42px}
+@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .iam-bar{top:26px}html.xmas-season .site-hd-wrap{top:32px}}
 /* [2026-12-24] 크리스마스 시즌(12/1~12/25) 로고와 맞춘 .aka 샴페인 골드 톤 — 12/26 자동 복귀 */
 html.xmas-season .aka{
   background:linear-gradient(90deg,#8C6B32 0%,#B8934E 50%,#9E7B3B 100%);
@@ -1582,6 +1586,8 @@ html.xmas-season .aka i{
 </style>
 </head>
 <body>
+
+<div class="iam-bar" aria-hidden="true"></div>
 
 <div class="util">
   <div class="util-in">
@@ -1603,6 +1609,7 @@ html.xmas-season .aka i{
   </div>
 </div>
 
+<div class="site-hd-wrap">
 <header class="hd">
   <div class="hd-in">
     <div class="brand-wrap">
@@ -1654,6 +1661,7 @@ html.xmas-season .aka i{
     </div>
   </div>
 </nav>
+</div><!-- /.site-hd-wrap -->
 
 <div class="launch-band" role="note">
   <div class="launch-band-in"><i aria-hidden="true"></i><span data-i18n="launch.banner">2027년 1월 중 정식 오픈 예정</span></div>
@@ -4348,8 +4356,10 @@ function navGo(target, silent) {
 function scrollTo2(id) {
   var n = el(id);
   if (!n) return;
-  var hd = document.querySelector('.hd');
-  var off = (hd ? hd.offsetHeight : 70) + 14 + (document.documentElement.classList.contains('xmas-season') ? (window.matchMedia('(max-width:720px)').matches ? 26 : 36) : 0);
+  var wrap = document.querySelector('.site-hd-wrap'), hd = document.querySelector('.hd'), nv = document.querySelector('nav.nav');
+  var headH = wrap ? wrap.offsetHeight : ((hd ? hd.offsetHeight : 70) + (nv ? nv.offsetHeight : 0));
+  var topBar = document.documentElement.classList.contains('xmas-season') ? (window.matchMedia('(max-width:720px)').matches ? 32 : 42) : 6;
+  var off = topBar + headH + 14;
   var y = n.getBoundingClientRect().top + window.pageYOffset - off;
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
 }
