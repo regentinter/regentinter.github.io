@@ -13,7 +13,13 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:image" content="https://regentinter.com/samyang-preview/og-image-v8.png?v=11">
 <link rel="canonical" href="https://samyanglensmallth.com/">
-<link rel="icon" href="data:,">
+<link rel="icon" href="favicon.ico?v=1" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png?v=1">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48x48.png?v=1">
+<link rel="icon" type="image/png" sizes="192x192" href="favicon.png?v=1">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=1">
+<link rel="preload" as="image" href="img/hero/lk_h15_35-150-f2-28-fe_desktop.webp" media="(min-width:761px)">
+<link rel="preload" as="image" href="img/hero/lk_h15_35-150-f2-28-fe_mobile.webp" media="(max-width:760px)">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
@@ -70,35 +76,26 @@ html[data-ui-lang="ko"] [data-lang]:not([data-lang="ko"]){display:none !importan
 .sec{padding:60px 0;position:relative;background:#FFFFFF}
 .sec + .sec{border-top:1px solid var(--line)}
 .sec.alt{background:var(--sec-alt)}
-section[id],div[id]{scroll-margin-top:130px}
+section[id],div[id]{scroll-margin-top:92px}
 .sec-head{display:block;max-width:860px;margin-bottom:26px;min-width:0}
 .sec-head > div{min-width:0}
 .sec-head h2{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;margin:10px 0 6px;color:var(--ink);line-height:1.25}
 .sec-head p{color:var(--muted);font-size:13px;max-width:760px;line-height:1.65;margin:0}
 
-/* ===== 2-tier mall header (iamregent clone) ===== */
-.util{background:#fff;border-bottom:1px solid var(--line2);font-size:11.5px;color:var(--muted)}
-.util-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;min-height:38px;display:flex;align-items:center;gap:14px;min-width:0}
-.util-note{display:inline-flex;align-items:center;gap:5px;font-weight:500;color:#334155;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto}
-.util-note span{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+/* ===== Samsung-style header — ultra-slim utility bar (30px) + sticky main row (76px) ===== */
+.util{background:#F8FAFC;border-bottom:1px solid #E2E8F0;font-size:11px;color:#475569}
+.util-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:30px;display:flex;align-items:center;gap:14px;min-width:0}
+.util-note{display:inline-flex;align-items:center;gap:6px;font-weight:500;color:#475569;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;flex:0 1 auto;font-size:11px;letter-spacing:.01em;line-height:1.4}
 .util-note i{width:5px;height:5px;border-radius:50%;background:var(--accent);flex:0 0 auto}
-.util-note.util-hide{color:var(--muted);font-weight:500}
-.util-note.util-hide i{background:#94A3B8}
-.util-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto;min-width:0}
-/* [2026-12-26] util bar actions — A/S · 펌웨어 · 스페셜 오더 · LINE pill (moved up from main menu / header) */
-.util-links{display:inline-flex;align-items:center;min-width:0}
-.util-link{display:inline-flex;align-items:center;padding:4px 10px;font-size:11.5px;font-weight:500;color:#1F2B7B;text-decoration:none;white-space:nowrap;line-height:1.4;border-left:1px solid var(--line);transition:color .15s ease}
+.util-right{margin-left:auto;display:flex;align-items:center;gap:12px;flex:0 0 auto;min-width:0;height:30px}
+/* [2026-12-26] util bar actions — A/S · 펌웨어 · 스페셜 오더 · Regent ↗ · iamregent ↗ · Goeunshop ↗ (top LINE icon removed → floating LINE button + footer only) */
+.util-links{display:inline-flex;align-items:center;min-width:0;height:100%}
+.util-link{display:inline-flex;align-items:center;gap:3px;height:100%;padding:0 10px;font-size:11px;font-weight:500;color:#1F2B7B;text-decoration:none;white-space:nowrap;line-height:1.4;border-left:1px solid #E2E8F0;transition:color .15s ease}
 .util-link:first-child{border-left:0;padding-left:2px}
-.util-link:hover,.util-link:focus-visible{color:var(--accent-ink);text-decoration:underline;text-decoration-color:#C59B27;text-decoration-thickness:2px;text-underline-offset:4px}
-/* [2026-12-26] util bar LINE → official square rounded LINE app icon (#06C755, 24x24 inline SVG: white bubble + LINE wordmark) */
-.util-line{display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:6px;background:#06C755;cursor:pointer;flex:0 0 auto;line-height:0;box-shadow:0 1px 2px rgba(6,199,85,.20);transition:transform .16s ease,filter .16s ease,box-shadow .16s ease}
-.util-line svg{display:block;width:100%;height:100%;border-radius:6px;flex:0 0 auto}
-.util-line:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
-@media (hover:hover) and (pointer:fine){
-  .util-line:hover{transform:translateY(-2px);filter:brightness(1.07);box-shadow:0 4px 10px rgba(6,199,85,.30)}
-  .util-line:active{transform:translateY(0);filter:brightness(.97)}
-}
-/* [2026-12-26] language pack — 3안 · 작은 원형 국기만 (초미니멀): pure inline-SVG circular flags (TH · US · KR), 24px desktop / 22px mobile, no box/capsule border */
+.util-link:last-child{padding-right:2px}
+.util-link:hover,.util-link:focus-visible{color:var(--accent-ink);text-decoration:underline;text-decoration-color:#C59B27;text-decoration-thickness:2px;text-underline-offset:3px}
+.util-link .xar{font-family:'Inter',sans-serif;font-size:10px;line-height:1;color:var(--accent-deep);transform:translateY(-1px)}
+/* [2026-12-26] language pack — 3안 · 작은 원형 국기만 (초미니멀) — canonical SVG from work/flags-lang-1226/canonical/flags.json: TH · US · KR, gold active ring #C59B27, no box */
 .lang{display:inline-flex;align-items:center;gap:8px;border:0;background:transparent;padding:0}
 .lang button{position:relative;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:transparent;cursor:pointer;display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;opacity:.42;filter:saturate(.75);transition:opacity .18s ease,filter .18s ease,transform .18s ease,box-shadow .18s ease}
 .lang button svg{display:block;width:24px;height:24px;border-radius:50%;pointer-events:none}
@@ -108,35 +105,30 @@ section[id],div[id]{scroll-margin-top:130px}
 @media (hover:hover) and (pointer:fine){
   .lang button:hover{opacity:1;filter:none;transform:translateY(-1px)}
 }
-@media (max-width:760px){
+@media (max-width:1024px){
+  .util-note{font-size:10.5px}
+  .util-link{padding:0 8px;font-size:10.5px}
+  .util-right{gap:10px}
+}
+@media (max-width:860px){
+  .util-note{display:none}
+  .util-right{margin-left:0;flex:1 1 auto;justify-content:space-between}
+}
+@media (max-width:640px){
+  .util-in{padding:0 12px;gap:6px}
+  .util-link{padding:0 6px;font-size:10px}
+  .util-link .xar{font-size:9px}
+  .util-link.util-fam{display:none}
   .lang{gap:6px}
-  .lang button{width:22px;height:22px}
-  .lang button svg{width:22px;height:22px}
-}
-@media (max-width:760px){
-  .util-in{padding:5px 14px;gap:5px 8px;flex-wrap:wrap;min-height:0}
-  .util-note{font-size:9.8px;gap:4px;flex:1 1 100%}
-  .util-right{margin-left:0;flex:1 1 100%;justify-content:flex-end;gap:8px}
-  .util-link{padding:3px 8px;font-size:11px}
-  .util-hide{display:none}
-}
-@media (max-width:400px){
-  .util-in{padding-left:12px;padding-right:12px}
-  .util-right{gap:6px}
-  .util-link{padding:3px 6px;font-size:10.5px}
-  .util-link:first-child{padding-left:0}
-  .util-line{width:22px;height:22px;border-radius:5px}
-  .util-line svg{border-radius:5px}
+  .lang button,.lang button svg{width:22px;height:22px}
 }
 
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(31,43,123,.02)}
-/* v10 — one header row on desktop: logo (left) · search (center) · main menu + LINE + cart (right) */
-.hd-in{max-width:var(--maxw);margin:0 auto;padding:8px 18px;min-height:88px;display:grid;grid-template-columns:auto minmax(0,1fr) auto auto;align-items:center;column-gap:14px}
-.brand-wrap{display:flex;flex-direction:column;align-items:center;gap:3px;min-width:0;--logo-h:64px}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:16px}
+.brand-wrap{display:flex;align-items:center;justify-self:start;min-width:0;--logo-h:64px}
 .logo{display:flex;align-items:flex-end;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;transition:transform .22s ease}
 .logo img{height:var(--logo-h);width:auto;max-width:none;aspect-ratio:1040/320}
-/* [2026-12-26] header logo hover — #1F2B7B ↔ #C59B27 colour-swap crossfade + lift (translateY -3px); fine pointers only.
-   Base logo (samyang-lens-thailand-logo.png) sits under an identical-alpha swapped copy (…-hover.png) at 1:1 absolute overlay. */
+/* [2026-12-26] header logo hover — #1F2B7B ↔ #C59B27 colour-swap crossfade + lift (translateY -3px); fine pointers only. */
 .logo .logo-base{transition:opacity .22s ease}
 .logo .logo-hover{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
 @media (hover:hover) and (pointer:fine){
@@ -147,105 +139,128 @@ section[id],div[id]{scroll-margin-top:130px}
   .logo:focus-visible .logo-base{opacity:0}
   .logo:focus-visible .logo-hover{opacity:1}
 }
-/* narrower than 1240px: search drops below the main row, centered ("좁으면 아래로") — menu stays top-right */
-@media (max-width:1239px){
-  .hd-in{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo nav act" "search search search";padding:8px 18px 12px;min-height:0;row-gap:10px;column-gap:14px}
-  .brand-wrap{grid-area:logo}
-  .hd-nav{grid-area:nav;justify-self:end}
-  .hd-actions{grid-area:act}
-  .search{grid-area:search;max-width:560px;justify-self:center}
-  section[id],div[id]{scroll-margin-top:160px}
-}
-@media (max-width:1000px){
-  /* v11 — 3rd row: always-visible single-line horizontal menu strip (iamregent mall style); no burger/drawer */
-  .hd-in{grid-template-columns:auto 1fr auto;grid-template-areas:"logo . act" "search search search" "nav nav nav";padding:10px 14px 0;row-gap:10px;min-height:0;column-gap:14px}
-  .brand-wrap{grid-area:logo}
-  .hd-actions{grid-area:act}
-  .search{grid-area:search;max-width:none;justify-self:stretch}
-  .brand-wrap{--logo-h:54px}
-  .search input{height:42px;font-size:13.5px}
-  .search button{top:3px;right:3px;width:36px;height:36px}
-  section[id],div[id]{scroll-margin-top:190px}
-}
-@media (max-width:560px){
-  .brand-wrap{--logo-h:42px}
-  .hd-in{padding:10px 14px 0;column-gap:10px;row-gap:10px}
-  .hd-btn .lbl{display:none}
-  .hd-btn{padding:5px 7px}
-  section[id],div[id]{scroll-margin-top:180px}
-}
-@media (max-width:385px){
-  .brand-wrap{--logo-h:34px}
-}
-
-.search{position:relative;display:flex;align-items:center;min-width:0;max-width:560px;width:100%;justify-self:center}
-.search input{width:100%;height:46px;border:1px solid var(--line);border-radius:999px;padding:0 84px 0 20px;font-size:14px;color:var(--text);background:var(--surf);min-width:0;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
+.hd-nav{justify-self:center;min-width:0}
+.nav-in{display:flex;align-items:center;gap:2px;min-width:0}
+.nav-item{position:relative;display:inline-flex;align-items:center;border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:500;color:#1F2B7B;padding:10px 14px;white-space:nowrap;flex:0 0 auto;text-decoration:none;line-height:1.25;letter-spacing:-.01em;transition:color .18s ease,transform .18s ease}
+.nav-item:hover,.nav-item:focus-visible{color:var(--accent-ink);transform:translateY(-2px)}
+.nav-item::after{content:"";position:absolute;left:50%;bottom:4px;width:0;height:2px;border-radius:2px;background:var(--accent);transform:translateX(-50%);transition:width .22s ease;pointer-events:none}
+.nav-item:hover::after,.nav-item:focus-visible::after{width:calc(100% - 28px)}
+.nav-item .xar{font-family:'Inter',sans-serif;font-size:10px;line-height:1;margin-left:4px;color:var(--accent-deep);transform:translateY(-1px)}
+.hd-actions{display:flex;align-items:center;gap:2px;justify-self:end;flex:0 0 auto}
+/* [2026-12-26] Samsung-style thin line icons — 🔍 search toggle · 🛒 cart (badge kept) · 👤 My Account */
+.hd-ico{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);text-decoration:none;transition:background .15s ease,color .15s ease}
+.hd-ico:hover{background:var(--band);color:var(--accent-ink)}
+.hd-ico:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+.hd-ico svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;display:block}
+.hd-ico .cnt{position:absolute;top:3px;right:2px;min-width:17px;height:17px;border-radius:999px;background:var(--accent);color:var(--navy);font-family:'Inter',sans-serif;font-size:10px;font-weight:600;line-height:17px;text-align:center;padding:0 4px;display:none;box-shadow:0 0 0 2px #fff}
+.hd-ico .cnt.show{display:block}
+.hd-ico[aria-expanded="true"]{background:var(--band);color:var(--ink)}
+/* search — hidden behind the 🔍 icon, slides down on toggle (was always-on in the header row) */
+.search-drawer{max-height:0;overflow:hidden;visibility:hidden;background:#F8FAFC;border-top:1px solid transparent;transition:max-height .28s ease,visibility .28s ease,border-color .28s ease}
+.hd.search-open .search-drawer{max-height:100px;visibility:visible;border-top-color:var(--line2)}
+.search-drawer-in{max-width:var(--maxw);margin:0 auto;padding:12px 18px 14px}
+.search{position:relative;display:flex;align-items:center;width:100%;max-width:640px;margin:0 auto;min-width:0}
+.search input{width:100%;height:44px;border:1px solid var(--line3);border-radius:999px;padding:0 84px 0 20px;font-size:14px;color:var(--text);background:#fff;min-width:0;transition:border-color .15s ease,background .15s ease,box-shadow .15s ease}
 .search input::placeholder{color:var(--dim)}
-.search input:hover{border-color:#CBD5E1}
-.search input:focus{outline:0;background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(31,43,123,.06)}
-.search button[type="submit"]{position:absolute;right:4px;top:4px;width:38px;height:38px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease}
+.search input:focus{outline:0;background:#fff;border-color:var(--ink);box-shadow:0 0 0 3px rgba(31,43,123,.08)}
+.search button[type="submit"]{position:absolute;right:4px;top:4px;width:36px;height:36px;border:0;border-radius:50%;background:var(--ink);color:#fff;font-size:15px;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:background .15s ease}
 .search button[type="submit"]:hover{background:var(--accent);color:var(--navy)}
-.search button[type="submit"] svg{width:18px;height:18px}
-.search-clear{position:absolute;right:48px;border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer;display:none;padding:4px;line-height:1}
+.search button[type="submit"] svg{width:17px;height:17px}
+.search-clear{position:absolute;right:46px;border:0;background:none;color:var(--dim);font-size:15px;cursor:pointer;display:none;padding:4px;line-height:1}
 .search-clear.on{display:block}
-.hd-actions{display:flex;align-items:center;gap:4px;flex:0 0 auto}
-.hd-btn{position:relative;display:inline-flex;flex-direction:column;align-items:center;gap:2px;border:0;background:none;padding:6px 9px;border-radius:10px;cursor:pointer;color:var(--text);text-decoration:none;font-size:10.5px;font-weight:500;line-height:1.2;white-space:nowrap}
-.hd-btn:hover{background:var(--band)}
-.hd-btn svg{width:23px;height:23px;stroke:var(--ink);fill:none;stroke-width:1.8;stroke-linecap:round;stroke-linejoin:round}
-.hd-btn .cnt{position:absolute;top:2px;right:4px;min-width:17px;height:17px;border-radius:999px;background:var(--accent);color:var(--navy);font-family:'Inter',sans-serif;font-size:10px;font-weight:500;line-height:17px;text-align:center;padding:0 4px;display:none;box-shadow:0 0 0 2px #fff}
-.hd-btn .cnt.show{display:block}
-.burger{display:none;width:40px;height:40px;border:1px solid var(--line);border-radius:12px;background:#fff;cursor:pointer;padding:0;align-items:center;justify-content:center;flex:0 0 auto}
-.burger span{display:block;width:16px;height:1.6px;background:var(--ink);position:relative}
-.burger span::before,.burger span::after{content:"";position:absolute;left:0;width:16px;height:1.6px;background:var(--ink)}
-.burger span::before{top:-5px}.burger span::after{top:5px}
-@media (max-width:1000px){ .burger{display:none !important} }
-.drawer{display:none;border-top:1px solid var(--line2);background:#fff}
-.drawer.open{display:block}
-.drawer a,.drawer button.ev-drawer{display:block;width:100%;text-align:left;padding:13px 18px;color:var(--text);text-decoration:none;border:0;border-bottom:1px solid var(--line-soft);background:transparent;font-size:14px;font-weight:500;cursor:pointer}
-.drawer > :last-child{border-bottom:0}
-.drawer a:hover{color:var(--accent-ink)}
+.drawer{display:none !important}
 
-/* main menu — sits top-right inside the header row (was a separate full-width row) */
-.hd-nav{position:relative;z-index:34;min-width:0}
-.nav-in{display:flex;align-items:center;gap:0;min-width:0}
-.nav-item{border:0;background:none;cursor:pointer;font-size:13px;font-weight:500;color:#1F2B7B;padding:10px 8px;white-space:nowrap;flex:0 0 auto;position:relative;text-decoration:none;display:inline-flex;align-items:center;line-height:1.25;transition:color .18s ease,transform .18s ease}
-.nav-item:hover,.nav-item:focus-visible{color:var(--accent-ink);transform:translateY(-1px)}
-.nav-item::after{content:"";position:absolute;left:50%;bottom:2px;width:0;height:2px;border-radius:2px;background:var(--accent);transform:translateX(-50%);transition:width .22s ease;pointer-events:none}
-.nav-item:hover::after,.nav-item:focus-visible::after{width:calc(100% - 16px)}
-.nav-item.hot{color:var(--ink);font-weight:600}
+/* responsive — ≤1000px: row 1 logo + 3 icons, row 2 always-visible horizontal menu strip (scrolls sideways) */
 @media (max-width:1000px){
-  /* v11 — always-visible horizontal scroll strip below the search bar (no burger / 7-row drawer) */
-  .hd-nav{display:block;grid-area:nav;justify-self:start;width:calc(100% + 28px);margin:0 -14px;border-top:1px solid var(--line2);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
+  .hd-in{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo . act" "nav nav nav";height:auto;min-height:0;padding:0 14px;column-gap:10px;row-gap:0}
+  .brand-wrap{grid-area:logo;--logo-h:54px;padding:6px 0}
+  .hd-actions{grid-area:act;padding:4px 0}
+  .hd-ico{width:42px;height:42px}
+  .hd-nav{grid-area:nav;justify-self:stretch;width:calc(100% + 28px);margin:0 -14px;border-top:1px solid var(--line2);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
   .hd-nav::-webkit-scrollbar{display:none}
   .nav-in{gap:2px;justify-content:flex-start;flex-wrap:nowrap;width:max-content;min-width:100%;padding:0 14px}
   .nav-in .nav-item:first-child{margin-left:auto}
   .nav-in .nav-item:last-child{margin-right:auto}
   .nav-item{padding:10px 12px;font-size:13.5px}
-  .drawer,.drawer.open{display:none !important}
+  .search-drawer-in{padding:10px 14px 12px}
+  section[id],div[id]{scroll-margin-top:122px}
+}
+@media (max-width:560px){
+  .brand-wrap{--logo-h:42px}
+  .hd-ico{width:40px;height:40px}
+  .hd-ico svg{width:22px;height:22px}
+  section[id],div[id]{scroll-margin-top:112px}
+}
+@media (max-width:385px){
+  .brand-wrap{--logo-h:34px}
+  .hd-ico{width:36px;height:36px}
+  .hd-ico svg{width:20px;height:20px}
 }
 
-/* ===== hero (iamregent mall band + rounded hero card) ===== */
-.hero{background:var(--sec-alt);border-bottom:1px solid var(--line);padding:20px 0 18px}
-.hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(31,43,123,.03);overflow:hidden;padding:34px 40px}
+/* ===== hero slider — LK SAMYANG HQ-style full-width key visuals (5 slides, auto 5s, hover pause, arrows, dots, click → lens modal) ===== */
+.hero-slider{position:relative;background:#0B1220;overflow:hidden}
+.hs-viewport{position:relative;width:100%;aspect-ratio:40/17;max-height:760px;overflow:hidden}
+.hs-track{display:flex;height:100%;transition:transform .6s cubic-bezier(.4,0,.2,1);will-change:transform}
+.hs-slide{position:relative;flex:0 0 100%;height:100%;display:block;text-decoration:none;cursor:pointer;outline:none;background:#0B1220}
+.hs-slide picture{display:block;width:100%;height:100%}
+.hs-slide img{width:100%;height:100%;object-fit:cover;object-position:center;display:block;pointer-events:none}
+.hs-slide:focus-visible{outline:3px solid #C59B27;outline-offset:-3px}
+.hs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:5;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.42);background:rgba(15,23,42,.36);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer;backdrop-filter:blur(4px);transition:background .18s ease,border-color .18s ease,color .18s ease}
+.hs-arrow svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hs-prev{left:18px}
+.hs-next{right:18px}
+.hs-arrow:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .hs-arrow:hover{background:rgba(197,155,39,.94);border-color:#C59B27;color:#1F2B7B}
+}
+.hs-dots{position:absolute;left:0;right:0;bottom:16px;z-index:5;display:flex;justify-content:center;gap:8px;pointer-events:none}
+.hs-dot{pointer-events:auto;width:26px;height:4px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.55);cursor:pointer;box-shadow:0 1px 3px rgba(15,23,42,.35);transition:background .2s ease,width .2s ease}
+.hs-dot[aria-selected="true"]{background:#C59B27;width:40px}
+.hs-dot:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+@media (max-width:760px){
+  .hs-viewport{aspect-ratio:780/1624;max-height:86vh}
+  .hs-slide img{object-position:center top}
+  .hs-arrow{width:38px;height:38px}
+  .hs-arrow svg{width:18px;height:18px}
+  .hs-prev{left:8px}
+  .hs-next{right:8px}
+  .hs-dots{bottom:12px}
+  .hs-dot{width:20px}
+  .hs-dot[aria-selected="true"]{width:32px}
+}
+@media (prefers-reduced-motion:reduce){ .hs-track{transition:none} }
+
+/* ===== hero intro band (below the slider — headline + trust + CTA, compact) ===== */
+.hero{background:var(--sec-alt);border-bottom:1px solid var(--line);padding:22px 0 20px}
+.hero-in{display:grid;grid-template-columns:minmax(0,1.12fr) minmax(0,.88fr);gap:26px;align-items:center}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;color:#475569}
 .hero-badge .hdot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
-.hero h1{font-size:clamp(24px,3.4vw,38px);line-height:1.22;letter-spacing:-.02em;color:var(--ink);font-weight:600}
-html[data-ui-lang="th"] .hero h1{font-size:clamp(22px,3.2vw,34px);line-height:1.32;font-weight:600;letter-spacing:-.01em}
-html[data-ui-lang="ko"] .hero h1{font-size:clamp(24px,3.2vw,36px);line-height:1.22;letter-spacing:-.02em}
+.hero-event{display:inline-flex;align-items:center;border-radius:999px;padding:6px 12px;background:#fff;border:1px solid var(--accent-line);color:var(--accent-ink);font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:11px;font-weight:600;letter-spacing:.02em;line-height:1.35}
+.hero h1{font-size:clamp(20px,2.4vw,28px);line-height:1.3;letter-spacing:-.02em;color:var(--ink);font-weight:600}
+html[data-ui-lang="th"] .hero h1{font-size:clamp(19px,2.3vw,26px);line-height:1.36;font-weight:600;letter-spacing:-.01em}
+html[data-ui-lang="ko"] .hero h1{font-size:20px;line-height:1.3}
 .hero h1 .accent{color:var(--accent-ink)}
-.hero-kicker{margin-bottom:14px}
+.hero-kicker{margin-bottom:10px}
 .hero-badges{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
 .hero-soon{display:inline-flex;align-items:center;border-radius:999px;padding:6px 12px;background:var(--accent);color:var(--navy);font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;line-height:1.35}
-.hero-sub{margin-top:12px;color:#475569;font-size:13.5px;max-width:460px;line-height:1.68}
-.hero-trust{list-style:none;margin:14px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
-.hero-trust li{display:flex;align-items:center;gap:6px;font-size:11px;color:#475569;font-weight:500;line-height:1.45;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:5px 10px}
+.hero-sub{margin-top:8px;color:#475569;font-size:12.5px;max-width:620px;line-height:1.65}
+.hero-side{min-width:0;display:flex;flex-direction:column;gap:12px;align-items:flex-start}
+.hero-trust{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:6px}
+.hero-trust li{display:flex;align-items:center;gap:6px;font-size:11px;color:#475569;font-weight:500;line-height:1.45;background:#fff;border:1px solid var(--line);border-radius:999px;padding:5px 10px}
 .hero-trust li svg{width:13px;height:13px;flex:0 0 auto;color:var(--accent-ink)}
-.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px;margin-top:18px}
-.hero-art{position:relative;display:flex;justify-content:flex-end;min-width:0}
-.hero-art svg{width:min(100%,430px);height:auto;display:block;filter:drop-shadow(0 24px 48px rgba(31,43,123,.10))}
-.spin-slow{transform-origin:280px 280px;animation:spin 90s linear infinite}
-@keyframes spin{to{transform:rotate(360deg)}}
-@media (prefers-reduced-motion:reduce){.spin-slow{animation:none}}
+.hero-cta{display:flex;align-items:center;flex-wrap:wrap;gap:16px}
+.hero-link{background:none;border:0;padding:0 0 2px;cursor:pointer;font:inherit;font-size:14px;font-weight:500;color:var(--text);text-decoration:none;border-bottom:1px solid var(--line3);line-height:1.4}
+.hero-link:hover{color:var(--accent-ink);border-bottom-color:var(--accent)}
+@media (max-width:1024px){
+  .hero{padding:20px 0 18px}
+  .hero-in{grid-template-columns:1fr;gap:14px}
+}
+@media (max-width:640px){
+  .hero{padding:16px 0 14px}
+  .hero-sub{font-size:12px}
+  .hero-cta{gap:14px}
+  .hero-cta .btn{flex:0 1 auto}
+}
 
 /* ===== buttons ===== */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;border-radius:11px;padding:12px 20px;font-weight:600;font-size:14px;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:transform .15s,background .15s,border-color .15s,box-shadow .15s;line-height:1.3;text-align:center;letter-spacing:.01em}
@@ -798,72 +813,175 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
     box-shadow: 0 14px 28px -12px rgba(31, 43, 123, .2);
   }
 }
+
+/* ======================================================================
+   [2026-12-26] FLAGSHIP — SHOT ON SAMYANG · modal sample gallery · lightbox · account modal
+   ====================================================================== */
+.shot-wall{columns:3;column-gap:16px}
+.shot-card{break-inside:avoid;-webkit-column-break-inside:avoid;margin:0 0 16px;background:#fff;border:1px solid var(--line2);border-radius:16px;overflow:hidden;cursor:pointer;display:block;outline:none;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.shot-img{background:#0F172A;line-height:0}
+.shot-img img{width:100%;height:auto;display:block}
+.shot-body{padding:12px 14px 13px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.shot-top{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.shot-lens{font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink);line-height:1.35}
+.shot-award{font-style:normal;font-family:'Inter','Pretendard',sans-serif;font-size:9.5px;font-weight:600;letter-spacing:.03em;color:var(--navy);background:var(--accent);border-radius:999px;padding:1px 7px;line-height:1.6;white-space:nowrap}
+.shot-tag{font-size:12px;color:var(--muted);line-height:1.5}
+.shot-meta{font-family:'Inter',sans-serif;font-size:10.5px;letter-spacing:.01em;color:var(--dim);line-height:1.5;overflow-wrap:anywhere}
+.shot-by{font-size:10.5px;color:var(--text2);line-height:1.5}
+.shot-note{margin-top:6px;color:var(--dim);font-size:11px;line-height:1.6}
+.shot-card:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .shot-card:hover{transform:translateY(-4px);border-color:#C59B27;box-shadow:0 14px 28px -12px rgba(31,43,123,.2)}
+  .shot-card:hover .shot-img img{opacity:.94}
+}
+@media (max-width:900px){ .shot-wall{columns:2;column-gap:12px} .shot-card{margin-bottom:12px} }
+@media (max-width:520px){ .shot-wall{columns:1} }
+
+/* product modal — real photo samples */
+.pm-samples-sub{font-family:'Inter',sans-serif;font-size:10px;font-weight:500;letter-spacing:.1em;color:var(--dim);margin-left:4px}
+.pm-sgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.pm-sample{margin:0;display:flex;flex-direction:column;gap:6px;min-width:0}
+.pm-sample-btn{display:block;position:relative;width:100%;aspect-ratio:4/3;padding:0;border:1px solid var(--line2);border-radius:12px;overflow:hidden;background:#0F172A;cursor:zoom-in}
+.pm-sample-btn img{width:100%;height:100%;object-fit:cover;display:block;transition:transform .3s ease}
+.pm-sample-btn:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+@media (hover:hover) and (pointer:fine){
+  .pm-sample-btn:hover{border-color:#C59B27}
+  .pm-sample-btn:hover img{transform:scale(1.04)}
+}
+.pm-sample figcaption{display:flex;flex-direction:column;gap:2px;min-width:0}
+.pm-smp-exif{font-family:'Inter',sans-serif;font-size:10px;letter-spacing:.01em;color:var(--muted);line-height:1.45;overflow-wrap:anywhere}
+.pm-smp-by{font-size:10.5px;color:var(--text2);line-height:1.45;display:flex;align-items:center;gap:5px;flex-wrap:wrap;overflow-wrap:anywhere}
+.pm-smp-award{font-style:normal;font-family:'Inter','Pretendard',sans-serif;font-size:9px;font-weight:600;letter-spacing:.02em;color:var(--navy);background:var(--accent);border-radius:999px;padding:1px 6px;line-height:1.6;white-space:nowrap}
+.pm-smp-note{margin-top:10px;color:var(--dim);font-size:11px;line-height:1.55}
+.pm-smp-single{display:grid;grid-template-columns:minmax(0,240px);gap:10px}
+.pm-smp-teaser{display:block;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0F172A;text-decoration:none}
+.pm-smp-teaser img{width:100%;height:auto;display:block}
+.pm-smp-empty{border:1px dashed var(--line3);border-radius:14px;padding:16px;background:var(--band);color:var(--muted);font-size:12.5px;line-height:1.6}
+@media (max-width:760px){
+  .pm-sgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .pm-smp-single{grid-template-columns:minmax(0,200px)}
+}
+
+/* sample photo lightbox */
+.smp-lb{position:fixed;inset:0;z-index:230;display:none;align-items:center;justify-content:center;padding:24px;background:rgba(8,12,24,.93)}
+.smp-lb.open{display:flex}
+.smp-lb-backdrop{position:absolute;inset:0}
+.smp-lb-x{position:absolute;top:16px;right:18px;z-index:3;width:42px;height:42px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,42,.5);color:#fff;font-size:24px;line-height:1;cursor:pointer}
+.smp-lb-x:hover{background:#C59B27;color:#1F2B7B;border-color:#C59B27}
+.smp-lb-nav{position:absolute;top:50%;transform:translateY(-50%);z-index:3;width:46px;height:46px;border-radius:50%;border:1px solid rgba(255,255,255,.4);background:rgba(15,23,42,.5);color:#fff;display:inline-flex;align-items:center;justify-content:center;cursor:pointer}
+.smp-lb-nav svg{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.smp-lb-prev{left:16px}
+.smp-lb-next{right:16px}
+.smp-lb-nav:hover{background:#C59B27;color:#1F2B7B;border-color:#C59B27}
+.smp-lb-fig{margin:0;display:flex;flex-direction:column;align-items:center;gap:10px;max-width:min(1200px,100%);max-height:100%}
+.smp-lb-fig img{max-width:100%;max-height:calc(100vh - 150px);width:auto;height:auto;object-fit:contain;border-radius:10px;box-shadow:0 24px 80px rgba(0,0,0,.5);display:block}
+.smp-lb-fig figcaption{display:flex;flex-direction:column;gap:2px;align-items:center;text-align:center;color:#CBD5E1;font-size:12px;line-height:1.5;max-width:760px}
+.smp-lb-fig figcaption b{color:#fff;font-size:13px;font-weight:600}
+@media (max-width:640px){
+  .smp-lb{padding:12px}
+  .smp-lb-nav{width:36px;height:36px}
+  .smp-lb-nav svg{width:18px;height:18px}
+  .smp-lb-prev{left:6px}
+  .smp-lb-next{right:6px}
+  .smp-lb-fig img{max-height:calc(100vh - 190px)}
+}
+
+/* account / membership modal */
+.acct-dialog{width:min(760px,100%);padding:26px 24px 20px}
+.acct-title{font-size:clamp(20px,3vw,26px);margin:10px 0 6px;letter-spacing:-.01em;line-height:1.25;color:var(--text);font-weight:600}
+.acct-lead{color:var(--muted);font-size:13px;line-height:1.6;margin:0 0 16px}
+.acct-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+.acct-card{border:1px solid var(--line);border-radius:16px;padding:16px 16px 14px;background:var(--band);display:flex;flex-direction:column;gap:8px;min-width:0}
+.acct-card.is-key{background:var(--accent-soft);border-color:var(--accent-line)}
+.acct-kicker{font-family:'Inter',sans-serif;font-size:10px;font-weight:600;letter-spacing:.1em;color:var(--accent-ink)}
+.acct-card h3{font-size:15px;line-height:1.35;color:var(--text);font-weight:500}
+.acct-card p{color:var(--text2);font-size:12px;line-height:1.6;flex:1 1 auto}
+.acct-card .btn{align-self:flex-start;padding:9px 13px;font-size:12px}
+.acct-card .chip-soon{align-self:flex-start}
+@media (max-width:640px){
+  .acct-dialog{padding:22px 14px 16px}
+  .acct-grid{grid-template-columns:1fr}
+  .acct-card .btn{align-self:stretch;text-align:center}
+}
 </style>
 </head>
 <body>
 
-<!-- ================= 2-TIER SHOPPING-MALL HEADER (iamregent clone) ================= -->
+<!-- ================= SAMSUNG-STYLE HEADER: ultra-slim utility bar (30px) + sticky main row (76px) ================= -->
 <div class="util">
   <div class="util-in">
-    <span class="util-note"><i aria-hidden="true"></i><span data-lang="th">เลนส์ Samyang ของแท้ในประเทศไทย by REGENT INTERNATIONAL</span><span data-lang="en">Genuine Samyang Lenses in Thailand by REGENT INTERNATIONAL</span><span data-lang="ko">태국 정품 삼양 렌즈 by REGENT INTERNATIONAL</span></span>
+    <span class="util-note"><i aria-hidden="true"></i><span>Samyang Official Lineup in Thailand by Regent International</span></span>
     <div class="util-right">
-      <nav class="util-links" aria-label="Support &amp; orders">
+      <nav class="util-links" aria-label="Support and family sites">
         <a class="util-link" href="#" data-sup-open="as">A/S</a>
         <a class="util-link" href="#" data-sup-open="firmware"><span data-lang="th">เฟิร์มแวร์</span><span data-lang="en">Firmware</span><span data-lang="ko">펌웨어</span></a>
         <a class="util-link" href="#special"><span data-lang="th">สั่งซื้อพิเศษ</span><span data-lang="en">Special Order</span><span data-lang="ko">스페셜 오더</span></a>
+        <a class="util-link util-fam" href="https://www.regentinter.com" target="_blank" rel="noopener">Regent <span class="xar" aria-hidden="true">↗</span></a>
+        <a class="util-link util-fam" href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent <span class="xar" aria-hidden="true">↗</span></a>
+        <a class="util-link util-fam" href="https://www.goeunshop.com" target="_blank" rel="noopener">Goeunshop <span class="xar" aria-hidden="true">↗</span></a>
       </nav>
-      <button type="button" class="util-line" id="lineBtn" aria-label="LINE" title="LINE" aria-haspopup="dialog" aria-expanded="false" aria-controls="linePop"><svg viewBox="0 0 320 320" aria-hidden="true" focusable="false"><rect width="320" height="320" rx="72.14" fill="#06C755"/><path fill="#fff" d="M266.66,144.92c0-47.74-47.86-86.58-106.69-86.58S53.28,97.18,53.28,144.92c0,42.8,38,78.65,89.22,85.42,3.48.75,8.21,2.29,9.4,5.26,1.08,2.7.71,6.93.35,9.65,0,0-1.25,7.53-1.52,9.13-.47,2.7-2.15,10.55,9.24,5.76s61.44-36.18,83.82-61.95h0C259.25,181.24,266.66,164,266.66,144.92Z"/><path fill="#06C755" d="M231.16,172.49h-30a2,2,0,0,1-2-2v0h0V123.94h0v0a2,2,0,0,1,2-2h30a2,2,0,0,1,2,2v7.57a2,2,0,0,1-2,2H210.79v7.85h20.37a2,2,0,0,1,2,2V151a2,2,0,0,1-2,2H210.79v7.86h20.37a2,2,0,0,1,2,2v7.56A2,2,0,0,1,231.16,172.49Z"/><path fill="#06C755" d="M120.29,172.49a2,2,0,0,0,2-2v-7.56a2,2,0,0,0-2-2H99.92v-37a2,2,0,0,0-2-2H90.32a2,2,0,0,0-2,2v46.53h0v0a2,2,0,0,0,2,2h30Z"/><rect x="128.73" y="121.85" width="11.64" height="50.64" rx="2.04" fill="#06C755"/><path fill="#06C755" d="M189.84,121.85h-7.56a2,2,0,0,0-2,2v27.66l-21.3-28.77a1.2,1.2,0,0,0-.17-.21v0l-.12-.12,0,0-.11-.09-.06,0-.11-.08-.06,0-.11-.06-.07,0-.11,0-.07,0-.12,0-.08,0-.12,0h-.08l-.11,0h-7.71a2,2,0,0,0-2,2v46.56a2,2,0,0,0,2,2h7.57a2,2,0,0,0,2-2V142.81l21.33,28.8a2,2,0,0,0,.52.52h0l.12.08.06,0,.1.05.1,0,.07,0,.14,0h0a2.42,2.42,0,0,0,.54.07h7.52a2,2,0,0,0,2-2V123.89A2,2,0,0,0,189.84,121.85Z"/></svg></button>
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-setlang="th" aria-pressed="true" aria-label="ภาษาไทย" title="ภาษาไทย"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="lfTH"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#lfTH)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="4" fill="#F5F5F5"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><rect y="16" width="24" height="4" fill="#F5F5F5"/><rect y="20" width="24" height="4" fill="#A51931"/></g></svg></button>
-        <button type="button" data-setlang="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="lfUS"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#lfUS)"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0.00" width="24" height="1.846" fill="#B22234"/><rect y="3.69" width="24" height="1.846" fill="#B22234"/><rect y="7.38" width="24" height="1.846" fill="#B22234"/><rect y="11.08" width="24" height="1.846" fill="#B22234"/><rect y="14.77" width="24" height="1.846" fill="#B22234"/><rect y="18.46" width="24" height="1.846" fill="#B22234"/><rect y="22.15" width="24" height="1.846" fill="#B22234"/><rect width="9.6" height="12.923" fill="#3C3B6E"/><g fill="#FFFFFF"><circle cx="1.60" cy="1.29" r="0.46"/><circle cx="3.20" cy="1.29" r="0.46"/><circle cx="4.80" cy="1.29" r="0.46"/><circle cx="6.40" cy="1.29" r="0.46"/><circle cx="8.00" cy="1.29" r="0.46"/><circle cx="2.40" cy="2.58" r="0.46"/><circle cx="4.00" cy="2.58" r="0.46"/><circle cx="5.60" cy="2.58" r="0.46"/><circle cx="7.20" cy="2.58" r="0.46"/><circle cx="1.60" cy="3.88" r="0.46"/><circle cx="3.20" cy="3.88" r="0.46"/><circle cx="4.80" cy="3.88" r="0.46"/><circle cx="6.40" cy="3.88" r="0.46"/><circle cx="8.00" cy="3.88" r="0.46"/><circle cx="2.40" cy="5.17" r="0.46"/><circle cx="4.00" cy="5.17" r="0.46"/><circle cx="5.60" cy="5.17" r="0.46"/><circle cx="7.20" cy="5.17" r="0.46"/><circle cx="1.60" cy="6.46" r="0.46"/><circle cx="3.20" cy="6.46" r="0.46"/><circle cx="4.80" cy="6.46" r="0.46"/><circle cx="6.40" cy="6.46" r="0.46"/><circle cx="8.00" cy="6.46" r="0.46"/><circle cx="2.40" cy="7.75" r="0.46"/><circle cx="4.00" cy="7.75" r="0.46"/><circle cx="5.60" cy="7.75" r="0.46"/><circle cx="7.20" cy="7.75" r="0.46"/><circle cx="1.60" cy="9.05" r="0.46"/><circle cx="3.20" cy="9.05" r="0.46"/><circle cx="4.80" cy="9.05" r="0.46"/><circle cx="6.40" cy="9.05" r="0.46"/><circle cx="8.00" cy="9.05" r="0.46"/><circle cx="2.40" cy="10.34" r="0.46"/><circle cx="4.00" cy="10.34" r="0.46"/><circle cx="5.60" cy="10.34" r="0.46"/><circle cx="7.20" cy="10.34" r="0.46"/><circle cx="1.60" cy="11.63" r="0.46"/><circle cx="3.20" cy="11.63" r="0.46"/><circle cx="4.80" cy="11.63" r="0.46"/><circle cx="6.40" cy="11.63" r="0.46"/><circle cx="8.00" cy="11.63" r="0.46"/></g></g></svg></button>
-        <button type="button" data-setlang="ko" id="langKo" aria-pressed="false" aria-label="한국어" title="한국어"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="lfKR"><circle cx="12" cy="12" r="12"/></clipPath></defs><g clip-path="url(#lfKR)"><rect width="24" height="24" fill="#FFFFFF"/><g transform="translate(12 12) rotate(-24)"><circle r="5.4" fill="#CD2E3A"/><path d="M -5.4 0 A 5.4 5.4 0 0 0 5.4 0 A 2.7 2.7 0 0 1 0 0 A 2.7 2.7 0 0 0 -5.4 0 Z" fill="#0047A0"/></g><g transform="translate(5.5 5.5) rotate(-45)" fill="#0F172A"><rect x="-2.5" y="-2.38" width="5" height="0.95" rx="0.28"/><rect x="-2.5" y="-0.47" width="5" height="0.95" rx="0.28"/><rect x="-2.5" y="1.42" width="5" height="0.95" rx="0.28"/></g><g transform="translate(18.5 5.5) rotate(45)" fill="#0F172A"><rect x="-2.5" y="-2.38" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="-2.38" width="2" height="0.95" rx="0.28"/><rect x="-2.5" y="-0.47" width="5" height="0.95" rx="0.28"/><rect x="-2.5" y="1.42" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="1.42" width="2" height="0.95" rx="0.28"/></g><g transform="translate(5.5 18.5) rotate(45)" fill="#0F172A"><rect x="-2.5" y="-2.38" width="5" height="0.95" rx="0.28"/><rect x="-2.5" y="-0.47" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="-0.47" width="2" height="0.95" rx="0.28"/><rect x="-2.5" y="1.42" width="5" height="0.95" rx="0.28"/></g><g transform="translate(18.5 18.5) rotate(-45)" fill="#0F172A"><rect x="-2.5" y="-2.38" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="-2.38" width="2" height="0.95" rx="0.28"/><rect x="-2.5" y="-0.47" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="-0.47" width="2" height="0.95" rx="0.28"/><rect x="-2.5" y="1.42" width="2" height="0.95" rx="0.28"/><rect x="0.5" y="1.42" width="2" height="0.95" rx="0.28"/></g><circle cx="12" cy="12" r="11.5" fill="none" stroke="#0F172A" stroke-opacity="0.14" stroke-width="1"/></g></svg></button>
+        <button type="button" data-setlang="th" aria-pressed="true" aria-label="ภาษาไทย" title="ภาษาไทย"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-th)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="16" fill="#F4F5F8"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></button>
+        <button type="button" data-setlang="en" aria-pressed="false" aria-label="English" title="English"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-us"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-us)"><rect width="24" height="24" fill="#FFFFFF"/><rect y="0.00" width="24" height="1.95" fill="#B22234"/><rect y="3.69" width="24" height="1.95" fill="#B22234"/><rect y="7.38" width="24" height="1.95" fill="#B22234"/><rect y="11.08" width="24" height="1.95" fill="#B22234"/><rect y="14.77" width="24" height="1.95" fill="#B22234"/><rect y="18.46" width="24" height="1.95" fill="#B22234"/><rect y="22.15" width="24" height="1.95" fill="#B22234"/><rect width="12.8" height="12.92" fill="#3C3B6E"/><circle cx="1.40" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="1.60" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="3.80" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="6.00" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="8.20" r="0.52" fill="#FFFFFF"/><circle cx="1.40" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="3.30" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="5.20" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="7.10" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="9.00" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="10.90" cy="10.40" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="2.70" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="4.90" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="7.10" r="0.52" fill="#FFFFFF"/><circle cx="2.35" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="4.25" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="6.15" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="8.05" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="9.95" cy="9.30" r="0.52" fill="#FFFFFF"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></button>
+        <button type="button" data-setlang="ko" id="langKo" aria-pressed="false" aria-label="한국어" title="한국어"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-kr"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-kr)"><rect width="24" height="24" fill="#FFFFFF"/><g transform="translate(12,12) scale(0.39)"><g transform="rotate(33.69)"><circle r="12" fill="#CD2E3A"/><path d="M-12,0 A12,12 0 0,0 12,0 A6,6 0 0,0 0,0 A6,6 0 0,1 -12,0 Z" fill="#0047A0"/></g><g transform="rotate(123.69)"><rect x="-6" y="18" width="12" height="2" fill="#000"/><rect x="-6" y="21" width="12" height="2" fill="#000"/><rect x="-6" y="24" width="12" height="2" fill="#000"/></g><g transform="rotate(-56.31)"><rect x="-6" y="18" width="5.5" height="2" fill="#000"/><rect x="0.5" y="18" width="5.5" height="2" fill="#000"/><rect x="-6" y="21" width="5.5" height="2" fill="#000"/><rect x="0.5" y="21" width="5.5" height="2" fill="#000"/><rect x="-6" y="24" width="5.5" height="2" fill="#000"/><rect x="0.5" y="24" width="5.5" height="2" fill="#000"/></g><g transform="rotate(-123.69)"><rect x="-6" y="18" width="5.5" height="2" fill="#000"/><rect x="0.5" y="18" width="5.5" height="2" fill="#000"/><rect x="-6" y="21" width="12" height="2" fill="#000"/><rect x="-6" y="24" width="5.5" height="2" fill="#000"/><rect x="0.5" y="24" width="5.5" height="2" fill="#000"/></g><g transform="rotate(56.31)"><rect x="-6" y="18" width="12" height="2" fill="#000"/><rect x="-6" y="21" width="5.5" height="2" fill="#000"/><rect x="0.5" y="21" width="5.5" height="2" fill="#000"/><rect x="-6" y="24" width="12" height="2" fill="#000"/></g></g><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.14)" stroke-width="0.8"/></g></svg></button>
       </div>
     </div>
   </div>
 </div>
 
-<header class="hd">
+<header class="hd" id="siteHeader">
   <div class="hd-in">
     <div class="brand-wrap">
       <a class="logo" href="./" aria-label="SAMYANG Lens Thailand — home"><img class="logo-base" src="samyang-lens-thailand-logo.png?v=5" alt="SAMYANG Lens Thailand" width="1040" height="320"><img class="logo-hover" src="samyang-lens-thailand-logo-hover.png?v=1" alt="" aria-hidden="true" width="1040" height="320" decoding="async"></a>
     </div>
-    <form class="search" id="searchForm" role="search" onsubmit="return false">
-      <input id="q" type="search" autocomplete="off" placeholder="Search lenses…" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70" data-ph-en="Search lenses…" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
-      <button class="search-clear" id="qClear" type="button" aria-label="Clear search">✕</button>
-      <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
-    </form>
     <nav class="hd-nav" aria-label="Main">
       <div class="nav-in">
         <a class="nav-item" href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a>
         <a class="nav-item" href="#promotions"><span data-lang="th">โปรโมชั่น</span><span data-lang="en">Promotions</span><span data-lang="ko">프로모션</span></a>
-        <a class="nav-item" href="#" data-sup-open="register"><span data-lang="th">ลงทะเบียนสินค้า</span><span data-lang="en">Registration</span><span data-lang="ko">정품 등록</span></a>
+        <a class="nav-item" data-reg-link href="https://www.lksamyang.com/ko/support/register" target="_blank" rel="noopener"><span data-lang="th">ลงทะเบียนสินค้า</span><span data-lang="en">Registration</span><span data-lang="ko">정품 등록</span><span class="xar" aria-hidden="true">↗</span></a>
         <a class="nav-item" href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Channels</span><span data-lang="ko">구매처</span></a>
       </div>
     </nav>
     <div class="hd-actions">
-      <button type="button" class="hd-btn cart-btn" id="cartBtn" data-open-cart aria-label="Shopping cart">
-        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="10" cy="19.4" r="1.4"/><circle cx="17.5" cy="19.4" r="1.4"/></svg>
-        <span class="lbl" data-lang="th">ตะกร้า</span><span class="lbl" data-lang="en">Cart</span><span class="lbl" data-lang="ko">장바구니</span>
-        <i class="cart-count cnt" id="cartCount">0</i>
-      </button>
-      <button type="button" class="burger" id="burger" aria-label="Menu" aria-expanded="false" aria-controls="drawer"><span></span></button>
+      <button type="button" class="hd-ico" id="searchToggle" aria-label="Search" title="Search" aria-controls="searchDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
+      <button type="button" class="hd-ico cart-btn" id="cartBtn" data-open-cart aria-label="Shopping cart" title="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="10" cy="19.4" r="1.4"/><circle cx="17.5" cy="19.4" r="1.4"/></svg><i class="cart-count cnt" id="cartCount">0</i></button>
+      <button type="button" class="hd-ico" id="acctBtn" aria-label="나의 계정" title="나의 계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6"/></svg></button>
     </div>
   </div>
-  <div class="drawer" id="drawer">
-    <a href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a>
-    <a href="#promotions"><span data-lang="th">โปรโมชั่น</span><span data-lang="en">Promotions</span><span data-lang="ko">프로모션</span></a>
-    <a href="#" data-sup-open="register"><span data-lang="th">ลงทะเบียนสินค้า</span><span data-lang="en">Registration</span><span data-lang="ko">정품 등록</span></a>
-    <a href="#buy"><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Channels</span><span data-lang="ko">구매처</span></a>
+  <div class="search-drawer" id="searchDrawer">
+    <div class="search-drawer-in">
+      <form class="search" id="searchForm" role="search" onsubmit="return false">
+        <input id="q" type="search" autocomplete="off" placeholder="Search lenses…" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70" data-ph-en="Search lenses…" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
+        <button class="search-clear" id="qClear" type="button" aria-label="Clear search">✕</button>
+        <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
+      </form>
+    </div>
   </div>
 </header>
 
 <main id="top">
 
-<!-- ================= LIGHT STUDIO HERO ================= -->
+<!-- ================= LK SAMYANG HQ-STYLE FULL-WIDTH KEY VISUAL SLIDER (5 slides · auto 5s · hover pause · arrows · dots · click → lens modal) ================= -->
+<section class="hero-slider" id="heroSlider" aria-roledescription="carousel" aria-label="SAMYANG Lens Thailand — key visuals">
+  <div class="hs-viewport">
+    <div class="hs-track" id="hsTrack">
+      <a class="hs-slide" href="#catalog" data-id="af-35-150-f2-28-fe" data-hs="0" role="button" tabindex="0" aria-label="AF 35-150mm F2-2.8 FE — The Fast All-Rounder Zoom"><picture><source media="(max-width:760px)" srcset="img/hero/lk_h15_35-150-f2-28-fe_mobile.webp"><img src="img/hero/lk_h15_35-150-f2-28-fe_desktop.webp" alt="AF 35-150mm F2-2.8 FE — The Fast All-Rounder Zoom" width="2000" height="850" loading="eager" decoding="async"></picture></a>
+      <a class="hs-slide" href="#catalog" data-id="af-24-60-f2-8-fe" data-hs="1" role="button" tabindex="0" aria-label="AF 24-60mm F2.8 FE — Palm-Sized Design, Full-Sized Creativity"><picture><source media="(max-width:760px)" srcset="img/hero/lk_h05_24-60-f28-fe_mobile.webp"><img src="img/hero/lk_h05_24-60-f28-fe_desktop.webp" alt="AF 24-60mm F2.8 FE — Palm-Sized Design, Full-Sized Creativity" width="2400" height="1020" loading="lazy" decoding="async"></picture></a>
+      <a class="hs-slide" href="#catalog" data-id="af-14-24-f2-8-fe" data-hs="2" role="button" tabindex="0" aria-label="AF 14-24mm F2.8 FE — SUPER-WIDE, SUPER-LIGHT"><picture><source media="(max-width:760px)" srcset="img/hero/lk_h08_14-24-f28-fe_mobile.webp"><img src="img/hero/lk_h08_14-24-f28-fe_desktop.webp" alt="AF 14-24mm F2.8 FE — SUPER-WIDE, SUPER-LIGHT" width="2400" height="1020" loading="lazy" decoding="async"></picture></a>
+      <a class="hs-slide" href="#catalog" data-id="af-35-f1-4-p-fe" data-hs="3" role="button" tabindex="0" aria-label="AF 35mm F1.4 P FE — Beyond Lightweight"><picture><source media="(max-width:760px)" srcset="img/hero/lk_h09_35-f14-p-fe_mobile.webp"><img src="img/hero/lk_h09_35-f14-p-fe_desktop.webp" alt="AF 35mm F1.4 P FE — Beyond Lightweight" width="2400" height="1020" loading="lazy" decoding="async"></picture></a>
+      <a class="hs-slide" href="#catalog" data-id="remaster-slim-kit" data-hs="4" role="button" tabindex="0" aria-label="Remaster Slim — Modularity Meets Inspiration"><picture><source media="(max-width:760px)" srcset="img/hero/lk_h11_remaster-slim_mobile.webp"><img src="img/hero/lk_h11_remaster-slim_desktop.webp" alt="Remaster Slim — Modularity Meets Inspiration" width="2400" height="1020" loading="lazy" decoding="async"></picture></a>
+    </div>
+    <button type="button" class="hs-arrow hs-prev" id="hsPrev" aria-label="Previous slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+    <button type="button" class="hs-arrow hs-next" id="hsNext" aria-label="Next slide"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+    <div class="hs-dots" id="hsDots" role="tablist" aria-label="Slides"></div>
+  </div>
+</section>
+
+<!-- ================= HERO INTRO BAND (headline · trust · CTA) ================= -->
 <section class="hero">
   <div class="wrap hero-in">
     <div class="hero-copy">
-      <div class="hero-kicker hero-badges"><span class="hero-badge"><span class="hdot"></span>GENUINE SAMYANG · THAILAND</span><span class="hero-soon"><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027</span><span data-lang="en">COMING SOON · JANUARY 2027</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정</span></span></div>
+      <div class="hero-kicker hero-badges"><span class="hero-badge"><span class="hdot"></span>GENUINE SAMYANG · THAILAND</span><span class="hero-soon"><span data-lang="th">เร็ว ๆ นี้ · มกราคม 2027</span><span data-lang="en">COMING SOON · JANUARY 2027</span><span data-lang="ko">2027년 1월 중 정식 오픈 예정</span></span><span class="hero-event"><span data-lang="th">โปรโมชันเปิดตัวระยะจำกัด</span><span data-lang="en">Limited-Time Launch Event</span><span data-lang="ko">한시적 런칭 이벤트</span></span></div>
       <h1>
         <span data-lang="th">เลนส์ Samyang ของแท้<br><span class="accent">ในประเทศไทย</span><br>คัดสรรเฉพาะเพื่อตลาดไทย</span>
         <span data-lang="en">Dedicated to<br><span class="accent">Genuine Samyang Lenses</span><br>in Thailand</span>
@@ -874,84 +992,18 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
         <span data-lang="en">Regent International delivers selected Korean products to Thailand. In optics, we offer only genuine Samyang lenses—supporting your journey from PromptPay direct payment and HQ product registration to A/S repair services through Korea HQ. All items are shipped directly from Korea via DHL.</span>
         <span data-lang="ko">리젠트 인터내셔널은 태국 시장에 엄선된 한국 제품만을 선보입니다. 광학 분야에서는 삼양(Samyang) 정품 렌즈만을 취급하며, PromptPay 결제부터 본사 정품 등록, 한국 본사를 통한 A/S 수리 지원까지 투명하게 연결합니다. 모든 제품은 한국에서 고객님께 DHL 직배송으로 안전하게 전달됩니다.</span>
       </p>
+    </div>
+    <div class="hero-side">
       <ul class="hero-trust">
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">รับประกัน 3 ปี</span><span data-lang="en">3-Year Warranty</span><span data-lang="ko">3년 보증</span></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">ลงทะเบียนสินค้าของแท้</span><span data-lang="en">Genuine product registration</span><span data-lang="ko">정품 등록</span></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">จัดส่งตรงจากเกาหลีด้วย DHL</span><span data-lang="en">Direct shipping from Korea via DHL</span><span data-lang="ko">한국 DHL 직배송</span></li>
+        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">จัดส่งตรงจากเกาหลีด้วย DHL · โปรโมชันเปิดตัวระยะจำกัด</span><span data-lang="en">Direct shipping from Korea via DHL · Limited-Time Launch Event</span><span data-lang="ko">한국 DHL 직배송 · 한시적 런칭 이벤트</span></li>
         <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">A/S ผ่านสำนักงานใหญ่เกาหลี</span><span data-lang="en">A/S via Korea HQ</span><span data-lang="ko">한국 본사 A/S</span></li>
       </ul>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#catalog"><span data-lang="th">ดูสินค้าขายดี</span><span data-lang="en">Shop bestsellers</span><span data-lang="ko">베스트셀러 보기</span></a>
         <button type="button" class="hero-link" id="heroEvents"><span data-lang="th">กิจกรรมเปิดตัว 2027 →</span><span data-lang="en">2027 Launch Events →</span><span data-lang="ko">2027 런칭 이벤트 →</span></button>
       </div>
-    </div>
-    <div class="hero-art" aria-hidden="true">
-      <svg viewBox="0 0 560 560" role="img">
-        <defs>
-          <radialGradient id="gDisc" cx="34%" cy="26%" r="80%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="46%" stop-color="#F3F4F7"/>
-            <stop offset="100%" stop-color="#E1E4EA"/>
-          </radialGradient>
-          <radialGradient id="gGlass" cx="38%" cy="30%" r="75%">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="42%" stop-color="#E8ECF3"/>
-            <stop offset="100%" stop-color="#C4CDDA"/>
-          </radialGradient>
-          <linearGradient id="gRing" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FFFFFF"/>
-            <stop offset="48%" stop-color="#D3D8DF"/>
-            <stop offset="100%" stop-color="#EEF0F3"/>
-          </linearGradient>
-          <radialGradient id="gHalo" cx="50%" cy="50%" r="50%">
-            <stop offset="0%" stop-color="rgba(31,43,123,.13)"/>
-            <stop offset="100%" stop-color="rgba(31,43,123,0)"/>
-          </radialGradient>
-          <linearGradient id="gBlade" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#FAFBFC"/>
-            <stop offset="100%" stop-color="#E3E6EC"/>
-          </linearGradient>
-          <linearGradient id="gBlade2" x1="0" y1="0" x2="1" y2="1">
-            <stop offset="0%" stop-color="#F0F2F5"/>
-            <stop offset="100%" stop-color="#DCE0E7"/>
-          </linearGradient>
-          <filter id="fBlur" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="18"/>
-          </filter>
-        </defs>
-        <circle cx="280" cy="280" r="252" fill="url(#gHalo)"/>
-        <circle cx="280" cy="280" r="268" fill="none" stroke="#D5D9E0" stroke-width="1"/>
-        <circle cx="280" cy="280" r="258" fill="none" stroke="#C3C8D1" stroke-width="1.2" stroke-dasharray="2 9"/>
-        <circle cx="280" cy="280" r="234" fill="none" stroke="url(#gRing)" stroke-width="16"/>
-        <circle cx="280" cy="280" r="226" fill="none" stroke="#D9DCE2" stroke-width="1"/>
-        <circle cx="280" cy="280" r="242" fill="none" stroke="#DDE0E6" stroke-width="1"/>
-        <circle cx="280" cy="280" r="212" fill="url(#gDisc)" stroke="#D9DCE2" stroke-width="1"/>
-        <g class="spin-slow">
-          <defs>
-            <path id="txtCircle" d="M 280,280 m -214,0 a 214,214 0 1,1 428,0 a 214,214 0 1,1 -428,0"/>
-          </defs>
-          <text fill="#98A0AB" font-family="Inter, sans-serif" font-size="11.5" letter-spacing="4.2" font-weight="600">
-            <textPath href="#txtCircle" startOffset="0">SAMYANG THAILAND · GENUINE SAMYANG · SINCE 1972 · AUTHENTIC OPTICS · </textPath>
-          </text>
-        </g>
-        <g fill="url(#gBlade)" stroke="#D0D4DC" stroke-width="1.1">
-          <path d="M 280.0 162.0 L 363.4 196.6 L 472.1 190.4 A 212 212 0 0 0 352.5 80.8 Z"/>
-          <path d="M 363.4 196.6 L 398.0 280.0 L 479.2 352.5 A 212 212 0 0 0 472.1 190.4 Z" fill="url(#gBlade2)"/>
-          <path d="M 398.0 280.0 L 363.4 363.4 L 369.6 472.1 A 212 212 0 0 0 479.2 352.5 Z"/>
-          <path d="M 363.4 363.4 L 280.0 398.0 L 207.5 479.2 A 212 212 0 0 0 369.6 472.1 Z" fill="url(#gBlade2)"/>
-          <path d="M 280.0 398.0 L 196.6 363.4 L 87.9 369.6 A 212 212 0 0 0 207.5 479.2 Z"/>
-          <path d="M 196.6 363.4 L 162.0 280.0 L 80.8 207.5 A 212 212 0 0 0 87.9 369.6 Z" fill="url(#gBlade2)"/>
-          <path d="M 162.0 280.0 L 196.6 196.6 L 190.4 87.9 A 212 212 0 0 0 80.8 207.5 Z"/>
-          <path d="M 196.6 196.6 L 280.0 162.0 L 352.5 80.8 A 212 212 0 0 0 190.4 87.9 Z" fill="url(#gBlade2)"/>
-        </g>
-        <polygon points="319.8,183.9 376.1,240.2 376.1,319.8 319.8,376.1 240.2,376.1 183.9,319.8 183.9,240.2 240.2,183.9" fill="#FFFFFF" stroke="#D0D4DC" stroke-width="1.2"/>
-        <circle cx="280" cy="280" r="96" fill="url(#gGlass)" stroke="#D0D4DC" stroke-width="1.1"/>
-        <circle cx="280" cy="280" r="72" fill="none" stroke="rgba(100,116,139,.24)" stroke-width="1"/>
-        <circle cx="280" cy="280" r="46" fill="none" stroke="rgba(100,116,139,.18)" stroke-width="1"/>
-        <ellipse cx="246" cy="240" rx="34" ry="20" transform="rotate(-32 246 240)" fill="rgba(255,255,255,.9)" filter="url(#fBlur)"/>
-        <path d="M 214 308 A 84 84 84 0 0 0 306 360" fill="none" stroke="#C59B27" stroke-width="2.8" stroke-linecap="round" opacity="1"/>
-        <circle cx="336" cy="240" r="5.5" fill="#FFFFFF" stroke="#D0D4DC" stroke-width="1"/>
-      </svg>
     </div>
   </div>
 </section>
@@ -979,11 +1031,24 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   </div>
 </section>
 
-<!-- ================= 02 SPECIAL ORDER (full-width white form card) ================= -->
-<section class="sec alt" id="special">
+<!-- ================= 02 SHOT ON SAMYANG (official sample highlight — 6 photos, click → lens modal) ================= -->
+<section class="sec alt" id="shots">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">02 · SPECIAL ORDER</div>
+      <div class="eyebrow">02 · SHOT ON SAMYANG</div>
+      <h2><span data-lang="th">ภาพถ่ายจริงจากเลนส์ Samyang</span><span data-lang="en">Real photos, shot on Samyang lenses</span><span data-lang="ko">삼양 렌즈로 담은 실제 사진</span></h2>
+      <p><span data-lang="th">ภาพถ่ายอย่างเป็นทางการและผลงานผู้ชนะการประกวดจาก LK Samyang — คลิกที่ภาพเพื่อดูเลนส์ที่ใช้ถ่าย</span><span data-lang="en">Official sample photos and contest winners from LK Samyang — click a photo to open the lens that shot it.</span><span data-lang="ko">LK삼양 공식 갤러리와 콘테스트 수상작 중 엄선한 6장 — 사진을 누르면 촬영에 쓰인 렌즈 상세로 이동합니다</span></p>
+    </div>
+    <div class="shot-wall" id="shotWall"></div>
+    <p class="shot-note"><span data-lang="th">※ ภาพถ่ายทั้งหมดเป็นภาพอย่างเป็นทางการจาก cdn.lksamyang.com — ลิขสิทธิ์เป็นของผู้ถ่ายภาพแต่ละท่าน</span><span data-lang="en">※ All photos are official images from cdn.lksamyang.com — copyright belongs to each photographer.</span><span data-lang="ko">※ 모든 사진은 cdn.lksamyang.com의 공식 이미지이며 저작권은 각 촬영 작가에게 있습니다 · 샘플 사진은 각 렌즈 상세에서 4장씩 더 볼 수 있습니다</span></p>
+  </div>
+</section>
+
+<!-- ================= 03 SPECIAL ORDER (full-width white form card) ================= -->
+<section class="sec" id="special">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">03 · SPECIAL ORDER</div>
       <h2><span data-lang="th">สั่งซื้อรุ่นอื่น / สอบถามสเปก</span><span data-lang="en">Request another model / specs</span><span data-lang="ko">다른 모델 주문 / 스펙 문의</span></h2>
       <p><span data-lang="th">เลนส์ Samyang หรือเมาท์ที่ไม่อยู่ในรายการ ส่งคำขอได้เลย — เราจะแจ้งสเปกและใบเสนอราคาให้ก่อน</span><span data-lang="en">Any Samyang lens or mount not in the list — just send a request. We will share the specs and a quotation first.</span><span data-lang="ko">목록에 없는 삼양 렌즈나 마운트도 편하게 요청하세요 — 먼저 스펙과 견적을 안내해 드립니다</span></p>
     </div>
@@ -1032,10 +1097,10 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 </section>
 
 <!-- ================= 03 PROMOTIONS & EVENTS (2 pill tabs) ================= -->
-<section class="sec" id="promotions">
+<section class="sec alt" id="promotions">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">03 · PROMOTIONS &amp; EVENTS</div>
+      <div class="eyebrow">04 · PROMOTIONS &amp; EVENTS</div>
       <h2><span data-lang="th">โปรโมชั่น &amp; กิจกรรมรีวิว</span><span data-lang="en">Promotions &amp; Review Events</span><span data-lang="ko">프로모션 &amp; 리뷰 이벤트</span></h2>
       <p><span data-lang="th">แคมเปญและกิจกรรมรีวิวของ Samyang Thailand — เงื่อนไขและของรางวัลจะประกาศอย่างเป็นทางการเมื่อได้รับการยืนยัน</span><span data-lang="en">Campaigns and review events from Samyang Thailand — terms and rewards will be officially announced once confirmed.</span><span data-lang="ko">Samyang Thailand의 캠페인과 리뷰 이벤트 — 조건과 리워드는 확정 후 공식 공지합니다</span></p>
     </div>
@@ -1179,11 +1244,11 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 </section>
 
 <!-- ================= 04 WHERE TO BUY + 05 PAYMENT METHODS (side-by-side band) ================= -->
-<section class="sec alt" id="buy">
+<section class="sec" id="buy">
   <div class="wrap">
     <div class="duo">
       <div class="duo-panel">
-        <div class="eyebrow">04 · WHERE TO BUY</div>
+        <div class="eyebrow">05 · WHERE TO BUY</div>
         <h2><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to buy</span><span data-lang="ko">구매처</span></h2>
         <p><span data-lang="th">ช่องทางจำหน่ายเลนส์ Samyang ของแท้ — วิธีการชำระเงินดูได้ที่ด้านขวา</span><span data-lang="en">Where to buy genuine Samyang lenses — payment methods are on the right.</span><span data-lang="ko">정품 삼양 렌즈를 만날 수 있는 채널 (결제 방법은 오른쪽 참고)</span></p>
         <div class="buy-list">
@@ -1226,7 +1291,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       </div>
 
       <div class="duo-panel" id="payment">
-        <div class="eyebrow">05 · PAYMENT METHODS</div>
+        <div class="eyebrow">06 · PAYMENT METHODS</div>
         <h2><span data-lang="th">วิธีการชำระเงิน</span><span data-lang="en">Payment methods</span><span data-lang="ko">결제 방법</span></h2>
         <p><span data-lang="th">แยกจากช่องทางซื้อ — เลือกวิธีชำระเงินที่คุณสะดวก</span><span data-lang="en">Separate from where you buy — choose how you prefer to pay.</span><span data-lang="ko">구매처와 별개로, 편한 결제 방법을 선택하세요</span></p>
         <div class="pay-grid">
@@ -1269,7 +1334,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
           <p class="ft-hours"><span data-lang="th">จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)</span><span data-lang="en">Mon–Fri 09:00 – 18:00 (Bangkok time)</span><span data-lang="ko">평일 09:00 – 18:00 (방콕 시간)</span></p>
           <a class="ft-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
           <ul class="ft-links">
-            <li><a href="#" data-sup-open="register"><span data-lang="th">ลงทะเบียนสินค้า (สำนักงานใหญ่)</span><span data-lang="en">Genuine Registration (HQ)</span><span data-lang="ko">정품 등록 (본사)</span></a></li>
+            <li><a href="https://www.lksamyang.com/ko/support/register" data-reg-link target="_blank" rel="noopener"><span data-lang="th">ลงทะเบียนสินค้า (สำนักงานใหญ่)</span><span data-lang="en">Genuine Registration (HQ)</span><span data-lang="ko">정품 등록 (본사)</span> ↗</a></li>
             <li><a href="#" data-sup-open="as"><span data-lang="th">แจ้งซ่อม A/S</span><span data-lang="en">A/S Repair Support</span><span data-lang="ko">A/S 수리 지원</span></a></li>
             <li><a id="footFwLink" href="https://www.lksamyang.com/en/support/download" target="_blank" rel="noopener"><span data-lang="th">ดาวน์โหลดเฟิร์มแวร์</span><span data-lang="en">Firmware Download</span><span data-lang="ko">펌웨어 다운로드</span> ↗</a></li>
             <li><a href="https://www.lksamyang.com/" target="_blank" rel="noopener">LK Samyang HQ · lksamyang.com</a></li>
@@ -1331,7 +1396,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
         <br>
         <span>SAMYANG is a trademark of LK SAMYANG Co., Ltd. This website is operated by REGENT INTERNATIONAL COMPANY LIMITED.</span>
       </div>
-      <span class="preview-chip">PREVIEW v0.9 · 2026-12-26 · NOT PUBLISHED — internal review only</span>
+      <span class="preview-chip">PREVIEW v1.0 FLAGSHIP · 2026-12-26 · NOT PUBLISHED — internal review only</span>
     </div>
   </div>
 </footer>
@@ -1446,7 +1511,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       warrantyBtnReg: 'หน้าลงทะเบียนสินค้า LK Samyang →',
       warrantyNote: '※ การลงทะเบียนสินค้าและการรับประกันดำเนินการผ่าน SAMYANG Global (global.samyanglens.com) — เงื่อนไขเป็นไปตามนโยบายของ LK Samyang',
       badgeWarranty: 'รับประกัน 3 ปี',
-      badgeDhl: 'ส่งตรงจากเกาหลี DHL',
+      badgeDhl: 'ส่งตรงจากเกาหลี DHL · โปรโมชันเปิดตัวระยะจำกัด',
       badgeReg: 'ลงทะเบียนของแท้ SAMYANG Global',
       priceRefLabel: 'ราคาตลาดอ้างอิง (ราคาขายจะยืนยันภายหลัง)',
       priceSoon: 'ราคา · รอประกาศ',
@@ -1456,7 +1521,19 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       specTbaNote: 'TBA = LK Samyang จะประกาศอย่างเป็นทางการเมื่อวางจำหน่าย',
       tbaWord: 'รอประกาศ',
       globalView: 'ดูสินค้านี้บน SAMYANG Global →',
-      galleryLabel: 'รูปสินค้า'
+      galleryLabel: 'รูปสินค้า',
+      launchEvent: 'โปรโมชันเปิดตัวระยะจำกัด',
+      samplesTitle: 'ภาพถ่ายจากเลนส์จริง',
+      samplesSub: 'SHOT ON SAMYANG · OFFICIAL SAMPLES',
+      samplesNote: 'ภาพถ่ายตัวอย่างอย่างเป็นทางการจาก LK Samyang — คลิกที่ภาพเพื่อขยาย',
+      awardWord: 'ผู้ชนะการประกวด',
+      samplePhoto: 'ภาพตัวอย่าง',
+      viewBig: 'ดูภาพขยาย',
+      sampleSoon28: 'ภาพตัวอย่างอย่างเป็นทางการจะเผยแพร่หลังวันวางจำหน่าย (4 ก.พ. 2027) — ด้านล่างคือคีย์วิชวลประกาศเปิดตัวอย่างเป็นทางการจาก LK Samyang',
+      sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC ยังไม่มีภาพถ่ายตัวอย่างที่ลงทะเบียนอย่างเป็นทางการ — จะเพิ่มเมื่อมีการลงทะเบียน',
+      searchAria: 'ค้นหา',
+      cartAria: 'ตะกร้าสินค้า',
+      acctAria: 'บัญชีของฉัน'
     },
     en: {
       tba: 'Selling price · TBD',
@@ -1519,7 +1596,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       warrantyBtnReg: 'LK Samyang product registration →',
       warrantyNote: '※ Product registration and warranty are handled through SAMYANG Global (global.samyanglens.com) — terms follow LK Samyang policy.',
       badgeWarranty: '3-Year Warranty',
-      badgeDhl: 'Korea DHL Direct',
+      badgeDhl: 'Korea DHL Direct · Limited-Time Launch Event',
       badgeReg: 'Global Authentic Registration',
       priceRefLabel: 'Reference market price (selling price to be confirmed)',
       priceSoon: 'Price · TBA',
@@ -1529,7 +1606,19 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       specTbaNote: 'TBA = to be announced by LK Samyang at launch',
       tbaWord: 'TBA',
       globalView: 'View this lens on SAMYANG Global →',
-      galleryLabel: 'Product photos'
+      galleryLabel: 'Product photos',
+      launchEvent: 'Limited-Time Launch Event',
+      samplesTitle: 'Real photo samples',
+      samplesSub: 'SHOT ON SAMYANG · OFFICIAL SAMPLES',
+      samplesNote: 'Official LK Samyang sample photos — click a photo to view it larger.',
+      awardWord: 'Contest Winner',
+      samplePhoto: 'Sample photo',
+      viewBig: 'View larger',
+      sampleSoon28: 'Official sample photos will be added after the release (4 Feb 2027) — below is the official LK Samyang launch teaser.',
+      sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC has no registered official sample photos yet — samples will be added when registered.',
+      searchAria: 'Search',
+      cartAria: 'Shopping cart',
+      acctAria: 'My Account'
     },
     ko: {
       tba: '가격 미정 (TBD)',
@@ -1592,7 +1681,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       warrantyBtnReg: 'LK삼양 정품 등록 페이지 →',
       warrantyNote: '※ 정품 등록과 보증은 SAMYANG Global(global.samyanglens.com)에서 진행하며, 조건은 LK삼양 정책을 따릅니다.',
       badgeWarranty: '3년 보증',
-      badgeDhl: '한국 DHL 직배송',
+      badgeDhl: '한국 DHL 직배송 · 한시적 런칭 이벤트',
       badgeReg: '글로벌 정품 등록',
       priceRefLabel: '시장 참고가 (판매가 확정 전)',
       priceSoon: '가격 · 추후 공지',
@@ -1602,7 +1691,19 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       specTbaNote: 'TBA = LK삼양이 출시 시 공식 공지',
       tbaWord: '추후 공개',
       globalView: 'SAMYANG Global에서 이 렌즈 보기 →',
-      galleryLabel: '제품 사진'
+      galleryLabel: '제품 사진',
+      launchEvent: '한시적 런칭 이벤트',
+      samplesTitle: '실제 촬영 샘플',
+      samplesSub: 'SHOT ON SAMYANG · OFFICIAL SAMPLES',
+      samplesNote: 'LK삼양 공식 촬영 샘플 — 사진을 누르면 크게 볼 수 있습니다',
+      awardWord: '수상작',
+      samplePhoto: '촬영 샘플',
+      viewBig: '크게 보기',
+      sampleSoon28: '공식 샘플 사진은 출시(2027-02-04) 후 등록 예정입니다 — 아래는 LK삼양 공식 출시 예고 키비주얼입니다',
+      sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC는 공식 등록된 샘플 사진이 없습니다 — 샘플 등록 예정',
+      searchAria: '검색',
+      cartAria: '장바구니',
+      acctAria: '나의 계정'
     }
   };
 
@@ -1901,6 +2002,10 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 
   var lang = 'th';
 
+  /* ---------- official sample photos (work/samyang-samples-1226) — 10 lenses × 4 · 28-135 teaser · VDSLR none ---------- */
+  var SAMPLES = {"af-35-150-f2-28-fe":[{"f":"img/samples/af-35-150-f2-28-fe_01.webp","w":1067,"h":1600,"a":"Grzegorz Kurzejamski","ex":"35mm · 1/200s · ISO 100 · Panasonic Lumix S5II","ev":"2026-11","cap":"Fashion editorial captured in mixed daylight and tungsten light. The expressive perspective and clean color rendering of the Samyang lens turned a tight, atmospheric interior into a bold, cinematic frame.","gid":"1767"},{"f":"img/samples/af-35-150-f2-28-fe_02.webp","w":1067,"h":1600,"a":"till.groos.fotografie","ex":"69mm · f/2.8 · 1/320s · ISO 800 · Sony ILCE-7M4","ev":"2025-08","cap":"A glasswing butterfly on a flower with round bokeh highlights","gid":"1637"},{"f":"img/samples/af-35-150-f2-28-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"35mm · f/2 · 1/1000s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1364"},{"f":"img/samples/af-35-150-f2-28-fe_04.webp","w":1600,"h":1107,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"150mm · f/2.8 · 1/256s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1368"}],"af-85-f1-4-fe-ii":[{"f":"img/samples/af-85-f1-4-fe-ii_01.webp","w":1600,"h":900,"a":"Finkovyak Vitaliy","ex":"85mm · f/1.4 · 1/500s · ISO 320","ev":"2026-08","cap":"A happy blonde boy smiling brightly with playful feathers decorating his face and curly hair.","gid":"1651"},{"f":"img/samples/af-85-f1-4-fe-ii_02.webp","w":1280,"h":1600,"a":"Nazaryk Iryna","ex":"85mm · f/1.4 · 1/1000s · ISO 200 · Sony ILCE-7RM3","ev":"2025-01","cap":"A mesmerizing black-and-white portrait of a young woman with delicate freckles, glowing eyes, and soft blonde hair styled in messy buns. She gazes upwards with wonder, surrounded by an ethereal, dream","gid":"1629"},{"f":"img/samples/af-85-f1-4-fe-ii_03.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"85mm · f/1.4 · 1/1600s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1293"},{"f":"img/samples/af-85-f1-4-fe-ii_04.webp","w":1600,"h":1068,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"85mm · f/1.4 · 1/1250s · ISO 100 · Sony ILCE-7RM3A","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1290"}],"af-135-f1-8-fe":[{"f":"img/samples/af-135-f1-8-fe_01.webp","w":1600,"h":1067,"a":"9sont","ex":"135mm · f/2 · 1/160s · ISO 1600 · Sony ILCE-7CM2","ev":"2024-11","cap":"도시의 노을 아래 여유를 즐기고 있다. 따뜻한 황금빛 조명 앞에 평화로운 휴식","gid":"1628"},{"f":"img/samples/af-135-f1-8-fe_02.webp","w":1066,"h":1600,"a":"@hr_images · Hanna Saba","ex":"135mm · f/1.8 · 1/500s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1322"},{"f":"img/samples/af-135-f1-8-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"135mm · f/1.8 · 1/80s · ISO 400 · SONY ILCE-7RM3","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1356"},{"f":"img/samples/af-135-f1-8-fe_04.webp","w":1600,"h":1067,"a":"Marek Suchy","ex":"135mm · f/2 · 1/800s · ISO 100 · Sony ILCE-7CM2","ev":"2026-06","cap":"Hriňovské lazy - Slovakia","gid":"1648"}],"af-24-60-f2-8-fe":[{"f":"img/samples/af-24-60-f2-8-fe_01.webp","w":1600,"h":1067,"a":"@run_and_shot_yeti · YETI","ex":"57mm · f/3.5 · 1/200s · ISO 500 · SONY ILCE-7RM6","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1719"},{"f":"img/samples/af-24-60-f2-8-fe_02.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-60mm F2.8","gid":"1548"},{"f":"img/samples/af-24-60-f2-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/250s · ISO 200 · Sony ILCE-7RM5","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1544"},{"f":"img/samples/af-24-60-f2-8-fe_04.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/6.3 · 1/800s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1541"}],"af-14-24-f2-8-fe":[{"f":"img/samples/af-14-24-f2-8-fe_01.webp","w":1600,"h":620,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1483"},{"f":"img/samples/af-14-24-f2-8-fe_02.webp","w":1600,"h":787,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1482"},{"f":"img/samples/af-14-24-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"14mm · f/2.8 · 1/50s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1469"},{"f":"img/samples/af-14-24-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@foreststar_l · Dongkyu Lim","ex":"15mm · f/8 · 1/1600s · ISO 100 · Sony ILCE-7CM2","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1474"}],"af-24-70-f2-8-fe":[{"f":"img/samples/af-24-70-f2-8-fe_01.webp","w":1236,"h":1600,"a":"Michał Dorczyński (_dorczynsky)","ex":"","ev":"2025-06","cap":"There is geometry in the humming of the strings, there is music in the spacing of the spheres.","gid":"1635"},{"f":"img/samples/af-24-70-f2-8-fe_02.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"62mm · f/11 · 75s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1318"},{"f":"img/samples/af-24-70-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@ryadoug · Ryad Guelmaoui","ex":"70mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1167"},{"f":"img/samples/af-24-70-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"70mm · f/2.8 · 1/1600s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1172"}],"remaster-slim-kit":[{"f":"img/samples/remaster-slim-kit_01.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/4 · 1/200s · ISO 5000 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1449"},{"f":"img/samples/remaster-slim-kit_02.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/14 · 1/160s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"RS 32mm F2.8","gid":"1447"},{"f":"img/samples/remaster-slim-kit_03.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/2.8 · 15s · ISO 640 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1446"},{"f":"img/samples/remaster-slim-kit_04.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/3.2 · 1/250s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1444"}],"af-28-135-f2-8-vcm-fe":[],"af-35-f1-4-p-fe":[{"f":"img/samples/af-35-f1-4-p-fe_01.webp","w":1067,"h":1600,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/160s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1434"},{"f":"img/samples/af-35-f1-4-p-fe_02.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"35mm · f/1.4 · 1/250s · ISO 800 · Sony A9","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1437"},{"f":"img/samples/af-35-f1-4-p-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/100s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1431"},{"f":"img/samples/af-35-f1-4-p-fe_04.webp","w":1067,"h":1600,"a":null,"ex":"35mm · f/2 · 1/1250s · ISO 500 · Sony A7M3","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1430"}],"vdslr-135-t2-2-ed-umc":[],"af-35-f1-8-fe":[{"f":"img/samples/af-35-f1-8-fe_01.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/9 · 1/160s · ISO 160 · ILCE-7RM3A","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1393"},{"f":"img/samples/af-35-f1-8-fe_02.webp","w":1600,"h":1599,"a":null,"ex":"35mm · f/1.8 · 1/640s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1006"},{"f":"img/samples/af-35-f1-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/1.8 · 1/2000s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1001"},{"f":"img/samples/af-35-f1-8-fe_04.webp","w":1600,"h":1067,"a":"@fabolus_vienna · Fabian Pfeifhofer","ex":"35mm · f/7.1 · 1.3s · ISO 320 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"781"}],"mf-85-f1-4-z-rf":[{"f":"img/samples/mf-85-f1-4-z-rf_01.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"466"},{"f":"img/samples/mf-85-f1-4-z-rf_02.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"465"},{"f":"img/samples/mf-85-f1-4-z-rf_03.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"464"},{"f":"img/samples/mf-85-f1-4-z-rf_04.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"463"}]};
+  var SHOTS = [{"id": "af-35-150-f2-28-fe", "i": 0}, {"id": "af-85-f1-4-fe-ii", "i": 0}, {"id": "af-135-f1-8-fe", "i": 0}, {"id": "af-24-60-f2-8-fe", "i": 2}, {"id": "af-14-24-f2-8-fe", "i": 2}, {"id": "af-24-70-f2-8-fe", "i": 1}];
+
   /* =====================================================================
      KR (Korean review tab) — ONE-LINE VISIBILITY SWITCH
      true  = KR button visible to everyone (internal preview + LK Samyang HQ review, 2026-12-25)
@@ -1926,6 +2031,31 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   function findProduct(id){
     for(var i = 0; i < PRODUCTS.length; i++){ if(PRODUCTS[i].id === id) return PRODUCTS[i]; }
     return null;
+  }
+
+  /* [2026-12-26] genuine-registration links follow the UI language: KO → LK Samyang Korean page · EN/TH → LK Samyang English page */
+  function regUrlFor(l){ return 'https://www.lksamyang.com/' + (l === 'ko' ? 'ko' : 'en') + '/support/register'; }
+  function updateRegLinks(l){
+    var u = regUrlFor(l);
+    $$('[data-reg-link]').forEach(function(a){ a.setAttribute('href', u); });
+  }
+  /* SHOT ON SAMYANG highlight wall (6 official sample photos → lens modal) */
+  function renderShots(){
+    var wall = $('#shotWall');
+    if(!wall) return;
+    var t = T[lang];
+    wall.innerHTML = SHOTS.map(function(x){
+      var p = findProduct(x.id); if(!p) return '';
+      var s = (SAMPLES[x.id] || [])[x.i]; if(!s) return '';
+      return '<article class="shot-card" data-id="' + esc(x.id) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ' — ' + t.viewDetails) + '">' +
+        '<div class="shot-img"><img src="' + esc(s.f) + '" width="' + s.w + '" height="' + s.h + '" alt="' + esc(p.name + ' — ' + t.samplePhoto) + '" loading="lazy" decoding="async"></div>' +
+        '<div class="shot-body">' +
+          '<div class="shot-top"><span class="shot-lens">' + esc(p.name) + '</span>' + (s.ev ? '<em class="shot-award">' + esc(s.ev + ' ' + t.awardWord) + '</em>' : '') + '</div>' +
+          '<div class="shot-tag">' + esc(p.d[lang] || '') + '</div>' +
+          (s.ex ? '<div class="shot-meta">' + esc(s.ex) + '</div>' : '') +
+          (s.a ? '<div class="shot-by">© ' + esc(s.a) + '</div>' : '') +
+        '</div></article>';
+    }).join('');
   }
   function hqUrl(p, mount){
     var l = (lang === 'ko') ? 'ko' : 'en';
@@ -2116,22 +2246,49 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
     try {
       hasTba = JSON.stringify(p.sp ? (p.sp[lang] || []) : (p.spRows ? (p.spRows[lang] || []) : [])).indexOf(t.tbaWord) >= 0;
     } catch(e){}
-    var regUrl = 'https://www.lksamyang.com/' + (lang === 'ko' ? 'ko' : 'en') + '/support/register';
+    var regUrl = regUrlFor(lang);
+
+    /* ----- real photo samples (official LK Samyang gallery · EXIF · authors · awards) ----- */
+    var smps = SAMPLES[p.id] || [];
+    var sampleHtml;
+    if(smps.length){
+      sampleHtml = '<div class="pm-sgrid">' + smps.map(function(s, i){
+        return '<figure class="pm-sample">' +
+          '<button type="button" class="pm-sample-btn" data-smp="' + i + '" aria-label="' + esc(p.name + ' — ' + t.samplePhoto + ' ' + (i + 1) + ' — ' + t.viewBig) + '">' +
+            '<img src="' + esc(s.f) + '" width="' + s.w + '" height="' + s.h + '" alt="' + esc(p.name + ' — ' + t.samplePhoto + ' ' + (i + 1)) + '" loading="lazy" decoding="async">' +
+          '</button>' +
+          '<figcaption>' +
+            (s.ex ? '<span class="pm-smp-exif">' + esc(s.ex) + '</span>' : '') +
+            '<span class="pm-smp-by">' + (s.a ? '<span>© ' + esc(s.a) + '</span>' : '') + (s.ev ? '<em class="pm-smp-award">' + esc(s.ev + ' ' + t.awardWord) + '</em>' : '') + '</span>' +
+          '</figcaption>' +
+        '</figure>';
+      }).join('') + '</div>' +
+      '<p class="pm-smp-note">' + esc(t.samplesNote) + '</p>';
+    } else if(p.id === 'af-28-135-f2-8-vcm-fe'){
+      sampleHtml = '<div class="pm-smp-single"><a class="pm-smp-teaser" href="' + esc(hqUrl(p, sel)) + '" target="_blank" rel="noopener" aria-label="' + esc(p.name + ' — ' + t.viewBig) + '"><img src="img/samples/af-28-135-f2-8-vcm-fe_teaser.webp" width="800" height="1000" alt="' + esc(p.name + ' official teaser') + '" loading="lazy" decoding="async"></a></div>' +
+        '<p class="pm-smp-note">' + esc(t.sampleSoon28) + '</p>';
+    } else {
+      sampleHtml = '<div class="pm-smp-empty">' + esc(t.sampleSoonVdslr) + '</div>';
+    }
 
     body.innerHTML =
       '<div class="pm-grid">' + mediaHtml + infoHtml + '</div>' +
       '<div class="pm-sections">' +
+        '<section class="pm-sec pm-samples">' +
+          '<h3 class="pm-sec-h"><span class="pm-sec-n">01</span>' + esc(t.samplesTitle) + '<span class="pm-samples-sub">' + esc(t.samplesSub) + '</span></h3>' +
+          sampleHtml +
+        '</section>' +
         '<section class="pm-sec">' +
-          '<h3 class="pm-sec-h"><span class="pm-sec-n">01</span>' + esc(t.highlights) + '</h3>' +
+          '<h3 class="pm-sec-h"><span class="pm-sec-n">02</span>' + esc(t.highlights) + '</h3>' +
           '<ul class="pm-hl">' + hl + '</ul>' +
         '</section>' +
         '<section class="pm-sec">' +
-          '<h3 class="pm-sec-h"><span class="pm-sec-n">02</span>' + esc(t.specTitle) + '</h3>' +
+          '<h3 class="pm-sec-h"><span class="pm-sec-n">03</span>' + esc(t.specTitle) + '</h3>' +
           specHtml +
           (hasTba ? '<p class="pm-tbanote">* ' + esc(t.specTbaNote) + '</p>' : '') +
         '</section>' +
         '<section class="pm-sec">' +
-          '<h3 class="pm-sec-h"><span class="pm-sec-n">03</span>' + esc(t.warrantyTitle) + '</h3>' +
+          '<h3 class="pm-sec-h"><span class="pm-sec-n">04</span>' + esc(t.warrantyTitle) + '</h3>' +
           '<p class="pm-warranty">' + esc(t.warrantyBody) + '</p>' +
           '<div class="pm-warranty-actions">' +
             '<a class="btn btn-ghost btn-sm" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">' + esc(t.warrantyBtnGlobal) + '</a>' +
@@ -2161,6 +2318,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
     if(!m) return;
     m.classList.remove('open');
     m.setAttribute('aria-hidden', 'true');
+    var lb = document.getElementById('smpLb');
+    if(lb && lb.classList.contains('open')){ lb.classList.remove('open'); lb.setAttribute('aria-hidden', 'true'); }
     if(!$('#cartWrap').classList.contains('open')) document.body.classList.remove('lock');
   }
 
@@ -2380,6 +2539,12 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
     document.documentElement.setAttribute('data-ui-lang', l);
     document.title = META[l].title;
     $$('.lang button').forEach(function(b){ b.setAttribute('aria-pressed', b.getAttribute('data-setlang') === l ? 'true' : 'false'); });
+    updateRegLinks(l);
+    renderShots();
+    var stg = $('#searchToggle'); if(stg){ stg.setAttribute('aria-label', T[l].searchAria); stg.setAttribute('title', T[l].searchAria); }
+    var cb = $('#cartBtn'); if(cb){ cb.setAttribute('aria-label', T[l].cartAria); cb.setAttribute('title', T[l].cartAria); }
+    var ab = $('#acctBtn'); if(ab){ ab.setAttribute('aria-label', T[l].acctAria); ab.setAttribute('title', T[l].acctAria); }
+    $$('.hs-slide').forEach(function(s){ var pp = findProduct(s.getAttribute('data-id')); if(pp) s.setAttribute('aria-label', pp.name + ' — ' + T[l].viewDetails); });
     $$('option[data-k]').forEach(function(o){ o.textContent = T[l][o.getAttribute('data-k')] || ''; });
     renderProducts();
     if($('#pModal').classList.contains('open')) renderModal();
@@ -2495,9 +2660,18 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
           var lf = $('#lineFab'); if(lf) lf.click();
           return;
         }
+        var sb = t.closest ? t.closest('[data-smp]') : null;
+        if(sb){ slbList = (pmProduct && SAMPLES[pmProduct.id]) || []; slbShow(parseInt(sb.getAttribute('data-smp'), 10) || 0); return; }
       });
       document.addEventListener('keydown', function(ev){
-        if(ev.key === 'Escape' && pm.classList.contains('open')){ closeModal(); }
+        if(ev.key === 'Escape'){
+          if(slb && slb.classList.contains('open')){ slbClose(); return; }
+          if(pm.classList.contains('open')){ closeModal(); }
+        }
+        if(slb && slb.classList.contains('open')){
+          if(ev.key === 'ArrowLeft') slbShow(slbIdx - 1);
+          if(ev.key === 'ArrowRight') slbShow(slbIdx + 1);
+        }
       });
     }
 
@@ -2651,8 +2825,142 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       });
     });
 
+    /* ===== [2026-12-26] FLAGSHIP: hero slider (auto 5s · hover pause · arrows · dots · click → modal) ===== */
+    var hs = document.getElementById('heroSlider');
+    if(hs){
+      var hsTrack = document.getElementById('hsTrack');
+      var hsSlides = $$('.hs-slide', hs);
+      var hsDots = document.getElementById('hsDots');
+      var hsCur = 0, hsTimer = null, hsPaused = false, hsReduce = false;
+      try{ hsReduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); }catch(e){}
+      hsSlides.forEach(function(s, i){
+        var b = document.createElement('button');
+        b.type = 'button'; b.className = 'hs-dot'; b.setAttribute('role', 'tab');
+        b.setAttribute('aria-label', 'Slide ' + (i + 1));
+        b.setAttribute('aria-selected', i === 0 ? 'true' : 'false');
+        b.addEventListener('click', function(){ hsGo(i); });
+        hsDots.appendChild(b);
+      });
+      function hsStop(){ if(hsTimer){ clearInterval(hsTimer); hsTimer = null; } }
+      function hsRestart(){ hsStop(); if(hsReduce || hsPaused) return; hsTimer = setInterval(function(){ if(!document.hidden) hsGo(hsCur + 1); }, 5000); }
+      function hsGo(i){
+        hsCur = (i + hsSlides.length) % hsSlides.length;
+        if(hsTrack) hsTrack.style.transform = 'translateX(' + (-hsCur * 100) + '%)';
+        $$('.hs-dot', hsDots).forEach(function(d, k){ d.setAttribute('aria-selected', k === hsCur ? 'true' : 'false'); });
+        hsRestart();
+      }
+      hsGo(0);
+      var hsPrev = document.getElementById('hsPrev'), hsNext = document.getElementById('hsNext');
+      if(hsPrev) hsPrev.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); hsGo(hsCur - 1); });
+      if(hsNext) hsNext.addEventListener('click', function(ev){ ev.preventDefault(); ev.stopPropagation(); hsGo(hsCur + 1); });
+      hs.addEventListener('mouseenter', function(){ hsPaused = true; hsStop(); });
+      hs.addEventListener('mouseleave', function(){ hsPaused = false; hsRestart(); });
+      hs.addEventListener('focusin', function(){ hsPaused = true; hsStop(); });
+      hs.addEventListener('focusout', function(){ hsPaused = false; hsRestart(); });
+      hs.addEventListener('keydown', function(ev){
+        if(ev.key === 'ArrowLeft') hsGo(hsCur - 1);
+        if(ev.key === 'ArrowRight') hsGo(hsCur + 1);
+      });
+      hsSlides.forEach(function(s){
+        s.addEventListener('click', function(ev){
+          if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey) return;
+          ev.preventDefault();
+          openModal(s.getAttribute('data-id'));
+        });
+        s.addEventListener('keydown', function(ev){
+          if(ev.key === 'Enter' || ev.key === ' '){ ev.preventDefault(); openModal(s.getAttribute('data-id')); }
+        });
+      });
+    }
+
+    /* ===== search: 🔍 icon toggles the slide-down search panel ===== */
+    var hdr = document.getElementById('siteHeader');
+    var stg = document.getElementById('searchToggle');
+    if(hdr && stg){
+      var setSearchOpen = function(open){
+        hdr.classList.toggle('search-open', !!open);
+        stg.setAttribute('aria-expanded', open ? 'true' : 'false');
+        if(open) setTimeout(function(){ var qi = document.getElementById('q'); if(qi) qi.focus(); }, 140);
+      };
+      stg.addEventListener('click', function(ev){ ev.preventDefault(); setSearchOpen(!hdr.classList.contains('search-open')); });
+      document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && hdr.classList.contains('search-open')) setSearchOpen(false); });
+    }
+
+    /* ===== SHOT ON SAMYANG wall → lens modal ===== */
+    var shotWall = document.getElementById('shotWall');
+    if(shotWall){
+      shotWall.addEventListener('click', function(ev){
+        var c = ev.target.closest ? ev.target.closest('.shot-card') : null;
+        if(c) openModal(c.getAttribute('data-id'));
+      });
+      shotWall.addEventListener('keydown', function(ev){
+        if(ev.key !== 'Enter' && ev.key !== ' ') return;
+        var c = ev.target.closest ? ev.target.closest('.shot-card') : null;
+        if(!c) return;
+        ev.preventDefault();
+        openModal(c.getAttribute('data-id'));
+      });
+    }
+
+    /* ===== sample photo lightbox ===== */
+    var slb = document.getElementById('smpLb'), slbIdx = 0, slbList = [];
+    function slbShow(i){
+      if(!slb || !slbList.length) return;
+      slbIdx = (i + slbList.length) % slbList.length;
+      var s = slbList[slbIdx], t = T[lang];
+      var pname = pmProduct ? pmProduct.name : '';
+      var im = document.getElementById('smpLbImg');
+      if(im){ im.src = s.f; im.alt = pname + ' — ' + t.samplePhoto + ' ' + (slbIdx + 1); }
+      var cap = document.getElementById('smpLbCap');
+      if(cap){
+        cap.innerHTML = '<b>' + esc(pname + ' · ' + t.samplePhoto + ' ' + (slbIdx + 1) + ' / ' + slbList.length) + '</b>' +
+          (s.ex ? '<span>' + esc(s.ex) + '</span>' : '') +
+          ((s.a || s.ev) ? '<span>' + esc([s.a ? '© ' + s.a : '', s.ev ? s.ev + ' ' + t.awardWord : ''].filter(Boolean).join(' · ')) + '</span>' : '');
+      }
+      slb.classList.add('open');
+      slb.setAttribute('aria-hidden', 'false');
+    }
+    function slbClose(){
+      if(!slb) return;
+      slb.classList.remove('open');
+      slb.setAttribute('aria-hidden', 'true');
+    }
+    if(slb){
+      slb.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('[data-slb-close]')) slbClose(); });
+      var spb = document.getElementById('smpPrev'), snb = document.getElementById('smpNext');
+      if(spb) spb.addEventListener('click', function(){ slbShow(slbIdx - 1); });
+      if(snb) snb.addEventListener('click', function(){ slbShow(slbIdx + 1); });
+    }
+
+    /* ===== MY ACCOUNT / MEMBERSHIP modal ===== */
+    var acct = document.getElementById('acctModal');
+    function closeAcct(){
+      if(!acct || !acct.classList.contains('open')) return;
+      acct.classList.remove('open');
+      acct.setAttribute('aria-hidden', 'true');
+      if(!$('#cartWrap').classList.contains('open') && !$('#pModal').classList.contains('open') && !($('#support') && $('#support').classList.contains('open'))) document.body.classList.remove('lock');
+    }
+    function openAcct(){
+      if(!acct) return;
+      acct.classList.add('open');
+      acct.setAttribute('aria-hidden', 'false');
+      document.body.classList.add('lock');
+      var x = $('.pmodal-x', acct); if(x) x.focus();
+    }
+    var acctBtn = document.getElementById('acctBtn');
+    if(acctBtn) acctBtn.addEventListener('click', function(ev){ ev.preventDefault(); openAcct(); });
+    if(acct){
+      acct.addEventListener('click', function(ev){
+        var tt = ev.target;
+        if(tt.closest && tt.closest('[data-acct-close]')){ closeAcct(); return; }
+        if(tt.closest && tt.closest('[data-open-cart]')){ closeAcct(); return; }
+      });
+      document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape') closeAcct(); });
+    }
+
     initSpecial();
     updateBadge();
+    renderShots();
   });
 })();
 </script>
@@ -2677,9 +2985,9 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
         <a class="btn btn-primary sup-cta" data-lang="th" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">รับประกัน 3 ปีบน SAMYANG Global (global.samyanglens.com) →</a>
         <a class="btn btn-primary sup-cta" data-lang="en" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">Warranty on SAMYANG Global (global.samyanglens.com) →</a>
         <a class="btn btn-primary sup-cta" data-lang="ko" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">SAMYANG Global 정품 보증 안내 (global.samyanglens.com) →</a>
-        <a class="btn btn-ghost sup-cta" data-lang="th" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">หน้าลงทะเบียนสินค้า LK Samyang (สำนักงานใหญ่) →</a>
-        <a class="btn btn-ghost sup-cta" data-lang="en" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">LK Samyang HQ Product Registration →</a>
-        <a class="btn btn-ghost sup-cta" data-lang="ko" href="https://www.lksamyang.com/ko/support/register" target="_blank" rel="noopener">LK삼양 본사 정품 등록 페이지 →</a>
+        <a class="btn btn-ghost sup-cta" data-reg-link data-lang="th" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">หน้าลงทะเบียนสินค้า LK Samyang (สำนักงานใหญ่) →</a>
+        <a class="btn btn-ghost sup-cta" data-reg-link data-lang="en" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">LK Samyang HQ Product Registration →</a>
+        <a class="btn btn-ghost sup-cta" data-reg-link data-lang="ko" href="https://www.lksamyang.com/ko/support/register" target="_blank" rel="noopener">LK삼양 본사 정품 등록 페이지 →</a>
       </article>
       <article class="sup-card" data-sup-card="as">
         <div class="sup-kicker">02 · A/S REPAIR SUPPORT</div>
@@ -2706,6 +3014,52 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
     </div>
     <p class="sup-note"><span data-lang="th">※ รับประกัน 3 ปีสำหรับสินค้าที่ลงทะเบียนของแท้ · เงื่อนไข A/S และการรับประกันเป็นไปตามนโยบายของ LK Samyang (สำนักงานใหญ่)</span><span data-lang="en">※ 3-year warranty for genuine registered products · A/S and warranty terms follow LK Samyang (HQ) policy.</span><span data-lang="ko">※ 정품 등록 고객 3년 보증 · A/S·보증 조건은 LK삼양 본사 정책에 따릅니다.</span></p>
   </div>
+</div>
+
+<!-- ================= MY ACCOUNT / MEMBERSHIP MODAL ================= -->
+<div class="pmodal acct-modal" id="acctModal" aria-hidden="true">
+  <div class="pmodal-backdrop" data-acct-close></div>
+  <div class="pmodal-dialog acct-dialog" role="dialog" aria-modal="true" aria-labelledby="acctTitle">
+    <button type="button" class="pmodal-x" data-acct-close aria-label="Close">&times;</button>
+    <div class="acct-head">
+      <div class="eyebrow">MY ACCOUNT · MEMBERSHIP</div>
+      <h2 class="acct-title" id="acctTitle"><span data-lang="th">บัญชีของฉัน</span><span data-lang="en">My Account</span><span data-lang="ko">나의 계정</span></h2>
+      <p class="acct-lead"><span data-lang="th">เข้าสู่ระบบ ดูประวัติคำสั่งซื้อ และลงทะเบียนสินค้าของแท้ได้ในที่เดียว — ฟังก์ชันบัญชีและสมาชิกกำลังเตรียมเปิดให้บริการในเดือนมกราคม 2027</span><span data-lang="en">Sign in, view your order history and register your genuine lens in one place — account and membership features are being prepared for the January 2027 launch.</span><span data-lang="ko">로그인 · 주문 내역 · 정품 등록을 한곳에서 — 계정·멤버십 기능은 2027년 1월 정식 오픈을 준비 중입니다</span></p>
+    </div>
+    <div class="acct-grid">
+      <article class="acct-card">
+        <div class="acct-kicker">01 · SIGN IN</div>
+        <h3><span data-lang="th">เข้าสู่ระบบ</span><span data-lang="en">Sign in</span><span data-lang="ko">로그인</span></h3>
+        <p><span data-lang="th">ระบบสมาชิกจะเปิดพร้อมร้านอย่างเป็นทางการ (มกราคม 2027) — ระหว่างนี้สั่งซื้อได้ตามปกติผ่านตะกร้า</span><span data-lang="en">Member sign-in opens with the official launch (January 2027) — you can order normally through the cart in the meantime.</span><span data-lang="ko">회원 로그인은 정식 오픈(2027년 1월)과 함께 열립니다 — 지금은 장바구니로 주문하실 수 있습니다</span></p>
+        <span class="chip-soon"><span data-lang="th">เร็ว ๆ นี้</span><span data-lang="en">Opening soon</span><span data-lang="ko">오픈 준비 중</span></span>
+      </article>
+      <article class="acct-card">
+        <div class="acct-kicker">02 · ORDER HISTORY</div>
+        <h3><span data-lang="th">ประวัติคำสั่งซื้อ</span><span data-lang="en">Order history</span><span data-lang="ko">주문 내역</span></h3>
+        <p><span data-lang="th">ประวัติคำสั่งซื้อจะแสดงที่นี่หลังจากการซื้อของคุณ — ดูตะกร้าและคำสั่งซื้อล่าสุดได้ตอนนี้</span><span data-lang="en">Your order history will appear here after purchase — you can review your cart and latest order now.</span><span data-lang="ko">구매 후 주문 내역이 이곳에 표시됩니다 — 지금은 장바구니에서 최근 주문을 확인할 수 있습니다</span></p>
+        <button type="button" class="btn btn-ghost btn-sm" data-open-cart id="acctCartBtn"><span data-lang="th">เปิดตะกร้า</span><span data-lang="en">Open cart</span><span data-lang="ko">장바구니 보기</span></button>
+      </article>
+      <article class="acct-card is-key">
+        <div class="acct-kicker">03 · GENUINE REGISTRATION</div>
+        <h3><span data-lang="th">ลงทะเบียนสินค้าของแท้</span><span data-lang="en">Genuine registration</span><span data-lang="ko">정품 등록</span></h3>
+        <p><span data-lang="th">ลงทะเบียนเลนส์ Samyang ของแท้กับสำนักงานใหญ่ LK Samyang — ลิงก์จะเปลี่ยนตามภาษาที่คุณเลือกโดยอัตโนมัติ</span><span data-lang="en">Register your genuine Samyang lens with LK Samyang HQ — the link follows the language you selected automatically.</span><span data-lang="ko">LK삼양 본사 정품 등록 페이지로 이동합니다 — 현재 화면 언어에 맞춰 링크가 자동으로 바뀝니다</span></p>
+        <a class="btn btn-primary btn-sm" data-reg-link href="https://www.lksamyang.com/ko/support/register" target="_blank" rel="noopener"><span data-lang="th">ไปที่หน้าลงทะเบียนสินค้า LK Samyang →</span><span data-lang="en">Go to LK Samyang registration →</span><span data-lang="ko">LK삼양 본사 정품 등록 바로가기 →</span></a>
+      </article>
+    </div>
+    <p class="sup-note"><span data-lang="th">※ ฟังก์ชันบัญชีและสมาชิกเปิดให้บริการพร้อมการเปิดร้านอย่างเป็นทางการ (มกราคม 2027) · ระหว่างนี้ดูคำสั่งซื้อและชำระเงินผ่านตะกร้าได้ตามปกติ</span><span data-lang="en">※ Account and membership features open with the official launch (January 2027) · until then, checkout stays available through the cart.</span><span data-lang="ko">※ 계정·멤버십 기능은 2027년 1월 정식 오픈과 함께 제공됩니다 · 그동안은 장바구니에서 주문·결제가 가능합니다</span></p>
+  </div>
+</div>
+
+<!-- ================= SAMPLE PHOTO LIGHTBOX ================= -->
+<div class="smp-lb" id="smpLb" aria-hidden="true" role="dialog" aria-modal="true" aria-label="Sample photo">
+  <div class="smp-lb-backdrop" data-slb-close></div>
+  <button type="button" class="smp-lb-x" data-slb-close aria-label="Close">&times;</button>
+  <button type="button" class="smp-lb-nav smp-lb-prev" id="smpPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
+  <button type="button" class="smp-lb-nav smp-lb-next" id="smpNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
+  <figure class="smp-lb-fig">
+    <img id="smpLbImg" src="" alt="">
+    <figcaption id="smpLbCap"></figcaption>
+  </figure>
 </div>
 
 <!-- ===== Bright white Events popup (customer-facing, 4-part launch package) ===== -->
