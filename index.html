@@ -372,7 +372,20 @@
   }
   .hero-slider .btn-o {
     background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(219, 184, 87,0.7);
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
   }
+  /* [2026-12-26] 히어로 보조 버튼 .btn-o 호버 1안 — 대표 확정(추천안)
+     평소 반투명 유리(흰 8%·흰 글씨) → 호버·키보드 포커스 시 흰색 채움 #FFFFFF + 로열 네이비 글씨 #1F2B7B + 살짝 들림(translateY -2px) + 부드러운 그림자.
+     주 버튼 .btn-w(골드 #C59B27 ↔ 네이비 #1F2B7B 반전)와 겹치지 않게 흰색↔네이비로 구분.
+     사진 위 흰 글씨용 text-shadow(319행)는 호버 시 제거하고, 키보드 포커스에는 골드 포커스 링을 보여 준다. */
+  .hero-slider .hero-actions .btn-o:hover,
+  .hero-slider .hero-actions .btn-o:focus-visible {
+    background: #FFFFFF; color: #1F2B7B; border-color: #FFFFFF;
+    transform: translateY(-2px);
+    box-shadow: 0 12px 24px -10px rgba(15, 23, 42, 0.5), 0 2px 6px rgba(15, 23, 42, 0.28);
+    text-shadow: none;
+  }
+  .hero-slider .hero-actions .btn-o:focus-visible { outline: 2px solid #DBB857; outline-offset: 3px; }
   /* [YELLOW CTA CLARITY · 2026-12-19] 노란 CTA — 사진·스크림 위에서도 색과 글자가 선명하게
      (투명 스크린 영향 없이 불투명 노랑 + 진한 남색 글자, text-shadow 제거) */
   .btn-w,

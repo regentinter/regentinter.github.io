@@ -693,10 +693,14 @@ html[lang="th"] .launch-band-in{font-weight:600}
 }
 .ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .ft-brandline{font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em}
-/* [2026-12-25] 푸터 브랜드 로고 — 3사이트 공통 높이 PC 44px · 모바일(≤768) 36px. 어두운 푸터(#0d1421) 위 흰색 라운드 박스(#fff) 안 1200×360 통일 캔버스 로고 */
+/* [2026-12-25, 2026-12-26 높이 변경] 푸터 브랜드 로고 — 높이를 헤더 로고와 동일한 사다리로(대표 지시). 어두운 푸터(#0d1421) 위 흰색 라운드 박스(#fff) 안 1200×360 통일 캔버스 로고 */
 .ft-logo{display:inline-flex;align-items:center;background:#fff;border-radius:12px;padding:5px 12px;max-width:100%}
-.ft-logo img{display:block;height:44px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360}
-@media (max-width:768px){.ft-logo{padding:4px 10px}.ft-logo img{height:36px}}
+/* [2026-12-26] 푸터 로고 높이 = 헤더 .logo img와 같은 사다리(대표 지시 "다 동일.... 무조건 동일") — PC 64px · ≤1024 54px · ≤768 42px · ≤385 34px
+   iamregent 헤더 실제 브레이크포인트에 1:1 대응: ≤1000·1001~1024 → 54 · ≤768·≤560 → 42 · ≤385 → 34 (비율 유지 width:auto · object-fit:contain) */
+.ft-logo img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360}
+@media (max-width:1024px){.ft-logo img{height:54px}}
+@media (max-width:768px){.ft-logo{padding:4px 10px}.ft-logo img{height:42px}}
+@media (max-width:385px){.ft-logo img{height:34px}}
 .ft-brandline small{display:block;font-size:10.5px;font-weight:700;color:#868fa3;margin-top:4px;line-height:1.6}
 .ft-sns{
   display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(255,255,255,.16);
