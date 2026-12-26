@@ -683,7 +683,7 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
 <header class="hd">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="#top" aria-label="SAMYANG Lens Thailand — top"><img src="samyang-lens-thailand-logo.png?v=5" alt="SAMYANG Lens Thailand" width="1040" height="320"></a>
+      <a class="logo" href="./" aria-label="SAMYANG Lens Thailand — home"><img src="samyang-lens-thailand-logo.png?v=5" alt="SAMYANG Lens Thailand" width="1040" height="320"></a>
     </div>
     <form class="search" id="searchForm" role="search" onsubmit="return false">
       <input id="q" type="search" autocomplete="off" placeholder="Search lenses…" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70" data-ph-en="Search lenses…" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
@@ -2413,11 +2413,13 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
 </script>
 
 <script>
-/* header logo click → back to the main screen: clear search filter, close any open layer, smooth scroll to top */
+/* header logo click → main screen FULL RELOAD (like a refresh): clear search filter, close open layers, keep the current language, drop hash/query, then reload — works even at scrollY 0 or with only a #hash */
 (function(){
   var logo = document.querySelector('.hd .logo');
   if(!logo) return;
   logo.addEventListener('click', function(ev){
+    /* let ctrl/cmd/shift/middle-clicks open the clean href="./" in a new tab/window as usual */
+    if(ev.metaKey || ev.ctrlKey || ev.shiftKey || ev.altKey || (typeof ev.button === 'number' && ev.button !== 0)) return;
     ev.preventDefault();
     /* 1) clear the live search query (input listener runs apply(): restores all TOP 8 cards, hides the empty state) */
     var q = document.getElementById('q');
@@ -2435,12 +2437,51 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
     var bg = document.getElementById('burger'); if(bg) bg.setAttribute('aria-expanded', 'false');
     var lb = document.getElementById('lineBtn'); if(lb) lb.setAttribute('aria-expanded', 'false');
     var lf = document.getElementById('lineFab'); if(lf) lf.setAttribute('aria-expanded', 'false');
-    /* 3) clean hash + smooth scroll to the very top */
-    if(location.hash && location.hash !== '#top'){
-      try{ history.replaceState(null, '', location.pathname + location.search + '#top'); }catch(e){}
+    /* 3) preserve the current language across the reload (setLang already saves st_lang; write it once more from the live UI state) */
+    var curLang = document.documentElement.getAttribute('data-ui-lang');
+    if(curLang){ try{ localStorage.setItem('st_lang', curLang); }catch(e){} }
+    /* 4) clean main URL without hash or query (e.g. /samyang-preview/), remember this logo-reload so the fresh page always lands at the very top, then force a real document reload */
+    try{
+      sessionStorage.setItem('st_logo_reload', '1');
+      if('scrollRestoration' in history) history.scrollRestoration = 'manual';
+    }catch(e){}
+    var cleanUrl = location.pathname;
+    if(!location.search && !location.hash){
+      location.reload();
+    } else {
+      try{
+        history.replaceState(null, '', cleanUrl);
+        location.reload();
+      }catch(e){
+        location.href = cleanUrl;
+      }
     }
-    window.scrollTo({ top: 0, behavior: 'smooth' });
   });
+})();
+/* logo-click reload → always land at the very top of the main screen (browsers restore the old scroll offset after reload) */
+(function(){
+  var fromLogo = false;
+  try{
+    fromLogo = sessionStorage.getItem('st_logo_reload') === '1';
+    if(fromLogo) sessionStorage.removeItem('st_logo_reload');
+  }catch(e){}
+  if(!fromLogo) return;
+  try{ if('scrollRestoration' in history) history.scrollRestoration = 'manual'; }catch(e){}
+  function toTop(){
+    var root = document.documentElement;
+    var prev = root.style.scrollBehavior;
+    root.style.scrollBehavior = 'auto';
+    window.scrollTo(0, 0);
+    root.scrollTop = 0;
+    if(document.body) document.body.scrollTop = 0;
+    root.style.scrollBehavior = prev;
+  }
+  toTop();
+  document.addEventListener('DOMContentLoaded', toTop);
+  window.addEventListener('load', toTop);
+  setTimeout(toTop, 80);
+  setTimeout(toTop, 350);
+  setTimeout(toTop, 900);
 })();
 </script>
 
