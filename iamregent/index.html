@@ -139,11 +139,13 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 }
 
 /* ---------- header ---------- */
-.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(16,24,40,.02)}
+/* [2026-12-26] 헤더 2단 구조 — 1단(.hd-in: 로고 | 검색 | 마이·장바구니·로그인) 아래 아주 연한 구분선(#EFF1F5)을 두고 2단(.nav: .aka 3개국어 표기 | 메인메뉴)이 이어진다 */
+.hd{position:sticky;top:0;z-index:40;background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02)}
 .hd-in{
   max-width:var(--max);margin:0 auto;padding:14px 18px;min-height:92px;
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
 }
+@media (min-width:1240px){ .hd-in{grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr)} .hd-actions{justify-self:end} } /* [2026-12-26] 로고·액션 칸을 같은 1fr 로 두어 검색창이 화면 정가운데 */
 .logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0}
 .logo img{height:64px;width:auto;max-width:none;aspect-ratio:1200/360} /* [2026-12-25] 헤더 로고 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) · 기본 로고도 1200×360 통일 캔버스 */
 /* [2026-12-18] 로고 옆 3개국어 배지(.aka): 회색 박스·테두리 제거 → 고은이네처럼 배경 없는 인라인 텍스트(브랜드 블루), 로고 'REGENT' 하단선에 맞춤 */
@@ -265,22 +267,29 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .util-login{display:none}
 
 /* ---------- main nav ---------- */
+/* [2026-12-26] 헤더 2단 구조 — .hd-in 에는 1단(로고 | 검색 | 마이·장바구니·로그인)만 두고,
+   2단(.nav)은 왼쪽에 .aka 3개국어 표기 · 오른쪽 끝에 메인메뉴(카테고리 + nav-item)를 나열한다.
+   폭이 모자라면 메뉴가 다음 줄로 자연스럽게 내려가고(오른쪽 정렬), 좁은 화면에서는 가로 스크롤. */
 .nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:34}
-.nav-in{max-width:var(--max);margin:0 auto;padding:0 18px;display:flex;align-items:center;gap:4px;min-width:0;overflow-x:auto;scrollbar-width:none}
-.nav-in::-webkit-scrollbar{display:none}
+.nav-in{max-width:var(--max);margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;min-width:0}
+.nav-aka{display:flex;align-items:center;flex:0 1 auto;min-width:0}
+.nav-menu{display:flex;align-items:center;gap:4px;margin-left:auto;min-width:0;max-width:100%;overflow-x:auto;scrollbar-width:none}
+.nav-menu::-webkit-scrollbar{display:none}
 .nav-cat{
+  position:relative;
   display:inline-flex;align-items:center;gap:7px;border:0;background:none;cursor:pointer;
-  font-size:14px;font-weight:500;color:var(--ink);padding:15px 14px 15px 0;white-space:nowrap;flex:0 0 auto;
+  font-size:14px;font-weight:500;color:var(--ink);padding:15px 10px 15px 0;white-space:nowrap;flex:0 0 auto;
+  transition:color .18s ease,transform .18s ease;
 }
-.nav-cat:hover{color:#000}
 .nav-cat svg{width:18px;height:18px;stroke:currentColor;fill:none;stroke-width:2}
 .nav-item{
   border:0;background:none;cursor:pointer;font-size:14px;font-weight:500;color:var(--char);
-  padding:15px 13px;white-space:nowrap;flex:0 0 auto;position:relative;
+  padding:15px 10px;white-space:nowrap;flex:0 0 auto;position:relative;
+  transition:color .18s ease,transform .18s ease;
 }
-.nav-item:hover{color:#000}
 .nav-item.hot{color:var(--ink);font-weight:600}
-.nav-item.hot::after{
+/* [2026-12-26] '오늘의 특가' 파란 점은 ::before 로 옮겨(모양·위치 동일) — ::after 는 메뉴 호버 밑줄이 쓴다 */
+.nav-item.hot::before{
   content:"";position:absolute;left:50%;transform:translateX(-50%);bottom:8px;width:5px;height:5px;border-radius:50%;background:var(--blue);
 }
 .nav-item .pill{
@@ -1535,6 +1544,19 @@ html[lang] .svc .svc-arrow{font-weight:500}
   .svc-ico{width:28px;height:28px;left:13px;bottom:12px}
   .svc-arrow{width:22px;height:22px;font-size:11px;right:11px;bottom:12px}
 }
+/* [2026-12-26] 상단 메인메뉴 호버 — 공식 블루 #3B6DFC 2px 밑줄 쫙(왼쪽→오른쪽, 고은이네·리젠트와 같은 두께) + 글자 들썩(translateY -2px) + 글자색 #3B6DFC.
+   터치 기기에서 들린 채 고정되지 않도록 :hover 는 @media (hover:hover) and (pointer:fine) 안에서만, 키보드 :focus-visible 은 동일 효과. */
+.nav-item::after,.nav-cat::after{
+  content:"";position:absolute;left:0;right:0;bottom:7px;height:2px;border-radius:2px;background:#3B6DFC;
+  transform:scaleX(0);transform-origin:left center;transition:transform .26s ease;pointer-events:none;
+}
+html[lang] .nav-item:focus-visible,html[lang] .nav-cat:focus-visible{color:#3B6DFC;transform:translateY(-2px)}
+.nav-item:focus-visible::after,.nav-cat:focus-visible::after{transform:scaleX(1)}
+@media (hover:hover) and (pointer:fine){
+  html[lang] .nav-item:hover,html[lang] .nav-cat:hover{color:#3B6DFC;transform:translateY(-2px)}
+  .nav-item:hover::after,.nav-cat:hover::after{transform:scaleX(1)}
+}
+
 </style>
 <style id="xmas-logo-css">
 /* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/25 23:59 (2026-12-26 시즌 종료 변경) (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
@@ -1586,7 +1608,6 @@ html.xmas-season .aka i{
     <div class="brand-wrap">
       <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
-      <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><span class="aka-w"><b class="aka-kr">아이엠리젠트</b></span><span class="aka-w"><i>·</i><b class="aka-en">I am Regent</b></span><span class="aka-w"><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span></span>
     </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
       <input id="q" type="search" autocomplete="off" data-i18n-ph="search.ph" placeholder="상품·카테고리 검색" aria-label="search">
@@ -1615,6 +1636,10 @@ html.xmas-season .aka i{
 
 <nav class="nav" aria-label="main">
   <div class="nav-in">
+    <div class="nav-aka">
+      <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><span class="aka-w"><b class="aka-kr">아이엠리젠트</b></span><span class="aka-w"><i>·</i><b class="aka-en">I am Regent</b></span><span class="aka-w"><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span></span>
+    </div>
+    <div class="nav-menu">
     <button class="nav-cat" type="button" onclick="toggleCatPanel()">
       <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
       <span data-i18n="nav.cat">카테고리</span>
@@ -1626,6 +1651,7 @@ html.xmas-season .aka i{
     <button class="nav-item" type="button" onclick="navGo('groupbuy')"><span data-i18n="nav.group">공동구매</span><span class="pill" data-i18n="nav.groupPill">Prepaid</span></button>
     <button class="nav-item" type="button" onclick="navGo('request')"><span data-i18n="nav.req">이거 사주세요</span><span class="pill blue" data-i18n="nav.reqPill">요청</span></button>
     <button class="nav-item" type="button" onclick="navGo('new')" data-i18n="nav.new">신상·출시 예정</button>
+    </div>
   </div>
 </nav>
 
