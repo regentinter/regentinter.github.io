@@ -126,11 +126,19 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 .util-right{margin-left:auto;display:flex;align-items:center;gap:14px;flex:0 0 auto}
 .util-a{background:none;border:0;padding:0;font-size:11.5px;font-weight:500;color:var(--muted);text-decoration:none;cursor:pointer;white-space:nowrap}
 .util-a:hover{color:var(--ink)}
-.lang{display:inline-flex;border:1px solid var(--blue-line);border-radius:7px;overflow:hidden;background:#fff}
-.lang button{border:0;background:transparent;color:var(--muted);font-size:11px;font-weight:500;letter-spacing:.02em;padding:4px 8px;cursor:pointer;line-height:1.1;transition:background .15s ease,color .15s ease}
-.lang button+button{border-left:1px solid var(--blue-line)}
-.lang button:hover{background:var(--blue-soft);color:var(--blue-dark)}
-.lang button.on,.lang button.on:hover{background:var(--blue);color:#fff}
+/* [2026-12-26] 언어 선택 3안 · 작은 원형 국기만(초미니멀) — 4개 홈페이지 통일: 박스·캡슐 테두리 없음, 24px(모바일 22px) 원형 국기 3개 (TH=태국 · EN=미국 US · KR=대한민국) */
+.lang{display:inline-flex;align-items:center;gap:8px;border:0;border-radius:0;overflow:visible;background:transparent;padding:0}
+.lang button{position:relative;flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;opacity:.42;filter:saturate(.75);transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease;line-height:0}
+.lang button .fl{display:block;width:24px;height:24px;border-radius:50%;overflow:hidden;box-shadow:0 1px 2px rgba(16,24,40,.16)}
+.lang button .fl svg{display:block;width:100%;height:100%}
+.lang button.on{opacity:1;filter:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #3B6DFC}
+@media (hover:hover) and (pointer:fine){
+  .lang button:hover{opacity:1;filter:none;transform:translateY(-1px)}
+}
+@media (max-width:760px){
+  .lang{gap:6px}
+  .lang button,.lang button .fl{width:22px;height:22px}
+}
 @media (max-width:760px){
   .util-note{font-size:9.5px;gap:4px}
   .util-note span{display:inline}
@@ -308,100 +316,84 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   .nav-item{font-size:13px;padding:9px 10px}
 }
 
-/* ---------- hero ---------- */
+/* ---------- hero (EVEANDBOY-style multi-card carousel · 2026-12-26) ---------- */
 .launch-band{background:linear-gradient(90deg,#eef2ff 0%,#f6f8ff 45%,#fff7e2 100%);border-bottom:1px solid var(--blue-line)}
 .launch-band-in{max-width:var(--max);margin:0 auto;padding:8px 18px;display:flex;align-items:center;justify-content:center;gap:8px;text-align:center;font-size:12.5px;font-weight:700;color:var(--blue-dark);line-height:1.45;letter-spacing:.005em}
 .launch-band-in i{flex:0 0 auto;width:7px;height:7px;border-radius:50%;background:var(--blue);box-shadow:0 0 0 3px rgba(59,109,252,.16)}
 @media (max-width:560px){.launch-band-in{padding:7px 14px;font-size:11.5px;gap:7px}}
 html[lang="th"] .launch-band-in{font-weight:600}
-.hero-sec{padding:22px 0 8px;background:var(--band)}
-.hero{position:relative;border-radius:22px;overflow:hidden;background:#fff;border:1px solid var(--line);box-shadow:0 1px 2px rgba(16,24,40,.03)}
-.hero-track{display:flex;transition:transform .45s cubic-bezier(.22,.61,.36,1);will-change:transform}
-.slide{flex:0 0 100%;min-width:0;display:grid;grid-template-columns:minmax(0,1.02fr) minmax(0,.98fr);align-items:center;gap:16px;padding:34px 40px;min-height:330px}
-.slide.s1,.slide.s2,.slide.s3{background:#fff}
-.slide.s4{background:linear-gradient(118deg,#FFF1F7 0%,#FFFFFF 52%,#FFF8E1 100%)}
-.s4 .kicker{background:#fff;border-color:#F3C7DA;color:#A63C72}
-.s4 .hero-cta{background:var(--blue);box-shadow:0 10px 22px -14px rgba(59,109,252,.9)}
-.s4 .hero-cta:hover{background:var(--blue-dark)}
-.s4 .v1{z-index:3}
-.s4 .v3{width:34%;height:46%;right:3%;bottom:0;z-index:2}
-.s4 .v2{width:42%;height:62%;right:2%;top:0;z-index:1}
-@media (max-width:520px){.s4 .v1{width:50%;height:80%}.s4 .v3{width:36%;height:48%;right:0}}
-.slide-copy{min-width:0}
-.kicker{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);color:#4B5563;font-size:11px;font-weight:900;letter-spacing:.04em;padding:6px 12px;border-radius:999px}
-.s3 .kicker{background:var(--surf);border-color:var(--line);color:#4B5563}
-.slide h1,.slide h2{font-size:clamp(22px,3.4vw,38px);line-height:1.24;font-weight:900;letter-spacing:-.02em;margin:14px 0 0;color:var(--ink)}
-.slide p{font-size:13.5px;line-height:1.65;color:#4b5563;margin:10px 0 0;max-width:440px}
-.hero-cta{
-  margin-top:18px;border:0;background:var(--blue);color:#fff;font-size:13.5px;font-weight:900;
-  padding:12px 22px;border-radius:999px;cursor:pointer;box-shadow:0 10px 22px -14px rgba(59,109,252,.9);
+.hero-sec{padding:20px 0 4px;background:var(--band)}
+.hero{position:relative}
+.hero-view{overflow:hidden;padding:6px 0 14px;margin-top:-6px}
+.hero-track{display:flex;gap:14px;transition:transform .5s cubic-bezier(.22,.61,.36,1);will-change:transform}
+/* 카드 한 장: 데스크톱 3장 가득 + 4번째 카드 일부(약 56px) peek */
+.slide{position:relative;flex:0 0 calc((100% - 28px - 70px) / 3);min-width:0;height:340px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;padding:20px 20px 18px;border-radius:20px;overflow:hidden;border:1px solid rgba(16,24,40,.06);box-shadow:0 2px 6px rgba(16,24,40,.04);cursor:pointer;font-family:inherit;color:var(--ink);transition:transform .22s ease,box-shadow .22s ease;outline:none}
+.hc1{background:linear-gradient(140deg,#FFE4EF 0%,#FFF6E9 100%)}
+.hc2{background:linear-gradient(140deg,#FFE8E1 0%,#FFF6EC 100%)}
+.hc3{background:linear-gradient(140deg,#DFF5EA 0%,#F8FBE8 100%)}
+.hc4{background:linear-gradient(140deg,#DDE9FF 0%,#F0F5FF 100%)}
+.hc5{background:linear-gradient(140deg,#FFECB8 0%,#FFF8DC 100%)}
+@media (hover:hover) and (pointer:fine){
+  .hc:hover{transform:translateY(-4px);box-shadow:0 18px 34px -24px rgba(16,24,40,.5)}
 }
-.hero-cta:hover{background:var(--blue-dark)}
-.s3 .hero-cta{background:var(--blue);box-shadow:0 10px 22px -14px rgba(59,109,252,.9)}
-.s3 .hero-cta:hover{background:var(--blue-dark)}
-.hero-chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:14px}
-.hero-chips span{background:var(--surf);border:1px solid var(--line);color:#4B5563;font-size:11px;font-weight:800;padding:5px 10px;border-radius:999px;white-space:nowrap}
-.slide-visual{position:relative;min-width:0;height:262px}
-.v{position:absolute;border-radius:16px;overflow:hidden;background:#fff;box-shadow:0 16px 34px -24px rgba(16,24,40,.5);border:1px solid var(--line-2)}
-.v img{width:100%;height:100%;object-fit:cover}
-.v em{position:absolute;left:8px;bottom:8px;background:rgba(16,24,40,.82);color:#fff;font-style:normal;font-size:10px;font-weight:900;padding:3px 8px;border-radius:999px;white-space:nowrap}
-.v1{width:46%;height:74%;left:2%;top:6%;transform:rotate(-3.5deg);z-index:2}
-.v2{width:44%;height:66%;right:3%;top:0;transform:rotate(3deg);z-index:1}
-.v3{width:38%;height:52%;right:16%;bottom:0;transform:rotate(-2deg);z-index:3}
-.v4{width:30%;height:40%;left:24%;bottom:2%;transform:rotate(4deg);z-index:4}
-.hero-nav{
-  position:absolute;right:16px;bottom:16px;display:flex;align-items:center;gap:7px;z-index:5;
+.hc:focus-visible{outline:2px solid var(--blue);outline-offset:3px}
+.hc-copy{position:relative;z-index:2;min-width:0;width:100%;max-width:100%}
+.hc .kicker{display:inline-flex;align-items:center;gap:5px;background:rgba(255,255,255,.86);border:1px solid rgba(16,24,40,.08);color:#374151;font-size:10px;font-weight:800;letter-spacing:.05em;padding:5px 10px;border-radius:999px;line-height:1.2;max-width:100%}
+.hc h1,.hc h2{margin:11px 0 0;font-size:clamp(18px,1.55vw,22px);line-height:1.22;font-weight:900;letter-spacing:-.02em;color:var(--ink);max-width:86%;word-break:keep-all}
+.hc p{margin:7px 0 0;font-size:11.5px;line-height:1.5;font-weight:600;color:#4B5563;max-width:68%;word-break:keep-all}
+.hc-art{position:absolute;left:40%;right:-8px;top:34%;bottom:4px;z-index:1;pointer-events:none}
+.ha{position:absolute;margin:0;border-radius:15px;overflow:hidden;background:#fff;border:3px solid #fff;box-shadow:0 14px 26px -18px rgba(16,24,40,.45)}
+.ha img{width:100%;height:100%;object-fit:cover;display:block}
+.ha1{right:2%;bottom:-2%;width:58%;height:80%;transform:rotate(-5deg);z-index:3}
+.ha2{left:0;bottom:2%;width:44%;height:58%;transform:rotate(4deg);z-index:2}
+.ha3{right:34%;top:0;width:38%;height:48%;transform:rotate(-8deg);z-index:1}
+.hc .hero-cta{margin:0;position:absolute;left:20px;bottom:18px;z-index:3;display:inline-flex;align-items:center;gap:5px;background:#fff;color:var(--ink);font-size:12px;font-weight:800;padding:9px 15px;border-radius:999px;box-shadow:0 10px 20px -14px rgba(16,24,40,.5);border:1px solid rgba(16,24,40,.06);white-space:nowrap;transition:background .18s ease,color .18s ease}
+.hc:hover .hero-cta{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hn-btn{position:absolute;top:calc(50% - 12px);transform:translateY(-50%);z-index:6;width:36px;height:36px;padding:0;border-radius:50%;border:1px solid rgba(16,24,40,.08);background:#fff;color:var(--ink);cursor:pointer;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -10px rgba(16,24,40,.45);transition:transform .16s ease,background .16s ease,color .16s ease,border-color .16s ease}
+.hn-btn svg{width:18px;height:18px;display:block}
+.hn-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hn-prev{left:-8px}
+.hn-next{right:-8px}
+.hn-btn:active{transform:translateY(-50%) scale(.94)}
+.hero-dots{display:flex;justify-content:center;align-items:center;gap:7px;margin-top:0;min-height:8px}
+.hero-dots button{width:8px;height:8px;border-radius:999px;border:0;background:#D1D5DB;cursor:pointer;padding:0;transition:width .2s ease,background .2s ease}
+.hero-dots button.on{width:24px;background:var(--blue)}
+.hn-count{position:absolute;right:2px;bottom:0;font-size:11px;font-weight:800;color:#6b7280;letter-spacing:.02em;font-variant-numeric:tabular-nums}
+@media (max-width:1024px){
+  .hero-track{gap:12px}
+  .slide{flex-basis:calc((100% - 12px - 60px) / 2);height:336px}
 }
-.hn-btn{
-  width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:#fff;
-  color:var(--ink);font-size:15px;font-weight:900;cursor:pointer;display:flex;align-items:center;justify-content:center;line-height:1;
-}
-.hn-btn:hover{background:var(--surf)}
-.hn-count{font-size:11px;font-weight:900;color:#4B5563;background:#fff;border-radius:999px;padding:6px 10px;border:1px solid var(--line)}
-.hero-dots{position:absolute;left:40px;bottom:18px;display:flex;gap:6px;z-index:5}
-.hero-dots button{width:8px;height:8px;border-radius:50%;border:0;background:#D1D5DB;cursor:pointer;padding:0}
-.hero-dots button.on{width:22px;border-radius:999px;background:var(--ink)}
-@media (max-width:900px){
-  .slide{grid-template-columns:1fr;padding:26px 24px 64px;min-height:0;gap:18px}
-  .slide-visual{height:200px;order:-1}
-  .slide h1,.slide h2{font-size:clamp(21px,5.4vw,28px);margin-top:10px}
-  .slide p{font-size:13px}
-  .hero-dots{left:24px;bottom:16px}
-  .hero-nav{right:12px;bottom:12px}
-}
-@media (max-width:520px){
-  .hero-sec{padding:12px 0 4px}
-  .hero{border-radius:18px}
-  .slide{padding:20px 18px 58px}
-  .slide-visual{height:168px}
-  .v em{display:none}
-  .v1{width:48%;height:78%}
-  .v2{width:44%;height:64%}
-  .v3{width:40%;height:50%}
-  .slide p{display:none}
+@media (max-width:640px){
+  .hero-sec{padding:12px 0 2px}
+  .hero-track{gap:10px}
+  .slide{flex-basis:86.6%;height:318px;padding:16px 16px 14px;border-radius:18px}
+  .hc h1,.hc h2{font-size:20px;max-width:84%}
+  .hc p{font-size:11px;max-width:70%}
+  .hc .hero-cta{left:16px;bottom:14px;font-size:11.5px;padding:8px 13px}
+  .hn-btn{width:32px;height:32px}
+  .hn-btn svg{width:16px;height:16px}
+  .hn-prev{left:-6px}
+  .hn-next{right:-6px}
 }
 
-/* ---------- quick categories ---------- */
-.quick{padding:20px 0 6px}
-.quick-row{display:flex;gap:8px;overflow-x:auto;scrollbar-width:none;padding:2px 0 6px}
-.quick-row::-webkit-scrollbar{display:none}
-.qc{
-  flex:1 0 auto;min-width:78px;border:0;background:none;cursor:pointer;display:flex;flex-direction:column;
-  align-items:center;gap:7px;padding:6px 4px;color:var(--ink);
+/* ---------- quick categories (5 icon tiles · 2026-12-26) ---------- */
+.quick{padding:16px 0 2px}
+.quick-row{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:16px;max-width:760px;margin:0 auto;padding:0 2px}
+.qc{display:flex;flex-direction:column;align-items:center;gap:9px;border:0;background:none;cursor:pointer;padding:0;color:var(--ink);font-family:inherit;min-width:0}
+.qc-ico{width:100%;aspect-ratio:1/1;border-radius:22px;display:flex;align-items:center;justify-content:center;background:linear-gradient(180deg,#FFFFFF 0%,#F1F5FF 100%);border:1.5px solid #E2E9FB;box-shadow:0 10px 22px -16px rgba(59,109,252,.55),inset 0 1px 0 #fff;transition:transform .18s ease,border-color .18s ease,box-shadow .18s ease}
+.qc-ico svg{width:48%;height:48%;display:block}
+@media (hover:hover) and (pointer:fine){
+  .qc:hover .qc-ico{transform:translateY(-4px);border-color:#3B6DFC;box-shadow:0 16px 28px -16px rgba(59,109,252,.65),inset 0 1px 0 #fff}
 }
-.qc-ico{
-  width:54px;height:54px;border-radius:19px;display:flex;align-items:center;justify-content:center;font-size:24px;
-  background:var(--surf);border:1px solid var(--line);transition:transform .12s ease,background .12s ease,border-color .12s ease;
-}
-.qc:hover .qc-ico{transform:translateY(-2px);background:#fff;border-color:#D1D5DB}
-.qc.on .qc-ico{background:var(--ink);border-color:var(--ink);color:#fff}
-.qc.on .qc-lbl{color:var(--ink);font-weight:600}
-.qc-lbl{font-size:11.5px;font-weight:500;color:var(--char);text-align:center;line-height:1.25;max-width:86px}
-@media (max-width:560px){
-  .quick-row{gap:2px}
-  .qc{min-width:70px}
-  .qc-ico{width:50px;height:50px;border-radius:17px;font-size:22px}
-  .qc-lbl{font-size:10.5px;max-width:72px}
+.qc:focus-visible .qc-ico{outline:2px solid #3B6DFC;outline-offset:3px}
+.qc.on .qc-ico{border-color:#3B6DFC;box-shadow:0 0 0 3px rgba(59,109,252,.18),0 10px 22px -16px rgba(59,109,252,.55)}
+.qc-lbl{font-size:12.5px;font-weight:700;color:var(--ink);text-align:center;line-height:1.25;letter-spacing:.01em;word-break:keep-all}
+@media (max-width:640px){
+  .quick{padding:14px 0 0}
+  .quick-row{gap:8px;max-width:none;padding:0}
+  .qc{gap:6px}
+  .qc-ico{border-radius:17px;box-shadow:0 6px 14px -10px rgba(59,109,252,.5),inset 0 1px 0 #fff}
+  .qc-lbl{font-size:10.5px;font-weight:600;line-height:1.2}
 }
 
 /* ---------- section shell ---------- */
@@ -898,8 +890,7 @@ html[lang="th"] .launch-band-in{font-weight:600}
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0;
 }
 .pdp-x{width:34px;height:34px;font-size:15px}
-.pdp-lang{flex:0 0 auto}
-.pdp-lang button{font-size:10.5px;padding:4px 7px}
+.pdp-lang{flex:0 0 auto;gap:6px}
 
 .pdp{max-width:1180px;margin:0 auto;padding:26px 20px 60px}
 .pdp-hero{display:grid;grid-template-columns:minmax(0,1.05fr) minmax(340px,.95fr);gap:36px;align-items:start}
@@ -1200,7 +1191,7 @@ html[lang="th"] .launch-band-in{font-weight:600}
 @media (max-width:899px){
   .pdp-head-in{padding:0 14px;height:54px}
   .pdp-crumb{font-size:10.5px;max-width:36%}
-  .pdp-lang button{font-size:10px;padding:3px 6px}
+  .pdp-lang{gap:6px}
   .pdp{padding:14px 14px calc(92px + env(safe-area-inset-bottom))}
   .pdp-hero{grid-template-columns:1fr;gap:14px}
   .pdp-media .pd-img{aspect-ratio:auto;max-height:min(58vh,520px);border-radius:14px}
@@ -1249,7 +1240,7 @@ html[lang="th"] .launch-band-in{font-weight:600}
 @media (max-width:560px){
   .pdp-crumb{display:none}
   .pdp-back{font-size:12.5px}
-  .pdp-lang button{font-size:9.5px;padding:3px 5px}
+  .pdp-lang button,.pdp-lang button .fl{width:22px;height:22px}
 }
 @media (min-width:900px){
   .pdp-info .pdp-buybox{margin-top:18px}
@@ -1444,10 +1435,8 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
     .util-note span { white-space: normal; overflow: visible; text-overflow: clip; }
     .util-alert { font-size: 11px; padding: 3px 8px; }
     .util-right { gap: 6px; }
-    .lang button { padding: 4px 6px; }
   }
   @media (max-width: 400px) {
-    .lang button { padding: 4px 5px; }
     .util-note { gap: 0; }
     .util-note i { display: none; }
   }
@@ -1463,7 +1452,7 @@ html[lang="en"] .sh-preview .pr .p-off{background:#067D62;color:#fff;border-radi
     .card-ship { font-size: 11px; white-space: normal; overflow: visible; text-overflow: clip; line-height: 1.3; }
     .card-brand { font-size: 11px; }
     .price-stack .p-off { font-size: 11px; }
-    .qc-lbl { font-size: 11px; max-width: 76px; }
+    .qc-lbl { font-size: 10.5px; }
     .svc-kicker, .svc-label { font-size: 11px; }
     .svc-sum, .svc-detail { font-size: 11px; }
     .gb-tag { font-size: 10.5px; }
@@ -1631,9 +1620,9 @@ html.xmas-season .aka i{
       <button class="util-a util-hide" type="button" onclick="startInstall()" data-i18n="install.short">앱 설치</button>
       <button class="util-a util-hide" type="button" onclick="openOv('brandOv')" data-i18n="util.brand">입점 문의</button>
       <div class="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="th" onclick="setLang('th',true)">TH</button>
-        <button type="button" data-lang="en" onclick="setLang('en',true)">EN</button>
-        <button type="button" data-lang="ko" onclick="setLang('ko',true)">KR</button>
+        <button type="button" data-lang="th" onclick="setLang('th',true)" aria-label="ภาษาไทย" title="ภาษาไทย"><span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#F4F5F8"/><rect width="24" height="4" fill="#A51931"/><rect y="4" width="24" height="3" fill="#F4F5F8"/><rect y="7" width="24" height="10" fill="#2D2A4A"/><rect y="17" width="24" height="3" fill="#F4F5F8"/><rect y="20" width="24" height="4" fill="#A51931"/></svg></span></button>
+        <button type="button" data-lang="en" onclick="setLang('en',true)" aria-label="English" title="English"><span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#FFFFFF"/><g fill="#D22B36"><rect y="0" width="24" height="1.85"/><rect y="3.7" width="24" height="1.85"/><rect y="7.4" width="24" height="1.85"/><rect y="11.1" width="24" height="1.85"/><rect y="14.8" width="24" height="1.85"/><rect y="18.5" width="24" height="1.85"/><rect y="22.15" width="24" height="1.85"/></g><rect width="11.5" height="12" fill="#2B3F8C"/><g fill="#FFFFFF"><circle cx="2.6" cy="2.5" r=".9"/><circle cx="5.75" cy="2.5" r=".9"/><circle cx="8.9" cy="2.5" r=".9"/><circle cx="4.15" cy="4.8" r=".9"/><circle cx="7.3" cy="4.8" r=".9"/><circle cx="10.35" cy="4.8" r=".9"/><circle cx="2.6" cy="7.1" r=".9"/><circle cx="5.75" cy="7.1" r=".9"/><circle cx="8.9" cy="7.1" r=".9"/><circle cx="4.15" cy="9.4" r=".9"/><circle cx="7.3" cy="9.4" r=".9"/><circle cx="10.35" cy="9.4" r=".9"/></g></svg></span></button>
+        <button type="button" data-lang="ko" onclick="setLang('ko',true)" aria-label="한국어" title="한국어"><span class="fl"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#FFFFFF"/><g transform="translate(6.2 6.2) rotate(45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(17.8 17.8) rotate(45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(17.8 6.2) rotate(-45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-2.4" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(6.2 17.8) rotate(-45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="1.35" width="2.6" height="1.05" rx=".35"/></g><circle cx="12" cy="12" r="4.9" fill="#D62B3E"/><path d="M12 7.1A4.9 4.9 0 0 0 12 16.9A2.45 2.45 0 0 1 12 12A2.45 2.45 0 0 0 12 7.1Z" fill="#2B4BB5"/></svg></span></button>
       </div>
     </div>
   </div>
@@ -1713,92 +1702,86 @@ html.xmas-season .aka i{
 
 <section class="hero-sec">
   <div class="wrap">
-    <div class="hero" id="hero">
-      <div class="hero-track" id="heroTrack">
+    <div class="hero" id="hero" aria-roledescription="carousel" aria-label="iamregent picks">
+      <div class="hero-view" id="heroView">
+        <div class="hero-track" id="heroTrack">
 
-        <div class="slide s4">
-          <div class="slide-copy">
-            <span class="kicker" data-i18n="h0.kicker">✨ NEW DROP · 디즈니 플러피 마리 2차</span>
-            <h1 data-i18n="h0.title">가방에 매다는 작은 수면 안대, 플러피 마리 키링</h1>
-            <p data-i18n="h0.sub">디즈니 플러피 마리 2차 신상이 방콕에 도착했습니다. 꿀잠 자는 마리 키링부터 접이식 장바구니·헬로키티 파우치까지 — 한국 창고에서 모아 합포장으로 보내드려요.</p>
-            <button class="hero-cta" type="button" onclick="openDetail('mariekey')" data-i18n="h0.cta">플러피 마리 보기</button>
-            <div class="hero-chips">
-              <span data-i18n="h0.c1">한정 신상</span>
-              <span data-i18n="h0.c2">฿79부터</span>
-              <span data-i18n="h0.c3">한국 창고 합포장</span>
+          <div class="slide hc hc1" role="link" tabindex="0" onclick="heroGo('newdrop')" onkeydown="heroKey(event,'newdrop')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc1.kicker">NEW DROP · 디즈니·산리오</span>
+              <h1 data-i18n="hc1.title">디즈니·산리오 신상</h1>
+              <p data-i18n="hc1.sub">플러피 마리 2차 · 헬로키티 · 마이멜로디</p>
             </div>
-          </div>
-          <div class="slide-visual" aria-hidden="true">
-            <figure class="v v1"><img src="img/mariekey.webp" alt=""><em data-i18n="h0.b1">수면 안대 키링</em></figure>
-            <figure class="v v2"><img src="img/mariebag.webp" alt=""><em data-i18n="h0.b2">접이식 가방</em></figure>
-            <figure class="v v3"><img src="img/kittypouch.webp" alt=""><em data-i18n="h0.b3">헬로키티 파우치</em></figure>
-          </div>
-        </div>
-
-        <div class="slide s1">
-          <div class="slide-copy">
-            <span class="kicker" data-i18n="h1.kicker">⚡ 방콕 창고 바로배송</span>
-            <h2 data-i18n="h1.title">방콕에서 1~2일, 한국 인기 상품 그대로</h2>
-            <p data-i18n="h1.sub">이미 방콕 창고에 있는 상품은 주문 다음 날 출고되어 태국 어디든 1~2일 안에 도착합니다.</p>
-            <button class="hero-cta" type="button" onclick="navGo('bkk')" data-i18n="h1.cta">방콕 바로배송 보기</button>
-            <div class="hero-chips">
-              <span data-i18n="h1.c1">1~2일 도착</span>
-              <span data-i18n="h1.c2">฿499 이상 무료배송</span>
-              <span data-i18n="h1.c3">PromptPay · 착불</span>
+            <div class="hc-art" aria-hidden="true">
+              <figure class="ha ha1"><img src="img/mariekey.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha2"><img src="img/mariebag.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha3"><img src="img/kittypouch.webp" alt="" loading="lazy" decoding="async"></figure>
             </div>
+            <span class="hero-cta" data-i18n="hc1.cta">신상 먼저 보기 →</span>
           </div>
-          <div class="slide-visual" aria-hidden="true">
-            <figure class="v v1"><img src="img/keyring.webp" alt=""><em data-i18n="h1.b1">가방 키링</em></figure>
-            <figure class="v v2"><img src="img/diffuser.webp" alt=""><em data-i18n="h1.b2">룸 디퓨저</em></figure>
-            <figure class="v v3"><img src="img/nailclaw.webp" alt=""><em data-i18n="h1.b3">네일·헤어 세트</em></figure>
-          </div>
-        </div>
 
-        <div class="slide s2">
-          <div class="slide-copy">
-            <span class="kicker" data-i18n="h2.kicker">✈️ 한국 창고 합포장</span>
-            <h2 data-i18n="h2.title">주문을 모아 보내면 배송비가 내려가요</h2>
-            <p data-i18n="h2.sub">한국 창고에서 주문을 모아 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.</p>
-            <button class="hero-cta" type="button" onclick="navGo('kr')" data-i18n="h2.cta">한국 합포장 보기</button>
-            <div class="hero-chips">
-              <span data-i18n="h2.c1">합포장 5~7일</span>
-              <span data-i18n="h2.c2">한국 정품 검수</span>
-              <span data-i18n="h2.c3">태국 내 1~2일</span>
+          <div class="slide hc hc2" role="link" tabindex="0" onclick="heroGo('beauty')" onkeydown="heroKey(event,'beauty')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc2.kicker">K-BEAUTY 라인업</span>
+              <h2 data-i18n="hc2.title">K-뷰티 베스트</h2>
+              <p data-i18n="hc2.sub">립틴트 · 시트 마스크팩 · 살롱 헤어마스크</p>
             </div>
-          </div>
-          <div class="slide-visual" aria-hidden="true">
-            <figure class="v v1"><img src="img/cardigan.webp" alt=""><em data-i18n="h2.b1">니트 가디건</em></figure>
-            <figure class="v v2"><img src="img/kpop.webp" alt=""><em data-i18n="h2.b2">포카 바인더</em></figure>
-            <figure class="v v3"><img src="img/maskpack.webp" alt=""><em data-i18n="h2.b3">마스크팩</em></figure>
-          </div>
-        </div>
-
-        <div class="slide s3">
-          <div class="slide-copy">
-            <span class="kicker" data-i18n="h3.kicker">💎 공동구매 · Prepaid</span>
-            <h2 data-i18n="h3.title">같이 사면 더 싸게, 선결제하면 한 번 더</h2>
-            <p data-i18n="h3.sub">같은 상품을 원하는 사람이 모이면 공동구매로 들여오고, 선결제하시면 일반가보다 저렴하게 우선 확보해 드립니다.</p>
-            <button class="hero-cta" type="button" onclick="navGo('groupbuy')" data-i18n="h3.cta">공동구매 보기</button>
-            <div class="hero-chips">
-              <span data-i18n="h3.c1">선결제 할인</span>
-              <span data-i18n="h3.c2">목표 수량 도달 시 출고</span>
-              <span data-i18n="h3.c3">요청도 함께</span>
+            <div class="hc-art" aria-hidden="true">
+              <figure class="ha ha1"><img src="img/liptint.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha2"><img src="img/maskpack.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha3"><img src="img/hairmask.webp" alt="" loading="lazy" decoding="async"></figure>
             </div>
+            <span class="hero-cta" data-i18n="hc2.cta">K-뷰티 보기 →</span>
           </div>
-          <div class="slide-visual" aria-hidden="true">
-            <figure class="v v1"><img src="img/liptint.webp" alt=""><em data-i18n="h3.b1">립틴트</em></figure>
-            <figure class="v v2"><img src="img/sauce.webp" alt=""><em data-i18n="h3.b2">분말 소스</em></figure>
-            <figure class="v v3"><img src="img/keyring.webp" alt=""><em data-i18n="h3.b3">키링</em></figure>
-          </div>
-        </div>
 
+          <div class="slide hc hc3" role="link" tabindex="0" onclick="heroGo('living')" onkeydown="heroKey(event,'living')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc3.kicker">K-LIVING &amp; 문구</span>
+              <h2 data-i18n="hc3.title">리빙·문구 인기템</h2>
+              <p data-i18n="hc3.sub">시 필사 노트 · 마이멜로디 약통 · 룸 디퓨저</p>
+            </div>
+            <div class="hc-art" aria-hidden="true">
+              <figure class="ha ha1"><img src="img/poetrynote.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha2"><img src="img/melodycase.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha3"><img src="img/diffuser.webp" alt="" loading="lazy" decoding="async"></figure>
+            </div>
+            <span class="hero-cta" data-i18n="hc3.cta">리빙·문구 보기 →</span>
+          </div>
+
+          <div class="slide hc hc4" role="link" tabindex="0" onclick="heroGo('groupbuy')" onkeydown="heroKey(event,'groupbuy')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc4.kicker">PREPAID 공동구매</span>
+              <h2 data-i18n="hc4.title">한국 합포장 공동구매</h2>
+              <p data-i18n="hc4.sub">가디건 · 포카 바인더 · 디퓨저 선결제 특가</p>
+            </div>
+            <div class="hc-art" aria-hidden="true">
+              <figure class="ha ha1"><img src="img/cardigan.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha2"><img src="img/kpop.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha3"><img src="img/diffuser.webp" alt="" loading="lazy" decoding="async"></figure>
+            </div>
+            <span class="hero-cta" data-i18n="hc4.cta">공동구매 보기 →</span>
+          </div>
+
+          <div class="slide hc hc5" role="link" tabindex="0" onclick="heroGo('request')" onkeydown="heroKey(event,'request')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc5.kicker">이거 사주세요</span>
+              <h2 data-i18n="hc5.title">이거 사주세요 요청관</h2>
+              <p data-i18n="hc5.sub">찾는 상품, 상품명만 적으면 접수 끝</p>
+            </div>
+            <div class="hc-art" aria-hidden="true">
+              <figure class="ha ha1"><img src="img/sauce.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha2"><img src="img/nailclaw.webp" alt="" loading="lazy" decoding="async"></figure>
+              <figure class="ha ha3"><img src="img/keyring.webp" alt="" loading="lazy" decoding="async"></figure>
+            </div>
+            <span class="hero-cta" data-i18n="hc5.cta">요청하러 가기 →</span>
+          </div>
+
+        </div>
       </div>
+      <button class="hn-btn hn-prev" type="button" onclick="heroStep(-1)" aria-label="이전 배너" title="이전 배너" data-i18n-aria="hc.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
+      <button class="hn-btn hn-next" type="button" onclick="heroStep(1)" aria-label="다음 배너" title="다음 배너" data-i18n-aria="hc.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
       <div class="hero-dots" id="heroDots"></div>
-      <div class="hero-nav">
-        <button class="hn-btn" type="button" onclick="heroStep(-1)" aria-label="prev">‹</button>
-        <span class="hn-count" id="heroCount">1 / 4</span>
-        <button class="hn-btn" type="button" onclick="heroStep(1)" aria-label="next">›</button>
-      </div>
+      <span class="hn-count" id="heroCount">1 / 3</span>
     </div>
   </div>
 </section>
@@ -2281,30 +2264,18 @@ var STR = {
     'nav.bkk': '방콕 바로배송', 'nav.kr': '한국 합포장', 'nav.group': '공동구매', 'nav.groupPill': 'Prepaid',
     'nav.req': '이거 사주세요', 'nav.reqPill': '요청', 'nav.new': '신상·출시 예정',
 
-    'h1.kicker': '⚡ 방콕 창고 바로배송',
-    'h1.title': '방콕에서 1~2일, 한국 인기 상품 그대로',
-    'h1.sub': '이미 방콕 창고에 있는 상품은 주문 다음 날 출고되어 태국 어디든 1~2일 안에 도착합니다.',
-    'h1.cta': '방콕 바로배송 보기',
-    'h1.c1': '1~2일 도착', 'h1.c2': '฿499 이상 무료배송', 'h1.c3': 'PromptPay · 착불',
-    'h1.b1': '가방 키링', 'h1.b2': '룸 디퓨저', 'h1.b3': '네일·헤어 세트',
-    'h2.kicker': '✈️ 한국 창고 합포장',
-    'h2.title': '주문을 모아 보내면 배송비가 내려가요',
-    'h2.sub': '한국 창고에서 주문을 모아 국제 합포장으로 보냅니다. 잘 나가는 상품은 방콕 창고에 대량 비축해 바로 보내드립니다.',
-    'h2.cta': '한국 합포장 보기',
-    'h2.c1': '합포장 5~7일', 'h2.c2': '한국 정품 검수', 'h2.c3': '태국 내 1~2일',
-    'h2.b1': '니트 가디건', 'h2.b2': '포카 바인더', 'h2.b3': '마스크팩',
-    'h0.kicker': '✨ NEW DROP · 디즈니 플러피 마리 2차',
-    'h0.title': '가방에 매다는 작은 수면 안대, 플러피 마리 키링',
-    'h0.sub': '디즈니 플러피 마리 2차 신상이 방콕에 도착했습니다. 꿀잠 자는 마리 키링부터 접이식 장바구니·헬로키티 파우치까지 — 한국 창고에서 모아 합포장으로 보내드려요.',
-    'h0.cta': '플러피 마리 보기',
-    'h0.c1': '한정 신상', 'h0.c2': '฿79부터', 'h0.c3': '한국 창고 합포장',
-    'h0.b1': '수면 안대 키링', 'h0.b2': '접이식 가방', 'h0.b3': '헬로키티 파우치',
-    'h3.kicker': '💎 공동구매 · Prepaid',
-    'h3.title': '같이 사면 더 싸게, 선결제하면 한 번 더',
-    'h3.sub': '같은 상품을 원하는 사람이 모이면 공동구매로 들여오고, 선결제하시면 일반가보다 저렴하게 우선 확보해 드립니다.',
-    'h3.cta': '공동구매 보기',
-    'h3.c1': '선결제 할인', 'h3.c2': '목표 수량 도달 시 출고', 'h3.c3': '요청도 함께',
-    'h3.b1': '립틴트', 'h3.b2': '분말 소스', 'h3.b3': '키링',
+
+    'hc1.kicker': 'NEW DROP · 디즈니·산리오', 'hc1.title': '디즈니·산리오 신상',
+    'hc1.sub': '플러피 마리 2차 · 헬로키티 · 마이멜로디', 'hc1.cta': '신상 먼저 보기 →',
+    'hc2.kicker': 'K-BEAUTY 라인업', 'hc2.title': 'K-뷰티 베스트',
+    'hc2.sub': '립틴트 · 시트 마스크팩 · 살롱 헤어마스크', 'hc2.cta': 'K-뷰티 보기 →',
+    'hc3.kicker': 'K-LIVING & 문구', 'hc3.title': '리빙·문구 인기템',
+    'hc3.sub': '시 필사 노트 · 마이멜로디 약통 · 룸 디퓨저', 'hc3.cta': '리빙·문구 보기 →',
+    'hc4.kicker': 'PREPAID 공동구매', 'hc4.title': '한국 합포장 공동구매',
+    'hc4.sub': '가디건 · 포카 바인더 · 디퓨저 선결제 특가', 'hc4.cta': '공동구매 보기 →',
+    'hc5.kicker': '이거 사주세요', 'hc5.title': '이거 사주세요 요청관',
+    'hc5.sub': '찾는 상품, 상품명만 적으면 접수 끝', 'hc5.cta': '요청하러 가기 →',
+    'qk.beauty': 'K-BEAUTY', 'hc.prev': '이전 배너', 'hc.next': '다음 배너',
 
     'deal.title': '오늘의 특가', 'deal.left': '마감까지',
     'deal.sub': '방콕 시간 자정까지 이 가격 · ฿499 이상 무료배송',
@@ -2566,30 +2537,18 @@ var STR = {
     'nav.bkk': 'Bangkok Express', 'nav.kr': 'Korea Bundle', 'nav.group': 'Group Buy', 'nav.groupPill': 'Prepaid',
     'nav.req': 'Buy for Me', 'nav.reqPill': 'Ask', 'nav.new': 'New & dropping soon',
 
-    'h1.kicker': '⚡ Bangkok Express',
-    'h1.title': 'Korea\'s hottest picks, at your door in 1–2 days',
-    'h1.sub': 'Already in our Bangkok stock — order today, it leaves the next day and lands anywhere in Thailand within 1–2 days.',
-    'h1.cta': 'Shop ready-to-ship',
-    'h1.c1': 'At your door in 1–2 days', 'h1.c2': 'Free shipping over ฿499', 'h1.c3': 'PromptPay • Cash on delivery',
-    'h1.b1': 'Bag charm', 'h1.b2': 'Room diffuser', 'h1.b3': 'Nail & hair set',
-    'h2.kicker': '✈️ Korea Bundle',
-    'h2.title': 'Order together, ship together — and save',
-    'h2.sub': 'We pool your orders at our Korea warehouse and send them in one consolidated shipment, so the shipping is split across everything you buy. Bestsellers are stocked in bulk in Bangkok for instant dispatch.',
-    'h2.cta': 'Shop Korea Bundle',
-    'h2.c1': 'Arrives in 5–7 days', 'h2.c2': 'Checked in Korea', 'h2.c3': '1–2 days in Thailand',
-    'h2.b1': 'Knit cardigan', 'h2.b2': 'Photocard binder', 'h2.b3': 'Sheet masks',
-    'h0.kicker': '✨ NEW DROP · Disney Fluffy Marie 2nd',
-    'h0.title': 'A tiny sleep mask for your bag — the Fluffy Marie keyring',
-    'h0.sub': 'The second Disney Fluffy Marie drop has landed. From the sleep-mask Marie keyring to the foldable market bag and Hello Kitty pouch, we pool orders at our Korea warehouse and send them in one consolidated shipment.',
-    'h0.cta': 'See Fluffy Marie',
-    'h0.c1': 'Limited new drop', 'h0.c2': 'From ฿79', 'h0.c3': 'Korea Bundle shipping',
-    'h0.b1': 'Sleep-mask keyring', 'h0.b2': 'Foldable bag', 'h0.b3': 'Hello Kitty pouch',
-    'h3.kicker': '💎 Group Buy · Prepaid',
-    'h3.title': 'Buy together, pay less — prepay and save even more',
-    'h3.sub': 'When several shoppers want the same item, we import it together. Prepay and you lock it in for less than the regular price.',
-    'h3.cta': 'See group buys',
-    'h3.c1': 'Extra discount with Prepaid', 'h3.c2': 'Ships once the target is met', 'h3.c3': 'Buy for Me requests welcome',
-    'h3.b1': 'Lip tint', 'h3.b2': 'Sauce powder', 'h3.b3': 'Keyring',
+
+    'hc1.kicker': 'NEW DROP · Disney & Sanrio', 'hc1.title': 'Disney & Sanrio new drop',
+    'hc1.sub': 'Fluffy Marie · Hello Kitty · My Melody', 'hc1.cta': 'See what\'s new →',
+    'hc2.kicker': 'K-BEAUTY LINEUP', 'hc2.title': 'K-Beauty best picks',
+    'hc2.sub': 'Lip tint · sheet mask · hair mask', 'hc2.cta': 'Shop K-Beauty →',
+    'hc3.kicker': 'K-LIVING & STATIONERY', 'hc3.title': 'Living & stationery picks',
+    'hc3.sub': 'Poetry note · pill case · diffuser', 'hc3.cta': 'Shop living →',
+    'hc4.kicker': 'PREPAID GROUP BUY', 'hc4.title': 'Korea Bundle group buy',
+    'hc4.sub': 'Cardigan · photocard binder · diffuser', 'hc4.cta': 'See group buys →',
+    'hc5.kicker': 'BUY FOR ME', 'hc5.title': 'We buy it for you',
+    'hc5.sub': 'Name the product — we find it in Korea', 'hc5.cta': 'Send a request →',
+    'qk.beauty': 'K-BEAUTY', 'hc.prev': 'Previous banner', 'hc.next': 'Next banner',
 
     'deal.title': 'Today\'s deals', 'deal.left': 'ends in',
     'deal.sub': 'Ends at midnight Bangkok time · Free shipping over ฿499',
@@ -2851,30 +2810,18 @@ var STR = {
     'nav.bkk': 'ส่งไวจาก กทม.', 'nav.kr': 'รวมส่งจากเกาหลี', 'nav.group': 'ซื้อร่วมกัน', 'nav.groupPill': 'พรีเพด',
     'nav.req': 'ฝากซื้อจากเกาหลี', 'nav.reqPill': 'รีเควสต์', 'nav.new': 'ใหม่ • กำลังจะมา',
 
-    'h1.kicker': '⚡ พร้อมส่งจาก กทม.',
-    'h1.title': 'ไอเท็มฮิตจากเกาหลี ส่งถึงบ้านคุณใน 1–2 วัน',
-    'h1.sub': 'ของพร้อมส่งที่สต็อกไว้ในกรุงเทพฯ กดวันนี้ ออกของวันถัดไป ถึงมือคุณทั่วไทยใน 1–2 วัน',
-    'h1.cta': 'ช้อปของพร้อมส่งเลย',
-    'h1.c1': 'ถึงมือใน 1–2 วัน', 'h1.c2': 'ส่งฟรีเมื่อครบ ฿499', 'h1.c3': 'พร้อมเพย์ • เก็บเงินปลายทาง',
-    'h1.b1': 'พวงกุญแจตุ๊กตา', 'h1.b2': 'ก้านไม้หอม', 'h1.b3': 'ชุดเล็บ–กิ๊บผม',
-    'h2.kicker': '✈️ รวมส่งจากเกาหลี',
-    'h2.title': 'สั่งรวมกันเป็นกล่องเดียว ประหยัดค่าส่งสุด ๆ',
-    'h2.sub': 'เรารวมออเดอร์ของคุณที่คลังเกาหลีแล้วส่งมาเป็นกล่องเดียว ค่าส่งเลยถูกกว่า ส่วนไอเท็มขายดีเราสต็อกไว้ที่กรุงเทพฯ พร้อมส่งทันที',
-    'h2.cta': 'ดูสินค้ารวมส่งจากเกาหลี',
-    'h2.c1': 'รวมส่งจากเกาหลี 5–7 วัน', 'h2.c2': 'ตรวจของแท้จากเกาหลี', 'h2.c3': 'ส่งในไทย 1–2 วัน',
-    'h2.b1': 'เสื้อนิตคาร์ดิแกน', 'h2.b2': 'อัลบั้มโฟโต้การ์ด', 'h2.b3': 'มาส์กหน้า',
-    'h0.kicker': '✨ NEW DROP · ดิสนีย์ ฟลัฟฟี่ มารี รอบ 2',
-    'h0.title': 'ที่ปิดตาตัวจิ๋วห้อยกระเป๋า — พวงกุญแจฟลัฟฟี่ มารี',
-    'h0.sub': 'คอลเลกชันดิสนีย์ ฟลัฟฟี่ มารี รอบ 2 มาถึงกรุงเทพฯ แล้ว ตั้งแต่พวงกุญแจมารีรูปที่ปิดตา ไปจนถึงถุงช้อปปิ้งพับได้และกระเป๋าเฮลโลคิตตี้ เรารวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว',
-    'h0.cta': 'ดูคอลเลกชันฟลัฟฟี่ มารี',
-    'h0.c1': 'ลิมิเต็ดใหม่', 'h0.c2': 'เริ่ม ฿79', 'h0.c3': 'รวมส่งจากคลังเกาหลี',
-    'h0.b1': 'พวงกุญแจทรงที่ปิดตา', 'h0.b2': 'ถุงพับได้', 'h0.b3': 'กระเป๋าเฮลโลคิตตี้',
-    'h3.kicker': '💎 ซื้อร่วมกัน • พรีเพด',
-    'h3.title': 'ซื้อด้วยกันยิ่งถูก จ่ายล่วงหน้าถูกกว่าเดิมอีก',
-    'h3.sub': 'ถ้ามีคนอยากได้ไอเท็มเดียวกันหลายคน เรารวมออเดอร์นำเข้าให้ และถ้าจ่ายล่วงหน้า (Prepaid) จะล็อกราคาถูกกว่าปกติไว้ให้เลย',
-    'h3.cta': 'ดูดีลซื้อร่วมกัน',
-    'h3.c1': 'ถูกกว่าด้วยราคาพรีเพด', 'h3.c2': 'ครบเป้าหมายแล้วออกของ', 'h3.c3': 'ฝากซื้อได้ด้วยนะ',
-    'h3.b1': 'ลิปทินท์', 'h3.b2': 'ผงซอสเกาหลี', 'h3.b3': 'พวงกุญแจ',
+
+    'hc1.kicker': 'NEW DROP · ดิสนีย์ & ซานริโอ', 'hc1.title': 'ดิสนีย์ & ซานริโอ ของใหม่',
+    'hc1.sub': 'ฟลัฟฟี่ มารี รอบ 2 · เฮลโลคิตตี้ · มายเมโลดี้', 'hc1.cta': 'ดูของใหม่ก่อนใคร →',
+    'hc2.kicker': 'K-BEAUTY ไลน์อัป', 'hc2.title': 'K-Beauty ยอดนิยม',
+    'hc2.sub': 'ลิปทินต์ · มาส์กชีต · ทรีตเมนต์ผมซาลอน', 'hc2.cta': 'ดู K-Beauty →',
+    'hc3.kicker': 'K-LIVING & เครื่องเขียน', 'hc3.title': 'ของใช้บ้าน & เครื่องเขียน',
+    'hc3.sub': 'สมุดคัดลายมือกลอนเกาหลี · กล่องยา มายเมโลดี้ · ก้านไม้หอม', 'hc3.cta': 'ดูของใช้บ้าน →',
+    'hc4.kicker': 'พรีเพด ซื้อร่วมกัน', 'hc4.title': 'รวมส่ง + ซื้อร่วมกัน',
+    'hc4.sub': 'คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · ก้านไม้หอม ราคาพรีเพด', 'hc4.cta': 'ดูซื้อร่วมกัน →',
+    'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — โต๊ะรับคำขอ',
+    'hc5.sub': 'พิมพ์ชื่อสินค้าที่อยากได้ เราหาให้จากเกาหลี', 'hc5.cta': 'ส่งคำขอฝากซื้อ →',
+    'qk.beauty': 'K-BEAUTY', 'hc.prev': 'แบนเนอร์ก่อนหน้า', 'hc.next': 'แบนเนอร์ถัดไป',
 
     'deal.title': 'ดีลพิเศษวันนี้', 'deal.left': 'เหลือเวลา',
     'deal.sub': 'ราคานี้ถึงเที่ยงคืนเวลาไทย · ส่งฟรีเมื่อครบ ฿499',
@@ -3737,6 +3684,13 @@ function esc(s) {
   });
 }
 function el(id) { return document.getElementById(id); }
+/* [2026-12-26] 원형 국기 인라인 SVG (TH=태국 · EN=미국 US · KR=대한민국) — 4개 홈페이지 통일, 이모지 금지 */
+var LANG_NAMES = { th: 'ภาษาไทย', en: 'English', ko: '한국어' };
+function flagSVG(l) {
+  if (l === 'th') return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#F4F5F8"/><rect width="24" height="4" fill="#A51931"/><rect y="4" width="24" height="3" fill="#F4F5F8"/><rect y="7" width="24" height="10" fill="#2D2A4A"/><rect y="17" width="24" height="3" fill="#F4F5F8"/><rect y="20" width="24" height="4" fill="#A51931"/></svg>';
+  if (l === 'en') return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#FFFFFF"/><g fill="#D22B36"><rect y="0" width="24" height="1.85"/><rect y="3.7" width="24" height="1.85"/><rect y="7.4" width="24" height="1.85"/><rect y="11.1" width="24" height="1.85"/><rect y="14.8" width="24" height="1.85"/><rect y="18.5" width="24" height="1.85"/><rect y="22.15" width="24" height="1.85"/></g><rect width="11.5" height="12" fill="#2B3F8C"/><g fill="#FFFFFF"><circle cx="2.6" cy="2.5" r=".9"/><circle cx="5.75" cy="2.5" r=".9"/><circle cx="8.9" cy="2.5" r=".9"/><circle cx="4.15" cy="4.8" r=".9"/><circle cx="7.3" cy="4.8" r=".9"/><circle cx="10.35" cy="4.8" r=".9"/><circle cx="2.6" cy="7.1" r=".9"/><circle cx="5.75" cy="7.1" r=".9"/><circle cx="8.9" cy="7.1" r=".9"/><circle cx="4.15" cy="9.4" r=".9"/><circle cx="7.3" cy="9.4" r=".9"/><circle cx="10.35" cy="9.4" r=".9"/></g></svg>';
+  return '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect width="24" height="24" fill="#FFFFFF"/><g transform="translate(6.2 6.2) rotate(45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(17.8 17.8) rotate(45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(17.8 6.2) rotate(-45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-2.4" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="6" height="1.05" rx=".35"/></g><g transform="translate(6.2 17.8) rotate(-45)" fill="#1B1B2F"><rect x="-3" y="-2.4" width="6" height="1.05" rx=".35"/><rect x="-3" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="-.52" width="2.6" height="1.05" rx=".35"/><rect x="-3" y="1.35" width="2.6" height="1.05" rx=".35"/><rect x=".4" y="1.35" width="2.6" height="1.05" rx=".35"/></g><circle cx="12" cy="12" r="4.9" fill="#D62B3E"/><path d="M12 7.1A4.9 4.9 0 0 0 12 16.9A2.45 2.45 0 0 1 12 12A2.45 2.45 0 0 0 12 7.1Z" fill="#2B4BB5"/></svg>';
+}
 function byId(id) { for (var i = 0; i < PRODUCTS.length; i++) if (PRODUCTS[i].id === id) return PRODUCTS[i]; return null; }
 function money(n) { return '฿' + Number(n).toLocaleString('en-US'); }
 function pct(p) { return p.was && p.was > p.price ? Math.round((1 - p.price / p.was) * 100) : 0; }
@@ -3894,56 +3848,93 @@ function setLang(l, manual) {
   try { if (window.RegentCRM && RegentCRM.setLang) RegentCRM.setLang(l); } catch (e) {}
 }
 
-/* ---------- hero ---------- */
-function heroN() { var t = el('heroTrack'); var n = t ? t.querySelectorAll('.slide').length : 0; return n || 3; }
+/* ---------- hero (multi-card carousel · EVEANDBOY style 2026-12-26) ---------- */
+var heroPage = 0, heroPages = 1, heroTimer = null, heroSwipedAt = 0;
+function heroSlides() { var t = el('heroTrack'); return t ? Array.prototype.slice.call(t.querySelectorAll('.slide')) : []; }
+function heroN() { return heroSlides().length || 5; }
+function heroMetrics() {
+  var track = el('heroTrack'), view = el('heroView');
+  if (!track || !view) return null;
+  var slides = heroSlides();
+  if (!slides.length) return null;
+  var w = slides[0].getBoundingClientRect().width;
+  if (!w) return null;
+  var cs = getComputedStyle(track);
+  var gap = parseFloat(cs.columnGap || cs.gap) || 0;
+  var vcs = getComputedStyle(view);
+  var vw = view.clientWidth - (parseFloat(vcs.paddingLeft) || 0) - (parseFloat(vcs.paddingRight) || 0);
+  var n = slides.length;
+  var vis = Math.max(1, Math.round((vw + gap) / (w + gap) - 0.02));
+  vis = Math.min(vis, n);
+  var pages = Math.max(1, n - vis + 1);
+  var trackW = n * w + (n - 1) * gap;
+  var maxTx = Math.max(0, trackW - vw);
+  return { w: w, gap: gap, vw: vw, vis: vis, pages: pages, maxTx: maxTx, step: w + gap, n: n };
+}
 function renderHeroDots() {
   var box = el('heroDots');
   if (!box) return;
-  var n = heroN(), out = [];
-  for (var i = 0; i < n; i++) out.push('<button type="button" class="' + (i === heroIdx ? 'on' : '') + '" aria-label="slide ' + (i + 1) + '" onclick="goHero(' + i + ');restartHero()"></button>');
+  var m = heroMetrics();
+  heroPages = m ? m.pages : 1;
+  if (heroPage > heroPages - 1) heroPage = heroPages - 1;
+  if (heroPage < 0) heroPage = 0;
+  var out = [];
+  for (var i = 0; i < heroPages; i++) out.push('<button type="button" class="' + (i === heroPage ? 'on' : '') + '" aria-label="slide ' + (i + 1) + '" onclick="goHero(' + i + ');restartHero()"></button>');
   box.innerHTML = out.join('');
 }
 function goHero(i) {
   var track = el('heroTrack');
-  if (!track) return;
-  var n = heroN();
-  heroIdx = ((i % n) + n) % n;
-  track.style.transform = 'translateX(-' + (heroIdx * 100) + '%)';
-  el('heroCount').textContent = (heroIdx + 1) + ' / ' + n;
-  el('heroDots').querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === heroIdx); });
+  var m = heroMetrics();
+  if (!track || !m) return;
+  heroPages = m.pages;
+  heroPage = ((i % heroPages) + heroPages) % heroPages;
+  var tx = Math.min(heroPage * m.step, m.maxTx);
+  track.style.transform = 'translateX(-' + tx.toFixed(1) + 'px)';
+  var cnt = el('heroCount');
+  if (cnt) cnt.textContent = (heroPage + 1) + ' / ' + heroPages;
+  var dots = el('heroDots');
+  if (dots) dots.querySelectorAll('button').forEach(function (b, k) { b.classList.toggle('on', k === heroPage); });
 }
-function heroStep(d) { goHero(heroIdx + d); restartHero(); }
+function heroStep(d) { goHero(heroPage + d); restartHero(); }
 function restartHero() {
   clearInterval(heroTimer);
-  heroTimer = setInterval(function () { goHero(heroIdx + 1); }, 6500);
+  heroTimer = setInterval(function () { goHero(heroPage + 1); }, 5200);
 }
+function heroGo(k) {
+  if (heroSwipedAt && Date.now() - heroSwipedAt < 400) return;
+  if (k === 'newdrop') { curQuery = ''; var qi = el('q'); if (qi) qi.value = ''; var qc = el('qClear'); if (qc) qc.classList.remove('on'); curSort = 'new'; var ss = el('sortSel'); if (ss) ss.value = 'new'; chipGo('all'); scrollTo2('shop'); return; }
+  if (k === 'beauty') { chipGo('c:skincare'); scrollTo2('soon'); return; }
+  if (k === 'living') { chipGo('c:living'); scrollTo2('shop'); return; }
+  if (k === 'groupbuy') { navGo('groupbuy'); return; }
+  if (k === 'request') { navGo('request'); return; }
+  if (k === 'deal') { navGo('deal'); return; }
+  if (k === 'soon') { navGo('new'); return; }
+  if (k === 'bkk') { navGo('bkk'); return; }
+  if (k === 'kr') { navGo('kr'); return; }
+}
+function heroKey(e, k) { if (e.key === 'Enter' || e.key === ' ' || e.keyCode === 13 || e.keyCode === 32) { if (e.preventDefault) e.preventDefault(); heroGo(k); } }
 
-/* ---------- quick categories ---------- */
-var QUICK_SPECIAL = [
-  { k: 'bkk', ico: '⚡', label: { ko: '방콕 바로배송', en: 'Bangkok Express', th: 'สต็อก กทม.' } },
-  { k: 'kr', ico: '✈️', label: { ko: '한국 합포장', en: 'Korea Bundle', th: 'รวมส่งจากเกาหลี' } },
-  { k: 'gb', ico: '💎', label: { ko: '공동구매', en: 'Group Buy', th: 'ซื้อร่วมกัน' } },
-  { k: 'req', ico: '🙋', label: { ko: '이거 사주세요', en: 'Buy for Me', th: 'ฝากซื้อ' } }
+/* ---------- quick categories (5 icon tiles · 2026-12-26) ---------- */
+var QUICK_TILES = [
+  { k: 'beauty', label: 'qk.beauty', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M19.5 16.5V10.2c0-1.9 1.5-3.4 3.4-3.4h2.2c1.9 0 3.4 1.5 3.4 3.4v6.3z" fill="#FF6B9E"/><rect x="16.5" y="16.5" width="15" height="8.5" rx="2.4" fill="#3B6DFC"/><rect x="14.5" y="25" width="19" height="5" rx="2.5" fill="#FDC121"/><rect x="17" y="30" width="14" height="12" rx="3.2" fill="#3B6DFC"/><path d="M35.5 9.5l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z" fill="#FDC121"/></svg>' },
+  { k: 'deal', label: 'nav.deal', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M9 13.5A3.5 3.5 0 0 1 12.5 10h23a3.5 3.5 0 0 1 3.5 3.5v4.2a3.3 3.3 0 0 0 0 6.6v4.2A3.5 3.5 0 0 1 35.5 32h-23A3.5 3.5 0 0 1 9 28.5v-4.2a3.3 3.3 0 0 0 0-6.6z" fill="#FFF4D1" stroke="#FDC121" stroke-width="2.6" stroke-linejoin="round"/><circle cx="18.5" cy="18.5" r="2.9" fill="#3B6DFC"/><circle cx="29.5" cy="23.5" r="2.9" fill="#3B6DFC"/><path d="M30.5 14.5l-13 13" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/></svg>' },
+  { k: 'soon', label: 'nav.new', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9.5c-6.4 0-10.6 4.6-10.6 11v6.2l-3.2 4.8c-.5.8.1 1.9 1.1 1.9h25.4c1 0 1.6-1.1 1.1-1.9l-3.2-4.8v-6.2c0-6.4-4.2-11-10.6-11z" fill="#E4ECFF" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><path d="M20 37.5a4.2 4.2 0 0 0 8 0" stroke="#3B6DFC" stroke-width="2.8" stroke-linecap="round"/><path d="M24 4.8v2.6" stroke="#FDC121" stroke-width="3.2" stroke-linecap="round"/><path d="M37.5 8.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#FDC121"/></svg>' },
+  { k: 'bkk', label: 'nav.bkk', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 18.5h7M5 24.5h6M7.5 30.5h6" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/><path d="M28.5 8L14.5 27h7.7l-1.9 13.5L35 20.5h-8z" fill="#3B6DFC"/></svg>' },
+  { k: 'kr', label: 'nav.kr', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7L8.5 14.6v18.8L24 41l15.5-7.6V14.6z" fill="#E4ECFF" stroke="#3B6DFC" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14.6L24 22.2l15.5-7.6M24 22.2V41" stroke="#3B6DFC" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M24 7.4v14.8" stroke="#FDC121" stroke-width="4" stroke-linecap="round"/></svg>' }
 ];
 function renderQuick() {
   var box = el('quickRow');
   if (!box) return;
-  var html = CATS.map(function (c) {
-    var on = curCat === c.k && curFilter === 'all';
-    return '<button type="button" class="qc' + (on ? ' on' : '') + '" onclick="setCat(\'' + c.k + '\')">' +
-      '<span class="qc-ico">' + c.ico + '</span><span class="qc-lbl">' + esc(pick(c.label)) + '</span></button>';
-  }).join('');
-  html += QUICK_SPECIAL.map(function (s) {
-    var on = (s.k === curFilter) || false;
+  box.innerHTML = QUICK_TILES.map(function (s) {
+    var on = s.k === 'beauty' ? (curCat === 'skincare' && !curQuery) : (curFilter === s.k && !curQuery);
     return '<button type="button" class="qc' + (on ? ' on' : '') + '" onclick="quickGo(\'' + s.k + '\')">' +
-      '<span class="qc-ico">' + s.ico + '</span><span class="qc-lbl">' + esc(pick(s.label)) + '</span></button>';
+      '<span class="qc-ico">' + s.ico + '</span><span class="qc-lbl">' + esc(t(s.label)) + '</span></button>';
   }).join('');
-  box.innerHTML = html;
 }
 function quickGo(k) {
-  if (k === 'gb') { navGo('groupbuy'); return; }
-  if (k === 'req') { navGo('request'); return; }
-  navGo(k);
+  if (k === 'deal') { navGo('deal'); return; }
+  if (k === 'soon') { navGo('new'); return; }
+  heroGo(k);
 }
 
 /* ---------- chips / sort ---------- */
@@ -4554,7 +4545,7 @@ function renderDetail() {
       '<button class="pdp-back" type="button" onclick="closeOv(\'pdOv\')"><span class="arw" aria-hidden="true">←</span>' + esc(t('pdp.back')) + '</button>' +
       '<div class="pdp-crumb">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) + '</div>' +
       '<div class="lang pdp-lang" role="group" aria-label="Language">' + LANGS.map(function (l) {
-        return '<button type="button" data-lang="' + l + '" class="' + (lang === l ? 'on' : '') + '" onclick="setLang(\'' + l + '\',true)">' + (l === 'ko' ? 'KR' : l.toUpperCase()) + '</button>';
+        return '<button type="button" data-lang="' + l + '" class="' + (lang === l ? 'on' : '') + '" onclick="setLang(\'' + l + '\',true)" aria-label="' + LANG_NAMES[l] + '" title="' + LANG_NAMES[l] + '"><span class="fl">' + flagSVG(l) + '</span></button>';
       }).join('') + '</div>' +
       '<button class="x-btn pdp-x" type="button" onclick="closeOv(\'pdOv\')" aria-label="close">✕</button>' +
     '</div></div>' +
@@ -5812,6 +5803,18 @@ function registerSW() {
     hero.addEventListener('mouseenter', function () { clearInterval(heroTimer); });
     hero.addEventListener('mouseleave', restartHero);
   }
+  var hview = el('heroView');
+  if (hview) {
+    var htx0 = null, hty0 = null;
+    hview.addEventListener('touchstart', function (e) { if (!e.touches || e.touches.length !== 1) return; htx0 = e.touches[0].clientX; hty0 = e.touches[0].clientY; }, { passive: true });
+    hview.addEventListener('touchend', function (e) {
+      if (htx0 === null) return;
+      var t1 = e.changedTouches[0]; var dx = t1.clientX - htx0, dy = t1.clientY - hty0; htx0 = null; hty0 = null;
+      if (Math.abs(dx) < 36 || Math.abs(dx) < Math.abs(dy) * 1.2) return;
+      heroSwipedAt = Date.now(); heroStep(dx < 0 ? 1 : -1);
+    }, { passive: true });
+  }
+  window.addEventListener('resize', function () { clearTimeout(window.__heroRz); window.__heroRz = setTimeout(function () { renderHeroDots(); goHero(heroPage); }, 120); });
   var q = el('q');
   if (q) {
     q.addEventListener('input', function () {
