@@ -140,11 +140,13 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 
 /* ---------- header ---------- */
 /* [2026-12-26] 헤더 2단 구조 — 1단(.hd-in: 로고 | 검색 | 마이·장바구니·로그인) 아래 아주 연한 구분선(#EFF1F5)을 두고 2단(.nav: .aka 3개국어 표기 | 메인메뉴)이 이어진다 */
-/* [2026-12-26] 스크롤 고정 — 1단(.hd)+2단(.nav)을 .site-hd-wrap 하나로 묶어 sticky. 폭별 .hd 높이가 달라도 틈 0px·겹침 0px */
+/* [2026-12-26] 스크롤 고정 — 1단(.hd)만 sticky(맨 위 6px 바 아래). 2단(.nav: 3개국어 표기+메인메뉴)은 일반 흐름이라 스크롤하면 위로 올라가 사라진다.
+   .site-hd-wrap 은 display:contents(박스 없음) — sticky .hd 의 기준 상자를 body 로 두어 페이지 끝까지 고정되게 한다.
+   (래퍼가 nav 까지만 감싸는 상자로 남으면 sticky 가 nav 높이 37px 만에 풀려 1단까지 같이 올라간다.) */
 /* [2026-12-26] 상단 6px 공식 컬러 바 — 스크롤해도 화면 맨 위에 항상 고정(고은이네 .rainbow-bar 와 같은 6px·fixed 방식). 공식 블루 #3B6DFC 50% + 옐로우 #FDC121 50% — 가운데 흰색 없이 한 줄 50:50 */
 .iam-bar{position:fixed;top:0;left:0;right:0;z-index:65;height:6px;pointer-events:none;background:linear-gradient(90deg,#3B6DFC 0 50%,#FDC121 50% 100%)}
-.site-hd-wrap{position:sticky;top:6px;z-index:40;background:#fff}
-.hd{position:relative;background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02)}
+.site-hd-wrap{display:contents}
+.hd{position:sticky;top:6px;z-index:40;background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02)}
 .hd-in{
   max-width:var(--max);margin:0 auto;padding:6px 18px;min-height:76px; /* [2026-12-26] 1단 위아래 여백 축소 — 로고(64px)가 연한 구분선에 쫀쫀하게 붙는다 */
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
@@ -271,7 +273,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
 
 /* ---------- main nav ---------- */
 /* [2026-12-26] 헤더 2단 구조 — .hd-in 에는 1단(로고 | 검색 | 마이·장바구니·로그인)만 두고,
-   2단(.nav)은 왼쪽에 .aka 3개국어 표기 · 오른쪽 끝에 메인메뉴(카테고리 + nav-item)를 나열한다.
+   2단(.nav)은 왼쪽에 .aka 3개국어 표기 · 오른쪽 끝에 메인메뉴(카테고리 + nav-item)를 나열한다. .nav 는 sticky 아님(스크롤하면 1단 뒤로 올라가 사라진다).
    폭이 모자라면 메뉴가 다음 줄로 자연스럽게 내려가고(오른쪽 정렬), 좁은 화면에서는 가로 스크롤. */
 .nav{background:#fff;border-bottom:1px solid var(--line);position:relative;z-index:34}
 .nav-in{max-width:var(--max);margin:0 auto;padding:0 18px;display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:0 12px;min-width:0}
@@ -1572,8 +1574,8 @@ html.xmas-season{scroll-padding-top:42px}
 html.xmas-season body{padding-top:42px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:50;height:36px;width:100%;background-color:#fff;background-image:url('/xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
 html.xmas-season .iam-bar{top:36px}
-html.xmas-season .site-hd-wrap{top:42px}
-@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .iam-bar{top:26px}html.xmas-season .site-hd-wrap{top:32px}}
+html.xmas-season .hd{top:42px}
+@media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:32px}html.xmas-season body{padding-top:32px}html.xmas-season .iam-bar{top:26px}html.xmas-season .hd{top:32px}}
 /* [2026-12-24] 크리스마스 시즌(12/1~12/25) 로고와 맞춘 .aka 샴페인 골드 톤 — 12/26 자동 복귀 */
 html.xmas-season .aka{
   background:linear-gradient(90deg,#8C6B32 0%,#B8934E 50%,#9E7B3B 100%);
@@ -4356,8 +4358,9 @@ function navGo(target, silent) {
 function scrollTo2(id) {
   var n = el(id);
   if (!n) return;
-  var wrap = document.querySelector('.site-hd-wrap'), hd = document.querySelector('.hd'), nv = document.querySelector('nav.nav');
-  var headH = wrap ? wrap.offsetHeight : ((hd ? hd.offsetHeight : 70) + (nv ? nv.offsetHeight : 0));
+  /* [2026-12-26] 2단(.nav)은 스크롤 아웃되므로 오프셋은 고정 높이 = 상단 바(6 / 시즌 42·32) + 1단 .hd 높이 + 14 */
+  var hd = document.querySelector('.hd');
+  var headH = hd ? hd.offsetHeight : 93;
   var topBar = document.documentElement.classList.contains('xmas-season') ? (window.matchMedia('(max-width:720px)').matches ? 32 : 42) : 6;
   var off = topBar + headH + 14;
   var y = n.getBoundingClientRect().top + window.pageYOffset - off;
