@@ -1593,14 +1593,60 @@ html.xmas-season header{top:36px}
 /* ③ 히어로 슬라이드 2 (노랑 인용문) — 밝은 사진 구간 위 기능적 스크림: rgba(31,43,123) 0.28~0.35 선형 그라데이션 */
 .hero-slide[data-slide="1"] .hero-scrim { background: linear-gradient(90deg, rgba(31,43,123,0.28) 0%, rgba(31,43,123,0.35) 22%, rgba(31,43,123,0.35) 70%, rgba(31,43,123,0.20) 100%); }
 </style>
+<style id="gold-hover-lift-1226-css">
+/* [2026-12-26] 리젠트 골드 업그레이드 + 카드 호버 리프트 (대표 지시)
+   ① 헤더 메인 로고(hover/focus-visible) = 네이비 → 골드(#C59B27) 1:1 크로스페이드
+   ② 푸터 흰 로고(hover) = 화이트 → 골드(#C59B27) 1:1 크로스페이드
+   ③ 언어 전환 탭(KR/EN/TH) 활성 = 골드 배경 + 로열 네이비 글씨 (#news-filters 연도 칩은 기존 네이비 유지)
+   ④ #business CORE SERVICES 5장 · BUSINESS AREAS 4장 = hover 시 살짝 떠오름(translateY -4px) + 은은한 섀도우
+   로고 골드 이미지 cibi-regent-h-gold.png(1200×360)는 regent-logo.png / regent-logo-white.png와 알파 100% 동일. */
+.brand { position: relative; display: inline-block; line-height: 0; }
+.brand > img { transition: opacity .22s ease; }
+.brand > img[data-role="gold-hover"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+.foot-logo-wrap { position: relative; display: inline-block; vertical-align: top; line-height: 0; }
+.foot-logo-wrap > .foot-logo-img { transition: opacity .22s ease; }
+.foot-logo-wrap > img[data-role="gold-hover"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
+@media (hover: hover) and (pointer: fine) {
+  .brand:hover > img:not([data-role="gold-hover"]) { opacity: 0; }
+  .brand:hover > img[data-role="gold-hover"] { opacity: 1; }
+  .foot-logo-wrap:hover > .foot-logo-img:not([data-role="gold-hover"]) { opacity: 0; }
+  .foot-logo-wrap:hover > img[data-role="gold-hover"] { opacity: 1; }
+}
+.brand:focus-visible > img:not([data-role="gold-hover"]) { opacity: 0; }
+.brand:focus-visible > img[data-role="gold-hover"] { opacity: 1; }
+/* 크리스마스 시즌(xmas-season)에는 헤더 기본 로고가 xmas 로고로 바뀌므로 골드 오버레이·페이드 비활성 */
+html.xmas-season .brand > img[data-role="gold-hover"] { display: none; }
+html.xmas-season .brand:hover > img:not([data-role="gold-hover"]),
+html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opacity: 1; }
+/* ③ 언어 전환 탭 활성 — 클래식 리젠트 골드 배경 + 로열 네이비 글씨 */
+.lang-switch .lang-btn.active, .lang-switch .lang-btn.active:hover { background: var(--gold); color: var(--navy); box-shadow: none; }
+/* ④ 주요 업무 5장 / 사업 영역 4장 — hover 가능한 포인터에서만(모바일 터치 고정 방지) */
+#business .core-grid > div,
+#business .biz-cell { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+@media (hover: hover) and (pointer: fine) {
+  #business .core-grid > div:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(31, 43, 123, 0.32);
+    border-color: rgba(197, 155, 39, 0.55) !important;
+    border-top-color: #C59B27 !important;
+  }
+  #business .biz-cell:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(31, 43, 123, 0.16);
+    border-color: rgba(197, 155, 39, 0.75);
+    border-left-color: #C59B27;
+  }
+}
+</style>
 </head>
 <body class="lang-ko">
 
 <header>
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
-      <img src="regent-logo.png?v=11" alt="REGENT INTERNATIONAL" width="1200" height="360">
-      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png?v=5';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
+      <img class="brand-logo" src="regent-logo.png?v=11" alt="REGENT INTERNATIONAL" width="1200" height="360">
+      <img class="brand-logo-gold" data-role="gold-hover" src="cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async">
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img:not([data-role="gold-hover"])');if(i){i.src='regent-logo-xmas.png?v=5';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </a>
     <div class="nav-shop m-shop" id="mShop">
       <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop menu">
@@ -2802,8 +2848,11 @@ html.xmas-season header{top:36px}
 
 <footer>
   <div class="wrap">
-    <div style="margin-bottom:24px;">
-      <img class="foot-logo-img" src="regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360">
+    <div style="margin-bottom:24px;line-height:0;font-size:0;">
+      <span class="foot-logo-wrap">
+        <img class="foot-logo-img" src="regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360">
+        <img class="foot-logo-img foot-logo-gold" data-role="gold-hover" src="cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async">
+      </span>
     </div>
     <div class="foot-grid">
       <div class="foot-box">
