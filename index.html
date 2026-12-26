@@ -940,16 +940,37 @@
     background: #1f2b7b; color: #cbd5e1; padding: 52px 0 38px;
     border-top: 3px solid var(--gold);
   }
-  .foot-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 28px; }
-  @media (max-width: 680px) { .foot-grid { grid-template-columns: 1fr; } }
-  .foot-box h4 {
-    color: var(--gold-light); font-size: 12px; font-weight: 900; letter-spacing: 0.12em;
-    text-transform: uppercase; margin-bottom: 10px;
+  /* [2026-12-26 #38419·#38438] 4개 사이트 공통 4단 푸터 골격(삼양 기준) — 고객센터 · 바로가기 · 패밀리 사이트 · 브랜드 SNS */
+  .foot-grid { display: grid; grid-template-columns: 1.15fr .85fr .85fr .95fr; gap: 26px; align-items: start; }
+  @media (max-width: 900px) {
+    .foot-grid { grid-template-columns: 1fr 1fr; gap: 20px; }
+    .foot-right { grid-column: 1 / -1; flex-direction: row; flex-wrap: wrap; align-items: center; gap: 10px; }
+    .foot-brandline small { display: none; }
   }
+  .foot-box h4 {
+    color: var(--gold-light); font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    line-height: 1.5; margin: 0 0 12px;
+  }
+  .foot-hours { font-size: 11.5px; color: #cbd5e1; margin: 0 0 4px; line-height: 1.6; }
+  .foot-mail { display: inline-block; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none; margin: 2px 0 12px; word-break: break-all; }
+  .foot-mail:hover { color: var(--gold-light); }
+  .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
+  .foot-links li { min-width: 0; }
+  .foot-links li a, .foot-links li button { background: none; border: 0; padding: 0; color: #e2e8f0; font-size: 12px; font-weight: 500; font-family: inherit; text-decoration: none; cursor: pointer; text-align: left; line-height: 1.4; }
+  .foot-links li a:hover, .foot-links li button:hover { color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(219, 184, 87, 0.75); }
+  .foot-right { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
+  .foot-brandline { font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: 0.01em; }
+  .foot-brandline small { display: block; font-size: 10.5px; font-weight: 500; color: #cbd5e1; margin-top: 4px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .foot-snspill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(219, 184, 87, 0.55); border-radius: 999px; padding: 8px 14px; font-size: 11.5px; font-weight: 500; color: #ffffff; text-decoration: none; }
+  .foot-snspill:hover { border-color: var(--gold-light); color: var(--gold-light); }
+  .foot-snspill svg { width: 15px; height: 15px; fill: currentColor; display: block; }
+  .foot-biz { margin-top: 12px; font-size: 12px; line-height: 1.7; color: #cbd5e1; }
+  .foot-biz b { color: #e2e8f0; font-weight: 600; margin-right: 5px; }
+  .foot-biz span { display: inline-block; margin-right: 18px; }
   .foot-box p { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
   .sns-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
   /* [2026-12-26 #38307] 패밀리 사이트 드롭다운 — 4개 사이트 100% 공통 규격: #1F2B7B 바탕 · 흰 글씨 · 우측 흰 ∨ 화살표 · 호버/포커스 #C59B27 테두리 · 펼친 option 흰 바탕 + #1F2B7B 글씨 */
-  .foot-fam-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; max-width: 260px; min-width: 210px; background-color: #1F2B7B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 12px center; background-size: 12px 8px; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.32); border-radius: 8px; padding: 10px 36px 10px 14px; font: inherit; font-size: 13px; line-height: 1.4; font-weight: 500; cursor: pointer; }
+  .foot-fam-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; max-width: 260px; min-width: 210px; background-color: #1F2B7B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.32); border-radius: 8px; padding: 10px 36px 10px 14px; font: inherit; font-size: 13px; line-height: 1.4; font-weight: 500; cursor: pointer; }
   .foot-fam-select:hover, .foot-fam-select:focus { border-color: #C59B27; outline: none; }
   .foot-fam-select option { background: #FFFFFF; color: #1F2B7B; }
   .sns-icon {
@@ -3111,20 +3132,24 @@ section[id] { scroll-margin-top: 90px; }
     </div>
     <div class="foot-grid">
       <div class="foot-box">
-        <h4>KOREA HQ · REGENT INTERNATIONAL</h4>
-        <p>#3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)<br>E-mail: info@regentinter.com</p>
+        <h4><span data-lang="ko">고객센터</span><span data-lang="en">Customer Service</span><span data-lang="th">ฝ่ายบริการลูกค้า</span></h4>
+        <p class="foot-hours"><span data-lang="ko">평일 09:00 – 18:00 (방콕 시간)</span><span data-lang="en">Mon–Fri 09:00 – 18:00 (Bangkok time)</span><span data-lang="th">จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)</span></p>
+        <a class="foot-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
+        <ul class="foot-links">
+          <li><a href="#about-contact-tab" onclick="activateVMenu(3);openContactPanel(event);return false;"><span data-lang="ko">문의하기 (CONTACT)</span><span data-lang="en">Contact us</span><span data-lang="th">ติดต่อเรา</span></a></li>
+          <li><a href="#recruit-collab" onclick="openRecruitCollab();return false;"><span data-lang="ko">사업 협업 · 채용 문의</span><span data-lang="en">Business collaboration &amp; recruitment</span><span data-lang="th">ความร่วมมือทางธุรกิจ · ร่วมงานกับเรา</span></a></li>
+          <li><a href="#about-contact-tab" onclick="activateVMenu(3);openContactPanel(event);return false;"><span data-lang="ko">한국 본사 · 방콕 오피스</span><span data-lang="en">Korea HQ · Bangkok office</span><span data-lang="th">สำนักงานโซล · กรุงเทพฯ</span></a></li>
+        </ul>
       </div>
       <div class="foot-box">
-        <h4>THAILAND OFFICE · REGENT INTERNATIONAL COMPANY LIMITED</h4>
-        <p>Registration No. 0105566099580 · Managing Director: Gornrawan Khemkaw<br>382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</p>
-        <div class="sns-row">
-          <a class="sns-icon" href="https://www.facebook.com/Regentinternationalth" target="_blank" rel="noopener" aria-label="Facebook" title="Facebook">
-            <svg viewBox="0 0 24 24"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1z"/></svg>
-          </a>
-          <a class="sns-icon" href="https://www.youtube.com/@RegentInternationalThailand" target="_blank" rel="noopener" aria-label="YouTube" title="YouTube">
-            <svg viewBox="0 0 24 24"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
-          </a>
-        </div>
+        <h4><span data-lang="ko">바로가기</span><span data-lang="en">Quick Links</span><span data-lang="th">ลิงก์ด่วน</span></h4>
+        <ul class="foot-links">
+          <li><a href="#news" onclick="activateVMenu(0)"><span data-lang="ko">뉴스 · 인사이트</span><span data-lang="en">News &amp; Insights</span><span data-lang="th">ข่าวสารและกิจกรรม</span></a></li>
+          <li><a href="#business" onclick="activateVMenu(1)"><span data-lang="ko">사업 영역</span><span data-lang="en">Business</span><span data-lang="th">ธุรกิจ</span></a></li>
+          <li><a href="#iamregent-platform" onclick="activateVMenu(1)"><span data-lang="ko">iamregent — 온라인 쇼핑몰</span><span data-lang="en">iamregent — Online Shop</span><span data-lang="th">iamregent — ร้านค้าออนไลน์</span></a></li>
+          <li><a href="#goeunshop-platform" onclick="activateVMenu(1)"><span data-lang="ko">Goeunshop — 창고형 아웃렛</span><span data-lang="en">Goeunshop — Warehouse Outlet</span><span data-lang="th">Goeunshop — เอาท์เล็ต</span></a></li>
+          <li><a href="#about" onclick="activateVMenu(2)"><span data-lang="ko">회사 소개</span><span data-lang="en">About Regent</span><span data-lang="th">เกี่ยวกับ Regent</span></a></li>
+        </ul>
       </div>
       <div class="foot-box">
         <h4><span data-lang="ko">패밀리 사이트</span><span data-lang="en">Family Site</span><span data-lang="th">เว็บไซต์ในเครือ</span></h4>
@@ -3134,6 +3159,19 @@ section[id] { scroll-margin-top: 90px; }
           <option value="https://www.goeunshop.com/">Goeunshop</option>
           <option value="https://www.samyanglensmallth.com/">SAMYANG Lens Thailand</option>
         </select>
+      </div>
+      <div class="foot-box foot-right">
+        <div class="foot-brandline">REGENT INTERNATIONAL
+          <small><span data-lang="ko">한국–태국 수출입 무역 · 인허가 · 의료·뷰티 유통 · 3-Way 공동 마케팅</span><span data-lang="en">Korea–Thailand trade · product licensing · medical &amp; beauty distribution · 3-Way joint marketing</span><span data-lang="th">การค้าเกาหลี–ไทย · การขึ้นทะเบียนผลิตภัณฑ์ · การจัดจำหน่ายด้านการแพทย์และความงาม · การตลาดร่วม 3-Way</span></small>
+        </div>
+        <a class="foot-snspill" href="https://www.youtube.com/@RegentInternationalThailand" target="_blank" rel="noopener" aria-label="YouTube — @RegentInternationalThailand">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M23.5 6.2a3.02 3.02 0 0 0-2.12-2.14C19.5 3.55 12 3.55 12 3.55s-7.5 0-9.38.51A3.02 3.02 0 0 0 .5 6.2 31.6 31.6 0 0 0 0 12a31.6 31.6 0 0 0 .5 5.8 3.02 3.02 0 0 0 2.12 2.14c1.88.51 9.38.51 9.38.51s7.5 0 9.38-.51a3.02 3.02 0 0 0 2.12-2.14A31.6 31.6 0 0 0 24 12a31.6 31.6 0 0 0-.5-5.8zM9.6 15.6V8.4l6.3 3.6-6.3 3.6z"/></svg>
+          @RegentInternationalThailand
+        </a>
+        <a class="foot-snspill" href="https://www.facebook.com/Regentinternationalth" target="_blank" rel="noopener" aria-label="Facebook — @Regentinternationalth">
+          <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1z"/></svg>
+          @Regentinternationalth
+        </a>
       </div>
     </div>
 
@@ -3145,6 +3183,16 @@ section[id] { scroll-margin-top: 90px; }
       <button type="button" onclick="openLegalModal('terms')"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Service</span><span data-lang="th">ข้อกำหนดการใช้บริการ</span></button>
       <span class="foot-legal-sep" aria-hidden="true">·</span>
       <button type="button" onclick="openLegalModal('privacy')"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span><span data-lang="th">นโยบายความเป็นส่วนตัว</span></button>
+    </div>
+    <div class="foot-biz">
+      <span><b>Company</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
+      <span><b>Registration No.</b> 0105566099580</span>
+      <span><b>Managing Director</b> Gornrawan Khemkaw</span>
+      <br>
+      <span><b>Address</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
+      <br>
+      <span><b>Korea HQ</b> #3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span>
+      <span><b>Email</b> info@regentinter.com</span>
     </div>
   </div>
 </footer>

@@ -675,95 +675,101 @@ html[lang="th"] .launch-band-in{font-weight:600}
 .svc-notes li{font-size:11.5px;line-height:1.55;color:var(--muted);padding-left:13px;position:relative}
 .svc-notes li::before{content:"";position:absolute;left:2px;top:7px;width:5px;height:5px;border-radius:50%;background:#C3C8D2}
 
-/* ---------- footer (dark store footer) ---------- */
-/* [2026-12-26 #38324] iamregent 푸터 = 공식 iamregent 블루 #3B6DFC + 상단 #FDC121 3px 포인트 바 (검정남색 #0d1421 제거) */
-.foot{background:#3B6DFC;color:#FFFFFF;margin-top:34px;padding:0;border-top:3px solid #FDC121}
-.ft-top{border-bottom:1px solid rgba(255,255,255,.22);padding:32px 0 26px}
+/* ---------- footer — [2026-12-26 #38419 A안 · #38438 4단 골격] 4개 사이트 공통 #1F2B7B + #C59B27 (삼양/리젠트 기준) ---------- */
+.foot{background:#1F2B7B;color:#FFFFFF;margin-top:34px;padding:52px 0 38px;border-top:3px solid #C59B27}
+.ft-top{padding:0}
 .ft-in{max-width:var(--max);margin:0 auto;padding:0 18px}
+.ft-logo-row{margin-bottom:24px;line-height:0;font-size:0}
+.ft-logo{position:relative;display:inline-block;vertical-align:top;line-height:0;background:transparent;border-radius:0;padding:0;max-width:100%;text-decoration:none;transition:transform .22s ease}
+.ft-logo img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360}
+@media (max-width:1024px){.ft-logo img{height:54px}}
+@media (max-width:768px){.ft-logo img{height:42px}}
+@media (max-width:385px){.ft-logo img{height:34px}}
+.ft-logo .ft-logo-base{transition:opacity .22s ease}
+.ft-logo .ft-logo-gold{position:absolute;left:0;top:0;width:100%;height:100%;object-fit:contain;opacity:0;pointer-events:none;transition:opacity .22s ease}
+@media (hover:hover) and (pointer:fine){
+  .ft-logo:hover{transform:translateY(-2px)}
+  .ft-logo:hover .ft-logo-base{opacity:0}
+  .ft-logo:hover .ft-logo-gold{opacity:1}
+  .ft-logo:focus-visible{transform:translateY(-2px)}
+  .ft-logo:focus-visible .ft-logo-base{opacity:0}
+  .ft-logo:focus-visible .ft-logo-gold{opacity:1}
+}
+.ft-operated{margin:10px 0 0;font-size:10.5px;line-height:1.5;font-weight:800;letter-spacing:.02em;color:rgba(255,255,255,.88)}
 .ft-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr;gap:26px;align-items:start}
-.ft-c h4{color:#FDC121;font-size:13px;font-weight:900;margin:0 0 12px;letter-spacing:.02em}
-.ft-hours{font-size:11.5px;color:rgba(255,255,255,.85);margin:0 0 4px;line-height:1.6}
+.ft-c h4{color:#DBB857;font-size:13px;font-weight:900;margin:0 0 12px;letter-spacing:.02em}
+.ft-hours{font-size:11.5px;color:rgba(255,255,255,.88);margin:0 0 4px;line-height:1.6}
 .ft-mail{display:inline-block;font-size:15px;font-weight:900;color:#FFFFFF;text-decoration:none;margin:2px 0 12px;word-break:break-all}
-.ft-mail:hover{color:#FDC121}
+.ft-mail:hover{color:#DBB857}
 .ft-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
 .ft-links li{min-width:0}
 .ft-links li button,.ft-links li a{
   background:none;border:0;padding:0;color:rgba(255,255,255,.92);font-size:12px;font-family:inherit;
   text-decoration:none;cursor:pointer;text-align:left;line-height:1.4;
 }
-.ft-links li button:hover,.ft-links li a:hover{color:#FDC121;text-decoration:underline}
+.ft-links li button:hover,.ft-links li a:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75)}
 .ft-fam{margin-top:0}
-.ft-fam label{display:block;font-size:10.5px;font-weight:800;color:rgba(255,255,255,.85);margin-bottom:5px}
-/* [2026-12-26 #38307·#38324] 패밀리 사이트 드롭다운 — 4개 사이트 100% 공통 규격(구조·크기·라벨·화살표·호버 동일). 바탕만 iamregent 공식 블루 #3B6DFC, 호버 #FDC121, 펼친 option 흰 바탕 + #1F2B7B 글씨 */
+.ft-fam label{display:block;font-size:10.5px;font-weight:800;color:rgba(255,255,255,.88);margin-bottom:5px}
+/* [2026-12-26 #38419] Family Site 드롭다운 — 4개 사이트 100% 공통 규격(리젠트·삼양과 동일): #1F2B7B 바탕 · 흰 글씨 · rgba(255,255,255,.32) 테두리 · 호버/포커스 #C59B27 · option #FFFFFF/#1F2B7B */
 .ft-fam select{
   -webkit-appearance:none;-moz-appearance:none;appearance:none;display:block;
   width:100%;max-width:260px;min-width:210px;
-  background-color:#3B6DFC;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
-  background-repeat:no-repeat;background-position:right 12px center;background-size:12px 8px;
-  color:#FFFFFF;border:1px solid rgba(255,255,255,.5);
+  background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");
+  background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;
+  color:#FFFFFF;border:1px solid rgba(255,255,255,.32);
   border-radius:8px;padding:10px 36px 10px 14px;
   font:inherit;font-size:13px;line-height:1.4;font-weight:500;cursor:pointer;
 }
-.ft-fam select:hover,.ft-fam select:focus{border-color:#FDC121;outline:none}
+.ft-fam select:hover,.ft-fam select:focus{border-color:#C59B27;outline:none}
+.ft-fam select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
 .ft-fam select option{background:#FFFFFF;color:#1F2B7B}
 .ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-.ft-brandline{font-size:15px;font-weight:900;color:#fff;letter-spacing:.01em}
-/* [2026-12-26 #38350] 푸터 로고 = 운영사 REGENT INTERNATIONAL 흰색 로고(regentinter.com 푸터와 동일) — 흰 박스 제거, #3B6DFC 바탕 위 그대로, 클릭 시 regentinter.com */
-.ft-logo{display:inline-block;line-height:0;background:transparent;border-radius:0;padding:0;max-width:100%;text-decoration:none;transition:transform .22s ease}
-@media (hover:hover) and (pointer:fine){.ft-logo:hover{transform:translateY(-2px)}}
-/* [2026-12-26] 푸터 로고 높이 = 헤더 .logo img와 같은 사다리(대표 지시 "다 동일.... 무조건 동일") — PC 64px · ≤1024 54px · ≤768 42px · ≤385 34px
-   iamregent 헤더 실제 브레이크포인트에 1:1 대응: ≤1000·1001~1024 → 54 · ≤768·≤560 → 42 · ≤385 → 34 (비율 유지 width:auto · object-fit:contain) */
-.ft-logo img{display:block;height:64px;width:auto;max-width:100%;object-fit:contain;aspect-ratio:1200/360}
-@media (max-width:1024px){.ft-logo img{height:54px}}
-@media (max-width:768px){.ft-logo img{height:42px}}
-@media (max-width:385px){.ft-logo img{height:34px}}
-.ft-brandline small{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.85);margin-top:4px;line-height:1.6}
-.ft-brandline small.ft-operated{color:rgba(255,255,255,.95);letter-spacing:.02em;font-weight:800}
+.ft-brandline{font-size:15px;font-weight:900;color:#FFFFFF;letter-spacing:.01em}
+.ft-brandline small{display:block;font-size:10.5px;font-weight:700;color:rgba(255,255,255,.88);margin-top:4px;line-height:1.6;word-break:keep-all;overflow-wrap:anywhere}
 .ft-sns{
-  display:inline-flex;align-items:center;gap:7px;border:1.6px solid #FDC121;background:transparent;
+  display:inline-flex;align-items:center;gap:7px;border:1px solid rgba(219,184,87,.55);
   border-radius:999px;padding:8px 14px;font-size:11.5px;font-weight:800;color:#FFFFFF;text-decoration:none;
-  transition:background .18s,color .18s,border-color .18s;
+  transition:border-color .18s,color .18s;
 }
-.ft-sns:hover{border-color:#FDC121;background:#FDC121;color:#111827}
+.ft-sns:hover{border-color:#DBB857;color:#DBB857}
 .ft-sns svg{width:15px;height:15px;stroke:currentColor;fill:none;stroke-width:1.7}
 .ft-app{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:1.6px solid #FDC121;border-radius:12px;background:transparent;
+  border:1.6px solid #C59B27;border-radius:12px;background:transparent;
   color:#FFFFFF;font-weight:800;font-size:13px;font-family:inherit;line-height:1.2;padding:10px 16px;
-  cursor:pointer;transition:background .18s,color .18s,transform .18s;
+  cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s;
 }
-.ft-app:hover{background:#FDC121;color:#111827;transform:translateY(-1px)}
+.ft-app:hover{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
 .ft-zone{
   display:inline-flex;align-items:center;justify-content:center;gap:6px;
-  border:1.6px solid #FDC121;border-radius:12px;background:transparent;
+  border:1.6px solid #C59B27;border-radius:12px;background:transparent;
   color:#FFFFFF;font-weight:800;font-size:13px;font-family:inherit;line-height:1.2;padding:10px 16px;
-  cursor:pointer;transition:background .18s,color .18s,transform .18s;
+  cursor:pointer;transition:background .18s,color .18s,transform .18s,border-color .18s;
 }
-.ft-zone:hover{background:#FDC121;color:#111827;transform:translateY(-1px)}
-.ft-legal{padding:18px 0 26px;font-size:10.5px;color:rgba(255,255,255,.85);line-height:1.8}
-.ft-legal-links{display:flex;gap:16px;flex-wrap:wrap;align-items:center}
+.ft-zone:hover{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
+.ft-legal{padding:0;font-size:11px;color:#94A3B8;line-height:1.8}
+.ft-copy{margin-top:32px;padding-top:20px;border-top:1px solid rgba(255,255,255,.14);font-size:11px;line-height:1.6;color:#94A3B8}
+.ft-legal-links{display:flex;gap:8px;flex-wrap:wrap;align-items:center;margin-top:12px;font-size:12px;color:#CBD5E1}
 .ft-legal-links button{
-  background:none;border:0;padding:0;color:#FFFFFF;font-size:11.5px;font-weight:800;cursor:pointer;font-family:inherit;
+  background:none;border:0;padding:0;color:#E2E8F0;font-size:12px;font-weight:700;cursor:pointer;font-family:inherit;
+  text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75);
 }
-.ft-legal-links button:hover{color:#FDC121;text-decoration:underline}
-.ft-copy{margin-top:10px;color:rgba(255,255,255,.85)}
-.ft-biz{margin-top:14px;padding-top:14px;border-top:1px solid rgba(255,255,255,.22);font-size:10.5px;line-height:1.85;color:rgba(255,255,255,.85)}
-.ft-biz b{color:#FFFFFF;font-weight:800}
+.ft-legal-links button:hover{color:#DBB857}
+.ft-biz{margin-top:12px;font-size:12px;line-height:1.7;color:#CBD5E1}
+.ft-biz b{color:#E2E8F0;font-weight:600;margin-right:5px}
 .ft-biz span{display:inline-block;margin-right:18px}
-.ft-biz b{margin-right:5px}
 @media (max-width:900px){
   .ft-grid{grid-template-columns:1fr 1fr;gap:20px}
   .ft-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
   .ft-brandline small{display:none}
 }
-@media (max-width:480px){.ft-fam select{min-width:0;max-width:100%}}
 @media (max-width:560px){
-  .ft-top{padding:24px 0 20px}
+  .foot{padding:36px 0 28px}
+  .ft-logo-row{margin-bottom:20px}
   .ft-grid{gap:16px}
   .ft-mail{font-size:13.5px}
-  .ft-biz{font-size:9.8px;line-height:1.9}
+  .ft-biz{font-size:11px;line-height:1.75}
 }
-
 /* ---------- policy / faq modal ---------- */
 .policy-body{white-space:pre-wrap;font-size:12.5px;line-height:1.8;color:var(--text)}
 .faq-item{border-bottom:1px solid var(--line-2);padding:2px 0}
@@ -1579,16 +1585,6 @@ html[lang] .nav-item:focus-visible,html[lang] .nav-cat:focus-visible{color:#3B6D
 /* 크리스마스 시즌(12/1~12/25)에는 기본 로고가 xmas 로고로 바뀌므로 색 반전 오버레이·페이드 비활성(들썩만 유지) */
 html.xmas-season .logo .logo-hover{display:none}
 html.xmas-season .logo:hover .logo-base,html.xmas-season .logo:focus-visible .logo-base{opacity:1}
-/* [2026-12-26] 푸터 로고 호버 — 헤더와 같은 색 반전 크로스페이드 + 흰 박스째 살짝 들썩(translateY -2px). 터치 기기 제외. */
-.ft-logo{transition:transform .22s ease}
-.ft-logo-img-wrap{position:relative;display:block;line-height:0}
-.ft-logo .logo-base{transition:opacity .22s ease}
-.ft-logo .logo-hover{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
-@media (hover:hover) and (pointer:fine){
-  .ft-logo:hover{transform:translateY(-2px)}
-  .ft-logo:hover .logo-base{opacity:0}
-  .ft-logo:hover .logo-hover{opacity:1}
-}
 
 </style>
 <style id="xmas-logo-css">
@@ -2039,6 +2035,10 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
 <footer class="foot">
   <div class="ft-top">
     <div class="ft-in">
+      <div class="ft-logo-row">
+        <a class="ft-logo" href="https://regentinter.com/" target="_blank" rel="noopener" aria-label="REGENT INTERNATIONAL — regentinter.com"><img class="ft-logo-base" src="https://regentinter.com/regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async"><img class="ft-logo-gold" src="https://regentinter.com/cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" loading="lazy" decoding="async"></a>
+        <div class="ft-operated">Operated by REGENT INTERNATIONAL</div>
+      </div>
       <div class="ft-grid">
         <div class="ft-c">
           <h4 data-i18n="f.cs">고객센터</h4>
@@ -2049,7 +2049,6 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
             <li><button type="button" onclick="scrollTo2('services')" data-i18n="f.shipinfo">배송·결제 안내</button></li>
             <li><button type="button" onclick="openFaq()" data-i18n="f.faq">자주 묻는 질문 (FAQ)</button></li>
             <li><button type="button" onclick="openContact()" data-i18n="f.contact">1:1 문의</button></li>
-            <li><button type="button" onclick="openOv('brandOv')" data-i18n="foot.brand">브랜드 입점 문의</button></li>
           </ul>
         </div>
         <div class="ft-c">
@@ -2074,10 +2073,8 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
           </div>
         </div>
         <div class="ft-c ft-right">
-          <div class="ft-brandline">
-            <a class="ft-logo" href="https://regentinter.com/" target="_blank" rel="noopener" aria-label="REGENT INTERNATIONAL — regentinter.com"><img src="https://regentinter.com/regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async"></a>
-            <small class="ft-operated">Operated by REGENT INTERNATIONAL</small>
-            <small data-i18n="f.tagline">아이엠리젠트 · I am Regent · ไอแอมรีเจนท์</small>
+          <div class="ft-brandline">iamregent
+            <small data-i18n="f.tagline">태국 10~30대 K-라이프스타일 쇼핑몰</small>
           </div>
           <a class="ft-sns" href="https://www.instagram.com/iamregent.th" target="_blank" rel="noopener">
             <svg viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>
@@ -2091,12 +2088,12 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
   </div>
   <div class="ft-legal">
     <div class="ft-in">
+      <div class="ft-copy" data-i18n="f.copy">Copyright © Regent International. All Rights Reserved.</div>
       <div class="ft-legal-links">
         <button type="button" onclick="openPolicy('terms')" data-i18n="f.terms">서비스 이용약관</button>
         <button type="button" onclick="openPolicy('privacy')" data-i18n="f.privacy">개인정보처리방침</button>
         <button type="button" onclick="openPolicy('youth')" data-i18n="f.youth">청소년보호·운영정책</button>
       </div>
-      <div class="ft-copy" data-i18n="f.copy">Copyright © Regent International. All Rights Reserved.</div>
       <div class="ft-biz">
         <span><b data-i18n="f.biz.name">상호</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
         <span><b data-i18n="f.biz.ceo">대표이사</b> Gornrawan Khemkaw</span>
@@ -2435,7 +2432,7 @@ var STR = {
     'f.cs': '고객센터', 'f.hours': '평일 09:00 – 18:00 (방콕 시간)', 'f.order': '주문 조회',
     'f.shipinfo': '배송·결제 안내', 'f.faq': '자주 묻는 질문 (FAQ)', 'f.contact': '1:1 문의',
     'f.shop': '쇼핑몰 안내', 'f.company': '회사소개', 'f.about': 'Regent International 소개',
-    'f.fam': '패밀리 사이트', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.fam': '패밀리 사이트', 'f.tagline': '태국 10~30대 K-라이프스타일 쇼핑몰',
     'f.app': '모바일 앱 설치',
     'f.terms': '서비스 이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
@@ -2708,7 +2705,7 @@ var STR = {
     'f.cs': 'Help Centre', 'f.hours': 'Mon–Fri 09:00 – 18:00 (Bangkok time)', 'f.order': 'Track order',
     'f.shipinfo': 'Shipping & payment', 'f.faq': 'FAQ', 'f.contact': 'Chat with us',
     'f.shop': 'Shop guide', 'f.company': 'About us', 'f.about': 'About Regent International',
-    'f.fam': 'Family Site', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.fam': 'Family Site', 'f.tagline': 'K-Lifestyle store for Thai shoppers aged 10–30',
     'f.app': 'Get the app',
     'f.terms': 'Terms of Service', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth Protection',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
@@ -2981,7 +2978,7 @@ var STR = {
     'f.cs': 'ศูนย์ช่วยเหลือ', 'f.hours': 'จันทร์–ศุกร์ 09:00 – 18:00 น. (เวลาไทย)', 'f.order': 'เช็กคำสั่งซื้อ',
     'f.shipinfo': 'จัดส่งและการจ่ายเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'ติดต่อเรา',
     'f.shop': 'แนะนำการช้อป', 'f.company': 'เกี่ยวกับเรา', 'f.about': 'เกี่ยวกับ Regent International',
-    'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': '아이엠리젠트 · I am Regent · ไอแอมรีเจนท์',
+    'f.fam': 'เว็บไซต์ในเครือ', 'f.tagline': 'ร้านไลฟ์สไตล์เกาหลีสำหรับคนไทยวัย 10–30 ปี',
     'f.app': 'โหลดแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้บริการ', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
