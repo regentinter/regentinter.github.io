@@ -417,8 +417,10 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
 .ft-links li button:hover,.ft-links li a:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75)}
 .ft-fam{margin-top:14px}
 .ft-fam label{display:block;font-size:10.5px;font-weight:500;color:#CBD5E1;margin-bottom:5px}
-.ft-fam select{width:100%;max-width:260px;appearance:none;-webkit-appearance:none;background-color:rgba(255,255,255,.10);background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23E2E8F0' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 12px center;color:#E2E8F0;border:1px solid rgba(255,255,255,.22);border-radius:10px;padding:10px 32px 10px 12px;font-size:13px;line-height:1.4;cursor:pointer}
-.ft-fam select:hover,.ft-fam select:focus{border-color:#DBB857}
+/* [2026-12-26 #38307] Family Site dropdown — 4-site common spec: closed #1F2B7B / #FFFFFF · border rgba(255,255,255,.32) · radius 8 · padding 10px 36px 10px 14px · min-width 210 · white ∨ · hover/focus border #C59B27 */
+.ft-fam select{width:100%;min-width:210px;max-width:260px;appearance:none;-webkit-appearance:none;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;padding:10px 36px 10px 14px;font-size:13px;line-height:1.4;cursor:pointer}
+.ft-fam select:hover,.ft-fam select:focus{border-color:#C59B27}
+.ft-fam select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
 footer select option,footer select optgroup{background-color:#FFFFFF;color:#1F2B7B}
 .ft-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 .ft-brandline{font-size:15px;font-weight:600;color:#fff;letter-spacing:.01em}
@@ -1354,12 +1356,12 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
         <div class="ft-c">
           <h4><span data-lang="th">บริษัท</span><span data-lang="en">Company</span><span data-lang="ko">회사 소개</span></h4>
           <div class="ft-fam">
-            <label for="famSel"><span data-lang="th">เว็บไซต์ในเครือ</span><span data-lang="en">Family Site</span><span data-lang="ko">패밀리사이트</span></label>
+            <label for="famSel"><span data-lang="th">เว็บไซต์ในเครือ</span><span data-lang="en">Family Site</span><span data-lang="ko">패밀리 사이트</span></label>
             <select id="famSel" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
-              <option value="">Family Site</option>
-              <option value="https://www.regentinter.com">Regent International</option>
+              <option value="" data-k="famLabel">Family Site</option>
+              <option value="https://regentinter.com/">Regent International</option>
               <option value="https://regentinter.com/iamregent/">iamregent</option>
-              <option value="https://www.goeunshop.com">Goeunshop</option>
+              <option value="https://www.goeunshop.com/">Goeunshop</option>
             </select>
           </div>
         </div>
@@ -1533,7 +1535,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC ยังไม่มีภาพถ่ายตัวอย่างที่ลงทะเบียนอย่างเป็นทางการ — จะเพิ่มเมื่อมีการลงทะเบียน',
       searchAria: 'ค้นหา',
       cartAria: 'ตะกร้าสินค้า',
-      acctAria: 'บัญชีของฉัน'
+      acctAria: 'บัญชีของฉัน',
+      famLabel: 'เว็บไซต์ในเครือ'
     },
     en: {
       tba: 'Selling price · TBD',
@@ -1618,7 +1621,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC has no registered official sample photos yet — samples will be added when registered.',
       searchAria: 'Search',
       cartAria: 'Shopping cart',
-      acctAria: 'My Account'
+      acctAria: 'My Account',
+      famLabel: 'Family Site'
     },
     ko: {
       tba: '가격 미정 (TBD)',
@@ -1703,7 +1707,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       sampleSoonVdslr: 'VDSLR 135mm T2.2 ED UMC는 공식 등록된 샘플 사진이 없습니다 — 샘플 등록 예정',
       searchAria: '검색',
       cartAria: '장바구니',
-      acctAria: '나의 계정'
+      acctAria: '나의 계정',
+      famLabel: '패밀리 사이트'
     }
   };
 
