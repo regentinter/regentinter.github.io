@@ -33,7 +33,7 @@
     loginBtn: { ko: '로그인', en: 'Sign in', th: 'เข้าสู่ระบบ' },
     signupBtn: { ko: '가입하기', en: 'Create account', th: 'สมัครสมาชิก' },
     forgot: { ko: '비밀번호를 잊으셨나요?', en: 'Forgot your password?', th: 'ลืมรหัสผ่าน?' },
-    signupNote: { ko: '가입하면 확인 메일이 발송됩니다. 메일함의 인증 링크를 눌러 가입을 완료해 주세요.', en: 'We will email you a confirmation link. Click the link in your inbox to finish signing up.', th: 'เราจะส่งลิงก์ยืนยันไปทางอีเมล กรุณาคลิกลิงก์ในกล่องจดหมายเพื่อยืนยันการสมัคร' },
+    signupNote: { ko: '가입 즉시 로그인됩니다. 이메일과 비밀번호는 로그인에 사용됩니다.', en: 'You are signed in right away. Your email and password are used to sign in.', th: 'สมัครเสร็จแล้วเข้าสู่ระบบได้ทันที อีเมลและรหัสผ่านใช้สำหรับเข้าสู่ระบบ' },
     signupOkMail: { ko: '확인 메일을 보냈습니다. 메일함의 인증 링크를 눌러 가입을 완료해 주세요.', en: 'Confirmation email sent. Click the link in your inbox to finish signing up.', th: 'ส่งอีเมลยืนยันแล้ว กรุณาคลิกลิงก์ในกล่องจดหมายเพื่อยืนยันการสมัคร' },
     resetSent: { ko: '비밀번호 재설정 메일을 보냈습니다. 메일함을 확인해 주세요.', en: 'Password reset email sent. Please check your inbox.', th: 'ส่งอีเมลรีเซ็ตรหัสผ่านแล้ว กรุณาตรวจสอบอีเมล' },
     resetNeedEmail: { ko: '먼저 이메일을 입력해 주세요.', en: 'Please enter your email first.', th: 'กรุณากรอกอีเมลก่อน' },
