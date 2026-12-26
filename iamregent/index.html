@@ -1561,6 +1561,34 @@ html[lang] .nav-item:focus-visible,html[lang] .nav-cat:focus-visible{color:#3B6D
   html[lang] .nav-item:hover,html[lang] .nav-cat:hover{color:#3B6DFC;transform:translateY(-2px)}
   .nav-item:hover::after,.nav-cat:hover::after{transform:scaleX(1)}
 }
+/* [2026-12-26] 메인 로고 호버 — 공식 블루 #3B6DFC ↔ 옐로우 #FDC121 색 반전 크로스페이드 + 들썩(translateY -3px).
+   기본 로고(iamregent-logo.png) 위에 반전 로고(iamregent-logo-hover.webp, 알파 100% 동일)를 1:1 절대배치로 겹쳐 opacity 0→1.
+   터치 기기에서 들린 채 고정되지 않도록 :hover·:focus-visible 은 @media (hover:hover) and (pointer:fine) 안에서만 적용.
+   크기 사다리(64/54/42/34px)는 기본 로고 박스가 그대로 만들고 오버레이는 100% 로 따라간다. */
+.logo{position:relative;transition:transform .22s ease}
+.logo .logo-base{transition:opacity .22s ease}
+.logo .logo-hover{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
+@media (hover:hover) and (pointer:fine){
+  .logo:hover{transform:translateY(-3px)}
+  .logo:hover .logo-base{opacity:0}
+  .logo:hover .logo-hover{opacity:1}
+  .logo:focus-visible{transform:translateY(-3px)}
+  .logo:focus-visible .logo-base{opacity:0}
+  .logo:focus-visible .logo-hover{opacity:1}
+}
+/* 크리스마스 시즌(12/1~12/25)에는 기본 로고가 xmas 로고로 바뀌므로 색 반전 오버레이·페이드 비활성(들썩만 유지) */
+html.xmas-season .logo .logo-hover{display:none}
+html.xmas-season .logo:hover .logo-base,html.xmas-season .logo:focus-visible .logo-base{opacity:1}
+/* [2026-12-26] 푸터 로고 호버 — 헤더와 같은 색 반전 크로스페이드 + 흰 박스째 살짝 들썩(translateY -2px). 터치 기기 제외. */
+.ft-logo{transition:transform .22s ease}
+.ft-logo-img-wrap{position:relative;display:block;line-height:0}
+.ft-logo .logo-base{transition:opacity .22s ease}
+.ft-logo .logo-hover{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
+@media (hover:hover) and (pointer:fine){
+  .ft-logo:hover{transform:translateY(-2px)}
+  .ft-logo:hover .logo-base{opacity:0}
+  .ft-logo:hover .logo-hover{opacity:1}
+}
 
 </style>
 <style id="xmas-logo-css">
@@ -1615,7 +1643,7 @@ html.xmas-season .aka i{
 <header class="hd">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"></a>
+      <a class="logo" href="./" aria-label="iamregent · I am Regent"><img class="logo-base" src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"><img class="logo-hover" src="img/iamregent-logo-hover.webp?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
@@ -1974,7 +2002,7 @@ html.xmas-season .aka i{
         </div>
         <div class="ft-c ft-right">
           <div class="ft-brandline">
-            <span class="ft-logo"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360" loading="lazy" decoding="async"></span>
+            <span class="ft-logo"><span class="ft-logo-img-wrap"><img class="logo-base" src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360" loading="lazy" decoding="async"><img class="logo-hover" src="img/iamregent-logo-hover.webp?v=1" alt="" aria-hidden="true" width="1200" height="360" loading="lazy" decoding="async"></span></span>
             <small data-i18n="f.tagline">아이엠리젠트 · I am Regent · ไอแอมรีเจนท์</small>
           </div>
           <a class="ft-sns" href="https://www.instagram.com/iamregent.th" target="_blank" rel="noopener">
