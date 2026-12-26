@@ -28,6 +28,7 @@
   --ink:#1F2B7B; --ink-h:#152055;
   --accent:#C59B27; --accent-deep:#987718; --accent-soft:#FBF4E0; --accent-ink:#7D6111; --accent-line:#E8D291;
   --navy:#1F2B7B; --navy2:#152055; --gold:#C59B27; --gold2:#987718;
+  --gold-ink:#7D6111; --gold-light:#DBB857; --sec-alt:#F3F5FA;
   --red:#C59B27; --green:#06C755;
   --shadow-s:0 2px 8px -2px rgba(31,43,123,.10);
   --shadow-m:0 10px 30px -18px rgba(31,43,123,.45);
@@ -63,14 +64,17 @@ html[data-ui-lang="ko"] [data-lang]:not([data-lang="ko"]){display:none !importan
 
 .wrap{width:min(var(--maxw),100% - 36px);margin-inline:auto;padding:0}
 @media (max-width:560px){ .wrap{width:calc(100% - 28px)} }
-.eyebrow{display:inline-flex;align-items:center;gap:8px;font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:11px;font-weight:600;letter-spacing:.14em;color:var(--accent-ink);text-transform:uppercase}
-.eyebrow::before{content:"";width:18px;height:3px;border-radius:2px;background:var(--accent);display:inline-block}
-.sec{padding:30px 0 6px;position:relative;background:#fff}
+.eyebrow{display:inline-flex;align-items:center;gap:9px;font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:11.5px;font-weight:600;letter-spacing:.16em;color:var(--gold-ink);text-transform:uppercase;line-height:1.5}
+.eyebrow::before{content:"";width:22px;height:3px;border-radius:2px;background:var(--gold);display:inline-block;flex:0 0 auto}
+/* [2026-12-26] section polish — #FFFFFF ↔ #F3F5FA alternating bands · 1px #E2E8F0 seams · 60px rhythm (50px ≤1024 · 40px ≤640) */
+.sec{padding:60px 0;position:relative;background:#FFFFFF}
+.sec + .sec{border-top:1px solid var(--line)}
+.sec.alt{background:var(--sec-alt)}
 section[id],div[id]{scroll-margin-top:130px}
-.sec-head{display:block;max-width:860px;margin-bottom:14px;min-width:0}
+.sec-head{display:block;max-width:860px;margin-bottom:26px;min-width:0}
 .sec-head > div{min-width:0}
-.sec-head h2{font-size:clamp(19px,2.4vw,24px);font-weight:600;letter-spacing:-.02em;margin:8px 0 4px;color:var(--ink);line-height:1.25}
-.sec-head p.sec-sub{color:var(--muted);font-size:12.5px;max-width:760px;line-height:1.6;margin:0}
+.sec-head h2{font-size:clamp(20px,2.4vw,26px);font-weight:600;letter-spacing:-.02em;margin:10px 0 6px;color:var(--ink);line-height:1.25}
+.sec-head p{color:var(--muted);font-size:13px;max-width:760px;line-height:1.65;margin:0}
 
 /* ===== 2-tier mall header (iamregent clone) ===== */
 .util{background:#fff;border-bottom:1px solid var(--line2);font-size:11.5px;color:var(--muted)}
@@ -215,7 +219,7 @@ section[id],div[id]{scroll-margin-top:130px}
 }
 
 /* ===== hero (iamregent mall band + rounded hero card) ===== */
-.hero{background:var(--band);border-bottom:1px solid var(--line2);padding:20px 0 18px}
+.hero{background:var(--sec-alt);border-bottom:1px solid var(--line);padding:20px 0 18px}
 .hero-in{position:relative;display:grid;grid-template-columns:minmax(0,1.06fr) minmax(0,.94fr);gap:24px;align-items:center;background:#fff;border:1px solid var(--line);border-radius:22px;box-shadow:0 1px 2px rgba(31,43,123,.03);overflow:hidden;padding:34px 40px}
 .hero-badge{display:inline-flex;align-items:center;gap:6px;background:var(--surf);border:1px solid var(--line);border-radius:999px;padding:6px 12px;font-family:'Inter',sans-serif;font-size:11px;font-weight:500;letter-spacing:.04em;color:#475569}
 .hero-badge .hdot{width:6px;height:6px;border-radius:50%;background:var(--accent);display:inline-block}
@@ -258,8 +262,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(24px,3.2vw,36px);line-height:1.
 .best-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:16px}
 @media (max-width:1023px){ .best-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:13px} }
 @media (max-width:767px){ .best-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:11px} }
-.pcard{position:relative;background:#fff;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:box-shadow .15s ease,transform .15s ease,border-color .15s ease;outline:none;min-width:0}
-.pcard:hover,.pcard:focus-visible{box-shadow:var(--shadow-m);border-color:#dfe4ee;transform:translateY(-2px)}
+.pcard{position:relative;background:#fff;border:1px solid var(--line2);border-radius:var(--r);overflow:hidden;display:flex;flex-direction:column;cursor:pointer;transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease;outline:none;min-width:0}
 .pcard.is-soon{border-style:dashed}
 .pcard[hidden]{display:none}
 .pimg{position:relative;aspect-ratio:1/1;background:var(--surf);overflow:hidden;display:flex;align-items:center;justify-content:center}
@@ -287,12 +290,8 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(24px,3.2vw,36px);line-height:1.
 .search-empty .btn{margin-top:12px}
 
 /* ===== special order ===== */
-#special{padding:30px 0 8px}
-.sp-bar{background:var(--band);border:1px solid var(--line2);border-radius:22px;padding:28px 30px;display:grid;grid-template-columns:minmax(0,.82fr) minmax(0,1.18fr);gap:30px;align-items:start}
-.sp-head .eyebrow{font-size:10.5px}
-.sp-head h2{font-size:clamp(19px,2.2vw,24px);margin:8px 0 6px;line-height:1.3;color:var(--ink);font-weight:600}
-.sp-head p{color:var(--muted);font-size:13px;line-height:1.66;max-width:420px}
-.sp-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sp-bar{background:#FFFFFF;border:1px solid var(--line);border-radius:22px;padding:26px 30px 22px;display:block;box-shadow:0 1px 2px rgba(31,43,123,.03)}
+.sp-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
 .field{display:flex;flex-direction:column;gap:5px;min-width:0}
 .field.full{grid-column:1/-1}
 .field label{font-size:11px;color:#475569;font-weight:500;letter-spacing:.02em}
@@ -346,10 +345,9 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
 .lp-item p{font-size:12.5px;color:var(--muted);line-height:1.6}
 
 /* ===== where to buy + payment ===== */
-.sec.band{background:var(--band);border-top:1px solid var(--line2);border-bottom:1px solid var(--line2);margin-top:24px;padding:28px 0 30px}
 .duo{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:18px;align-items:stretch}
 .duo-panel{background:#fff;border:1px solid var(--line);border-radius:22px;padding:26px 24px;display:flex;flex-direction:column;min-width:0}
-.duo-panel h2{font-size:clamp(20px,2.2vw,26px);margin:8px 0 6px;color:var(--ink);font-weight:600}
+.duo-panel h2{font-size:clamp(20px,2.4vw,26px);margin:10px 0 6px;color:var(--ink);font-weight:600}
 .duo-panel > p{color:var(--muted);font-size:13px;line-height:1.65;margin-bottom:16px}
 .buy-list{display:flex;flex-direction:column;gap:10px}
 .ch-card{display:flex;align-items:center;gap:12px;border:1px solid var(--line2);border-radius:14px;padding:12px 14px;background:var(--band);min-width:0}
@@ -372,7 +370,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
 
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:400;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A} @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:500;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A} @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:600;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 /* ===== footer (Royal Navy #1F2B7B · regentinter.com footer parity · Classic Regent Gold accent) ===== */
-.foot{background:#1F2B7B;color:#CBD5E1;margin-top:34px;padding:52px 0 38px;border-top:3px solid var(--gold)}
+.foot{background:#1F2B7B;color:#CBD5E1;padding:52px 0 38px;border-top:3px solid var(--gold)}
 .ft-top{padding:0}
 .ft-in{max-width:var(--maxw);margin:0 auto;padding:0 18px}
 .ft-logo-row{margin-bottom:24px;line-height:0;font-size:0}
@@ -388,7 +386,7 @@ select{appearance:none;-webkit-appearance:none;padding-right:32px;background-ima
   .foot-logo-wrap:hover > img[data-role="gold-hover"]{opacity:1}
 }
 .ft-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr;gap:26px;align-items:start}
-.ft-c h4{color:#C59B27;font-size:13px;font-weight:600;margin:0 0 12px;letter-spacing:.02em;line-height:1.5}
+.ft-c h4{color:var(--gold-light);font-size:13px;font-weight:600;margin:0 0 12px;letter-spacing:.02em;line-height:1.5}
 .ft-hours{font-size:11.5px;color:#CBD5E1;margin:0 0 4px;line-height:1.6}
 .ft-mail{display:inline-block;font-size:15px;font-weight:600;color:#fff;text-decoration:none;margin:2px 0 12px;word-break:break-all}
 .ft-mail:hover{color:#DBB857}
@@ -578,8 +576,10 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
   .hero-in{grid-template-columns:1fr;padding:26px 22px 26px;gap:18px}
   .hero-art{justify-content:center}
   .hero-art svg{width:min(60vw,300px)}
+  .sec{padding:50px 0}
   .best-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
-  .sp-bar{grid-template-columns:1fr;gap:18px;padding:22px}
+  .sp-bar{padding:22px}
+  .sp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
   .pf-head{grid-template-columns:1fr}
   .pf-art{min-height:170px}
   .lp-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
@@ -592,9 +592,8 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
   .promo-grid.review{grid-template-columns:repeat(2,minmax(0,1fr))}
 }
 @media (max-width:640px){
-  .sec{padding:22px 0 4px}
-  .sec.band{padding:22px 0 24px}
-  #special{padding:22px 0 6px}
+  .sec{padding:40px 0}
+  .sec-head{margin-bottom:20px}
   .hero{padding:12px 0 12px}
   .hero-in{padding:20px 16px 20px;border-radius:18px}
   .hero h1{font-size:clamp(21px,5.4vw,27px)}
@@ -768,6 +767,30 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   .pm-spec th{width:38%}
   .pm-qty button{width:34px;height:42px}
   .pmodal{padding:10px}
+}
+
+/* ======================================================================
+   [2026-12-26] SECTION POLISH — box hover lift (regentinter.com style)
+   - (hover:hover) and (pointer:fine) 안에서만 → 모바일 터치 고정 0건
+   - translateY(-4px) · border-color #C59B27 · box-shadow 0 14px 28px -12px rgba(31,43,123,.2)
+   ====================================================================== */
+.pcard, .range-bar, .sp-bar, .promo-card, .ch-card, .pay-card, .ev-card {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+.sup-card { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .15s ease; }
+@media (hover:hover) and (pointer:fine){
+  .pcard:hover, .pcard:focus-visible,
+  .range-bar:hover,
+  .sp-bar:hover,
+  .promo-card:hover,
+  .ch-card:hover,
+  .pay-card:hover,
+  .ev-card:hover,
+  .sup-card:hover {
+    transform: translateY(-4px);
+    border-color: #C59B27;
+    box-shadow: 0 14px 28px -12px rgba(31, 43, 123, .2);
+  }
 }
 </style>
 </head>
@@ -950,15 +973,15 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   </div>
 </section>
 
-<!-- ================= SPECIAL ORDER (compact horizontal bar) ================= -->
-<section class="sec" id="special">
+<!-- ================= 02 SPECIAL ORDER (full-width white form card) ================= -->
+<section class="sec alt" id="special">
   <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">02 · SPECIAL ORDER</div>
+      <h2><span data-lang="th">สั่งซื้อรุ่นอื่น / สอบถามสเปก</span><span data-lang="en">Request another model / specs</span><span data-lang="ko">다른 모델 주문 / 스펙 문의</span></h2>
+      <p><span data-lang="th">เลนส์ Samyang หรือเมาท์ที่ไม่อยู่ในรายการ ส่งคำขอได้เลย — เราจะแจ้งสเปกและใบเสนอราคาให้ก่อน</span><span data-lang="en">Any Samyang lens or mount not in the list — just send a request. We will share the specs and a quotation first.</span><span data-lang="ko">목록에 없는 삼양 렌즈나 마운트도 편하게 요청하세요 — 먼저 스펙과 견적을 안내해 드립니다</span></p>
+    </div>
     <div class="sp-bar">
-      <div class="sp-head">
-        <div class="eyebrow">SPECIAL ORDER</div>
-        <h2><span data-lang="th">สั่งซื้อรุ่นอื่น / สอบถามสเปก</span><span data-lang="en">Request another model / specs</span><span data-lang="ko">다른 모델 주문 / 스펙 문의</span></h2>
-        <p><span data-lang="th">เลนส์ Samyang หรือเมาท์ที่ไม่อยู่ในรายการ ส่งคำขอได้เลย — เราจะแจ้งสเปกและใบเสนอราคาให้ก่อน</span><span data-lang="en">Any Samyang lens or mount not in the list — just send a request. We will share the specs and a quotation first.</span><span data-lang="ko">목록에 없는 삼양 렌즈나 마운트도 편하게 요청하세요 — 먼저 스펙과 견적을 안내해 드립니다</span></p>
-      </div>
       <div class="sp-form-wrap">
         <form id="specialForm" novalidate>
           <div class="sp-grid">
@@ -1002,11 +1025,11 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   </div>
 </section>
 
-<!-- ================= 02 PROMOTIONS & EVENTS (2 pill tabs) ================= -->
+<!-- ================= 03 PROMOTIONS & EVENTS (2 pill tabs) ================= -->
 <section class="sec" id="promotions">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">02 · PROMOTIONS &amp; EVENTS</div>
+      <div class="eyebrow">03 · PROMOTIONS &amp; EVENTS</div>
       <h2><span data-lang="th">โปรโมชั่น &amp; กิจกรรมรีวิว</span><span data-lang="en">Promotions &amp; Review Events</span><span data-lang="ko">프로모션 &amp; 리뷰 이벤트</span></h2>
       <p><span data-lang="th">แคมเปญและกิจกรรมรีวิวของ Samyang Thailand — เงื่อนไขและของรางวัลจะประกาศอย่างเป็นทางการเมื่อได้รับการยืนยัน</span><span data-lang="en">Campaigns and review events from Samyang Thailand — terms and rewards will be officially announced once confirmed.</span><span data-lang="ko">Samyang Thailand의 캠페인과 리뷰 이벤트 — 조건과 리워드는 확정 후 공식 공지합니다</span></p>
     </div>
@@ -1149,12 +1172,12 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
   </div>
 </section>
 
-<!-- ================= 03 WHERE TO BUY + 04 PAYMENT METHODS (side-by-side band) ================= -->
-<section class="sec band" id="buy">
+<!-- ================= 04 WHERE TO BUY + 05 PAYMENT METHODS (side-by-side band) ================= -->
+<section class="sec alt" id="buy">
   <div class="wrap">
     <div class="duo">
       <div class="duo-panel">
-        <div class="eyebrow">03 · WHERE TO BUY</div>
+        <div class="eyebrow">04 · WHERE TO BUY</div>
         <h2><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to buy</span><span data-lang="ko">구매처</span></h2>
         <p><span data-lang="th">ช่องทางจำหน่ายเลนส์ Samyang ของแท้ — วิธีการชำระเงินดูได้ที่ด้านขวา</span><span data-lang="en">Where to buy genuine Samyang lenses — payment methods are on the right.</span><span data-lang="ko">정품 삼양 렌즈를 만날 수 있는 채널 (결제 방법은 오른쪽 참고)</span></p>
         <div class="buy-list">
@@ -1197,7 +1220,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       </div>
 
       <div class="duo-panel" id="payment">
-        <div class="eyebrow">04 · PAYMENT METHODS</div>
+        <div class="eyebrow">05 · PAYMENT METHODS</div>
         <h2><span data-lang="th">วิธีการชำระเงิน</span><span data-lang="en">Payment methods</span><span data-lang="ko">결제 방법</span></h2>
         <p><span data-lang="th">แยกจากช่องทางซื้อ — เลือกวิธีชำระเงินที่คุณสะดวก</span><span data-lang="en">Separate from where you buy — choose how you prefer to pay.</span><span data-lang="ko">구매처와 별개로, 편한 결제 방법을 선택하세요</span></p>
         <div class="pay-grid">
