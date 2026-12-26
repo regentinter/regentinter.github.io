@@ -132,9 +132,9 @@
     font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     transition: color 0.18s ease, transform 0.18s ease;
   }
-  /* [2026-12-26] 상단 메뉴 호버 — 헤리티지 임페리얼 골드(#D4AF37) 계열 딥 골드 글씨 #866912(흰 배경 5.19:1) + 로열 네이비 #1F2B7B 미세 테두리(굵게 보정, 레이아웃 이동 0) · 2px 살짝 띄우기 */
+  /* [2026-12-26] 상단 메뉴 호버 — 글자 전체를 골드로 꽉 채움(var(--gold) #D4AF37) · 글자 테두리(text-shadow) 없음 · 2px 살짝 띄우기 · 골드 밑줄 슬라이드 */
   .nav-links > a:not(.nav-iamregent):hover, .nav-links > a:not(.nav-iamregent):focus-visible,
-  .nav-links > .nav-shop > .nav-shop-btn:hover, .nav-links > .nav-shop > .nav-shop-btn:focus-visible { color: var(--gold-ink); text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45); transform: translateY(-2px); }
+  .nav-links > .nav-shop > .nav-shop-btn:hover, .nav-links > .nav-shop > .nav-shop-btn:focus-visible { color: var(--gold); text-shadow: none; transform: translateY(-2px); }
   /* 상단 메뉴 호버 — SHOP 드롭다운·06 ABOUT 탭과 같은 골드 슬라이드 밑줄(배경색 없음, 왼쪽→오른쪽으로 쭈~욱) */
   .nav-links > a:not(.nav-iamregent):not(.nav-shop-item) { position: relative; }
   .nav-links > .nav-shop > .nav-shop-btn { position: relative; }
@@ -191,7 +191,7 @@
   .nav-shop:has(.nav-shop-btn:focus-visible) .nav-shop-btn { color: var(--navy); }
   /* hover only where a real pointer can hover — on touch the menu is tap-driven */
   @media (hover: hover) and (pointer: fine) {
-    .nav-shop:not(.dismissed):hover .nav-shop-btn { color: var(--gold-ink); text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45); transform: translateY(-2px); }
+    .nav-shop:not(.dismissed):hover .nav-shop-btn { color: var(--gold); text-shadow: none; transform: translateY(-2px); }
   }
   /* hover bridge — keeps :hover alive while the pointer crosses the gap into the menu */
   .nav-shop::after {
@@ -225,7 +225,7 @@
     text-transform: uppercase; white-space: nowrap; cursor: pointer;
     transition: color 0.18s ease, transform 0.18s ease;
   }
-  /* [2026-12-26] SHOP 드롭다운(Online·Offline) 호버 — 상단 메뉴와 동일한 딥 골드 글씨 #866912(헤리티지 임페리얼 골드 #D4AF37 계열) + 로열 네이비 #1F2B7B 미세 테두리(굵게 보정, 레이아웃 이동 0) · 2px 띄우기 · 골드 밑줄 슬라이드 */
+  /* [2026-12-26] SHOP 드롭다운(Online·Offline) 호버 — 상단 메뉴와 동일하게 글자 전체를 골드로 꽉 채움(var(--gold) #D4AF37) · 글자 테두리(text-shadow) 없음 · 2px 띄우기 · 골드 밑줄 슬라이드 */
   .nav-shop-item .nav-shop-lbl { position: relative; display: inline-block; }
   .nav-shop-item .nav-shop-lbl::after {
     content: ''; position: absolute; left: 0; right: 0; bottom: -3px; height: 2px;
@@ -236,8 +236,8 @@
   }
   .nav-shop-item:hover, .nav-shop-item:focus-visible,
   .nav-links .nav-shop-item:hover, .nav-links .nav-shop-item:focus-visible {
-    background: transparent; color: var(--gold-ink);
-    text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45);
+    background: transparent; color: var(--gold);
+    text-shadow: none;
     transform: translateY(-2px);
   }
   .nav-shop-item:hover .nav-shop-lbl::after, .nav-shop-item:focus-visible .nav-shop-lbl::after {
@@ -957,9 +957,11 @@
   .foot-legal button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(229, 198, 94,0.75); }
   .foot-legal button:hover { color: var(--gold-light); }
   .foot-legal-sep { color: #64748b; }
-  /* [2026-12-25] 푸터 로고 높이 통일 — 3사이트 공통 PC 44px · 모바일(≤768) 36px (1200×360 통일 캔버스 흰색 로고) */
-  .foot-logo-img { height: 44px; width: auto; display: block; aspect-ratio: 1200 / 360; }
-  @media (max-width: 768px) { .foot-logo-img { height: 36px; } }
+  /* [2026-12-26] 푸터 로고 높이 = 헤더 메인 로고와 같은 사다리(대표 지시) — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (1200×360 통일 캔버스 흰색 로고) */
+  .foot-logo-img { height: 64px; width: auto; display: block; aspect-ratio: 1200 / 360; }
+  @media (max-width: 1024px) { .foot-logo-img { height: 54px; } }
+  @media (max-width: 768px) { .foot-logo-img { height: 42px; } }
+  @media (max-width: 360px) { .foot-logo-img { height: 34px; } }
   .rc-privacy { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 10px; }
   .rc-privacy button { background: none; border: 0; padding: 0; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
   [data-lang] { display: none; }
@@ -1397,11 +1399,11 @@
     text-transform: uppercase !important;
     color: var(--navy) !important;
   }
-  /* [2026-12-26] 호버 = 딥 골드 글씨 #866912(헤리티지 임페리얼 골드 계열) · 로열 네이비 #1F2B7B 미세 테두리로 두껍게(지터 0) */
+  /* [2026-12-26] 호버 = 글자 전체 골드 채움(var(--gold) #D4AF37) · 글자 테두리(text-shadow) 없음 (지터 0) */
   html body .nav-links > a:not(.nav-iamregent):hover,
   html body .nav-links > a:not(.nav-iamregent):focus-visible {
-    color: var(--gold-ink) !important;
-    text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45);
+    color: var(--gold) !important;
+    text-shadow: none !important;
     transform: translateY(-2px);
   }
   html body .nav-links .nav-shop.open .nav-shop-btn,
@@ -1422,8 +1424,8 @@
   }
   @media (hover: hover) and (pointer: fine) {
     html body .nav-links .nav-shop:not(.dismissed):hover .nav-shop-btn {
-      color: var(--gold-ink) !important;
-      text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45);
+      color: var(--gold) !important;
+      text-shadow: none !important;
       transform: translateY(-2px);
     }
     html body .m-shop:not(.dismissed):hover .nav-shop-btn {
@@ -1439,11 +1441,11 @@
     text-transform: uppercase !important;
     color: var(--navy) !important;
   }
-  /* [2026-12-26] SHOP 드롭다운 호버도 상단 메뉴와 동일 — 딥 골드 #866912 · 로열 네이비 #1F2B7B 미세 테두리 · 2px 띄우기 */
+  /* [2026-12-26] SHOP 드롭다운 호버도 상단 메뉴와 동일 — 글자 전체 골드 채움(var(--gold) #D4AF37) · 글자 테두리 없음 · 2px 띄우기 */
   html body .nav-shop-menu .nav-shop-item:hover,
   html body .nav-shop-menu .nav-shop-item:focus-visible {
-    color: var(--gold-ink) !important;
-    text-shadow: 0 0 0.45px #1f2b7b, 0 0.5px 0 rgba(31,43,123,0.45);
+    color: var(--gold) !important;
+    text-shadow: none !important;
     transform: translateY(-2px);
     background: transparent !important;
   }
@@ -1514,12 +1516,12 @@ html[lang="ko"] .sec-sub{font-weight:400}
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 끝 */
 </style>
 <style id="xmas-logo-css">
-/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
+/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/25 23:59 (2026-12-26 시즌 종료 변경) (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
 .brand img.is-xmas-logo{height:64px;width:auto;aspect-ratio:1200/360;max-width:none}
 @media (max-width:1024px){.brand img.is-xmas-logo{height:54px}}
 @media (max-width:768px){.brand img.is-xmas-logo{height:42px}}
 @media (max-width:360px){.brand img.is-xmas-logo{height:34px}}
-/* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
+/* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/25에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
 html.xmas-season{scroll-padding-top:36px}
 html.xmas-season body{padding-top:36px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:40;height:36px;width:100%;background-color:#fff;background-image:url('xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
@@ -1585,7 +1587,7 @@ html.xmas-season header{top:36px}
   <div class="wrap nav">
     <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
       <img src="regent-logo.png?v=11" alt="REGENT INTERNATIONAL" width="1200" height="360">
-      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png?v=5';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img');if(i){i.src='regent-logo-xmas.png?v=5';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </a>
     <div class="nav-shop m-shop" id="mShop">
       <button class="nav-shop-btn" type="button" aria-haspopup="true" aria-expanded="false" onclick="toggleShopMenu(event)" aria-label="Shop menu">

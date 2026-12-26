@@ -1533,18 +1533,18 @@ html[lang] .svc .svc-arrow{font-weight:500}
 }
 </style>
 <style id="xmas-logo-css">
-/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/30 23:59 (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
+/* [2026-12-24] 크리스마스 시즌 헤더 로고 자동 전환 — 12/1 00:00 ~ 12/25 23:59 (2026-12-26 시즌 종료 변경) (Asia/Seoul)에만 표시. 원본 v8 로고 파일은 그대로 둔다. */
 .logo img.is-xmas-logo{height:64px;width:auto;max-width:none;aspect-ratio:1200/360}
 @media (max-width:1024px){.logo img.is-xmas-logo{height:54px}}
 @media (max-width:768px){.logo img.is-xmas-logo{height:42px}}
 @media (max-width:385px){.logo img.is-xmas-logo{height:34px}}
-/* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/30에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
+/* [2026-12-24] 스크롤해도 가랜드를 화면 맨 위에 고정 (시즌 12/1~12/25에만 xmas-season/가랜드가 존재) — body 패딩·sticky 헤더 top을 가랜드 높이만큼 내려 겹침 없음 */
 html.xmas-season{scroll-padding-top:36px}
 html.xmas-season body{padding-top:36px}
 .xmas-garland-bar{position:fixed;top:0;left:0;right:0;z-index:50;height:36px;width:100%;background-color:#fff;background-image:url('/xmas-garland-banner.webp?v=3');background-repeat:repeat-x;background-position:top center;background-size:auto 100%;pointer-events:none}
 html.xmas-season .hd{top:36px}
 @media (max-width:720px){.xmas-garland-bar{height:26px}html.xmas-season{scroll-padding-top:26px}html.xmas-season body{padding-top:26px}html.xmas-season .hd{top:26px}}
-/* [2026-12-24] 크리스마스 시즌(12/1~12/30) 로고와 맞춘 .aka 샴페인 골드 톤 — 12/31 자동 복귀 */
+/* [2026-12-24] 크리스마스 시즌(12/1~12/25) 로고와 맞춘 .aka 샴페인 골드 톤 — 12/26 자동 복귀 */
 html.xmas-season .aka{
   background:linear-gradient(90deg,#8C6B32 0%,#B8934E 50%,#9E7B3B 100%);
   -webkit-background-clip:text;background-clip:text;
@@ -1581,7 +1581,7 @@ html.xmas-season .aka i{
   <div class="hd-in">
     <div class="brand-wrap">
       <a class="logo" href="./" aria-label="iamregent · I am Regent"><img src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"></a>
-      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=30){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
+      <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
       <span class="aka" aria-label="아이엠리젠트 I am Regent ไอแอมรีเจนท์"><span class="aka-w"><b class="aka-kr">아이엠리젠트</b></span><span class="aka-w"><i>·</i><b class="aka-en">I am Regent</b></span><span class="aka-w"><i>·</i><b class="aka-th">ไอแอมรีเจนท์</b></span></span>
     </div>
     <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
