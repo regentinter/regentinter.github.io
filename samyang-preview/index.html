@@ -914,6 +914,41 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 .util-note.op-pill>.op-t{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 @media (max-width:760px){.util-note.op-pill{font-size:10px;padding:2px 8px 2px 5px;gap:4px}.util-note.op-pill img.op-ele{height:14px}}
 </style>
+<style id="liChatCss">
+/* [2026-12-26] 1:1 실시간 문의 위젯 (방콕 09:00–20:00) — navy #1F2B7B + gold #C59B27 */
+.li-chat{position:fixed;right:22px;bottom:76px;z-index:121;font-family:'AmazonLatin','Pretendard','Prompt','Noto Sans Thai',sans-serif}
+.li-chat-fab{display:inline-flex;align-items:center;gap:7px;background:#1F2B7B;color:#fff;border:1.5px solid #C59B27;border-radius:999px;padding:10px 15px;font-size:13px;font-weight:700;letter-spacing:.01em;cursor:pointer;box-shadow:0 10px 24px rgba(31,43,123,.28);position:relative}
+.li-chat-fab:hover{background:#16205c}
+.li-chat-fab:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+.li-chat-dot{position:absolute;top:-2px;right:-2px;width:11px;height:11px;border-radius:50%;background:#94a3b8;border:2px solid #fff}
+.li-chat.is-open .li-chat-dot{background:#22c55e}
+.li-chat-panel{position:absolute;right:0;bottom:56px;width:min(340px,calc(100vw - 28px));background:#fff;border-radius:16px;border:1px solid #e2e8f0;box-shadow:0 18px 50px rgba(15,23,42,.30);overflow:hidden}
+.li-chat-panel[hidden]{display:none}
+.li-chat-head{background:#1F2B7B;color:#fff;padding:13px 14px 12px;display:flex;justify-content:space-between;gap:8px;align-items:flex-start}
+.li-chat-head b{display:block;font-size:14.5px;font-weight:800}
+.li-chat-st{display:flex;align-items:flex-start;gap:6px;margin-top:4px;font-size:11.5px;font-weight:600;color:rgba(255,255,255,.92);line-height:1.45}
+.li-chat-st i{width:7px;height:7px;border-radius:50%;background:#94a3b8;display:inline-block;flex:0 0 auto;margin-top:4px}
+.li-chat.is-open .li-chat-st i{background:#34d399}
+.li-chat-x{background:transparent;border:0;color:#fff;font-size:20px;line-height:1;cursor:pointer;padding:0 2px;flex:0 0 auto}
+.li-chat-form{padding:12px 14px 14px;display:grid;gap:5px}
+.li-chat-form[hidden]{display:none}
+.li-chat-form label{font-size:11px;font-weight:700;color:#475569;margin-top:3px}
+.li-chat-form input,.li-chat-form textarea{width:100%;border:1px solid #cbd5e1;border-radius:9px;padding:8px 10px;font-size:13px;font-family:inherit;color:#0f172a;box-sizing:border-box}
+.li-chat-form textarea{resize:vertical;min-height:68px}
+.li-chat-form input:focus,.li-chat-form textarea:focus{outline:0;border-color:#1F2B7B;box-shadow:0 0 0 3px rgba(31,43,123,.12)}
+.li-chat-send{margin-top:7px;border:0;border-radius:10px;padding:10px 12px;background:#1F2B7B;color:#fff;font-size:13.5px;font-weight:800;cursor:pointer}
+.li-chat-send[disabled]{opacity:.6}
+.li-chat-err{font-size:11.5px;color:#b91c1c;font-weight:700;display:none}
+.li-chat-err.on{display:block}
+.li-chat-note{font-size:10.5px;color:#94a3b8;line-height:1.5;margin:2px 0 0}
+.li-chat-done{padding:14px}
+.li-chat-done[hidden]{display:none}
+.li-chat-done b{display:block;font-size:14px;color:#166534}
+.li-chat-done p{font-size:12px;color:#475569;line-height:1.55;margin:6px 0 8px}
+.li-chat-done a{font-size:12px;font-weight:700;color:#1F2B7B}
+.li-chat-again{display:block;margin-top:10px;border:1px solid #cbd5e1;background:#fff;border-radius:9px;padding:7px 10px;font-size:12px;font-weight:700;color:#334155;cursor:pointer}
+@media (max-width:640px){.li-chat{right:14px;bottom:66px}.li-chat-fab{padding:9px 13px;font-size:12px}}
+</style>
 </head>
 <body>
 
@@ -1490,13 +1525,13 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       coPhone: 'โทรศัพท์',
       coAddress: 'ที่อยู่จัดส่งในประเทศไทย',
       coAddressPh: 'บ้านเลขที่ / ถนน / เขต / จังหวัด / รหัสไปรษณีย์',
-      coSubmit: 'ยืนยันคำสั่งซื้อ (ตัวอย่าง)',
+      coSubmit: 'ยืนยันคำสั่งซื้อ',
       coMissing: 'กรุณากรอกชื่อ โทรศัพท์ และที่อยู่จัดส่งให้ครบ',
       coBack: '← กลับไปตะกร้า',
       coDoneTitle: 'ได้รับคำสั่งซื้อแล้ว (ตัวอย่าง)',
       coRefLabel: 'เลขที่คำสั่งซื้อ',
       coQrTitle: 'PromptPay QR (ตัวอย่าง)',
-      coPreviewNote: 'นี่เป็นหน้าตัวอย่าง — ยังไม่มีการสร้าง PromptPay QR จริงหรือเรียกเก็บเงิน ทีมงานจะยืนยันราคาสุดท้ายและขั้นตอนชำระเงินทาง LINE / อีเมลก่อนชำระ',
+      coPreviewNote: 'คำสั่งซื้อจะถูกบันทึกทันที — หลังรับคำสั่งซื้อแล้ว ทีมงานจะส่งรายละเอียดการชำระเงิน (PromptPay QR / บัญชีนิติบุคคล · ค่าธรรมเนียม 0%) ทาง LINE / อีเมล ขั้นตอนนี้ยังไม่มีการเรียกเก็บเงิน',
       coShipTo: 'จัดส่งถึง',
       coClose: 'ปิด',
       coAmount: 'ยอดชำระ',
@@ -1576,13 +1611,13 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       coPhone: 'Phone',
       coAddress: 'Thai shipping address',
       coAddressPh: 'Street / district / province / postcode',
-      coSubmit: 'Place order (preview)',
+      coSubmit: 'Place order',
       coMissing: 'Please fill in your name, phone and shipping address.',
       coBack: '← Back to cart',
       coDoneTitle: 'Order request received (preview)',
       coRefLabel: 'Order reference',
       coQrTitle: 'PromptPay QR (preview)',
-      coPreviewNote: 'This is a preview — no real PromptPay QR is generated and nothing is charged. Our team will confirm the final price and payment step via LINE / email before you pay.',
+      coPreviewNote: 'Your order is saved right away. After we receive it, our team sends the payment details (PromptPay QR / corporate bank account · 0% fee) via LINE / email — nothing is charged at this step.',
       coShipTo: 'Ship to',
       coClose: 'Close',
       coAmount: 'Amount due',
@@ -1662,13 +1697,13 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
       coPhone: '전화번호',
       coAddress: '태국 배송 주소',
       coAddressPh: '번지 / 도로 / 구 / 주 / 우편번호',
-      coSubmit: '주문 확인 (미리보기)',
+      coSubmit: '주문 접수하기',
       coMissing: '이름, 전화번호, 배송 주소를 모두 입력해 주세요.',
       coBack: '← 장바구니로',
       coDoneTitle: '주문 요청 접수 (미리보기)',
       coRefLabel: '주문 번호',
       coQrTitle: 'PromptPay QR (미리보기)',
-      coPreviewNote: '이것은 미리보기입니다 — 실제 PromptPay QR이 생성되거나 결제가 이루어지지 않습니다. 최종 가격과 결제 절차는 결제 전에 LINE/이메일로 안내해 드립니다.',
+      coPreviewNote: '주문이 바로 접수됩니다. 접수 후 법인 계좌 / PromptPay QR 안내를 LINE / 이메일로 보내드립니다 — 이 단계에서는 결제되지 않습니다.',
       coShipTo: '배송지',
       coClose: '닫기',
       coAmount: '결제 금액',
@@ -3326,8 +3361,71 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 })();
 </script>
 
+<!-- ================= 1:1 REAL-TIME INQUIRY WIDGET (Bangkok 09:00–20:00) ================= -->
+<div class="li-chat" id="liChat">
+  <button type="button" class="li-chat-fab" id="liChatFab" aria-expanded="false" aria-controls="liChatPanel">
+    <span aria-hidden="true">💬</span><span><span data-lang="th">แชท 1:1</span><span data-lang="en">1:1 Chat</span><span data-lang="ko">1:1 실시간 문의</span></span><i class="li-chat-dot" aria-hidden="true"></i>
+  </button>
+  <div class="li-chat-panel" id="liChatPanel" role="dialog" aria-labelledby="liChatTitle" hidden>
+    <div class="li-chat-head">
+      <div>
+        <b id="liChatTitle"><span data-lang="th">คุยกับทีมงาน 1:1</span><span data-lang="en">Chat with our team · 1:1</span><span data-lang="ko">1:1 실시간 문의</span></b>
+        <div class="li-chat-st"><i aria-hidden="true"></i>
+          <span><span class="li-open" data-lang="th">พร้อมตอบแบบเรียลไทม์ (09:00–20:00 BKK)</span><span class="li-open" data-lang="en">Live agents available (09:00–20:00 BKK)</span><span class="li-open" data-lang="ko">실시간 상담 가능 (09:00–20:00 BKK)</span><span class="li-closed" data-lang="th">ฝากข้อความไว้ได้เลย (จะตอบกลับตามลำดับตั้งแต่ 09:00)</span><span class="li-closed" data-lang="en">Leave a message — we reply in order from 09:00</span><span class="li-closed" data-lang="ko">메시지 남겨 주세요 (09:00부터 순차 답변)</span></span>
+        </div>
+      </div>
+      <button type="button" class="li-chat-x" id="liChatX" aria-label="Close">&times;</button>
+    </div>
+    <form class="li-chat-form" id="liChatForm" novalidate>
+      <label for="liChatName"><span data-lang="th">ชื่อ</span><span data-lang="en">Name</span><span data-lang="ko">이름</span></label>
+      <input id="liChatName" type="text" maxlength="60" autocomplete="name">
+      <label for="liChatContact"><span data-lang="th">ช่องทางติดต่อ (LINE ID · เบอร์โทร · อีเมล)</span><span data-lang="en">Contact (LINE ID · phone · email)</span><span data-lang="ko">연락처 (LINE ID · 전화 · 이메일)</span></label>
+      <input id="liChatContact" type="text" maxlength="80">
+      <label for="liChatMsg"><span data-lang="th">ข้อความ</span><span data-lang="en">Message</span><span data-lang="ko">문의 내용</span></label>
+      <textarea id="liChatMsg" maxlength="600" rows="3"></textarea>
+      <div class="li-chat-err" id="liChatErr"></div>
+      <button type="submit" class="li-chat-send" id="liChatSend"><span data-lang="th">ส่งข้อความ</span><span data-lang="en">Send message</span><span data-lang="ko">보내기</span></button>
+      <p class="li-chat-note"><span data-lang="th">ทีมงานจะตอบกลับผ่านช่องทางที่คุณให้ไว้ (เวลาไทย 09:00–20:00)</span><span data-lang="en">We reply via the contact you leave (Bangkok time 09:00–20:00)</span><span data-lang="ko">남겨 주신 연락처로 답변드립니다 (방콕 시간 09:00–20:00)</span></p>
+    </form>
+    <div class="li-chat-done" id="liChatDone" hidden>
+      <b><span data-lang="th">ได้รับข้อความแล้ว</span><span data-lang="en">Message received</span><span data-lang="ko">문의가 접수되었습니다</span></b>
+      <p><span data-lang="th">ทีมงานจะตอบกลับผ่านช่องทางที่คุณให้ไว้ ภายในเวลาไทย 09:00–20:00 ตามลำดับ</span><span data-lang="en">Our team will reply via the contact you left, in order, during Bangkok time 09:00–20:00.</span><span data-lang="ko">남겨 주신 연락처로 방콕 시간 09:00–20:00에 순서대로 답변드립니다.</span></p>
+      <a href="mailto:info@regentinter.com?subject=Samyang%20Thailand%20inquiry">info@regentinter.com</a>
+      <button type="button" class="li-chat-again" id="liChatAgain"><span data-lang="th">ส่งข้อความใหม่อีกครั้ง</span><span data-lang="en">Send another message</span><span data-lang="ko">새 문의 보내기</span></button>
+    </div>
+  </div>
+</div>
+<script>
+(function(){
+  var KEY='sb_publishable_BI1qxGCQrYJuJ047flZxjQ_meTriY8u', URL='https://wxmvlidpakywksdmodms.supabase.co';
+  var chat=document.getElementById('liChat'); if(!chat) return;
+  var fab=document.getElementById('liChatFab'), panel=document.getElementById('liChatPanel'), x=document.getElementById('liChatX');
+  var form=document.getElementById('liChatForm'), done=document.getElementById('liChatDone'), err=document.getElementById('liChatErr');
+  var send=document.getElementById('liChatSend'), again=document.getElementById('liChatAgain');
+  function bkkHour(){ return (new Date(Date.now()+7*3600000).getUTCHours()); }
+  function isBiz(){ var h=bkkHour(); return h>=9 && h<20; }
+  function refresh(){ chat.classList.toggle('is-open', isBiz()); }
+  function openP(o){ panel.hidden=!o; fab.setAttribute('aria-expanded', o?'true':'false'); if(o) refresh(); }
+  refresh(); setInterval(refresh, 60000);
+  fab.addEventListener('click', function(){ openP(panel.hidden); });
+  x.addEventListener('click', function(){ openP(false); });
+  again.addEventListener('click', function(){ done.hidden=true; form.hidden=false; err.classList.remove('on'); form.reset(); });
+  document.addEventListener('keydown', function(ev){ if(ev.key==='Escape' && !panel.hidden) openP(false); });
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nm=(document.getElementById('liChatName').value||'').trim();
+    var ct=(document.getElementById('liChatContact').value||'').trim();
+    var ms=(document.getElementById('liChatMsg').value||'').trim();
+    if(!nm||!ct||!ms){ err.textContent=(document.documentElement.getAttribute('data-ui-lang')==='ko')?'이름·연락처·문의 내용을 모두 입력해 주세요.':(document.documentElement.getAttribute('data-ui-lang')==='en')?'Please fill in name, contact and message.':'กรุณากรอกชื่อ ช่องทางติดต่อ และข้อความ'; err.classList.add('on'); return; }
+    err.classList.remove('on'); send.disabled=true;
+    fetch(URL+'/rest/v1/inquiries',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({brand:'samyang',name:nm,contact:ct,locale:document.documentElement.getAttribute('data-ui-lang')||'th',message:ms})})
+    .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); form.hidden=true; done.hidden=false; send.disabled=false; })
+    .catch(function(){ send.disabled=false; err.textContent=(document.documentElement.getAttribute('data-ui-lang')==='ko')?'전송에 실패했습니다. 잠시 후 다시 시도해 주세요.':'Could not send. Please try again.'; err.classList.add('on'); });
+  });
+})();
+</script>
 <script>window.REGENT_AUTH={"brand": "samyang", "cartKey": "st_cart_v05", "products": {"af-135-f1-8-fe": {"name": "AF 135mm F1.8 FE", "price": null, "ref": 34900}, "af-14-24-f2-8-fe": {"name": "AF 14-24mm F2.8 FE", "price": null, "ref": 39900}, "af-24-60-f2-8-fe": {"name": "AF 24-60mm F2.8 FE", "price": 28900, "ref": null}, "af-24-70-f2-8-fe": {"name": "AF 24-70mm F2.8 FE", "price": null, "ref": 29900}, "af-28-135-f2-8-vcm-fe": {"name": "AF 28-135mm F2.8 VCM FE", "price": null, "ref": null}, "af-35-150-f2-28-fe": {"name": "AF 35-150mm F2-2.8 FE", "price": 45800, "ref": null}, "af-35-f1-4-p-fe": {"name": "AF 35mm F1.4 P FE", "price": 25900, "ref": null}, "af-35-f1-8-fe": {"name": "AF 35mm F1.8 FE", "price": 15900, "ref": null}, "af-85-f1-4-fe-ii": {"name": "AF 85mm F1.4 FE II", "price": null, "ref": 28900}, "remaster-slim-kit": {"name": "AF Remaster Slim Kit", "price": null, "ref": 13900}, "mf-85-f1-4-z-rf": {"name": "MF 85mm F1.4 (Z / RF)", "price": 9700, "ref": null}, "vdslr-135-t2-2-ed-umc": {"name": "VDSLR 135mm T2.2 ED UMC", "price": 23300, "ref": null}}, "warrantyProducts": ["AF 135mm F1.8 FE", "AF 14-24mm F2.8 FE", "AF 24-60mm F2.8 FE", "AF 24-70mm F2.8 FE", "AF 28-135mm F2.8 VCM FE", "AF 35-150mm F2-2.8 FE", "AF 35mm F1.4 P FE", "AF 35mm F1.8 FE", "AF 85mm F1.4 FE II", "AF Remaster Slim Kit", "MF 85mm F1.4 (Z / RF)", "VDSLR 135mm T2.2 ED UMC"]};</script>
-<script src="regent-auth.js?v=2" defer></script>
+<script src="regent-auth.js?v=3" defer></script>
 <script>
 /* [2026-12-26] 장바구니 체크아웃 → Supabase orders/order_items 실제 저장 (regent-auth.js) */
 (function(){
