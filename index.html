@@ -767,9 +767,8 @@
   .ig-dot:nth-child(3) { background: #cfe3d3; }
   .ig-mock-url { margin-left: 8px; font-size: 11px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
-  .ig-mock-link { cursor: pointer; transition: transform .15s ease, box-shadow .15s ease; }
-  .ig-mock-link:hover, .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(31, 43, 123,0.5); }
-  .ig-mock-link:focus-visible { outline: 2px solid var(--navy); outline-offset: 3px; }
+  .ig-mock-link { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
+  .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(31, 43, 123,0.5); outline: 2px solid var(--navy); outline-offset: 3px; }
   .ig-cap { margin-top: 10px; font-size: 12px; color: #64748B; text-align: right; }
   /* iamregent (04): storefront mock at the top of the right column; 01/02/03 sales methods as one full-width 3-column row beneath */
   #iamregent-platform .ig-split { align-items: start; }
@@ -986,8 +985,7 @@
   body.lang-th span[data-lang="th"] { display: inline; }
 
   /* News Article Modal */
-  .news-card { cursor: pointer; transition: transform 0.2s ease, box-shadow 0.2s ease; }
-  .news-card:hover { transform: translateY(-3px); box-shadow: 0 12px 26px rgba(31,43,123,0.09); border-color: var(--gold); }
+  .news-card { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
   .news-more-hint { font-size: 11px; font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
   .nmodal-backdrop {
     position: fixed; inset: 0; z-index: 100;
@@ -1638,6 +1636,82 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
   }
 }
 </style>
+<style id="all-boxes-hover-lift-1226-css">
+/* [2026-12-26] 리젠트 홈페이지 전체 박스 호버 리프트 (대표 지시 "모든 박스를 호버링에 번쩍 들어줘")
+   - @media (hover: hover) and (pointer: fine) 한정 → translateY(-4px) · 모바일 터치 고정 0건
+   - 배경색·글씨색·배치·브랜드 색 변경 없음. 섹션별 포인트:
+     · Regent 기본/뉴스/3-Way/ABOUT/파트너 = 네이비 그림자 + 골드 #C59B27 테두리
+     · 04 iamregent = 블루 #3B6DFC 테두리 + 블루/네이비 그림자
+     · 05 Goeunshop = 핑크 #E11D74 테두리 + 핑크/네이비 그림자
+   - 기존 #business .core-grid > div 5장 · #business .biz-cell 4장 규칙(gold-hover-lift-1226-css)은 그대로 유지 */
+#news .news-card,
+#special-project .sp-step,
+#special-project .sp-flow,
+#about .ab-slogan,
+#about .ab-card,
+#about .ab-doc,
+#about .bi-card,
+#about .p-group,
+#iamregent-platform .ig-logo-card,
+#iamregent-platform .ig-mock-link,
+#iamregent-platform .ig-modes .ig-feature,
+#iamregent-platform .ig-cat,
+#iamregent-platform .ig-trust,
+#goeunshop-platform .gs-logo-card,
+#goeunshop-platform .gs-chip,
+#goeunshop-platform .ig-mock-link {
+  transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease;
+}
+/* 사업 협업 문의 토글바는 자체 배경/글씨 트랜지션을 유지한 채 transform만 추가 */
+#about .cc-toggle { transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease, background-color .22s ease, color .22s ease; }
+@media (hover: hover) and (pointer: fine) {
+  /* ── Regent 화이트 카드(뉴스·3-Way 스텝/플로우·ABOUT·CI/BI·파트너·문의) = 골드 테두리 + 네이비 그림자 ── */
+  #news .news-card:hover,
+  #special-project .sp-step:not(.sp-dark):hover,
+  #special-project .sp-flow:hover,
+  #about .ab-card:hover,
+  #about .ab-doc:hover,
+  #about .bi-card:hover,
+  #about .p-group:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(31, 43, 123, 0.2);
+    border-color: #C59B27 !important;
+  }
+  /* 사업 협업 문의 토글바 — 자체 화이트 호버 위에 리프트 + 골드 테두리 */
+  #about .cc-toggle:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 12px 24px -10px rgba(31, 43, 123, 0.22);
+    border-color: #C59B27 !important;
+  }
+  /* Regent 네이비 박스(ABOUT 슬로건·3-Way STEP 04) = 골드 inset 링 + 네이비 그림자 */
+  #about .ab-slogan:hover,
+  #special-project .sp-step.sp-dark:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 16px 30px -14px rgba(31, 43, 123, 0.42), inset 0 0 0 1.5px rgba(197, 155, 39, 0.9);
+  }
+  /* ── 04 iamregent = #3B6DFC 블루 포인트 ── */
+  #iamregent-platform .ig-logo-card:hover,
+  #iamregent-platform .ig-mock-link:hover,
+  #iamregent-platform .ig-modes .ig-feature:hover,
+  #iamregent-platform .ig-cat:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(59, 109, 252, 0.3);
+    border-color: #3B6DFC !important;
+  }
+  #iamregent-platform .ig-trust:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(59, 109, 252, 0.45), 0 0 0 2px #1F2B7B;
+  }
+  /* ── 05 Goeunshop = #E11D74 핑크 포인트 ── */
+  #goeunshop-platform .gs-logo-card:hover,
+  #goeunshop-platform .gs-chip:hover,
+  #goeunshop-platform .ig-mock-link:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 14px 28px -12px rgba(225, 29, 116, 0.3);
+    border-color: #E11D74 !important;
+  }
+}
+</style>
 </head>
 <body class="lang-ko">
 
@@ -2097,29 +2171,29 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
     </p>
 
     <div class="step-grid">
-      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+      <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
         <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 01 · BRAND &amp; CLINIC ALIGNMENT</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">자체 브랜드 + 병원·원장님 스토리텔링</span><span data-lang="en">Proprietary Brand + Hospital &amp; Physician Storytelling</span><span data-lang="th">แบรนด์ของเรา + การเล่าเรื่องของโรงพยาบาลและแพทย์</span></div>
         <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">“한국 원장님이 직접 개발하고 실제 병원에서 시술·사용하는 브랜드”라는 신뢰 구조를 태국어로 정교하게 현지화합니다.</span><span data-lang="en">Localizing into Thai the high-trust story of a brand developed by Korean physicians and used in their own practice.</span><span data-lang="th">ถ่ายทอดเรื่องราวความน่าเชื่อถือของแบรนด์ที่แพทย์เกาหลีพัฒนาขึ้นและใช้จริงในโรงพยาบาลให้ผู้บริโภคไทยเข้าใจ</span></p>
       </div>
-      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+      <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
         <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 02 · FDA &amp; CONTENT PRODUCTION</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">태국 FDA 인허가 · 통합 홍보 콘텐츠 제작</span><span data-lang="en">Thai FDA Registration &amp; Integrated Content Production</span><span data-lang="th">การขึ้นทะเบียน อย. ไทย · สื่อโปรโมตแบบครบวงจร</span></div>
         <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">제품의 태국 FDA 인허가 및 수입자 지정과 함께, SNS 홍보에 활용할 병원·의사의 이미지와 제품을 하나로 녹여낸 통합 홍보 콘텐츠를 제작합니다.</span><span data-lang="en">Completing Thai FDA registration and importer designation alongside unified SNS promotional materials that seamlessly combine the hospital, physician, and product.</span><span data-lang="th">จดแจ้ง อย. ไทย ควบคู่กับการผลิตสื่อโปรโมตบนโซเชียลมีเดียที่ผสานภาพลักษณ์ของโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันอย่างลงตัว</span></p>
       </div>
-      <div style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
+      <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
         <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; KEY DOCTOR</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">공동 SNS 확산 · 태국 Key Doctor 세미나</span><span data-lang="en">Joint SNS Expansion &amp; Thai Key Doctor Seminars</span><span data-lang="th">ขยายผลบน SNS ร่วมกัน · สัมมนา Key Doctor ในไทย</span></div>
         <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">태국 의사 리뷰·학술 세미나·MOU 및 Facebook·Instagram·TikTok 마케팅으로 제품과 원장님·병원 인지도를 함께 끌어올립니다.</span><span data-lang="en">Building awareness for the product, the physician, and the hospital through Thai physician reviews, academic seminars, MOUs, and Facebook·Instagram·TikTok marketing.</span><span data-lang="th">สร้างการรับรู้ร่วมกันทั้งผลิตภัณฑ์ แพทย์ และโรงพยาบาล ผ่านรีวิวจากแพทย์ไทย งานสัมมนาวิชาการ พิธีลงนาม MOU และการตลาดบน Facebook·Instagram·TikTok</span></p>
       </div>
-      <div style="background:#1f2b7b;color:#fff;border-radius:14px;padding:24px 26px;">
+      <div class="sp-step sp-dark" style="background:#1f2b7b;color:#fff;border-radius:14px;padding:24px 26px;">
         <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#DBB857;margin-bottom:8px;">STEP 04 · PROVEN DUAL OUTCOME</div>
         <div style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">브랜드 인지도 향상 &gt; 외국인 환자 유치 달성 &gt; 매출 확대</span><span data-lang="en">Brand Awareness &gt; International Patient Attraction &gt; Revenue Growth</span><span data-lang="th">สร้างการรับรู้แบรนด์ &gt; ดึงดูดผู้ป่วยต่างชาติ &gt; ยอดขายเติบโต</span></div>
         <p style="font-size:15px;color:#cbd5e1;line-height:1.7;"><span data-lang="ko">태국 클리닉·리테일 납품 매출 증대와 함께, 원장님 진료를 찾아 한국을 찾는 태국 환자 유치를 동시에 실현합니다.</span><span data-lang="en">Growing product sales through Thai clinics and retail channels while bringing Thai patients to your clinic in Korea.</span><span data-lang="th">ขยายยอดขายผลิตภัณฑ์ในคลินิกและช่องทางค้าปลีกในไทย ควบคู่กับการส่งต่อลูกค้าชาวไทยเข้ารับการรักษากับแพทย์เจ้าของแบรนด์ที่เกาหลี</span></p>
       </div>
     </div>
 
-    <div style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
+    <div class="sp-flow" style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
       <span style="background:#f5f7fa;color:#1f2b7b;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🏥 자체 브랜드 보유 병원 · 원장님</span><span data-lang="en">🏥 Brand-Owning Hospital &amp; Doctor</span><span data-lang="th">🏥 โรงพยาบาลและแพทย์เจ้าของแบรนด์</span></span>
       <span style="color:#1f2b7b;">+</span>
       <span style="background:#f5f7fa;color:#1f2b7b;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🧴 자체 의료기기 · 화장품</span><span data-lang="en">🧴 Proprietary Device / Cosmeceuticals</span><span data-lang="th">🧴 เครื่องมือแพทย์ / เวชสำอางของคลินิก</span></span>
@@ -2311,7 +2385,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
 
     <div class="about-panel active" id="about-style">
       <div class="about-subkicker">01 · REGENT STYLE</div>
-      <div style="background:#1f2b7b;color:#fff;padding:26px 28px;margin-bottom:20px;border-left:4px solid var(--gold-light);">
+      <div class="ab-slogan" style="background:#1f2b7b;color:#fff;padding:26px 28px;margin-bottom:20px;border-left:4px solid var(--gold-light);">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.14em;color:var(--gold-light);margin-bottom:6px;">SLOGAN · MISSION &amp; VISION</div>
         <div style="font-size:19px;font-weight:900;line-height:1.5;margin-bottom:8px;">
           <span data-lang="ko">“태국 시장의 막막한 순간, 혼자 넘기 힘든 현지의 벽, Regent가 길로 만듭니다.<span style="display:block;height:8px;"></span>도움이 필요한 바로 그 순간, 가장 든든한 파트너 Regent.”</span>
@@ -2322,7 +2396,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px;">
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">건강과 아름다움을 통해 고객에게 자신감과 행복을 전달합니다.</span>
@@ -2330,7 +2404,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
             <span data-lang="th">ส่งมอบความมั่นใจและความสุขให้แก่ลูกค้าผ่านสุขภาพและความงาม</span>
           </p>
         </div>
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">진정한 Wellness를 통해 삶의 생동감을 깨우고, 고객의 내일을 밝은 희망으로 채웁니다.</span>
@@ -2338,7 +2412,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
             <span data-lang="th">ปลุกพลังชีวิตผ่าน Wellness ที่แท้จริง และเติมเต็มวันพรุ่งนี้ด้วยความหวังที่สดใส</span>
           </p>
         </div>
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;">
             <span data-lang="ko"><strong>리젠트 인터내셔널 (REGENT INTERNATIONAL)</strong><br>한국 법인 설립: 2009. 07. 07<br>태국 법인 설립: 2023. 04. 25</span>
@@ -2406,7 +2480,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
 
     <div class="about-panel" id="about-advisory">
       <div class="about-subkicker">03 · MEDICAL ADVISORY</div>
-      <div style="background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;">
+      <div class="ab-doc" style="background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;">
         <div style="font-size:11px;font-weight:800;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL ADVISORY</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
         <div class="doc-split" style="grid-template-columns:220px 1fr;gap:24px;">
           <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok" style="border-radius:14px;border:1px solid #e2e8f0;">
@@ -2427,7 +2501,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">임상 전문 분야 &amp; 장비 시술</span><span data-lang="en">Aesthetic &amp; Anti-Aging Practice</span><span data-lang="th">ความเชี่ยวชาญทางคลินิก</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 보톡스·필러·메조테라피 기반 안면 리모델링 30년 이상<br>• Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF 등 고도 레이저·에너지 시술<br>• 킬레이션·세포치료·통합 웰니스 항노화 18년 이상<br>• Pan-Rajdhevee 그룹 의사·간호사 교육 총괄 20년 이상</p>
@@ -2435,7 +2509,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• ประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้าด้วยโบท็อกซ์ ฟิลเลอร์ และเมโสเทอราพี<br>• เชี่ยวชาญเลเซอร์และเทคโนโลยีความงาม (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• เวชศาสตร์ชะลอวัย คีเลชั่น และเซลล์บำบัดกว่า 18 ปี<br>• ผู้จัดการฝึกอบรมแพทย์กลุ่ม Pan-Rajdhevee กว่า 20 ปี</p>
         </div>
 
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">의학 학력 · 국제 수련</span><span data-lang="en">Academic &amp; Global Training</span><span data-lang="th">ประวัติการศึกษาและการฝึกอบรมสากล</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 치앙마이대학교 의과대학(MD) 및 산부인과 레지던트<br>• 방콕 Lion Supannahong 피부과 전문 수련<br>• 미국 Mount Sinai(마이애미) 피부외과·NY/FL 미용 수련<br>• 영국 Swansea Univ. 레이저 · 네덜란드 Velthius 연부조직 증대술<br>• 방콕 국제 킬레이션·줄기세포·세포치료 학회 수료</p>
@@ -2443,7 +2517,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• แพทยศาสตรบัณฑิตและแพทย์ประจำบ้านสูติศาสตร์–นรีเวชวิทยา มหาวิทยาลัยเชียงใหม่<br>• แพทย์ประจำบ้านตจวิทยา สถาบัน Lion Supannahong กรุงเทพฯ<br>• ศัลยกรรมผิวหนัง Mount Sinai (ไมอามี) และสถาบันในนิวยอร์ก–ฟลอริดา<br>• ฝึกอบรมเลเซอร์ ม. Swansea (สหราชอาณาจักร) และ Velthius (เนเธอร์แลนด์)<br>• วุฒิบัตรคีเลชั่นและเซลล์บำบัด กรุงเทพฯ</p>
         </div>
 
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">주요 경력 · 산업 리더십</span><span data-lang="en">Executive &amp; Clinical Career</span><span data-lang="th">ประสบการณ์การทำงานและความเป็นผู้นำ</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 1998년 태국 최초 미용 보툴리눔 톡신 시술 도입<br>• 1997–2015 Rajdhevee · Pan Clinic 진료 및 R&amp;D 총괄<br>• 1999–2002 PanDerma(싱가포르) 총괄매니저<br>• 2014–현재 POP HEALTH 설립 · Thai Fenix Trading CEO</p>
@@ -2451,7 +2525,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• พ.ศ. 2541: ผู้บุกเบิกการใช้ Botulinum Toxin เพื่อความงามรายแรกในไทย<br>• พ.ศ. 2540–2558: แพทย์ผิวหนังและหัวหน้าทีม R&amp;D กลุ่ม Pan-Rajdhevee<br>• พ.ศ. 2542–2545: ผู้จัดการทั่วไป PanDerma (สิงคโปร์)<br>• พ.ศ. 2557–ปัจจุบัน: ผู้ก่อตั้ง POP HEALTH และ CEO บริษัท Thai Fenix Trading</p>
         </div>
 
-        <div style="background:#fff;border:1px solid var(--line);padding:20px;">
+        <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
           <div style="font-size:11px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
           <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">학회 회원 · 공동 연구</span><span data-lang="en">Societies &amp; Medical Research</span><span data-lang="th">สมาชิกสมาคมและงานวิจัย</span></div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 태국 의사협회·피부과학회, 미국 항노화의학회·피부외과학회 정회원<br>• Johns Hopkins · Mahidol 대학교 줄기세포·미토콘드리아 기능 공동 연구<br>• 치앙마이대학교 Oxyresveratrol 세포 연구 및 다층 리포좀 R&amp;D<br>• AI 디지털 헬스 및 한–태 임상 자문 협력</p>
