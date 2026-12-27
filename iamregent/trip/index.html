@@ -89,11 +89,11 @@ input,select,textarea{font-family:inherit}
 .thd{position:sticky;top:5px;z-index:60;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line-2);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
 .thd-in{max-width:var(--max);margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:10px;min-height:58px}
 .tbrand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:0 1 auto;min-width:0}
-.tbrand img{width:34px;height:34px;border-radius:9px;flex:0 0 auto}
+.tbrand-logo{height:44px;width:auto;max-width:100%;object-fit:contain;flex:0 0 auto;display:block}
 .tbrand-t{display:inline-flex;align-items:baseline;gap:6px;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .tbrand-t b{font-weight:800;letter-spacing:-.02em}
 html[lang="ko"] .tbrand-t b{font-weight:700}
-.tbrand-t em{font-style:normal;background:#FDC121;color:#3d2c00;font-size:11.5px;font-weight:800;padding:3px 8px;border-radius:999px;letter-spacing:.01em;line-height:1.1}
+.tbrand-t em{font-style:normal;background:#FDC121;color:#3d2c00;font-size:12.5px;font-weight:800;padding:4px 10px;border-radius:999px;letter-spacing:.01em;line-height:1.1}
 html[lang="th"] .tbrand-t{font-size:16.5px}
 html[lang="th"] .tbrand-t em{letter-spacing:0}
 .thd-right{margin-left:auto;display:flex;align-items:center;gap:10px;flex:0 0 auto}
@@ -106,7 +106,7 @@ html[lang="th"] .tbrand-t em{letter-spacing:0}
 .lang button .fl svg{display:block;width:100%;height:100%}
 .lang button.on{opacity:1;filter:none;box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #3B6DFC}
 @media (hover:hover) and (pointer:fine){ .lang button:hover{opacity:1;filter:none;transform:translateY(-1px)} }
-@media (max-width:760px){ .lang{gap:6px} .lang button,.lang button .fl{width:22px;height:22px} .thd-in{padding:8px 14px;gap:8px} .shoplink{font-size:11.5px;padding:6px 9px} }
+@media (max-width:760px){ .lang{gap:6px} .lang button,.lang button .fl{width:22px;height:22px} .thd-in{padding:8px 14px;gap:8px} .shoplink{font-size:11.5px;padding:6px 9px} .tbrand{gap:7px} .tbrand-logo{height:36px} .tbrand-t em{font-size:11.5px;padding:3px 8px} }
 
 /* ---------- PWA install banner ---------- */
 .pwa-bar{background:linear-gradient(90deg,#EEF2FF 0%,#F7F9FF 55%,#FFF7E2 100%);border-bottom:1px solid var(--blue-line)}
@@ -450,20 +450,45 @@ html[lang="ko"] .mtab{font-weight:700}
 .pblock + .pblock{border-top:1px solid var(--line-2);margin-top:18px}
 .zone-head-tight{margin-bottom:10px}
 
-/* experience pre-booking cards */
-.exp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-bottom:14px}
-@media (max-width:900px){ .exp-grid{grid-template-columns:1fr} }
+/* [2026-12-27] STEP 2 — 🎭 체험(Experiences) / 🚌 투어(Tours) 2단 분리 · Clean Pastel #E2ECFF + #3B6DFC + #FDC121 */
+.exp-groups{display:flex;flex-direction:column;gap:22px}
+.exp-group{min-width:0}
+.exp-group + .exp-group{padding-top:20px;border-top:1px solid var(--line-2)}
+.exp-group-head{display:flex;align-items:center;gap:10px;margin:0 0 11px;min-width:0}
+.exp-group-ico{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:#E2ECFF;border:1px solid var(--blue-line);display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.exp-group-b .exp-group-ico{background:var(--yellow-soft);border-color:rgba(253,193,33,.55)}
+.exp-group-tx{min-width:0}
+.exp-group-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#101828;line-height:1.3}
+html[lang="ko"] .exp-group-title{font-weight:700}
+.exp-group-sub{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--muted);word-break:keep-all}
+html[lang="en"] .exp-group-sub,html[lang="th"] .exp-group-sub{word-break:normal;overflow-wrap:anywhere}
+.exp-grid{display:grid;gap:10px;margin:0}
+.exp-grid-4{grid-template-columns:repeat(4,minmax(0,1fr))}
+.exp-grid-3{grid-template-columns:repeat(3,minmax(0,1fr))}
+@media (max-width:1024px){ .exp-grid-4,.exp-grid-3{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:600px){ .exp-grid-4,.exp-grid-3{grid-template-columns:1fr;gap:9px} }
 .exp-card{display:flex;flex-direction:column;gap:6px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;min-width:0;text-decoration:none;color:var(--text);box-shadow:var(--shadow-s)}
 .exp-card.exp-live{border-color:var(--blue-line);background:linear-gradient(150deg,#EEF2FF 0%,#FFFFFF 55%,#FFF7E2 100%)}
-.exp-tag{align-self:flex-start;font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap}
+.exp-card.exp-live:hover{border-color:var(--blue)}
+.exp-tag{align-self:flex-start;font-size:10px;font-weight:800;border-radius:999px;padding:3px 9px;line-height:1.3;white-space:nowrap;letter-spacing:.01em}
+html[lang="th"] .exp-tag{letter-spacing:0}
 .exp-tag.live{background:var(--blue);color:#fff}
 .exp-tag.soon{background:#fff;color:var(--muted);border:1px dashed var(--line)}
+.exp-tag.season{background:var(--yellow-soft);color:#7a5a00;border:1px solid rgba(253,193,33,.55)}
+.exp-tag.partner{background:var(--blue-soft);color:var(--blue-dark);border:1px solid var(--blue-line)}
 .exp-card b{font-size:14.5px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all}
 html[lang="ko"] .exp-card b{font-weight:600}
+html[lang="en"] .exp-card b,html[lang="th"] .exp-card b{word-break:normal;overflow-wrap:anywhere}
+.exp-meta{display:block;font-size:11.5px;font-weight:700;color:var(--blue-dark);line-height:1.45;word-break:keep-all;letter-spacing:-.005em}
+html[lang="en"] .exp-meta,html[lang="th"] .exp-meta{font-weight:600;word-break:normal;overflow-wrap:anywhere}
 .exp-card p{margin:0;font-size:12px;line-height:1.55;color:#4B5563;flex:1 1 auto;word-break:keep-all}
 html[lang="en"] .exp-card p,html[lang="th"] .exp-card p{word-break:normal;overflow-wrap:anywhere}
+.exp-na{align-self:flex-start;display:inline-block;font-size:10px;font-weight:700;color:#6b7280;background:var(--band);border:1px solid var(--line);border-radius:8px;padding:3px 7px;line-height:1.35;word-break:keep-all}
+html[lang="en"] .exp-na,html[lang="th"] .exp-na{word-break:normal;overflow-wrap:anywhere}
 .exp-cta{align-self:flex-start;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--yellow);color:#3d2c00;font-size:12px;font-weight:800;padding:9px 12px;border-radius:10px;margin-top:2px;line-height:1.25}
 .exp-card.exp-live:hover .exp-cta{background:#f0b200}
+.exp-disc{margin:10px 0 0;font-size:11px;line-height:1.6;color:#6b7280;word-break:keep-all}
+html[lang="en"] .exp-disc,html[lang="th"] .exp-disc{word-break:normal;overflow-wrap:anywhere}
 
 /* best hotspots more button */
 /* [2026-12-27] 💜 BTS 성지투어 스팟 — 일반 베스트 핫플 아래 전용 칸 */
@@ -557,8 +582,8 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
 <header class="thd">
   <div class="thd-in">
     <a class="tbrand" href="./" aria-label="iamregent Trip">
-      <img src="icon-192.png" alt="" width="34" height="34">
-      <span class="tbrand-t"><b>iamregent</b><em>Trip</em></span>
+      <img class="tbrand-logo" src="../../cibi-iamregent-v.png?v=4" alt="" width="422" height="354">
+      <span class="tbrand-t"><em>Trip</em></span>
     </a>
     <div class="thd-right">
       <a class="shoplink js-shop-link" href="../?lang=th" data-i18n="hd.shop">← 쇼핑몰</a>
@@ -621,15 +646,38 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
         <div id="hspEssentials"></div>
       </div>
 
-      <!-- A2 · 체험 프로그램 사전예약 -->
+      <!-- A2 · STEP 2 — 🎭 체험(Experiences) / 🚌 투어(Tours) 2단 분리 (2026-12-27 대표님 지시) -->
       <div class="pblock" id="pbExp">
         <div class="zone-head">
           <span class="znum">STEP 2</span>
-          <h2 class="zhead">🎭 <span data-i18n="exp.title">체험 프로그램 사전예약</span></h2>
-          <p class="zsub" data-i18n="exp.sub">한사모 한국전통춤 배우기는 지금 사전예약 접수 중 — K-POP 댄스·BTS 성지·사계절 투어는 오픈 준비 중입니다.</p>
+          <h2 class="zhead">🎭🚌 <span data-i18n="exp.title">체험 &amp; 투어 예약</span></h2>
+          <p class="zsub" data-i18n="exp.sub">직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.</p>
         </div>
-        <div id="tripExp"></div>
-        <div class="season-strip" id="seasonStrip"></div>
+        <div class="exp-groups">
+          <!-- A2-1 · 🎭 체험 (Experiences) — 한사모 LIVE + 오픈·시즌 준비 중 3종 -->
+          <section class="exp-group exp-group-a" aria-labelledby="expGroupAT">
+            <div class="exp-group-head">
+              <span class="exp-group-ico" aria-hidden="true">🎭</span>
+              <div class="exp-group-tx">
+                <h3 class="exp-group-title" id="expGroupAT"><span data-i18n="exp.a.title">체험</span></h3>
+                <p class="exp-group-sub" data-i18n="exp.a.sub">직접 배우고 즐기는 당일 체험 — 한사모 전통춤은 지금 사전예약 접수 중</p>
+              </div>
+            </div>
+            <div id="tripExp"></div>
+          </section>
+          <!-- A2-2 · 🚌 투어 (Tours) — 반일·1일·시즌 투어 6종 (계약 전 · 가격·링크 없음) -->
+          <section class="exp-group exp-group-b" aria-labelledby="expGroupBT">
+            <div class="exp-group-head">
+              <span class="exp-group-ico" aria-hidden="true">🚌</span>
+              <div class="exp-group-tx">
+                <h3 class="exp-group-title" id="expGroupBT"><span data-i18n="exp.b.title">투어</span></h3>
+                <p class="exp-group-sub" data-i18n="exp.b.sub">가이드·차량과 함께 떠나는 반일·1일·시즌 투어 — 운영 파트너를 확인한 뒤 예약을 엽니다</p>
+              </div>
+            </div>
+            <div id="tripTour"></div>
+            <p class="exp-disc" data-i18n="exp.b.disc">※ BTS·HYBE·넷플릭스 등과 공식 제휴 관계가 없는 비제휴 팬 투어입니다. 가격과 일정은 운영 파트너 계약 후 확정해 안내합니다.</p>
+          </section>
+        </div>
       </div>
 
       <!-- A3 · 출발 전 미리 보는 베스트 핫플 (★5) -->
@@ -647,7 +695,7 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
               <span class="bts-ico" aria-hidden="true">💜</span>
               <div class="bts-head-tx">
                 <h3 class="bts-title" data-i18n="bts.title">BTS 성지투어 스팟</h3>
-                <p class="bts-sub" data-i18n="bts.sub">아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 프로그램 사전예약에서 준비 중</p>
+                <p class="bts-sub" data-i18n="bts.sub">아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 &amp; 투어 예약에서 준비 중</p>
               </div>
             </div>
             <button type="button" class="bts-more" onclick="tripOpenAfter('spots','bts')"><span data-i18n="bts.more">💜 BTS 성지 필터로 보기 →</span></button>
@@ -782,12 +830,17 @@ var TRIP_STR = {
     'legal.hansamo': '※ 한사모 한국전통춤 배우기 카드 이미지는 AI 연출 이미지가 아닙니다.',
     'mt.before': '태국에서 · 출국 전', 'mt.after': '한국에서 · 여행 중',
     'sub.spots': '핫플·포토스팟', 'sub.guides': '이동 5종', 'sub.community': '고객 인증샷',
-    'exp.title': '체험 프로그램 사전예약',
-    'exp.sub': '한사모 한국전통춤 배우기는 지금 사전예약 접수 중 — K-POP 댄스·BTS 성지·사계절 투어는 오픈 준비 중입니다.',
+    'exp.title': '체험 & 투어 예약',
+    'exp.sub': '직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.',
+    'exp.a.title': '체험',
+    'exp.a.sub': '직접 배우고 즐기는 당일 체험 — 한사모 전통춤은 지금 사전예약 접수 중',
+    'exp.b.title': '투어',
+    'exp.b.sub': '가이드·차량과 함께 떠나는 반일·1일·시즌 투어 — 운영 파트너를 확인한 뒤 예약을 엽니다',
+    'exp.b.disc': '※ BTS·HYBE·넷플릭스 등과 공식 제휴 관계가 없는 비제휴 팬 투어입니다. 가격과 일정은 운영 파트너 계약 후 확정해 안내합니다.',
     'best.title': '출발 전 미리 보는 베스트 핫플',
     'best.sub': '인기·추천도 5점(에디터·미스우 검증) 대표 핫플 5곳 — 포토 스팟과 포즈 가이드까지. BTS 성지 4곳은 아래 전용 칸에, 전체 17곳은 ‘한국에서 · 여행 중’ 탭에서.',
     'best.more': '한국에서 · 여행 중 — 핫플 17곳 전체 보기 →',
-    'bts.title': 'BTS 성지투어 스팟', 'bts.sub': '아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 프로그램 사전예약에서 준비 중', 'bts.more': '💜 BTS 성지 필터로 보기 →',
+    'bts.title': 'BTS 성지투어 스팟', 'bts.sub': '아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 & 투어 예약에서 준비 중', 'bts.more': '💜 BTS 성지 필터로 보기 →',
     'z1.title': '에디터 추천 핫플',
     'z1.sub': '에디터가 직접 확인한 서울 핫플 17곳 — 영업시간·포토 팁·카카오맵 길찾기까지.',
     'z2.title': '고객 인증샷 · 리뷰',
@@ -815,12 +868,17 @@ var TRIP_STR = {
     'legal.hansamo': '※ The Hansamo Korean Traditional Dance card image is not AI-generated.',
     'mt.before': 'In Thailand · Pre-Trip', 'mt.after': 'In Korea · Traveling',
     'sub.spots': 'Hotspots', 'sub.guides': 'Transit 5', 'sub.community': 'Visitor Photos',
-    'exp.title': 'Experience Pre-booking',
-    'exp.sub': 'Hansamo Korean traditional dance is open for pre-booking — K-POP dance, BTS pilgrimage and seasonal tours are coming soon.',
+    'exp.title': 'Experiences & Tours',
+    'exp.sub': 'Hands-on experiences and guided tours, split into two clear groups — from what is open for booking to what is coming soon.',
+    'exp.a.title': 'Experiences',
+    'exp.a.sub': 'Hands-on same-day experiences — Hansamo traditional dance is open for pre-booking now',
+    'exp.b.title': 'Tours',
+    'exp.b.sub': 'Half-day, full-day and seasonal tours with a guide and vehicle — booking opens after we confirm each operating partner',
+    'exp.b.disc': '※ These are unaffiliated fan tours — not officially affiliated with or endorsed by BTS, HYBE, Netflix or any production company. Prices and schedules will be confirmed after partner contracts.',
     'best.title': 'Best Hotspots to Preview Before You Fly',
     'best.sub': 'Top 5 general hotspots with a 5-star popularity score (editor-verified) — photo spots and pose guides included. The 4 BTS pilgrimage spots sit in their own block below; all 17 live in the “In Korea · Traveling” tab.',
     'best.more': 'In Korea · Traveling — view all 17 hotspots →',
-    'bts.title': 'BTS Pilgrimage Tour Spots', 'bts.sub': 'For ARMY · 4 BTS pilgrimage spots — the pilgrimage tour is being prepared in Experience Pre-booking', 'bts.more': '💜 View BTS Spots only →',
+    'bts.title': 'BTS Pilgrimage Tour Spots', 'bts.sub': 'For ARMY · 4 BTS pilgrimage spots — the pilgrimage tour is being prepared in Experiences & Tours', 'bts.more': '💜 View BTS Spots only →',
     'z1.title': "Editor's Hotspots",
     'z1.sub': '17 Seoul spots checked by our editors — opening hours, photo tips and KakaoMap directions.',
     'z2.title': 'Visitor Photos & Reviews',
@@ -848,12 +906,17 @@ var TRIP_STR = {
     'legal.hansamo': '※ รูปการ์ดเรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม ไม่ใช่ภาพจำลองโดย AI',
     'mt.before': 'ที่ไทย · ก่อนเดินทาง', 'mt.after': 'ที่เกาหลี · ระหว่างเที่ยว',
     'sub.spots': 'พิกัด·จุดถ่ายรูป', 'sub.guides': 'เดินทาง 5 แบบ', 'sub.community': 'รีวิว',
-    'exp.title': 'จองกิจกรรมล่วงหน้า',
-    'exp.sub': 'ฮันซาโมเรียนเต้นระบำเกาหลีแบบดั้งเดิมเปิดจองล่วงหน้าแล้ว — คลาสเต้น K-POP ทัวร์ตามรอย BTS และทัวร์ตามฤดูกาลกำลังจะมา',
+    'exp.title': 'กิจกรรม & ทัวร์เกาหลี',
+    'exp.sub': 'กิจกรรมลงมือทำเอง และทัวร์ที่มีไกด์พาเที่ยว — แยกเป็นสองหมวดชัดเจน ตั้งแต่ที่เปิดจองแล้วจนถึงที่กำลังเตรียมเปิด',
+    'exp.a.title': 'กิจกรรม',
+    'exp.a.sub': 'กิจกรรมลงมือทำเองแบบวันเดียว — คลาสเรียนเต้นระบำเกาหลีแบบดั้งเดิมของฮันซาโมเปิดจองล่วงหน้าแล้ว',
+    'exp.b.title': 'ทัวร์',
+    'exp.b.sub': 'ทัวร์ครึ่งวัน · 1 วัน · ตามฤดูกาล พร้อมไกด์และรถ — จะเปิดจองหลังยืนยันพาร์ทเนอร์ผู้ให้บริการ',
+    'exp.b.disc': '※ เป็นทัวร์แฟนคลับอิสระ ไม่มีความเกี่ยวข้องหรือได้รับการรับรองอย่างเป็นทางการจาก BTS, HYBE, Netflix หรือบริษัทผู้ผลิตใด ๆ ราคาและกำหนดการจะยืนยันหลังทำสัญญากับพาร์ทเนอร์',
     'best.title': 'พิกัดเด่นพรีวิวก่อนบิน',
     'best.sub': '5 พิกัดทั่วไปคะแนนความนิยม 5 ดาว (บรรณาธิการตรวจสอบ) — พร้อมจุดถ่ายรูปและไกด์โพสท่า ส่วนพิกัดตามรอย BTS 4 แห่งอยู่ในกล่องด้านล่าง ทั้ง 17 แห่งอยู่ในแท็บ “ที่เกาหลี · ระหว่างเที่ยว”',
     'best.more': 'ที่เกาหลี · ระหว่างเที่ยว — ดูพิกัดทั้ง 17 แห่ง →',
-    'bts.title': 'พิกัดทัวร์ตามรอย BTS', 'bts.sub': 'สำหรับอาร์มี่ · 4 พิกัดตามรอย BTS — ทัวร์ตามรอย BTS กำลังเตรียมในจองกิจกรรมล่วงหน้า', 'bts.more': '💜 ดูเฉพาะตามรอย BTS →',
+    'bts.title': 'พิกัดทัวร์ตามรอย BTS', 'bts.sub': 'สำหรับอาร์มี่ · 4 พิกัดตามรอย BTS — ทัวร์ตามรอย BTS กำลังเตรียมในกิจกรรม & ทัวร์เกาหลี', 'bts.more': '💜 ดูเฉพาะตามรอย BTS →',
     'z1.title': 'พิกัดแนะนำโดยบรรณาธิการ',
     'z1.sub': '17 พิกัดในโซลที่บรรณาธิการตรวจสอบเอง — เวลาเปิด-ปิด เคล็ดลับถ่ายรูป และนำทางด้วย KakaoMap',
     'z2.title': 'รีวิวและรูปจากนักท่องเที่ยว',
@@ -1826,7 +1889,9 @@ Object.assign(HSP_UI, {
   popTip: { ko: '에디터·미스우 검증 기준 인기도 (사용자 리뷰 평균 아님)', en: 'Editor-verified popularity (not a user review average)', th: 'ความนิยมตามการตรวจสอบของบรรณาธิการ (ไม่ใช่ค่าเฉลี่ยรีวิวผู้ใช้)' },
   poseLbl: { ko: '추천 촬영 스팟 · 포즈 가이드', en: 'Photo spot · pose guide', th: 'จุดถ่ายรูป · ไกด์โพสท่า' },
   expLive: { ko: '사전예약 접수 중', en: 'Pre-booking open', th: 'เปิดจองล่วงหน้า' },
-  expSoon: { ko: '준비 중', en: 'Coming soon', th: 'เร็ว ๆ นี้' },
+  expSoon: { ko: '오픈 준비 중', en: 'Opening soon', th: 'กำลังเตรียมเปิด' },
+  expSeason: { ko: '시즌 준비 중', en: 'Season opening soon', th: 'เตรียมเปิดตามฤดูกาล' },
+  expPartner: { ko: '제휴 확인 중', en: 'Confirming partner', th: 'กำลังตรวจสอบพาร์ทเนอร์' },
   wasBtn: { ko: '다녀왔어요', en: 'I’ve been here', th: 'ไปมาแล้ว' },
   aiBadge: { ko: 'AI 이미지', en: 'AI image', th: 'ภาพ AI' },
   aiNotice: { ko: 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.', en: 'AI-generated concept image · May differ from the actual location.', th: 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง' },
@@ -1872,17 +1937,58 @@ var HSP_SEASONAL = [
     when: { ko: '원데이 클래스 · 홍대·강남 (준비 중)', en: 'One-day class · Hongdae·Gangnam (planned)', th: 'คลาสวันเดียว · ฮงแด·คังนัม (เตรียมการ)' } }
 ];
 
-/* 체험 프로그램 사전예약 — 한사모(LIVE) · K-POP 댄스(협력 후보 2곳 보유 · 준비 중) · BTS 성지·사계절 투어(준비 중) */
+/* [2026-12-27] STEP 2 2단 분리 — 🎭 체험(Experiences) 4종 · 🚌 투어(Tours) 6종
+   근거: work/iamregent-tour-partners-1227/TOUR_PARTNERS_AND_COMMISSIONS_2026.md §6 · §2-8
+   계약 전 단계 → 가격·예약 링크 없이 상태 배지만 표시 (한사모만 LIVE · ../#hansamo 사전예약 모달) */
 var HSP_EXP = [
   { k: 'hansamo', ico: '🎭', live: true, href: '../#hansamo',
     name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม' },
+    meta: { ko: '한사모 댄스컴퍼니 · 신사점·종로점', en: 'Hansamo Dance Company · Sinsa & Jongno studios', th: 'ฮันซาโม แดนซ์ คัมปานี · สาขาซินซา · จงโน' },
     desc: { ko: '한복 입고 한국전통춤 한 곡! 사전예약 접수 중 — 참여 인원과 희망 일정을 접수하면 담당자가 확인해 안내드려요.', en: 'Try a Korean traditional dance in hanbok — pre-booking is open. Send your group size and preferred date and our team will confirm.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบก — เปิดจองล่วงหน้าแล้ว แจ้งจำนวนคนและวันที่ต้องการ เจ้าหน้าที่จะติดต่อยืนยัน' } },
-  { k: 'kpop', ico: '💃', live: false, href: '',
-    name: { ko: 'K-POP 댄스 원데이 클래스', en: 'K-POP Dance One-day Class', th: 'คลาสเต้น K-POP วันเดียว' },
-    desc: { ko: '홍대·강남 협력 스튜디오와 오픈 준비 중 — 일정과 수수료는 확정 후 공개합니다.', en: 'Being prepared with partner studios in Hongdae and Gangnam — schedule and fees will be announced once confirmed.', th: 'กำลังเตรียมกับสตูดิโอพาร์ทเนอร์ในฮงแดและคังนัม — จะประกาศวันและค่าธรรมเนียมเมื่อยืนยันแล้ว' } },
-  { k: 'tour', ico: '🚌', live: false, href: '',
-    name: { ko: 'BTS 성지투어 · 사계절 투어', en: 'BTS Pilgrimage · Four Seasons Tours', th: 'ทัวร์ตามรอย BTS · ทัวร์ตามฤดูกาล' },
-    desc: { ko: 'BTS 성지 3일·7일 코스와 봄 벚꽃·가을 단풍·겨울 눈+딸기농장 투어 — 합법 파트너 차량으로 오픈 준비 중입니다.', en: '3- and 7-day BTS pilgrimage routes plus spring cherry blossom, autumn foliage and winter snow + strawberry farm tours — being prepared with licensed partners.', th: 'เส้นทางตามรอย BTS 3 วัน·7 วัน และทัวร์ซากุระฤดูใบไม้ผลิ ใบไม้เปลี่ยนสีฤดูใบไม้ร่วง หิมะ+ฟาร์มสตรอว์เบอร์รีฤดูหนาว — กำลังเตรียมกับพาร์ทเนอร์ที่ถูกกฎหมาย' } }
+  { k: 'kpop', ico: '💃', live: false, status: 'soon',
+    name: { ko: 'K-POP 댄스 원데이 클래스', en: 'K-POP Dance One-Day Class', th: 'คลาสเต้น K-POP วันเดียว' },
+    meta: { ko: '90분 · 홍대·강남·잠실 협력 스튜디오', en: '90 min · Partner studios in Hongdae, Gangnam & Jamsil', th: '90 นาที · สตูดิโอพาร์ทเนอร์ ฮงแด · คังนัม · ชัมซิล' },
+    desc: { ko: 'K-POP 안무를 한 곡 통째로 배우는 원데이 클래스 — 일정과 수수료는 확정 후 공개합니다.', en: 'Learn one full K-POP choreography in a single session — schedule and fees will be announced once confirmed.', th: 'เรียนท่าเต้น K-POP จบหนึ่งเพลงในคลาสวันเดียว — กำหนดการและค่าธรรมเนียมจะแจ้งให้ทราบเมื่อยืนยันแล้ว' } },
+  { k: 'ski', ico: '⛷️', live: false, status: 'season',
+    name: { ko: '겨울 스키 · 눈썰매 강습', en: 'Winter Ski & Snow Sledding Lesson', th: 'คลาสสกี · เลื่อนหิมะฤดูหนาว' },
+    meta: { ko: '12~2월 · 수도권 근교 리조트', en: 'Dec–Feb · Resorts near Seoul', th: 'ธ.ค.–ก.พ. · รีสอร์ตใกล้กรุงโซล' },
+    desc: { ko: '지산·비발디·엘리시안 등 수도권 근교 리조트에서 초급 강습과 눈썰매 — 시즌 일정과 요금은 확정 후 공개합니다.', en: 'Beginner lessons and sledding at resorts near Seoul such as Jisan, Vivaldi and Elysian — seasonal dates and rates will be announced once confirmed.', th: 'เรียนสกีระดับเริ่มต้นและเล่นเลื่อนหิมะที่รีสอร์ตใกล้กรุงโซล เช่น ชีซาน วีวัลดี เอลีเซียน — กำหนดการและราคาประจำฤดูกาลจะแจ้งเมื่อยืนยันแล้ว' } },
+  { k: 'berry', ico: '🍓', live: false, status: 'season',
+    name: { ko: '양평 딸기농장 체험', en: 'Yangpyeong Strawberry Farm Experience', th: 'กิจกรรมฟาร์มสตรอว์เบอร์รียางพยอง' },
+    meta: { ko: '12~5월 · 양평 두물머리 일대 · 당일 수확 체험', en: 'Dec–May · Yangpyeong · same-day picking', th: 'ธ.ค.–พ.ค. · ยางพยอง · เก็บสดในวันเดียว' },
+    desc: { ko: '양평 두물머리 일대 농장에서 직접 딸기를 수확하는 당일 체험 — 수확량은 시즌에 따라 달라질 수 있어요.', en: 'Pick strawberries yourself at farms in Yangpyeong — harvest may vary by season.', th: 'เก็บสตรอว์เบอร์รีด้วยตัวเองที่ฟาร์มในยางพยอง — ปริมาณผลผลิตอาจแตกต่างตามฤดูกาล' } }
+];
+
+/* 비제휴 고지 칩 — BTS(공식 아님 · 비제휴 팬 투어) / K-드라마(제작사 비제휴) */
+var HSP_NA_BTS = { ko: 'BTS 공식 아님 · 비제휴 팬 투어', en: 'Not official · unaffiliated BTS fan tour', th: 'ไม่ใช่ทัวร์ทางการ · ทัวร์แฟนคลับอิสระตามรอย BTS' };
+var HSP_NA_DRAMA = { ko: '제작사 비제휴 팬 투어', en: 'Fan tour · not affiliated with any studio', th: 'ทัวร์แฟนคลับอิสระ · ไม่เกี่ยวข้องกับค่ายผู้ผลิต' };
+
+/* 🚌 투어 — 제휴 확인 중(partner) / 시즌 준비 중(season) · 가격·링크 없음 */
+var HSP_TOURS = [
+  { k: 'bts_seoul', ico: '💜', status: 'partner', na: HSP_NA_BTS,
+    name: { ko: 'BTS 서울 반일·1일 투어', en: 'BTS Seoul Half-Day & Full-Day Tour', th: 'ทัวร์ตามรอย BTS กรุงโซล ครึ่งวัน·1 วัน' },
+    meta: { ko: '명동·용산·논현 등 주요 팬 스팟 · 반일·1일', en: 'Myeongdong · Yongsan · Nonhyeon and more · half or full day', th: 'จุดแฟนคลับสำคัญ เมียงดง · ยงซาน · นนฮยอน · ครึ่งวันหรือ 1 วัน' },
+    desc: { ko: 'BTS가 머물렀던 서울의 주요 팬 스팟을 도는 반일·1일 투어 — 공식 투어가 아닌 비제휴 팬 투어이며, 운영 파트너를 확인 중입니다.', en: 'Half-day and full-day tours through BTS’s key Seoul fan spots — an unaffiliated fan tour, not an official BTS tour. We are confirming the operating partner.', th: 'ทัวร์ตามรอย BTS ครึ่งวันถึง 1 วัน ผ่านจุดแฟนคลับสำคัญในกรุงโซล — เป็นทัวร์แฟนคลับอิสระ ไม่ใช่ทัวร์ทางการ กำลังตรวจสอบพาร์ทเนอร์ผู้ให้บริการ' } },
+  { k: 'gangneung', ico: '🌊', status: 'partner', na: HSP_NA_BTS,
+    name: { ko: '강릉 BTS 버스정류장 + 드라마 촬영지', en: 'Gangneung BTS Bus Stop & K-Drama Filming Spots', th: 'ตามรอย BTS เมืองคังนึง + โลเคชันซีรีส์ดัง' },
+    meta: { ko: '강릉 주문진 · 동해안 1일', en: 'Jumunjin, Gangneung · East Coast day trip', th: 'จูมุนจิน เมืองคังนึง · ชายฝั่งตะวันออก 1 วัน' },
+    desc: { ko: '동해 주문진의 BTS ‘봄날’ 버스정류장과 드라마 ‘도깨비’ 촬영지를 잇는 강릉 1일 코스 — 운영 파트너를 확인 중입니다.', en: 'A Gangneung day course linking the BTS “Spring Day” bus stop in Jumunjin with the “Goblin” drama filming spots on the East Coast — we are confirming the operating partner.', th: 'ทัวร์ตามรอย BTS 1 วัน แวะป้ายรถเมล์ตามรอย BTS ที่จูมุนจิน และโลเคชันซีรีส์ Goblin ริมชายฝั่งตะวันออก — กำลังตรวจสอบพาร์ทเนอร์ผู้ให้บริการ' } },
+  { k: 'winter', ico: '❄️', status: 'season',
+    name: { ko: '겨울 눈 · 에비계곡 + 딸기 + 스키', en: 'Winter: Eobi Ice Valley + Strawberry + Ski', th: 'ฤดูหนาว: หุบเขาน้ำแข็งเอโอบี + เก็บสตรอว์เบอร์รี + สกี' },
+    meta: { ko: '12~2월 · 가평 에비계곡·엘리시안 등', en: 'Dec–Feb · Gapyeong, Elysian and nearby', th: 'ธ.ค.–ก.พ. · กาพยอง เอโอบี เอลีเซียน ฯลฯ' },
+    desc: { ko: '에비 얼음계곡과 딸기따기, 스키(또는 눈썰매)를 하루에 담는 겨울 코스 — 딸기 수확량은 시즌에 따라 달라질 수 있어요.', en: 'A winter day course combining Eobi Ice Valley, strawberry picking and skiing (or sledding) — strawberry harvest may vary by season.', th: 'ทัวร์ฤดูหนาว 1 วัน รวมหุบเขาน้ำแข็งเอโอบี กิจกรรมเก็บสตรอว์เบอร์รี และสกี (หรือเลื่อนหิมะ) — ปริมาณสตรอว์เบอร์รีอาจแตกต่างตามฤดูกาล' } },
+  { k: 'spring', ico: '🌸', status: 'season',
+    name: { ko: '봄 여의도 · 전국 벚꽃 투어', en: 'Spring: Yeouido & Korea Cherry Blossom Tour', th: 'ฤดูใบไม้ผลิ: ทัวร์ชมซากุระยออีโดและทั่วเกาหลี' },
+    meta: { ko: '3~4월 · 여의도 윤중로·근교 벚꽃 명소', en: 'Mar–Apr · Yeouido Yunjung-ro & nearby blossom spots', th: 'มี.ค.–เม.ย. · ถนนยุนจุงโร ยออีโด และจุดชมซากุระใกล้เคียง' },
+    desc: { ko: '여의도 윤중로와 근교의 개화 명소를 찾아가는 봄 벚꽃 1일 투어 — 개화 시기에 따라 장소가 바뀌고 3~4월에만 운영합니다.', en: 'A spring cherry blossom day tour through Yeouido’s Yunjung-ro and nearby blooming spots — the route follows the bloom and runs only in Mar–Apr.', th: 'ทัวร์ชมซากุระ 1 วัน ตามถนนยุนจุงโรที่ยออีโดและจุดชมซากุระใกล้เคียง — เส้นทางอาจเปลี่ยนตามช่วงที่ดอกบาน และจัดเฉพาะ มี.ค.–เม.ย.' } },
+  { k: 'autumn', ico: '🍁', status: 'season',
+    name: { ko: '가을 단풍 투어 (화담숲 · 남이섬)', en: 'Autumn Foliage Tour (Hwadam Forest · Nami Island)', th: 'ทัวร์ใบไม้เปลี่ยนสี (ป่าฮวาดัม · เกาะนามิ)' },
+    meta: { ko: '10~11월 · 화담숲·남이섬', en: 'Oct–Nov · Hwadam Forest · Nami Island', th: 'ต.ค.–พ.ย. · ป่าฮวาดัม · เกาะนามิ' },
+    desc: { ko: '화담숲과 남이섬의 단풍을 하루에 보는 가을 투어 — 화담숲은 시즌 사전예약제라 일정을 확인한 뒤 예약을 엽니다.', en: 'An autumn day tour covering the foliage of Hwadam Forest and Nami Island — Hwadam Forest uses timed seasonal tickets, so booking opens after we confirm dates.', th: 'ทัวร์ฤดูใบไม้ร่วง 1 วัน ชมใบไม้เปลี่ยนสีที่ป่าฮวาดัมและเกาะนามิ — ป่าฮวาดัมต้องจองล่วงหน้าตามรอบในฤดูกาล จะเปิดจองหลังยืนยันกำหนดการ' } },
+  { k: 'kdrama', ico: '🎬', status: 'partner', na: HSP_NA_DRAMA,
+    name: { ko: 'K-드라마 · 근교 인기 데이투어', en: 'K-Drama & Seoul Vicinity Day Tours', th: 'ทัวร์วันเดียวซีรีส์เกาหลี · โลเคชันยอดนิยมใกล้กรุงโซล' },
+    meta: { ko: '도깨비 촬영지·DMZ 등 · 서울 출발', en: 'Goblin filming spots · DMZ and more · from Seoul', th: 'โลเคชันซีรีส์ Goblin · DMZ ฯลฯ · ออกจากกรุงโซล' },
+    desc: { ko: '드라마 촬영지와 DMZ 등 서울 근교 인기 코스를 하루에 도는 데이투어 — 제작사와 무관한 비제휴 팬 투어이며, 운영 파트너를 확인 중입니다.', en: 'Day tours covering K-drama filming spots, the DMZ and other popular spots near Seoul — unaffiliated fan tours, not tied to any studio. We are confirming the operating partner.', th: 'ทัวร์วันเดียวชมโลเคชันซีรีส์เกาหลี DMZ และสถานที่ยอดนิยมใกล้กรุงโซล — ทัวร์แฟนคลับอิสระ ไม่เกี่ยวข้องกับค่ายผู้ผลิต กำลังตรวจสอบพาร์ทเนอร์ผู้ให้บริการ' } }
 ];
 
 /* ============================================================
@@ -2117,14 +2223,29 @@ function renderSeasonStrip() {
   box.innerHTML = '<div class="ss-head"><span>🗓️ ' + esc(hl(HSP_UI.seasonHead)) + '</span><small>' + esc(hl(HSP_UI.seasonSub)) + '</small></div>' +
     '<div class="ss-row" role="list">' + tiles + '</div>';
 }
+function expTagHTML(x) {
+  var cls, txt;
+  if (x.live) { cls = 'live'; txt = hl(HSP_UI.expLive); }
+  else if (x.status === 'season') { cls = 'season'; txt = hl(HSP_UI.expSeason); }
+  else if (x.status === 'partner') { cls = 'partner'; txt = hl(HSP_UI.expPartner); }
+  else { cls = 'soon'; txt = hl(HSP_UI.expSoon); }
+  return '<span class="exp-tag ' + cls + '">' + esc(txt) + '</span>';
+}
+function expCardHTML(x) {
+  var inner = expTagHTML(x) +
+    '<b>' + x.ico + ' ' + esc(hl(x.name)) + '</b>' +
+    (x.meta ? '<span class="exp-meta">' + esc(hl(x.meta)) + '</span>' : '') +
+    '<p>' + esc(hl(x.desc)) + '</p>' +
+    (x.na ? '<span class="exp-na">' + esc(hl(x.na)) + '</span>' : '') +
+    (x.live ? '<span class="exp-cta">' + esc(hl(HSP_UI.hansamoCta)) + '</span>' : '');
+  return x.href ? '<a class="exp-card exp-live" href="' + x.href + '">' + inner + '</a>' : '<div class="exp-card">' + inner + '</div>';
+}
+/* [2026-12-27] STEP 2 2단 분리 — #tripExp = 🎭 체험 4종(4열 · 2×2 · 1열) / #tripTour = 🚌 투어 6종(3×2 · 2×3 · 1열) */
 function renderExp() {
-  var box = el('tripExp'); if (!box) return;
-  box.innerHTML = '<div class="exp-grid">' + HSP_EXP.map(function (x) {
-    var tag = x.live ? '<span class="exp-tag live">' + esc(hl(HSP_UI.expLive)) + '</span>' : '<span class="exp-tag soon">' + esc(hl(HSP_UI.expSoon)) + '</span>';
-    var inner = tag + '<b>' + x.ico + ' ' + esc(hl(x.name)) + '</b><p>' + esc(hl(x.desc)) + '</p>' +
-      (x.live ? '<span class="exp-cta">' + esc(hl(HSP_UI.hansamoCta)) + '</span>' : '');
-    return x.href ? '<a class="exp-card exp-live" href="' + x.href + '">' + inner + '</a>' : '<div class="exp-card">' + inner + '</div>';
-  }).join('') + '</div>';
+  var box = el('tripExp');
+  if (box) box.innerHTML = '<div class="exp-grid exp-grid-4">' + HSP_EXP.map(expCardHTML).join('') + '</div>';
+  var tbox = el('tripTour');
+  if (tbox) tbox.innerHTML = '<div class="exp-grid exp-grid-3">' + HSP_TOURS.map(expCardHTML).join('') + '</div>';
 }
 /* [2026-12-27 대표님 지시] 베스트 핫플 = 일반(공통) 핫플 먼저 · BTS 성지(cat==='bts')는 아래 전용 칸으로 분리 */
 function tripIsBts(s) { return !!s && s.cat === 'bts'; }
@@ -2186,7 +2307,6 @@ function renderEssentials() {
 function renderTrip() {
   renderEssentials();
   renderExp();
-  renderSeasonStrip();
   renderBest();
   renderCurated();
   renderGuide();
