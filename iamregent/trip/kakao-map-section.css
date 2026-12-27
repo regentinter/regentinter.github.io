@@ -1,0 +1,152 @@
+/* ==========================================================================
+   iamregent Trip · 카카오 클러스터 지도 위젯 (drop-in) — kakao-map-section.css
+   모든 클래스는 .ikm- 접두사. 배포 시 /iamregent/trip/kakao-map-section.css 로 복사.
+   색: Kakao Yellow #FEE500 / ink #191919 + iamregent Blue #3B6DFC
+   ========================================================================== */
+.ikm{
+  --ikm-yellow:#FEE500; --ikm-yellow-h:#F5DC00; --ikm-ink:#191919; --ikm-ink-2:#374151;
+  --ikm-blue:#3B6DFC; --ikm-blue-h:#2A52D6; --ikm-blue-soft:#EEF3FF;
+  --ikm-line:#E4E7EE; --ikm-muted:#6B7280; --ikm-star:#F0B200; --ikm-radius:20px;
+  width:100%; max-width:1180px; margin:0 auto; color:var(--ikm-ink);
+  font-family:Pretendard, Inter, 'Noto Sans Thai', 'Prompt', -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Apple SD Gothic Neo', sans-serif;
+  -webkit-text-size-adjust:100%; line-height:1.45; text-align:left;
+}
+.ikm[data-lang="th"]{ font-family:'Prompt', 'Noto Sans Thai', Inter, Pretendard, sans-serif; }
+.ikm[data-lang="en"]{ font-family:Inter, Pretendard, 'Noto Sans Thai', 'Prompt', sans-serif; }
+.ikm *,.ikm *::before,.ikm *::after{ box-sizing:border-box; }
+.ikm [hidden]{ display:none !important; }
+.ikm a{ text-decoration:none; }
+.ikm button{ font-family:inherit; }
+
+/* ---------------- header + pills ---------------- */
+.ikm-head{ margin:0 0 12px; }
+.ikm-head-top{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 2px 10px; flex-wrap:wrap; }
+.ikm-title{ margin:0; display:flex; align-items:center; gap:6px; font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.25; color:var(--ikm-ink); }
+.ikm-title .ikm-ico{ font-size:20px; line-height:1; }
+.ikm-count{ display:inline-flex; align-items:center; justify-content:center; min-width:28px; height:23px; padding:0 8px; border-radius:999px; background:var(--ikm-blue); color:#fff; font-size:12.5px; font-weight:800; letter-spacing:0; }
+.ikm-starnote{ font-size:11.5px; font-weight:600; color:var(--ikm-muted); white-space:nowrap; }
+
+.ikm-pills{ display:flex; flex-wrap:nowrap; gap:8px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 5px; margin:0 -2px; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
+.ikm-pills::-webkit-scrollbar{ display:none; }
+.ikm-pill{ flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:999px; border:1.5px solid var(--ikm-line); background:#fff; color:var(--ikm-ink-2); font-size:14px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; scroll-snap-align:start; -webkit-tap-highlight-color:transparent; transition:background .15s ease, border-color .15s ease, color .15s ease; }
+.ikm-pill b{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:20px; padding:0 6px; border-radius:999px; background:#F0F2F7; color:var(--ikm-muted); font-size:11.5px; font-weight:800; line-height:1; }
+.ikm-pill:hover{ border-color:#C5CEDF; }
+.ikm-pill.is-on{ background:var(--ikm-yellow); border-color:var(--ikm-ink); color:var(--ikm-ink); font-weight:800; }
+.ikm-pill.is-on b{ background:var(--ikm-ink); color:var(--ikm-yellow); }
+
+/* ---------------- layout ---------------- */
+.ikm-body{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:stretch; }
+.ikm-mapcol{ min-width:0; }
+.ikm-mapwrap{ position:relative; height:520px; border-radius:var(--ikm-radius); overflow:hidden; background:#E8EEF8; border:1px solid var(--ikm-line); }
+.ikm-map{ position:absolute; inset:0; width:100%; height:100%; }
+.ikm-loading{ position:absolute; inset:0; z-index:2; display:flex; align-items:center; justify-content:center; gap:9px; background:linear-gradient(180deg,#F4F7FC,#E8EEF8); color:var(--ikm-ink-2); font-size:13.5px; font-weight:700; }
+.ikm-spin{ width:18px; height:18px; border-radius:50%; border:2.5px solid #C7D2E6; border-top-color:var(--ikm-blue); animation:ikm-spin .8s linear infinite; }
+@keyframes ikm-spin{ to{ transform:rotate(360deg); } }
+
+/* ---------------- desktop side panel ---------------- */
+.ikm-side{ min-width:0; display:flex; flex-direction:column; }
+.ikm-hint{ flex:1; display:flex; flex-direction:column; gap:8px; padding:20px 18px; border:1px solid var(--ikm-line); border-radius:var(--ikm-radius); background:#fff; }
+.ikm-hint-ico{ font-size:30px; line-height:1; }
+.ikm-hint b{ font-size:15.5px; font-weight:800; letter-spacing:-.01em; }
+.ikm-hint p{ margin:0; font-size:13px; color:var(--ikm-muted); line-height:1.55; word-break:keep-all; }
+.ikm-hint p b{ font-size:inherit; color:var(--ikm-blue-h); font-weight:800; }
+.ikm-hint-list{ list-style:none; margin:8px 0 0; padding:12px 0 0; border-top:1px dashed var(--ikm-line); display:grid; grid-template-columns:1fr 1fr; gap:8px 10px; }
+.ikm-hint-list li{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:600; color:var(--ikm-ink-2); }
+.ikm-dot{ width:10px; height:10px; border-radius:50%; flex:0 0 auto; }
+
+/* ---------------- card (side / sheet) ---------------- */
+.ikm-card{ display:flex; flex-direction:column; background:#fff; border:1px solid var(--ikm-line); border-radius:var(--ikm-radius); overflow:hidden; min-width:0; }
+.ikm-side .ikm-card{ flex:1; }
+.ikm-card-media{ position:relative; aspect-ratio:16/9; flex:0 0 auto; overflow:hidden; background:#EEF2FA; }
+.ikm-card-media .ikm-card-img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; display:block; }
+.ikm-card-tags{ position:absolute; left:10px; top:10px; right:10px; z-index:2; display:flex; align-items:center; gap:6px; flex-wrap:wrap; pointer-events:none; }
+.ikm-cat{ display:inline-flex; align-items:center; gap:4px; padding:4px 9px; border-radius:999px; background:#334155; color:#fff; font-size:11.5px; font-weight:800; letter-spacing:.01em; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.18); }
+.ikm-stars{ display:inline-flex; align-items:center; gap:5px; padding:4px 9px; border-radius:999px; background:rgba(255,255,255,.95); color:#7a5a00; font-size:12px; font-weight:800; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.14); }
+.ikm-stars i{ font-style:normal; color:var(--ikm-star); letter-spacing:1px; font-size:12.5px; line-height:1; }
+.ikm-ai{ display:inline-flex; align-items:center; padding:4px 9px; border-radius:999px; background:rgba(17,24,39,.74); color:#fff; font-size:11px; font-weight:800; letter-spacing:.01em; white-space:nowrap; box-shadow:0 2px 8px rgba(0,0,0,.14); }
+.ikm-card-body{ flex:1; display:flex; flex-direction:column; gap:5px; padding:14px 16px 16px; min-width:0; }
+.ikm-name{ margin:0; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.28; color:var(--ikm-ink); word-break:keep-all; }
+.ikm-alt{ margin:0; font-size:12px; color:var(--ikm-muted); line-height:1.45; word-break:break-word; }
+.ikm-addr{ margin:2px 0 0; display:flex; gap:4px; align-items:flex-start; font-size:12.5px; color:var(--ikm-ink-2); line-height:1.5; word-break:keep-all; }
+
+/* [2026-12-27] 액션 3버튼 — 카카오맵 · 구글맵 · 주소 복사 (한 줄 · 같은 높이 40px · gap 8px) / 예약 버튼은 아래 */
+.ikm-actions{ display:flex; flex-direction:column; gap:8px; margin-top:auto; padding-top:12px; }
+.ikm-btnrow{ display:flex; gap:8px; width:100%; }
+.ikm-btn{ display:inline-flex; align-items:center; justify-content:center; text-align:center; gap:5px; min-height:40px; height:40px; padding:0 8px; border:0; border-radius:12px; font-size:12.5px; font-weight:800; letter-spacing:-.01em; line-height:1.15; word-break:keep-all; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .15s ease, border-color .15s ease, transform .08s ease; text-decoration:none; box-sizing:border-box; }
+.ikm-btn:active{ transform:translateY(1px); }
+.ikm-btnrow .ikm-btn{ flex:1 1 0; min-width:0; overflow:hidden; }
+.ikm-btn-ico{ display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.ikm-btn-ico svg{ width:15px; height:15px; display:block; }
+.ikm-btn-kakao{ background:#FEE500; border:1px solid #E3CC00; color:#191919; }
+.ikm-btn-kakao:hover{ background:#F5DC00; }
+.ikm-btn-google{ background:#FFFFFF; border:1px solid #CBD5E1; color:#1F2937; font-weight:700; }
+.ikm-btn-google:hover{ border-color:#94A3B8; background:#F8FAFC; }
+.ikm-btn-copy{ background:#FFFFFF; border:1px solid #D1D5DB; color:#374151; font-weight:700; }
+.ikm-btn-copy:hover{ border-color:#9CA3AF; background:#F9FAFB; color:#111827; }
+.ikm-btn-copy.is-copied{ border-color:#86EFAC; background:#ECFDF5; color:#0B7F58; }
+.ikm-btn-book{ width:100%; min-height:48px; height:48px; padding:0 12px; border-radius:14px; font-size:14.5px; background:var(--ikm-blue); color:#fff; box-shadow:0 6px 16px rgba(59,109,252,.28); }
+.ikm-btn-book:hover{ background:var(--ikm-blue-h); }
+.ikm-side .ikm-btnrow .ikm-btn{ font-size:12px; padding:0 6px; gap:4px; }
+.ikm-btnrow .ikm-btn-kakao{ flex:0.85 1 0; }
+.ikm-btnrow .ikm-btn-google{ flex:1.05 1 0; }
+.ikm-btnrow .ikm-btn-copy{ flex:1.1 1 0; }
+.ikm[data-lang="en"] .ikm-side .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-side .ikm-btnrow .ikm-btn{ font-size:10.5px; padding:0 4px; gap:3px; letter-spacing:-.01em; }
+.ikm[data-lang="en"] .ikm-side .ikm-btnrow .ikm-btn-ico svg, .ikm[data-lang="th"] .ikm-side .ikm-btnrow .ikm-btn-ico svg{ width:12px; height:12px; }
+.ikm[data-lang="en"] .ikm-sheet .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-sheet .ikm-btnrow .ikm-btn{ font-size:11.5px; padding:0 5px; gap:3px; letter-spacing:-.01em; }
+.ikm[data-lang="en"] .ikm-sheet .ikm-btnrow .ikm-btn-ico svg, .ikm[data-lang="th"] .ikm-sheet .ikm-btnrow .ikm-btn-ico svg{ width:13px; height:13px; }
+.ikm-side .ikm-btnrow .ikm-btn-ico svg{ width:14px; height:14px; }
+html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{ letter-spacing:0; }
+.ikm[data-lang="en"] .ikm-btnrow .ikm-btn{ letter-spacing:-.01em; }
+
+/* ---------------- mobile bottom sheet ---------------- */
+.ikm-sheet-bg{ position:fixed; inset:0; z-index:1000; background:rgba(15,23,42,.42); opacity:0; transition:opacity .2s ease; }
+.ikm-sheet-bg.is-open{ opacity:1; }
+.ikm-sheet{ position:fixed; left:0; right:0; bottom:0; z-index:1001; display:flex; flex-direction:column; max-height:86vh; background:#fff; border-radius:24px 24px 0 0; box-shadow:0 -10px 40px rgba(10,16,30,.25); transform:translateY(105%); transition:transform .26s cubic-bezier(.2,.8,.2,1); padding-bottom:env(safe-area-inset-bottom); will-change:transform; }
+.ikm-sheet.is-open{ transform:translateY(0); }
+.ikm-sheet-grab{ flex:0 0 auto; width:44px; height:5px; margin:8px auto 0; border-radius:99px; background:#D7DCE6; }
+.ikm-sheet-in{ overflow-y:auto; -webkit-overflow-scrolling:touch; padding:10px 14px calc(16px + env(safe-area-inset-bottom)); }
+.ikm-sheet .ikm-card{ border:0; border-radius:0; background:transparent; overflow:visible; }
+.ikm-sheet .ikm-card-media{ border-radius:16px; overflow:hidden; }
+.ikm-sheet .ikm-card-body{ padding:12px 2px 2px; }
+.ikm-sheet .ikm-name{ font-size:22px; }
+.ikm-sheet .ikm-btnrow .ikm-btn{ min-height:40px; height:40px; font-size:13.5px; padding:0 8px; border-radius:12px; }
+.ikm-sheet .ikm-btn-book{ min-height:56px; height:56px; font-size:16.5px; border-radius:16px; }
+.ikm-x{ position:absolute; right:10px; top:10px; z-index:3; display:inline-flex; align-items:center; justify-content:center; width:38px; height:38px; padding:0; border:0; border-radius:50%; background:rgba(17,24,39,.64); color:#fff; font-size:17px; font-weight:700; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; }
+.ikm-x:hover{ background:rgba(17,24,39,.82); }
+
+/* ---------------- fallback list (SDK 실패·오프라인) ---------------- */
+.ikm-fallback{ display:flex; flex-direction:column; gap:10px; }
+.ikm-fbnote{ margin:0; padding:12px 14px; border:1px solid #F2DE9C; border-radius:14px; background:#FFF8E1; color:#6b5300; font-size:13px; font-weight:600; line-height:1.5; word-break:keep-all; }
+.ikm-fblist{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ikm-fbcard{ display:flex; gap:12px; padding:12px; border:1px solid var(--ikm-line); border-radius:18px; background:#fff; min-width:0; }
+.ikm-fbthumb{ position:relative; flex:0 0 104px; width:104px; height:104px; border-radius:14px; overflow:hidden; background:#EEF2FA; }
+.ikm-fbthumb img{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; }
+.ikm-fbmain{ flex:1; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.ikm-fbmain h4{ margin:0; font-size:15px; font-weight:800; letter-spacing:-.01em; line-height:1.3; word-break:keep-all; }
+.ikm-fbcard .ikm-cat{ box-shadow:none; }
+.ikm-fbcard .ikm-stars{ box-shadow:none; background:#FFF7DF; padding:3px 7px; }
+.ikm-fbcard .ikm-ai{ box-shadow:none; padding:3px 7px; }
+.ikm-fbtags{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; }
+.ikm-fbcard .ikm-actions{ padding-top:8px; gap:6px; }
+.ikm-fbcard .ikm-btnrow .ikm-btn{ min-height:40px; height:40px; font-size:12px; padding:0 6px; border-radius:12px; gap:4px; }
+.ikm-fbcard .ikm-btn-book{ min-height:40px; height:40px; font-size:12.5px; border-radius:12px; box-shadow:none; }
+
+/* ---------------- responsive ---------------- */
+@media (max-width:768px){
+  .ikm-title{ font-size:18px; }
+  .ikm-body{ display:block; }
+  .ikm-side{ display:none; }
+  .ikm-mapwrap{ height:66vh; min-height:420px; max-height:620px; border-radius:20px; }
+  .ikm-pills{ gap:7px; }
+  .ikm-pill{ height:42px; padding:0 15px; font-size:14.5px; }
+  .ikm-fblist{ grid-template-columns:1fr; }
+  .ikm-fbthumb{ flex-basis:88px; width:88px; height:88px; }
+  .ikm-fbcard .ikm-btnrow .ikm-btn{ font-size:12.5px; }
+}
+@media (min-width:769px){
+  .ikm-sheet, .ikm-sheet-bg{ display:none !important; }
+}
+@media (max-width:400px){
+  .ikm-name{ font-size:18px; }
+  .ikm-sheet .ikm-name{ font-size:20px; }
+}

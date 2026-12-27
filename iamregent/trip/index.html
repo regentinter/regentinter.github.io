@@ -22,18 +22,22 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:title" content="iamregent Trip — 한국 여행의 모든 것">
-<meta property="og:description" content="All About Korea Travel">
+<meta property="og:description" content="Everything About Korea Travel for Thais">
 <meta property="og:url" content="https://regentinter.com/iamregent/trip/">
-<meta property="og:image" content="https://regentinter.com/iamregent/trip/icon-512.png">
-<meta property="og:image:width" content="512">
-<meta property="og:image:height" content="512">
-<meta name="twitter:card" content="summary">
+<meta property="og:image" content="https://regentinter.com/iamregent/trip/og-trip-v1.jpg?v=1">
+<meta property="og:image:secure_url" content="https://regentinter.com/iamregent/trip/og-trip-v1.jpg?v=1">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="iamregent Trip — Everything About Korea Travel for Thais">
+<meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="iamregent Trip — 한국 여행의 모든 것">
 <meta name="twitter:description" content="서울 핫플 17곳 · 여행자 인증샷 · 한국 이동 가이드 5종 · 출발 전 준비물 4종">
-<meta name="twitter:image" content="https://regentinter.com/iamregent/trip/icon-512.png">
+<meta name="twitter:image" content="https://regentinter.com/iamregent/trip/og-trip-v1.jpg?v=1">
 <link rel="manifest" href="manifest.json">
-<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png">
-<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png">
+<link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=2">
+<link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=2">
+<link rel="icon" type="image/png" sizes="512x512" href="icon-512.png?v=2">
 <link rel="icon" type="image/png" sizes="32x32" href="../favicon-32.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -113,10 +117,17 @@ html[lang="th"] .tbrand-t em{letter-spacing:0}
 .pwa-bar[hidden]{display:none}
 .pwa-in{max-width:var(--max);margin:0 auto;padding:7px 18px;display:flex;align-items:center;gap:8px;font-size:12px;color:#33416b;font-weight:600;min-width:0}
 .pwa-txt{min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.pwa-btn{margin-left:auto;flex:0 0 auto;border:0;border-radius:999px;background:var(--blue);color:#fff;font-size:11.5px;font-weight:800;padding:7px 12px;cursor:pointer;white-space:nowrap;line-height:1.2}
+.pwa-ico{flex:0 0 auto;display:inline-flex;align-items:center;color:#3B6DFC}
+.pwa-ico svg{width:14px;height:14px;display:block}
+.pwa-btn{margin-left:auto;flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;border:1px solid #BFDBFE;border-radius:999px;background:#E2ECFF;color:#1E40AF;font-size:13px;font-weight:700;padding:6px 14px;cursor:pointer;white-space:nowrap;line-height:1.2;transition:background-color .18s ease,transform .18s ease}
 .pwa-btn[hidden]{display:none}
-.pwa-btn:hover{background:var(--blue-dark)}
-.pwa-x{flex:0 0 auto;border:0;background:none;color:var(--muted);font-size:13px;cursor:pointer;padding:3px 5px;line-height:1}
+.pwa-btn:hover{background:#D2E3FF;transform:translateY(-1px)}
+.pwa-btn:active{transform:translateY(0)}
+.pwa-btn:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
+.pwa-btn svg{width:14px;height:14px;display:block;flex:0 0 auto}
+.pwa-x{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:24px;height:24px;border:0;border-radius:999px;background:none;color:#64748B;font-size:14px;cursor:pointer;padding:0;line-height:1;transition:color .18s ease,background-color .18s ease}
+.pwa-x:hover{color:#1E293B;background:rgba(100,116,139,.10)}
+.pwa-x:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
 @media (max-width:560px){ .pwa-in{padding:6px 14px;font-size:11px} }
 
 /* ---------- hero ---------- */
@@ -228,15 +239,10 @@ html[lang="en"] .hsp-pose p,html[lang="th"] .hsp-pose p{word-break:normal;overfl
 .hsp-hours span:first-child{flex:0 0 auto}
 .hsp-addrline{display:flex;gap:5px;align-items:flex-start;font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all}
 .hsp-addrline span:first-child{flex:0 0 auto}
-.hsp-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
 .hsp-map{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:9px 11px;border-radius:10px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;min-width:0}
 .hsp-map:hover{background:var(--blue-dark)}
 .hsp-map-y{background:var(--yellow);color:#3d2c00}
 .hsp-map-y:hover{background:#f0b200}
-.hsp-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);color:var(--char);font-size:11.5px;font-weight:700;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;font-family:inherit}
-.hsp-copy:hover{border-color:var(--blue);color:var(--blue-dark)}
-.hsp-gmap{flex:0 0 auto;display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:6px 4px;white-space:nowrap}
-.hsp-gmap:hover{color:var(--ink)}
 /* 📸 다녀왔어요 — 카드에서 바로 인증샷 업로드(장소 미리 채움) */
 .hsp-was{display:flex;align-items:center;justify-content:center;gap:5px;width:100%;border:1px dashed var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);font-size:11.5px;font-weight:800;padding:8px 10px;border-radius:10px;cursor:pointer;font-family:inherit;white-space:nowrap;line-height:1.25;margin-top:2px}
 .hsp-was:hover{background:var(--blue);border-style:solid;border-color:var(--blue);color:#fff}
@@ -551,9 +557,6 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
 .hsp-app .hsp-app-t small{color:#4A4200}
 .hsp-app .hsp-app-l a{background:#FEE500;color:#191919;border-color:#E3CC00}
 .hsp-app .hsp-app-l a:hover{background:#F5DC00;color:#191919;border-color:#191919}
-/* 카카오맵 길찾기 버튼 (핫플 카드) */
-.hsp-map.kk-map{background:#FEE500;color:#191919;font-weight:800}
-.hsp-map.kk-map:hover{background:#F5DC00;color:#191919}
 .kk-mico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
 .kk-mico svg{width:14px;height:14px;display:block}
 /* 이동 가이드 — 카카오 앱 가이드 안내 박스·탭·카드·링크 */
@@ -675,6 +678,63 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
+<link rel="stylesheet" href="kakao-map-section.css?v=1">
+<style id="trip-extra-1227">
+/* ============================================================
+   [2026-12-27] iamregent Trip 배포 패키지 추가분
+   ① Map-First — 카카오 클러스터 지도 + 접히는 전체 목록 토글
+   ② 카드 액션 3버튼 — 카카오맵 · 구글맵 · 주소 복사 (같은 높이 40px · 한 줄 · gap 8px)
+   ③ 사진 출처 · 라이선스 (KOGL 제1유형 · CC BY-SA 4.0) KR/EN/TH
+   ============================================================ */
+.trip-mapsec{margin:0 0 14px;min-width:0}
+.trip-mapsec .ikm{margin:0;max-width:100%}
+.hsp-list-toggle{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;margin:0;padding:12px 16px;border:1px solid var(--blue-line);border-radius:14px;background:var(--blue-soft);color:var(--blue-dark);font-family:inherit;font-size:13.5px;font-weight:800;line-height:1.3;cursor:pointer;letter-spacing:-.01em;transition:background-color .18s ease,border-color .18s ease}
+.hsp-list-toggle:hover{background:#E2ECFF;border-color:#BFDBFE}
+.hsp-list-toggle:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hsp-lt-ico{font-size:15px;line-height:1}
+.hsp-lt-count{display:inline-flex;align-items:center;justify-content:center;min-width:24px;height:20px;padding:0 7px;border-radius:999px;background:var(--blue);color:#fff;font-size:11px;font-weight:800;line-height:1}
+.hsp-lt-caret{display:inline-block;width:7px;height:7px;margin-left:2px;border-right:2px solid currentColor;border-bottom:2px solid currentColor;transform:rotate(45deg) translateY(-2px);transition:transform .2s ease}
+.hsp-list-toggle.is-open .hsp-lt-caret{transform:rotate(-135deg) translateY(-1px)}
+.hsp-list-panel{margin-top:12px}
+.hsp-acts{display:flex;gap:8px;align-items:stretch;flex-wrap:nowrap;margin-top:4px;width:100%}
+.hsp-act{flex:1 1 0;min-width:0;height:40px;box-sizing:border-box;display:inline-flex;align-items:center;justify-content:center;gap:5px;padding:0 8px;border:0;border-radius:12px;font-size:12.5px;font-weight:800;line-height:1.1;text-decoration:none;white-space:nowrap;cursor:pointer;font-family:inherit;letter-spacing:-.01em;transition:background-color .15s ease,border-color .15s ease,transform .08s ease}
+.hsp-acts .hsp-act:nth-child(1){flex-grow:.85}
+.hsp-acts .hsp-act:nth-child(2){flex-grow:1.05}
+.hsp-acts .hsp-act:nth-child(3){flex-grow:1.12}
+.hsp-act:active{transform:translateY(1px)}
+.hsp-act:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.hsp-act > .kk-mico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.hsp-act svg{width:15px;height:15px;display:block;flex:0 0 auto}
+.hsp-act > span:last-child{min-width:0;overflow:hidden;text-overflow:ellipsis}
+.hsp-act.kk-map{background:#FEE500;border:1px solid #E3CC00;color:#191919}
+.hsp-act.kk-map:hover{background:#F5DC00}
+.hsp-act.g-map{background:#FFFFFF;border:1px solid #CBD5E1;color:#1F2937}
+.hsp-act.g-map:hover{border-color:#94A3B8;background:#F8FAFC}
+.hsp-act.a-copy{background:#FFFFFF;border:1px solid #D1D5DB;color:#374151;font-weight:700}
+.hsp-act.a-copy:hover{border-color:#9CA3AF;background:#F9FAFB;color:#111827}
+.hsp-act.a-copy.is-copied{border-color:#86EFAC;background:#ECFDF5;color:#0B7F58}
+@media (max-width:360px){ .hsp-act{font-size:11px;padding:0 4px;gap:3px} .hsp-act svg{width:13px;height:13px} }
+html[lang="en"] .hsp-act, html[lang="th"] .hsp-act{font-size:10.5px;padding:0 3px;gap:3px;letter-spacing:-.01em}
+html[lang="en"] .hsp-act svg, html[lang="th"] .hsp-act svg{width:13px;height:13px}
+html[lang="th"] .hsp-act{letter-spacing:0}
+/* 사진 출처 · 라이선스 */
+.trip-creds{margin:18px 0 6px;padding:14px 15px;border:1px solid var(--line);border-radius:14px;background:var(--band);font-size:11px;line-height:1.65;color:#4B5563}
+.trip-creds .tc-block{display:none}
+html[lang="ko"] .trip-creds .tc-block[lang="ko"],
+html[lang="en"] .trip-creds .tc-block[lang="en"],
+html[lang="th"] .trip-creds .tc-block[lang="th"]{display:block}
+.tc-h{margin:0 0 8px;font-size:12.5px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.4}
+html[lang="ko"] .tc-h{font-weight:600}
+.tc-list{list-style:none;margin:0;padding:0;display:grid;gap:4px}
+.tc-list li{display:flex;flex-wrap:wrap;gap:0 8px;align-items:baseline}
+.tc-list b{font-weight:700;color:#1F2F6B;white-space:nowrap}
+html[lang="ko"] .tc-list b{font-weight:600}
+.tc-list a,.tc-note a{color:var(--blue-dark);text-decoration:underline;text-underline-offset:2px}
+.tc-note{margin:8px 0 0;padding-top:8px;border-top:1px dashed var(--line);color:#4B5563}
+html[lang="ko"] .tc-list li,html[lang="ko"] .tc-note{word-break:keep-all}
+html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note,html[lang="th"] .tc-note{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:560px){ .trip-creds{padding:12px 12px;font-size:10.5px} .tc-list b{white-space:normal} }
+</style>
 </head>
 <body>
 
@@ -699,7 +759,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
 <div class="pwa-bar" id="pwaBar" hidden>
   <div class="pwa-in">
-    <span aria-hidden="true">📲</span>
+    <span class="pwa-ico" aria-hidden="true"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="6.5" y="2.5" width="11" height="19" rx="2.5"/><path d="M12 7v7"/><path d="M9.2 11.4L12 14.2l2.8-2.8"/></svg></span>
     <span class="pwa-txt" id="pwaTxt"></span>
     <button class="pwa-btn" type="button" id="pwaBtn" onclick="tripInstall()" hidden></button>
     <button class="pwa-x" type="button" onclick="tripDismissPwa()" aria-label="close">✕</button>
@@ -820,6 +880,19 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
       <!-- B1 · 핫플·포토스팟 -->
       <div class="subpanel" id="subSpots" role="tabpanel">
+        <!-- [2026-12-27] Map-First — 서울 핫플 인터랙티브 지도 (카카오 클러스터) -->
+        <section class="trip-mapsec" id="tripMap" aria-label="Seoul hotspot map">
+          <div id="ikm-root" data-ikm-root></div>
+        </section>
+
+        <!-- 전체 17곳 목록 — 기본 접힘 · 토글 버튼으로 펼치기 -->
+        <button type="button" class="hsp-list-toggle" id="hspListToggle" aria-expanded="false" aria-controls="hspListPanel" onclick="tripToggleHspList()">
+          <span class="hsp-lt-ico" aria-hidden="true">📋</span>
+          <span class="hsp-lt-label" data-i18n="list.open">전체 목록 보기</span>
+          <span class="hsp-lt-count" id="hspListCount">17</span>
+          <span class="hsp-lt-caret" aria-hidden="true"></span>
+        </button>
+        <div class="hsp-list-panel" id="hspListPanel" hidden>
         <div class="hsp-bar">
           <div class="hsp-chips hsp-chips-scroll" id="hspChips" role="tablist" aria-label="hotspots filter"></div>
           <div class="hsp-sortwrap">
@@ -832,6 +905,47 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
         </div>
         <p class="hsp-sortnote" data-i18n="pop.note">★ 인기·추천도는 에디터·미스우 검증 기준이며, 사용자 리뷰 평균이 아닙니다.</p>
         <div class="hsp-body" id="hspBody"></div>
+        </div>
+
+        <!-- [2026-12-27] 사진 출처 · 라이선스 (공공누리 제1유형 · Wikimedia CC BY-SA 4.0) -->
+        <section class="trip-creds" id="tripCredits" aria-label="Photo credits and licenses">
+          <div class="tc-block" lang="ko">
+            <h3 class="tc-h">📷 사진 출처 · 라이선스</h3>
+            <ul class="tc-list">
+              <li><b>경복궁 한복 체험</b><span>사진 ©한국관광공사 포토코리아 – 이범수 (공공누리 제1유형)</span></li>
+              <li><b>하이커 그라운드 (HiKR Ground)</b><span>사진 ©한국관광공사 포토코리아 – 이범수 (공공누리 제1유형)</span></li>
+              <li><b>탑골공원 (오징어게임 시즌2)</b><span>사진 ©한국관광공사 포토코리아 – 김지호 (공공누리 제1유형)</span></li>
+              <li><b>디올 성수 (Dior Seongsu + Café Dior)</b><span>사진 GeonwooLee / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (크롭·축소: iamregent Trip)</span></li>
+              <li><b>명동교자 본점</b><span>사진 Mobius6 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (크롭·축소: iamregent Trip)</span></li>
+              <li><b>올리브영 명동 타운</b><span>사진 Sgroey / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (크롭·축소: iamregent Trip)</span></li>
+            </ul>
+            <p class="tc-note">일부 카드 사진은 <a href="https://conlab.visitkorea.or.kr/TAP/hub/photoKoreaLibrary" target="_blank" rel="noopener">한국관광공사 포토코리아</a>(<a href="https://www.kogl.or.kr/info/licenseType1.do" target="_blank" rel="noopener">공공누리 제1유형</a>)와 Wikimedia Commons(CC BY-SA 4.0)에서 제공받았으며, 크롭·축소해 사용했습니다.</p>
+          </div>
+          <div class="tc-block" lang="en">
+            <h3 class="tc-h">📷 Photo Credits &amp; Licenses</h3>
+            <ul class="tc-list">
+              <li><b>Gyeongbokgung Hanbok Experience</b><span>Photo ©Korea Tourism Organization (Photo Korea) – Lee Bumsu (KOGL Type 1)</span></li>
+              <li><b>HiKR Ground</b><span>Photo ©Korea Tourism Organization (Photo Korea) – Lee Bumsu (KOGL Type 1)</span></li>
+              <li><b>Tapgol Park (Squid Game S2)</b><span>Photo ©Korea Tourism Organization (Photo Korea) – Kim Jiho (KOGL Type 1)</span></li>
+              <li><b>Dior Seongsu + Café Dior</b><span>Photo GeonwooLee / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped &amp; resized)</span></li>
+              <li><b>Myeongdong Kyoja (Main)</b><span>Photo Mobius6 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped &amp; resized)</span></li>
+              <li><b>Olive Young Myeongdong Town</b><span>Photo Sgroey / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (cropped &amp; resized)</span></li>
+            </ul>
+            <p class="tc-note">Some card photos are from Korea Tourism Organization Photo Korea (KOGL Type 1) and Wikimedia Commons (CC BY-SA 4.0), cropped and resized for this page.</p>
+          </div>
+          <div class="tc-block" lang="th">
+            <h3 class="tc-h">📷 เครดิตภาพและใบอนุญาต</h3>
+            <ul class="tc-list">
+              <li><b>ชุดฮันบกที่พระราชวังคยองบกกุง</b><span>ภาพ ©Korea Tourism Organization (Photo Korea) – Lee Bumsu (KOGL Type 1)</span></li>
+              <li><b>HiKR Ground</b><span>ภาพ ©Korea Tourism Organization (Photo Korea) – Lee Bumsu (KOGL Type 1)</span></li>
+              <li><b>สวนทับโกล (Squid Game ซีซัน 2)</b><span>ภาพ ©Korea Tourism Organization (Photo Korea) – Kim Jiho (KOGL Type 1)</span></li>
+              <li><b>Dior Seongsu + Café Dior</b><span>ภาพ GeonwooLee / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (ครอปและย่อขนาด)</span></li>
+              <li><b>มยองดงเกียวจา (สาขาหลัก)</b><span>ภาพ Mobius6 / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (ครอปและย่อขนาด)</span></li>
+              <li><b>Olive Young เมียงดง ทาวน์</b><span>ภาพ Sgroey / Wikimedia Commons, <a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener">CC BY-SA 4.0</a> (ครอปและย่อขนาด)</span></li>
+            </ul>
+            <p class="tc-note">ภาพบางส่วนมาจาก Korea Tourism Organization Photo Korea (KOGL Type 1) และ Wikimedia Commons (CC BY-SA 4.0) โดยมีการครอปและย่อขนาด</p>
+          </div>
+        </section>
       </div>
 
       <!-- B2 · 이동 5종 -->
@@ -899,7 +1013,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
         </select>
       </div>
       <div class="fta-col fta-right">
-        <div class="fta-brand">iamregent Trip<small class="fta-tag" data-i18n="foot.tag">한국 여행의 모든 것</small></div>
+        <div class="fta-brand">iamregent Trip<small class="fta-tag" data-i18n="foot.tag">태국인을 위한 한국 여행의 모든 것</small></div>
         <a class="fta-pill fta-sns js-shop-link" href="../" data-i18n="foot.shop">← 쇼핑몰로 돌아가기</a>
         <a class="fta-pill fta-sns" href="https://regentinter.com/" target="_blank" rel="noopener" data-i18n="foot.home">regentinter.com ↗</a>
       </div>
@@ -918,7 +1032,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
       <span><b data-i18n="ft.biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <br>
       <span><b data-i18n="ft.biz.email">이메일</b> info@regentinter.com</span>
-      <span><b data-i18n="ft.biz.web">웹사이트</b> regentinter.com</span>
+      <span><b data-i18n="ft.biz.web">웹사이트</b> regentinter.com/iamregent/trip</span>
     </div>
   </div>
 </footer>
@@ -964,6 +1078,7 @@ var HSP_SORT = 'pop';        /* pop = ★ 별점 높은 순 (기본) · default 
 var TRIP_TAB = 'before';     /* before = ✈️ 한국 도착 전 · after = 📍 한국 도착 후 */
 var TRIP_SUB = 'spots';      /* after 하위 탭: spots | guides | community */
 var HSP_GUIDE_DEFAULT_DONE = false;
+var HSP_LIST_OPEN = false;     /* 전체 목록 토글 — 기본 접힘 (Map-First) */
 
 var TRIP_TITLES = {
   ko: 'iamregent Trip — 한국 여행의 모든 것',
@@ -1012,7 +1127,7 @@ var TRIP_STR = {
     'ess.sub': '출발 전에 미리 챙기면 공항에서 바로 편해지는 것들 — 지금 사전 문의를 받고 있어요.',
     'post.title': '📸 다녀온 곳 올리기',
     'hsp.disclaimer': '안내: iamregent는 항공·숙박 예약 및 여행사 업무를 직접 운영하지 않으며, 한국 여행 정보·웰컴 팩 및 합법 파트너 체험 프로그램 연결을 제공합니다. 외부 앱(카카오맵·k.ride 등) 이동·결제 및 체험 일정은 각 서비스·파트너 정책을 따릅니다.',
-    'foot.tag': '한국 여행의 모든 것',
+    'foot.tag': '태국인을 위한 한국 여행의 모든 것',
     'foot.shop': '← 쇼핑몰로 돌아가기',
     'foot.home': 'regentinter.com ↗',
     'ft.cs': '고객센터',
@@ -1065,7 +1180,7 @@ var TRIP_STR = {
     'ess.sub': 'Things that make arrival smooth — we are taking pre-orders / inquiries now.',
     'post.title': '📸 Share a place you visited',
     'hsp.disclaimer': "Note: iamregent does not operate flights, hotels, or direct travel agency services. We provide curated Korea travel info, welcome packs, and connections to licensed partner experiences. Navigation, payments, and schedules follow each external app or partner's policy.",
-    'foot.tag': 'All About Korea Travel',
+    'foot.tag': 'Everything About Korea Travel for Thais',
     'foot.shop': '← Back to the shop',
     'foot.home': 'regentinter.com ↗',
     'ft.cs': 'Customer Service',
@@ -1081,7 +1196,7 @@ var TRIP_STR = {
     'ft.terms': 'Terms of Use',
     'ft.privacy': 'Privacy Policy',
     'ft.biz.name': 'Company', 'ft.biz.ceo': 'Managing Director', 'ft.biz.reg': 'Registration No.',
-    'ft.biz.addr': 'Head office', 'ft.biz.email': 'Email', 'ft.biz.web': 'Website',
+    'ft.biz.addr': 'Head Office', 'ft.biz.email': 'Email', 'ft.biz.web': 'Website',
     'ft.pol.close': 'Close'
   },
   th: {
@@ -1118,7 +1233,7 @@ var TRIP_STR = {
     'ess.sub': 'ของที่ช่วยให้ถึงสนามบินแล้วสะดวกทันที — เปิดรับสอบถาม/จองล่วงหน้าแล้ว',
     'post.title': '📸 แชร์สถานที่ที่คุณไปมา',
     'hsp.disclaimer': 'หมายเหตุ: iamregent ไม่ได้ให้บริการจองตั๋วเครื่องบิน โรงแรม หรือบริษัทนำเที่ยวโดยตรง เราให้บริการข้อมูลท่องเที่ยว ชุดต้อนรับ และเชื่อมต่อโปรแกรมประสบการณ์จากพาร์ทเนอร์ที่ถูกกฎหมาย การเดินทาง การชำระเงิน และตารางกิจกรรมเป็นไปตามเงื่อนไขของแอปหรือพาร์ทเนอร์นั้น ๆ',
-    'foot.tag': 'ครบทุกเรื่องเที่ยวเกาหลี',
+    'foot.tag': 'ทุกเรื่องเที่ยวเกาหลีสำหรับคนไทย',
     'foot.shop': '← กลับไปร้านค้า',
     'foot.home': 'regentinter.com ↗',
     'ft.cs': 'ฝ่ายบริการลูกค้า',
@@ -1133,8 +1248,8 @@ var TRIP_STR = {
     'ft.fam': 'เว็บไซต์ในเครือ', 'ft.famH': 'เว็บไซต์ในเครือ',
     'ft.terms': 'ข้อกำหนดการใช้งาน',
     'ft.privacy': 'นโยบายความเป็นส่วนตัว',
-    'ft.biz.name': 'ชื่อบริษัท', 'ft.biz.ceo': 'กรรมการผู้มีอำนาจ', 'ft.biz.reg': 'เลขทะเบียนนิติบุคคล',
-    'ft.biz.addr': 'ที่ตั้งสำนักงานใหญ่', 'ft.biz.email': 'อีเมล', 'ft.biz.web': 'เว็บไซต์',
+    'ft.biz.name': 'บริษัท', 'ft.biz.ceo': 'กรรมการผู้จัดการ', 'ft.biz.reg': 'เลขทะเบียนนิติบุคคล',
+    'ft.biz.addr': 'ที่อยู่สำนักงานใหญ่', 'ft.biz.email': 'อีเมล', 'ft.biz.web': 'เว็บไซต์',
     'ft.pol.close': 'ปิด'
   }
 };
@@ -1254,6 +1369,41 @@ function setLang(l, manual) {
     } catch (e2) {}
   }
   if (typeof tripOnLang === 'function') tripOnLang();
+  tripSyncKakaoMapLang();
+}
+
+/* 카카오 지도 모듈 언어 동기화 (kakao-map-section.js) */
+function tripSyncKakaoMapLang() {
+  try {
+    var ikm = window.IamregentKakaoMap && window.IamregentKakaoMap.getInstance();
+    if (ikm && ikm.setLang) ikm.setLang(lang);
+  } catch (e) {}
+}
+/* 지도가 보이기 시작할 때 크기 재계산 + 전체 핀 맞춤 (숨긴 패널에서 init 된 경우 대비) */
+function tripMapRelayout() {
+  try {
+    var ikm = window.IamregentKakaoMap && window.IamregentKakaoMap.getInstance();
+    if (!ikm || !ikm.ready || !ikm.map) return;
+    if (ikm.map.relayout) ikm.map.relayout();
+    ikm.applyZone(true);
+  } catch (e) {}
+}
+/* 전체 목록 접기/펼치기 */
+function tripSyncHspListUI() {
+  var btn = el('hspListToggle'), panel = el('hspListPanel');
+  var lbl = btn ? btn.querySelector('.hsp-lt-label') : null;
+  if (panel) panel.hidden = !HSP_LIST_OPEN;
+  if (btn) { btn.setAttribute('aria-expanded', HSP_LIST_OPEN ? 'true' : 'false'); btn.classList.toggle('is-open', HSP_LIST_OPEN); }
+  if (lbl) {
+    var key = HSP_LIST_OPEN ? 'list.close' : 'list.open';
+    lbl.setAttribute('data-i18n', key);
+    var t = tTrip(key); if (t !== null) lbl.textContent = t;
+  }
+}
+function tripToggleHspList(force) {
+  HSP_LIST_OPEN = (typeof force === 'boolean') ? force : !HSP_LIST_OPEN;
+  tripSyncHspListUI();
+  if (HSP_LIST_OPEN) renderCurated();
 }
 
 /* ==== hotspots-data.js (iamregent Trip) ==== */
@@ -1309,7 +1459,7 @@ var HSP_SPOTS = [
 
   /* ---------------- ☕ 럭셔리 카페 ---------------- */
   { id: 'dior', cat: 'cafe', art: 'yellow',
-    pop: 5, img: 'img/dior.webp', ai: true, pose: { ko: "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", en: "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", th: "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง" },
+    pop: 5, img: 'img/dior.webp?v=real6', pose: { ko: "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", en: "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", th: "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง" },
     name: { ko: '디올 성수 (Dior Seongsu + Café Dior)', en: 'Dior Seongsu + Café Dior', th: 'Dior Seongsu + Café Dior' },
     area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' },
     addr: '서울 성동구 연무장5길 7',
@@ -1335,7 +1485,7 @@ var HSP_SPOTS = [
     tip: { ko: '올리브영 최대 규모 5층 매장! 성수역 4번 출구 도보 100m — 서울 대형 매장 중 문 닫는 시간이 제일 빨라요(22:00).', en: 'Olive Young’s biggest store — 5 floors, 100m from Seongsu Stn Exit 4. Closes earlier than other big stores (22:00).', th: 'สาขาใหญ่ที่สุด 5 ชั้น! จากประตูทางออก 4 สถานีซองซูเดิน 100 ม. — ปิดเร็วที่สุดในบรรดาสาขาใหญ่ (22:00)' },
     en_addr: '13 Yeonmujang 7-gil, Seongdong-gu (Factorial Seongsu)' },
   { id: 'oymyeongdong', cat: 'beauty', art: 'soft',
-    pop: 5, img: 'img/oymyeongdong.webp', ai: true, pose: { ko: "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", en: "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", th: "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ" },
+    pop: 5, img: 'img/oymyeongdong.webp?v=real6', pose: { ko: "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", en: "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", th: "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ" },
     name: { ko: '올리브영 명동 타운', en: 'Olive Young Myeongdong Town', th: 'Olive Young เมียงดง ทาวน์' },
     area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' },
     addr: '서울 중구 명동길 53 1~2층',
@@ -1345,7 +1495,7 @@ var HSP_SPOTS = [
 
   /* ---------------- 🍽️ 한국 맛집 ---------------- */
   { id: 'kyoja', cat: 'food', art: 'ink',
-    pop: 5, img: 'img/kyoja.webp', ai: true, pose: { ko: "간판+대표 메뉴(칼국수·만두) 위 45° 항공샷.", en: "A 45° top-down shot of the sign plus the signature kalguksu and dumplings.", th: "ถ่ายมุมสูง 45° ให้ป้ายร้านคู่กับเมนูเด็ด (คัลกุกซู · เกี๊ยว)" },
+    pop: 5, img: 'img/kyoja.webp?v=real6', pose: { ko: "간판+대표 메뉴(칼국수·만두) 위 45° 항공샷.", en: "A 45° top-down shot of the sign plus the signature kalguksu and dumplings.", th: "ถ่ายมุมสูง 45° ให้ป้ายร้านคู่กับเมนูเด็ด (คัลกุกซู · เกี๊ยว)" },
     name: { ko: '명동교자 본점', en: 'Myeongdong Kyoja (Main)', th: 'มยองดงเกียวจา (สาขาหลัก)' },
     area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' },
     addr: '서울 중구 퇴계로 129',
@@ -1371,7 +1521,7 @@ var HSP_SPOTS = [
     tip: { ko: '한복 입고 한국전통춤 한 곡! 아래 버튼으로 사전예약 신청을 바로 접수할 수 있어요.', en: 'Try a Korean traditional dance in hanbok — tap the button to send a pre-booking request.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบก — กดปุ่มด้านล่างเพื่อส่งคำขอจองล่วงหน้า' } },
 
   { id: 'gyeongbok', cat: 'experience', art: 'duo',
-    pop: 5, img: 'img/gyeongbok.webp', ai: true, pose: { ko: "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면.", en: "Use the row of corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view.", th: "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว" },
+    pop: 5, img: 'img/gyeongbok.webp?v=real6', pose: { ko: "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면.", en: "Use the row of corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view.", th: "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว" },
     name: { ko: '경복궁 한복 체험', en: 'Gyeongbokgung Hanbok Experience', th: 'ชุดฮันบกที่พระราชวังคยองบกกุง' },
     area: { ko: '종로·경복궁', en: 'Jongno·Gyeongbokgung', th: 'จงโน·คยองบกกุง' },
     addr: '서울 종로구 사직로 161',
@@ -1389,7 +1539,7 @@ var HSP_SPOTS = [
 
   /* ---------------- 🎬 K-드라마·영화 ---------------- */
   { id: 'hikr', cat: 'kdrama', art: 'purple',
-    pop: 3, img: 'img/hikr.webp', ai: true, pose: { ko: "K-팝 무대 세트 앞 정면에서 손 흔드는 포즈, 미디어월은 화면 정중앙에 서서 좌우 대칭으로.", en: "In front of the K-pop stage set, face the camera and wave; for the media wall, stand dead centre for a symmetrical frame.", th: "หน้าเวที K-pop โพสต์หันหน้าหากล้องแล้วโบกมือ ส่วนผนังสื่อให้ยืนกลางจอพอดีเพื่อให้ได้ภาพสมมาตร" },
+    pop: 3, img: 'img/hikr.webp?v=real6', pose: { ko: "K-팝 무대 세트 앞 정면에서 손 흔드는 포즈, 미디어월은 화면 정중앙에 서서 좌우 대칭으로.", en: "In front of the K-pop stage set, face the camera and wave; for the media wall, stand dead centre for a symmetrical frame.", th: "หน้าเวที K-pop โพสต์หันหน้าหากล้องแล้วโบกมือ ส่วนผนังสื่อให้ยืนกลางจอพอดีเพื่อให้ได้ภาพสมมาตร" },
     name: { ko: '하이커 그라운드 (HiKR Ground)', en: 'HiKR Ground', th: 'HiKR Ground' },
     area: { ko: '종각·청계천', en: 'Jonggak·Cheonggyecheon', th: 'จงกัก·ชองกเยชอน' },
     addr: '서울 중구 청계천로 40 한국관광공사 1~5층',
@@ -1413,7 +1563,7 @@ var HSP_SPOTS = [
     tip: { ko: '1화에서 기훈과 오일남이 소주·라면을 나눈 그 편의점! 바깥 초록 의자·테이블이 포토존 — 이용 고객 자리이니 비워 주세요.', en: 'The store where Gi-hun and Il-nam shared soju and ramyeon in Ep.1 — the green chairs and table outside are the photo spot; give the seats to customers.', th: 'ร้านสะดวกซื้อที่คีฮุนกับอิลนัมกินโซจูกับรามยอนในตอนที่ 1 — เก้าอี้เขียวและโต๊ะด้านนอกคือจุดถ่ายรูป รบกวนคืนที่นั่งให้ลูกค้าเมื่อมีคนมา' },
     en_addr: '11 Uicheon-ro 39-gil, Dobong-gu' },
   { id: 'tapgol', cat: 'kdrama', art: 'purple',
-    pop: 3, img: 'img/tapgol.webp', ai: true, pose: { ko: "팔각정 기둥 사이로 대각선 구도, 은행나무 아래는 좌판을 비키고 서서 찍기.", en: "Use a diagonal composition between the pavilion pillars; under the ginkgo tree, stand clear of the stalls.", th: "จัดองค์ประกอบทแยงระหว่างเสาศาลาแปดเหลี่ยม ใต้ต้นแปะก๊วยให้ยืนหลบแผงขายของแล้วถ่ายยืน" },
+    pop: 3, img: 'img/tapgol.webp?v=real6', pose: { ko: "팔각정 기둥 사이로 대각선 구도, 은행나무 아래는 좌판을 비키고 서서 찍기.", en: "Use a diagonal composition between the pavilion pillars; under the ginkgo tree, stand clear of the stalls.", th: "จัดองค์ประกอบทแยงระหว่างเสาศาลาแปดเหลี่ยม ใต้ต้นแปะก๊วยให้ยืนหลบแผงขายของแล้วถ่ายยืน" },
     name: { ko: '탑골공원 (오징어게임 시즌2)', en: 'Tapgol Park (Squid Game S2)', th: 'สวนทับโกล (Squid Game ซีซัน 2)' },
     area: { ko: '종로·종각', en: 'Jongno·Jonggak', th: 'จงโน·จงกัก' },
     addr: '서울 종로구 종로 99',
@@ -1626,7 +1776,7 @@ var hspClient = null, hspClientPromise = null;
 function hl(o) { if (!o) return ''; return o[lang] !== undefined ? o[lang] : (o.en !== undefined ? o.en : (o.ko || o.th || '')); }
 
 var HSP_UI = {
-  copy: { ko: '주소 복사', en: 'Copy address', th: 'คัดลอกที่อยู่' },
+  copy: { ko: '주소 복사', en: 'Copy Address', th: 'คัดลอกที่อยู่' },
   copied: { ko: '주소 복사 완료!', en: 'Address copied!', th: 'คัดลอกที่อยู่แล้ว!' },
   kakaoRoute: { ko: '카카오맵 길찾기', en: 'KakaoMap directions', th: 'นำทาง KakaoMap' },
   hansamoCta: { ko: '사전예약 신청하기 →', en: 'Pre-book a class →', th: 'จองคลาสล่วงหน้า →' },
@@ -1763,9 +1913,9 @@ function hspCardHTML(s) {
   } else {
     var q = encodeURIComponent(s.name.ko + ' ' + s.addr);
     acts = '<div class="hsp-acts">' +
-      '<a class="hsp-map kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener"><span class="kk-mico" aria-hidden="true">' + KK_SVG.map + '</span>' + esc(hl(HSP_UI.kakaoRoute)) + '</a>' +
-      '<button type="button" class="hsp-copy" onclick="hspCopyAddr(' + i + ')" title="' + esc(hl(HSP_UI.copy)) + '">📋 ' + esc(hl(HSP_UI.copy)) + '</button>' +
-      '<a class="hsp-gmap" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Google Maps</a>' +
+      '<a class="hsp-act kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + KK_SVG.map + '</span><span>' + esc(hl(HSP_UI.kakaoMap)) + '</span></a>' +
+      '<a class="hsp-act g-map" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener" aria-label="' + esc(hl(HSP_UI.googleMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.gmap + '</span><span>' + esc(hl(HSP_UI.googleMap)) + '</span></a>' +
+      '<button type="button" class="hsp-act a-copy" onclick="hspCopyAddr(' + i + ', this)" title="' + esc(hl(HSP_UI.copy)) + '" aria-label="' + esc(hl(HSP_UI.copy)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.clip + '</span><span>' + esc(hl(HSP_UI.copy)) + '</span></button>' +
       '</div>';
   }
   return '<article class="hsp-card hsp-card-' + s.cat + '">' + art +
@@ -1792,6 +1942,11 @@ var KK_SVG = {
   bike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="16.6" r="3.5"/><circle cx="18" cy="16.6" r="3.5"/><path d="M6 16.6l4.1-7.8h4.6l3.3 7.8"/><path d="M10.1 8.8l3.4 7.8M8.3 6.3h3.3M15.3 8.8h3.1"/></svg>'
 };
 var KK_APP_SVG = { kakaomap: KK_SVG.map, kakaometro: KK_SVG.metro, kride: KK_SVG.t };
+/* [2026-12-27] 카드 액션 3버튼 아이콘 — 구글맵(멀티컬러 핀) · 주소 복사(클립보드) */
+var TACT_SVG = {
+  gmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4C7.6 2.4 4 6 4 10.4c0 4.9 6.4 9.9 8 11.8 1.6-1.9 8-6.9 8-11.8C20 6 16.4 2.4 12 2.4z" fill="#4285F4"/><path d="M12 4.2a6.2 6.2 0 0 1 6.2 6.2" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/><path d="M18.2 10.4a6.2 6.2 0 0 1-6.2 6.2" fill="none" stroke="#FBBC05" stroke-width="2" stroke-linecap="round"/><path d="M12 16.6a6.2 6.2 0 0 1-6.2-6.2" fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="10.4" r="2.4" fill="#fff"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2a2.4 2.4 0 0 1 2.4-2.4H8"/><path d="M8.6 11.6h6.8M8.6 15.4h4.6"/></svg>'
+};
 var KK_GUIDE_SVG = { taxi: KK_SVG.t, bus: KK_SVG.map, bike: KK_SVG.bike };
 
 function hspGuideHeaderHTML() {
@@ -2104,13 +2259,25 @@ function hspLegacyCopy(txt) {
     document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
   } catch (e) {}
 }
-function hspCopyAddr(i) {
+function hspCopyAddr(i, btn) {
   var s = HSP_SPOTS[i]; if (!s || !s.addr) return;
   var txt = s.addr;
+  var done = function () {
+    toast(hl(HSP_UI.copied));
+    if (!btn || !btn.classList) return;
+    var lab = btn.querySelector('span:last-child');
+    if (!lab || btn.__copyBusy) return;
+    btn.__copyBusy = true;
+    var old = lab.textContent;
+    lab.textContent = hl(HSP_UI.copiedShort);
+    btn.classList.add('is-copied');
+    clearTimeout(btn.__copyT);
+    btn.__copyT = setTimeout(function () { lab.textContent = old; btn.classList.remove('is-copied'); btn.__copyBusy = false; }, 1600);
+  };
   try {
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast(hl(HSP_UI.copied)); }, function () { hspLegacyCopy(txt); toast(hl(HSP_UI.copied)); }); return; }
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(done, function () { hspLegacyCopy(txt); done(); }); return; }
   } catch (e) {}
-  hspLegacyCopy(txt); toast(hl(HSP_UI.copied));
+  hspLegacyCopy(txt); done();
 }
 
 /* (trip: Zone 1·2·3 렌더 + PWA + SW 부팅은 src/trip-extra.js) */
@@ -2133,12 +2300,15 @@ Object.assign(HSP_UI, {
   expPartner: { ko: '제휴 확인 중', en: 'Confirming partner', th: 'กำลังตรวจสอบพาร์ทเนอร์' },
   wasBtn: { ko: '다녀왔어요', en: 'I’ve been here', th: 'ไปมาแล้ว' },
   aiBadge: { ko: 'AI 이미지', en: 'AI image', th: 'ภาพ AI' },
+  kakaoMap: { ko: '카카오맵', en: 'KakaoMap', th: 'KakaoMap' },
+  googleMap: { ko: '구글맵', en: 'Google Maps', th: 'Google Maps' },
+  copiedShort: { ko: '복사됨', en: 'Copied', th: 'คัดลอกแล้ว' },
   aiNotice: { ko: 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.', en: 'AI-generated concept image · May differ from the actual location.', th: 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง' },
   /* 업로드 모달 문구 — 얼굴 없이 풍경/음식 사진 1장 + 한 줄 메모 10초 (2026-12-27) */
   formLead: { ko: '얼굴 안 올려도 OK — 풍경·음식 사진 1장 + 한 줄 메모, 10초면 끝! 관리자 확인 후 곧 공개됩니다.', en: 'No need for your face — one scenery or food photo plus a one-line note takes about 10 seconds. It goes live after an admin check.', th: 'ไม่ต้องมีรูปหน้าก็ได้ — รูปวิวหรือรูปอาหาร 1 รูป + โน้ตสั้น ๆ 10 วินาทีก็เสร็จ จะแสดงหลังผู้ดูแลตรวจสอบ' },
   fComment: { ko: '한 줄 메모 *', en: 'One-line note *', th: 'โน้ตสั้น ๆ *' },
   pwaText: { ko: '폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요', en: 'Install the app on your phone for quick access throughout Korea', th: 'ติดตั้งแอปไว้ในมือถือ ใช้สะดวกตลอดทริปเกาหลี' },
-  pwaBtn: { ko: '📲 여행 앱 설치', en: '📲 Install App', th: '📲 ติดตั้งแอป' },
+  pwaBtn: { ko: '여행 앱 설치', en: 'Install App', th: 'ติดตั้งแอป' },
   pwaIos: { ko: '공유 버튼 → 홈 화면에 추가', en: 'Share button → Add to Home Screen', th: 'ปุ่มแชร์ → เพิ่มไปที่หน้าจอโฮม' },
   guideNote: {
     ko: '한 줄 구분 — 카카오맵·카카오지하철은 길찾기 전용(결제 등록 없음) · 지하철·버스는 T-money/기후동행카드 태그 · 택시는 k.ride·카카오 T 해외카드 자동결제 · 자전거는 카카오 T 바이크(해외카드 등록, 카카오 계정·번호 인증 필요) · 한강버스는 교통카드 태그.',
@@ -2149,15 +2319,18 @@ Object.assign(HSP_UI, {
 
 Object.assign(TRIP_STR.ko, {
   'sort.lbl': '정렬', 'sort.pop': '★ 별점 높은 순', 'sort.default': '기본 순',
-  'pop.note': '★ 인기·추천도는 에디터·미스우 검증 기준이며, 사용자 리뷰 평균이 아닙니다.'
+  'pop.note': '★ 인기·추천도는 에디터·미스우 검증 기준이며, 사용자 리뷰 평균이 아닙니다.',
+  'list.open': '전체 목록 보기', 'list.close': '전체 목록 접기'
 });
 Object.assign(TRIP_STR.en, {
   'sort.lbl': 'Sort', 'sort.pop': '★ Highest rated', 'sort.default': 'Default order',
-  'pop.note': '★ Popularity is an editor-verified score — not a user review average.'
+  'pop.note': '★ Popularity is an editor-verified score — not a user review average.',
+  'list.open': 'View List', 'list.close': 'Hide List'
 });
 Object.assign(TRIP_STR.th, {
   'sort.lbl': 'เรียงตาม', 'sort.pop': '★ ความนิยมสูงสุด', 'sort.default': 'ลำดับเริ่มต้น',
-  'pop.note': '★ ความนิยมประเมินโดยบรรณาธิการ — ไม่ใช่ค่าเฉลี่ยรีวิวผู้ใช้'
+  'pop.note': '★ ความนิยมประเมินโดยบรรณาธิการ — ไม่ใช่ค่าเฉลี่ยรีวิวผู้ใช้',
+  'list.open': 'ดูรายการ', 'list.close': 'ซ่อนรายการ'
 });
 
 /* 사계절 & 예정 체험 — 기획 단계 (work/iamregent-experience-bts/SEASONAL_ROADMAP_2027.md · 마스터 기획서 10p) */
@@ -2575,6 +2748,7 @@ function syncTabsUI() {
   if (pa) pa.hidden = TRIP_TAB !== 'after';
   var ids = { spots: 'subSpots', guides: 'subGuides', community: 'subCommunity' };
   Object.keys(ids).forEach(function (k) { var n = el(ids[k]); if (n) n.hidden = (TRIP_TAB !== 'after') || (k !== TRIP_SUB); });
+  if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout();
 }
 function tripHashNow() {
   if (TRIP_TAB === 'before') return '#before';
@@ -2606,6 +2780,7 @@ function tripOpenAfter(sub, filter) {
   if (filter) HSP_FILTER = filter;
   tripMainTab('after');
   tripSubTab(sub || 'spots');
+  if ((sub || 'spots') === 'spots' && filter) tripToggleHspList(true);
   tripScroll('mainTabs');
 }
 
@@ -2651,7 +2826,10 @@ function tripRefreshPwa() {
   if (!show) return;
   var txt = el('pwaTxt'), btn = el('pwaBtn');
   if (txt) txt.textContent = hl(ios && !tripDeferredPrompt ? HSP_UI.pwaIos : HSP_UI.pwaText);
-  if (btn) { btn.hidden = !tripDeferredPrompt; btn.textContent = hl(HSP_UI.pwaBtn); }
+  if (btn) {
+    btn.hidden = !tripDeferredPrompt;
+    btn.innerHTML = '<svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M12 3.5v11"/><path d="M7.5 10.5L12 15l4.5-4.5"/><path d="M5 19.5h14"/></svg><span>' + esc(hl(HSP_UI.pwaBtn)) + '</span>';
+  }
 }
 function tripInstall() {
   if (!tripDeferredPrompt) return;
@@ -2701,10 +2879,19 @@ function tripStart() {
   tripInitPwa();
   tripHandleHash();
   window.addEventListener('hashchange', tripHandleHash);
+  window.addEventListener('resize', function () { if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); });
+  /* 카카오 지도 모듈은 DOMContentLoaded 뒤 autoInit → 언어 한 번 더 동기화 */
+  setTimeout(tripSyncKakaoMapLang, 0);
+  setTimeout(tripSyncKakaoMapLang, 350);
+  setTimeout(function () { if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); }, 400);
   registerTripSW();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tripStart); else tripStart();
 
 </script>
+<!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
+<script src="spots-data.js?v=1"></script>
+<script>window.IAMREGENT_KAKAO_MAP_KEY = '36105e9897b8d635c781b17520186ad8';</script>
+<script src="kakao-map-section.js?v=1" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
 </body>
 </html>

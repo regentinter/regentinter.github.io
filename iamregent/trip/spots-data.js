@@ -1,0 +1,635 @@
+/* iamregent Trip · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
+   · 17곳 · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+   · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
+   · 날짜: 2026-12-27 */
+(function (w) {
+  w.IAMREGENT_MAP_DATA = {
+ "version": "2026-12-27",
+ "source": "work/iamregent-trip-pwa-1227/upload/trip/index.html (HSP_CATS · HSP_SPOTS)",
+ "coords": "maps geocode · Kakao Map source · 2026-12-27",
+ "cats": [
+  {
+   "k": "bts",
+   "ico": "💜",
+   "color": "#7C3AED",
+   "label": {
+    "ko": "BTS 성지",
+    "en": "BTS Spots",
+    "th": "ตามรอย BTS"
+   }
+  },
+  {
+   "k": "cafe",
+   "ico": "☕",
+   "color": "#A16207",
+   "label": {
+    "ko": "럭셔리 카페",
+    "en": "Luxury Café",
+    "th": "คาเฟ่แบรนด์หรู"
+   }
+  },
+  {
+   "k": "beauty",
+   "ico": "💄",
+   "color": "#DB2777",
+   "label": {
+    "ko": "K-뷰티 핫플",
+    "en": "K-Beauty",
+    "th": "K-Beauty"
+   }
+  },
+  {
+   "k": "food",
+   "ico": "🍽️",
+   "color": "#EA580C",
+   "label": {
+    "ko": "한국 맛집",
+    "en": "Korean Food",
+    "th": "ร้านอร่อยเกาหลี"
+   }
+  },
+  {
+   "k": "experience",
+   "ico": "🎭",
+   "color": "#0D9488",
+   "label": {
+    "ko": "체험",
+    "en": "Experiences",
+    "th": "กิจกรรม"
+   }
+  },
+  {
+   "k": "kdrama",
+   "ico": "🎬",
+   "color": "#2563EB",
+   "label": {
+    "ko": "K-촬영지",
+    "en": "K-Film Spots",
+    "th": "จุดถ่ายทำ"
+   }
+  },
+  {
+   "k": "other",
+   "ico": "📍",
+   "color": "#64748B",
+   "label": {
+    "ko": "기타",
+    "en": "Other",
+    "th": "อื่น ๆ"
+   }
+  }
+ ],
+ "zones": [
+  {
+   "k": "all",
+   "label": {
+    "ko": "전체",
+    "en": "All",
+    "th": "ทั้งหมด"
+   }
+  },
+  {
+   "k": "best",
+   "label": {
+    "ko": "대표 핫플",
+    "en": "Top picks",
+    "th": "ไฮไลต์"
+   }
+  },
+  {
+   "k": "bts",
+   "label": {
+    "ko": "💜 BTS",
+    "en": "💜 BTS",
+    "th": "💜 BTS"
+   }
+  },
+  {
+   "k": "seongsu",
+   "label": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "th": "ซองซู"
+   }
+  },
+  {
+   "k": "junggu",
+   "label": {
+    "ko": "명동·중구",
+    "en": "Myeongdong·Jung-gu",
+    "th": "เมียงดง·ชุงกู"
+   }
+  },
+  {
+   "k": "gangnam",
+   "label": {
+    "ko": "강남·용산",
+    "en": "Gangnam·Yongsan",
+    "th": "คังนัม·ยงซาน"
+   }
+  },
+  {
+   "k": "outskirts",
+   "label": {
+    "ko": "도봉·양평",
+    "en": "Dobong·Yangpyeong",
+    "th": "โดบง·ยางพยอง"
+   }
+  }
+ ],
+ "spots": [
+  {
+   "id": "yujeong",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "유정식당",
+    "en": "Yujeong Restaurant",
+    "th": "ยูจองซิกดัง"
+   },
+   "area": {
+    "ko": "논현·학동",
+    "en": "Nonhyeon·Hakdong",
+    "th": "นนฮยอน·ฮักดง"
+   },
+   "addr": "서울 강남구 도산대로28길 14",
+   "addrEn": "14 Dosan-daero 28-gil, Gangnam-gu",
+   "lat": 37.518366,
+   "lng": 127.028067,
+   "img": "img/yujeong.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%9C%A0%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8F%84%EC%82%B0%EB%8C%80%EB%A1%9C28%EA%B8%B8%2014",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%9C%A0%EC%A0%95%EC%8B%9D%EB%8B%B9,37.518366,127.028067",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 도산대로28길 14"
+  },
+  {
+   "id": "cafehyuga",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "카페 휴가",
+    "en": "Cafe Hyuga",
+    "th": "คาเฟ่ ฮยูกา"
+   },
+   "area": {
+    "ko": "학동",
+    "en": "Hakdong",
+    "th": "ฮักดง"
+   },
+   "addr": "서울 강남구 논현로119길 16",
+   "addrEn": "16 Nonhyeon-ro 119-gil, Gangnam-gu",
+   "lat": 37.510723,
+   "lng": 127.030842,
+   "img": "img/cafehyuga.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%B9%B4%ED%8E%98%20%ED%9C%B4%EA%B0%80%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C119%EA%B8%B8%2016",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%B9%B4%ED%8E%98%20%ED%9C%B4%EA%B0%80,37.510723,127.030842",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현로119길 16"
+  },
+  {
+   "id": "hybe",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 5,
+   "ai": true,
+   "best": true,
+   "name": {
+    "ko": "하이브 (HYBE) 용산 사옥",
+    "en": "HYBE HQ Yongsan",
+    "th": "อาคาร HYBE ยงซาน"
+   },
+   "area": {
+    "ko": "용산·신용산",
+    "en": "Yongsan",
+    "th": "ยงซาน"
+   },
+   "addr": "서울 용산구 한강대로 42",
+   "addrEn": "42 Hangang-daero, Yongsan-gu",
+   "lat": 37.524651,
+   "lng": 126.964281,
+   "img": "img/hybe.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%95%98%EC%9D%B4%EB%B8%8C%20%28HYBE%29%20%EC%9A%A9%EC%82%B0%20%EC%82%AC%EC%98%A5%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C%2042",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%95%98%EC%9D%B4%EB%B8%8C%20%28HYBE%29%20%EC%9A%A9%EC%82%B0%20%EC%82%AC%EC%98%A5,37.524651,126.964281",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 용산구 한강대로 42"
+  },
+  {
+   "id": "bluehouse",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "Blue House Nonhyeon (논현 파란집)",
+    "en": "Blue House Nonhyeon",
+    "th": "Blue House Nonhyeon"
+   },
+   "area": {
+    "ko": "논현동",
+    "en": "Nonhyeon-dong",
+    "th": "นนฮยอนดง"
+   },
+   "addr": "서울 강남구 논현동 5-19 3층",
+   "addrEn": "3F, 5-19 Nonhyeon-dong, Gangnam-gu",
+   "lat": 37.517355,
+   "lng": 127.024501,
+   "img": "img/bluehouse.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/Blue%20House%20Nonhyeon%20%28%EB%85%BC%ED%98%84%20%ED%8C%8C%EB%9E%80%EC%A7%91%29%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%205-19%203%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/Blue%20House%20Nonhyeon%20%28%EB%85%BC%ED%98%84%20%ED%8C%8C%EB%9E%80%EC%A7%91%29,37.517355,127.024501",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현동 5-19 3층"
+  },
+  {
+   "id": "dior",
+   "cat": "cafe",
+   "catColor": "#A16207",
+   "stars": 5,
+   "best": true,
+   "name": {
+    "ko": "디올 성수 (Dior Seongsu + Café Dior)",
+    "en": "Dior Seongsu + Café Dior",
+    "th": "Dior Seongsu + Café Dior"
+   },
+   "area": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "th": "ซองซู"
+   },
+   "addr": "서울 성동구 연무장5길 7",
+   "addrEn": "7 Yeonmujang 5-gil, Seongdong-gu",
+   "lat": 37.544037,
+   "lng": 127.05248,
+   "img": "img/dior.webp?v=real6",
+   "zone": "seongsu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%94%94%EC%98%AC%20%EC%84%B1%EC%88%98%20%28Dior%20Seongsu%20%2B%20Caf%C3%A9%20Dior%29%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A55%EA%B8%B8%207",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%94%94%EC%98%AC%20%EC%84%B1%EC%88%98%20%28Dior%20Seongsu%20%2B%20Caf%C3%A9%20Dior%29,37.544037,127.05248",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장5길 7"
+  },
+  {
+   "id": "lvcafe",
+   "cat": "cafe",
+   "catColor": "#A16207",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "르 카페 루이 비통 (메종 서울 4층)",
+    "en": "Le Café Louis Vuitton (Maison Seoul 4F)",
+    "th": "Le Café Louis Vuitton (Maison Seoul ชั้น 4)"
+   },
+   "area": {
+    "ko": "청담",
+    "en": "Cheongdam",
+    "th": "ชองดัม"
+   },
+   "addr": "서울 강남구 압구정로 454 루이비통 메종 서울 4층",
+   "addrEn": "4F Louis Vuitton Maison Seoul, 454 Apgujeong-ro, Gangnam-gu",
+   "lat": 37.525613,
+   "lng": 127.046226,
+   "img": "img/lvcafe.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%20%28%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5%29%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C%20454%20%EB%A3%A8%EC%9D%B4%EB%B9%84%ED%86%B5%20%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%20%28%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5%29,37.525613,127.046226",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 압구정로 454 루이비통 메종 서울 4층"
+  },
+  {
+   "id": "oyseongsu",
+   "cat": "beauty",
+   "catColor": "#DB2777",
+   "stars": 5,
+   "ai": true,
+   "best": true,
+   "name": {
+    "ko": "올리브영N 성수",
+    "en": "Olive Young N Seongsu",
+    "th": "Olive Young N Seongsu"
+   },
+   "area": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "th": "ซองซู"
+   },
+   "addr": "서울 성동구 연무장7길 13 (팩토리얼 성수)",
+   "addrEn": "13 Yeonmujang 7-gil, Seongdong-gu (Factorial Seongsu)",
+   "lat": 37.544183,
+   "lng": 127.054483,
+   "img": "img/oyseongsu.webp",
+   "zone": "seongsu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A57%EA%B8%B8%2013%20%28%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC%20%EC%84%B1%EC%88%98%29",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98,37.544183,127.054483",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장7길 13 (팩토리얼 성수)"
+  },
+  {
+   "id": "oymyeongdong",
+   "cat": "beauty",
+   "catColor": "#DB2777",
+   "stars": 5,
+   "best": true,
+   "name": {
+    "ko": "올리브영 명동 타운",
+    "en": "Olive Young Myeongdong Town",
+    "th": "Olive Young เมียงดง ทาวน์"
+   },
+   "area": {
+    "ko": "명동",
+    "en": "Myeongdong",
+    "th": "เมียงดง"
+   },
+   "addr": "서울 중구 명동길 53 1~2층",
+   "addrEn": "1–2F, 53 Myeongdong-gil, Jung-gu",
+   "lat": 37.564122,
+   "lng": 126.985157,
+   "img": "img/oymyeongdong.webp?v=real6",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2053%201~2%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4,37.564122,126.985157",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 명동길 53 1~2층"
+  },
+  {
+   "id": "kyoja",
+   "cat": "food",
+   "catColor": "#EA580C",
+   "stars": 5,
+   "best": true,
+   "name": {
+    "ko": "명동교자 본점",
+    "en": "Myeongdong Kyoja (Main)",
+    "th": "มยองดงเกียวจา (สาขาหลัก)"
+   },
+   "area": {
+    "ko": "명동",
+    "en": "Myeongdong",
+    "th": "เมียงดง"
+   },
+   "addr": "서울 중구 퇴계로 129",
+   "addrEn": "129 Toegye-ro, Jung-gu (Myeongdong Stn Exit 8)",
+   "lat": 37.561182,
+   "lng": 126.986097,
+   "img": "img/kyoja.webp?v=real6",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C%20129",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90,37.561182,126.986097",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 퇴계로 129"
+  },
+  {
+   "id": "mindari",
+   "cat": "food",
+   "catColor": "#EA580C",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "능동미나리 성수",
+    "en": "Neungdong Minari Seongsu",
+    "th": "นึงดงมินารี ซองซู"
+   },
+   "area": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "th": "ซองซู"
+   },
+   "addr": "서울 성동구 연무장길 42 1~2층",
+   "addrEn": "1–2F, 42 Yeonmujang-gil, Seongdong-gu",
+   "lat": 37.542767,
+   "lng": 127.05397,
+   "img": "img/mindari.webp",
+   "zone": "seongsu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2042%201~2%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%84%B1%EC%88%98,37.542767,127.05397",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장길 42 1~2층"
+  },
+  {
+   "id": "hansamo",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "best": false,
+   "name": {
+    "ko": "한사모 한국전통춤 배우기",
+    "en": "Hansamo — Learn Korean Traditional Dance",
+    "th": "เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม"
+   },
+   "area": {
+    "ko": "한사모 댄스컴퍼니",
+    "en": "Hansamo Dance Company",
+    "th": "ฮันซาโม แดนซ์ คัมปานี"
+   },
+   "addr": "서울 강남구 논현로157길 14",
+   "addrEn": "14 Nonhyeon-ro 157-gil, Gangnam-gu (Sinsa)",
+   "lat": 37.522577,
+   "lng": 127.026948,
+   "img": "../img/hansamo-card.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%95%9C%EC%82%AC%EB%AA%A8%20%ED%95%9C%EA%B5%AD%EC%A0%84%ED%86%B5%EC%B6%A4%20%EB%B0%B0%EC%9A%B0%EA%B8%B0%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C157%EA%B8%B8%2014",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%95%9C%EC%82%AC%EB%AA%A8%20%ED%95%9C%EA%B5%AD%EC%A0%84%ED%86%B5%EC%B6%A4%20%EB%B0%B0%EC%9A%B0%EA%B8%B0,37.522577,127.026948",
+   "addrSource": "한사모 댄스컴퍼니 신사점(압구정) 공개 안내 기준 · trip 카드에는 주소 없음",
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현로157길 14",
+   "bookingUrl": "https://regentinter.com/iamregent/#hansamo",
+   "bookingLabel": {
+    "ko": "사전예약 신청하기 →",
+    "en": "Pre-book a class →",
+    "th": "จองคลาสล่วงหน้า →"
+   },
+   "bookingNote": {
+    "ko": "iamregent 한사모 사전예약",
+    "en": "iamregent Hansamo pre-booking",
+    "th": "จองล่วงหน้า ฮันซาโม iamregent"
+   }
+  },
+  {
+   "id": "gyeongbok",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 5,
+   "best": true,
+   "name": {
+    "ko": "경복궁 한복 체험",
+    "en": "Gyeongbokgung Hanbok Experience",
+    "th": "ชุดฮันบกที่พระราชวังคยองบกกุง"
+   },
+   "area": {
+    "ko": "종로·경복궁",
+    "en": "Jongno·Gyeongbokgung",
+    "th": "จงโน·คยองบกกุง"
+   },
+   "addr": "서울 종로구 사직로 161",
+   "addrEn": "161 Sajik-ro, Jongno-gu",
+   "lat": 37.575904,
+   "lng": 126.976842,
+   "img": "img/gyeongbok.webp?v=real6",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EA%B2%BD%EB%B3%B5%EA%B6%81%20%ED%95%9C%EB%B3%B5%20%EC%B2%B4%ED%97%98%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%82%AC%EC%A7%81%EB%A1%9C%20161",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B2%BD%EB%B3%B5%EA%B6%81%20%ED%95%9C%EB%B3%B5%20%EC%B2%B4%ED%97%98,37.575904,126.976842",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 사직로 161"
+  },
+  {
+   "id": "strawberry",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "양평 두물머리 딸기 체험",
+    "en": "Yangpyeong Dumulmeori Strawberry Picking",
+    "th": "เก็บสตรอว์เบอร์รีที่ยางพยอง Dumulmeori"
+   },
+   "area": {
+    "ko": "양평 (서울 근교)",
+    "en": "Yangpyeong (near Seoul)",
+    "th": "ยางพยอง (ชานโซล)"
+   },
+   "addr": "경기 양평군 양서면 두물머리길 108-22",
+   "addrEn": "108-22 Dumulmeori-gil, Yangseo-myeon, Yangpyeong-gun, Gyeonggi",
+   "lat": 37.536189,
+   "lng": 127.31428,
+   "img": "img/strawberry.webp",
+   "zone": "outskirts",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%96%91%ED%8F%89%20%EB%91%90%EB%AC%BC%EB%A8%B8%EB%A6%AC%20%EB%94%B8%EA%B8%B0%20%EC%B2%B4%ED%97%98%20%EA%B2%BD%EA%B8%B0%20%EC%96%91%ED%8F%89%EA%B5%B0%20%EC%96%91%EC%84%9C%EB%A9%B4%20%EB%91%90%EB%AC%BC%EB%A8%B8%EB%A6%AC%EA%B8%B8%20108-22",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%96%91%ED%8F%89%20%EB%91%90%EB%AC%BC%EB%A8%B8%EB%A6%AC%20%EB%94%B8%EA%B8%B0%20%EC%B2%B4%ED%97%98,37.536189,127.31428",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 경기 양평군 양서면 두물머리길 108-22",
+   "bookingUrl": "tel:031-771-0551",
+   "bookingLabel": {
+    "ko": "전화 예약 →",
+    "en": "Call to book →",
+    "th": "โทรจอง →"
+   },
+   "bookingNote": {
+    "ko": "농장 전화 예약 031-771-0551",
+    "en": "Farm phone booking 031-771-0551",
+    "th": "จองทางโทรศัพท์กับฟาร์ม 031-771-0551"
+   },
+   "phone": "031-771-0551"
+  },
+  {
+   "id": "hikr",
+   "cat": "kdrama",
+   "catColor": "#2563EB",
+   "stars": 3,
+   "best": false,
+   "name": {
+    "ko": "하이커 그라운드 (HiKR Ground)",
+    "en": "HiKR Ground",
+    "th": "HiKR Ground"
+   },
+   "area": {
+    "ko": "종각·청계천",
+    "en": "Jonggak·Cheonggyecheon",
+    "th": "จงกัก·ชองกเยชอน"
+   },
+   "addr": "서울 중구 청계천로 40 한국관광공사 1~5층",
+   "addrEn": "40 Cheonggyecheon-ro, Jung-gu (KTO 1–5F)",
+   "lat": 37.568529,
+   "lng": 126.981627,
+   "img": "img/hikr.webp?v=real6",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%95%98%EC%9D%B4%EC%BB%A4%20%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%20%28HiKR%20Ground%29%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%2040%20%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC%201~5%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%95%98%EC%9D%B4%EC%BB%A4%20%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%20%28HiKR%20Ground%29,37.568529,126.981627",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 청계천로 40 한국관광공사 1~5층"
+  },
+  {
+   "id": "baegun",
+   "cat": "kdrama",
+   "catColor": "#2563EB",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "백운시장 · 팔도건어물 (오징어게임)",
+    "en": "Baegun Market · Paldo Dried Seafood (Squid Game)",
+    "th": "ตลาดแพกอุน · ร้านปลาแห้งพัลโด (Squid Game)"
+   },
+   "area": {
+    "ko": "도봉·쌍문동",
+    "en": "Dobong·Ssangmun",
+    "th": "โดบง·ซังมุนดง"
+   },
+   "addr": "서울 도봉구 삼양로154길 36",
+   "addrEn": "36 Samyang-ro 154-gil, Dobong-gu (Paldo Dried Seafood)",
+   "lat": 37.655566,
+   "lng": 127.015282,
+   "img": "img/baegun.webp",
+   "zone": "outskirts",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%B0%B1%EC%9A%B4%EC%8B%9C%EC%9E%A5%20%C2%B7%20%ED%8C%94%EB%8F%84%EA%B1%B4%EC%96%B4%EB%AC%BC%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29%20%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%82%BC%EC%96%91%EB%A1%9C154%EA%B8%B8%2036",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%B0%B1%EC%9A%B4%EC%8B%9C%EC%9E%A5%20%C2%B7%20%ED%8C%94%EB%8F%84%EA%B1%B4%EC%96%B4%EB%AC%BC%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29,37.655566,127.015282",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 삼양로154길 36"
+  },
+  {
+   "id": "cussw",
+   "cat": "kdrama",
+   "catColor": "#2563EB",
+   "stars": 3,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "CU 쌍문우이천점 (오징어게임)",
+    "en": "CU Ssangmun Uicheon (Squid Game)",
+    "th": "CU ซังมุนอึยชอน (Squid Game)"
+   },
+   "area": {
+    "ko": "도봉·쌍문동",
+    "en": "Dobong·Ssangmun",
+    "th": "โดบง·ซังมุนดง"
+   },
+   "addr": "서울 도봉구 우이천로39길 11",
+   "addrEn": "11 Uicheon-ro 39-gil, Dobong-gu",
+   "lat": 37.649775,
+   "lng": 127.020039,
+   "img": "img/cussw.webp",
+   "zone": "outskirts",
+   "kakaoUrl": "https://map.kakao.com/link/search/CU%20%EC%8C%8D%EB%AC%B8%EC%9A%B0%EC%9D%B4%EC%B2%9C%EC%A0%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29%20%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%9A%B0%EC%9D%B4%EC%B2%9C%EB%A1%9C39%EA%B8%B8%2011",
+   "kakaoToUrl": "https://map.kakao.com/link/to/CU%20%EC%8C%8D%EB%AC%B8%EC%9A%B0%EC%9D%B4%EC%B2%9C%EC%A0%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29,37.649775,127.020039",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 우이천로39길 11"
+  },
+  {
+   "id": "tapgol",
+   "cat": "kdrama",
+   "catColor": "#2563EB",
+   "stars": 3,
+   "best": false,
+   "name": {
+    "ko": "탑골공원 (오징어게임 시즌2)",
+    "en": "Tapgol Park (Squid Game S2)",
+    "th": "สวนทับโกล (Squid Game ซีซัน 2)"
+   },
+   "area": {
+    "ko": "종로·종각",
+    "en": "Jongno·Jonggak",
+    "th": "จงโน·จงกัก"
+   },
+   "addr": "서울 종로구 종로 99",
+   "addrEn": "99 Jong-ro, Jongno-gu",
+   "lat": 37.570612,
+   "lng": 126.988059,
+   "img": "img/tapgol.webp?v=real6",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%20%EC%8B%9C%EC%A6%8C2%29%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%A2%85%EB%A1%9C%2099",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%20%EC%8B%9C%EC%A6%8C2%29,37.570612,126.988059",
+   "addrSource": "trip index.html HSP_SPOTS",
+   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 종로 99"
+  }
+ ]
+};
+})(window);
