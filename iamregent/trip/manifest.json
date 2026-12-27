@@ -1,0 +1,20 @@
+{
+  "name": "iamregent Trip — 한국 여행의 모든 것",
+  "short_name": "iamregent Trip",
+  "description": "에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 이동 가이드·출발 전 준비물까지 — iamregent 한국 여행 전용 웹앱.",
+  "lang": "ko",
+  "dir": "ltr",
+  "id": "/iamregent/trip/",
+  "start_url": "./",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "theme_color": "#3B6DFC",
+  "background_color": "#FFFFFF",
+  "categories": ["travel", "lifestyle", "shopping"],
+  "icons": [
+    { "src": "icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any" },
+    { "src": "icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "maskable" }
+  ]
+}
