@@ -114,7 +114,8 @@ section[id],div[id]{scroll-margin-top:92px}
 }
 @media (max-width:860px){
   .util-note{display:none}
-  .util-right{margin-left:0;flex:1 1 auto;justify-content:space-between}
+  /* [2026-12-28] desktop·mobile 공통 — 1행 유틸 링크는 오른쪽 끝(국기 바로 왼쪽) 정렬 */
+  .util-right{justify-content:flex-end}
 }
 @media (max-width:640px){
   .util-in{padding:0 12px;gap:6px}
@@ -126,7 +127,7 @@ section[id],div[id]{scroll-margin-top:92px}
 }
 
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(31,43,123,.02)}
-.hd-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:16px}
+.hd-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:76px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px}
 .brand-wrap{display:flex;align-items:center;justify-self:start;min-width:0;--logo-h:52px}
 .logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;border-radius:4px;transition:transform .22s ease}
 /* [2026-12-27] header logo — user-approved exact original-font slim navy plaque PNG (975×302 · #1F2B7B · SAMYANG #FFFFFF / Lens Thailand #F2C94C warm gold) */
@@ -142,7 +143,7 @@ section[id],div[id]{scroll-margin-top:92px}
   .logo:focus-visible .logo-img:not(.logo-img-hover){opacity:0}
   .logo:focus-visible .logo-img-hover{opacity:1}
 }
-.hd-nav{justify-self:center;min-width:0}
+.hd-nav{justify-self:end;min-width:0}
 .nav-in{display:flex;align-items:center;gap:2px;min-width:0}
 .nav-item{position:relative;display:inline-flex;align-items:center;border:0;background:none;cursor:pointer;font-size:14.5px;font-weight:500;color:#1F2B7B;padding:10px 14px;white-space:nowrap;flex:0 0 auto;text-decoration:none;line-height:1.25;letter-spacing:-.01em;transition:color .18s ease,transform .18s ease}
 .nav-item:hover,.nav-item:focus-visible{color:var(--accent-ink);transform:translateY(-2px)}
@@ -150,6 +151,15 @@ section[id],div[id]{scroll-margin-top:92px}
 .nav-item:hover::after,.nav-item:focus-visible::after{width:calc(100% - 28px)}
 .nav-item .xar{font-family:'Inter',sans-serif;font-size:10px;line-height:1;margin-left:4px;color:var(--accent-deep);transform:translateY(-1px)}
 .hd-actions{display:flex;align-items:center;gap:2px;justify-self:end;flex:0 0 auto}
+/* [2026-12-28] small-screen ☰ button — only shown ≤720px; opens the same 4-item main menu as a dropdown panel */
+.hd-burger{display:none;position:relative;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);flex:0 0 auto;transition:background .15s ease,color .15s ease}
+.hd-burger:hover{background:var(--band);color:var(--accent-ink)}
+.hd-burger:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+.hd-burger svg{width:24px;height:24px;stroke:currentColor;fill:none;stroke-width:1.7;stroke-linecap:round;display:block}
+.hd-burger .ic-x{display:none}
+.hd.menu-open .hd-burger{background:var(--band);color:var(--ink)}
+.hd.menu-open .hd-burger .ic-menu{display:none}
+.hd.menu-open .hd-burger .ic-x{display:block}
 /* [2026-12-26] Samsung-style thin line icons — 🔍 search toggle · 🛒 cart (badge kept) · 👤 My Account */
 .hd-ico{position:relative;display:inline-flex;align-items:center;justify-content:center;width:44px;height:44px;padding:0;border:0;border-radius:50%;background:none;cursor:pointer;color:var(--ink);text-decoration:none;transition:background .15s ease,color .15s ease}
 .hd-ico:hover{background:var(--band);color:var(--accent-ink)}
@@ -173,30 +183,46 @@ section[id],div[id]{scroll-margin-top:92px}
 .search-clear.on{display:block}
 .drawer{display:none !important}
 
-/* responsive — ≤1000px: row 1 logo + 3 icons, row 2 always-visible horizontal menu strip (scrolls sideways) */
+/* [2026-12-28] responsive — ≥721px: ONE row — logo left · main menu right-aligned next to 🔍 🛒 👤
+   measured (Playwright, 561–1000px scale): 28(pad)+142(logo 44px)+12+nav+12+130(3 icons) → EN needs 694.8px (TH 669.7 · KO 589)
+   ⇒ breakpoint 720px: single row keeps ≥26px slack in every language (KO/EN/TH) */
+/* 561–720px uses the ≤720px ☰ panel below; 721–1000px keeps the compact single-row scale */
 @media (max-width:1000px){
-  .hd-in{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo . act" "nav nav nav";height:auto;min-height:0;padding:0 14px;column-gap:10px;row-gap:0}
-  .brand-wrap{grid-area:logo;--logo-h:44px;padding:6px 0}
-  .hd-actions{grid-area:act;padding:4px 0}
+  .hd-in{padding:0 14px;column-gap:12px}
+  .brand-wrap{--logo-h:44px;padding:6px 0}
+  .hd-actions{padding:4px 0}
   .hd-ico{width:42px;height:42px}
-  .hd-nav{grid-area:nav;justify-self:stretch;width:calc(100% + 28px);margin:0 -14px;border-top:1px solid var(--line2);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
-  .hd-nav::-webkit-scrollbar{display:none}
-  .nav-in{gap:2px;justify-content:flex-start;flex-wrap:nowrap;width:max-content;min-width:100%;padding:0 14px}
-  .nav-in .nav-item:first-child{margin-left:auto}
-  .nav-in .nav-item:last-child{margin-right:auto}
-  .nav-item{padding:10px 12px;font-size:13.5px}
+  .nav-item{padding:10px 11px;font-size:13.5px}
   .search-drawer-in{padding:10px 14px 12px}
-  section[id],div[id]{scroll-margin-top:122px}
+  section[id],div[id]{scroll-margin-top:96px}
+}
+/* ≤720px: small phones — logo + 🔍 🛒 👤 + ☰ ; the same 4-item menu opens as a dropdown panel under the header */
+@media (max-width:720px){
+  .hd-in{height:auto;min-height:0;padding:0 12px;column-gap:8px}
+  .brand-wrap{--logo-h:40px;padding:6px 0}
+  .hd-actions{padding:4px 0;gap:0}
+  .hd-ico{width:40px;height:40px}
+  .hd-ico svg{width:22px;height:22px}
+  .hd-burger{display:inline-flex;width:40px;height:40px}
+  .hd-burger svg{width:22px;height:22px}
+  .hd-nav{display:none;position:absolute;left:0;right:0;top:100%;width:auto;margin:0;justify-self:stretch;background:#fff;border-top:1px solid var(--line2);box-shadow:0 24px 48px -26px rgba(31,43,123,.5);max-height:calc(100vh - 96px);overflow-y:auto;overscroll-behavior:contain;z-index:70}
+  .hd.menu-open .hd-nav{display:block}
+  .nav-in{flex-direction:column;align-items:stretch;gap:0;width:auto;min-width:0;padding:6px 0}
+  .nav-in .nav-item{display:flex;align-items:center;justify-content:space-between;width:100%;padding:15px 20px;font-size:15px;line-height:1.3;border-bottom:1px solid var(--line-soft)}
+  .nav-in .nav-item:last-child{border-bottom:0}
+  .nav-in .nav-item::after{display:none}
+  .nav-in .nav-item:hover,.nav-in .nav-item:focus-visible{transform:none;color:var(--accent-ink);background:var(--band)}
+  .nav-in .nav-item .xar{font-size:12px;margin-left:8px}
+  section[id],div[id]{scroll-margin-top:86px}
 }
 @media (max-width:560px){
   .brand-wrap{--logo-h:36px}
-  .hd-ico{width:40px;height:40px}
-  .hd-ico svg{width:22px;height:22px}
-  section[id],div[id]{scroll-margin-top:112px}
+  .hd-burger{width:38px;height:38px}
+  section[id],div[id]{scroll-margin-top:86px}
 }
 @media (max-width:385px){
-  .hd-ico{width:36px;height:36px}
-  .hd-ico svg{width:20px;height:20px}
+  .hd-ico,.hd-burger{width:36px;height:36px}
+  .hd-ico svg,.hd-burger svg{width:20px;height:20px}
 }
 
 /* ===== hero slider — LK SAMYANG HQ-style full-width key visuals (5 slides, auto 5s, hover pause, arrows, dots, click → lens modal) ===== */
@@ -930,7 +956,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 .util-op b{font-weight:700;color:#1F2B7B;letter-spacing:.02em}
 .util-op + .util-links .util-link:first-child{border-left:0;padding-left:2px}
 @media (max-width:1024px){.util-op{font-size:10.5px;padding:2px 9px}.util-op + .util-links .util-link:first-child{padding-left:2px}}
-@media (max-width:860px){.util-op{display:none}}
+@media (max-width:920px){.util-op{display:none}}
 </style>
 <style id="liChatCss">
 /* [2026-12-27] 1:1 문의 위젯 (방콕 09:00–18:00) — navy #1F2B7B + gold #C59B27 · 방콕 시간 자동 상태(초록/앰버) */
@@ -1217,7 +1243,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
     <div class="brand-wrap">
       <a class="logo" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="SAMYANG Lens Thailand — home"><img class="logo-img" src="samyang-logo-plaque.png?v=1" alt="SAMYANG Lens Thailand" width="975" height="302"><img class="logo-img logo-img-hover" src="samyang-logo-plaque-hover.png?v=1" alt="" aria-hidden="true" width="975" height="302" decoding="async"></a>
     </div>
-    <nav class="hd-nav" aria-label="Main">
+    <nav class="hd-nav" id="mainNav" aria-label="Main">
       <div class="nav-in">
         <a class="nav-item" href="#catalog"><span data-lang="th">สินค้า</span><span data-lang="en">Products</span><span data-lang="ko">제품</span></a>
         <a class="nav-item" href="#promotions"><span data-lang="th">โปรโมชั่น</span><span data-lang="en">Promotions</span><span data-lang="ko">프로모션</span></a>
@@ -1229,6 +1255,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
       <button type="button" class="hd-ico" id="searchToggle" aria-label="Search" title="Search" aria-controls="searchDrawer" aria-expanded="false"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.6-3.6"/></svg></button>
       <button type="button" class="hd-ico cart-btn" id="cartBtn" data-open-cart aria-label="Shopping cart" title="Shopping cart"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 4h2.2l2.2 10.6a1.6 1.6 0 0 0 1.6 1.3h7.9a1.6 1.6 0 0 0 1.6-1.2L20.5 8H6.1"/><circle cx="10" cy="19.4" r="1.4"/><circle cx="17.5" cy="19.4" r="1.4"/></svg><i class="cart-count cnt" id="cartCount">0</i></button>
       <button type="button" class="hd-ico" id="acctBtn" aria-label="나의 계정" title="나의 계정"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="8.2" r="3.6"/><path d="M4.5 20c.8-3.6 3.9-5.6 7.5-5.6s6.7 2 7.5 5.6"/></svg></button>
+      <button type="button" class="hd-burger" id="navBurger" aria-label="Menu" title="Menu" aria-controls="mainNav" aria-expanded="false"><svg class="ic-menu" viewBox="0 0 24 24" aria-hidden="true"><path d="M3.5 6.5h17M3.5 12h17M3.5 17.5h17"/></svg><svg class="ic-x" viewBox="0 0 24 24" aria-hidden="true"><path d="M5.5 5.5l13 13M18.5 5.5l-13 13"/></svg></button>
     </div>
   </div>
   <div class="search-drawer" id="searchDrawer">
@@ -4154,6 +4181,31 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
     document.addEventListener('click', function(){ setTimeout(inject, 350); }, true);
   }
   if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
+})();
+</script>
+
+<script>
+/* [2026-12-28] small-screen ☰ — opens/closes the same 4-item main menu as a dropdown under the header (≤720px only) */
+(function(){
+  var hdr = document.getElementById('siteHeader'), btn = document.getElementById('navBurger'), panel = document.getElementById('mainNav');
+  if(!hdr || !btn || !panel) return;
+  function setOpen(open){
+    hdr.classList.toggle('menu-open', !!open);
+    btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    btn.setAttribute('aria-label', open ? 'Close menu' : 'Menu');
+    btn.setAttribute('title', open ? 'Close menu' : 'Menu');
+  }
+  btn.addEventListener('click', function(ev){ ev.preventDefault(); setOpen(!hdr.classList.contains('menu-open')); });
+  panel.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('a.nav-item')) setOpen(false); });
+  document.addEventListener('click', function(ev){
+    if(!hdr.classList.contains('menu-open')) return;
+    if(ev.target === btn || btn.contains(ev.target) || panel.contains(ev.target)) return;
+    setOpen(false);
+  });
+  document.addEventListener('keydown', function(ev){ if(ev.key === 'Escape' && hdr.classList.contains('menu-open')) setOpen(false); });
+  window.addEventListener('resize', function(){ if(window.innerWidth > 720 && hdr.classList.contains('menu-open')) setOpen(false); });
+  var st = document.getElementById('searchToggle');
+  if(st) st.addEventListener('click', function(){ setOpen(false); });
 })();
 </script>
 </body>
