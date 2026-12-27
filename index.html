@@ -833,19 +833,42 @@
   #iamregent-platform .ig-num { color: #3B6DFC; }
   #iamregent-platform .ig-trust { background: #3B6DFC; }
   #iamregent-platform .ig-trust .ig-kicker2 { color: #ffffff; }
+  #iamregent-platform .ig-cta,
+  #goeunshop-platform .ig-cta.gs-cta {
+    min-width: 248px;
+    height: 52px;
+    padding: 0 28px;
+    justify-content: center;
+    font-size: 16px !important;
+    font-weight: 700 !important;
+    line-height: 1;
+    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
+  }
   #iamregent-platform .ig-cta {
     color: #111827;
     background: #FDC121;
     box-shadow: 0 14px 28px -14px rgba(253,193,33,0.62), 0 3px 8px rgba(253,193,33,0.32), inset 0 1px 0 rgba(255,255,255,0.5);
-    transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
   }
   #iamregent-platform .ig-cta:hover, #iamregent-platform .ig-cta:focus-visible {
     filter: brightness(1.04) saturate(1.05);
     transform: translateY(-2px);
     box-shadow: 0 20px 34px -14px rgba(253,193,33,0.72), 0 5px 12px rgba(253,193,33,0.4), inset 0 1px 0 rgba(255,255,255,0.6);
   }
-  #iamregent-platform .ig-cta:focus-visible { outline: 2px solid #1f2b7b; outline-offset: 3px; }
-  #iamregent-platform .ig-cta:active { transform: translateY(0); }
+  #iamregent-platform .ig-cta:focus-visible,
+  #goeunshop-platform .ig-cta.gs-cta:focus-visible { outline: 2px solid #1f2b7b; outline-offset: 3px; }
+  #iamregent-platform .ig-cta:active,
+  #goeunshop-platform .ig-cta.gs-cta:active { transform: translateY(0); }
+  #goeunshop-platform .ig-cta.gs-cta {
+    color: #2D1115;
+    background: #F27D7D;
+    box-shadow: 0 14px 28px -14px rgba(242,125,125,0.62), 0 3px 8px rgba(242,125,125,0.32), inset 0 1px 0 rgba(255,255,255,0.45);
+  }
+  #goeunshop-platform .ig-cta.gs-cta:hover,
+  #goeunshop-platform .ig-cta.gs-cta:focus-visible {
+    filter: brightness(1.03) saturate(1.06);
+    transform: translateY(-2px);
+    box-shadow: 0 20px 34px -14px rgba(242,125,125,0.72), 0 5px 12px rgba(242,125,125,0.42), inset 0 1px 0 rgba(255,255,255,0.55);
+  }
   #iamregent-platform .ig-pill {
     font-size: 11px; font-weight: 800; white-space: nowrap;
     padding: 6px 14px; border-radius: 999px;
@@ -855,11 +878,11 @@
   }
 
   /* Goeunshop showcase — pastel palette from the Goeun Ibnida logo */
-  .gs-sec { background: rgba(225,29,116,0.035); border-top: 1px solid var(--line); }
-  .gs-kicker { color: #E11D74 !important; }
+  .gs-sec { background: rgba(242,125,125,0.07); border-top: 1px solid var(--line); }
+  .gs-kicker { color: #BA414D !important; }
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
-  .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(225,29,116,0.35); }
+  .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(242,125,125,0.45); }
   .gs-chip .tag { display: inline-block; font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
   .gs-chip h4 { font-size: 15px; font-weight: 800; color: #232a3a; margin: 0 0 4px; }
   .gs-chip p { font-size: 12.5px; color: #5b6578; line-height: 1.62; margin: 0; }
@@ -867,7 +890,7 @@
     font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #3B6DFC;
     box-shadow: 0 14px 28px -16px rgba(59,109,252,0.65); cursor: pointer; text-decoration: none; }
   .ig-cta:hover { filter: brightness(1.06); }
-  .gs-cta { background: #E11D74; box-shadow: 0 14px 28px -16px rgba(225,29,116,0.7); }
+  .gs-cta { background: #F27D7D; color: #2D1115; box-shadow: 0 14px 28px -16px rgba(242,125,125,0.65); }
   /* Brand logo badge — shared by 04 iamregent & 05 Goeunshop.
      Outer white box keeps the original iamregent card size at every width (flat horizontal rectangle,
      same padding/radius/border) while the inner horizontal logo sits at half its former size, centred. */
@@ -875,7 +898,7 @@
     display: flex; flex-direction: column; align-items: center; justify-content: center;
     position: relative;
     min-height: 166.36px;
-    box-shadow: 0 30px 64px -34px rgba(225,29,116,0.4), 0 8px 20px -12px rgba(31, 43, 123,0.14); }
+    box-shadow: 0 30px 64px -34px rgba(242,125,125,0.48), 0 8px 20px -12px rgba(31, 43, 123,0.14); }
   @media (min-width: 861px) and (max-width: 1103px) { .gs-logo-card { min-height: calc(31.156px + 12.25vw); } }
   @media (max-width: 501px) { .gs-logo-card { min-height: calc(32.679px + 26.63vw); } }
   .gs-logo-card img { display: block; width: 50%; max-width: 220px; height: auto; margin: 0 auto; object-fit: contain; }
@@ -884,18 +907,18 @@
   .gs-logo-cap { position: absolute; left: 12px; right: 12px; bottom: 8px; margin-top: 0;
     font-size: 12px; line-height: 1.3; color: #64748B; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(59,109,252,0.38), 0 8px 20px -12px rgba(31, 43, 123,0.14); }
-  .gs-pill { font-size: 11px; font-weight: 800; background: #E11D74; color: #fff; padding: 6px 14px; border-radius: 999px; }
+  .gs-pill { font-size: 11px; font-weight: 800; background: #F27D7D; color: #2D1115; padding: 6px 14px; border-radius: 999px; }
 
   /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
   .biz-cell-gs { position: relative; }
   .biz-cell-gs::before { content: ""; position: absolute; left: 0; right: 0; top: 0; height: 3px;
-    background: #E11D74; }
-  .biz-cell-gs .biz-num { color: #E11D74; }
-  .biz-cell-gs .biz-sell-item { background: rgba(225,29,116,0.05); border-left-color: #E11D74; }
-  .biz-cell-gs .biz-sell-item b { color: #E11D74; }
-  .biz-cell-gs .biz-cat strong { color: #E11D74; }
-  .biz-cell-gs .biz-trust { background: #E11D74; color: #ffffff; }
-  .biz-cell-gs .biz-trust b { color: #F7DF67; }
+    background: #F27D7D; }
+  .biz-cell-gs .biz-num { color: #BA414D; }
+  .biz-cell-gs .biz-sell-item { background: rgba(242,125,125,0.09); border-left-color: #F27D7D; }
+  .biz-cell-gs .biz-sell-item b { color: #BA414D; }
+  .biz-cell-gs .biz-cat strong { color: #BA414D; }
+  .biz-cell-gs .biz-trust { background: #F27D7D; color: #2D1115; }
+  .biz-cell-gs .biz-trust b { color: #1F2B7B; }
 
   /* Dr. Pop editorial split */
   .doc-split {
@@ -1604,7 +1627,7 @@ html.xmas-season header{top:36px}
 /* ② BUSINESS CORE SERVICES 5장 — 상단 옐로우 바 4px → 2px (투톤 리듬 유지) */
 #business .core-grid > div { border-top-width: 2px !important; }
 /* ①-a 고은이네 메인 CTA — #FFFFFF on #E11D74(4.54:1) → 19px Bold(700): WCAG 대형 텍스트 3:1 통과. 배경·글자색·패딩 유지 */
-#goeunshop-platform .ig-cta.gs-cta { font-size: 19px; font-weight: 700; }
+/* unified with #iamregent-platform .ig-cta (52px / min-width 248px / 16px Bold / hover lift) */
 /* ①-b 고은이네 소형 핑크 텍스트(#E11D74 on rgba(225,29,116,0.035)≈#FEF7FA, 4.30:1) — eyebrow·번호 16px Bold(700), 배지 16px 800 */
 #goeunshop-platform .gs-kicker { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; }
 #goeunshop-platform .ig-num { font-size: 16px; font-weight: 700; padding-top: 1px; }
@@ -1728,8 +1751,8 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
   #goeunshop-platform .gs-chip:hover,
   #goeunshop-platform .ig-mock-link:hover {
     transform: translateY(-4px);
-    box-shadow: 0 14px 28px -12px rgba(225, 29, 116, 0.3);
-    border-color: #E11D74 !important;
+    box-shadow: 0 14px 28px -12px rgba(242, 125, 125, 0.42);
+    border-color: #F27D7D !important;
   }
 }
 </style>
@@ -2515,21 +2538,21 @@ section[id] { scroll-margin-top: 90px; }
 
         <div style="margin-top:20px;">
           <div class="ig-feature">
-            <div class="ig-num" style="color:#E11D74;">01</div>
+            <div class="ig-num" style="color:#BA414D;">01</div>
             <div>
               <div class="ig-title"><span data-lang="ko">한국식 창고형 아웃렛 · 온 가족 콘셉트</span><span data-lang="en">Korean-Style Warehouse Outlet for the Whole Family</span><span data-lang="th">เอาท์เล็ตสไตล์โกดังสินค้าเกาหลีสำหรับทั้งครอบครัว</span></div>
               <div class="ig-desc"><span data-lang="ko">싸고 많이 파는 창고형 전략으로 방콕 근교 330~400㎡ 규모로 시작하고, 수입량과 재고 회전율에 따라 단계적으로 확장합니다.</span><span data-lang="en">Starting at 330–400㎡ in greater Bangkok, expanding step by step in line with import volume and stock turnover.</span><span data-lang="th">เริ่มต้นที่ 330–400 ตร.ม. ในเขตปริมณฑลกรุงเทพฯ และขยายแบบเป็นขั้นตอนตามปริมาณการนำเข้าและการหมุนเวียนสต๊อก</span></div>
             </div>
           </div>
           <div class="ig-feature">
-            <div class="ig-num" style="color:#E11D74;">02</div>
+            <div class="ig-num" style="color:#BA414D;">02</div>
             <div>
               <div class="ig-title"><span data-lang="ko">전 품목 라인업 · 한국 길거리 음식</span><span data-lang="en">Full Line-up &amp; <span class="ksf-nowrap">K-Street Food</span></span><span data-lang="th">สินค้าครบทุกหมวด · <span class="ksf-nowrap">K-Street Food</span></span></div>
               <div class="ig-desc"><span data-lang="ko">의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 어린이 장난감까지 한자리에서. 매장 앞에서는 한국 길거리 음식을 팝니다.</span><span data-lang="en">Apparel (men, women, kids), general goods (bags, shoes, accessories), cosmetics &amp; supplements, and children's toys all under one roof — plus <span class="ksf-nowrap">K-Street Food</span> at the entrance.</span><span data-lang="th">เสื้อผ้า (ชาย, หญิง, เด็ก) สินค้าทั่วไป (กระเป๋า · รองเท้า · เครื่องประดับ) เครื่องสำอาง · อาหารเสริมเพื่อสุขภาพ และของเล่นเด็ก ครบในที่เดียว พร้อม <span class="ksf-nowrap">K-Street Food</span> หน้าร้าน</span></div>
             </div>
           </div>
           <div class="ig-feature">
-            <div class="ig-num" style="color:#E11D74;">03</div>
+            <div class="ig-num" style="color:#BA414D;">03</div>
             <div>
               <div class="ig-title"><span data-lang="ko">온라인 쿠폰 · 오프라인 매장 연계</span><span data-lang="en">Online Coupons &amp; Joint Promotions</span><span data-lang="th">คูปองออนไลน์ · การส่งเสริมการขายร่วมกัน</span></div>
               <div class="ig-desc"><span data-lang="ko">goeunshop.com 쿠폰으로 매장에서 바로 쓰는 혜택을 드리고, 리젠트·iamregent와 공동 프로모션 및 쿠폰을 연계해 온·오프라인을 아우르는 더 큰 쇼핑 혜택을 제공합니다.</span><span data-lang="en">Enjoy instant in-store benefits with goeunshop.com coupons, plus joint promotions across Regent and iamregent for greater online-and-offline value.</span><span data-lang="th">รับสิทธิพิเศษหน้าร้านผ่านคูปองจาก goeunshop.com พร้อมโปรโมชั่นและคูปองร่วมกับ Regent และ iamregent คุ้มค่าทั้งออนไลน์และออฟไลน์</span></div>
