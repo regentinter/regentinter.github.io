@@ -55,6 +55,7 @@ html,body{max-width:100%}
   --ink:#111827; --char:#374151; --text:#1b2436; --muted:#6b7280; --muted-2:#9aa1ae;
   --bg:#ffffff; --band:#F5F7FB; --surf:#F4F5F7; --line:#E5E7EB; --line-2:#EFF1F5;
   --green:#0e9f6e;
+  --kakao:#FEE500; --kakao-hover:#F5DC00; --kakao-ink:#191919; --kakao-tint:#FFFBE6; --kakao-line:#E3CC00;
   --shadow-s:0 2px 8px -2px rgba(16,24,40,.10);
   --shadow-m:0 10px 30px -18px rgba(16,24,40,.45);
   --shadow-l:0 24px 60px -30px rgba(16,24,40,.55);
@@ -209,7 +210,7 @@ html[lang="ko"] .hsp-area-big{font-weight:600;letter-spacing:-.03em}
 .hsp-cbody{display:flex;flex-direction:column;gap:7px;padding:13px 14px 14px;flex:1 1 auto;min-width:0}
 .hsp-name{margin:0;font-size:16px;font-weight:800;line-height:1.3;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
 html[lang="ko"] .hsp-name{font-weight:600}
-/* editor popularity (인기 · 추천도) — NOT a user review average */
+/* editor popularity (인기·추천도) — NOT a user review average */
 .hsp-pop{display:flex;align-items:center;gap:7px;flex-wrap:wrap;margin:0;line-height:1.2}
 .hsp-pop-lbl{font-size:10.5px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:3px 8px;white-space:nowrap;letter-spacing:.01em}
 .hsp-pop-stars{font-size:14px;letter-spacing:1px;color:#F0B200;line-height:1;white-space:nowrap}
@@ -358,6 +359,11 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
 html[lang="ko"] .tfoot-brand b{font-weight:700}
 .tfoot-brand i{font-style:normal;color:#C59B27;font-weight:800}
 .tfoot-brand span.tf-r{color:#C59B27}
+.tfoot-brand.tf-logo{display:block;line-height:0;font-size:0}
+.tfoot-brand.tf-logo img{height:64px;width:auto;display:block;aspect-ratio:1200/360}
+@media (max-width:1024px){ .tfoot-brand.tf-logo img{height:54px} }
+@media (max-width:768px){ .tfoot-brand.tf-logo img{height:42px} }
+@media (max-width:360px){ .tfoot-brand.tf-logo img{height:34px} }
 .tfoot-tag{margin:0;font-size:12px;color:#C7D2FE;font-weight:600;line-height:1.5}
 .tfoot-links{display:flex;gap:8px;flex-wrap:wrap}
 .tfoot-links a{display:inline-flex;align-items:center;gap:4px;font-size:12px;font-weight:700;color:#fff;text-decoration:none;border:1.5px solid #C59B27;border-radius:999px;padding:7px 13px;line-height:1.3}
@@ -435,6 +441,8 @@ html[lang="ko"] .tfoot-brand b{font-weight:700}
 html[lang="ko"] .mtab{font-weight:700}
 @media (max-width:560px){ .maintabs-in{padding:10px 14px 4px;gap:6px} .mtab{font-size:13.5px;padding:11px 6px;border-radius:12px} }
 @media (max-width:360px){ .mtab{font-size:12.5px;gap:5px} }
+@media (max-width:560px){ html[lang="en"] .mtab{font-size:13px;gap:5px} }
+@media (max-width:360px){ html[lang="en"] .mtab{font-size:12px} }
 
 .mpanel{padding:4px 0 6px}
 .pblock{padding:22px 0 6px}
@@ -457,6 +465,18 @@ html[lang="en"] .exp-card p,html[lang="th"] .exp-card p{word-break:normal;overfl
 .exp-card.exp-live:hover .exp-cta{background:#f0b200}
 
 /* best hotspots more button */
+/* [2026-12-27] 💜 BTS 성지투어 스팟 — 일반 베스트 핫플 아래 전용 칸 */
+.bts-block{margin-top:20px;border:1px solid var(--blue-line);border-radius:18px;padding:14px 14px 16px;background:linear-gradient(180deg,#F7F9FF 0%,#FFFFFF 70%)}
+.bts-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
+.bts-head-t{display:flex;align-items:center;gap:10px;min-width:0}
+.bts-ico{flex:0 0 auto;width:38px;height:38px;border-radius:12px;background:#EEF2FF;border:1px solid var(--blue-line);display:inline-flex;align-items:center;justify-content:center;font-size:18px;line-height:1}
+.bts-head-tx{min-width:0}
+.bts-title{margin:0;font-size:17px;font-weight:800;letter-spacing:-.01em;color:#101828;line-height:1.3}
+html[lang="ko"] .bts-title{font-weight:700}
+.bts-sub{margin:2px 0 0;font-size:12px;line-height:1.5;color:var(--muted)}
+.bts-more{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;border:1.5px solid var(--blue);background:#fff;color:var(--blue-dark);font-size:12.5px;font-weight:800;padding:8px 13px;border-radius:999px;cursor:pointer;line-height:1.25;white-space:nowrap}
+.bts-more:hover{background:var(--blue);color:#fff}
+@media (max-width:560px){ .bts-block{padding:12px 10px 14px} .bts-title{font-size:15.5px} .bts-more{width:100%;white-space:normal;text-align:center} }
 .best-more-row{display:flex;justify-content:center;margin-top:14px}
 .best-more{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;background:#3B6DFC;color:#FFFFFF;font-size:13px;font-weight:800;padding:12px 18px;border-radius:12px;cursor:pointer;line-height:1.25;font-family:inherit}
 .best-more:hover{background:#2552D9}
@@ -493,6 +513,39 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
 .tlegal-line{margin-top:8px !important}
 .tlegal-sub{display:inline-block;margin-top:2px;color:var(--muted-2)}
 
+/* ============================================================
+   [2026-12-27 대표님 지시] 카카오 관련 앱·버튼·가이드 — 카카오 시그니처 팔레트 (#FEE500 / #191919, hover #F5DC00)
+   카카오맵 · 카카오지하철 · k.ride · 카카오 T · 카카오 T 바이크 — 공식 로고 이미지는 쓰지 않고 자체 제작 SVG 배지
+   ============================================================ */
+.hsp-app{background:#FFFBE6;border:1.5px solid #FEE500}
+.hsp-app .hsp-app-ico{width:36px;height:36px;border-radius:11px;background:#FEE500;border:1px solid #E3CC00;color:#191919;font-size:0}
+.hsp-app .hsp-app-ico svg{width:22px;height:22px;display:block}
+.hsp-app .hsp-app-t b{color:#191919}
+.hsp-app .hsp-app-t small{color:#4A4200}
+.hsp-app .hsp-app-l a{background:#FEE500;color:#191919;border-color:#E3CC00}
+.hsp-app .hsp-app-l a:hover{background:#F5DC00;color:#191919;border-color:#191919}
+/* 카카오맵 길찾기 버튼 (핫플 카드) */
+.hsp-map.kk-map{background:#FEE500;color:#191919;font-weight:800}
+.hsp-map.kk-map:hover{background:#F5DC00;color:#191919}
+.kk-mico{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto}
+.kk-mico svg{width:14px;height:14px;display:block}
+/* 이동 가이드 — 카카오 앱 가이드 안내 박스·탭·카드·링크 */
+.hsp-ghero{background:#FFFBE6;border:1.5px solid #FEE500}
+.hsp-ghero-em{background:#FEE500;color:#191919}
+.hsp-ghero-t h3{color:#191919}
+.hsp-ghero-t p{color:#3A3400}
+.hsp-ghero-note{color:#4A4200}
+.hsp-gtab.kk{background:#FFFBE6;border-color:#F0D900;color:#191919}
+.hsp-gtab.kk:hover{background:#F5DC00;border-color:#FEE500;color:#191919}
+.hsp-gtab.kk.on,.hsp-gtab.kk.on:hover{background:#FEE500;border-color:#FEE500;color:#191919}
+.kk-gico{display:inline-flex;align-items:center;justify-content:center;vertical-align:-3px;margin-right:2px}
+.kk-gico svg{width:15px;height:15px;display:block}
+.hsp-gcard-kk .hsp-gcard-ico{background:#FEE500;color:#191919;font-size:0}
+.hsp-gcard-kk .hsp-gcard-ico svg{width:26px;height:26px;display:block}
+.hsp-gcard-kk .hsp-step h4{color:#191919}
+.hsp-gcard-kk .hsp-step li::before{background:#FEE500;box-shadow:0 0 0 2px rgba(254,229,0,.3)}
+.hsp-glinks a.kk-link{background:#FFFBE6;color:#191919;border-color:#FEE500}
+.hsp-glinks a.kk-link:hover{background:#F5DC00;color:#191919;border-color:#191919}
 </style>
 </head>
 <body>
@@ -539,7 +592,7 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
     <ul class="tintro-list">
       <li><span class="ti-ico" aria-hidden="true">🎯</span><p data-i18n="intro.1">목적 · 한국 여행 준비부터 현지 이동·핫플·후기까지, 태국 여행자를 위한 무료 가이드</p></li>
       <li><span class="ti-ico" aria-hidden="true">🤝</span><p data-i18n="intro.2">역할 · 에디터가 확인한 정보와 합법 파트너 체험 연결 (항공·숙박·여행사 업무는 직접 운영하지 않습니다)</p></li>
-      <li><span class="ti-ico" aria-hidden="true">📱</span><p data-i18n="intro.3">이용 방법 · ✈️ 가기 전에서 준비하고, 📍 도착 후에서 핫플·이동·인증샷 — 홈 화면에 추가해 앱처럼 쓰세요</p></li>
+      <li><span class="ti-ico" aria-hidden="true">📱</span><p data-i18n="intro.3">이용 방법 · ✈️ 태국에서 · 출국 전 탭에서 준비하고, 📍 한국에서 · 여행 중 탭에서 핫플·이동·인증샷 — 폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요</p></li>
     </ul>
   </div>
 </section>
@@ -548,8 +601,8 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
   <!-- ===== 상단 탐색 · 큰 탭 2개 : ✈️ 가기 전 / 📍 도착 후 ===== -->
   <div class="maintabs" id="mainTabs">
     <div class="maintabs-in" role="tablist" aria-label="Korea trip steps">
-      <button class="mtab on" type="button" role="tab" id="mtBefore" data-mtab="before" aria-selected="true" aria-controls="panelBefore" onclick="tripMainTab('before')">✈️ <span data-i18n="mt.before">한국 도착 전</span></button>
-      <button class="mtab" type="button" role="tab" id="mtAfter" data-mtab="after" aria-selected="false" aria-controls="panelAfter" onclick="tripMainTab('after')">📍 <span data-i18n="mt.after">한국 도착 후</span></button>
+      <button class="mtab on" type="button" role="tab" id="mtBefore" data-mtab="before" aria-selected="true" aria-controls="panelBefore" onclick="tripMainTab('before')">✈️ <span data-i18n="mt.before">태국에서 · 출국 전</span></button>
+      <button class="mtab" type="button" role="tab" id="mtAfter" data-mtab="after" aria-selected="false" aria-controls="panelAfter" onclick="tripMainTab('after')">📍 <span data-i18n="mt.after">한국에서 · 여행 중</span></button>
     </div>
   </div>
 
@@ -582,10 +635,24 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
         <div class="zone-head">
           <span class="znum">BEST ★★★★★</span>
           <h2 class="zhead">⭐ <span data-i18n="best.title">출발 전 미리 보는 베스트 핫플</span></h2>
-          <p class="zsub" data-i18n="best.sub">인기·추천도 5점(에디터·미스우 검증) 핫플 6곳 — 포토 스팟과 포즈 가이드까지. 전체 17곳은 ‘한국 도착 후’ 탭에서.</p>
+          <p class="zsub" data-i18n="best.sub">인기·추천도 5점(에디터·미스우 검증) 대표 핫플 5곳 — 포토 스팟과 포즈 가이드까지. BTS 성지 4곳은 아래 전용 칸에, 전체 17곳은 ‘한국에서 · 여행 중’ 탭에서.</p>
         </div>
         <div class="hsp-body" id="bestHotspots"></div>
-        <div class="best-more-row"><button type="button" class="best-more" onclick="tripOpenAfter('spots')">📍 <span data-i18n="best.more">한국 도착 후 — 핫플 17곳 전체 보기 →</span></button></div>
+        <!-- A3-2 · 💜 BTS 성지투어 스팟 — 아미 전용 · 일반 핫플과 분리한 전용 칸 (2026-12-27 대표님 지시) -->
+        <div class="bts-block" id="bestBtsBlock">
+          <div class="bts-head">
+            <div class="bts-head-t">
+              <span class="bts-ico" aria-hidden="true">💜</span>
+              <div class="bts-head-tx">
+                <h3 class="bts-title" data-i18n="bts.title">BTS 성지투어 스팟</h3>
+                <p class="bts-sub" data-i18n="bts.sub">아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 프로그램 사전예약에서 준비 중</p>
+              </div>
+            </div>
+            <button type="button" class="bts-more" onclick="tripOpenAfter('spots','bts')"><span data-i18n="bts.more">💜 BTS 성지 필터로 보기 →</span></button>
+          </div>
+          <div class="hsp-body" id="bestBts"></div>
+        </div>
+        <div class="best-more-row"><button type="button" class="best-more" onclick="tripOpenAfter('spots','all')">📍 <span data-i18n="best.more">한국에서 · 여행 중 — 핫플 17곳 전체 보기 →</span></button></div>
       </div>
     </div>
   </section>
@@ -645,7 +712,8 @@ html[lang="en"] .tintro-list p,html[lang="th"] .tintro-list p{word-break:normal;
 
 <footer class="tfoot">
   <div class="tfoot-in">
-    <div class="tfoot-brand"><b>iamregent</b> <i>×</i> <span class="tf-r">REGENT INTERNATIONAL</span></div>
+    <!-- [2026-12-27 대표님 지시] 푸터 브랜드 줄은 리젠트만 — iamregent × 제거, 푸터 A안 흰색 REGENT INTERNATIONAL 로고 -->
+    <div class="tfoot-brand tf-logo"><img src="../../regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async"></div>
     <p class="tfoot-tag" data-i18n="foot.tag">한국 여행의 모든 것 · iamregent Trip</p>
     <div class="tfoot-links">
       <a class="js-shop-link" href="../?lang=th" data-i18n="foot.shop">← 쇼핑몰로 돌아가기</a>
@@ -706,17 +774,18 @@ var TRIP_STR = {
     'hero.sub': '에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 이동 가이드·출발 전 준비물까지 — 한 화면에.',
     'intro.1': '목적 · 한국 여행 준비부터 현지 이동·핫플·후기까지, 태국 여행자를 위한 무료 가이드',
     'intro.2': '역할 · 에디터가 확인한 정보와 합법 파트너 체험 연결 (항공·숙박·여행사 업무는 직접 운영하지 않습니다)',
-    'intro.3': '이용 방법 · ✈️ 가기 전에서 준비하고, 📍 도착 후에서 핫플·이동·인증샷 — 홈 화면에 추가해 앱처럼 쓰세요',
+    'intro.3': '이용 방법 · ✈️ 태국에서 · 출국 전 탭에서 준비하고, 📍 한국에서 · 여행 중 탭에서 핫플·이동·인증샷 — 폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요',
     'legal.nonaffil': 'iamregent Trip은 여행자 편의를 위한 비공식 정보 가이드이며, 표기된 각 브랜드, 아티스트 및 제작사와 제휴 관계가 없습니다.',
     'legal.ai': 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.',
     'legal.hansamo': '※ 한사모 한국전통춤 배우기 카드 이미지는 AI 연출 이미지가 아닙니다.',
-    'mt.before': '가기 전', 'mt.after': '도착 후',
+    'mt.before': '태국에서 · 출국 전', 'mt.after': '한국에서 · 여행 중',
     'sub.spots': '핫플·포토스팟', 'sub.guides': '이동 5종', 'sub.community': '고객 인증샷',
     'exp.title': '체험 프로그램 사전예약',
     'exp.sub': '한사모 한국전통춤 배우기는 지금 사전예약 접수 중 — K-POP 댄스·BTS 성지·사계절 투어는 오픈 준비 중입니다.',
     'best.title': '출발 전 미리 보는 베스트 핫플',
-    'best.sub': '인기·추천도 5점(에디터·미스우 검증) 핫플 6곳 — 포토 스팟과 포즈 가이드까지. 전체 17곳은 ‘도착 후’ 탭에서.',
-    'best.more': '도착 후 — 핫플 17곳 전체 보기 →',
+    'best.sub': '인기·추천도 5점(에디터·미스우 검증) 대표 핫플 5곳 — 포토 스팟과 포즈 가이드까지. BTS 성지 4곳은 아래 전용 칸에, 전체 17곳은 ‘한국에서 · 여행 중’ 탭에서.',
+    'best.more': '한국에서 · 여행 중 — 핫플 17곳 전체 보기 →',
+    'bts.title': 'BTS 성지투어 스팟', 'bts.sub': '아미(ARMY) 전용 · BTS 성지 4곳 — 성지투어 상품은 체험 프로그램 사전예약에서 준비 중', 'bts.more': '💜 BTS 성지 필터로 보기 →',
     'z1.title': '에디터 추천 핫플',
     'z1.sub': '에디터가 직접 확인한 서울 핫플 17곳 — 영업시간·포토 팁·카카오맵 길찾기까지.',
     'z2.title': '고객 인증샷 · 리뷰',
@@ -738,17 +807,18 @@ var TRIP_STR = {
     'hero.sub': '17 editor-verified Seoul hotspots, traveler photos, Korea transit guides and pre-trip essentials — all in one app.',
     'intro.1': 'Purpose · A free Korea travel guide for Thai travelers — from pre-trip prep to hotspots, transit and reviews',
     'intro.2': 'Role · Editor-verified info and connections to licensed partner experiences (we do not operate flights, hotels or a travel agency)',
-    'intro.3': 'How to use · Get ready in ✈️ Before You Go, then use hotspots, transit and visitor photos in 📍 After Arrival — add it to your Home Screen to use it like an app',
+    'intro.3': 'How to use · Get ready in the ✈️ In Thailand · Pre-Trip tab, then use hotspots, transit and visitor photos in the 📍 In Korea · Traveling tab — install the app on your phone for quick access throughout Korea',
     'legal.nonaffil': 'iamregent Trip is an unofficial travel guide and is not affiliated with, sponsored by, or endorsed by any of the brands, artists, or production companies mentioned.',
     'legal.ai': 'AI-generated concept image · May differ from the actual location.',
     'legal.hansamo': '※ The Hansamo Korean Traditional Dance card image is not AI-generated.',
-    'mt.before': 'Before You Go', 'mt.after': 'After Arrival',
+    'mt.before': 'In Thailand · Pre-Trip', 'mt.after': 'In Korea · Traveling',
     'sub.spots': 'Hotspots', 'sub.guides': 'Transit 5', 'sub.community': 'Visitor Photos',
     'exp.title': 'Experience Pre-booking',
     'exp.sub': 'Hansamo Korean traditional dance is open for pre-booking — K-POP dance, BTS pilgrimage and seasonal tours are coming soon.',
     'best.title': 'Best Hotspots to Preview Before You Fly',
-    'best.sub': 'Top 6 hotspots with a 5-star popularity score (editor-verified) — photo spots and pose guides included. All 17 live in the “After Arrival” tab.',
-    'best.more': 'After Arrival — view all 17 hotspots →',
+    'best.sub': 'Top 5 general hotspots with a 5-star popularity score (editor-verified) — photo spots and pose guides included. The 4 BTS pilgrimage spots sit in their own block below; all 17 live in the “In Korea · Traveling” tab.',
+    'best.more': 'In Korea · Traveling — view all 17 hotspots →',
+    'bts.title': 'BTS Pilgrimage Tour Spots', 'bts.sub': 'For ARMY · 4 BTS pilgrimage spots — the pilgrimage tour is being prepared in Experience Pre-booking', 'bts.more': '💜 View BTS Spots only →',
     'z1.title': "Editor's Hotspots",
     'z1.sub': '17 Seoul spots checked by our editors — opening hours, photo tips and KakaoMap directions.',
     'z2.title': 'Visitor Photos & Reviews',
@@ -770,17 +840,18 @@ var TRIP_STR = {
     'hero.sub': '17 พิกัดยอดฮิตในโซลที่บรรณาธิการตรวจสอบแล้ว รีวิวจากนักท่องเที่ยว คู่มือเดินทางในเกาหลี และของจำเป็นก่อนบิน — ครบในที่เดียว',
     'intro.1': 'เป้าหมาย · คู่มือเที่ยวเกาหลีฟรีสำหรับนักท่องเที่ยวไทย ตั้งแต่เตรียมตัวก่อนบินจนถึงพิกัด การเดินทาง และรีวิว',
     'intro.2': 'บทบาท · ข้อมูลที่บรรณาธิการตรวจสอบและเชื่อมต่อกิจกรรมจากพาร์ทเนอร์ที่ถูกกฎหมาย (เราไม่ได้ดำเนินการตั๋วเครื่องบิน โรงแรม หรือบริษัทนำเที่ยวโดยตรง)',
-    'intro.3': 'วิธีใช้ · เตรียมตัวในแท็บ ✈️ ก่อนเดินทาง แล้วใช้พิกัด การเดินทาง และรีวิวในแท็บ 📍 ถึงเกาหลีแล้ว — เพิ่มไปที่หน้าจอโฮมเพื่อใช้เหมือนแอป',
+    'intro.3': 'วิธีใช้ · เตรียมตัวในแท็บ ✈️ ที่ไทย · ก่อนเดินทาง แล้วใช้พิกัด การเดินทาง และรีวิวในแท็บ 📍 ที่เกาหลี · ระหว่างเที่ยว — ติดตั้งแอปไว้ในมือถือ ใช้สะดวกตลอดทริปเกาหลี',
     'legal.nonaffil': 'iamregent Trip เป็นคู่มือการท่องเที่ยวอย่างไม่เป็นทางการ และไม่มีความเกี่ยวข้องหรือได้รับการสนับสนุนจากแบรนด์ ศิลปิน หรือบริษัทผู้ผลิตใดๆ ที่ระบุถึง',
     'legal.ai': 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง',
-    'legal.hansamo': '※ รูปการ์ดเรียนระบำเกาหลีดั้งเดิม ฮันซาโม ไม่ใช่ภาพจำลองโดย AI',
-    'mt.before': 'ก่อนเดินทาง', 'mt.after': 'ถึงเกาหลีแล้ว',
+    'legal.hansamo': '※ รูปการ์ดเรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม ไม่ใช่ภาพจำลองโดย AI',
+    'mt.before': 'ที่ไทย · ก่อนเดินทาง', 'mt.after': 'ที่เกาหลี · ระหว่างเที่ยว',
     'sub.spots': 'พิกัด·จุดถ่ายรูป', 'sub.guides': 'เดินทาง 5 แบบ', 'sub.community': 'รีวิว',
     'exp.title': 'จองกิจกรรมล่วงหน้า',
-    'exp.sub': 'ฮันซาโมเรียนระบำเกาหลีเปิดจองล่วงหน้าแล้ว — คลาสเต้น K-POP ทัวร์จุด BTS และทัวร์ตามฤดูกาลกำลังจะมา',
+    'exp.sub': 'ฮันซาโมเรียนเต้นระบำเกาหลีแบบดั้งเดิมเปิดจองล่วงหน้าแล้ว — คลาสเต้น K-POP ทัวร์ตามรอย BTS และทัวร์ตามฤดูกาลกำลังจะมา',
     'best.title': 'พิกัดเด่นพรีวิวก่อนบิน',
-    'best.sub': '6 พิกัดคะแนนความนิยม 5 ดาว (บรรณาธิการตรวจสอบ) — พร้อมจุดถ่ายรูปและไกด์โพสท่า ทั้ง 17 แห่งอยู่ในแท็บ “ถึงเกาหลีแล้ว”',
-    'best.more': 'ถึงเกาหลีแล้ว — ดูพิกัดทั้ง 17 แห่ง →',
+    'best.sub': '5 พิกัดทั่วไปคะแนนความนิยม 5 ดาว (บรรณาธิการตรวจสอบ) — พร้อมจุดถ่ายรูปและไกด์โพสท่า ส่วนพิกัดตามรอย BTS 4 แห่งอยู่ในกล่องด้านล่าง ทั้ง 17 แห่งอยู่ในแท็บ “ที่เกาหลี · ระหว่างเที่ยว”',
+    'best.more': 'ที่เกาหลี · ระหว่างเที่ยว — ดูพิกัดทั้ง 17 แห่ง →',
+    'bts.title': 'พิกัดทัวร์ตามรอย BTS', 'bts.sub': 'สำหรับอาร์มี่ · 4 พิกัดตามรอย BTS — ทัวร์ตามรอย BTS กำลังเตรียมในจองกิจกรรมล่วงหน้า', 'bts.more': '💜 ดูเฉพาะตามรอย BTS →',
     'z1.title': 'พิกัดแนะนำโดยบรรณาธิการ',
     'z1.sub': '17 พิกัดในโซลที่บรรณาธิการตรวจสอบเอง — เวลาเปิด-ปิด เคล็ดลับถ่ายรูป และนำทางด้วย KakaoMap',
     'z2.title': 'รีวิวและรูปจากนักท่องเที่ยว',
@@ -887,9 +958,9 @@ function setLang(l, manual) {
    검증 기준일 2026-12-27 (운영시간·요금은 방문 전 공식 안내 재확인)
    ============================================================ */
 var HSP_CATS = [
-  { k: 'bts', ico: '💜', label: { ko: 'BTS 성지', en: 'BTS Spots', th: 'จุด BTS' } },
+  { k: 'bts', ico: '💜', label: { ko: 'BTS 성지', en: 'BTS Spots', th: 'ตามรอย BTS' } },
   { k: 'cafe', ico: '☕', label: { ko: '럭셔리 카페', en: 'Luxury Café', th: 'คาเฟ่แบรนด์หรู' } },
-  { k: 'beauty', ico: '💄', label: { ko: 'K-뷰티 핫플', en: 'K-Beauty', th: 'บิวตี้ K-Beauty' } },
+  { k: 'beauty', ico: '💄', label: { ko: 'K-뷰티 핫플', en: 'K-Beauty', th: 'K-Beauty' } },
   { k: 'food', ico: '🍽️', label: { ko: '한국 맛집', en: 'Korean Food', th: 'ร้านอร่อยเกาหลี' } },
   { k: 'experience', ico: '🎭', label: { ko: '체험', en: 'Experiences', th: 'กิจกรรม' } },
   { k: 'kdrama', ico: '🎬', label: { ko: 'K-촬영지', en: 'K-Film Spots', th: 'จุดถ่ายทำ' } },
@@ -989,7 +1060,7 @@ var HSP_SPOTS = [
   /* ---------------- 🎭 체험 ---------------- */
   { id: 'hansamo', cat: 'experience', art: 'duo', img: '../img/hansamo-card.webp', cta: 'hansamo',
     pop: 4, pose: { ko: "한복 입고 회전할 때 치맛자락이 부채꼴로 펴지는 순간을 정면에서 한 장. 동작은 강사 안내에 맞춰 천천히.", en: "In hanbok, shoot from the front at the moment the skirt flares out in a fan during a spin — follow the instructor’s cues and turn slowly.", th: "ใส่ชุดฮันบก ถ่ายจากด้านหน้าในจังหวะที่กระโปรงบานเป็นวงขณะหมุนตัว — ทำตามที่ครูแนะนำและหมุนช้า ๆ" },
-    name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนระบำเกาหลีดั้งเดิม ฮันซาโม' },
+    name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม' },
     area: { ko: '한사모 댄스컴퍼니', en: 'Hansamo Dance Company', th: 'ฮันซาโม แดนซ์ คัมปานี' },
     addr: '',
     hours: { ko: '사전예약 접수 중 · 희망 일정 접수 후 담당자 안내', en: 'Pre-booking open · we confirm schedule after you apply', th: 'เปิดจองล่วงหน้า · เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันวัน' },
@@ -1005,7 +1076,7 @@ var HSP_SPOTS = [
     en_addr: '161 Sajik-ro, Jongno-gu' },
   { id: 'strawberry', cat: 'experience', art: 'duo',
     pop: 4, img: 'img/strawberry.webp', ai: true, pose: { ko: "하우스 통로 원근 구도로 바구니 들고 자연스러운 미소, 딸기 클로즈업은 손에 든 채 눈높이로.", en: "In the greenhouse aisle, use the rows for depth, hold the basket and smile naturally; for a close-up, hold a strawberry at eye level.", th: "ยืนในทางเดินโรงเรือนให้แถวสตรอว์เบอร์รีเป็นแนวตื้นลึก ถือตะกร้าแล้วยิ้มเป็นธรรมชาติ ถ่ายโคลสอัพให้ยกสตรอว์เบอร์รีขึ้นระดับสายตา" },
-    name: { ko: '양평 두물머리 딸기 체험', en: 'Yangpyeong Dumulmeori Strawberry Picking', th: 'เก็บสตรอว์เบอร์รีที่ยังพยอง Dumulmeori' },
+    name: { ko: '양평 두물머리 딸기 체험', en: 'Yangpyeong Dumulmeori Strawberry Picking', th: 'เก็บสตรอว์เบอร์รีที่ยางพยอง Dumulmeori' },
     area: { ko: '양평 (서울 근교)', en: 'Yangpyeong (near Seoul)', th: 'ยางพยอง (ชานโซล)' },
     addr: '경기 양평군 양서면 두물머리길 108-22',
     hours: { ko: '12월~5월 말 · 12~2월 400g 16,000원 / 800g 21,000원 · 평일 14:00, 주말 11·13·14·15시 · 수요일 휴무 · 사전예약 필수', en: 'Dec–late May · Dec–Feb 400g ₩16,000 / 800g ₩21,000 · weekdays 14:00, weekends 11/13/14/15h · closed Wed · booking required', th: 'ธ.ค.–ปลาย พ.ค. · ธ.ค.–ก.พ. 400 กรัม 16,000 วอน / 800 กรัม 21,000 วอน · วันธรรมดา 14:00 เสาร์–อาทิตย์ 11/13/14/15 น. · ปิดพุธ · ต้องจองล่วงหน้า' },
@@ -1019,11 +1090,11 @@ var HSP_SPOTS = [
     area: { ko: '종각·청계천', en: 'Jonggak·Cheonggyecheon', th: 'จงกัก·ชองกเยชอน' },
     addr: '서울 중구 청계천로 40 한국관광공사 1~5층',
     hours: { ko: '1~4층 화~일 10:00–20:00 (입장 마감 19:40) · 5층 매일 · 월요일 1~4층 휴무 · 입장 무료', en: 'Floors 1–4 Tue–Sun 10:00–20:00 (last entry 19:40) · 5F daily · floors 1–4 closed Mon · free entry', th: 'ชั้น 1–4 อังคาร–อาทิตย์ 10:00–20:00 (เข้าสุดท้าย 19:40) · ชั้น 5 ทุกวัน · ชั้น 1–4 ปิดวันจันทร์ · เข้าฟรี' },
-    tip: { ko: '한국관광공사 K-콘텐츠 체험관! K-팝 무대·미디어월 포토존 무료 — 종각역 5번 출구 220m. K-드라마 전시는 시즌 한정(2026-11 종료)이라 방문 전 공지 확인.', en: 'Korea Tourism Org’s K-content play space — free K-pop stage & media-wall photo zones, 220m from Jonggak Stn Exit 5. K-drama exhibitions are seasonal (Nov 2026 one ended) — check notices.', th: 'พื้นที่體驗 K-content ของ ททท.เกาหลี — โซนถ่ายรูปเวที K-pop และผนังสื่อฟรี ห่างจากทางออก 5 สถานีจงกัก 220 ม. นิทรรศการซีรีส์จัดเป็นฤดูกาล (รอบ พ.ย. 2026 จบแล้ว) — เช็กประกาศก่อนไป' },
+    tip: { ko: '한국관광공사 K-콘텐츠 체험관! K-팝 무대·미디어월 포토존 무료 — 종각역 5번 출구 220m. K-드라마 전시는 시즌 한정(2026-11 종료)이라 방문 전 공지 확인.', en: 'Korea Tourism Org’s K-content play space — free K-pop stage & media-wall photo zones, 220m from Jonggak Stn Exit 5. K-drama exhibitions are seasonal (Nov 2026 one ended) — check notices.', th: 'พื้นที่สัมผัสประสบการณ์ K-content ของ KTO (องค์การส่งเสริมการท่องเที่ยวเกาหลี) — โซนถ่ายรูปเวที K-pop และผนังสื่อฟรี ห่างจากทางออก 5 สถานีจงกัก 220 ม. นิทรรศการซีรีส์จัดเป็นฤดูกาล (รอบ พ.ย. 2026 จบแล้ว) — เช็กประกาศก่อนไป' },
     en_addr: '40 Cheonggyecheon-ro, Jung-gu (KTO 1–5F)' },
   { id: 'baegun', cat: 'kdrama', art: 'purple',
     pop: 4, img: 'img/baegun.webp', ai: true, pose: { ko: "간판이 보이게 골목 입구에서 정면 미디엄샷, 가게 앞 진열대는 주인 양해 후 옆에서 살짝.", en: "From the alley entrance, take a front medium shot that includes the sign; ask the shopkeeper before shooting the display from the side.", th: "ยืนปากซอยให้เห็นป้ายร้าน ถ่ายระยะกลางจากด้านหน้า ส่วนชั้นวางหน้าร้านขออนุญาตเจ้าของก่อนแล้วถ่ายเฉียงจากด้านข้าง" },
-    name: { ko: '백운시장 · 팔도건어물 (오징어게임)', en: 'Baegun Market · Paldo Dried Seafood (Squid Game)', th: 'ตลาดแพกウン · ร้านปลาแห้งพัลโด (Squid Game)' },
+    name: { ko: '백운시장 · 팔도건어물 (오징어게임)', en: 'Baegun Market · Paldo Dried Seafood (Squid Game)', th: 'ตลาดแพกอุน · ร้านปลาแห้งพัลโด (Squid Game)' },
     area: { ko: '도봉·쌍문동', en: 'Dobong·Ssangmun', th: 'โดบง·ซังมุนดง' },
     addr: '서울 도봉구 삼양로154길 36',
     hours: { ko: '시장 점포마다 다름 (시장 거리 12:00–24:00 지도 표시)', en: 'Varies by stall (market street listed 12:00–24:00 on maps)', th: 'แต่ละร้านไม่เหมือนกัน (แผนที่แสดงถนนตลาด 12:00–24:00)' },
@@ -1096,7 +1167,7 @@ var HSP_GUIDES = {
       { t: { ko: '환불 · 길찾기 · 매너', en: 'Refunds · directions · etiquette', th: 'คืนเงิน · นำทาง · มารยาท' }, li: [
         { b: { ko: '잔액 환불', en: 'Refunds', th: 'คืนยอดคงเหลือ' }, s: { ko: 'T-money 잔액은 편의점·역에서 환불. 기후동행카드 단기권은 사용기간 안에 티머니 카드&페이에 등록 후 환불 신청(수수료 500원) — 국내 계좌가 없는 외국인은 티머니 본사 방문.', en: 'T-money balance: refund at convenience stores/stations. Climate Card: register, then request a refund within the valid period (₩500 fee); without a Korean bank account, visit T-money HQ.', th: 'ยอด T-money: คืนได้ที่ร้านสะดวกซื้อ/สถานี Climate Card: ลงทะเบียนแล้วขอคืนภายในระยะเวลาที่ใช้ได้ (ค่าธรรมเนียม 500 วอน) ถ้าไม่มีบัญชีเกาหลีให้ไปที่สำนักงาน T-money' } },
         { b: { ko: '길찾기 필수 팁', en: 'Navigation must-know', th: 'เคล็ดลับนำทาง' }, s: { ko: 'Google Maps는 한국 도보 길찾기가 제한돼요 → 카카오맵 / 카카오지하철을 쓰고, 출구 번호(Exit #)가 제일 중요!', en: 'Google Maps walking directions are limited in Korea → use KakaoMap / KakaoMetro, and always note the Exit number.', th: 'Google Maps นำทางเดินในเกาหลีได้จำกัด → ใช้ KakaoMap / KakaoMetro และจำเลขทางออกให้แม่น!' } },
-        { b: { ko: '매너 · 주의', en: 'Etiquette & cautions', th: 'มารยาท · ข้อควรระวัง' }, s: { ko: '교통약자석 비워두기 · 조용히 탑승 · 급행열차(Express)와 일반열차 확인 · 막차 시간 체크(역마다 달라요 → 카카오지하철/카카오맵 확인).', en: 'Leave priority seats free · keep it quiet · check Express vs local · confirm the last train (varies by station → KakaoMetro/KakaoMap).', th: 'เว้นที่นั่ง優先สำหรับผู้ต้องการใช้ · ขึ้นอย่างเงียบ ๆ · เช็กว่าเป็นขบวนด่วน (Express) หรือธรรมดา · ดูเวลารถเที่ยวสุดท้าย (แต่ละสถานีไม่เหมือนกัน → KakaoMetro/KakaoMap)' } }
+        { b: { ko: '매너 · 주의', en: 'Etiquette & cautions', th: 'มารยาท · ข้อควรระวัง' }, s: { ko: '교통약자석 비워두기 · 조용히 탑승 · 급행열차(Express)와 일반열차 확인 · 막차 시간 체크(역마다 달라요 → 카카오지하철/카카오맵 확인).', en: 'Leave priority seats free · keep it quiet · check Express vs local · confirm the last train (varies by station → KakaoMetro/KakaoMap).', th: 'เว้นที่นั่งสำหรับผู้ที่ต้องการความช่วยเหลือพิเศษ · ขึ้นอย่างเงียบ ๆ · เช็กว่าเป็นขบวนด่วน (Express) หรือธรรมดา · ดูเวลารถเที่ยวสุดท้าย (แต่ละสถานีไม่เหมือนกัน → KakaoMetro/KakaoMap)' } }
       ] }
     ],
     links: [
@@ -1122,7 +1193,7 @@ var HSP_GUIDES = {
         { b: { ko: '큰길 · 건물 정문 · 지하철 출구 번호 앞!', en: 'Main road · building entrance · subway exit number!', th: 'ถนนใหญ่ · หน้าประตูตึก · หน้าเลขทางออกสถานี!' }, s: { ko: 'GPS 오차로 핀이 골목 안에 잡히면 기사님이 못 찾아요. 핀을 큰길 쪽으로 옮기고, 핫플 카드의 [주소 복사]나 [카카오맵 길찾기]를 활용하세요.', en: 'GPS drift can drop the pin inside an alley and the driver won’t find you. Move it to the main road, and use the hotspot card’s Copy address / KakaoMap link.', th: 'GPS คลาดเคลื่อนทำให้หมุดไปอยู่ในซอย คนขับจึงหาไม่เจอ เลื่อนหมุดมาที่ถนนใหญ่ และใช้ปุ่มคัดลอกที่อยู่ / ลิงก์ KakaoMap จากการ์ดสถานที่' } }
       ] },
       { t: { ko: '④ 차종·예상 요금 확인 → 호출', en: '④ Choose car type & fare → call', th: '④ เลือกรถและดูราคาประมาณ → เรียกรถ' }, li: [
-        { b: { ko: '일반(주황·은색·흰색) / 대형(밴) / 모범(검정, 비쌈)', en: 'Standard (orange/silver/white) / Large van / Deluxe “Model” (black, pricier)', th: 'รถทั่วไป (ส้ม/เงิน/ขาว) / รถใหญ่ (แวน) / รถโมบอม (ดำ ราคาแพงกว่า)' }, s: { ko: '호출 전에 예상 요금·도착 시간을 확인하세요. k.ride는 카카오 T 블루·벤티·블랙(모범) 등을 부를 수 있어요.', en: 'Check the estimated fare and arrival time before calling. k.ride can summon Kakao T Blue, Venti and Black (deluxe) taxis.', th: 'ดูก่อนเรียกว่าเท่าไรและมาถึงเมื่อไร k.ride เรียกรถ Kakao T Blue, Venti และ Black (โมบอม) ได้' } },
+        { b: { ko: '일반(주황·은색·흰색) / 대형(밴) / 모범(검정, 비쌈)', en: 'Standard (orange/silver/white) / Large van / Deluxe (Mobeom) Taxi (black, pricier)', th: 'รถทั่วไป (ส้ม/เงิน/ขาว) / รถใหญ่ (แวน) / รถโมบอม (ดำ ราคาแพงกว่า)' }, s: { ko: '호출 전에 예상 요금·도착 시간을 확인하세요. k.ride는 카카오 T 블루·벤티·블랙(모범) 등을 부를 수 있어요.', en: 'Check the estimated fare and arrival time before calling. k.ride can summon Kakao T Blue, Venti and Black (deluxe) taxis.', th: 'ดูก่อนเรียกว่าเท่าไรและมาถึงเมื่อไร k.ride เรียกรถ Kakao T Blue, Venti และ Black (โมบอม) ได้' } },
         { b: { ko: '🛬 인천공항 도착 즉시 호출 · 단체는 대형 밴(벤티)', en: '🛬 Call right after landing at Incheon Airport · groups: large van (Venti)', th: '🛬 เรียกรถได้ทันทีที่ลงสนามบินอินชอน · มากันหลายคนเลือกแวนใหญ่ (Venti)' }, s: { ko: 'k.ride는 원하는 시간·장소 예약 호출을 지원해 공항 픽업도 가능! 짐이 많은 단체는 차종에서 대형 밴(벤티)을 고르세요(요금·배차는 앱에서 확인).', en: 'k.ride supports scheduled pickups at a chosen time and place, including airport pickups. For groups with lots of luggage choose the large van (Venti); fare and availability show in the app.', th: 'k.ride จองเรียกรถตามเวลาและสถานที่ที่ต้องการได้ รวมถึงรับที่สนามบิน กลุ่มที่มีกระเป๋าเยอะให้เลือกรถแวนใหญ่ (Venti) ดูราคาและรถว่างได้ในแอป' } }
       ] },
       { t: { ko: '⑤ 탑승 & 소통', en: '⑤ Board & chat', th: '⑤ ขึ้นรถและสื่อสาร' }, li: [
@@ -1209,7 +1280,7 @@ var HSP_GUIDES = {
         { b: { ko: '외국인 이용 — 어디까지 되나?', en: 'For foreign visitors — what works?', th: 'ชาวต่างชาติใช้ได้แค่ไหน?' }, s: { ko: '해외 발급 Visa·Mastercard·JCB·Amex 등록은 공식 지원(자전거·킥보드). 단 카카오 계정·문자 인증이 필요해, 한국 번호가 없으면 가입이 막힐 수 있어요 → 그럴 땐 카카오맵 길찾기 + 지하철·버스 + k.ride 택시!', en: 'Overseas Visa/Mastercard/JCB/Amex cards are officially supported for bike & kickboard. But you need a Kakao account + SMS: without a Korean number sign-up can fail → fall back to KakaoMap directions + subway/bus + k.ride taxi.', th: 'บัตรต่างประเทศ Visa/Mastercard/JCB/Amex ใช้ได้ตามทางการ (จักรยาน/สกู๊ตเตอร์) แต่ต้องมีบัญชี Kakao + SMS ถ้าไม่มีเบอร์เกาหลีอาจสมัครไม่ได้ → ใช้ KakaoMap นำทาง + รถไฟ/รถเมล์ + แท็กซี่ k.ride แทน' } }
       ] },
       { t: { ko: '② 카드 등록 (자동결제)', en: '② Register your card (auto-pay)', th: '② ลงทะเบียนบัตร (จ่ายอัตโนมัติ)' }, li: [
-        { b: { ko: '내 정보 → 결제수단 관리 → 신용/체크카드 추가', en: 'My info → Payment methods → Add credit/debit card', th: 'ข้อมูลฉัน → วิธีชำระเงิน → เพิ่มบัตรเครดิต/เดบิต' }, s: { ko: '해외발급카드 4개사(Visa·Master·JCB·Amex)는 택시·바이크·펫에만 사용 가능. 계정 이름과 카드 명의가 같아야 해요.', en: 'The 4 overseas brands (Visa·Master·JCB·Amex) work only for taxi, bike and pet. The card name must match your account name.', th: 'บัตรต่างประเทศ 4 แบรนด์ (Visa·Master·JCB·Amex) ใช้ได้เฉพาะแท็กซี่ จักรยาน และ pet ชื่อบนบัตรต้องตรงกับชื่อบัญชี' } },
+        { b: { ko: '내 정보 → 결제수단 관리 → 신용/체크카드 추가', en: 'My info → Payment methods → Add credit/debit card', th: 'ข้อมูลฉัน → วิธีชำระเงิน → เพิ่มบัตรเครดิต/เดบิต' }, s: { ko: '해외발급카드 4개사(Visa·Master·JCB·Amex)는 택시·바이크·펫에만 사용 가능. 계정 이름과 카드 명의가 같아야 해요.', en: 'The 4 overseas brands (Visa·Master·JCB·Amex) work only for taxi, bike and pet. The card name must match your account name.', th: 'บัตรต่างประเทศ 4 แบรนด์ (Visa·Master·JCB·Amex) ใช้ได้เฉพาะแท็กซี่ จักรยาน และ Kakao T Pet ชื่อบนบัตรต้องตรงกับชื่อบัญชี' } },
         { b: { ko: '카카오맵은 길찾기 전용!', en: 'KakaoMap is for directions only!', th: 'KakaoMap ใช้แค่นำทาง!' }, s: { ko: '카카오맵에는 카드 등록·결제 기능이 없어요. 카드 등록과 자동결제는 k.ride / 카카오 T 앱에서 하세요. 지하철·버스는 T-money·기후동행카드 태그!', en: 'KakaoMap has no card registration or payment. Register and auto-pay in k.ride / Kakao T. Subway & bus still need a T-money / Climate Card tap.', th: 'KakaoMap ไม่มีระบบลงบัตรหรือจ่ายเงิน ลงบัตร/จ่ายอัตโนมัติทำใน k.ride / Kakao T ส่วนรถไฟและรถเมล์ใช้การแตะ T-money / Climate Card' } }
       ] },
       { t: { ko: '③ 빌리기', en: '③ Unlock a bike', th: '③ ปลดล็อกจักรยาน' }, li: [
@@ -1315,7 +1386,7 @@ var HSP_UI = {
 var HSP_NOTE_KD = {
   ko: 'ℹ️ 오징어게임 게임장 세트(대전)는 촬영 후 철거됐어요. 영희 굿즈 같은 공식 굿즈는 시즌 한정 팝업·온라인 스토어에서 판매되고, 서울 상설 매장 여부는 방문 전 공식 공지로 확인하세요. iamregent는 공식 판매처·제휴사가 아닙니다.',
   en: 'ℹ️ The Squid Game sets (Daejeon) were removed after filming. Official merch like Young-hee items sells via seasonal pop-ups / online stores — check official notices for any Seoul store. iamregent is not an official seller or partner.',
-  th: 'ℹ️ ฉากเกม Squid Game (แทจอน) ถูกรื้อหลังถ่ายทำ สินค้าทางการ مثلตุ๊กตายองฮี ขายเฉพาะป๊อปอัปตามฤดูกาล/ออนไลน์ — เช็กประกาศทางการว่านมีหน้าร้านถาวรในโซลก่อนไป iamregent ไม่ใช่ตัวแทนหรือผู้ขายทางการ'
+  th: 'ℹ️ ฉากเกม Squid Game (แทจอน) ถูกรื้อหลังถ่ายทำ สินค้าทางการเช่นตุ๊กตายองฮี ขายเฉพาะป๊อปอัปตามฤดูกาล/ออนไลน์ — เช็กประกาศทางการว่ามีหน้าร้านถาวรในโซลก่อนไป iamregent ไม่ใช่ตัวแทนหรือผู้ขายทางการ'
 };
 
 var HSP_ESSENTIALS = [
@@ -1388,7 +1459,7 @@ function hspCardHTML(s) {
   } else {
     var q = encodeURIComponent(s.name.ko + ' ' + s.addr);
     acts = '<div class="hsp-acts">' +
-      '<a class="hsp-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener">🗺️ ' + esc(hl(HSP_UI.kakaoRoute)) + '</a>' +
+      '<a class="hsp-map kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener"><span class="kk-mico" aria-hidden="true">' + KK_SVG.map + '</span>' + esc(hl(HSP_UI.kakaoRoute)) + '</a>' +
       '<button type="button" class="hsp-copy" onclick="hspCopyAddr(' + i + ')" title="' + esc(hl(HSP_UI.copy)) + '">📋 ' + esc(hl(HSP_UI.copy)) + '</button>' +
       '<a class="hsp-gmap" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Google Maps</a>' +
       '</div>';
@@ -1409,9 +1480,19 @@ function hspCuratedHTML(filter) {
 }
 
 /* ---------------- guide views ---------------- */
+/* [2026-12-27] 카카오 앱 자체 SVG 배지 (공식 트레이드마크 로고 아님 · #FEE500 바탕 + #191919 미니멀 심볼) */
+var KK_SVG = {
+  map: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4c-3.9 0-7 3-7 6.8 0 4.9 6.3 11.4 6.6 11.7.2.2.6.2.8 0 .3-.3 6.6-6.8 6.6-11.7 0-3.8-3.1-6.8-7-6.8z" fill="currentColor"/><circle cx="12" cy="9.2" r="2.5" fill="#FEE500"/></svg>',
+  metro: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="5.2" y="3.2" width="13.6" height="13.4" rx="3.6"/><path d="M5.2 10h13.6"/><circle cx="9" cy="13.3" r="1.05" fill="currentColor" stroke="none"/><circle cx="15" cy="13.3" r="1.05" fill="currentColor" stroke="none"/><path d="M8.6 20.8l2-3.9M15.4 20.8l-2-3.9"/></svg>',
+  t: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.4 4.8h15.2v4.2h-5.4V19.4h-4.4V9H4.4z" fill="currentColor"/></svg>',
+  bike: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><circle cx="6" cy="16.6" r="3.5"/><circle cx="18" cy="16.6" r="3.5"/><path d="M6 16.6l4.1-7.8h4.6l3.3 7.8"/><path d="M10.1 8.8l3.4 7.8M8.3 6.3h3.3M15.3 8.8h3.1"/></svg>'
+};
+var KK_APP_SVG = { kakaomap: KK_SVG.map, kakaometro: KK_SVG.metro, kride: KK_SVG.t };
+var KK_GUIDE_SVG = { taxi: KK_SVG.t, bus: KK_SVG.map, bike: KK_SVG.bike };
+
 function hspGuideHeaderHTML() {
   var apps = HSP_APPS.map(function (a) {
-    return '<div class="hsp-app hsp-app-' + a.art + '"><span class="hsp-app-ico" aria-hidden="true">' + a.ico + '</span>' +
+    return '<div class="hsp-app hsp-app-' + a.art + '"><span class="hsp-app-ico" aria-hidden="true">' + (KK_APP_SVG[a.id] || a.ico) + '</span>' +
       '<div class="hsp-app-t"><b>' + esc(hl(a.name)) + '</b><small>' + esc(hl(a.sub)) + '</small></div>' +
       '<div class="hsp-app-l"><a href="' + a.android + '" target="_blank" rel="noopener">Android ↗</a><a href="' + a.ios + '" target="_blank" rel="noopener">iOS ↗</a></div></div>';
   }).join('');
@@ -1420,19 +1501,20 @@ function hspGuideHeaderHTML() {
 }
 function hspGuideCardHTML(key) {
   var g = HSP_GUIDES[key];
+  var kkG = KK_GUIDE_SVG[key];
   var steps = g.steps.map(function (st) {
     return '<section class="hsp-step"><h4>' + esc(hl(st.t)) + '</h4><ul>' + st.li.map(function (it) {
       return '<li>' + (it.b ? '<strong>' + esc(hl(it.b)) + '</strong> ' : '') + esc(hl(it.s)) + '</li>';
     }).join('') + '</ul></section>';
   }).join('');
-  var links = g.links ? '<div class="hsp-glinks">' + g.links.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener">' + esc(hl(l.label)) + ' ↗</a>'; }).join('') + '</div>' : '';
-  return '<article class="hsp-gcard hsp-gcard-' + g.art + '"><div class="hsp-gcard-h"><span class="hsp-gcard-ico" aria-hidden="true">' + g.ico + '</span><div><h3>' + esc(hl(g.title)) + '</h3><p>' + esc(hl(g.lead)) + '</p></div></div>' +
+  var links = g.links ? '<div class="hsp-glinks">' + g.links.map(function (l) { var kkL = (l.url || '').indexOf('kakao') >= 0; return '<a' + (kkL ? ' class="kk-link"' : '') + ' href="' + l.url + '" target="_blank" rel="noopener">' + esc(hl(l.label)) + ' ↗</a>'; }).join('') + '</div>' : '';
+  return '<article class="hsp-gcard hsp-gcard-' + g.art + (kkG ? ' hsp-gcard-kk' : '') + '"><div class="hsp-gcard-h"><span class="hsp-gcard-ico" aria-hidden="true">' + (kkG || g.ico) + '</span><div><h3>' + esc(hl(g.title)) + '</h3><p>' + esc(hl(g.lead)) + '</p></div></div>' +
     '<div class="hsp-steps">' + steps + '</div>' + links + '</article>';
 }
 function hspGuideViewHTML(key) {
   var tabs = '<div class="hsp-gtabs">' + HSP_GUIDE_ORDER.map(function (k) {
-    var x = HSP_GUIDES[k];
-    return '<button type="button" class="hsp-gtab' + (k === key ? ' on' : '') + '" onclick="tripGuideSet(\'' + k + '\')">' + x.ico + ' ' + esc(hl(x.chip)) + '</button>';
+    var x = HSP_GUIDES[k]; var kkG = KK_GUIDE_SVG[k];
+    return '<button type="button" class="hsp-gtab' + (kkG ? ' kk' : '') + (k === key ? ' on' : '') + '" onclick="tripGuideSet(\'' + k + '\')">' + (kkG ? '<span class="kk-gico" aria-hidden="true">' + kkG + '</span>' : x.ico) + ' ' + esc(hl(x.chip)) + '</button>';
   }).join('') + '</div>';
   return hspGuideHeaderHTML() + tabs + hspGuideCardHTML(key);
 }
@@ -1738,7 +1820,7 @@ Object.assign(HSP_UI, {
   seasonHead: { ko: '사계절 & 예정 체험', en: 'Four Seasons & Upcoming Experiences', th: 'สี่ฤดูกาล & กิจกรรมที่กำลังจะมา' },
   seasonSub: { ko: '오픈 준비 중 · 시즌 1~2개월 전 공지', en: 'Coming soon · announced 1–2 months before each season', th: 'เร็ว ๆ นี้ · จะประกาศล่วงหน้า 1–2 เดือนก่อนแต่ละฤดู' },
   seasonSoon: { ko: '예정', en: 'Planned', th: 'วางแผนไว้' },
-  popLbl: { ko: '인기 · 추천도', en: 'Popularity', th: 'ความนิยม' },
+  popLbl: { ko: '인기·추천도', en: 'Popularity', th: 'ความนิยม' },
   popTip: { ko: '에디터·미스우 검증 기준 인기도 (사용자 리뷰 평균 아님)', en: 'Editor-verified popularity (not a user review average)', th: 'ความนิยมตามการตรวจสอบของบรรณาธิการ (ไม่ใช่ค่าเฉลี่ยรีวิวผู้ใช้)' },
   poseLbl: { ko: '추천 촬영 스팟 · 포즈 가이드', en: 'Photo spot · pose guide', th: 'จุดถ่ายรูป · ไกด์โพสท่า' },
   expLive: { ko: '사전예약 접수 중', en: 'Pre-booking open', th: 'เปิดจองล่วงหน้า' },
@@ -1749,9 +1831,9 @@ Object.assign(HSP_UI, {
   /* 업로드 모달 문구 — 얼굴 없이 풍경/음식 사진 1장 + 한 줄 메모 10초 (2026-12-27) */
   formLead: { ko: '얼굴 안 올려도 OK — 풍경·음식 사진 1장 + 한 줄 메모, 10초면 끝! 관리자 확인 후 곧 공개됩니다.', en: 'No need for your face — one scenery or food photo plus a one-line note takes about 10 seconds. It goes live after an admin check.', th: 'ไม่ต้องมีรูปหน้าก็ได้ — รูปวิวหรือรูปอาหาร 1 รูป + โน้ตสั้น ๆ 10 วินาทีก็เสร็จ จะแสดงหลังผู้ดูแลตรวจสอบ' },
   fComment: { ko: '한 줄 메모 *', en: 'One-line note *', th: 'โน้ตสั้น ๆ *' },
-  pwaText: { ko: '홈 화면에 추가하고 여행 앱처럼 쓰세요', en: 'Add to Home Screen and use it like a travel app', th: 'เพิ่มไปที่หน้าจอโฮมแล้วใช้เหมือนแอปท่องเที่ยว' },
-  pwaBtn: { ko: '홈 화면에 추가', en: 'Add to Home Screen', th: 'เพิ่มไปที่หน้าจอโฮม' },
-  pwaIos: { ko: '공유 → 홈 화면에 추가', en: 'Share → Add to Home Screen', th: 'แชร์ → เพิ่มไปที่หน้าจอโฮม' },
+  pwaText: { ko: '폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요', en: 'Install the app on your phone for quick access throughout Korea', th: 'ติดตั้งแอปไว้ในมือถือ ใช้สะดวกตลอดทริปเกาหลี' },
+  pwaBtn: { ko: '📲 여행 앱 설치', en: '📲 Install App', th: '📲 ติดตั้งแอป' },
+  pwaIos: { ko: '공유 버튼 → 홈 화면에 추가', en: 'Share button → Add to Home Screen', th: 'ปุ่มแชร์ → เพิ่มไปที่หน้าจอโฮม' },
   guideNote: {
     ko: '한 줄 구분 — 카카오맵·카카오지하철은 길찾기 전용(결제 등록 없음) · 지하철·버스는 T-money/기후동행카드 태그 · 택시는 k.ride·카카오 T 해외카드 자동결제 · 자전거는 카카오 T 바이크(해외카드 등록, 카카오 계정·번호 인증 필요) · 한강버스는 교통카드 태그.',
     en: 'At a glance — KakaoMap & KakaoMetro are directions only (no payment setup) · subway/bus need a T-money / Climate Card tap · taxi auto-pays via k.ride or Kakao T with an overseas card · bike via Kakao T Bike (overseas card OK, Kakao account + phone verification needed) · Hangang Bus needs a transit card tap.',
@@ -1764,7 +1846,7 @@ Object.assign(TRIP_STR.ko, {
   'pop.note': '★ 인기·추천도는 에디터·미스우 검증 기준이며, 사용자 리뷰 평균이 아닙니다.'
 });
 Object.assign(TRIP_STR.en, {
-  'sort.lbl': 'Sort', 'sort.pop': '★ Highest popularity', 'sort.default': 'Default order',
+  'sort.lbl': 'Sort', 'sort.pop': '★ Highest rated', 'sort.default': 'Default order',
   'pop.note': '★ Popularity is an editor-verified score — not a user review average.'
 });
 Object.assign(TRIP_STR.th, {
@@ -1782,7 +1864,7 @@ var HSP_SEASONAL = [
     when: { ko: '10~11월 · 남이섬·화담숲 등', en: 'Oct–Nov · Nami Island etc.', th: 'ต.ค.–พ.ย. · นามิเกาะ ฯลฯ' } },
   { ico: '❄️', season: { ko: '겨울', en: 'Winter', th: 'ฤดูหนาว' },
     title: { ko: '눈 + 딸기농장', en: 'Snow + Strawberry Farm', th: 'หิมะ + ฟาร์มสตรอว์เบอร์รี' },
-    when: { ko: '12~2월 · 스키·눈썰매 + 양평 딸기', en: 'Dec–Feb · ski & sled + Yangpyeong strawberries', th: 'ธ.ค.–ก.พ. · สกี·เลื่อนหิมะ + สตรอว์เบอร์รียังพยอง' } },
+    when: { ko: '12~2월 · 스키·눈썰매 + 양평 딸기', en: 'Dec–Feb · ski & sled + Yangpyeong strawberries', th: 'ธ.ค.–ก.พ. · สกี·เลื่อนหิมะ + สตรอว์เบอร์รียางพยอง' } },
   { ico: '💃', season: { ko: '상시', en: 'All year', th: 'ทุกฤดู' },
     title: { ko: 'K-POP 댄스', en: 'K-POP Dance Class', th: 'คลาสเต้น K-POP' },
     when: { ko: '원데이 클래스 · 홍대·강남 (준비 중)', en: 'One-day class · Hongdae·Gangnam (planned)', th: 'คลาสวันเดียว · ฮงแด·คังนัม (เตรียมการ)' } }
@@ -1791,14 +1873,14 @@ var HSP_SEASONAL = [
 /* 체험 프로그램 사전예약 — 한사모(LIVE) · K-POP 댄스(협력 후보 2곳 보유 · 준비 중) · BTS 성지·사계절 투어(준비 중) */
 var HSP_EXP = [
   { k: 'hansamo', ico: '🎭', live: true, href: '../#hansamo',
-    name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนระบำเกาหลีดั้งเดิม ฮันซาโม' },
+    name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม' },
     desc: { ko: '한복 입고 한국전통춤 한 곡! 사전예약 접수 중 — 참여 인원과 희망 일정을 접수하면 담당자가 확인해 안내드려요.', en: 'Try a Korean traditional dance in hanbok — pre-booking is open. Send your group size and preferred date and our team will confirm.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบก — เปิดจองล่วงหน้าแล้ว แจ้งจำนวนคนและวันที่ต้องการ เจ้าหน้าที่จะติดต่อยืนยัน' } },
   { k: 'kpop', ico: '💃', live: false, href: '',
     name: { ko: 'K-POP 댄스 원데이 클래스', en: 'K-POP Dance One-day Class', th: 'คลาสเต้น K-POP วันเดียว' },
     desc: { ko: '홍대·강남 협력 스튜디오와 오픈 준비 중 — 일정과 수수료는 확정 후 공개합니다.', en: 'Being prepared with partner studios in Hongdae and Gangnam — schedule and fees will be announced once confirmed.', th: 'กำลังเตรียมกับสตูดิโอพาร์ทเนอร์ในฮงแดและคังนัม — จะประกาศวันและค่าธรรมเนียมเมื่อยืนยันแล้ว' } },
   { k: 'tour', ico: '🚌', live: false, href: '',
-    name: { ko: 'BTS 성지투어 · 사계절 투어', en: 'BTS Pilgrimage · Four Seasons Tours', th: 'ทัวร์จุด BTS · ทัวร์ตามฤดูกาล' },
-    desc: { ko: 'BTS 성지 3일·7일 코스와 봄 벚꽃·가을 단풍·겨울 눈+딸기농장 투어 — 합법 파트너 차량으로 오픈 준비 중입니다.', en: '3- and 7-day BTS pilgrimage routes plus spring cherry blossom, autumn foliage and winter snow + strawberry farm tours — being prepared with licensed partners.', th: 'เส้นทางจุด BTS 3 วัน·7 วัน และทัวร์ซากุระฤดูใบไม้ผลิ ใบไม้เปลี่ยนสีฤดูใบไม้ร่วง หิมะ+ฟาร์มสตรอว์เบอร์รีฤดูหนาว — กำลังเตรียมกับพาร์ทเนอร์ที่ถูกกฎหมาย' } }
+    name: { ko: 'BTS 성지투어 · 사계절 투어', en: 'BTS Pilgrimage · Four Seasons Tours', th: 'ทัวร์ตามรอย BTS · ทัวร์ตามฤดูกาล' },
+    desc: { ko: 'BTS 성지 3일·7일 코스와 봄 벚꽃·가을 단풍·겨울 눈+딸기농장 투어 — 합법 파트너 차량으로 오픈 준비 중입니다.', en: '3- and 7-day BTS pilgrimage routes plus spring cherry blossom, autumn foliage and winter snow + strawberry farm tours — being prepared with licensed partners.', th: 'เส้นทางตามรอย BTS 3 วัน·7 วัน และทัวร์ซากุระฤดูใบไม้ผลิ ใบไม้เปลี่ยนสีฤดูใบไม้ร่วง หิมะ+ฟาร์มสตรอว์เบอร์รีฤดูหนาว — กำลังเตรียมกับพาร์ทเนอร์ที่ถูกกฎหมาย' } }
 ];
 
 /* ============================================================
@@ -1943,7 +2025,7 @@ var HSP_EXP = [
       s: {
         ko: '지하철이 끊긴 심야 시간대에도 서울 주요 거점을 잇는 N으로 시작하는 심야버스가 운행돼요. 카카오맵에서 노선·실시간 도착시간을 확인하고 이용하세요. (정확한 첫차·막차 시간은 노선별로 다르므로 앱에서 확인)',
         en: 'Even after the subway stops, night buses whose numbers start with N connect Seoul’s main hubs. Check the route and live arrival time in KakaoMap. (Exact first/last times differ by route — check in the app.)',
-        th: 'แม้รถไฟใต้ดินหยุดวิ่งแล้ว ก็ยังมีรถเมล์กลางคืนที่ขึ้นต้นด้วย N เชื่อมจุดสำคัญของโซล จัดการได้ ดูเส้นทางและเวลามาถึงเรียลไทม์ใน KakaoMap (เวลาเที่ยวแรก-สุดท้ายต่างกันตามสาย ให้เช็กในแอป)'
+        th: 'แม้รถไฟใต้ดินหยุดวิ่งแล้ว ก็ยังมีรถเมล์กลางคืนที่ขึ้นต้นด้วย N เชื่อมจุดสำคัญของโซลเข้าด้วยกัน ดูเส้นทางและเวลามาถึงเรียลไทม์ใน KakaoMap (เวลาเที่ยวแรก-สุดท้ายต่างกันตามสาย ให้เช็กในแอป)'
       }
     });
     /* 수도권 환승 할인 핵심 4규칙 — 지하철·버스 가이드 공통 */
@@ -2009,11 +2091,15 @@ function hspOpenPostFor(i) {
 }
 function tripSortedSpots(filter) {
   var list = HSP_SPOTS.filter(function (s) { return filter === 'all' || s.cat === filter; });
+  /* [2026-12-27 대표님 지시] 전체 보기 기본 정렬 — 같은 별점이면 일반 핫플을 BTS 성지보다 먼저 (기본 순도 일반 → BTS 순) */
+  function genFirst(a, b) { return (tripIsBts(a.s) ? 1 : 0) - (tripIsBts(b.s) ? 1 : 0) || a.i - b.i; }
   if (HSP_SORT === 'pop') {
     list = list.map(function (s, i) { return { s: s, i: i }; }).sort(function (a, b) {
       var d = (b.s.pop || 0) - (a.s.pop || 0);
-      return d !== 0 ? d : a.i - b.i;
+      return d !== 0 ? d : genFirst(a, b);
     }).map(function (x) { return x.s; });
+  } else if (filter === 'all') {
+    list = list.map(function (s, i) { return { s: s, i: i }; }).sort(genFirst).map(function (x) { return x.s; });
   }
   return list;
 }
@@ -2038,14 +2124,23 @@ function renderExp() {
     return x.href ? '<a class="exp-card exp-live" href="' + x.href + '">' + inner + '</a>' : '<div class="exp-card">' + inner + '</div>';
   }).join('') + '</div>';
 }
+/* [2026-12-27 대표님 지시] 베스트 핫플 = 일반(공통) 핫플 먼저 · BTS 성지(cat==='bts')는 아래 전용 칸으로 분리 */
+function tripIsBts(s) { return !!s && s.cat === 'bts'; }
 function tripBestSpots() {
-  return HSP_SPOTS.filter(function (s) { return (s.pop || 0) >= 5; }).map(function (s, i) { return { s: s, i: i }; })
+  return HSP_SPOTS.filter(function (s) { return (s.pop || 0) >= 5 && !tripIsBts(s); }).map(function (s, i) { return { s: s, i: i }; })
+    .sort(function (a, b) { return (b.s.pop || 0) - (a.s.pop || 0) || a.i - b.i; })
+    .map(function (x) { return x.s; });
+}
+function tripBtsSpots() {
+  return HSP_SPOTS.filter(tripIsBts).map(function (s, i) { return { s: s, i: i }; })
     .sort(function (a, b) { return (b.s.pop || 0) - (a.s.pop || 0) || a.i - b.i; })
     .map(function (x) { return x.s; });
 }
 function renderBest() {
   var box = el('bestHotspots'); if (!box) return;
   box.innerHTML = '<div class="hsp-grid">' + tripBestSpots().map(hspCardHTML).join('') + '</div>';
+  var btsBox = el('bestBts');
+  if (btsBox) btsBox.innerHTML = '<div class="hsp-grid">' + tripBtsSpots().map(hspCardHTML).join('') + '</div>';
 }
 function renderChips() {
   var chips = el('hspChips'); if (!chips) return;
@@ -2146,7 +2241,8 @@ function renderSubActive() {
   else if (TRIP_SUB === 'guides') renderGuide();
   else renderCommunity();
 }
-function tripOpenAfter(sub) {
+function tripOpenAfter(sub, filter) {
+  if (filter) HSP_FILTER = filter;
   tripMainTab('after');
   tripSubTab(sub || 'spots');
   tripScroll('mainTabs');
