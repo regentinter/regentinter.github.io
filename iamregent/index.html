@@ -2012,6 +2012,275 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
+
+<style id="cleanui-refresh-1228">
+/* ============================================================================
+   [2026-12-28] iamregent · CLEAN UI REFRESH (Kakao T / Kakao Map inspired)
+   Override layer ONLY — no HTML / JS / product data / i18n changes.
+   · Canvas  #F4F5F7  → pure white rounded cards (#FFFFFF, 18–20px, soft shadow)
+   · Ink     #191F28 (primary) / #6B7684 (secondary) / #8B95A1 (placeholder only)
+   · #3B6DFC · #FDC121 → small accents · icons · active underline · 1 key CTA only
+   · Large surfaces stay #FFFFFF or soft #E2ECFF pastel
+   Preserved: launch band · SOLD OUT + 한사모 사전예약 · aka badge PNG ·
+   yellow '한국 여행의 모든 것' pill · Footer A-spec · fonts · 3-language separation
+   ============================================================================ */
+:root{
+  --cu-canvas:#F4F5F7;
+  --cu-card:#FFFFFF;
+  --cu-ink:#191F28;
+  --cu-sub:#6B7684;
+  --cu-ter:#8B95A1;
+  --cu-fill:#F2F4F7;
+  --cu-line:#E5E8EB;
+  --cu-blue:#3B6DFC;
+  --cu-yellow:#FDC121;
+  --cu-r:18px;
+  --cu-r-lg:20px;
+  --cu-gap:14px;
+  --cu-sh:0 1px 2px rgba(25,31,40,.04),0 4px 12px -4px rgba(25,31,40,.08);
+  --cu-sh-lg:0 2px 6px rgba(25,31,40,.06),0 16px 32px -18px rgba(25,31,40,.20);
+}
+html{background:#F4F5F7}
+html,html[lang="ko"],html[lang="en"],html[lang="th"]{
+  --ink:#191F28;--text:#191F28;--char:#4E5968;--muted:#6B7684;--muted-2:#8B95A1;
+  --line:#E5E8EB;--line-2:#F2F4F7;--band:#F4F5F7;--surf:#F2F4F7;
+  --amz-ink:#191F28;--amz-soft:#6B7684;
+}
+body{background:#F4F5F7;color:#191F28}
+html[lang="ko"] body,html[lang="en"] body{color:#191F28}
+
+/* ---------- header: white, hairline-free ---------- */
+.util{background:#FFFFFF;border-bottom:1px solid #F2F4F7}
+.hd{border-bottom:1px solid #F2F4F7;box-shadow:none}
+.nav{background:#FFFFFF;border-bottom:1px solid #F2F4F7}
+html[lang] .util-note,html[lang] .util-a{color:#6B7684}
+.util-a:hover{color:#191F28}
+.nav .nav-cat{background:#F2F4F7;border-radius:999px;padding:7px 12px 7px 10px;gap:5px;margin-left:2px}
+.nav .nav-cat:hover{background:#E9F0FF;color:#3B6DFC}
+.search-panel{border-bottom:0;box-shadow:0 18px 28px -22px rgba(25,31,40,.35)}
+.search input{height:50px;border:1px solid transparent;background:#F2F4F7;padding:0 58px 0 22px;font-size:15px;color:#191F28;border-radius:999px}
+.search input::placeholder{color:#8B95A1}
+.search input:hover{border-color:transparent;background:#ECEFF4}
+.search input:focus{outline:0;background:#FFFFFF;border-color:#3B6DFC;box-shadow:0 0 0 4px rgba(59,109,252,.12)}
+.search button:not(.search-clear){right:5px;top:5px;width:40px;height:40px;background:#3B6DFC;color:#FFFFFF;box-shadow:0 4px 10px -4px rgba(59,109,252,.6)}
+.search button:not(.search-clear):hover{background:#2547C9}
+.search-clear{right:52px;color:#8B95A1}
+
+/* ---------- launch band: soft #E2ECFF pastel, no gradient ---------- */
+.launch-band{background:#E2ECFF;border-bottom:0}
+.launch-band-in{color:#1E3A8A;font-weight:700}
+.launch-band-in i{background:#3B6DFC;box-shadow:0 0 0 3px rgba(59,109,252,.18)}
+html[lang="th"] .launch-band-in{font-weight:600}
+
+/* ---------- hero: white rounded cards · hc0 (한사모) spans 2 cols → 4+4 balanced ---------- */
+.hero-sec{padding:18px 0 4px;background:transparent}
+.hero-track{gap:12px}
+.hero-track .slide,.hero-track .hc{background:#FFFFFF;border:0;border-radius:20px;box-shadow:var(--cu-sh);padding:14px 14px 13px}
+.hero-track .slide:not(.hc0){background:#FFFFFF;border:0}
+.hero-track .slide.hc0{grid-column:span 2;background:#E2ECFF;border:1.5px solid #BDD4FF;box-shadow:0 1px 2px rgba(30,58,138,.04),0 10px 24px -18px rgba(59,109,252,.40)}
+html[lang] .hero-track .slide:not(.hc0) .kicker{background:#F2F4F7;border-color:transparent;color:#4E5968;font-weight:700}
+html[lang] .hero-track .slide:not(.hc0) p{color:#6B7684}
+html[lang] .hero-track .slide.hsp-hero h2{color:#191F28}
+html[lang] .hero-track .slide.hsp-hero p{color:#6B7684}
+html[lang] .hero-track .slide:not(.hc0) .hero-cta{background:#F2F4F7;color:#191F28;border:0;box-shadow:none;font-weight:700}
+@media (hover:hover) and (pointer:fine){
+  html[lang] .hero-track .slide:not(.hc0):hover .hero-cta{background:#3B6DFC;color:#FFFFFF}
+}
+html[lang] .hero-track .slide:focus-visible .hero-cta{background:#3B6DFC;color:#FFFFFF}
+/* hc0 = feature card (2 columns wide on desktop) */
+.hero-track .slide.hc0 .hc-copy{padding-right:120px}
+.hero-track .slide.hc0 h2{font-size:18px}
+.hero-track .slide.hc0 p{font-size:10.5px}
+.hero-track .slide.hc0 .hero-cta{font-size:10px;padding:5px 11px}
+.hero-track .slide.hc0 .hc-art{width:auto!important;height:auto!important;aspect-ratio:1/1!important;right:14px;top:10px;bottom:10px;border-radius:14px;box-shadow:0 8px 16px -12px rgba(16,24,40,.4)}
+@media (max-width:960px){
+  .hero-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}
+  .hero-track .slide.hc0{grid-column:1/-1}
+}
+@media (max-width:760px){
+  .hero-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px}
+  .hero-track .slide,.hero-track .hc{min-height:106px;padding:11px 11px 10px;border-radius:16px}
+  .hero-track .slide.hc0{grid-column:1/-1;min-height:112px}
+  .hero-track .slide.hc0 .hc-copy{padding-right:92px}
+  .hero-track .slide.hc0 h2{font-size:16px}
+  .hero-track .slide.hc0 p{font-size:9.5px}
+  .hero-track .slide.hc0 .hero-cta{font-size:9.5px;padding:4px 9px}
+  .hero-track .slide.hc0 .hc-art{right:10px;top:10px;bottom:10px;border-radius:12px}
+  .hero-track .hc-copy{padding-right:52px}
+}
+
+/* ---------- quick icon row: pure white tiles, Kakao T style ---------- */
+.quick{padding:18px 0 4px;background:transparent}
+.quick-row{gap:12px;max-width:900px}
+.qc-ico{background:#FFFFFF;border:0;border-radius:22px;box-shadow:var(--cu-sh);transition:transform .18s ease,box-shadow .18s ease}
+.qc-lbl{color:#191F28;font-weight:600;letter-spacing:-.01em}
+@media (hover:hover) and (pointer:fine){
+  .qc:hover .qc-ico{transform:translateY(-3px);border:0;box-shadow:var(--cu-sh-lg)}
+}
+.qc:focus-visible .qc-ico{outline:2px solid #3B6DFC;outline-offset:2px;border:0}
+.qc.on .qc-ico{box-shadow:0 0 0 2px #3B6DFC,var(--cu-sh)}
+
+/* ---------- section shell: canvas + generous whitespace ---------- */
+.sec{padding:28px 0 6px}
+.sec.band{background:transparent;border-top:0;border-bottom:0;margin-top:0;padding:28px 0 6px}
+.sec-head{margin-bottom:14px}
+.sec-t{color:#191F28}
+.sec-sub{color:#6B7684}
+.sec-link{background:#FFFFFF;border-radius:999px;padding:8px 14px;box-shadow:var(--cu-sh);color:#4E5968;font-weight:600;font-size:12.5px;text-decoration:none;line-height:1.3}
+.sec-link:hover{color:#3B6DFC}
+.countdown{background:#FFFFFF;border:0;box-shadow:var(--cu-sh);color:#6B7684;padding:6px 12px}
+.countdown b{color:#191F28}
+
+/* ---------- toolbar: rounded white category bar + calm underline tabs ---------- */
+.tools{background:#FFFFFF;border-radius:18px;box-shadow:var(--cu-sh);padding:0 8px;gap:6px;flex-wrap:nowrap;margin-bottom:14px;align-items:center}
+.chips{gap:2px;flex-wrap:nowrap;overflow-x:auto;flex:1 1 auto;min-width:0;padding:0;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.chips::-webkit-scrollbar{display:none}
+html[lang] .chip{border:0;background:transparent;border-radius:0;color:#6B7684;font-size:13px;font-weight:500;padding:14px 11px 12px;position:relative;letter-spacing:-.01em;flex:0 0 auto}
+html[lang] .chip::after{content:"";position:absolute;left:11px;right:11px;bottom:0;height:2.5px;border-radius:3px;background:#3B6DFC;transform:scaleX(0);transform-origin:center;transition:transform .22s ease;pointer-events:none}
+html[lang] .chip:hover{background:transparent;border:0;color:#191F28}
+html[lang] .chip.on,html[lang] .chip.on:hover{background:transparent;border:0;color:#191F28;font-weight:700}
+html[lang] .chip.on::after{transform:scaleX(1)}
+html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:-2px}
+.sort select{border:0;background:#F2F4F7;border-radius:999px;color:#191F28;font-size:12.5px;font-weight:600;padding:9px 12px}
+@media (max-width:767px){
+  .tools{flex-wrap:wrap;padding:0 6px 8px;row-gap:2px}
+  .chips{flex:1 1 100%;flex-wrap:nowrap;overflow-x:auto}
+  .sort{margin-left:auto;padding-top:2px}
+  html[lang] .chip{padding:13px 9px 11px;font-size:12.5px}
+  html[lang] .chip::after{left:9px;right:9px}
+}
+
+/* ---------- product cards: borderless white cards on cool canvas ---------- */
+.grid{gap:14px}
+/* 4-item rows (오늘의 특가 4 · 출시 예정 4) = one exact row of 4 on desktop → no orphaned 4th card */
+#dealGrid,#soonGrid.teaser-grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+.card{background:#FFFFFF;border:0;border-radius:18px;box-shadow:var(--cu-sh);overflow:hidden}
+.card:hover{border:0;box-shadow:var(--cu-sh-lg);transform:translateY(-2px)}
+.thumb{background:#F2F4F7}
+.card-body{padding:12px 14px 14px;gap:4px}
+.rank{background:#F2F4F7;border:0;color:#4E5968;border-radius:8px;font-weight:700}
+.rank.top{background:#FDC121;color:#3D2C00}
+.shiptag{border:0;border-radius:8px;background:rgba(255,255,255,.94);color:#4E5968;box-shadow:0 1px 4px rgba(25,31,40,.14);font-weight:600}
+.shiptag.bkk,.shiptag.kr{background:rgba(255,255,255,.94);color:#4E5968;border:0}
+.shiptag.deal{background:#3B6DFC;color:#FFFFFF;box-shadow:0 3px 8px -3px rgba(59,109,252,.5)}
+.shiptag.soon{background:#FDC121;color:#3D2C00;box-shadow:0 3px 8px -3px rgba(240,178,0,.5)}
+.soldout-b{background:rgba(255,255,255,.94);color:#191F28;box-shadow:0 1px 4px rgba(25,31,40,.16);font-weight:700;letter-spacing:.02em}
+.soldout-b:before{background:#F04452}
+.wish-mini,.share-mini{border:0;background:rgba(255,255,255,.94);box-shadow:0 1px 4px rgba(25,31,40,.16)}
+.price-stack{margin-top:8px}
+.card-foot{margin-top:8px}
+.add-mini{border:0;border-radius:10px;font-weight:700;padding:7px 12px;box-shadow:0 2px 6px -3px rgba(59,109,252,.45)}
+.add-mini.ghost{background:#F2F4F7;color:#4E5968;border:0;box-shadow:none}
+.add-mini.ghost:hover{background:#E9F0FF;color:#3B6DFC}
+.add-mini.is-off{background:#F2F4F7!important;color:#6B7684!important;border:0!important;box-shadow:none!important}
+html[lang] .card-name{color:#191F28!important}
+html[lang] .card-brand{color:#6B7684!important}
+html[lang] .card-ship{color:#6B7684!important}
+html[lang] .grid-count{color:#6B7684!important}
+html[lang] .price-stack .p-was,html[lang] .gb-price .p-was{color:#6B7684!important}
+html[lang] .price-stack .p-now{color:#191F28!important}
+
+/* ---------- 한사모 사전예약: full-width feature banner card → 12 products = 3 exact rows of 4 ---------- */
+.card-hansamo{grid-column:1/-1;flex-direction:row;align-items:stretch;border:1.5px solid #BDD4FF;border-radius:20px;background:#FFFFFF;box-shadow:0 1px 2px rgba(30,58,138,.05),0 10px 24px -18px rgba(59,109,252,.45)}
+.card-hansamo:hover{border-color:#3B6DFC;box-shadow:0 2px 6px rgba(30,58,138,.08),0 16px 30px -18px rgba(59,109,252,.5)}
+.card-hansamo .thumb{flex:0 0 214px;aspect-ratio:auto;min-height:168px;background:#0f1f45;border-radius:0;overflow:hidden}
+.card-hansamo .thumblink img,.card-hansamo .thumb img{width:100%;height:100%;object-fit:cover;object-position:50% 32%}
+.card-hansamo .card-body{flex:1 1 auto;padding:22px 26px;justify-content:center;gap:4px}
+.card-hansamo .card-brand{font-size:11.5px}
+.card-hansamo .card-name{font-size:21px;font-weight:700;min-height:0;-webkit-line-clamp:1;letter-spacing:-.02em}
+.card-hansamo .hs-price{font-size:16px;margin-top:4px}
+.card-hansamo .card-foot{margin-top:12px;flex-direction:row;justify-content:flex-start;align-items:center;gap:16px}
+.card-hansamo .card-ship{font-size:11.5px}
+.card-hansamo .hs-add{padding:9px 16px;border-radius:999px;font-size:12.5px}
+html[lang] .card-hansamo .shiptag.hs-open{background:#FDC121;color:#3D2C00;box-shadow:0 3px 8px -3px rgba(240,178,0,.5);border:0}
+
+/* ---------- group buy ---------- */
+.gb-rules{gap:12px;margin-bottom:16px}
+.gb-rule{background:#FFFFFF;border:0;border-radius:16px;box-shadow:var(--cu-sh);padding:14px 16px}
+.gb-rule-t{color:#191F28}
+.gb-rule-d{color:#6B7684}
+.gb-grid{gap:14px}
+.gb{background:#FFFFFF;border:0;border-radius:18px;box-shadow:var(--cu-sh);padding:16px;gap:14px}
+.gb:hover{box-shadow:var(--cu-sh-lg)}
+.gb-img{border:0;border-radius:14px;background:#F2F4F7}
+.gb-name{color:#191F28}
+.gb-track{background:#F2F4F7}
+.gb-fill{background:#3B6DFC}
+.gb-fill.start{background:repeating-linear-gradient(90deg,#DCE3EE 0 6px,#F2F4F7 6px 12px)}
+.gb-tag{background:#F2F4F7;border:0;color:#4E5968}
+.gb-meta{color:#6B7684}
+.gb-meta b{color:#191F28}
+.gb-join{border-radius:12px}
+.gb-join.is-off{background:#F2F4F7!important;color:#6B7684!important}
+.gb-close{color:#6B7684}
+.gb-refund{color:#6B7684}
+
+/* ---------- services: 4 white cards, keep blue/yellow top bars, drop gray blob ---------- */
+.svc-grid{gap:14px}
+.svc{background:#FFFFFF;border:0;border-radius:20px;box-shadow:var(--cu-sh)}
+.svc:hover{transform:translateY(-3px);box-shadow:var(--cu-sh-lg);border:0}
+.svc::after{display:none}
+.svc-ico{color:#A3AEBD}
+.svc-arrow{background:#F2F4F7;border:0;color:#191F28}
+html[lang] .svc .svc-kicker{color:#6B7684}
+html[lang] .svc .svc-sum{color:#6B7684}
+html[lang] .svc-item .svc-label{color:#6B7684}
+.svc-chips{gap:8px;margin-top:18px}
+.svc-chips span{background:#FFFFFF;border:0;box-shadow:var(--cu-sh);color:#4E5968;font-weight:500;padding:8px 14px}
+
+/* ---------- trip teaser ---------- */
+.tt-sec{padding-top:30px;padding-bottom:24px}
+.tt-kicker{background:#E2ECFF;border:0;color:#1E3A8A;font-weight:700}
+.tt-grid{gap:14px}
+.tt-card{background:#FFFFFF;border:0;border-radius:18px;box-shadow:var(--cu-sh);padding:16px 16px 15px;gap:6px}
+.tt-card:hover{border:0;transform:translateY(-2px);box-shadow:var(--cu-sh-lg)}
+.tt-cat{background:#F2F4F7;border:0;color:#4E5968;font-weight:600}
+.tt-card b{color:#191F28;font-size:14.5px}
+.tt-card small{color:#6B7684}
+.tt-pop em{background:#F2F4F7;border:0;color:#4E5968;font-weight:600}
+.tt-pop u{background:#FFF7E2;border:0;color:#7A5A00}
+html[lang] .tt-card p{color:#6B7684!important}
+
+/* ---------- PDP: underline tab accent ---------- */
+.pdp-tab.on{color:#191F28;border-bottom-color:#3B6DFC}
+
+/* ---------- LESS-THAN-640 (390) ---------- */
+@media (max-width:640px){
+  .wrap{padding-left:12px;padding-right:12px}
+  .hero-sec{padding:12px 0 2px}
+  .quick{padding:14px 0 0}
+  .quick-row{gap:7px}
+  .qc-ico{border-radius:18px;box-shadow:0 1px 2px rgba(25,31,40,.05),0 4px 10px -4px rgba(25,31,40,.10)}
+  .qc-lbl{font-size:10.5px;font-weight:600}
+  .sec,.sec.band{padding:22px 0 4px}
+  .tt-sec{padding-top:22px;padding-bottom:20px}
+  .grid,.teaser-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+  #dealGrid,#soonGrid.teaser-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+  html[lang] .card{border-radius:14px;border:0;box-shadow:0 1px 2px rgba(25,31,40,.05),0 4px 10px -6px rgba(25,31,40,.10)}
+  html[lang] .card:hover{box-shadow:0 1px 2px rgba(25,31,40,.05),0 4px 10px -6px rgba(25,31,40,.10);transform:none;border:0}
+  html[lang] .card .thumb{border-radius:0;background:#F2F4F7}
+  html[lang] .card .card-body{padding:8px 8px 9px;gap:2px}
+  html[lang] .card .card-name{font-size:11.5px;line-height:1.32;font-weight:600;min-height:2.64em;color:#191F28}
+  html[lang] .card .card-brand{font-size:10px;color:#6B7684}
+  html[lang] .card .price-stack{margin-top:4px;gap:1px}
+  html[lang] .card .price-stack .p-was{font-size:10px;color:#6B7684}
+  html[lang] .card .price-stack .p-now{font-size:14px;font-weight:800;color:#191F28}
+  html[lang] .card .card-foot{flex-direction:column;align-items:stretch;gap:4px;margin-top:5px}
+  html[lang] .card .card-ship{font-size:10px;line-height:1.25;color:#6B7684}
+  html[lang] .card .add-mini{border-radius:8px;font-size:9.5px;padding:5px 2px}
+  html[lang] .card .soldout-b{left:6px;bottom:6px}
+  /* 한사모 banner — compact horizontal on phone */
+  html[lang] .card-hansamo{flex-direction:row;border-radius:16px}
+  html[lang] .card-hansamo .thumb{flex:0 0 112px;min-height:0}
+  html[lang] .card-hansamo .card-body{flex:1 1 auto;padding:12px 11px;justify-content:center;gap:1px}
+  html[lang] .card-hansamo .card-brand{font-size:10px}
+  html[lang] .card-hansamo .card-name{font-size:14.5px;line-height:1.3;min-height:0;-webkit-line-clamp:2;font-weight:700;color:#191F28}
+  html[lang] .card-hansamo .hs-price{font-size:12.5px;margin-top:3px}
+  html[lang] .card-hansamo .card-foot{flex-direction:column;align-items:flex-start;gap:6px;margin-top:7px}
+  html[lang] .card-hansamo .card-ship{font-size:10px;width:auto}
+  html[lang] .card-hansamo .hs-add{width:auto;text-align:left;font-size:11px;padding:7px 12px;border-radius:999px}
+}
+</style>
 </head>
 <body>
 
