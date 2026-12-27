@@ -127,20 +127,20 @@ section[id],div[id]{scroll-margin-top:92px}
 
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(31,43,123,.02)}
 .hd-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:76px;display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:center;column-gap:16px}
-.brand-wrap{display:flex;align-items:center;justify-self:start;min-width:0;--logo-h:64px}
-.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;border-radius:6px;transition:transform .22s ease}
-/* [2026-12-27] header logo — sleek luxury navy plaque badge (#1F2B7B) · SAMYANG #FFFFFF bold / Lens Thailand #E5C77A champagne gold (text only, no logo PNG) */
-.logo-plaque{display:inline-flex;flex-direction:column;justify-content:center;align-items:center;background:#1F2B7B;padding:6px 14px;border-radius:6px;line-height:1.05;white-space:nowrap;font-family:'AmazonLatin','Inter',sans-serif;-webkit-font-smoothing:antialiased;--lp-c1:#FFFFFF;--lp-c2:#E5C77A;transition:background .22s ease}
-.logo-plaque .lp-1{display:block;font-size:32px;font-weight:800;letter-spacing:.02em;line-height:1.05;color:var(--lp-c1);white-space:nowrap;transition:color .22s ease}
-.logo-plaque .lp-2{display:block;margin-top:0.5px;font-size:16px;font-weight:500;letter-spacing:.2em;margin-right:-.2em;line-height:1.05;color:var(--lp-c2);white-space:nowrap;transition:color .22s ease}
-/* [2026-12-27] header logo hover — same convention as the 4 sites: lift -3px + navy ↔ gold colour inversion; fine pointers only */
+.brand-wrap{display:flex;align-items:center;justify-self:start;min-width:0;--logo-h:52px}
+.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;border-radius:4px;transition:transform .22s ease}
+/* [2026-12-27] header logo — user-approved exact original-font slim navy plaque PNG (975×302 · #1F2B7B · SAMYANG #FFFFFF / Lens Thailand #F2C94C warm gold) */
+.logo-img{height:var(--logo-h);width:auto;max-width:none;display:block;aspect-ratio:975/302}
+.logo .logo-img{transition:opacity .22s ease}
+.logo .logo-img-hover{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
+/* [2026-12-27] header logo hover — same convention as the 4 sites: lift -3px + navy ↔ gold swap (gold plaque #F2C94C · navy text #1F2B7B); fine pointers only */
 @media (hover:hover) and (pointer:fine){
   .logo:hover{transform:translateY(-3px)}
-  .logo:hover .logo-plaque{background:#C59B27}
-  .logo:hover .lp-1,.logo:hover .lp-2{color:#1F2B7B}
+  .logo:hover .logo-img:not(.logo-img-hover){opacity:0}
+  .logo:hover .logo-img-hover{opacity:1}
   .logo:focus-visible{transform:translateY(-3px);outline:2px solid #C59B27;outline-offset:3px}
-  .logo:focus-visible .logo-plaque{background:#C59B27}
-  .logo:focus-visible .lp-1,.logo:focus-visible .lp-2{color:#1F2B7B}
+  .logo:focus-visible .logo-img:not(.logo-img-hover){opacity:0}
+  .logo:focus-visible .logo-img-hover{opacity:1}
 }
 .hd-nav{justify-self:center;min-width:0}
 .nav-in{display:flex;align-items:center;gap:2px;min-width:0}
@@ -176,10 +176,7 @@ section[id],div[id]{scroll-margin-top:92px}
 /* responsive — ≤1000px: row 1 logo + 3 icons, row 2 always-visible horizontal menu strip (scrolls sideways) */
 @media (max-width:1000px){
   .hd-in{grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:"logo . act" "nav nav nav";height:auto;min-height:0;padding:0 14px;column-gap:10px;row-gap:0}
-  .brand-wrap{grid-area:logo;--logo-h:54px;padding:6px 0}
-  .logo-plaque{padding:5px 12px}
-  .logo-plaque .lp-1{font-size:26px}
-  .logo-plaque .lp-2{font-size:12.5px;letter-spacing:.2em;margin-right:-.2em;margin-top:1.5px}
+  .brand-wrap{grid-area:logo;--logo-h:44px;padding:6px 0}
   .hd-actions{grid-area:act;padding:4px 0}
   .hd-ico{width:42px;height:42px}
   .hd-nav{grid-area:nav;justify-self:stretch;width:calc(100% + 28px);margin:0 -14px;border-top:1px solid var(--line2);overflow-x:auto;-webkit-overflow-scrolling:touch;scrollbar-width:none;overscroll-behavior-x:contain}
@@ -192,19 +189,12 @@ section[id],div[id]{scroll-margin-top:92px}
   section[id],div[id]{scroll-margin-top:122px}
 }
 @media (max-width:560px){
-  .brand-wrap{--logo-h:42px}
-  .logo-plaque{padding:4px 11px}
-  .logo-plaque .lp-1{font-size:21px}
-  .logo-plaque .lp-2{font-size:11px;letter-spacing:.2em;margin-right:-.2em;margin-top:1px}
+  .brand-wrap{--logo-h:36px}
   .hd-ico{width:40px;height:40px}
   .hd-ico svg{width:22px;height:22px}
   section[id],div[id]{scroll-margin-top:112px}
 }
 @media (max-width:385px){
-  .brand-wrap{--logo-h:34px}
-  .logo-plaque{padding:3px 9px}
-  .logo-plaque .lp-1{font-size:18px}
-  .logo-plaque .lp-2{font-size:9.5px;letter-spacing:.18em;margin-right:-.18em;margin-top:1px}
   .hd-ico{width:36px;height:36px}
   .hd-ico svg{width:20px;height:20px}
 }
@@ -1225,7 +1215,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 <header class="hd" id="siteHeader">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="SAMYANG Lens Thailand — home"><span class="logo-plaque"><span class="lp-1">SAMYANG</span><span class="lp-2">Lens Thailand</span></span></a>
+      <a class="logo" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="SAMYANG Lens Thailand — home"><img class="logo-img" src="samyang-logo-plaque.png?v=1" alt="SAMYANG Lens Thailand" width="975" height="302"><img class="logo-img logo-img-hover" src="samyang-logo-plaque-hover.png?v=1" alt="" aria-hidden="true" width="975" height="302" decoding="async"></a>
     </div>
     <nav class="hd-nav" aria-label="Main">
       <div class="nav-in">
