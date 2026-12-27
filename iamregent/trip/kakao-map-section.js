@@ -92,9 +92,9 @@
 
   // ---------------- action icons (inline SVG · original clean geometry) ----------------
   /* [2026-12-28 steering] 액션 3버튼 — 둥근 사각 앱 아이콘 배지 + 짧은 라벨 (1:1:1 · 클리핑 0) */
-  var ICON_KAKAO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#FEE500" stroke="#E3CC00" stroke-width="1"/><path d="M12 5.1c-3.5 0-6.3 2.6-6.3 5.9 0 3.5 3.6 7.8 5.9 9.5.25.18.55.18.8 0 2.3-1.7 5.9-6 5.9-9.5 0-3.3-2.8-5.9-6.3-5.9z" fill="#191F28"/><circle cx="12" cy="10.9" r="2.25" fill="#FEE500"/></svg>';
-  var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 3.1c-3.35 0-6.05 2.65-6.05 5.95 0 4.35 5.4 8.95 5.72 9.2.2.16.46.16.66 0 .32-.25 5.72-4.85 5.72-9.2 0-3.3-2.7-5.95-6.05-5.95z"/></clipPath></defs><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="1"/><g clip-path="url(#ikm-gmp-clip)"><rect x="5" y="3" width="7" height="8.6" fill="#EA4335"/><rect x="12" y="3" width="7.5" height="8.6" fill="#FBBC04"/><rect x="5" y="11.6" width="7" height="7" fill="#34A853"/><rect x="12" y="11.6" width="7.5" height="7" fill="#4285F4"/></g><circle cx="12" cy="9.15" r="2.45" fill="#FFFFFF"/><circle cx="12" cy="9.15" r="1.05" fill="#4285F4"/></svg>';
-  var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#EEF2F7" stroke="#DCE3EC" stroke-width="1"/><g fill="#374151"><circle cx="8" cy="12" r="2.05"/><circle cx="15.9" cy="7" r="2.05"/><circle cx="15.9" cy="17" r="2.05"/></g><path d="M9.8 11.05l4.3-2.75M9.8 12.95l4.3 2.75" fill="none" stroke="#374151" stroke-width="1.8" stroke-linecap="round"/></svg>';
+  var ICON_KAKAO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg>';
+  var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#ikm-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>';
+  var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var ICON_CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>';
 
   // Kakao MarkerClusterer: calculator(클러스터 개수) → styles 배열 인덱스, texts(개수) → 표시 숫자
@@ -583,15 +583,15 @@
     var self = this;
     var mark = function () {
       if (!btn) return;
-      var lab = btn.querySelector('span:last-child');
-      if (!lab || btn.__ikmBusy) return;
+      var lab = btn.querySelector('span:not(.ikm-btn-ico)');
+      if (btn.__ikmBusy) return;
       btn.__ikmBusy = true;
-      var old = lab.textContent;
+      var old = lab ? lab.textContent : '';
       var T = self._t();
-      lab.textContent = T.copied;
+      if (lab) lab.textContent = T.copied;
       btn.classList.add('is-copied');
       clearTimeout(btn.__ikmT);
-      btn.__ikmT = setTimeout(function () { lab.textContent = old; btn.classList.remove('is-copied'); btn.__ikmBusy = false; }, 1600);
+      btn.__ikmT = setTimeout(function () { if (lab) lab.textContent = old; btn.classList.remove('is-copied'); btn.__ikmBusy = false; }, 1600);
     };
     var legacy = function () {
       try {
@@ -609,9 +609,9 @@
     var T = this._t();
     var gq = encodeURIComponent(s.name.ko + ' ' + (s.addr || ''));
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(s.kakaoToUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span><span>' + esc(T.kakaoMap) + '</span></a>' +
-      '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span><span>' + esc(T.googleMap) + '</span></a>' +
-      '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span><span>' + esc(T.share) + '</span></button>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(s.kakaoToUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
+      '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
     var book = '';
     if (s.bookingUrl) {
@@ -745,9 +745,9 @@
     var kurl = 'https://map.kakao.com/link/map/' + encodeURIComponent(label) + ',' + p.lat + ',' + p.lng;
     var gurl = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '" target="_blank" rel="noopener" data-ikm-sel-kakao aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span><span>' + esc(T.kakaoMap) + '</span></a>' +
-      '<a class="ikm-btn ikm-btn-google" href="' + esc(gurl) + '" target="_blank" rel="noopener" data-ikm-sel-google aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span><span>' + esc(T.googleMap) + '</span></a>' +
-      '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share-sel aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span><span>' + esc(T.share) + '</span></button>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '" target="_blank" rel="noopener" data-ikm-sel-kakao title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-google" href="' + esc(gurl) + '" target="_blank" rel="noopener" data-ikm-sel-google title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
+      '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share-sel title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
     var closeBtn = o.closable ? '<button type="button" class="ikm-sel-x" data-ikm-close aria-label="' + esc(T.close) + '">✕</button>' : '';
     return '<article class="ikm-card ikm-card--' + (o.variant || 'side') + ' ikm-selcard" data-ikm-selcard>' +

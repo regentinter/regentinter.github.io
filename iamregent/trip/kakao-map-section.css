@@ -222,3 +222,25 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
 .ikm-sheet .ikm-sel-near-row{ font-size:15px; }
 .ikm-sheet .ikm-sel-goto{ height:36px; font-size:13px; padding:0 14px; }
 .ikm-sheet .ikm-selcard .ikm-actions{ margin-top:16px; }
+
+/* ============================================================
+   [2026-12-28] 3버튼 텍스트 제거 → 큼직한 아이콘 전용
+   높이 48px · 폭 1:1:1(flex 1 1 0) · 아이콘 27px · aria-label/title 유지
+   ============================================================ */
+.ikm .ikm-btnrow{ gap:8px; }
+.ikm .ikm-btnrow .ikm-btn{ height:48px; min-height:48px; padding:0; gap:0; border-radius:999px; }
+.ikm .ikm-btnrow .ikm-btn .ikm-btn-ico svg{ width:27px; height:27px; }
+.ikm[data-lang] .ikm-side .ikm-btnrow .ikm-btn,
+.ikm[data-lang] .ikm-sheet .ikm-btnrow .ikm-btn,
+.ikm[data-lang] .ikm-fbcard .ikm-btnrow .ikm-btn{ height:48px; min-height:48px; padding:0; gap:0; border-radius:999px; }
+.ikm[data-lang] .ikm-side .ikm-btnrow .ikm-btn-ico svg,
+.ikm[data-lang] .ikm-sheet .ikm-btnrow .ikm-btn-ico svg,
+.ikm[data-lang] .ikm-fbcard .ikm-btnrow .ikm-btn-ico svg{ width:27px; height:27px; }
+.ikm .ikm-btnrow .ikm-btn-kakao{ background:#FEE500; border:1px solid #E3CC00; }
+.ikm .ikm-btnrow .ikm-btn-kakao:hover{ background:#F5DC00; }
+.ikm .ikm-btnrow .ikm-btn-google{ background:#FFFFFF; border:1px solid #E2E8F0; }
+.ikm .ikm-btnrow .ikm-btn-google:hover{ border-color:#CBD5E1; background:#F8FAFC; }
+.ikm .ikm-btnrow .ikm-btn-share{ background:#F4F5F7; border:1px solid #E2E8F0; color:#1F2937; }
+.ikm .ikm-btnrow .ikm-btn-share:hover{ border-color:#CBD5E1; background:#ECEFF3; color:#1F2937; }
+.ikm .ikm-btnrow .ikm-btn-share.is-copied{ border-color:#86EFAC; background:#ECFDF5; color:#0B7F58; }
+.ikm .ikm-btnrow .ikm-btn:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
