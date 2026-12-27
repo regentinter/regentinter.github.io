@@ -1730,17 +1730,18 @@ html[lang] .slide.hc0 h2{color:#fff}
 html[lang] .slide.hc0 p{color:rgba(255,255,255,.92)}
 html[lang] .slide.hc0 .hero-cta{background:#FDC121;color:#3d2c00;border-color:transparent}
 html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);border-color:#fff}
-.hc0 .hc-art{left:auto;right:12px;top:auto;bottom:14px;width:116px;height:116px}
-.hc0-orb{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE08A 0%,#FDC121 55%,#F0B200 100%);box-shadow:0 18px 26px -16px rgba(8,20,60,.55),inset 0 0 0 6px rgba(255,255,255,.35);font-size:58px;line-height:1}
-@media (max-width:640px){ .hc0 .hc-art{width:92px;height:92px;right:10px;bottom:12px} .hc0-orb{font-size:46px} html[lang] .slide.hc0 p{max-width:64%} }
+/* [2026-12-27] 히어로 1번 슬라이드 — 노란 🤝 원형 대신 한사모 무용 캐릭터 사진 타일(hansamo-hero.webp) */
+.hc0 .hc-art{left:auto;right:3.5%;top:auto;bottom:3.5%;width:auto;height:46%;aspect-ratio:1/1}
+.hc0-fig{position:absolute;inset:0;margin:0;border-radius:16px;overflow:hidden;background:#0f1f45;border:3px solid #fff;box-shadow:0 18px 30px -18px rgba(8,20,60,.65);transform:rotate(-4deg)}
+.hc0-fig img{width:100%;height:100%;object-fit:cover;display:block}
+@media (max-width:640px){ .hc0 .hc-art{height:46%;right:3.5%;bottom:3.5%} .hc0-fig{border-radius:13px;border-width:2px} html[lang] .slide.hc0 p{max-width:64%} }
+/* [2026-12-27] 카테고리 칩 12개(🎭 체험 프로그램 추가)가 데스크톱 한 줄에 들어가도록 좌우 패딩만 10px로 */
+@media (min-width:1200px){ .chip{padding-left:10px;padding-right:10px} }
 /* 상품 카드 (grid 맨 앞 · 사전예약 접수 중) */
 .card-hansamo{border-color:rgba(59,109,252,.32);box-shadow:0 10px 24px -20px rgba(59,109,252,.55)}
 .card-hansamo:hover{border-color:var(--blue)}
-.card-hansamo .thumb{background:linear-gradient(135deg,#3B6DFC 0%,#2F5AD8 55%,#FDC121 100%)}
-.hs-thumb-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:30px 12px 12px}
-.hs-thumb-emoji{font-size:54px;line-height:1;filter:drop-shadow(0 6px 10px rgba(8,20,60,.35))}
-.hs-thumb-word{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.1;text-shadow:0 2px 10px rgba(8,20,60,.35)}
-.hs-thumb-tag{font-size:10.5px;font-weight:800;color:#3d2c00;background:#FDC121;border-radius:999px;padding:3px 10px;line-height:1.35}
+.card-hansamo .thumb{background:#0f1f45}
+.card-hansamo .thumblink img{width:100%;height:100%;object-fit:cover;object-position:50% 50%;display:block}
 .shiptag.hs-open{top:10px;left:10px;background:#FDC121;color:#3d2c00;box-shadow:0 4px 10px -5px rgba(240,178,0,.6)}
 .hs-price{font-size:15px;font-weight:800;color:var(--blue-dark);margin-top:7px;line-height:1.3}
 .hs-add{border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:7px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
@@ -1751,6 +1752,9 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
 /* 한사모 모달 */
 #hansamoOv .sheet{max-width:920px;padding-top:0}
 #hansamoOv .sheet-head{padding-top:12px}
+#hansamoOv .hs-headmain{display:flex;align-items:center;gap:10px;min-width:0}
+#hansamoOv .hs-head-thumb{flex:0 0 auto;width:46px;height:46px;border-radius:12px;overflow:hidden;border:1px solid rgba(59,109,252,.28);background:#0f1f45;display:block}
+#hansamoOv .hs-head-thumb img{width:100%;height:100%;object-fit:cover;display:block;object-position:50% 45%;transform:scale(1.7);transform-origin:50% 48%}
 #hansamoOv .hs-badge{margin:0 0 12px}
 @media (max-width:639px){ #hansamoOv .hs-card{padding:14px} }
 /* ===== [2026-12-27] 모바일(≤640px) 상품 카드 전용 — 네이버+ 스토어처럼 작고 컴팩트한 3열 (PC·태블릿 레이아웃 무변경) ===== */
@@ -1778,10 +1782,6 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
   html[lang] .card .card-foot{flex-direction:column;align-items:stretch;gap:4px;margin-top:4px}
   html[lang] .card .card-ship{font-size:10px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;width:100%}
   html[lang] .card .add-mini{width:100%;text-align:center;font-size:9.5px;padding:5px 2px;white-space:normal;line-height:1.25;border-radius:6px}
-  html[lang] .card-hansamo .hs-thumb-emoji{font-size:34px}
-  html[lang] .card-hansamo .hs-thumb-word{font-size:17px}
-  html[lang] .card-hansamo .hs-thumb-tag{font-size:8.5px;padding:2px 7px}
-  html[lang] .card-hansamo .hs-thumb-in{padding:22px 6px 6px;gap:2px}
   html[lang] .card-hansamo .shiptag.hs-open{font-size:9.5px;padding:3px 6px;top:6px;left:6px;display:inline-block;max-width:calc(100% - 12px)}
   html[lang] .card-hansamo .hs-price{font-size:12.5px}
   html[lang] .card-hansamo .hs-add{width:100%;text-align:center;font-size:10px;padding:6px 2px;border-radius:6px}
@@ -1892,11 +1892,11 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
 
           <div class="slide hc hc0" role="link" tabindex="0" onclick="heroGo('hansamo')" onkeydown="heroKey(event,'hansamo')">
             <div class="hc-copy">
-              <span class="kicker" data-i18n="hc0.kicker">한사모 커뮤니티 공동구매</span>
-              <h2 data-i18n="hc0.title">한사모 공동구매 · 사전예약</h2>
-              <p data-i18n="hc0.sub">일반 상품은 모두 품절 — 지금은 한사모 사전예약만 받습니다</p>
+              <span class="kicker" data-i18n="hc0.kicker">한사모 댄스컴퍼니 · 체험 프로그램</span>
+              <h2 data-i18n="hc0.title">한국전통춤 배우기</h2>
+              <p data-i18n="hc0.sub">일반 상품은 모두 품절 — 지금은 사전예약만 받습니다</p>
             </div>
-            <div class="hc-art" aria-hidden="true"><span class="hc0-orb">🤝</span></div>
+            <div class="hc-art" aria-hidden="true"><figure class="hc0-fig"><img src="img/hansamo-hero.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure></div>
             <span class="hero-cta" data-i18n="hc0.cta">사전예약 신청하기 →</span>
           </div>
 
@@ -2424,19 +2424,22 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
 
 <div class="ov" id="hansamoOv" onclick="if(event.target===this)closeOv('hansamoOv')">
   <div class="sheet hs-sheet" role="dialog" aria-modal="true" aria-labelledby="hsTitle">
-    <div class="sheet-head">
-      <strong id="hsTitle">🤝 <span data-i18n="hs.title">한사모 커뮤니티 공동구매 · 사전예약 접수 중</span></strong>
+    <div class="sheet-head hs-head">
+      <div class="hs-headmain">
+        <span class="hs-head-thumb" aria-hidden="true"><img src="img/hansamo-card.webp" alt="" width="48" height="48" loading="lazy" decoding="async"></span>
+        <strong id="hsTitle"><span data-i18n="hs.title">한국전통춤 배우기 · 사전예약 접수 중</span></strong>
+      </div>
       <button class="x-btn" type="button" onclick="closeOv('hansamoOv')" aria-label="close">✕</button>
     </div>
-    <p class="req-lead" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 커뮤니티 공동구매 · 사전예약만 받습니다 — 예약금 일부 납부.</p>
+    <p class="req-lead" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.</p>
     <span class="hs-badge"><i></i><span data-i18n="hs.badge">사전예약 접수 중 · 예약금 일부 납부</span></span>
     <div class="hs-wrap">
       <div class="hs-card">
-        <div class="panel-h" data-i18n="hs.cardT">한사모 커뮤니티 공동구매 · 사전예약</div>
-        <p class="sec-sub" style="margin:6px 0 0" data-i18n="hs.cardS">태국 한인 커뮤니티 한사모를 위한 공동구매 · 사전예약 창구입니다. 원하시는 상품과 수량을 접수해 주시면 모아서 안내드립니다.</p>
+        <div class="panel-h" data-i18n="hs.cardT">한국전통춤 배우기 · 사전예약</div>
+        <p class="sec-sub" style="margin:6px 0 0" data-i18n="hs.cardS">한사모 댄스컴퍼니의 한국전통춤 체험 프로그램입니다. 참여하실 인원과 희망 일정을 접수해 주시면 담당자가 확인해 안내드립니다.</p>
         <ul class="hs-list">
-          <li data-i18n="hs.li1">한사모 커뮤니티 회원 대상 공동구매 · 사전예약</li>
-          <li data-i18n="hs.li2">원하시는 상품과 수량은 접수 후 담당자가 확인해 안내</li>
+          <li data-i18n="hs.li1">한사모 댄스컴퍼니 한국전통춤 체험 프로그램 (한국전통무용)</li>
+          <li data-i18n="hs.li2">참여 인원과 희망 일정은 접수 후 담당자가 확인해 안내</li>
           <li data-i18n="hs.li3">예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내</li>
           <li data-i18n="hs.li4">예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내</li>
         </ul>
@@ -2448,20 +2451,20 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
           <input id="hsName" type="text" maxlength="60" autocomplete="name">
           <div class="row2">
             <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPhone" data-i18n="hs.phone">연락처 (전화·LINE·WhatsApp) *</label><input id="hsPhone" type="text" maxlength="60"></div>
-            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPeople" data-i18n="hs.people">수량 *</label><input id="hsPeople" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPeople" data-i18n="hs.people">참여 인원 *</label><input id="hsPeople" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
           </div>
           <div class="row2">
-            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsDate" data-i18n="hs.date">희망 수령 시기</label><input id="hsDate" type="date"></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsDate" data-i18n="hs.date">희망 참여 시기</label><input id="hsDate" type="date"></div>
             <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsProgram" data-i18n="hs.program">참여 유형</label>
               <select id="hsProgram">
-                <option value="oneday" data-i18n="hs.p1">공동구매 참여</option>
+                <option value="oneday" data-i18n="hs.p1">체험 참여</option>
                 <option value="multi" data-i18n="hs.p2">사전예약</option>
-                <option value="week" data-i18n="hs.p3">단체 주문</option>
+                <option value="week" data-i18n="hs.p3">단체 체험</option>
                 <option value="ask" data-i18n="hs.p4">상담 후 결정</option>
               </select></div>
           </div>
           <label class="fl" for="hsMemo" data-i18n="hs.memo">메모 (선택)</label>
-          <textarea id="hsMemo" maxlength="300" rows="2" data-i18n-ph="hs.memoPh" placeholder="원하시는 상품, 수량, 요청 사항 (선택)"></textarea>
+          <textarea id="hsMemo" maxlength="300" rows="2" data-i18n-ph="hs.memoPh" placeholder="참여를 원하시는 일정·인원, 궁금하신 점 (선택)"></textarea>
           <div class="err" id="hsErr"></div>
           <button class="req-submit" type="submit" id="hsSubmit" data-i18n="hs.submit">사전예약 접수하기</button>
           <div class="req-note" data-i18n="hs.note">회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.</div>
@@ -2521,8 +2524,8 @@ var STR = {
     'hc4.sub': '가디건 · 포카 바인더 · 디퓨저 선결제 특가', 'hc4.cta': '공동구매 보기 →',
     'hc5.kicker': '이거 사주세요', 'hc5.title': '이거 사주세요 요청관',
     'hc5.sub': '찾는 상품, 상품명만 적으면 접수 끝', 'hc5.cta': '요청하러 가기 →',
-    'hc0.kicker': '한사모 커뮤니티 공동구매', 'hc0.title': '한사모 공동구매 · 사전예약',
-    'hc0.sub': '일반 상품은 모두 품절 — 지금은 한사모 사전예약만 받습니다', 'hc0.cta': '사전예약 신청하기 →',
+    'hc0.kicker': '한사모 댄스컴퍼니 · 체험 프로그램', 'hc0.title': '한국전통춤 배우기',
+    'hc0.sub': '일반 상품은 모두 품절 — 지금은 사전예약만 받습니다', 'hc0.cta': '사전예약 신청하기 →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': '이전 배너', 'hc.next': '다음 배너',
 
     'deal.title': '오늘의 특가', 'deal.left': '마감까지',
@@ -2672,26 +2675,26 @@ var STR = {
 
     'toast.added': '장바구니에 담았어요', 'toast.removed': '삭제했습니다',
     'soldout.badge': '품절', 'soldout.cta': 'SOLD OUT · 오픈 준비 중', 'soldout.toast': '품절된 상품입니다 — 오픈 준비 중이에요',
-    'soldout.coBlocked': '현재 모든 상품이 품절(SOLD OUT)입니다 — 한사모 사전예약만 접수 중이에요',
-    'hs.title': '한사모 커뮤니티 공동구매 · 사전예약 접수 중', 'hs.sub': '일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 커뮤니티 공동구매 · 사전예약만 받습니다 — 예약금 일부 납부.',
-    'hs.badge': '사전예약 접수 중 · 예약금 일부 납부', 'hs.cardT': '한사모 커뮤니티 공동구매 · 사전예약',
-    'hs.cardS': '태국 한인 커뮤니티 한사모를 위한 공동구매 · 사전예약 창구입니다. 원하시는 상품과 수량을 접수해 주시면 모아서 안내드립니다.',
-    'hs.li1': '한사모 커뮤니티 회원 대상 공동구매 · 사전예약',
-    'hs.li2': '원하시는 상품과 수량은 접수 후 담당자가 확인해 안내',
+    'soldout.coBlocked': '현재 모든 상품이 품절(SOLD OUT)입니다 — 한국전통춤 배우기 사전예약만 접수 중이에요',
+    'hs.title': '한국전통춤 배우기 · 사전예약 접수 중', 'hs.sub': '일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.',
+    'hs.badge': '사전예약 접수 중 · 예약금 일부 납부', 'hs.cardT': '한국전통춤 배우기 · 사전예약',
+    'hs.cardS': '한사모 댄스컴퍼니의 한국전통춤 체험 프로그램입니다. 참여하실 인원과 희망 일정을 접수해 주시면 담당자가 확인해 안내드립니다.',
+    'hs.li1': '한사모 댄스컴퍼니 한국전통춤 체험 프로그램 (한국전통무용)',
+    'hs.li2': '참여 인원과 희망 일정은 접수 후 담당자가 확인해 안내',
     'hs.li3': '예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내',
     'hs.li4': '예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내',
     'hs.depositNote': '예약금 비율은 확정 전입니다 — 금액을 임의로 안내하지 않고, 접수 후 담당자가 예약금(현금·이체·PromptPay QR)과 일정을 안내드립니다.',
-    'hs.name': '이름 *', 'hs.phone': '연락처 (전화·LINE·WhatsApp) *', 'hs.people': '수량 *', 'hs.date': '희망 수령 시기', 'hs.program': '참여 유형',
-    'hs.p1': '공동구매 참여', 'hs.p2': '사전예약', 'hs.p3': '단체 주문', 'hs.p4': '상담 후 결정',
-    'hs.memo': '메모 (선택)', 'hs.memoPh': '원하시는 상품, 수량, 요청 사항 (선택)',
+    'hs.name': '이름 *', 'hs.phone': '연락처 (전화·LINE·WhatsApp) *', 'hs.people': '참여 인원 *', 'hs.date': '희망 참여 시기', 'hs.program': '참여 유형',
+    'hs.p1': '체험 참여', 'hs.p2': '사전예약', 'hs.p3': '단체 체험', 'hs.p4': '상담 후 결정',
+    'hs.memo': '메모 (선택)', 'hs.memoPh': '참여를 원하시는 일정·인원, 궁금하신 점 (선택)',
     'hs.submit': '사전예약 접수하기', 'hs.note': '회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.',
     'hs.needName': '이름과 연락처를 입력해 주세요.', 'hs.needLogin': '사전예약 접수는 로그인 후 가능합니다. 로그인 / 회원가입을 눌러 주세요.',
     'hs.working': '접수 중…', 'hs.doneT': '사전예약이 접수되었습니다',
     'hs.doneS': '접수번호 {no} · 예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내드립니다.',
-    'hs.fail': '접수에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'hs.item': '한사모 커뮤니티 공동구매 · 사전예약',
-    'hsc.brand': '한사모 커뮤니티', 'hsc.name': '한사모 커뮤니티 공동구매 · 사전예약', 'hsc.badge': '사전예약 접수 중',
-    'hsc.price': '접수 후 별도 안내', 'hsc.cta': '사전예약 신청', 'hsc.ship': '한사모 회원 대상 · 예약금 일부 납부',
-    'hsc.thumb': '한사모', 'hsc.thumbTag': '공동구매 · 사전예약',
+    'hs.fail': '접수에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'hs.item': '한국전통춤 배우기',
+    'hsc.brand': '체험 프로그램', 'hsc.name': '한국전통춤 배우기', 'hsc.badge': '사전예약 접수 중',
+    'hsc.price': '접수 후 별도 안내', 'hsc.cta': '사전예약 신청', 'hsc.ship': '한사모 댄스컴퍼니 · 예약금 일부 납부',
+    'hsc.thumb': '한국전통춤 배우기', 'hsc.thumbTag': '한사모 댄스컴퍼니',
     'toast.copied': '복사했습니다. 메일이나 메시지에 붙여넣어 주세요.',
     'toast.copyFail': '복사하지 못했습니다. 내용을 길게 눌러 직접 복사해 주세요.',
     'toast.mail': '메일 앱이 열립니다. 보내기까지 눌러 주세요.',
@@ -2817,8 +2820,8 @@ var STR = {
     'hc4.sub': 'Cardigan · photocard binder · diffuser', 'hc4.cta': 'See group buys →',
     'hc5.kicker': 'BUY FOR ME', 'hc5.title': 'We buy it for you',
     'hc5.sub': 'Name the product — we find it in Korea', 'hc5.cta': 'Send a request →',
-    'hc0.kicker': 'HANSAMO COMMUNITY GROUP BUY', 'hc0.title': 'Hansamo group buy · preorder',
-    'hc0.sub': 'All regular items are SOLD OUT — only Hansamo preorders are open now', 'hc0.cta': 'Preorder now →',
+    'hc0.kicker': 'HANSAMO DANCE COMPANY · CLASS', 'hc0.title': 'Learn Korean Traditional Dance',
+    'hc0.sub': 'All regular items SOLD OUT — only this preorder is open now', 'hc0.cta': 'Preorder now →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'Previous banner', 'hc.next': 'Next banner',
 
     'deal.title': 'Today\'s deals', 'deal.left': 'ends in',
@@ -2968,26 +2971,26 @@ var STR = {
 
     'toast.added': 'Added to cart', 'toast.removed': 'Removed',
     'soldout.badge': 'SOLD OUT', 'soldout.cta': 'SOLD OUT · Opening soon', 'soldout.toast': 'Sold out — opening soon',
-    'soldout.coBlocked': 'Every product is SOLD OUT right now — only Hansamo preorders are being received',
-    'hs.title': 'Hansamo community group buy & preorder is open', 'hs.sub': 'Every regular product is SOLD OUT. For now we are taking Hansamo community group-buy and preorder requests only — with a partial deposit.',
-    'hs.badge': 'Preorders open · partial deposit', 'hs.cardT': 'Hansamo Community Group Buy & Preorder',
-    'hs.cardS': 'A group-buy and preorder desk for the Hansamo Korean community in Thailand. Tell us the product and quantity you want, and we will gather the orders and follow up.',
-    'hs.li1': 'Group buy & preorder for Hansamo community members',
-    'hs.li2': 'The product and quantity you request are confirmed by our team after you register',
+    'soldout.coBlocked': 'Every product is SOLD OUT right now — only Korean Traditional Dance preorders are being received',
+    'hs.title': 'Learn Korean Traditional Dance · preorders open', 'hs.sub': 'Every regular product is SOLD OUT. For now we are taking preorders only for the Korean traditional dance class by Hansamo Dance Company — with a partial deposit.',
+    'hs.badge': 'Preorders open · partial deposit', 'hs.cardT': 'Learn Korean Traditional Dance · Preorder',
+    'hs.cardS': 'The preorder desk for the Korean traditional dance experience program by Hansamo Dance Company. Tell us how many people will join and your preferred timing, and our team will confirm and follow up.',
+    'hs.li1': 'Korean traditional dance experience program by Hansamo Dance Company',
+    'hs.li2': 'Participants and preferred timing are confirmed by our team after you register',
     'hs.li3': 'Your reservation is confirmed after a partial deposit — the deposit is advised separately after you register',
     'hs.li4': 'Deposit (cash · transfer · PromptPay QR) is advised separately after your reservation is received',
     'hs.depositNote': 'The deposit rate is not fixed yet — we do not quote an amount here; after you register, our team will advise the deposit (cash · transfer · PromptPay QR) and the schedule.',
-    'hs.name': 'Name *', 'hs.phone': 'Contact (phone · LINE · WhatsApp) *', 'hs.people': 'Quantity *', 'hs.date': 'Preferred delivery timing', 'hs.program': 'Request type',
-    'hs.p1': 'Join group buy', 'hs.p2': 'Preorder', 'hs.p3': 'Group order', 'hs.p4': 'Decide after consultation',
-    'hs.memo': 'Memo (optional)', 'hs.memoPh': 'Product, quantity or other request (optional)',
+    'hs.name': 'Name *', 'hs.phone': 'Contact (phone · LINE · WhatsApp) *', 'hs.people': 'Participants *', 'hs.date': 'Preferred timing', 'hs.program': 'Request type',
+    'hs.p1': 'Join the class', 'hs.p2': 'Preorder', 'hs.p3': 'Group session', 'hs.p4': 'Decide after consultation',
+    'hs.memo': 'Memo (optional)', 'hs.memoPh': 'Preferred timing, number of participants or questions (optional)',
     'hs.submit': 'Submit preorder', 'hs.note': 'Sign in to register. After you register, the deposit (cash · transfer · PromptPay QR) is advised separately.',
     'hs.needName': 'Please enter your name and contact.', 'hs.needLogin': 'Please sign in to register your preorder — use Sign in / Join.',
     'hs.working': 'Sending…', 'hs.doneT': 'Your preorder is received',
     'hs.doneS': 'Reference {no} · the deposit (cash · transfer · PromptPay QR) will be advised separately after we receive it.',
-    'hs.fail': 'Could not register. Please try again in a moment.', 'hs.item': 'Hansamo community group buy · preorder',
-    'hsc.brand': 'Hansamo Community', 'hsc.name': 'Hansamo Community Group Buy · Preorder', 'hsc.badge': 'Preorders open',
-    'hsc.price': 'Advised after registration', 'hsc.cta': 'Preorder', 'hsc.ship': 'Hansamo members · partial deposit',
-    'hsc.thumb': 'Hansamo', 'hsc.thumbTag': 'Group buy · Preorder',
+    'hs.fail': 'Could not register. Please try again in a moment.', 'hs.item': 'Learn Korean Traditional Dance',
+    'hsc.brand': 'Experience Program', 'hsc.name': 'Learn Korean Traditional Dance', 'hsc.badge': 'Preorders open',
+    'hsc.price': 'Advised after registration', 'hsc.cta': 'Preorder', 'hsc.ship': 'Hansamo Dance Company · partial deposit',
+    'hsc.thumb': 'Learn Korean Traditional Dance', 'hsc.thumbTag': 'Hansamo Dance Company',
     'toast.copied': 'Copied — paste it into your mail or chat.',
     'toast.copyFail': 'Couldn\'t copy. Press and hold the text to copy.',
     'toast.mail': 'Opening your mail app — just hit send.',
@@ -3113,8 +3116,8 @@ var STR = {
     'hc4.sub': 'คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · ก้านไม้หอม ราคาพรีเพด', 'hc4.cta': 'ดูซื้อร่วมกัน →',
     'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — โต๊ะรับคำขอ',
     'hc5.sub': 'พิมพ์ชื่อสินค้าที่อยากได้ เราหาให้จากเกาหลี', 'hc5.cta': 'ส่งคำขอฝากซื้อ →',
-    'hc0.kicker': 'ซื้อร่วมกัน ชุมชน Hansamo', 'hc0.title': 'ซื้อร่วมกัน · จองล่วงหน้า Hansamo',
-    'hc0.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้า Hansamo เท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
+    'hc0.kicker': 'Hansamo Dance Company · โปรแกรมประสบการณ์', 'hc0.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
+    'hc0.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมเท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'แบนเนอร์ก่อนหน้า', 'hc.next': 'แบนเนอร์ถัดไป',
 
     'deal.title': 'ดีลพิเศษวันนี้', 'deal.left': 'เหลือเวลา',
@@ -3264,26 +3267,26 @@ var STR = {
 
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
     'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'สินค้าหมด · เตรียมเปิดเร็ว ๆ นี้', 'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
-    'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดสินค้าหมด (SOLD OUT) — รับเฉพาะจองล่วงหน้า Hansamo',
-    'hs.title': 'เปิดรับจองล่วงหน้ากลุ่มซื้อร่วม Hansamo แล้ว', 'hs.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) ทั้งหมด ตอนนี้รับเฉพาะการซื้อร่วมกันและการจองล่วงหน้าของชุมชน Hansamo — ชำระเงินมัดจำบางส่วน',
-    'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'ซื้อร่วมกัน · จองล่วงหน้า สำหรับชุมชน Hansamo',
-    'hs.cardS': 'ช่องทางซื้อร่วมกันและจองล่วงหน้าสำหรับชุมชนชาวเกาหลี Hansamo ในประเทศไทย แจ้งสินค้าและจำนวนที่ต้องการไว้ได้เลย เราจะรวบรวมและติดต่อกลับ',
-    'hs.li1': 'ซื้อร่วมกัน · จองล่วงหน้าสำหรับสมาชิกชุมชน Hansamo',
-    'hs.li2': 'ทีมงานจะตรวจสอบสินค้าและจำนวนที่แจ้งหลังรับคำขอ',
+    'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดสินค้าหมด (SOLD OUT) — รับเฉพาะจองล่วงหน้า เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
+    'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) ทั้งหมด ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
+    'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · จองล่วงหน้า',
+    'hs.cardS': 'ช่องทางจองล่วงหน้าสำหรับโปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company แจ้งจำนวนผู้เข้าร่วมและช่วงเวลาที่ต้องการไว้ได้เลย ทีมงานจะตรวจสอบและติดต่อกลับ',
+    'hs.li1': 'โปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิม โดย Hansamo Dance Company',
+    'hs.li2': 'ทีมงานจะตรวจสอบจำนวนผู้เข้าร่วมและช่วงเวลาที่แจ้งหลังรับคำขอ',
     'hs.li3': 'ยืนยันการจองหลังชำระเงินมัดจำบางส่วน — รายละเอียดเงินมัดจำจะแจ้งหลังรับการจอง',
     'hs.li4': 'เงินมัดจำ (เงินสด · โอน · PromptPay QR) จะแจ้งให้ทราบหลังรับการจอง',
     'hs.depositNote': 'ยังไม่ยืนยันอัตราเงินมัดจำ — เราจะไม่ระบุตัวเลขเอง หลังรับการจอง เจ้าหน้าที่จะแจ้งเงินมัดจำ (เงินสด · โอน · PromptPay QR) และวันเวลาให้ทราบ',
-    'hs.name': 'ชื่อ *', 'hs.phone': 'ช่องทางติดต่อ (โทร · LINE · WhatsApp) *', 'hs.people': 'จำนวน *', 'hs.date': 'ช่วงเวลาที่ต้องการรับสินค้า', 'hs.program': 'ประเภทคำขอ',
-    'hs.p1': 'ร่วมซื้อแบบกลุ่ม', 'hs.p2': 'จองล่วงหน้า', 'hs.p3': 'สั่งซื้อเป็นกลุ่ม', 'hs.p4': 'ตัดสินใจหลังปรึกษา',
-    'hs.memo': 'หมายเหตุ (ไม่บังคับ)', 'hs.memoPh': 'สินค้า จำนวน หรือความต้องการอื่น ๆ (ไม่บังคับ)',
+    'hs.name': 'ชื่อ *', 'hs.phone': 'ช่องทางติดต่อ (โทร · LINE · WhatsApp) *', 'hs.people': 'จำนวนผู้เข้าร่วม *', 'hs.date': 'ช่วงเวลาที่ต้องการเข้าร่วม', 'hs.program': 'ประเภทคำขอ',
+    'hs.p1': 'เข้าร่วมคลาส', 'hs.p2': 'จองล่วงหน้า', 'hs.p3': 'คลาสหมู่คณะ', 'hs.p4': 'ตัดสินใจหลังปรึกษา',
+    'hs.memo': 'หมายเหตุ (ไม่บังคับ)', 'hs.memoPh': 'ช่วงเวลาที่ต้องการ จำนวนผู้เข้าร่วม หรือคำถามอื่น ๆ (ไม่บังคับ)',
     'hs.submit': 'ส่งคำขอจองล่วงหน้า', 'hs.note': 'ต้องเข้าสู่ระบบก่อนจึงจะส่งได้ หลังรับการจอง เราจะแจ้งเงินมัดจำ (เงินสด · โอน · PromptPay QR) แยกต่างหาก',
     'hs.needName': 'กรุณากรอกชื่อและช่องทางติดต่อ', 'hs.needLogin': 'กรุณาเข้าสู่ระบบก่อนจึงจะจองล่วงหน้าได้ กด เข้าสู่ระบบ / สมัครสมาชิก',
     'hs.working': 'กำลังส่ง…', 'hs.doneT': 'ได้รับการจองล่วงหน้าแล้ว',
     'hs.doneS': 'เลขที่อ้างอิง {no} · เงินมัดจำ (เงินสด · โอน · PromptPay QR) จะแจ้งให้ทราบหลังรับการจอง',
-    'hs.fail': 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'hs.item': 'ซื้อร่วมกัน · จองล่วงหน้า ชุมชน Hansamo',
-    'hsc.brand': 'ชุมชน Hansamo', 'hsc.name': 'ซื้อร่วมกัน · จองล่วงหน้า ชุมชน Hansamo', 'hsc.badge': 'เปิดรับจองล่วงหน้า',
-    'hsc.price': 'แจ้งราคาหลังรับการจอง', 'hsc.cta': 'จองล่วงหน้า', 'hsc.ship': 'สำหรับสมาชิก Hansamo · มัดจำบางส่วน',
-    'hsc.thumb': 'Hansamo', 'hsc.thumbTag': 'ซื้อร่วมกัน · จองล่วงหน้า',
+    'hs.fail': 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'hs.item': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
+    'hsc.brand': 'โปรแกรมประสบการณ์', 'hsc.name': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม', 'hsc.badge': 'เปิดรับจองล่วงหน้า',
+    'hsc.price': 'แจ้งราคาหลังรับการจอง', 'hsc.cta': 'จองล่วงหน้า', 'hsc.ship': 'Hansamo Dance Company · มัดจำบางส่วน',
+    'hsc.thumb': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม', 'hsc.thumbTag': 'Hansamo Dance Company',
     'toast.copied': 'คัดลอกแล้ว วางในอีเมลหรือแชทได้เลย',
     'toast.copyFail': 'คัดลอกไม่สำเร็จ กดค้างที่ข้อความเพื่อคัดลอกเองนะ',
     'toast.mail': 'กำลังเปิดแอปอีเมล กดส่งเพื่อเสร็จสิ้น',
@@ -3398,7 +3401,8 @@ var CATS = [
   { k: 'living', ico: '🧺', label: { ko: '생활/리빙', en: 'Living & daily', th: 'ของใช้ในบ้าน' } },
   { k: 'food', ico: '🍜', label: { ko: 'K-푸드/간식', en: 'K-Food & snacks', th: 'อาหาร & ขนมเกาหลี' } },
   { k: 'fashion', ico: '👕', label: { ko: '패션/잡화', en: 'Fashion & goods', th: 'แฟชั่น & เครื่องประดับ' } },
-  { k: 'kpop', ico: '🎤', label: { ko: 'K-POP', en: 'K-POP', th: 'K-POP' } }
+  { k: 'kpop', ico: '🎤', label: { ko: 'K-POP', en: 'K-POP', th: 'K-POP' } },
+  { k: 'experience', ico: '🎭', label: { ko: '체험 프로그램', en: 'Experience Program', th: 'โปรแกรมประสบการณ์' } }
 ];
 
 var BRAND_OF = {
@@ -4686,10 +4690,10 @@ function openHansamoModal() {
   if (sh) sh.scrollTop = 0;
 }
 function hansamoCardHTML() {
-  return '<article class="card card-hansamo" id="hansamoCard" data-crm-product data-crm-id="hansamo-preorder" data-crm-name="' + esc(t('hs.item')) + '" data-crm-category="' + esc(t('hsc.brand')) + '">' +
+  return '<article class="card card-hansamo" id="hansamoCard" data-crm-product data-crm-id="hansamo-preorder" data-crm-name="' + esc(t('hs.item')) + '" data-crm-category="' + esc(catLabel('experience') || t('hsc.brand')) + '">' +
     '<div class="thumb">' +
       '<button class="thumblink" type="button" onclick="openHansamoModal()" aria-label="' + esc(t('hs.item')) + '">' +
-        '<span class="hs-thumb-in" aria-hidden="true"><span class="hs-thumb-emoji">🤝</span><span class="hs-thumb-word">' + esc(t('hsc.thumb')) + '</span><span class="hs-thumb-tag">' + esc(t('hsc.thumbTag')) + '</span></span>' +
+        '<img src="img/hansamo-card.webp" alt="' + esc(t('hs.item')) + '" width="800" height="800" loading="lazy" decoding="async">' +
       '</button>' +
       '<span class="shiptag hs-open">' + esc(t('hsc.badge')) + '</span>' +
     '</div>' +
@@ -4703,9 +4707,10 @@ function hansamoCardHTML() {
   '</article>';
 }
 function showHansamoCard() {
-  if (curCat !== 'all' || curFilter !== 'all') return false;
+  if (curFilter !== 'all') return false;
+  if (curCat !== 'all' && curCat !== 'experience') return false;
   if (!curQuery) return true;
-  return /한사모|hansamo|사전\s*예약|preorder|จองล่วงหน้า/i.test(curQuery);
+  return /한사모|hansamo|한국전통|전통춤|전통문화|전통무용|배우기|체험|사전\s*예약|preorder|experience|traditional|dance|วัฒนธรรม|ระบำ|เต้น|ประสบการณ์|จองล่วงหน้า/i.test(curQuery);
 }
 
 /* ---------- navigation ---------- */
