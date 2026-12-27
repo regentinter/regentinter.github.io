@@ -1789,13 +1789,16 @@ html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);bor
   html[lang] .card-hansamo .card-foot{margin-top:auto}
 }
 </style>
-<style id="iam-hotspots-css">
+<style id="iam-trip-entry-css">
 /* ============================================================
-   iamregent · 한국 핫플 · 포토스팟 (#hotspots) — 2026-12-27
-   brand: blue #3B6DFC · yellow #FDC121 · ink #101828 (no off-brand bars)
+   iamregent · 한국 여행의 모든 것 (iamregent Trip) 진입점 — 2026-12-27
+   핫플·인증샷·이동 가이드는 전용 웹앱 /iamregent/trip/ 으로 분리.
+   여기에는 메인 쇼핑몰에 남은 진입 UI(히어로 2번 슬라이드 · 퀵 6타일 · nav)에 필요한 규칙만 둡니다.
    ============================================================ */
-/* --- nav tab highlight + quick row 6th tile --- */
+/* nav: 상단 메뉴 <a class="nav-item"> */
+a.nav-item{text-decoration:none}
 .nav-item.hsp-nav{color:var(--blue-dark);font-weight:700}
+/* quick row 6th tile (한국 여행) */
 .quick-row{grid-template-columns:repeat(6,minmax(0,1fr));max-width:900px}
 @media (max-width:640px){ .quick-row{grid-template-columns:repeat(6,minmax(0,1fr));gap:7px} .qc-lbl{font-size:10px} }
 @media (max-width:370px){ .qc-lbl{font-size:9.5px} .quick-row{gap:5px} }
@@ -1815,210 +1818,82 @@ html[lang] .slide.hsp-hero:hover .hero-cta{background:#FDC121;color:#3d2c00;bord
 .hsp-ha.ha3{right:34%;top:0;width:40%;height:48%;transform:rotate(-8deg);z-index:1;background:linear-gradient(150deg,#ffffff,#E3EBFF);color:#13205a}
 @media (max-width:640px){ .hsp-hero .hc-art{left:46%;top:42%} html[lang] .slide.hsp-hero p{max-width:64%} .hsp-ha span{font-size:16px} .hsp-ha{font-size:10px;border-width:2px;border-radius:11px} }
 
-/* --- section header & chips --- */
-.hsp{padding-bottom:34px}
-.hsp .hsp-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:4px 10px;margin-bottom:7px}
-.hsp-chips{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 14px;padding:1px 0;min-width:0}
-.hsp-chip{font-size:12.5px;font-weight:600}
-.hsp-chip.guide{background:var(--band);border-style:dashed}
-.hsp-chip.guide.on{border-style:solid;background:var(--blue);border-color:var(--blue);color:#fff}
-.hsp-chip.on{background:var(--blue);border-color:var(--blue);color:#fff}
-.hsp-chip:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
-
-/* --- curated grid & cards --- */
-.hsp-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:16px}
-@media (max-width:1024px){ .hsp-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:14px} }
-@media (max-width:640px){ .hsp-grid{grid-template-columns:1fr;gap:12px} }
-.hsp-card{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:18px;overflow:hidden;box-shadow:var(--shadow-s);min-width:0}
-.hsp-art{position:relative;aspect-ratio:16/8.4;overflow:hidden;padding:12px 14px;display:flex;align-items:flex-end}
-.hsp-art-ico{position:absolute;right:12px;bottom:4px;width:86px;height:86px;opacity:.3;pointer-events:none}
-.hsp-art-ico svg{width:100%;height:100%;display:block}
-.hsp-art-blue{background:linear-gradient(135deg,#3B6DFC 0%,#2F5AD8 58%,#2347BE 100%);color:#fff}
-.hsp-art-yellow{background:linear-gradient(135deg,#FDC121 0%,#FFD655 58%,#FFE99E 100%);color:#5a3f00}
-.hsp-art-soft{background:linear-gradient(135deg,#DCE7FF 0%,#EEF3FF 55%,#FFF7E2 100%);color:#3B6DFC}
-.hsp-art-ink{background:linear-gradient(135deg,#101828 0%,#1B2436 58%,#2C3855 100%);color:#FDC121}
-.hsp-art-duo{background:linear-gradient(135deg,#3B6DFC 0%,#5B84FF 46%,#FDC121 100%);color:#fff}
-.hsp-art-purple{background:linear-gradient(135deg,#101828 0%,#2547C9 100%);color:#FDC121}
-.hsp-art-img{background:#0f1f45;padding:0}
-.hsp-art-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
-.hsp-cat-tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:#1F2F6B;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;line-height:1.2;letter-spacing:.01em;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hsp-area-big{position:relative;z-index:1;font-size:clamp(19px,1.7vw,24px);font-weight:800;letter-spacing:-.02em;line-height:1.15;color:inherit;text-shadow:0 2px 14px rgba(10,16,30,.18);word-break:keep-all}
-html[lang="ko"] .hsp-area-big{font-weight:600;letter-spacing:-.03em}
-.hsp-art-yellow .hsp-area-big,.hsp-art-soft .hsp-area-big{text-shadow:none}
-.hsp-cbody{display:flex;flex-direction:column;gap:7px;padding:13px 14px 14px;flex:1 1 auto;min-width:0}
-.hsp-name{margin:0;font-size:16px;font-weight:800;line-height:1.3;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
-html[lang="ko"] .hsp-name{font-weight:600}
-.hsp-tip{margin:0;font-size:12px;line-height:1.6;color:#4B5563;flex:1 1 auto}
-.hsp-hours{display:flex;gap:5px;align-items:flex-start;font-size:11.5px;line-height:1.5;color:var(--blue-dark);font-weight:600;background:var(--blue-soft);border-radius:9px;padding:7px 9px}
-.hsp-hours span:first-child{flex:0 0 auto}
-.hsp-addrline{display:flex;gap:5px;align-items:flex-start;font-size:11px;line-height:1.45;color:var(--muted);word-break:keep-all}
-.hsp-addrline span:first-child{flex:0 0 auto}
-.hsp-acts{display:flex;gap:6px;align-items:center;flex-wrap:wrap;margin-top:2px}
-.hsp-map{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;background:var(--blue);color:#fff;font-size:12px;font-weight:800;padding:9px 11px;border-radius:10px;text-decoration:none;white-space:nowrap;border:0;cursor:pointer;font-family:inherit;min-width:0}
-.hsp-map:hover{background:var(--blue-dark)}
-.hsp-map-y{background:var(--yellow);color:#3d2c00}
-.hsp-map-y:hover{background:#f0b200}
-.hsp-copy{flex:0 0 auto;display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid var(--line);color:var(--char);font-size:11.5px;font-weight:700;padding:8px 10px;border-radius:10px;cursor:pointer;white-space:nowrap;font-family:inherit}
-.hsp-copy:hover{border-color:var(--blue);color:var(--blue-dark)}
-.hsp-gmap{flex:0 0 auto;display:inline-flex;align-items:center;font-size:11px;font-weight:600;color:var(--muted);text-decoration:underline;text-underline-offset:2px;padding:6px 4px;white-space:nowrap}
-.hsp-gmap:hover{color:var(--ink)}
-.hsp-note{margin-top:12px;font-size:11.5px;line-height:1.65;color:#4B5563;background:var(--band);border:1px dashed var(--line);border-radius:12px;padding:11px 13px}
-
-/* --- guide header (한국 여행은 카카오 앱 하나로) --- */
-.hsp-ghero{background:linear-gradient(135deg,#EEF2FF 0%,#F7F9FF 48%,#FFF7E2 100%);border:1px solid var(--blue-line);border-radius:18px;padding:16px;margin-bottom:14px;min-width:0}
-.hsp-ghero-t{display:flex;gap:10px;align-items:flex-start}
-.hsp-ghero-em{flex:0 0 auto;width:36px;height:36px;border-radius:12px;background:var(--blue);color:#fff;display:flex;align-items:center;justify-content:center;font-size:18px}
-.hsp-ghero-t h3{margin:0;font-size:16px;font-weight:800;color:#13205a;letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
-html[lang="ko"] .hsp-ghero-t h3{font-weight:600}
-.hsp-ghero-t p{margin:4px 0 0;font-size:12.5px;line-height:1.55;color:#33416b;font-weight:600}
-.hsp-apps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:12px}
-@media (max-width:760px){ .hsp-apps{grid-template-columns:1fr} }
-.hsp-app{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:10px 11px;min-width:0;flex-wrap:wrap}
-.hsp-app-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;display:flex;align-items:center;justify-content:center;font-size:17px;background:var(--blue-soft);border:1px solid var(--blue-line)}
-.hsp-app-yellow .hsp-app-ico{background:var(--yellow-soft);border-color:rgba(253,193,33,.5)}
-.hsp-app-green .hsp-app-ico{background:#E8F8F1;border-color:#BFE8D5}
-.hsp-app-t{flex:1 1 90px;min-width:0;display:flex;flex-direction:column;line-height:1.25}
-.hsp-app-t b{font-size:13px;font-weight:800;color:var(--ink)}
-.hsp-app-t small{font-size:10.5px;color:var(--muted);line-height:1.35;margin-top:2px}
-.hsp-app-l{flex:0 0 auto;display:flex;gap:5px}
-.hsp-app-l a{font-size:10.5px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:4px 8px;text-decoration:none;white-space:nowrap}
-.hsp-app-l a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-.hsp-ghero-note{margin:10px 0 0;font-size:11px;line-height:1.6;color:#4B5563;font-weight:500}
-
-/* guide tabs & card */
-.hsp-gtabs{display:flex;gap:6px;flex-wrap:wrap;margin:0 0 12px}
-.hsp-gtab{border:1px solid var(--line);background:#fff;color:var(--char);font-size:12px;font-weight:700;padding:7px 12px;border-radius:999px;cursor:pointer;white-space:nowrap;font-family:inherit}
-.hsp-gtab:hover{border-color:var(--blue);color:var(--blue-dark)}
-.hsp-gtab.on{background:var(--ink);border-color:var(--ink);color:#fff}
-.hsp-gcard{background:#fff;border:1px solid var(--line);border-radius:18px;padding:16px;box-shadow:var(--shadow-s);min-width:0}
-.hsp-gcard-h{display:flex;gap:11px;align-items:flex-start;padding-bottom:12px;border-bottom:1px solid var(--line-2);margin-bottom:12px}
-.hsp-gcard-ico{flex:0 0 auto;width:44px;height:44px;border-radius:14px;background:linear-gradient(135deg,#3B6DFC,#2547C9);color:#fff;display:flex;align-items:center;justify-content:center;font-size:22px}
-.hsp-gcard-yellow .hsp-gcard-ico{background:linear-gradient(135deg,#FDC121,#F0B200);color:#3d2c00}
-.hsp-gcard-green .hsp-gcard-ico{background:linear-gradient(135deg,#0E9F6E,#0B7F58)}
-.hsp-gcard-h h3{margin:0;font-size:17px;font-weight:800;color:var(--ink);letter-spacing:-.01em;line-height:1.3;word-break:keep-all}
-html[lang="ko"] .hsp-gcard-h h3{font-weight:600}
-.hsp-gcard-h p{margin:4px 0 0;font-size:12px;line-height:1.6;color:#4B5563}
-.hsp-steps{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
-@media (max-width:820px){ .hsp-steps{grid-template-columns:1fr} }
-.hsp-step{background:var(--band);border:1px solid var(--line-2);border-radius:13px;padding:11px 12px;min-width:0}
-.hsp-step h4{margin:0 0 6px;font-size:13px;font-weight:800;color:var(--blue-dark);line-height:1.35;letter-spacing:-.005em}
-html[lang="ko"] .hsp-step h4{font-weight:600}
-.hsp-step ul{margin:0;padding:0;list-style:none;display:flex;flex-direction:column;gap:6px}
-.hsp-step li{position:relative;padding-left:11px;font-size:12px;line-height:1.6;color:#374151;word-break:keep-all}
-html[lang="th"] .hsp-step li,html[lang="en"] .hsp-step li{word-break:normal;overflow-wrap:anywhere}
-.hsp-step li::before{content:"";position:absolute;left:0;top:7px;width:5px;height:5px;border-radius:50%;background:var(--yellow);box-shadow:0 0 0 2px rgba(253,193,33,.25)}
-.hsp-step li strong{font-weight:800;color:var(--ink)}
-html[lang="ko"] .hsp-step li strong{font-weight:600}
-.hsp-glinks{display:flex;flex-wrap:wrap;gap:6px;margin-top:12px}
-.hsp-glinks a{font-size:11.5px;font-weight:700;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:6px 11px;text-decoration:none}
-.hsp-glinks a:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* guide teaser (in 전체 view) */
-.hsp-gteaser{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.hsp-gtgrid{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:10px}
-@media (max-width:1024px){ .hsp-gtgrid{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:640px){ .hsp-gtgrid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px} }
-.hsp-gtile{display:flex;align-items:center;gap:9px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:11px 11px;cursor:pointer;text-align:left;font-family:inherit;min-width:0;transition:transform .16s,border-color .16s,box-shadow .16s}
-.hsp-gtile:hover{border-color:var(--blue);box-shadow:var(--shadow-s);transform:translateY(-2px)}
-.hsp-gtile-ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:var(--blue-soft);border:1px solid var(--blue-line);display:flex;align-items:center;justify-content:center;font-size:17px}
-.hsp-gtile-t{display:flex;flex-direction:column;min-width:0;line-height:1.3}
-.hsp-gtile-t b{font-size:12px;font-weight:800;color:var(--ink);white-space:nowrap;overflow:hidden;text-overflow:ellipsis;max-width:100%}
-.hsp-gtile-t small{font-size:10.5px;color:var(--blue-dark);font-weight:700;margin-top:2px}
-
-/* --- essentials strip --- */
-.hsp-esswrap{margin-top:22px;padding-top:20px;border-top:1px solid var(--line)}
-.hsp-esshead h3{margin:0;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em}
-html[lang="ko"] .hsp-esshead h3{font-weight:600}
-.hsp-esshead p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.55}
-.hsp-essgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;margin-top:12px}
-@media (max-width:1024px){ .hsp-essgrid{grid-template-columns:repeat(2,minmax(0,1fr))} }
-@media (max-width:560px){ .hsp-essgrid{grid-template-columns:1fr;gap:8px} }
-.hsp-ess{display:flex;flex-direction:column;gap:8px;background:#fff;border:1px solid var(--line);border-radius:14px;padding:12px;min-width:0}
-.hsp-ess-ico{width:36px;height:36px;border-radius:11px;background:var(--yellow-soft);border:1px solid rgba(253,193,33,.5);display:flex;align-items:center;justify-content:center;font-size:18px}
-.hsp-ess-t{display:flex;flex-direction:column;gap:4px;flex:1 1 auto;min-width:0}
-.hsp-ess-t b{font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all}
-html[lang="ko"] .hsp-ess-t b{font-weight:600}
-.hsp-ess-soon{align-self:flex-start;font-size:10px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:3px 8px;letter-spacing:.02em}
-.hsp-ess-t p{margin:0;font-size:11.5px;line-height:1.5;color:#4B5563}
-.hsp-ess-btn{border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);font-size:11.5px;font-weight:800;padding:8px 10px;border-radius:10px;cursor:pointer;font-family:inherit;white-space:nowrap}
-.hsp-ess-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-
-/* --- community --- */
-.hsp-comm{margin-top:24px;padding-top:20px;border-top:1px solid var(--line)}
-.hsp-comm-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:12px}
-.hsp-comm-head h3{margin:0;font-size:16px;font-weight:800;color:var(--ink);letter-spacing:-.01em;word-break:keep-all}
-html[lang="ko"] .hsp-comm-head h3{font-weight:600}
-.hsp-comm-head p{margin:4px 0 0;font-size:12px;color:var(--muted);line-height:1.55;max-width:640px}
-.hsp-upload{flex:0 0 auto;display:inline-flex;align-items:center;gap:6px;background:var(--blue);color:#fff;border:0;border-radius:12px;padding:11px 16px;font-size:13px;font-weight:800;cursor:pointer;font-family:inherit;box-shadow:0 10px 20px -14px rgba(59,109,252,.8)}
-.hsp-upload:hover{background:var(--blue-dark)}
-.hsp-posts{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
-@media (max-width:1024px){ .hsp-posts{grid-template-columns:repeat(3,minmax(0,1fr))} }
-@media (max-width:760px){ .hsp-posts{grid-template-columns:repeat(2,minmax(0,1fr));gap:9px} }
-.hsp-post{display:flex;flex-direction:column;background:#fff;border:1px solid var(--line);border-radius:16px;overflow:hidden;min-width:0}
-.hsp-post-pending{border-style:dashed;border-color:var(--blue)}
-.hsp-post-photo{position:relative;aspect-ratio:4/3;background:linear-gradient(135deg,#EEF2FF 0%,#FFF7E2 100%);overflow:hidden;display:flex;align-items:center;justify-content:center;font-size:26px}
-.hsp-post-photo.noimg::before{content:"📷";opacity:.45}
-.hsp-post-photo img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;display:block}
-.hsp-post-cat{position:absolute;left:8px;top:8px;z-index:2;background:rgba(255,255,255,.94);color:#1F2F6B;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.2;max-width:calc(100% - 16px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
-.hsp-pending{position:absolute;left:8px;bottom:8px;z-index:2;background:#101828;color:#FDC121;font-size:10px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.2}
-.hsp-post-body{display:flex;flex-direction:column;gap:4px;padding:10px 11px 11px;flex:1 1 auto;min-width:0}
-.hsp-post-stars{font-size:12px;color:#F0B200;letter-spacing:1px;line-height:1}
-.hsp-post-place{font-size:13px;font-weight:800;color:var(--ink);line-height:1.35;word-break:keep-all}
-html[lang="ko"] .hsp-post-place{font-weight:600}
-.hsp-post-comment{margin:0;font-size:11.5px;line-height:1.55;color:#374151;flex:1 1 auto;overflow-wrap:anywhere}
-.hsp-post-meta{font-size:10px;color:var(--muted-2);line-height:1.4;overflow-wrap:anywhere}
-.hsp-post-acts{display:flex;gap:5px;flex-wrap:wrap;margin-top:2px}
-.hsp-pmaplink{font-size:10.5px;font-weight:700;color:var(--blue-dark);text-decoration:none;background:var(--blue-soft);border-radius:999px;padding:4px 8px}
-.hsp-pdel{font-size:10.5px;font-weight:700;color:#b91c1c;background:#fef2f2;border:1px solid #fecaca;border-radius:999px;padding:3px 8px;cursor:pointer;font-family:inherit}
-.hsp-empty{grid-column:1/-1;display:flex;flex-direction:column;align-items:center;gap:6px;text-align:center;background:var(--band);border:1px dashed var(--line);border-radius:16px;padding:22px 14px;font-size:12px;color:var(--muted)}
-.hsp-empty-first span{font-size:28px}
-.hsp-empty-first b{font-size:14px;color:var(--ink)}
-.hsp-empty-first p{margin:0 0 6px;font-size:12px}
-.hsp-mini{border:1px solid var(--line);background:#fff;color:var(--char);font-size:12px;font-weight:700;padding:8px 12px;border-radius:10px;cursor:pointer;font-family:inherit}
-.hsp-mt{margin-top:8px}
-
-/* --- post modal --- */
-#hotspotPostOv .sheet{max-width:560px}
-.hsp-pform{gap:8px}
-.hsp-photo-row{display:flex;gap:10px;align-items:center}
-.hsp-photo-prev{flex:0 0 auto;width:96px;height:72px;border-radius:12px;border:1px dashed var(--blue-line);background:var(--blue-soft);display:flex;align-items:center;justify-content:center;font-size:22px;overflow:hidden}
-.hsp-photo-prev img{width:100%;height:100%;object-fit:cover;display:block}
-.hsp-photo-side{display:flex;flex-direction:column;gap:5px;min-width:0}
-.hsp-photo-side small{font-size:10.5px;color:var(--muted);line-height:1.4}
-.hsp-file-btn{display:inline-flex;align-items:center;justify-content:center;gap:5px;align-self:flex-start;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dark);font-size:12px;font-weight:800;padding:8px 12px;border-radius:10px;cursor:pointer}
-.hsp-file-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
-.hsp-stars{display:flex;align-items:center;gap:3px}
-.hsp-star{border:0;background:none;font-size:24px;line-height:1;color:#D1D5DB;cursor:pointer;padding:2px 3px}
-.hsp-star.on{color:#F0B200}
-.hsp-stars-v{margin-left:6px;font-size:11.5px;font-weight:700;color:var(--muted)}
-.hsp-cnt{float:right;font-size:10.5px;font-weight:600;color:var(--muted)}
-.hsp-done,.hsp-login{display:flex;flex-direction:column;align-items:center;text-align:center;gap:8px;padding:10px 4px 4px}
-.hsp-done-ic,.hsp-login-ic{font-size:34px}
-.hsp-done b,.hsp-login b{font-size:15px;color:var(--ink);line-height:1.45;word-break:keep-all}
-.hsp-done p,.hsp-login p{margin:0;font-size:12px;color:#4B5563;line-height:1.6}
-.hsp-done .req-submit,.hsp-login .req-submit{width:100%}
-
-/* mobile tweaks */
-@media (max-width:640px){
-  .hsp-art{aspect-ratio:16/8}
-  .hsp-cbody{padding:12px}
-  .hsp-ghero{padding:13px}
-  .hsp-comm-head{align-items:flex-start}
-  .hsp-upload{width:100%;justify-content:center}
-  .hsp-ess-btn{width:100%;justify-content:center}
-}
-html[lang="th"] .hsp-chip,html[lang="th"] .hsp-gtab{letter-spacing:0}
-
 /* EN nav tightening so 8 items fit 1440/1280 without clipping (added with 한국 핫플 tab) */
 html[lang="en"] .hd-menu .nav-item{padding-left:5px;padding-right:5px;font-size:13px;letter-spacing:-.01em}
 html[lang="en"] .hd-menu .nav-item .pill{margin-left:3px;padding:1px 4px;font-size:9px}
 @media (max-width:1000px){ html[lang="en"] .hd-menu .nav-item{padding-left:4px;padding-right:4px;font-size:12.5px} }
 html[lang="th"] .hd-menu .nav-item{padding-top:8px;padding-bottom:8px}
 
-/* disclaimer caption at the bottom of #hotspots */
-.hsp-disc{margin:22px 0 0;padding:11px 13px;border-radius:12px;background:var(--surf);border:1px solid var(--line-2);font-size:11px;line-height:1.6;color:var(--muted);word-break:keep-all}
-html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-wrap:anywhere}
+/* [2026-12-27] 768px TH — 메뉴 이름 'เที่ยวเกาหลี' 로 1줄 유지 (overflow 0) */
+@media (max-width:820px){
+  html[lang="th"] .hd-menu .nav-item{padding-left:7px;padding-right:7px}
+}
 
+/* ---------- 한국 여행 콤팩트 티저 (상품 하단 · 한 줄형 TOP 4 → ./trip/) ---------- */
+.tt-sec{padding-top:26px;padding-bottom:4px}
+.tt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
+.tt-kicker{display:inline-flex;align-items:center;gap:6px;font-size:10px;font-weight:800;letter-spacing:.09em;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:4px 10px;margin-bottom:7px}
+.tt-cta{flex:0 0 auto;display:inline-flex;align-items:center;gap:5px;background:var(--blue);color:#fff;text-decoration:none;font-size:13px;font-weight:800;padding:11px 16px;border-radius:12px;white-space:nowrap;box-shadow:0 10px 20px -14px rgba(59,109,252,.8)}
+.tt-cta:hover{background:var(--blue-dark)}
+.tt-grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px}
+@media (max-width:1024px){ .tt-grid{grid-template-columns:repeat(2,minmax(0,1fr))} }
+@media (max-width:640px){ .tt-grid{grid-template-columns:1fr;gap:8px} .tt-cta{width:100%;justify-content:center} .tt-sec{padding-top:20px} }
+.tt-card{display:flex;flex-direction:column;gap:5px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:13px 14px;text-decoration:none;color:var(--text);min-width:0;box-shadow:var(--shadow-s);transition:border-color .16s ease,transform .16s ease}
+.tt-card:hover{border-color:var(--blue);transform:translateY(-2px)}
+.tt-cat{align-self:flex-start;font-size:10px;font-weight:800;color:#1F2F6B;background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:3px 8px;line-height:1.25;white-space:nowrap}
+.tt-card b{font-size:14px;font-weight:800;color:var(--ink);line-height:1.3;word-break:keep-all}
+html[lang="ko"] .tt-card b{font-weight:600}
+.tt-card small{font-size:10.5px;color:var(--muted);line-height:1.3}
+.tt-pop{display:flex;align-items:center;gap:6px;flex-wrap:wrap;line-height:1.2}
+.tt-pop em{font-style:normal;font-size:10px;font-weight:800;color:var(--blue-dark);background:var(--blue-soft);border:1px solid var(--blue-line);border-radius:999px;padding:2px 7px;white-space:nowrap}
+.tt-pop i{font-style:normal;font-size:13px;letter-spacing:1px;color:#F0B200;line-height:1;white-space:nowrap}
+.tt-pop u{text-decoration:none;font-size:10.5px;font-weight:800;color:#7a5a00;background:var(--yellow-soft);border:1px solid rgba(253,193,33,.55);border-radius:999px;padding:2px 6px;line-height:1.25}
+.tt-card p{margin:2px 0 0;font-size:11.5px;line-height:1.5;color:#4B5563;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;word-break:keep-all}
+html[lang="en"] .tt-card p,html[lang="th"] .tt-card p{word-break:normal;overflow-wrap:anywhere}
+
+/* ============================================================
+   [2026-12-27] 히어로 → 초슬림 카테고리 그리드
+   롤링 캐러셀·좌우 화살표·dot 제거 · 7장 카테고리 카드가 한눈에 (PC 4열 2줄 · 태블릿 3열 · 모바일 2열 · 높이 ~104~124px)
+   카드당 대표 이미지 1장(우측 라운드 썸네일)만 · 기울어진 콜라주 없음 · 제목/한 줄/버튼 잘림 없음
+   ============================================================ */
+.hero-sec{padding:12px 0 2px;background:var(--band)}
+.hero-view{overflow:visible;padding:0;margin-top:0}
+.hero-track{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px;align-items:stretch;transform:none !important;transition:none;will-change:auto}
+.hero-track .slide,.hero-track .hc{flex:none;width:auto;min-width:0;height:auto;min-height:110px;padding:8px 11px;border-radius:16px;display:flex;flex-direction:column;align-items:flex-start;text-align:left;overflow:hidden}
+.hc-copy{flex:1 1 auto;min-width:0;width:100%;max-width:none;padding-right:58px;overflow:visible}
+.hc .kicker{display:inline-flex;font-size:8.5px;padding:2px 7px;letter-spacing:.03em;line-height:1.25;max-width:100%;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hc h1,.hc h2{margin:3px 0 0;font-size:13.5px;line-height:1.22;max-width:100%;letter-spacing:-.02em;white-space:normal;overflow:visible}
+.hc p{margin:1px 0 0;font-size:9px;line-height:1.28;max-width:100%;white-space:normal;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+.hc .hero-cta{position:static;margin:3px 0 0;font-size:9.4px;padding:3px 8px;border-radius:999px;box-shadow:none;line-height:1.25;max-width:100%;white-space:nowrap;overflow:visible;text-overflow:clip;z-index:3}
+/* 대표 이미지 1장 — 우측 라운드 썸네일 */
+.hc-art{position:absolute !important;left:auto !important;right:8px;top:8px;bottom:8px;width:62px !important;height:auto !important;aspect-ratio:auto !important;z-index:1;pointer-events:none;border-radius:12px;overflow:hidden;background:#fff;box-shadow:0 8px 16px -12px rgba(16,24,40,.5)}
+.hc-art .ha{position:absolute !important;inset:0;width:100% !important;height:100% !important;transform:none !important;border:0 !important;border-radius:0 !important;box-shadow:none !important;background:transparent !important;opacity:1 !important;margin:0}
+.hc-art .ha img{width:100%;height:100%;object-fit:cover;display:block}
+.hc-art .ha2,.hc-art .ha3{display:none !important}
+.hc-art .hsp-ha{display:none !important}
+.hc0-fig{position:absolute !important;inset:0 !important;margin:0;border-radius:0 !important;border:0 !important;box-shadow:none !important;transform:none !important;width:100%;height:100%}
+.hc-thumb{position:absolute;inset:0;margin:0}
+.hc-thumb img{width:100%;height:100%;object-fit:cover;display:block}
+.hn-btn,.hero-dots,.hn-count{display:none !important}
+@media (max-width:960px){
+  .hero-track{grid-template-columns:repeat(3,minmax(0,1fr));gap:9px}
+}
+@media (max-width:760px){
+  .hero-track{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .hero-track .slide,.hero-track .hc{min-height:100px;padding:8px 9px;border-radius:14px}
+  .hc-copy{padding-right:46px}
+  .hc .kicker{font-size:7.5px;padding:2px 6px}
+  .hc h1,.hc h2{font-size:11.8px;margin-top:3px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hc p{font-size:8.5px;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden}
+  .hc .hero-cta{font-size:8.6px;padding:3px 7px;margin-top:3px}
+  .hc-art{right:6px;top:6px;bottom:6px;width:42px !important;border-radius:10px}
+  .hc0 .hc-art{right:6px;top:6px;bottom:6px;width:42px !important}
+}
+
+/* [2026-12-27] 필터 칩·카테고리 버튼 — 선택/호버 공식 블루 #3B6DFC 통일 (검정 선택/호버 제거) */
+html[lang] .chip:hover{background:#EEF3FF;border-color:#3B6DFC;color:#2552D9}
+html[lang] .chip.on,html[lang] .chip.on:hover{background:#3B6DFC;border-color:#3B6DFC;color:#FFFFFF}
+html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
 </style>
 </head>
 <body>
@@ -2055,7 +1930,7 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
       <button class="nav-item" type="button" onclick="navGo('kr')" data-i18n="nav.kr">한국 합포장</button>
       <button class="nav-item" type="button" onclick="navGo('groupbuy')"><span data-i18n="nav.group">공동구매</span><span class="pill" data-i18n="nav.groupPill">Prepaid</span></button>
       <button class="nav-item" type="button" onclick="navGo('request')"><span data-i18n="nav.req">이거 사주세요</span><span class="pill blue" data-i18n="nav.reqPill">요청</span></button>
-      <button class="nav-item hsp-nav" type="button" onclick="navGo('hotspots')" data-i18n="nav.hotspots">한국 핫플</button>
+      <a class="nav-item hsp-nav" href="./trip/" data-i18n="nav.trip">한국 여행하기</a>
       <button class="nav-item" type="button" onclick="navGo('new')" data-i18n="nav.new">신상·출시 예정</button>
     </nav>
     <div class="hd-actions">
@@ -2118,7 +1993,7 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
 
 <section class="hero-sec">
   <div class="wrap">
-    <div class="hero" id="hero" aria-roledescription="carousel" aria-label="iamregent picks">
+    <div class="hero" id="hero" aria-roledescription="category cards" aria-label="iamregent picks">
       <div class="hero-view" id="heroView">
         <div class="hero-track" id="heroTrack">
 
@@ -2134,16 +2009,14 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
 
           <div class="slide hc hsp-hero" role="link" tabindex="0" onclick="heroGo('hotspots')" onkeydown="heroKey(event,'hotspots')">
             <div class="hc-copy">
-              <span class="kicker" data-i18n="hc6.kicker">K-HOTSPOTS · 포토스팟</span>
-              <h2 data-i18n="hc6.title">한국 핫플 · 포토스팟</h2>
-              <p data-i18n="hc6.sub">BTS 성지 · 디올 성수 · 올리브영 · 한사모 · 경복궁</p>
+              <span class="kicker" data-i18n="hc6.kicker">KOREA TRAVEL · 여행 가이드</span>
+              <h2 data-i18n="hc6.title">한국 여행의 모든 것</h2>
+              <p data-i18n="hc6.sub">핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물</p>
             </div>
             <div class="hc-art hsp-hero-art" aria-hidden="true">
-              <figure class="hsp-ha ha1"><span>💜</span><b>BTS</b></figure>
-              <figure class="hsp-ha ha2"><span>☕</span><b>성수</b></figure>
-              <figure class="hsp-ha ha3"><span>🎭</span><b>한복</b></figure>
+              <figure class="hc-thumb"><img src="trip/img/gyeongbok.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
             </div>
-            <span class="hero-cta" data-i18n="hc6.cta">핫플 보러 가기 →</span>
+            <span class="hero-cta" data-i18n="hc6.cta">여행 가이드 보기 →</span>
           </div>
 
           <div class="slide hc hc1" role="link" tabindex="0" onclick="heroGo('newdrop')" onkeydown="heroKey(event,'newdrop')">
@@ -2218,10 +2091,6 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
 
         </div>
       </div>
-      <button class="hn-btn hn-prev" type="button" onclick="heroStep(-1)" aria-label="이전 배너" title="이전 배너" data-i18n-aria="hc.prev"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.5 5.5 8 12l6.5 6.5"/></svg></button>
-      <button class="hn-btn hn-next" type="button" onclick="heroStep(1)" aria-label="다음 배너" title="다음 배너" data-i18n-aria="hc.next"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9.5 5.5 16 12l-6.5 6.5"/></svg></button>
-      <div class="hero-dots" id="heroDots"></div>
-      <span class="hn-count" id="heroCount">1 / 3</span>
     </div>
   </div>
 </section>
@@ -2317,18 +2186,24 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
       </div>
     </div>
   </section>
-  <section class="sec band hsp" id="hotspots" aria-labelledby="hspTitle">
+
+  <!-- [2026-12-27] 한국 여행의 모든 것 — 콤팩트 티저 (쇼핑 흐름을 방해하지 않는 한 줄형 미리보기 → ./trip/) -->
+  <section class="sec tt-sec" id="tripTeaser" aria-labelledby="ttTitle">
     <div class="wrap">
-      <div class="sec-head">
+      <div class="tt-head">
         <div>
-          <span class="hsp-kicker" data-i18n="hsp.kicker">K-HOTSPOTS · PHOTO SPOTS</span>
-          <h2 class="sec-t" id="hspTitle"><span class="em">📸</span> <span data-i18n="hsp.title">한국 핫플 · 포토스팟</span></h2>
-          <p class="sec-sub" data-i18n="hsp.sub">에디터가 직접 확인한 서울 핫플 17곳과 여행자들의 생생한 인증샷, 그리고 한국 이동 5종 가이드까지 한곳에서!</p>
+          <span class="tt-kicker" data-i18n="tt.kicker">K-HOTSPOTS · 미리보기</span>
+          <h2 class="sec-t" id="ttTitle"><span data-i18n="tt.title">📍 인기 핫플 미리보기</span></h2>
+          <p class="sec-sub" data-i18n="tt.sub">에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.</p>
         </div>
+        <a class="tt-cta" href="./trip/" data-i18n="tt.cta">한국 여행의 모든 것 · 앱 설치 ↗</a>
       </div>
-      <div class="hsp-chips" id="hspChips" role="tablist" aria-label="hotspots filter"></div>
-      <div class="hsp-body" id="hspBody"></div>
-      <p class="hsp-disc" data-i18n="hsp.disclaimer">안내: iamregent는 항공·숙박 예약 및 여행사 업무를 직접 운영하지 않으며, 한국 여행 정보·웰컴 팩 및 합법 파트너 체험 프로그램 연결을 제공합니다. 외부 앱(카카오맵·k.ride 등) 이동·결제 및 체험 일정은 각 서비스·파트너 정책을 따릅니다.</p>
+      <div class="tt-grid">
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c1">💜 BTS 성지</span><b data-i18n="tt.1.name">하이브 (HYBE) 용산 사옥</b><small data-i18n="tt.1.area">용산·신용산</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.1.pose">건물 건너편 횡단보도에서 로우앵글로 전경이 다 들어오게, 손 하트·뒷모습 인증샷.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c2">☕ 럭셔리 카페</span><b data-i18n="tt.2.name">디올 성수 (Dior Seongsu + Café Dior)</b><small data-i18n="tt.2.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.2.pose">정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c3">💄 K-뷰티 핫플</span><b data-i18n="tt.3.name">올리브영N 성수</b><small data-i18n="tt.3.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.3.pose">외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c4">🎭 체험</span><b data-i18n="tt.4.name">경복궁 한복 체험</b><small data-i18n="tt.4.area">종로·경복궁</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.4.pose">근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면.</span></p></a>
+      </div>
     </div>
   </section>
 </main>
@@ -2732,16 +2607,6 @@ html[lang="en"] .hsp-disc,html[lang="th"] .hsp-disc{word-break:normal;overflow-w
         </form>
       </div>
     </div>
-  </div>
-</div>
-
-<div class="ov" id="hotspotPostOv" onclick="if(event.target===this)hspClosePost()">
-  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="hpTitle">
-    <div class="sheet-head">
-      <strong id="hpTitle" data-i18n="hp.title">📸 다녀온 곳 올리기</strong>
-      <button class="x-btn" type="button" onclick="hspClosePost()" aria-label="close">✕</button>
-    </div>
-    <div id="hpBody"></div>
   </div>
 </div>
 
@@ -4238,10 +4103,14 @@ var POLICIES = {
   }
 };
 
-/* [2026-12-27] iamregent 한국 핫플 · 포토스팟 */
-Object.assign(STR.ko, {"nav.hotspots": "한국 핫플", "hsp.kicker": "K-HOTSPOTS · PHOTO SPOTS", "hsp.title": "한국 핫플 · 포토스팟", "hsp.sub": "에디터가 직접 확인한 서울 핫플 17곳과 여행자들의 생생한 인증샷, 그리고 한국 이동 5종 가이드까지 한곳에서!", "hp.title": "📸 다녀온 곳 올리기", "hc6.kicker": "K-HOTSPOTS · 포토스팟", "hc6.title": "한국 핫플 · 포토스팟", "hc6.sub": "BTS 성지 · 디올 성수 · 올리브영 · 한사모 · 경복궁", "hc6.cta": "핫플 보러 가기 →", "hsp.disclaimer": "안내: iamregent는 항공·숙박 예약 및 여행사 업무를 직접 운영하지 않으며, 한국 여행 정보·웰컴 팩 및 합법 파트너 체험 프로그램 연결을 제공합니다. 외부 앱(카카오맵·k.ride 등) 이동·결제 및 체험 일정은 각 서비스·파트너 정책을 따릅니다."});
-Object.assign(STR.en, {"nav.hotspots": "K-Hotspots", "hsp.kicker": "K-HOTSPOTS · PHOTO SPOTS", "hsp.title": "K-Hotspots & Photo Spots", "hsp.sub": "17 editor-verified Seoul hotspots, real traveler photos, and a 5-part Korea transit guide — all in one place.", "hp.title": "📸 Share a place you visited", "hc6.kicker": "K-HOTSPOTS · PHOTO SPOTS", "hc6.title": "K-Hotspots & Photo Spots", "hc6.sub": "BTS spots · Dior Seongsu · Olive Young · Hansamo · Gyeongbokgung", "hc6.cta": "Explore hotspots →", "hsp.disclaimer": "Note: iamregent does not operate flights, hotels, or direct travel agency services. We provide curated Korea travel info, welcome packs, and connections to licensed partner experiences. Navigation, payments, and schedules follow each external app or partner's policy."});
-Object.assign(STR.th, {"nav.hotspots": "พิกัดเกาหลี", "hsp.kicker": "K-HOTSPOTS · PHOTO SPOTS", "hsp.title": "พิกัดยอดฮิต · จุดถ่ายรูปเกาหลี", "hsp.sub": "17 พิกัดยอดฮิตในโซลที่บรรณาธิการตรวจสอบแล้ว รีวิวรูปจริงจากนักท่องเที่ยว และคู่มือเดินทาง 5 แบบในหนึ่งเดียว!", "hp.title": "📸 แชร์สถานที่ที่คุณไปมา", "hc6.kicker": "พิกัดเกาหลี · จุดถ่ายรูป", "hc6.title": "พิกัดยอดฮิตเกาหลี", "hc6.sub": "จุด BTS · Dior Seongsu · Olive Young · ฮันซาโม · คยองบกกุง", "hc6.cta": "ดูพิกัดเลย →", "hsp.disclaimer": "หมายเหตุ: iamregent ไม่ได้ให้บริการจองตั๋วเครื่องบิน โรงแรม หรือบริษัทนำเที่ยวโดยตรง เราให้บริการข้อมูลท่องเที่ยว ชุดต้อนรับ และเชื่อมต่อโปรแกรมประสบการณ์จากพาร์ทเนอร์ที่ถูกกฎหมาย การเดินทาง การชำระเงิน และตารางกิจกรรมเป็นไปตามเงื่อนไขของแอปหรือพาร์ทเนอร์นั้น ๆ"});
+
+/* [2026-12-27] 한국 여행의 모든 것 → 전용 웹앱 ./trip/ 진입 (핫플·인증샷·이동 가이드는 trip 안으로 분리) */
+Object.assign(STR.ko, {"nav.trip": "한국 여행하기", "qk.trip": "한국 여행", "hc6.kicker": "KOREA TRAVEL · 여행 가이드", "hc6.title": "한국 여행의 모든 것", "hc6.sub": "핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물", "hc6.cta": "여행 가이드 보기 →", "rq.tripMemo": "한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요."});
+Object.assign(STR.en, {"nav.trip": "Korea Trip", "qk.trip": "Korea Travel", "hc6.kicker": "KOREA TRAVEL · TRAVEL GUIDE", "hc6.title": "All About Korea Trip", "hc6.sub": "17 hotspots · 5 transit guides · photos · pre-trip essentials", "hc6.cta": "View travel guide →", "rq.tripMemo": "Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date."});
+Object.assign(STR.th, {"nav.trip": "เที่ยวเกาหลี", "qk.trip": "เที่ยวเกาหลี", "hc6.kicker": "KOREA TRAVEL · คู่มือเที่ยวเกาหลี", "hc6.title": "ทุกเรื่องเที่ยวเกาหลี", "hc6.sub": "17 พิกัด · คู่มือเดินทาง 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "hc6.cta": "ดูคู่มือท่องเที่ยว →", "rq.tripMemo": "สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง"});
+Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.", "tt.cta": "한국 여행의 모든 것 · 앱 설치 ↗", "tt.popLbl": "인기 · 추천도", "tt.c1": "💜 BTS 성지", "tt.c2": "☕ 럭셔리 카페", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "하이브 (HYBE) 용산 사옥", "tt.1.area": "용산·신용산", "tt.1.pose": "건물 건너편 횡단보도에서 로우앵글로 전경이 다 들어오게, 손 하트·뒷모습 인증샷.", "tt.2.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.2.area": "성수", "tt.2.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.3.name": "올리브영N 성수", "tt.3.area": "성수", "tt.3.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
+Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 editor-verified hotspots — photo spot, pose guide and popularity score. All 17 live in the travel app (iamregent Trip).", "tt.cta": "Korea Travel Guide · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "💜 BTS Spots", "tt.c2": "☕ Luxury Café", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "HYBE HQ Yongsan", "tt.1.area": "Yongsan", "tt.1.pose": "From the crosswalk opposite, shoot low-angle to fit the whole building — try a hand-heart or a back-view shot.", "tt.2.name": "Dior Seongsu + Café Dior", "tt.2.area": "Seongsu", "tt.2.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.3.name": "Olive Young N Seongsu", "tt.3.area": "Seongsu", "tt.3.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
+Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่บรรณาธิการตรวจสอบ — จุดถ่ายรูป ไกด์โพสท่า และคะแนนความนิยม ดูทั้งหมด 17 แห่งในแอปท่องเที่ยว (iamregent Trip).", "tt.cta": "คู่มือเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "💜 จุด BTS", "tt.c2": "☕ คาเฟ่แบรนด์หรู", "tt.c3": "💄 บิวตี้ K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "อาคาร HYBE ยงซาน", "tt.1.area": "ยงซาน", "tt.1.pose": "ยืนฝั่งตรงข้ามที่ทางม้าลาย ถ่ายมุมต่ำให้เห็นตัวอาคารเต็มหลัง — ลองโพสต์มือทำหัวใจหรือถ่ายจากด้านหลัง", "tt.2.name": "Dior Seongsu + Café Dior", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.3.name": "Olive Young N Seongsu", "tt.3.area": "ซองซู", "tt.3.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
 </script>
 <script>
 /* ---------- state ---------- */
@@ -4428,7 +4297,6 @@ function setLang(l, manual) {
   renderGroupBuys();
   renderGbRules();
   renderServices();
-  if (typeof renderHotspots === 'function') renderHotspots();
   renderBrandBenefits();
   renderReqList();
   renderCartBar();
@@ -4494,13 +4362,13 @@ function goHero(i) {
 }
 function heroStep(d) { goHero(heroPage + d); restartHero(); }
 function restartHero() {
+  /* [2026-12-27] 히어로 슬림 그리드 — 자동 롤링 없음 (모든 카테고리 카드를 한눈에) */
   clearInterval(heroTimer);
-  heroTimer = setInterval(function () { goHero(heroPage + 1); }, 5200);
 }
 function heroGo(k) {
   if (heroSwipedAt && Date.now() - heroSwipedAt < 400) return;
   if (k === 'hansamo') { openHansamoModal(); return; }
-  if (k === 'hotspots') { navGo('hotspots'); return; }
+  if (k === 'hotspots') { goTrip(); return; }
   if (k === 'newdrop') { curQuery = ''; var qi = el('q'); if (qi) qi.value = ''; var qc = el('qClear'); if (qc) qc.classList.remove('on'); curSort = 'new'; var ss = el('sortSel'); if (ss) ss.value = 'new'; chipGo('all'); scrollTo2('shop'); return; }
   if (k === 'beauty') { chipGo('c:skincare'); scrollTo2('soon'); return; }
   if (k === 'living') { chipGo('c:living'); scrollTo2('shop'); return; }
@@ -4520,7 +4388,7 @@ var QUICK_TILES = [
   { k: 'soon', label: 'nav.new', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 9.5c-6.4 0-10.6 4.6-10.6 11v6.2l-3.2 4.8c-.5.8.1 1.9 1.1 1.9h25.4c1 0 1.6-1.1 1.1-1.9l-3.2-4.8v-6.2c0-6.4-4.2-11-10.6-11z" fill="#E4ECFF" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><path d="M20 37.5a4.2 4.2 0 0 0 8 0" stroke="#3B6DFC" stroke-width="2.8" stroke-linecap="round"/><path d="M24 4.8v2.6" stroke="#FDC121" stroke-width="3.2" stroke-linecap="round"/><path d="M37.5 8.5l.9 2.2 2.2.9-2.2.9-.9 2.2-.9-2.2-2.2-.9 2.2-.9z" fill="#FDC121"/></svg>' },
   { k: 'bkk', label: 'nav.bkk', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 18.5h7M5 24.5h6M7.5 30.5h6" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/><path d="M28.5 8L14.5 27h7.7l-1.9 13.5L35 20.5h-8z" fill="#3B6DFC"/></svg>' },
   { k: 'kr', label: 'nav.kr', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7L8.5 14.6v18.8L24 41l15.5-7.6V14.6z" fill="#E4ECFF" stroke="#3B6DFC" stroke-width="2.6" stroke-linejoin="round"/><path d="M8.5 14.6L24 22.2l15.5-7.6M24 22.2V41" stroke="#3B6DFC" stroke-width="2.6" fill="none" stroke-linejoin="round"/><path d="M24 7.4v14.8" stroke="#FDC121" stroke-width="4" stroke-linecap="round"/></svg>' }
-  ,{ k: 'hotspots', label: 'nav.hotspots', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7a13 13 0 0 1 13 13c0 9.4-13 21-13 21S11 29.4 11 20A13 13 0 0 1 24 7z" fill="#FFE1A6" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24" cy="20" r="4.6" fill="#3B6DFC"/><path d="M8.5 9.5l2 2M39.5 9.5l-2 2" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/></svg>' }
+  ,{ k: 'trip', label: 'qk.trip', ico: '<svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 7a13 13 0 0 1 13 13c0 9.4-13 21-13 21S11 29.4 11 20A13 13 0 0 1 24 7z" fill="#FFE1A6" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><circle cx="24" cy="20" r="4.6" fill="#3B6DFC"/><path d="M8.5 9.5l2 2M39.5 9.5l-2 2" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/></svg>' }
 ];
 function renderQuick() {
   var box = el('quickRow');
@@ -4532,7 +4400,7 @@ function renderQuick() {
   }).join('');
 }
 function quickGo(k) {
-  if (k === 'hotspots') { navGo('hotspots'); return; }
+  if (k === 'trip' || k === 'hotspots') { goTrip(); return; }
   if (k === 'deal') { navGo('deal'); return; }
   if (k === 'soon') { navGo('new'); return; }
   heroGo(k);
@@ -4993,8 +4861,10 @@ function showHansamoCard() {
 }
 
 /* ---------- navigation ---------- */
+/* [2026-12-27] 한국 여행의 모든 것 — 전용 웹앱 iamregent Trip(./trip/)으로 이동 */
+function goTrip() { location.href = './trip/'; }
 function navGo(target, silent) {
-  if (target === 'hotspots') { scrollTo2('hotspots'); return; }
+  if (target === 'hotspots') { goTrip(); return; }
   if (target === 'deal') {
     scrollTo2('deal');
     return;
@@ -6095,6 +5965,31 @@ function openRequestModal() {
   var sh = o.querySelector('.sheet');
   if (sh) sh.scrollTop = 0;
 }
+/* [2026-12-27] 구 #hotspots 해시 → iamregent Trip(./trip/)으로 이동 (옛 링크 보호) */
+function goTripHash() {
+  var l = (typeof lang !== 'undefined' && lang) ? lang : 'th';
+  location.replace('./trip/?lang=' + encodeURIComponent(l));
+}
+/* [2026-12-27] ./trip/ 필수 준비물 버튼 → ./?req=<상품명>&memo=<메모>#request : '이거 사주세요' 모달 자동 열기 + 미리 채움 */
+function openRequestFromQuery() {
+  var qs = null;
+  try { qs = new URLSearchParams(location.search); } catch (e) { return false; }
+  var req = qs.get('req');
+  if (!req) return false;
+  var memo = qs.get('memo') || '';
+  openRequestModal();
+  if (el('rqName')) el('rqName').value = clean(req).slice(0, 90);
+  if (el('rqMemo')) el('rqMemo').value = (clean(memo) || t('rq.tripMemo')).slice(0, 300);
+  if (el('rqBrand')) el('rqBrand').value = '';
+  if (el('rqLink')) el('rqLink').value = '';
+  if (el('rqErr')) { el('rqErr').classList.remove('on'); el('rqErr').textContent = ''; }
+  try {
+    var p = new URLSearchParams(location.search); p.delete('req'); p.delete('memo');
+    var q = p.toString();
+    if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + (q ? '?' + q : '') + '#request');
+  } catch (e2) {}
+  return true;
+}
 function requestFor(id) {
   var p = byId(id);
   navGo('request', true);
@@ -6468,14 +6363,18 @@ function registerSW() {
   renderCart();
   tickClock();
   setInterval(tickClock, 1000);
-  goHero(0);
-  renderHeroDots();
-  restartHero();
+  /* [2026-12-27] 히어로 슬림 그리드 — 캐러셀 초기화/자동 롤링 없음 */
   var deepId = shareParam();
   if (deepId && byId(deepId)) openDetail(deepId);
-  if (location.hash === '#request') openRequestModal();
-  if (location.hash === '#hansamo') openHansamoModal();
+  /* [2026-12-27] 구 #hotspots → ./trip/ · ?req=&memo=#request → 이거 사주세요 자동 열기 + 미리 채움 */
+  if (location.hash === '#hotspots') { goTripHash(); }
+  else {
+    var reqFromQuery = openRequestFromQuery();
+    if (!reqFromQuery && location.hash === '#request') openRequestModal();
+    if (location.hash === '#hansamo') openHansamoModal();
+  }
   window.addEventListener('hashchange', function () {
+    if (location.hash === '#hotspots') { goTripHash(); return; }
     if (location.hash === '#request') openRequestModal();
     if (location.hash === '#hansamo') openHansamoModal();
   });
@@ -6557,895 +6456,5 @@ function submitHansamoPreorder(ev){
 }
 </script>
 
-<script id="iam-hotspots-js">
-/* ---- hotspots-data.js ---- */
-/* ============================================================
-   iamregent · 한국 핫플 · 포토스팟 — 데이터 (KR·EN·TH) · 2026-12-27
-   검증 기준일 2026-12-27 (운영시간·요금은 방문 전 공식 안내 재확인)
-   ============================================================ */
-var HSP_CATS = [
-  { k: 'bts', ico: '💜', label: { ko: 'BTS 성지', en: 'BTS Spots', th: 'จุด BTS' } },
-  { k: 'cafe', ico: '☕', label: { ko: '럭셔리 카페', en: 'Luxury Café', th: 'คาเฟ่แบรนด์หรู' } },
-  { k: 'beauty', ico: '💄', label: { ko: 'K-뷰티 핫플', en: 'K-Beauty', th: 'บิวตี้ K-Beauty' } },
-  { k: 'food', ico: '🍽️', label: { ko: '한국 맛집', en: 'Korean Food', th: 'ร้านอร่อยเกาหลี' } },
-  { k: 'experience', ico: '🎭', label: { ko: '체험', en: 'Experiences', th: 'กิจกรรม' } },
-  { k: 'kdrama', ico: '🎬', label: { ko: 'K-드라마·영화', en: 'K-Drama & Film', th: 'ซีรีส์·ภาพยนตร์เกาหลี' } },
-  { k: 'other', ico: '📍', label: { ko: '기타', en: 'Other', th: 'อื่น ๆ' } }
-];
-function hspCat(k) { for (var i = 0; i < HSP_CATS.length; i++) if (HSP_CATS[i].k === k) return HSP_CATS[i]; return HSP_CATS[HSP_CATS.length - 1]; }
-
-var HSP_SPOTS = [
-  /* ---------------- 💜 BTS 성지 ---------------- */
-  { id: 'yujeong', cat: 'bts', art: 'blue',
-    name: { ko: '유정식당', en: 'Yujeong Restaurant', th: 'ยูจองซิกดัง' },
-    area: { ko: '논현·학동', en: 'Nonhyeon·Hakdong', th: 'นนฮยอน·ฮักดง' },
-    addr: '서울 강남구 도산대로28길 14',
-    hours: { ko: '월–금 10:00–21:30 · 토·일 10:00–20:00', en: 'Mon–Fri 10:00–21:30 · Sat–Sun 10:00–20:00', th: 'จ.–ศ. 10:00–21:30 · ส.–อา. 10:00–20:00' },
-    tip: { ko: 'BTS 연습생 시절 7년 단골집! 흑돼지 돌솥비빔밥(방탄비빔밥)과 포스터 벽 앞에서 인증샷 — 다른 손님 얼굴은 피해 주세요.', en: 'Their 7-year trainee-era regular spot — snap a photo with the black pork bibimbap and poster walls (avoid other guests’ faces).', th: 'ร้านประจำสมัยเป็นเด็กฝึก 7 ปี! ถ่ายรูปคู่ข้าวยำหม้อหิน (ข้าวยำบันทัน) และผนังโปสเตอร์ — ระวังอย่าติดหน้าลูกค้าคนอื่น' },
-    en_addr: '14 Dosan-daero 28-gil, Gangnam-gu' },
-  { id: 'cafehyuga', cat: 'bts', art: 'blue',
-    name: { ko: '카페 휴가', en: 'Cafe Hyuga', th: 'คาเฟ่ ฮยูกา' },
-    area: { ko: '학동', en: 'Hakdong', th: 'ฮักดง' },
-    addr: '서울 강남구 논현로119길 16',
-    hours: { ko: '매일 09:00–21:30 · 음료 주문', en: 'Daily 09:00–21:30 · drink order', th: 'ทุกวัน 09:00–21:30 · สั่งเครื่องดื่ม' },
-    tip: { ko: '멤버들의 초기 숙소를 카페로 개조! 포스트잇 벽과 멤버별 방 앞에서 포토타임 (음료 주문 필수).', en: 'Their first dorm building turned café — photo spot at the sticky-note wall and member rooms (drink order required).', th: 'หอพักแรกของสมาชิกที่เปลี่ยนเป็นคาเฟ่! ถ่ายรูปหน้าผนังโพสต์อิทและห้องของสมาชิก (ต้องสั่งเครื่องดื่ม)' },
-    en_addr: '16 Nonhyeon-ro 119-gil, Gangnam-gu' },
-  { id: 'hybe', cat: 'bts', art: 'blue',
-    name: { ko: '하이브 (HYBE) 용산 사옥', en: 'HYBE HQ Yongsan', th: 'อาคาร HYBE ยงซาน' },
-    area: { ko: '용산·신용산', en: 'Yongsan', th: 'ยงซาน' },
-    addr: '서울 용산구 한강대로 42',
-    hours: { ko: '외관 상시 관람 · 1층 팝업은 기간 한정(Weverse 예약) · 내부 상시 관람 불가', en: 'Exterior anytime · 1F pop-ups limited time (Weverse booking) · inside not open for regular visits', th: 'ดูภายนอกได้ตลอด · ป๊อปอัปชั้น 1 มีเฉพาะบางช่วง (จองผ่าน Weverse) · เข้าด้านในไม่ได้' },
-    tip: { ko: '정문 맞은편 보도에서 광각으로 건물 전체를! HYBE INSIGHT(내부 박물관)는 2023년 폐관 — 출입구 앞 대기는 금지.', en: 'Wide-angle shot of the whole building from the sidewalk opposite the gate. HYBE INSIGHT (museum) closed in 2023 — don’t block the entrance.', th: 'ถ่ายอาคารทั้งหลังมุมกว้างจากฟุตบาทฝั่งตรงข้ามประตู! HYBE INSIGHT (พิพิธภัณฑ์ด้านใน) ปิดตั้งแต่ปี 2023 — ห้ามยืนรอหน้าทางเข้า' },
-    en_addr: '42 Hangang-daero, Yongsan-gu' },
-  { id: 'bluehouse', cat: 'bts', art: 'blue',
-    name: { ko: 'Blue House Nonhyeon (논현 파란집)', en: 'Blue House Nonhyeon', th: 'Blue House Nonhyeon' },
-    area: { ko: '논현동', en: 'Nonhyeon-dong', th: 'นนฮยอนดง' },
-    addr: '서울 강남구 논현동 5-19 3층',
-    hours: { ko: 'Day Visit 1인 $35(주중)·$50(주말) · 약 1시간 · 예약제 (2027-03-31까지 예약 오픈)', en: 'Day Visit $35 weekday / $50 weekend per person · ~1h · booking only (open until 2027-03-31)', th: 'Day Visit $35 (วันธรรมดา) / $50 (สุดสัปดาห์) ต่อคน · ประมาณ 1 ชม. · ต้องจองล่วงหน้า (เปิดจองถึง 31 มี.ค. 2027)' },
-    tip: { ko: 'BTS 데뷔 전 7명이 살던 첫 숙소 3층! 거실·게임룸·7개 침대 포토존. HYBE·BTS 비제휴 독립 운영 공간입니다.', en: 'The 3F flat where all seven lived before debut — living room, game room and 7-bed photo zone. Independently run, not affiliated with HYBE/BTS.', th: 'ห้องพักแรกชั้น 3 ที่ทั้งเจ็ดคนอยู่ก่อนเดบิวต์ — ห้องนั่งเล่น ห้องเกม และโซนถ่ายรูปเตียงทั้ง 7 ดำเนินการอิสระ ไม่ได้สังกัด HYBE/BTS' },
-    en_addr: '3F, 5-19 Nonhyeon-dong, Gangnam-gu' },
-
-  /* ---------------- ☕ 럭셔리 카페 ---------------- */
-  { id: 'dior', cat: 'cafe', art: 'yellow',
-    name: { ko: '디올 성수 (Dior Seongsu + Café Dior)', en: 'Dior Seongsu + Café Dior', th: 'Dior Seongsu + Café Dior' },
-    area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' },
-    addr: '서울 성동구 연무장5길 7',
-    hours: { ko: '매일 11:00–20:00 · 카페 입장 19:00까지 · 네이버 예약(하루 전까지)', en: 'Daily 11:00–20:00 · café last entry 19:00 · Naver booking (by the day before)', th: 'ทุกวัน 11:00–20:00 · เข้าคาเฟ่ได้ถึง 19:00 · จองผ่าน Naver (ล่วงหน้าถึงวันก่อน)' },
-    tip: { ko: '유리 온실 정원 앞에서 인증샷! 카페 디올은 부티크와 예약이 별도 — 하루 전까지 네이버 예약, 동반 3인(총 4인)까지.', en: 'Photo at the glass greenhouse garden! Café Dior is booked separately from the boutique — Naver booking by the day before, up to 4 people.', th: 'ถ่ายรูปหน้าสวนเรือนกระจก! Café Dior ต้องจองแยกจากบูติก — จองผ่าน Naver ล่วงหน้าถึงวันก่อน สูงสุด 4 คน' },
-    en_addr: '7 Yeonmujang 5-gil, Seongdong-gu' },
-  { id: 'lvcafe', cat: 'cafe', art: 'yellow',
-    name: { ko: '르 카페 루이 비통 (메종 서울 4층)', en: 'Le Café Louis Vuitton (Maison Seoul 4F)', th: 'Le Café Louis Vuitton (Maison Seoul ชั้น 4)' },
-    area: { ko: '청담', en: 'Cheongdam', th: 'ชองดัม' },
-    addr: '서울 강남구 압구정로 454 루이비통 메종 서울 4층',
-    hours: { ko: '매일 11:00–21:00 (라스트오더 20:00) · 캐치테이블 예약 권장', en: 'Daily 11:00–21:00 (last order 20:00) · CatchTable booking recommended', th: 'ทุกวัน 11:00–21:00 (สั่งอาหารสุดท้าย 20:00) · แนะนำจองผ่าน CatchTable' },
-    tip: { ko: '돔 모양 책장과 모노그램 디저트! 커피·디저트는 2만 원대~, 애프터눈 티 세트는 1인 98,000원. 청담 구찌 오스테리아 서울(5층)도 같은 거리.', en: 'Dome-shaped book walls and monogram desserts — coffee & desserts from around ₩20,000; afternoon tea set ₩98,000. Gucci Osteria Seoul (5F) is on the same street.', th: 'ชั้นหนังสือโดมและขนมโมโนแกรม — กาแฟ/ขนมเริ่มหลักหมื่นวอน ชุดน้ำชาบ่าย 98,000 วอน Gucci Osteria Seoul (ชั้น 5) อยู่ถนนเดียวกัน' },
-    en_addr: '4F Louis Vuitton Maison Seoul, 454 Apgujeong-ro, Gangnam-gu' },
-
-  /* ---------------- 💄 K-뷰티 핫플 ---------------- */
-  { id: 'oyseongsu', cat: 'beauty', art: 'soft',
-    name: { ko: '올리브영N 성수', en: 'Olive Young N Seongsu', th: 'Olive Young N Seongsu' },
-    area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' },
-    addr: '서울 성동구 연무장7길 13 (팩토리얼 성수)',
-    hours: { ko: '매일 10:00–22:00 (입장 마감 21:45)', en: 'Daily 10:00–22:00 (last entry 21:45)', th: 'ทุกวัน 10:00–22:00 (เข้าสุดท้าย 21:45)' },
-    tip: { ko: '올리브영 최대 규모 5층 매장! 성수역 4번 출구 도보 100m — 서울 대형 매장 중 문 닫는 시간이 제일 빨라요(22:00).', en: 'Olive Young’s biggest store — 5 floors, 100m from Seongsu Stn Exit 4. Closes earlier than other big stores (22:00).', th: 'สาขาใหญ่ที่สุด 5 ชั้น! จากประตูทางออก 4 สถานีซองซูเดิน 100 ม. — ปิดเร็วที่สุดในบรรดาสาขาใหญ่ (22:00)' },
-    en_addr: '13 Yeonmujang 7-gil, Seongdong-gu (Factorial Seongsu)' },
-  { id: 'oymyeongdong', cat: 'beauty', art: 'soft',
-    name: { ko: '올리브영 명동 타운', en: 'Olive Young Myeongdong Town', th: 'Olive Young เมียงดง ทาวน์' },
-    area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' },
-    addr: '서울 중구 명동길 53 1~2층',
-    hours: { ko: '매일 10:00–22:30 (입장 마감 22:20)', en: 'Daily 10:00–22:30 (last entry 22:20)', th: 'ทุกวัน 10:00–22:30 (เข้าสุดท้าย 22:20)' },
-    tip: { ko: '택스리펀드·스마트 반품 가능! 명동역 8번 출구 / 을지로입구역 5번 출구 — 2025년 올리브영 매출 1위 매장.', en: 'Tax refund & smart return available — Myeongdong Stn Exit 8 / Euljiro 1-ga Stn Exit 5. Olive Young’s No.1 store by sales in 2025.', th: 'มี tax refund และ smart return — ออกจากสถานีเมียงดงทางออก 8 / อึลจีโรอิบกูทางออก 5 สาขาที่มียอดขายอันดับ 1 ปี 2025' },
-    en_addr: '1–2F, 53 Myeongdong-gil, Jung-gu' },
-
-  /* ---------------- 🍽️ 한국 맛집 ---------------- */
-  { id: 'kyoja', cat: 'food', art: 'ink',
-    name: { ko: '명동교자 본점', en: 'Myeongdong Kyoja (Main)', th: 'มยองดงเกียวจา (สาขาหลัก)' },
-    area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' },
-    addr: '서울 중구 퇴계로 129',
-    hours: { ko: '매일 10:30–21:00 (라스트오더 20:30) · 설·추석 당일 휴무', en: 'Daily 10:30–21:00 (last order 20:30) · closed Seollal & Chuseok', th: 'ทุกวัน 10:30–21:00 (สั่งสุดท้าย 20:30) · ปิดวันตรุษและชูซอก' },
-    tip: { ko: '1966년부터 칼국수·만두! 2026년 명동역 8번 출구 앞으로 본점이 이전했어요 — 옛 명동10길 주소 말고 퇴계로 129로!', en: 'Kalguksu & dumplings since 1966! The main branch moved in 2026 to right by Myeongdong Stn Exit 8 — go to 129 Toegye-ro, not the old Myeongdong 10-gil address.', th: 'คัลกุกซูและเกี๊ยวตั้งแต่ปี 1966! สาขาหลักย้ายมาใกล้ออกจากสถานีเมียงดงทางออก 8 ในปี 2026 — ไปที่ 129 โทกเยโร ไม่ใช่ที่อยู่เดิม' },
-    en_addr: '129 Toegye-ro, Jung-gu (Myeongdong Stn Exit 8)' },
-  { id: 'mindari', cat: 'food', art: 'ink',
-    name: { ko: '능동미나리 성수', en: 'Neungdong Minari Seongsu', th: 'นึงดงมินารี ซองซู' },
-    area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' },
-    addr: '서울 성동구 연무장길 42 1~2층',
-    hours: { ko: '월–금 09:30–24:00 · 토·일 09:00–24:00 (라스트오더 23:30)', en: 'Mon–Fri 09:30–24:00 · Sat–Sun 09:00–24:00 (last order 23:30)', th: 'จ.–ศ. 09:30–24:00 · ส.–อา. 09:00–24:00 (สั่งสุดท้าย 23:30)' },
-    tip: { ko: '미나리 곰탕·육회비빔밥으로 줄 서는 집! 예약·앱 대기 불가 → 현장 대기만. 성수역 4번 출구 도보 4분, 문 여는 시간 직후가 한가해요.', en: 'Famous for minari (water dropwort) gomtang & beef tartare bibimbap. Walk-in queue only (no reservations) — 4 min from Seongsu Stn Exit 4; go right at opening.', th: 'ขึ้นชื่อมินารีโคมทังและข้าวยำเนื้อสด ต้องต่อคิวหน้าร้านเท่านั้น (ไม่รับจอง) — เดิน 4 นาทีจากทางออก 4 สถานีซองซู ไปช่วงเปิดร้านจะคนน้อย' },
-    en_addr: '1–2F, 42 Yeonmujang-gil, Seongdong-gu' },
-
-  /* ---------------- 🎭 체험 ---------------- */
-  { id: 'hansamo', cat: 'experience', art: 'duo', img: 'img/hansamo-card.webp', cta: 'hansamo',
-    name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนระบำเกาหลีดั้งเดิม ฮันซาโม' },
-    area: { ko: '한사모 댄스컴퍼니', en: 'Hansamo Dance Company', th: 'ฮันซาโม แดนซ์ คัมปานี' },
-    addr: '',
-    hours: { ko: '사전예약 접수 중 · 희망 일정 접수 후 담당자 안내', en: 'Pre-booking open · we confirm schedule after you apply', th: 'เปิดจองล่วงหน้า · เจ้าหน้าที่จะติดต่อกลับเพื่อยืนยันวัน' },
-    tip: { ko: '한복 입고 한국전통춤 한 곡! 아래 버튼으로 사전예약 신청을 바로 접수할 수 있어요.', en: 'Try a Korean traditional dance in hanbok — tap the button to send a pre-booking request.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบก — กดปุ่มด้านล่างเพื่อส่งคำขอจองล่วงหน้า' } },
-
-  { id: 'gyeongbok', cat: 'experience', art: 'duo',
-    name: { ko: '경복궁 한복 체험', en: 'Gyeongbokgung Hanbok Experience', th: 'ชุดฮันบกที่พระราชวังคยองบกกุง' },
-    area: { ko: '종로·경복궁', en: 'Jongno·Gyeongbokgung', th: 'จงโน·คยองบกกุง' },
-    addr: '서울 종로구 사직로 161',
-    hours: { ko: '화요일 휴궁 · 1~2·11~12월 09:00–17:00(입장 마감 16:00) · 3~5·9~10월 09:00–18:00 · 6~8월 09:00–18:30', en: 'Closed Tue · Nov–Feb 09:00–17:00 (last entry 16:00) · Mar–May/Sep–Oct 09:00–18:00 · Jun–Aug 09:00–18:30', th: 'ปิดวันอังคาร · พ.ย.–ก.พ. 09:00–17:00 (เข้าสุดท้าย 16:00) · มี.ค.–พ.ค./ก.ย.–ต.ค. 09:00–18:00 · มิ.ย.–ส.ค. 09:00–18:30' },
-    tip: { ko: '한복 착용 시 입장 무료! 근정전 정면 마당이 인생샷 포인트 — 한복 대여점은 경복궁역·안국역 주변에 많아요.', en: 'Free entry in hanbok! The front courtyard of Geunjeongjeon is the money shot — rental shops cluster around Gyeongbokgung & Anguk stations.', th: 'ใส่ฮันบกเข้าฟรี! ลานหน้าพระที่นั่งคึนจองจอนคือจุดถ่ายรูปเด็ด — ร้านเช่าฮันบกอยู่รอบสถานีคยองบกกุงและอันกุก' },
-    en_addr: '161 Sajik-ro, Jongno-gu' },
-  { id: 'strawberry', cat: 'experience', art: 'duo',
-    name: { ko: '양평 두물머리 딸기 체험', en: 'Yangpyeong Dumulmeori Strawberry Picking', th: 'เก็บสตรอว์เบอร์รีที่ยังพยอง Dumulmeori' },
-    area: { ko: '양평 (서울 근교)', en: 'Yangpyeong (near Seoul)', th: 'ยางพยอง (ชานโซล)' },
-    addr: '경기 양평군 양서면 두물머리길 108-22',
-    hours: { ko: '12월~5월 말 · 12~2월 400g 16,000원 / 800g 21,000원 · 평일 14:00, 주말 11·13·14·15시 · 수요일 휴무 · 사전예약 필수', en: 'Dec–late May · Dec–Feb 400g ₩16,000 / 800g ₩21,000 · weekdays 14:00, weekends 11/13/14/15h · closed Wed · booking required', th: 'ธ.ค.–ปลาย พ.ค. · ธ.ค.–ก.พ. 400 กรัม 16,000 วอน / 800 กรัม 21,000 วอน · วันธรรมดา 14:00 เสาร์–อาทิตย์ 11/13/14/15 น. · ปิดพุธ · ต้องจองล่วงหน้า' },
-    tip: { ko: '비닐하우스에서 겨울~봄 딸기 따기! 12~1월은 딸기가 적게 익어요. 예약 031-771-0551 · 두물머리 산책과 함께 코스로.', en: 'Pick strawberries in a greenhouse from winter to spring (fewer in Dec–Jan). Book 031-771-0551 — pair with a Dumulmeori riverside walk.', th: 'เก็บสตรอว์เบอร์รีในโรงเรือนตั้งแต่ฤดูหนาวถึงใบไม้ผลิ (ธ.ค.–ม.ค. ผลน้อย) จอง 031-771-0551 — เดินเล่นริมน้ำ Dumulmeori ต่อได้' },
-    en_addr: '108-22 Dumulmeori-gil, Yangseo-myeon, Yangpyeong-gun, Gyeonggi' },
-
-  /* ---------------- 🎬 K-드라마·영화 ---------------- */
-  { id: 'hikr', cat: 'kdrama', art: 'purple',
-    name: { ko: '하이커 그라운드 (HiKR Ground)', en: 'HiKR Ground', th: 'HiKR Ground' },
-    area: { ko: '종각·청계천', en: 'Jonggak·Cheonggyecheon', th: 'จงกัก·ชองกเยชอน' },
-    addr: '서울 중구 청계천로 40 한국관광공사 1~5층',
-    hours: { ko: '1~4층 화~일 10:00–20:00 (입장 마감 19:40) · 5층 매일 · 월요일 1~4층 휴무 · 입장 무료', en: 'Floors 1–4 Tue–Sun 10:00–20:00 (last entry 19:40) · 5F daily · floors 1–4 closed Mon · free entry', th: 'ชั้น 1–4 อังคาร–อาทิตย์ 10:00–20:00 (เข้าสุดท้าย 19:40) · ชั้น 5 ทุกวัน · ชั้น 1–4 ปิดวันจันทร์ · เข้าฟรี' },
-    tip: { ko: '한국관광공사 K-콘텐츠 체험관! K-팝 무대·미디어월 포토존 무료 — 종각역 5번 출구 220m. K-드라마 전시는 시즌 한정(2026-11 종료)이라 방문 전 공지 확인.', en: 'Korea Tourism Org’s K-content play space — free K-pop stage & media-wall photo zones, 220m from Jonggak Stn Exit 5. K-drama exhibitions are seasonal (Nov 2026 one ended) — check notices.', th: 'พื้นที่體驗 K-content ของ ททท.เกาหลี — โซนถ่ายรูปเวที K-pop และผนังสื่อฟรี ห่างจากทางออก 5 สถานีจงกัก 220 ม. นิทรรศการซีรีส์จัดเป็นฤดูกาล (รอบ พ.ย. 2026 จบแล้ว) — เช็กประกาศก่อนไป' },
-    en_addr: '40 Cheonggyecheon-ro, Jung-gu (KTO 1–5F)' },
-  { id: 'baegun', cat: 'kdrama', art: 'purple',
-    name: { ko: '백운시장 · 팔도건어물 (오징어게임)', en: 'Baegun Market · Paldo Dried Seafood (Squid Game)', th: 'ตลาดแพกウン · ร้านปลาแห้งพัลโด (Squid Game)' },
-    area: { ko: '도봉·쌍문동', en: 'Dobong·Ssangmun', th: 'โดบง·ซังมุนดง' },
-    addr: '서울 도봉구 삼양로154길 36',
-    hours: { ko: '시장 점포마다 다름 (시장 거리 12:00–24:00 지도 표시)', en: 'Varies by stall (market street listed 12:00–24:00 on maps)', th: 'แต่ละร้านไม่เหมือนกัน (แผนที่แสดงถนนตลาด 12:00–24:00)' },
-    tip: { ko: '기훈이 사는 쌍문동, 상우 어머니의 건어물집 실제 촬영지! 쌍문역이 아니라 우이신설선 솔밭공원역 1번 출구 도보 3분 — 물건을 사고 양해를 구해 촬영하세요.', en: 'Gi-hun’s Ssangmun-dong — the real stall of Sang-woo’s mother. Take the Ui-Sinseol Line, Solbat Park Stn Exit 1 (3 min walk), not Ssangmun Stn. Buy something and ask before photographing.', th: 'ซังมุนดงของคีฮุน — ร้านปลาแห้งของแม่ซังอูถ่ายทำจริง นั่งรถไฟสายอึยชินซอลลงสถานีซลบัดพาร์ก ทางออก 1 (เดิน 3 นาที) ไม่ใช่สถานีซังมุน — ซื้อของแล้วขอถ่ายรูปก่อน' },
-    en_addr: '36 Samyang-ro 154-gil, Dobong-gu (Paldo Dried Seafood)' },
-  { id: 'cussw', cat: 'kdrama', art: 'purple',
-    name: { ko: 'CU 쌍문우이천점 (오징어게임)', en: 'CU Ssangmun Uicheon (Squid Game)', th: 'CU ซังมุนอึยชอน (Squid Game)' },
-    area: { ko: '도봉·쌍문동', en: 'Dobong·Ssangmun', th: 'โดบง·ซังมุนดง' },
-    addr: '서울 도봉구 우이천로39길 11',
-    hours: { ko: '편의점 영업시간 (방문 전 지도 앱 확인)', en: 'Convenience-store hours (check maps before visiting)', th: 'เวลาเปิดของร้านสะดวกซื้อ (เช็กในแผนที่ก่อนไป)' },
-    tip: { ko: '1화에서 기훈과 오일남이 소주·라면을 나눈 그 편의점! 바깥 초록 의자·테이블이 포토존 — 이용 고객 자리이니 비워 주세요.', en: 'The store where Gi-hun and Il-nam shared soju and ramyeon in Ep.1 — the green chairs and table outside are the photo spot; give the seats to customers.', th: 'ร้านสะดวกซื้อที่คีฮุนกับอิลนัมกินโซจูกับรามยอนในตอนที่ 1 — เก้าอี้เขียวและโต๊ะด้านนอกคือจุดถ่ายรูป รบกวนคืนที่นั่งให้ลูกค้าเมื่อมีคนมา' },
-    en_addr: '11 Uicheon-ro 39-gil, Dobong-gu' },
-  { id: 'tapgol', cat: 'kdrama', art: 'purple',
-    name: { ko: '탑골공원 (오징어게임 시즌2)', en: 'Tapgol Park (Squid Game S2)', th: 'สวนทับโกล (Squid Game ซีซัน 2)' },
-    area: { ko: '종로·종각', en: 'Jongno·Jonggak', th: 'จงโน·จงกัก' },
-    addr: '서울 종로구 종로 99',
-    hours: { ko: '11~2월 09:00–17:00 · 3~10월 09:00–18:00 · 무료', en: 'Nov–Feb 09:00–17:00 · Mar–Oct 09:00–18:00 · free', th: 'พ.ย.–ก.พ. 09:00–17:00 · มี.ค.–ต.ค. 09:00–18:00 · ฟรี' },
-    tip: { ko: '시즌2에서 영희가 “무궁화 꽃이 피었습니다”를 부르던 그 공원! 종로3가역 1번 출구 — 무료 공원, 팔각정과 은행나무 앞이 포토존.', en: 'The park where Young-hee calls “Red Light, Green Light” in Season 2 — Jongno 3-ga Stn Exit 1. Free park; the pavilion and ginkgo tree are the photo spots.', th: 'สวนที่ยองฮีเรียกเกม “ดอกไม้แดงบานแล้ว” ในซีซัน 2 — สถานีจงโนซัมกาทางออก 1 สวนฟรี ศาลาแปดเหลี่ยมและต้นแปะก๊วยคือจุดถ่ายรูป' },
-    en_addr: '99 Jong-ro, Jongno-gu' }
-];
-
-/* ---- hotspots-guides.js ---- */
-/* ============================================================
-   한국 이동 5종 가이드 (지하철·교통카드 · 택시 k.ride · 버스 카카오맵 · 한강버스 · 카카오 T 바이크)
-   검증 2026-12-27 · 공식 안내 기준 · 수수료·운항시간은 방문일 재확인
-   ============================================================ */
-var HSP_APPS = [
-  { id: 'kakaomap', ico: '🗺️', name: { ko: '카카오맵', en: 'KakaoMap', th: 'KakaoMap' },
-    sub: { ko: '버스·지하철·도보 길찾기', en: 'Bus · subway · walk directions', th: 'นำทาง รถเมล์·รถไฟใต้ดิน·เดิน' },
-    android: 'https://play.google.com/store/apps/details?id=net.daum.android.map', ios: 'https://apps.apple.com/kr/app/id304608425', art: 'green' },
-  { id: 'kakaometro', ico: '🚇', name: { ko: '카카오지하철', en: 'KakaoMetro', th: 'KakaoMetro' },
-    sub: { ko: '노선도·출구·실시간 열차', en: 'Subway map · exits · live trains', th: 'แผนที่เส้นทาง ทางออก รถไฟเรียลไทม์' },
-    android: 'https://play.google.com/store/apps/details?id=net.orizinal.subway', ios: 'https://apps.apple.com/kr/app/id1095533900', art: 'blue' },
-  { id: 'kride', ico: '🚕', name: { ko: 'k.ride', en: 'k.ride', th: 'k.ride' },
-    sub: { ko: '외국인 전용 택시 호출 (카카오모빌리티)', en: 'Taxi for foreign visitors (Kakao Mobility)', th: 'เรียกแท็กซี่สำหรับชาวต่างชาติ (Kakao Mobility)' },
-    android: 'https://play.google.com/store/apps/details?id=com.kakaomobility.kride', ios: 'https://apps.apple.com/kr/app/id6474654222', web: 'https://kride.kakaomobility.com/?lang=en', art: 'yellow' }
-];
-
-var HSP_GUIDE_ORDER = ['subway', 'taxi', 'bus', 'hangang', 'bike'];
-
-var HSP_GUIDES = {
-  subway: {
-    ico: '🚇', art: 'blue',
-    chip: { ko: '지하철·교통카드', en: 'Subway & Cards', th: 'รถไฟใต้ดิน·บัตร' },
-    title: { ko: '서울 지하철 · 교통카드', en: 'Seoul Subway & Transit Card', th: 'รถไฟใต้ดินโซล · บัตรโดยสาร' },
-    lead: { ko: 'T-money 한 장 또는 기후동행카드 단기권으로 서울 지하철·버스를 편하게! 같은 카드로 30분 내 무료 환승.', en: 'One T-money card or a Climate Card short-term pass covers Seoul subway & buses — free transfers within 30 minutes on the same card.', th: 'ใช้บัตร T-money หนึ่งใบ หรือบัตร Climate Card แบบระยะสั้น ขึ้นรถไฟและรถเมล์โซลได้สบาย เปลี่ยนสายฟรีภายใน 30 นาทีด้วยบัตรเดียวกัน' },
-    steps: [
-      { t: { ko: '교통카드 고르기', en: 'Pick your card', th: 'เลือกบัตร' }, li: [
-        { b: { ko: 'T-money (티머니)', en: 'T-money', th: 'T-money' }, s: { ko: '편의점에서 3,000~5,000원에 사서 현금 충전 — 지하철·버스·택시·편의점 어디서나. 가장 기본!', en: 'Buy at a convenience store for ₩3,000–5,000 and top up with cash — subway, bus, taxi and convenience stores. The default.', th: 'ซื้อที่ร้านสะดวกซื้อ 3,000–5,000 วอน เติมเงินสด — ใช้ได้ทั้งรถไฟ รถเมล์ แท็กซี่ และร้านสะดวกซื้อ พื้นฐานที่สุด' } },
-        { b: { ko: '기후동행카드 단기권 (Climate Card)', en: 'Climate Card short-term pass', th: 'Climate Card แบบระยะสั้น' }, s: { ko: '서울 지하철 + 서울 버스 무제한! 1일 5,000 · 2일 8,000 · 3일 10,000 · 5일 15,000 · 7일 20,000원 (+ 실물카드 3,000원). 인천공항 T1·T2 하차 OK · 신분당선·GTX·광역버스 불가.', en: 'Unlimited Seoul subway + Seoul buses: 1-day ₩5,000 · 2-day ₩8,000 · 3-day ₩10,000 · 5-day ₩15,000 · 7-day ₩20,000 (+ ₩3,000 card). Valid to Incheon Airport T1·T2 alighting; not valid on Shinbundang, GTX or wide-area buses.', th: 'รถไฟโซล + รถเมล์โซล ไม่จำกัด: 1 วัน 5,000 · 2 วัน 8,000 · 3 วัน 10,000 · 5 วัน 15,000 · 7 วัน 20,000 วอน (+ ค่าบัตร 3,000 วอน) ลงสนามบินอินชอน T1·T2 ได้ · ใช้ไม่ได้กับชินบุนดัง, GTX, รถเมล์สายไกล' } },
-        { b: { ko: 'WOWPASS / NAMANE', en: 'WOWPASS / NAMANE', th: 'WOWPASS / NAMANE' }, s: { ko: '외화 환전 + 결제 + 교통 한 장에! WOWPASS(발급 6,000원, 여권 필요, 티머니 교통칩) · NAMANE(발급 7,000원대, 내 사진 카드 + Rail+ 교통).', en: 'Foreign-cash exchange + card payments + transit in one: WOWPASS (₩6,000, passport needed, T-money chip) · NAMANE (from ~₩7,000, custom photo card, Rail+ transit).', th: 'แลกเงิน + จ่ายร้านค้า + รถสาธารณะ ในใบเดียว: WOWPASS (ออกบัตร 6,000 วอน ต้องใช้พาสปอร์ต ชิป T-money) · NAMANE (ราว 7,000 วอน ปริ๊นต์รูปตัวเองได้ ใช้ระบบ Rail+)' } }
-      ] },
-      { t: { ko: '사는 곳 · 만드는 법', en: 'Where to buy / issue', th: 'ซื้อและออกบัตรที่ไหน' }, li: [
-        { b: { ko: '편의점 (가장 쉬움)', en: 'Convenience store (easiest)', th: 'ร้านสะดวกซื้อ (ง่ายสุด)' }, s: { ko: 'GS25 · CU · 세븐일레븐 · 이마트24 카운터에서 “티머니 주세요” — 카드값은 보통 3,000~5,000원.', en: 'Ask “T-money please” at GS25, CU, 7-Eleven or emart24 — the card usually costs ₩3,000–5,000.', th: 'ที่เคาน์เตอร์ GS25 · CU · เซเว่นอีเลฟเว่น · อีมาร์ท24 พูดว่า “T-money juseyo” — ค่าบัตรราว 3,000–5,000 วอน' } },
-        { b: { ko: '기후동행카드 단기권', en: 'Climate Card short-term pass', th: 'Climate Card ระยะสั้น' }, s: { ko: '지하철 1~8호선 역 신형 발매기에서 구매(실물카드 3,000원 포함). 2026년 3월부터 해외 발급 Visa·Mastercard·카카오페이·네이버페이로 발매기에서 바로 구매·충전!', en: 'Buy at the new ticket machines in Line 1–8 stations (includes the ₩3,000 card). Since Mar 2026 you can pay at the machine with an overseas Visa/Mastercard, KakaoPay or Naver Pay.', th: 'ซื้อที่ตู้ขายบัตรรุ่นใหม่ในสถานีสาย 1–8 (รวมค่าบัตร 3,000 วอน) ตั้งแต่ มี.ค. 2026 จ่ายด้วยบัตร Visa/Mastercard ต่างประเทศ, KakaoPay หรือ Naver Pay ได้ที่ตู้เลย' } },
-        { b: { ko: '주의', en: 'Note', th: 'ข้อควรระวัง' }, s: { ko: '단기권은 충전한 날 첫차(새벽 4시)부터 바로 사용 — 미리 충전해 두는 것은 불가. 30일 정기권은 2026-10-01 종료(단기권만 운영).', en: 'The pass starts on the day you load it (from 04:00) — no pre-loading. The 30-day pass ended on 1 Oct 2026 (only short-term passes remain).', th: 'บัตรเริ่มใช้ได้วันที่เติม (ตั้งแต่ 04:00 น.) — เติมล่วงหน้าไม่ได้ บัตร 30 วันสิ้นสุดเมื่อ 1 ต.ค. 2026 (เหลือแต่แบบระยะสั้น)' } }
-      ] },
-      { t: { ko: '충전하는 법 — 버스카드도 여기서!', en: 'How to top up (bus card too!)', th: 'วิธีเติมเงิน (บัตรรถเมล์ก็เติมที่นี่)' }, li: [
-        { b: { ko: '① 편의점 충전 (가장 쉬움)', en: '① At a convenience store (easiest)', th: '① เติมที่ร้านสะดวกซื้อ (ง่ายสุด)' }, s: { ko: '“티머니 충전해 주세요” (T-money chung-jeon hae ju-se-yo) — 카드 + 현금을 건네세요. 편의점 충전은 원칙적으로 현금만!', en: 'Say “T-money chung-jeon hae ju-se-yo” and hand over your card + cash. Convenience-store top-ups are cash only.', th: 'พูดว่า “T-money chung-jeon hae ju-se-yo” แล้วยื่นบัตร + เงินสด ร้านสะดวกซื้อเติมได้ด้วยเงินสดเท่านั้น' } },
-        { b: { ko: '② 지하철역 무인 충전기', en: '② Station top-up machine', th: '② ตู้เติมเงินในสถานี' }, s: { ko: 'English 선택 → 카드 올려두기 → 충전 금액 선택 → 현금 투입 → 완료 화면이 뜰 때까지 카드 떼지 않기!', en: 'Choose English → place the card → pick amount → insert cash → keep the card on the reader until the “complete” screen.', th: 'เลือก English → วางบัตร → เลือกจำนวนเงิน → ใส่เงินสด → อย่าเอาบัตรออกจนกว่าจะขึ้นหน้าจอเสร็จสิ้น' } },
-        { b: { ko: '③ 꼭 기억!', en: '③ Remember!', th: '③ จำไว้!' }, s: { ko: '버스 안에서는 충전 불가! 타기 전에 미리 충전하세요. 잔액은 개찰구·버스 단말기 화면 하단에 표시돼요.', en: 'No top-ups on the bus — top up before you ride. Your balance shows at the bottom of the gate/bus reader screen.', th: 'เติมเงินบนรถเมล์ไม่ได้! เติมก่อนขึ้นรถ ยอดเงินจะแสดงด้านล่างจอที่ประตูหรือเครื่องบนรถ' } }
-      ] },
-      { t: { ko: '타는 법 · 환승', en: 'How to ride & transfer', th: 'วิธีขึ้นและเปลี่ยนสาย' }, li: [
-        { b: { ko: '개찰구 Tap In / Tap Out', en: 'Gate: tap in / tap out', th: 'ประตู: แตะเข้า / แตะออก' }, s: { ko: '들어갈 때 찍고 나올 때 다시 찍기. 지하철 기본요금 1,550원.', en: 'Tap when entering and again when exiting. Subway base fare ₩1,550.', th: 'แตะตอนเข้า และแตะอีกครั้งตอนออก ค่าโดยสารเริ่มต้น 1,550 วอน' } },
-        { b: { ko: '버스 1,500원 — 앞문 승차 Tap, 뒷문 하차 Tap', en: 'Bus ₩1,500 — tap on at the front, tap off at the back', th: 'รถเมล์ 1,500 วอน — แตะขึ้นประตูหน้า แตะลงประตูหลัง' }, s: { ko: '하차 태그를 안 하면 환승 할인이 없어요!', en: 'Miss the tap-off and you lose the free transfer.', th: 'ถ้าไม่แตะตอนลงจะไม่ได้ส่วนลดเปลี่ยนสาย!' } },
-        { b: { ko: '30분 내 무료 환승', en: 'Free transfer within 30 min', th: 'เปลี่ยนสายฟรีภายใน 30 นาที' }, s: { ko: '같은 카드로 하차 후 30분 내(밤 9시~아침 7시는 60분) 버스↔지하철 환승!', en: 'Same card, within 30 min after tapping off (60 min from 21:00–07:00) between bus and subway.', th: 'ใช้บัตรเดียวกัน ภายใน 30 นาทีหลังแตะลง (21:00–07:00 ภายใน 60 นาที) เปลี่ยนระหว่างรถเมล์กับรถไฟได้' } }
-      ] },
-      { t: { ko: '환불 · 길찾기 · 매너', en: 'Refunds · directions · etiquette', th: 'คืนเงิน · นำทาง · มารยาท' }, li: [
-        { b: { ko: '잔액 환불', en: 'Refunds', th: 'คืนยอดคงเหลือ' }, s: { ko: 'T-money 잔액은 편의점·역에서 환불. 기후동행카드 단기권은 사용기간 안에 티머니 카드&페이에 등록 후 환불 신청(수수료 500원) — 국내 계좌가 없는 외국인은 티머니 본사 방문.', en: 'T-money balance: refund at convenience stores/stations. Climate Card: register, then request a refund within the valid period (₩500 fee); without a Korean bank account, visit T-money HQ.', th: 'ยอด T-money: คืนได้ที่ร้านสะดวกซื้อ/สถานี Climate Card: ลงทะเบียนแล้วขอคืนภายในระยะเวลาที่ใช้ได้ (ค่าธรรมเนียม 500 วอน) ถ้าไม่มีบัญชีเกาหลีให้ไปที่สำนักงาน T-money' } },
-        { b: { ko: '길찾기 필수 팁', en: 'Navigation must-know', th: 'เคล็ดลับนำทาง' }, s: { ko: 'Google Maps는 한국 도보 길찾기가 제한돼요 → 카카오맵 / 카카오지하철을 쓰고, 출구 번호(Exit #)가 제일 중요!', en: 'Google Maps walking directions are limited in Korea → use KakaoMap / KakaoMetro, and always note the Exit number.', th: 'Google Maps นำทางเดินในเกาหลีได้จำกัด → ใช้ KakaoMap / KakaoMetro และจำเลขทางออกให้แม่น!' } },
-        { b: { ko: '매너 · 주의', en: 'Etiquette & cautions', th: 'มารยาท · ข้อควรระวัง' }, s: { ko: '교통약자석 비워두기 · 조용히 탑승 · 급행열차(Express)와 일반열차 확인 · 막차 시간 체크(역마다 달라요 → 카카오지하철/카카오맵 확인).', en: 'Leave priority seats free · keep it quiet · check Express vs local · confirm the last train (varies by station → KakaoMetro/KakaoMap).', th: 'เว้นที่นั่ง優先สำหรับผู้ต้องการใช้ · ขึ้นอย่างเงียบ ๆ · เช็กว่าเป็นขบวนด่วน (Express) หรือธรรมดา · ดูเวลารถเที่ยวสุดท้าย (แต่ละสถานีไม่เหมือนกัน → KakaoMetro/KakaoMap)' } }
-      ] }
-    ],
-    links: [
-      { label: { ko: '서울시 기후동행카드(단기권) 공식 안내', en: 'Seoul Climate Card (short-term) official page', th: 'หน้าเว็บ Climate Card ของกรุงโซล' }, url: 'https://news.seoul.go.kr/traffic/archives/510651' },
-      { label: { ko: '서울교통공사 (Seoul Metro)', en: 'Seoul Metro', th: 'Seoul Metro' }, url: 'https://www.seoulmetro.co.kr/en/' }
-    ]
-  },
-
-  taxi: {
-    ico: '🚕', art: 'yellow',
-    chip: { ko: '택시 k.ride', en: 'Taxi · k.ride', th: 'แท็กซี่ k.ride' },
-    title: { ko: '한국 택시 타는 법 · k.ride', en: 'Korea Taxi Guide · k.ride', th: 'วิธีขึ้นแท็กซี่เกาหลี · k.ride' },
-    lead: { ko: '카카오모빌리티 외국인 전용 앱 k.ride로 언어·결제 걱정 없이! 카카오 T는 카카오 계정·문자 인증이 필요해요. 예상 경로·요금이 실시간으로 보이고 카드 자동결제돼서 바가지·우회 걱정 없이 안심하고 탈 수 있어요.', en: 'Use k.ride, Kakao Mobility’s app for foreign visitors — no language barrier, overseas card auto-pay. Kakao T needs a Kakao account + SMS verification. See the live route & estimated fare in advance with auto card payment — no worries about detours or overcharging.', th: 'ใช้ k.ride แอปของ Kakao Mobility สำหรับชาวต่างชาติ — ไม่ต้องกังวลเรื่องภาษาและชำระเงินด้วยบัตรต่างประเทศ ส่วน Kakao T ต้องใช้บัญชี Kakao และยืนยัน SMS เห็นเส้นทางและค่าโดยสารล่วงหน้าแบบเรียลไทม์ พร้อมตัดบัตรอัตโนมัติ — หมดกังวลเรื่องอ้อมทางหรือโก่งราคา' },
-    steps: [
-      { t: { ko: '① 앱 설치 & 로그인', en: '① Install & sign in', th: '① ติดตั้งและเข้าสู่ระบบ' }, li: [
-        { b: { ko: 'k.ride (추천)', en: 'k.ride (recommended)', th: 'k.ride (แนะนำ)' }, s: { ko: '구글·애플·이메일로 가입, 해외 발급 신용/체크카드 등록 → 자동 결제, Alipay+/TrueMoney 등 간편결제도 일부 지원. 한국 번호·카카오 계정 없이 OK!', en: 'Sign up with Google, Apple or email; add an overseas credit/debit card for auto-pay (Alipay+ / TrueMoney wallets partly supported). No Korean number or Kakao account needed.', th: 'สมัครด้วย Google, Apple หรืออีเมล ลงบัตรเครดิต/เดบิตต่างประเทศเพื่อจ่ายอัตโนมัติ (รองรับ Alipay+ / TrueMoney บางส่วน) ไม่ต้องใช้เบอร์เกาหลีหรือบัญชี Kakao' } },
-        { b: { ko: 'Kakao T (한국어 가능 시)', en: 'Kakao T (if Korean is OK)', th: 'Kakao T (ถ้าใช้ภาษาเกาหลีได้)' }, s: { ko: '카카오 계정 + 문자 인증 필요. 해외카드(Visa·Master·JCB·Amex) 등록 가능(택시·바이크만) — 한국 번호가 없으면 가입이 막힐 수 있어요.', en: 'Needs a Kakao account + SMS verification. Overseas cards (Visa·Master·JCB·Amex) work for taxi & bike only; sign-up can get stuck without a Korean number.', th: 'ต้องมีบัญชี Kakao + ยืนยัน SMS บัตรต่างประเทศ (Visa·Master·JCB·Amex) ใช้ได้เฉพาะแท็กซี่และจักรยาน ถ้าไม่มีเบอร์เกาหลีอาจสมัครไม่ได้' } }
-      ] },
-      { t: { ko: '② 목적지 입력', en: '② Enter your destination', th: '② ใส่จุดหมาย' }, li: [
-        { b: { ko: '한국어 도로명·건물명 복붙이 가장 정확!', en: 'Paste the Korean address/building name — most accurate!', th: 'แปะที่อยู่หรือชื่อตึกภาษาเกาหลี แม่นที่สุด!' }, s: { ko: '영문·태국어 검색·기사 채팅 자동번역 지원(133개 언어). 앱 화면은 영어·일본어·중국어 — 태국어 UI는 아직 없어요. 검색이 어려우면 지도를 길게 눌러 핀으로 지정.', en: 'Search and driver chat auto-translate (133 languages). App UI is English/Japanese/Chinese — no Thai UI yet. If search fails, long-press the map to drop a pin.', th: 'ค้นหาและแชตกับคนขับแปลอัตโนมัติ (133 ภาษา) หน้าจอแอปมีอังกฤษ/ญี่ปุ่น/จีน — ยังไม่มีภาษาไทย ถ้าค้นหาไม่เจอ ให้กดค้างบนแผนที่เพื่อปักหมุด' } }
-      ] },
-      { t: { ko: '③ 출발 위치(픽업) 핀 맞추기', en: '③ Fix your pickup pin', th: '③ ปรับหมุดจุดรับ' }, li: [
-        { b: { ko: '큰길 · 건물 정문 · 지하철 출구 번호 앞!', en: 'Main road · building entrance · subway exit number!', th: 'ถนนใหญ่ · หน้าประตูตึก · หน้าเลขทางออกสถานี!' }, s: { ko: 'GPS 오차로 핀이 골목 안에 잡히면 기사님이 못 찾아요. 핀을 큰길 쪽으로 옮기고, 핫플 카드의 [주소 복사]나 [카카오맵 길찾기]를 활용하세요.', en: 'GPS drift can drop the pin inside an alley and the driver won’t find you. Move it to the main road, and use the hotspot card’s Copy address / KakaoMap link.', th: 'GPS คลาดเคลื่อนทำให้หมุดไปอยู่ในซอย คนขับจึงหาไม่เจอ เลื่อนหมุดมาที่ถนนใหญ่ และใช้ปุ่มคัดลอกที่อยู่ / ลิงก์ KakaoMap จากการ์ดสถานที่' } }
-      ] },
-      { t: { ko: '④ 차종·예상 요금 확인 → 호출', en: '④ Choose car type & fare → call', th: '④ เลือกรถและดูราคาประมาณ → เรียกรถ' }, li: [
-        { b: { ko: '일반(주황·은색·흰색) / 대형(밴) / 모범(검정, 비쌈)', en: 'Standard (orange/silver/white) / Large van / Deluxe “Model” (black, pricier)', th: 'รถทั่วไป (ส้ม/เงิน/ขาว) / รถใหญ่ (แวน) / รถโมบอม (ดำ ราคาแพงกว่า)' }, s: { ko: '호출 전에 예상 요금·도착 시간을 확인하세요. k.ride는 카카오 T 블루·벤티·블랙(모범) 등을 부를 수 있어요.', en: 'Check the estimated fare and arrival time before calling. k.ride can summon Kakao T Blue, Venti and Black (deluxe) taxis.', th: 'ดูก่อนเรียกว่าเท่าไรและมาถึงเมื่อไร k.ride เรียกรถ Kakao T Blue, Venti และ Black (โมบอม) ได้' } },
-        { b: { ko: '🛬 인천공항 도착 즉시 호출 · 단체는 대형 밴(벤티)', en: '🛬 Call right after landing at Incheon Airport · groups: large van (Venti)', th: '🛬 เรียกรถได้ทันทีที่ลงสนามบินอินชอน · มากันหลายคนเลือกแวนใหญ่ (Venti)' }, s: { ko: 'k.ride는 원하는 시간·장소 예약 호출을 지원해 공항 픽업도 가능! 짐이 많은 단체는 차종에서 대형 밴(벤티)을 고르세요(요금·배차는 앱에서 확인).', en: 'k.ride supports scheduled pickups at a chosen time and place, including airport pickups. For groups with lots of luggage choose the large van (Venti); fare and availability show in the app.', th: 'k.ride จองเรียกรถตามเวลาและสถานที่ที่ต้องการได้ รวมถึงรับที่สนามบิน กลุ่มที่มีกระเป๋าเยอะให้เลือกรถแวนใหญ่ (Venti) ดูราคาและรถว่างได้ในแอป' } }
-      ] },
-      { t: { ko: '⑤ 탑승 & 소통', en: '⑤ Board & chat', th: '⑤ ขึ้นรถและสื่อสาร' }, li: [
-        { b: { ko: '차량 번호 4자리 + 차 색깔 확인 후 탑승!', en: 'Check the 4-digit plate + car colour before getting in!', th: 'เช็กเลขทะเบียน 4 หลัก + สีรถก่อนขึ้น!' }, s: { ko: '기사님께 길을 묻거나 도착 알림을 보낼 땐 앱 안의 자동번역 채팅을 쓰세요. 자동결제 카드라 내릴 때 지갑을 꺼낼 필요 없어요.', en: 'Use the in-app auto-translated chat to give directions or say you’ve arrived. With auto-pay you just get out.', th: 'ใช้แชตแปลอัตโนมัติในแอปบอกทางหรือแจ้งว่าถึงแล้ว ถ้าตั้งจ่ายอัตโนมัติ ลงรถได้เลยไม่ต้องหยิบบัตร' } }
-      ] },
-      { t: { ko: '⑥ 길에서 탈 때 · 주의사항', en: '⑥ Hailing on the street & cautions', th: '⑥ เรียกรถข้างถนน · ข้อควรระวัง' }, li: [
-        { b: { ko: '빈차(빨간 불) 확인 · 미터기 켠 것 확인', en: 'Check the “빈차” (available) red light · meter on', th: 'ดูไฟแดง “빈차” (ว่าง) · ดูว่าเปิดมิเตอร์แล้ว' }, s: { ko: '정액·호객(바가지) 요금은 거절하고 미터기 택시만! 결제는 T-money·해외카드·현금 모두 가능(카드 되는 택시 많음).', en: 'Refuse flat-rate touting — take metered taxis only. Payment: T-money, overseas card or cash (most taxis take cards).', th: 'ปฏิเสธรถที่เรียกเหมาราคาหรือตื้อเรียก — ใช้รถที่เปิดมิเตอร์เท่านั้น จ่ายได้ทั้ง T-money บัตรต่างประเทศ และเงินสด (รถส่วนใหญ่รับบัตร)' } },
-        { b: { ko: '내릴 때 짐·휴대폰 확인 · 영수증 받기', en: 'Check belongings · take a receipt', th: 'เช็กสัมภาระ · เอาใบเสร็จ' }, s: { ko: '분실물 대비 영수증(또는 앱 이용기록)을 남기세요. 야간·심야 할증이 있고, 출근·퇴근 시간대에는 길게 잡히기도 해요.', en: 'Keep the receipt or app ride record for lost items. Night surcharges apply, and rush-hour rides can take much longer.', th: 'เก็บใบเสร็จหรือประวัติการเดินทางในแอปไว้เผื่อของหาย มีค่าธรรมเนียมกลางคืน/ดึก และช่วงเร่งด่วนอาจใช้เวลานานขึ้น' } },
-        { b: { ko: '⚠️ 불법 흰색 번호판(자가용) 호객 차량 금지!', en: '⚠️ No unlicensed white-plate private cars!', th: '⚠️ ห้ามใช้รถป้ายขาวเถื่อนที่ชวนขึ้น!' }, s: { ko: '사고 시 보험 처리가 안 됩니다. 반드시 노란 영업용 번호판(아·바·사·자) 택시나 k.ride · 카카오 T만 이용하세요.', en: 'They are illegal and uninsured. Always use yellow commercial-plate taxis (아·바·사·자) or k.ride / Kakao T.', th: 'ผิดกฎหมายและไม่มีประกันเมื่อเกิดอุบัติเหตุ ควรใช้แท็กซี่ป้ายเหลือง (아·바·사·자) หรือแอป k.ride / Kakao T เท่านั้น' } }
-      ] }
-    ],
-    links: [
-      { label: { ko: 'k.ride 공식 안내 (Kakao Mobility)', en: 'k.ride official page (Kakao Mobility)', th: 'หน้าเว็บ k.ride อย่างเป็นทางการ' }, url: 'https://kride.kakaomobility.com/?lang=en' },
-      { label: { ko: '카카오 T 바이크·택시 결제 FAQ (해외발급카드)', en: 'Kakao Mobility FAQ — overseas cards (taxi, bike)', th: 'FAQ Kakao Mobility — บัตรต่างประเทศ (แท็กซี่, จักรยาน)' }, url: 'https://service.kakaomobility.com/cs/faqs/content/?category=15' }
-    ]
-  },
-
-  bus: {
-    ico: '🚌', art: 'green',
-    chip: { ko: '버스 카카오맵', en: 'Bus · KakaoMap', th: 'รถเมล์ KakaoMap' },
-    title: { ko: '카카오맵으로 버스 타는 법', en: 'Taking the Bus with KakaoMap', th: 'ขึ้นรถเมล์ด้วย KakaoMap' },
-    lead: { ko: '버스는 카카오맵 하나면 끝! 정류장·번호·실시간 도착·하차 알림까지 한 번에.', en: 'KakaoMap does it all for the bus — stop, number, live arrival and get-off alarm.', th: 'รถเมล์ใช้ KakaoMap แอปเดียวจบ! ป้าย รถเลขอะไร มาถึงเมื่อไร และเตือนลงรถ' },
-    steps: [
-      { t: { ko: '① 카카오맵 실행 & 언어 설정', en: '① Open KakaoMap & set language', th: '① เปิด KakaoMap และตั้งภาษา' }, li: [
-        { b: { ko: '••• → ⚙ 설정 → 언어(Language) → English', en: '••• → ⚙ Settings → Language → English', th: '••• → ⚙ ตั้งค่า → ภาษา (Language) → English' }, s: { ko: '메뉴·역명·정류장명이 영문으로! 태국어 UI는 없어요 → 영문 사용, 또는 한국어 주소를 그대로 붙여넣기.', en: 'Menus, station and stop names turn English. No Thai UI — use English and paste Korean addresses as-is.', th: 'เมนู ชื่อสถานี ป้ายรถเมล์เป็นอังกฤษ ยังไม่มีภาษาไทย — ใช้ภาษาอังกฤษและแปะที่อยู่ภาษาเกาหลีได้เลย' } }
-      ] },
-      { t: { ko: '② 경로 검색', en: '② Search a route', th: '② ค้นหาเส้นทาง' }, li: [
-        { b: { ko: '출발(현위치) → 도착지 → 대중교통 탭 → 버스', en: 'From (my location) → To → Public transit tab → Bus', th: 'จาก (ตำแหน่งฉัน) → ถึง → แท็บขนส่งสาธารณะ → รถเมล์' }, s: { ko: '소요시간·환승 횟수·정류장 번호(5자리)/이름을 확인하세요. 도착지는 핫플 카드의 한국어 주소를 복붙하면 정확해요.', en: 'Check travel time, transfers and the 5-digit stop number/name. Paste the Korean address from a hotspot card for accuracy.', th: 'ดูเวลา จำนวนต่อรถ เลขป้าย (5 หลัก) และชื่อป้าย วางที่อยู่ภาษาเกาหลีจากการ์ดสถานที่เพื่อความแม่นยำ' } },
-        { b: { ko: '버스 번호로 검색해도 OK', en: 'You can also search by bus number', th: 'ค้นหาด้วยเลขรถเมล์ก็ได้' }, s: { ko: '노선 전체 정류장 순서가 나와서 방향을 헷갈리지 않아요.', en: 'It lists every stop in order so you won’t take the wrong direction.', th: 'จะขึ้นรายชื่อป้ายทั้งหมดตามลำดับ กันขึ้นผิดทิศ' } }
-      ] },
-      { t: { ko: '③ 실시간 도착 확인 · 버스 색 구분', en: '③ Live arrivals & bus colours', th: '③ ดูเวลามาถึงและสีของรถเมล์' }, li: [
-        { b: { ko: '파랑=간선(큰길·장거리) · 초록=지선/마을(동네) · 빨강=광역(경기도) · 노랑=순환(도심)', en: 'Blue=trunk (long, main roads) · Green=branch/village · Red=wide-area (Gyeonggi) · Yellow=city loop', th: 'น้ำเงิน=สายหลัก (ระยะไกล) · เขียว=สายย่อย/หมู่บ้าน · แดง=สายเชื่อมปริมณฑล · เหลือง=สายวนรอบเมือง' }, s: { ko: '요금: 파랑·초록 1,500원 · 노랑 1,400원 · 빨강 3,000원. 정류장에서 “몇 분 후 도착 / 몇 정거장 전”을 확인하고 같은 번호만 타세요.', en: 'Fares: blue/green ₩1,500 · yellow ₩1,400 · red ₩3,000. Check “arriving in X min / X stops away” and board the matching number.', th: 'ค่าโดยสาร: น้ำเงิน/เขียว 1,500 วอน · เหลือง 1,400 · แดง 3,000 ดู “อีกกี่นาที / อีกกี่ป้าย” แล้วขึ้นคันเลขตรงกัน' } }
-      ] },
-      { t: { ko: '④ 승차', en: '④ Boarding', th: '④ ขึ้นรถ' }, li: [
-        { b: { ko: '손 들어 세우기 → 앞문 탑승 → 교통카드 Tap In', en: 'Raise your hand → front door → tap card in', th: 'ยกมือโบกรถ → ขึ้นประตูหน้า → แตะบัตรเข้า' }, s: { ko: '현금을 받지 않는 버스가 많아요(서울 180여 개 노선) — 교통카드 필수! 카드 없으면 못 탈 수 있어요.', en: 'Many buses are cashless (about 180 Seoul routes) — a transit card is essential; without one you may not board.', th: 'รถเมล์หลายสายไม่รับเงินสด (ราว 180 สายในโซล) — ต้องใช้บัตรเท่านั้น ไม่มีบัตรขึ้นไม่ได้' } }
-      ] },
-      { t: { ko: '⑤ 하차 & 환승', en: '⑤ Getting off & transfer', th: '⑤ ลงรถและต่อรถ' }, li: [
-        { b: { ko: '하차 벨(빨간 불) → 뒷문 Tap Out', en: 'Press the red stop bell → tap out at the rear door', th: 'กดกริ่ง (ไฟแดง) → แตะออกประตูหลัง' }, s: { ko: '하차 태그를 안 하면 환승 불가·추가 요금! 같은 카드로 30분 내 무료 환승(밤 9시~아침 7시는 60분).', en: 'No tap-off = no free transfer and extra fare. Same card within 30 min (60 min from 21:00–07:00).', th: 'ไม่แตะตอนลง = ไม่ได้เปลี่ยนฟรีและโดนเพิ่มเงิน ใช้บัตรเดียวกันภายใน 30 นาที (21:00–07:00 ภายใน 60 นาที)' } },
-        { b: { ko: '하차 알림 켜 두기', en: 'Turn on the get-off alarm', th: 'เปิดการแจ้งเตือนลงรถ' }, s: { ko: '카카오맵 대중교통 길찾기의 “승·하차 알림”을 켜면 내릴 정류장을 알려줘요. 초행길이면 미리 눌러 두세요.', en: 'Switch on the boarding/alighting alarm in transit directions — it tells you where to get off.', th: 'เปิด “แจ้งเตือนขึ้น–ลง” ในการนำทางขนส่งสาธารณะ จะบอกป้ายที่ต้องลง กดไว้ก่อนล่วงหน้า' } }
-      ] }
-    ],
-    links: [
-      { label: { ko: '카카오맵 공식 (앱 다운로드)', en: 'KakaoMap — get the app', th: 'KakaoMap — ดาวน์โหลดแอป' }, url: 'https://play.google.com/store/apps/details?id=net.daum.android.map' }
-    ]
-  },
-
-  hangang: {
-    ico: '🚢', art: 'blue',
-    chip: { ko: '한강버스', en: 'Hangang Bus', th: 'เรือ Hangang Bus' },
-    title: { ko: '한강버스 (Hangang Bus)', en: 'Hangang Bus', th: 'เรือข้ามฟาก Hangang Bus' },
-    lead: { ko: '한강 위를 달리는 수상버스! 여의도에서 갈아타고 마곡↔여의도↔잠실. 현금 불가 — 교통카드 필수.', en: 'A commuter boat on the Hangang River — transfer at Yeouido between Magok↔Yeouido↔Jamsil. No cash; transit card required.', th: 'เรือโดยสารบนแม่น้ำฮันกัง! ต่อเรือที่ยออีโด ระหว่างมากก↔ยออีโด↔ชัมซิล รับแต่บัตร ไม่รับเงินสด' },
-    steps: [
-      { t: { ko: '① 노선 · 운항 시간 (2026 동절기 12/1~2027-02-28)', en: '① Routes & timetable (winter 1 Dec 2026 – 28 Feb 2027)', th: '① เส้นทางและเวลาเดินเรือ (ฤดูหนาว 1 ธ.ค. 2026 – 28 ก.พ. 2027)' }, li: [
-        { b: { ko: '동부선 여의도↔잠실 · 서부선 마곡↔여의도', en: 'East line Yeouido↔Jamsil · West line Magok↔Yeouido', th: 'สายตะวันออก ยออีโด↔ชัมซิล · สายตะวันตก มากก↔ยออีโด' }, s: { ko: '여의도 선착장에서 하차 후 갈아타요(환승 대기 약 18분). 동절기 배 간격 1시간.', en: 'Get off and transfer at Yeouido pier (~18 min wait). Winter frequency: every hour.', th: 'ลงต่อเรือที่ท่ายออีโด (รอต่อประมาณ 18 นาที) ฤดูหนาวเรือออกทุก 1 ชั่วโมง' } },
-        { b: { ko: '겨울 운항: 동부선 11:00~21:04 · 서부선 11:22~20:42', en: 'Winter hours: East 11:00–21:04 · West 11:22–20:42', th: 'เวลาเดินเรือฤดูหนาว: สายตะวันออก 11:00–21:04 · สายตะวันตก 11:22–20:42' }, s: { ko: '시간표는 계절마다 바뀌어요 → 공식 홈페이지에서 오늘 시간표를 확인하세요.', en: 'Timetables change by season → check today’s schedule on the official site.', th: 'ตารางเวลาเปลี่ยนตามฤดูกาล → ดูตารางวันนี้ที่เว็บทางการ' } }
-      ] },
-      { t: { ko: '② 선착장 8곳', en: '② The 8 piers', th: '② ท่าเรือ 8 แห่ง' }, li: [
-        { b: { ko: '마곡 · 망원 · 여의도 · 압구정 · 옥수 · 서울숲 · 뚝섬 · 잠실', en: 'Magok · Mangwon · Yeouido · Apgujeong · Oksu · Seoul Forest · Ttukseom · Jamsil', th: 'มากก · มังวอน · ยออีโด · อับกูจอง · อกซู · โซลฟอเรสต์ · ตุกซอม · ชัมซิล' }, s: { ko: '서울숲 선착장은 2026년 12월 동절기부터 정규 노선에 포함돼 8곳 모두 정차해요.', en: 'Seoul Forest pier joined the regular route in Dec 2026, so every boat stops at all 8 piers.', th: 'ท่าโซลฟอเรสต์เข้าเส้นทางประจำตั้งแต่ ธ.ค. 2026 เรือทุกลำจอดครบ 8 ท่า' } },
-        { b: { ko: '가까운 지하철', en: 'Nearest subway', th: 'สถานีรถไฟใกล้สุด' }, s: { ko: '여의도=5호선 여의나루역 도보 약 4분 · 옥수=3호선·경의중앙선 옥수역 약 5분 · 뚝섬=7호선 자양역 약 3분 · 잠실=2호선 잠실새내역 약 13분.', en: 'Yeouido: Yeouinaru Stn (Line 5) ~4 min · Oksu: Oksu Stn (Line 3/Gyeongui-Jungang) ~5 min · Ttukseom: Jayang Stn (Line 7) ~3 min · Jamsil: Jamsilsaenae Stn (Line 2) ~13 min.', th: 'ยออีโด: สถานียออีนารู (สาย 5) เดิน ~4 นาที · อกซู: สถานีอกซู (สาย 3/คยองอึย-จุงอัง) ~5 นาที · ตุกซอม: สถานีจายัง (สาย 7) ~3 นาที · ชัมซิล: สถานีชัมซิลแซแน (สาย 2) ~13 นาที' } }
-      ] },
-      { t: { ko: '③ 요금 · 결제', en: '③ Fares & payment', th: '③ ค่าโดยสารและการจ่าย' }, li: [
-        { b: { ko: '성인 3,000원 · 청소년 1,800원 · 어린이 1,100원', en: 'Adult ₩3,000 · youth ₩1,800 · child ₩1,100', th: 'ผู้ใหญ่ 3,000 วอน · เยาวชน 1,800 · เด็ก 1,100' }, s: { ko: '티머니 등 교통카드를 게이트에 태그. 현금 불가! 기후동행카드 단기권은 한강버스에서 쓸 수 없어요.', en: 'Tap a T-money-type transit card at the gate. No cash! The Climate Card short-term pass is NOT valid on the Hangang Bus.', th: 'แตะบัตร T-money ที่ประตู ห้ามใช้เงินสด! บัตร Climate Card แบบระยะสั้นใช้กับเรือนี้ไม่ได้' } },
-        { b: { ko: '카드가 없다면?', en: 'No card?', th: 'ถ้าไม่มีบัตร?' }, s: { ko: '선착장 발권기에서 1회권 구매(카드 결제만, 산 선착장·그날만 사용) 또는 편의점에서 티머니(3,000원) 구매 후 충전.', en: 'Buy a single ticket at the pier machine (card payment only, same pier & same day) or get a T-money card at a convenience store and top up.', th: 'ซื้อตั๋วเที่ยวเดียวที่ตู้หน้าท่า (จ่ายด้วยบัตรเท่านั้น ใช้ได้ท่าเดิมวันนั้น) หรือซื้อบัตร T-money ที่ร้านสะดวกซื้อแล้วเติมเงิน' } }
-      ] },
-      { t: { ko: '④ 타는 법 · 주의', en: '④ Boarding & cautions', th: '④ วิธีขึ้นเรือ · ข้อควรระวัง' }, li: [
-        { b: { ko: '주말·공휴일: 번호표 먼저 받기', en: 'Weekends & holidays: take a number ticket first', th: 'เสาร์–อาทิตย์/วันหยุด: รับบัตรคิวก่อน' }, s: { ko: '주말·공휴일은 당일 모든 항차 번호표를 선착순 배부(출발 15분 전~5분 전 탑승). 평일은 출발 1시간 전부터 배부.', en: 'Weekends/holidays: numbered tickets for all day’s sailings are handed out first-come (board 15 to 5 min before departure). Weekdays: from 1 hour before.', th: 'เสาร์–อาทิตย์/วันหยุด แจกบัตรคิวทุกเที่ยวของวันก่อนใครได้ก่อน (ขึ้นเรือ 15–5 นาทีก่อนออก) วันธรรมดาแจกก่อนออก 1 ชั่วโมง' } },
-        { b: { ko: '결항 가능 · 실시간 확인', en: 'Cancellations possible · check live', th: 'อาจงดเดินเรือ · เช็กเรียลไทม์' }, s: { ko: '강풍·수위·점검으로 취소될 수 있어요 → 출발 전 카카오맵·네이버지도에서 “한강버스” 검색 또는 공식 홈페이지 공지 확인.', en: 'Sailings can be cancelled for wind, river level or maintenance → search “한강버스” on KakaoMap/Naver Map or check the official notice before you go.', th: 'อาจงดเดินเรือเพราะลม แม่น้ำ หรือซ่อมบำรุง → ค้นหา “한강버스” ใน KakaoMap/Naver หรือดูประกาศทางการก่อนออกไป' } }
-      ] }
-    ],
-    links: [
-      { label: { ko: '한강버스 공식 홈페이지 (운항시간·요금)', en: 'Hangang Bus official site (timetable · fares)', th: 'เว็บทางการ Hangang Bus (เวลา · ค่าโดยสาร)' }, url: 'https://www.hgbus.co.kr/' },
-      { label: { ko: '한강버스 선착장 위치 (카카오맵)', en: 'Hangang Bus piers on KakaoMap', th: 'ท่าเรือ Hangang Bus บน KakaoMap' }, url: 'https://map.kakao.com/link/search/%ED%95%9C%EA%B0%95%EB%B2%84%EC%8A%A4' }
-    ]
-  },
-
-  bike: {
-    ico: '🚲', art: 'green',
-    chip: { ko: '카카오 T 바이크', en: 'Kakao T Bike', th: 'จักรยาน Kakao T Bike' },
-    title: { ko: '카카오 T 바이크 (공유 전기자전거)', en: 'Kakao T Bike (shared e-bike)', th: 'จักรยานให้เช่า Kakao T Bike' },
-    lead: { ko: '거치대 없이 자유롭게 타고 반납하는 공유 전기자전거·자전거! 역에서 핫플까지 짧은 이동에 딱.', en: 'Free-floating shared e-bikes and bikes — no fixed docking racks. Perfect for short hops from the station to a hotspot.', th: 'จักรยานและจักรยานไฟฟ้าให้เช่า ไม่ต้องคืนที่ตู้จอด — เหมาะกับเดินทางช่วงสั้นจากสถานีไปพิกัด' },
-    steps: [
-      { t: { ko: '① 앱 · 가입 (외국인 조건 솔직 안내)', en: '① App & sign-up (honest note for visitors)', th: '① แอปและการสมัคร (บอกตามจริง)' }, li: [
-        { b: { ko: '카카오 T 앱 → [바이크]', en: 'Kakao T app → [Bike]', th: 'แอป Kakao T → [จักรยาน]' }, s: { ko: '전기자전거·일반자전거·제휴 킥보드를 한 화면에서 탐색하고 반납해요. 카카오 계정 + 휴대폰 문자 인증이 필요해요.', en: 'Find e-bikes, regular bikes and partner kickboards on one map. Needs a Kakao account + SMS verification.', th: 'หา จักรยานไฟฟ้า จักรยานธรรมดา และสกู๊ตเตอร์พันธมิตร ได้ในหน้าเดียว ต้องใช้บัญชี Kakao + ยืนยัน SMS' } },
-        { b: { ko: '외국인 이용 — 어디까지 되나?', en: 'For foreign visitors — what works?', th: 'ชาวต่างชาติใช้ได้แค่ไหน?' }, s: { ko: '해외 발급 Visa·Mastercard·JCB·Amex 등록은 공식 지원(자전거·킥보드). 단 카카오 계정·문자 인증이 필요해, 한국 번호가 없으면 가입이 막힐 수 있어요 → 그럴 땐 카카오맵 길찾기 + 지하철·버스 + k.ride 택시!', en: 'Overseas Visa/Mastercard/JCB/Amex cards are officially supported for bike & kickboard. But you need a Kakao account + SMS: without a Korean number sign-up can fail → fall back to KakaoMap directions + subway/bus + k.ride taxi.', th: 'บัตรต่างประเทศ Visa/Mastercard/JCB/Amex ใช้ได้ตามทางการ (จักรยาน/สกู๊ตเตอร์) แต่ต้องมีบัญชี Kakao + SMS ถ้าไม่มีเบอร์เกาหลีอาจสมัครไม่ได้ → ใช้ KakaoMap นำทาง + รถไฟ/รถเมล์ + แท็กซี่ k.ride แทน' } }
-      ] },
-      { t: { ko: '② 카드 등록 (자동결제)', en: '② Register your card (auto-pay)', th: '② ลงทะเบียนบัตร (จ่ายอัตโนมัติ)' }, li: [
-        { b: { ko: '내 정보 → 결제수단 관리 → 신용/체크카드 추가', en: 'My info → Payment methods → Add credit/debit card', th: 'ข้อมูลฉัน → วิธีชำระเงิน → เพิ่มบัตรเครดิต/เดบิต' }, s: { ko: '해외발급카드 4개사(Visa·Master·JCB·Amex)는 택시·바이크·펫에만 사용 가능. 계정 이름과 카드 명의가 같아야 해요.', en: 'The 4 overseas brands (Visa·Master·JCB·Amex) work only for taxi, bike and pet. The card name must match your account name.', th: 'บัตรต่างประเทศ 4 แบรนด์ (Visa·Master·JCB·Amex) ใช้ได้เฉพาะแท็กซี่ จักรยาน และ pet ชื่อบนบัตรต้องตรงกับชื่อบัญชี' } },
-        { b: { ko: '카카오맵은 길찾기 전용!', en: 'KakaoMap is for directions only!', th: 'KakaoMap ใช้แค่นำทาง!' }, s: { ko: '카카오맵에는 카드 등록·결제 기능이 없어요. 카드 등록과 자동결제는 k.ride / 카카오 T 앱에서 하세요. 지하철·버스는 T-money·기후동행카드 태그!', en: 'KakaoMap has no card registration or payment. Register and auto-pay in k.ride / Kakao T. Subway & bus still need a T-money / Climate Card tap.', th: 'KakaoMap ไม่มีระบบลงบัตรหรือจ่ายเงิน ลงบัตร/จ่ายอัตโนมัติทำใน k.ride / Kakao T ส่วนรถไฟและรถเมล์ใช้การแตะ T-money / Climate Card' } }
-      ] },
-      { t: { ko: '③ 빌리기', en: '③ Unlock a bike', th: '③ ปลดล็อกจักรยาน' }, li: [
-        { b: { ko: '지도에서 자전거 선택 → QR 스캔', en: 'Pick a bike on the map → scan QR', th: 'เลือกจักรยานบนแผนที่ → สแกน QR' }, s: { ko: '블루투스를 켜고 안장 아래 QR을 스캔 → 잠금 해제 확인 후 출발. QR이 안 되면 숫자 코드를 직접 입력하세요.', en: 'Turn on Bluetooth, scan the QR under the saddle → wait for unlock. If the QR fails, type the number code.', th: 'เปิดบลูทูธ สแกน QR ใต้เบาะ → รอปลดล็อกแล้วออกเดินทาง ถ้า QR ไม่ติด พิมพ์รหัสตัวเลขแทน' } },
-        { b: { ko: '전기자전거 vs 킥보드', en: 'E-bike vs kickboard', th: 'จักรยานไฟฟ้า vs สกู๊ตเตอร์' }, s: { ko: '전기·일반 자전거는 면허 불필요. 제휴 전동킥보드는 원동기 면허 이상 등록이 필요해 외국인은 어려워요 → 자전거만 이용하세요.', en: 'E-bikes and regular bikes need no licence. Partner e-scooters require an electric-two-wheeler licence (hard for visitors) → stick to bikes.', th: 'จักรยานไฟฟ้า/ธรรมดาไม่ต้องมีใบขับขี่ สกู๊ตเตอร์ไฟฟ้าพันธมิตรต้องมีใบขับขี่รถจักรยานยนต์ (ต่างชาติยาก) → ใช้จักรยานเท่านั้น' } }
-      ] },
-      { t: { ko: '④ 운행 · 반납 주의', en: '④ Riding & returning', th: '④ ขี่และคืนรถ' }, li: [
-        { b: { ko: '자전거도로 이용 · 보행자 배려', en: 'Use bike lanes · yield to pedestrians', th: 'ขี่ในเลนจักรยาน · ชะลอให้คนเดิน' }, s: { ko: '횡단보도는 내려서 끌고, 음주·이어폰 착용 금지, 안전모 착용. 보도에서는 서행하거나 내려서 끌어요.', en: 'Walk the bike across crossings; no drinking or earphones; wear a helmet. Slow down or walk it on pavements.', th: 'ลงเข็นข้ามทางม้าลาย ห้ามดื่ม/ใส่หูฟัง สวมหมวกกันน็อก บนทางเท้าให้ขี่ช้าหรือเข็น' } },
-        { b: { ko: '반납: 서비스 지역 안에서 앱 [이용 종료] 확인!', en: 'Return: end the ride in the service area and confirm in the app!', th: 'คืนรถ: กด [สิ้นสุดการใช้] ในพื้นที่บริการ แล้วเช็กในแอป!' }, s: { ko: '인도·횡단보도·건물 출입구·장애인 구역 주차 금지! 서비스 지역 밖 반납은 추가 요금이 붙어요.', en: 'Do not park on pavements, crossings, building entrances or accessible zones — returning outside the service area adds a fee.', th: 'ห้ามจอดบนทางเท้า ทางม้าลาย หน้าประตูตึก หรือโซนคนพิการ คืนนอกพื้นที่บริการมีค่าเพิ่ม' } },
-        { b: { ko: '요금', en: 'Fare', th: 'ค่าใช้จ่าย' }, s: { ko: '기본요금 + 분당 요금(지역·기기에 따라 다름) → 대여 전에 앱에서 확인하세요.', en: 'Base fare + per-minute rate (varies by area/device) → check the app before unlocking.', th: 'ค่าพื้นฐาน + ค่าต่อรอบ (แล้วแต่พื้นที่/รุ่น) → ดูในแอปก่อนปลดล็อก' } }
-      ] }
-    ],
-    links: [
-      { label: { ko: '카카오 T 바이크 공식 소개', en: 'Kakao T Bike official page', th: 'หน้าเว็บ Kakao T Bike' }, url: 'https://www.kakaomobility.com/service-kakaot/bike' },
-      { label: { ko: '카카오 T 바이크 FAQ (결제수단)', en: 'Kakao T Bike FAQ (payments)', th: 'FAQ Kakao T Bike (การชำระเงิน)' }, url: 'https://service.kakaomobility.com/cs/faqs/content/?category=132' }
-    ]
-  }
-};
-
-/* ---- hotspots-main.js ---- */
-/* ============================================================
-   iamregent · 한국 핫플 · 포토스팟 — 렌더링 + 고객 인증샷(관리자 승인제) 2026-12-27
-   Supabase regent-group-mall (wxmvlidpakywksdmodms) · table hotspot_posts · bucket hotspot-photos
-   ============================================================ */
-var HSP_SUPABASE_URL = 'https://wxmvlidpakywksdmodms.supabase.co';
-var HSP_SUPABASE_KEY = 'sb_publishable_BI1qxGCQrYJuJ047flZxjQ_meTriY8u';
-var HSP_AUTH_STORAGE_KEY = 'sb-wxmvlidpakywksdmodms-auth-token';
-
-var HSP_FILTER = 'all';
-var HSP_POSTS = [];
-var HSP_POSTS_LOADED = false;
-var HSP_POSTS_ERR = false;
-var HSP_POST_STATE = 'form';   /* login | form | done */
-var HSP_RATING = 5;
-var HSP_PHOTO_BLOB = null, HSP_PHOTO_EXT = 'webp';
-var HSP_FORM = { place: '', cat: 'bts', area: '', comment: '', map: '' };
-var hspClient = null, hspClientPromise = null;
-
-function hl(o) { if (!o) return ''; return o[lang] !== undefined ? o[lang] : (o.en !== undefined ? o.en : (o.ko || o.th || '')); }
-
-var HSP_UI = {
-  copy: { ko: '주소 복사', en: 'Copy address', th: 'คัดลอกที่อยู่' },
-  copied: { ko: '주소 복사 완료!', en: 'Address copied!', th: 'คัดลอกที่อยู่แล้ว!' },
-  kakaoRoute: { ko: '카카오맵 길찾기', en: 'KakaoMap directions', th: 'นำทาง KakaoMap' },
-  hansamoCta: { ko: '사전예약 신청하기 →', en: 'Pre-book a class →', th: 'จองคลาสล่วงหน้า →' },
-  guideTitle: { ko: '한국 이동 5종 가이드', en: 'Korea Transit — 5 Essential Guides', th: 'คู่มือเดินทางในเกาหลี 5 แบบ' },
-  guideSub: { ko: '한국 여행 이동은 카카오 앱 하나로 간편하게! 길찾기·지하철·택시·자전거까지 한 번에 연결돼요.', en: 'Get around Korea easily with the Kakao apps — directions, subway, taxi, and bike all connected in one place.', th: 'เดินทางในเกาหลีง่าย ๆ ด้วยแอปในเครือ Kakao — ทั้งนำทาง รถไฟใต้ดิน แท็กซี่ และจักรยาน' },
-  guideNote: { ko: '한 줄 구분 — 카카오맵·카카오지하철은 길찾기 전용 · 지하철·버스는 T-money/기후동행카드 태그 · 택시는 k.ride·카카오 T 해외카드 자동결제 · 자전거는 카카오 T 바이크(해외카드 등록, 카카오 계정 필요) · 한강버스는 교통카드 태그.', en: 'At a glance — KakaoMap & KakaoMetro are directions only · subway/bus need a T-money / Climate Card tap · taxi auto-pays via k.ride or Kakao T with an overseas card · bike via Kakao T Bike (overseas card OK, Kakao account needed) · Hangang Bus needs a transit card tap.', th: 'สรุปสั้น ๆ — KakaoMap/KakaoMetro ใช้แค่นำทาง · รถไฟ/รถเมล์ใช้การแตะ T-money หรือ Climate Card · แท็กซี่ตัดบัตรอัตโนมัติผ่าน k.ride หรือ Kakao T · จักรยานผ่าน Kakao T Bike (ลงบัตรต่างประเทศได้ ต้องมีบัญชี Kakao) · เรือ Hangang Bus ใช้บัตรแตะ' },
-  guideMore: { ko: '자세히 보기', en: 'Open guide', th: 'ดูรายละเอียด' },
-  commTitle: { ko: '🙋 다녀온 곳 · 고객 인증샷', en: '🙋 Places you visited · Visitor photos', th: '🙋 สถานที่ที่ไปมา · รีวิวจากนักท่องเที่ยว' },
-  commSub: { ko: '여행자들이 올린 사진과 후기예요. 올린 글은 관리자 확인 후 공개됩니다.', en: 'Photos and reviews from travelers. Every post is published after an admin check.', th: 'รูปและรีวิวจากนักท่องเที่ยว ทุกโพสต์จะแสดงหลังผู้ดูแลตรวจสอบ' },
-  uploadBtn: { ko: '다녀온 곳 올리기', en: 'Share a place you visited', th: 'แชร์สถานที่ที่ไปมา' },
-  emptyT: { ko: '아직 공개된 인증샷이 없어요', en: 'No visitor photos yet', th: 'ยังไม่มีรีวิวที่เผยแพร่' },
-  emptyS: { ko: '첫 번째 여행자가 되어 사진과 후기를 남겨 주세요!', en: 'Be the first traveler — leave a photo and review!', th: 'เป็นนักท่องเที่ยวคนแรกที่แชร์รูปและรีวิว!' },
-  loading: { ko: '인증샷을 불러오는 중…', en: 'Loading photos…', th: 'กำลังโหลดรีวิว…' },
-  loadErr: { ko: '인증샷을 불러오지 못했어요. 잠시 후 다시 시도해 주세요.', en: 'Could not load photos. Please try again.', th: 'โหลดรีวิวไม่สำเร็จ กรุณาลองใหม่อีกครั้ง' },
-  pending: { ko: '승인 대기 중', en: 'Pending approval', th: 'รอการอนุมัติ' },
-  del: { ko: '삭제', en: 'Delete', th: 'ลบ' },
-  delConfirm: { ko: '내가 올린 후기를 삭제할까요?', en: 'Delete your post?', th: 'ลบรีวิวของคุณหรือไม่?' },
-  deleted: { ko: '삭제했어요.', en: 'Deleted.', th: 'ลบแล้ว' },
-  viewMap: { ko: '지도', en: 'Map', th: 'แผนที่' },
-  loginT: { ko: '로그인 후 올릴 수 있어요', en: 'Sign in to post', th: 'เข้าสู่ระบบก่อนโพสต์' },
-  loginS: { ko: '사진과 후기는 회원만 올릴 수 있어요. 로그인하면 작성 화면으로 바로 넘어가요.', en: 'Only members can post photos and reviews. Sign in and you’ll go straight to the form.', th: 'เฉพาะสมาชิกจึงโพสต์รูปและรีวิวได้ เข้าสู่ระบบแล้วจะไปหน้าฟอร์มทันที' },
-  loginBtn: { ko: '로그인 / 회원가입', en: 'Sign in / Join', th: 'เข้าสู่ระบบ / สมัครสมาชิก' },
-  close: { ko: '닫기', en: 'Close', th: 'ปิด' },
-  formLead: { ko: '다녀온 곳의 사진과 한 줄 후기를 남겨 주세요. 관리자 확인 후 곧 공개됩니다.', en: 'Add a photo and one-line review of a place you visited. It goes live after an admin check.', th: 'ใส่รูปและรีวิวสั้น ๆ ของสถานที่ที่ไปมา จะแสดงหลังผู้ดูแลตรวจสอบ' },
-  fPhoto: { ko: '사진 첨부 (선택 · 권장)', en: 'Photo (optional · recommended)', th: 'รูปภาพ (ไม่บังคับ · แนะนำ)' },
-  fPick: { ko: '사진 선택', en: 'Choose photo', th: 'เลือกรูป' },
-  fPickHint: { ko: '최대 1000px · WebP 자동 압축(200KB 이하)', en: 'Auto-resized to 1000px · WebP under 200KB', th: 'ย่อขนาดไม่เกิน 1000px · บีบเป็น WebP ใต้ 200KB' },
-  fPlace: { ko: '장소명 *', en: 'Place name *', th: 'ชื่อสถานที่ *' },
-  fPlacePh: { ko: '예: 디올 성수 / 유정식당', en: 'e.g. Dior Seongsu / Yujeong Restaurant', th: 'เช่น Dior Seongsu / ยูจองซิกดัง' },
-  fCat: { ko: '카테고리 *', en: 'Category *', th: 'หมวดหมู่ *' },
-  fArea: { ko: '지역', en: 'Area', th: 'ย่าน' },
-  fAreaPh: { ko: '예: 성수 / 명동', en: 'e.g. Seongsu / Myeongdong', th: 'เช่น ซองซู / เมียงดง' },
-  fRating: { ko: '별점 *', en: 'Rating *', th: 'คะแนน *' },
-  fComment: { ko: '한 줄 후기 *', en: 'One-line review *', th: 'รีวิวสั้น ๆ *' },
-  fCommentPh: { ko: '어땠나요? 꿀팁도 좋아요 (최대 300자)', en: 'How was it? Tips welcome (max 300)', th: 'เป็นยังไงบ้าง? แชร์ทิปได้ (ไม่เกิน 300 ตัวอักษร)' },
-  fMap: { ko: '지도 링크 (선택 · https://만)', en: 'Map link (optional · https:// only)', th: 'ลิงก์แผนที่ (ไม่บังคับ · เฉพาะ https://)' },
-  fMapPh: { ko: 'https://map.kakao.com/...', en: 'https://map.kakao.com/...', th: 'https://map.kakao.com/...' },
-  submit: { ko: '후기 올리기', en: 'Submit review', th: 'ส่งรีวิว' },
-  working: { ko: '올리는 중…', en: 'Submitting…', th: 'กำลังส่ง…' },
-  formNote: { ko: '로그인한 회원 계정으로 접수돼요. 승인 전에는 나에게만 “승인 대기 중”으로 보여요.', en: 'Submitted under your member account. Until approved, only you see it marked “Pending approval”.', th: 'ส่งด้วยบัญชีสมาชิกของคุณ ก่อนอนุมัติจะมีแค่คุณที่เห็นสถานะ “รอการอนุมัติ”' },
-  doneT: { ko: '후기가 접수되었습니다! 관리자 확인 후 곧 공개됩니다.', en: 'Submitted! Your post will appear after admin review.', th: 'ส่งรีวิวเรียบร้อยแล้ว! จะแสดงผลหลังผู้ดูแลตรวจสอบค่ะ' },
-  doneS: { ko: '승인되면 아래 ‘고객 인증샷’에 모두에게 보여요. 승인 전에는 나에게만 “승인 대기 중”으로 표시됩니다.', en: 'Once approved it shows for everyone in “Visitor photos”. Until then it’s marked “Pending approval” for you only.', th: 'เมื่ออนุมัติแล้วจะแสดงให้ทุกคนใน “รีวิวนักท่องเที่ยว” ระหว่างนี้มีแค่คุณที่เห็น “รอการอนุมัติ”' },
-  ok: { ko: '확인', en: 'OK', th: 'ตกลง' },
-  errPlace: { ko: '장소명을 입력해 주세요.', en: 'Please enter the place name.', th: 'กรุณากรอกชื่อสถานที่' },
-  errComment: { ko: '한 줄 후기를 입력해 주세요.', en: 'Please write a short review.', th: 'กรุณาเขียนรีวิว' },
-  errMap: { ko: '지도 링크는 https:// 로 시작해야 해요.', en: 'The map link must start with https://', th: 'ลิงก์แผนที่ต้องขึ้นต้นด้วย https://' },
-  errRating: { ko: '별점(1~5)을 선택해 주세요.', en: 'Please pick a rating (1–5).', th: 'กรุณาเลือกคะแนน (1–5)' },
-  errPhoto: { ko: '이미지 파일만 올릴 수 있어요.', en: 'Only image files can be uploaded.', th: 'อัปโหลดได้เฉพาะไฟล์รูปภาพ' },
-  errSend: { ko: '접수에 실패했어요. 잠시 후 다시 시도해 주세요.', en: 'Could not submit. Please try again.', th: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง' },
-  errRls: { ko: '로그인 상태를 확인한 뒤 다시 시도해 주세요.', en: 'Please check your sign-in and try again.', th: 'กรุณาตรวจสอบการเข้าสู่ระบบแล้วลองใหม่' },
-  essTitle: { ko: '✈️ 한국 출발 전 필수 준비물', en: '✈️ Korea Trip Essentials', th: '✈️ ของจำเป็นก่อนบินไปเกาหลี' },
-  essSub: { ko: '출발 전에 미리 챙기면 공항에서 바로 편해지는 것들 — 지금 사전 문의를 받고 있어요.', en: 'Things that make arrival smooth — we’re taking pre-orders / inquiries now.', th: 'ของที่ช่วยให้ถึงสนามบินแล้วสะดวกทันที — เปิดรับสอบถาม/จองล่วงหน้าแล้ว' },
-  soon: { ko: '판매 준비 중', en: 'Coming Soon', th: 'เร็ว ๆ นี้' },
-  essAsk: { ko: '사전 문의', en: 'Ask / pre-order', th: 'สอบถาม / จอง' },
-  essAskAll: { ko: '이거 사주세요', en: 'Buy this for me', th: 'ฝากซื้อให้หน่อย' },
-  essMemo: { ko: '한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요.', en: 'Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date.', th: 'สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง' },
-  essToast: { ko: '아래 “이거 사주세요” 창에 상품명을 채워 두었어요 — 수량·연락처를 적어 보내 주세요.', en: 'We filled the item name in the “Buy this for me” form — add quantity & contact and send.', th: 'ใส่ชื่อสินค้าในฟอร์ม “ฝากซื้อให้หน่อย” แล้ว — กรอกจำนวนและช่องทางติดต่อแล้วส่งได้เลย' },
-  essItem: function (e) { return hl(e.name); }
-};
-
-var HSP_NOTE_KD = {
-  ko: 'ℹ️ 오징어게임 게임장 세트(대전)는 촬영 후 철거됐어요. 영희 굿즈 같은 공식 굿즈는 시즌 한정 팝업·온라인 스토어에서 판매되고, 서울 상설 매장 여부는 방문 전 공식 공지로 확인하세요. iamregent는 공식 판매처·제휴사가 아닙니다.',
-  en: 'ℹ️ The Squid Game sets (Daejeon) were removed after filming. Official merch like Young-hee items sells via seasonal pop-ups / online stores — check official notices for any Seoul store. iamregent is not an official seller or partner.',
-  th: 'ℹ️ ฉากเกม Squid Game (แทจอน) ถูกรื้อหลังถ่ายทำ สินค้าทางการ مثلตุ๊กตายองฮี ขายเฉพาะป๊อปอัปตามฤดูกาล/ออนไลน์ — เช็กประกาศทางการว่านมีหน้าร้านถาวรในโซลก่อนไป iamregent ไม่ใช่ตัวแทนหรือผู้ขายทางการ'
-};
-
-var HSP_ESSENTIALS = [
-  { ico: '📱', name: { ko: '한국 eSIM / 유심(SIM)', en: 'Korea eSIM / SIM card', th: 'eSIM / ซิมเกาหลี' }, d: { ko: '데이터 무제한 · 공항 수령 또는 QR 개통', en: 'Unlimited data · airport pickup or QR activation', th: 'เน็ตไม่จำกัด · รับที่สนามบินหรือเปิดผ่าน QR' } },
-  { ico: '💳', name: { ko: '한국 교통카드 (T-money 등)', en: 'Korea transit card (T-money)', th: 'บัตรรถสาธารณะเกาหลี (T-money)' }, d: { ko: '출발 전 미리 준비해 도착 즉시 탑승!', en: 'Prepare before you fly — tap right after landing!', th: 'เตรียมไว้ก่อนบิน ถึงแล้วแตะขึ้นรถได้ทันที!' } },
-  { ico: '⚡', name: { ko: '멀티어댑터 · 보조배터리', en: 'Travel adapter · Power bank', th: 'ปลั๊กอแดปเตอร์ · พาวเวอร์แบงก์' }, d: { ko: '한국은 220V · C/F 타입 콘센트', en: 'Korea uses 220V · type C/F sockets', th: 'เกาหลีใช้ 220V · ปลั๊กแบบ C/F' } },
-  { ico: '🧴', name: { ko: '계절 필수템', en: 'Seasonal must-haves', th: 'ของจำเป็นตามฤดู' }, d: { ko: '겨울 핫팩·보습 / 여름 선크림·쿨패치', en: 'Winter: hot packs & moisturiser / Summer: sun cream & cooling patches', th: 'ฤดูหนาว: แผ่นร้อน·มอยส์เจอร์ / ฤดูร้อน: กันแดด·แผ่นเจลเย็น' } }
-];
-
-var HSP_ART_SVG = {
-  bts: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 22c-9-15-36-12-36 12 0 20 22 33 36 46 14-13 36-26 36-46 0-24-27-27-36-12z" fill="currentColor"/></svg>',
-  cafe: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M24 46h52v18a24 24 0 0 1-24 24h-4a24 24 0 0 1-24-24z" fill="currentColor"/><path d="M76 52h8a11 11 0 0 1 0 22h-8" fill="none" stroke="currentColor" stroke-width="7"/><path d="M36 34c0-8 8-8 8-16M54 34c0-8 8-8 8-16" fill="none" stroke="currentColor" stroke-width="6" stroke-linecap="round"/></svg>',
-  beauty: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14l12 32 32 12-32 12-12 32-12-32-32-12 32-12z" fill="currentColor"/></svg>',
-  food: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 58h88a44 44 0 0 1-88 0z" fill="currentColor"/><path d="M38 40c0-10 12-10 12-20M62 40c0-10 12-10 12-20" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
-  experience: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16c22 0 38 16 38 38 0 28-20 50-38 50S22 82 22 54c0-22 16-38 38-38z" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="46" cy="52" r="5.5" fill="currentColor"/><circle cx="74" cy="52" r="5.5" fill="currentColor"/><path d="M44 74c9 9 23 9 32 0" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
-  kdrama: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="52" width="88" height="46" rx="8" fill="currentColor"/><path d="M16 46l10-22 22 9-8 17zM54 36l22-13 14 14-18 12z" fill="currentColor" opacity=".8"/></svg>',
-  other: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14a34 34 0 0 1 34 34c0 24-34 58-34 58S26 72 26 48a34 34 0 0 1 34-34z" fill="currentColor"/><circle cx="60" cy="48" r="12" fill="#fff" opacity=".85"/></svg>'
-};
-
-/* ---------------- auth / supabase helpers ---------------- */
-function hspUser() { try { return (window.RegentAuth && window.RegentAuth.user && window.RegentAuth.user()) || null; } catch (e) { return null; } }
-function hspSb() {
-  if (hspClientPromise) return hspClientPromise;
-  hspClientPromise = new Promise(function (resolve, reject) {
-    var tries = 0;
-    (function wait() {
-      if (window.supabase && window.supabase.createClient) {
-        try {
-          if (!hspClient) hspClient = window.supabase.createClient(HSP_SUPABASE_URL, HSP_SUPABASE_KEY, {
-            auth: { persistSession: true, autoRefreshToken: false, detectSessionInUrl: false, storageKey: HSP_AUTH_STORAGE_KEY }
-          });
-          return resolve(hspClient);
-        } catch (e) { return reject(e); }
-      }
-      if (tries++ > 100) return reject(new Error('supabase lib not loaded'));
-      setTimeout(wait, 150);
-    })();
-  });
-  return hspClientPromise;
-}
-
-/* ---------------- filter chips ---------------- */
-function hspChipDefs() {
-  var out = [{ k: 'all', ico: '✨', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } }];
-  HSP_CATS.forEach(function (c) { if (c.k !== 'other') out.push({ k: c.k, ico: c.ico, label: c.label }); });
-  out.push({ k: 'community', ico: '🙋', label: { ko: '고객 인증샷', en: 'Visitor Photos', th: 'รีวนักท่องเที่ยว' } });
-  out[out.length - 1].label.th = 'รีวิวนักท่องเที่ยว';
-  HSP_GUIDE_ORDER.forEach(function (g) { out.push({ k: g, ico: HSP_GUIDES[g].ico, label: HSP_GUIDES[g].chip, cls: 'guide' }); });
-  return out;
-}
-
-function hspSetFilter(k) {
-  HSP_FILTER = k;
-  renderHotspots();
-  var sec = el('hotspots');
-  if (sec && sec.getBoundingClientRect().top < -40) scrollTo2('hotspots');
-}
-function hspScroll() {
-  scrollTo2('hotspots');
-}
-
-/* ---------------- curated cards ---------------- */
-function hspCardHTML(s) {
-  var i = HSP_SPOTS.indexOf(s);
-  var cat = hspCat(s.cat);
-  var art;
-  if (s.img) {
-    art = '<div class="hsp-art hsp-art-img"><img src="' + esc(s.img) + '" alt="' + esc(s.name.ko) + '" width="800" height="800" loading="lazy" decoding="async">' +
-      '<span class="hsp-cat-tag">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span><span class="hsp-area-big">' + esc(hl(s.area)) + '</span></div>';
-  } else {
-    art = '<div class="hsp-art hsp-art-' + s.art + '">' +
-      '<span class="hsp-art-ico">' + (HSP_ART_SVG[s.cat] || HSP_ART_SVG.other) + '</span>' +
-      '<span class="hsp-cat-tag">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span><span class="hsp-area-big">' + esc(hl(s.area)) + '</span></div>';
-  }
-  var addrLine = s.addr ? '<div class="hsp-addrline"><span aria-hidden="true">📍</span><span>' + esc(s.addr) + '</span></div>' : '';
-  var acts;
-  if (s.cta === 'hansamo') {
-    acts = '<div class="hsp-acts"><button type="button" class="hsp-map hsp-map-y" onclick="openHansamoModal()">🎭 ' + esc(hl(HSP_UI.hansamoCta)) + '</button></div>';
-  } else {
-    var q = encodeURIComponent(s.name.ko + ' ' + s.addr);
-    acts = '<div class="hsp-acts">' +
-      '<a class="hsp-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener">🗺️ ' + esc(hl(HSP_UI.kakaoRoute)) + '</a>' +
-      '<button type="button" class="hsp-copy" onclick="hspCopyAddr(' + i + ')" title="' + esc(hl(HSP_UI.copy)) + '">📋 ' + esc(hl(HSP_UI.copy)) + '</button>' +
-      '<a class="hsp-gmap" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener">Google Maps</a>' +
-      '</div>';
-  }
-  return '<article class="hsp-card hsp-card-' + s.cat + '">' + art +
-    '<div class="hsp-cbody"><h3 class="hsp-name">' + esc(hl(s.name)) + '</h3>' +
-    '<p class="hsp-tip">' + esc(hl(s.tip)) + '</p>' +
-    '<div class="hsp-hours"><span aria-hidden="true">🕒</span><span>' + esc(hl(s.hours)) + '</span></div>' +
-    addrLine + acts + '</div></article>';
-}
-
-function hspCuratedHTML(filter) {
-  var list = HSP_SPOTS.filter(function (s) { return filter === 'all' || s.cat === filter; });
-  var note = filter === 'kdrama' ? '<div class="hsp-note">' + esc(hl(HSP_NOTE_KD)) + '</div>' : '';
-  return '<div class="hsp-grid">' + list.map(hspCardHTML).join('') + '</div>' + note;
-}
-
-/* ---------------- guide views ---------------- */
-function hspGuideHeaderHTML() {
-  var apps = HSP_APPS.map(function (a) {
-    return '<div class="hsp-app hsp-app-' + a.art + '"><span class="hsp-app-ico" aria-hidden="true">' + a.ico + '</span>' +
-      '<div class="hsp-app-t"><b>' + esc(hl(a.name)) + '</b><small>' + esc(hl(a.sub)) + '</small></div>' +
-      '<div class="hsp-app-l"><a href="' + a.android + '" target="_blank" rel="noopener">Android ↗</a><a href="' + a.ios + '" target="_blank" rel="noopener">iOS ↗</a></div></div>';
-  }).join('');
-  return '<div class="hsp-ghero"><div class="hsp-ghero-t"><span class="hsp-ghero-em" aria-hidden="true">💬</span><div><h3>' + esc(hl(HSP_UI.guideTitle)) + '</h3><p>' + esc(hl(HSP_UI.guideSub)) + '</p></div></div>' +
-    '<div class="hsp-apps">' + apps + '</div><p class="hsp-ghero-note">' + esc(hl(HSP_UI.guideNote)) + '</p></div>';
-}
-function hspGuideCardHTML(key) {
-  var g = HSP_GUIDES[key];
-  var steps = g.steps.map(function (st) {
-    return '<section class="hsp-step"><h4>' + esc(hl(st.t)) + '</h4><ul>' + st.li.map(function (it) {
-      return '<li>' + (it.b ? '<strong>' + esc(hl(it.b)) + '</strong> ' : '') + esc(hl(it.s)) + '</li>';
-    }).join('') + '</ul></section>';
-  }).join('');
-  var links = g.links ? '<div class="hsp-glinks">' + g.links.map(function (l) { return '<a href="' + l.url + '" target="_blank" rel="noopener">' + esc(hl(l.label)) + ' ↗</a>'; }).join('') + '</div>' : '';
-  return '<article class="hsp-gcard hsp-gcard-' + g.art + '"><div class="hsp-gcard-h"><span class="hsp-gcard-ico" aria-hidden="true">' + g.ico + '</span><div><h3>' + esc(hl(g.title)) + '</h3><p>' + esc(hl(g.lead)) + '</p></div></div>' +
-    '<div class="hsp-steps">' + steps + '</div>' + links + '</article>';
-}
-function hspGuideViewHTML(key) {
-  var tabs = '<div class="hsp-gtabs">' + HSP_GUIDE_ORDER.map(function (k) {
-    var x = HSP_GUIDES[k];
-    return '<button type="button" class="hsp-gtab' + (k === key ? ' on' : '') + '" onclick="hspSetFilter(\'' + k + '\')">' + x.ico + ' ' + esc(hl(x.chip)) + '</button>';
-  }).join('') + '</div>';
-  return hspGuideHeaderHTML() + tabs + hspGuideCardHTML(key);
-}
-function hspGuideTeaserHTML() {
-  var tiles = HSP_GUIDE_ORDER.map(function (k) {
-    var g = HSP_GUIDES[k];
-    return '<button type="button" class="hsp-gtile" onclick="hspSetFilter(\'' + k + '\')"><span class="hsp-gtile-ico" aria-hidden="true">' + g.ico + '</span><span class="hsp-gtile-t"><b>' + esc(hl(g.chip)) + '</b><small>' + esc(hl(HSP_UI.guideMore)) + ' →</small></span></button>';
-  }).join('');
-  return '<div class="hsp-gteaser" id="hspGuideTeaser">' + hspGuideHeaderHTML() + '<div class="hsp-gtgrid">' + tiles + '</div></div>';
-}
-
-/* ---------------- essentials ---------------- */
-function hspEssentialsHTML() {
-  var items = HSP_ESSENTIALS.map(function (e, i) {
-    return '<article class="hsp-ess"><span class="hsp-ess-ico" aria-hidden="true">' + e.ico + '</span>' +
-      '<div class="hsp-ess-t"><b>' + esc(hl(e.name)) + '</b><span class="hsp-ess-soon">' + esc(hl(HSP_UI.soon)) + '</span><p>' + esc(hl(e.d)) + '</p></div>' +
-      '<button type="button" class="hsp-ess-btn" onclick="hspAskEssential(' + i + ')">🙋 ' + esc(hl(HSP_UI.essAsk)) + '</button></article>';
-  }).join('');
-  return '<div class="hsp-esswrap" id="hspEssentials"><div class="hsp-esshead"><div><h3>' + esc(hl(HSP_UI.essTitle)) + '</h3><p>' + esc(hl(HSP_UI.essSub)) + '</p></div></div><div class="hsp-essgrid">' + items + '</div></div>';
-}
-function hspAskEssential(i) {
-  var e = HSP_ESSENTIALS[i]; if (!e) return;
-  if (el('rqName')) el('rqName').value = hl(e.name);
-  if (el('rqLink')) el('rqLink').value = '';
-  if (el('rqMemo')) el('rqMemo').value = hl(HSP_UI.essMemo);
-  if (el('rqErr')) { el('rqErr').classList.remove('on'); el('rqErr').textContent = ''; }
-  openRequestModal();
-  toast(hl(HSP_UI.essToast));
-}
-
-/* ---------------- community ---------------- */
-function hspCommunityHTML() {
-  return '<div class="hsp-comm" id="hspCommunity"><div class="hsp-comm-head"><div><h3>' + esc(hl(HSP_UI.commTitle)) + '</h3><p>' + esc(hl(HSP_UI.commSub)) + '</p></div>' +
-    '<button type="button" class="hsp-upload" onclick="hspOpenPost()">📸 ' + esc(hl(HSP_UI.uploadBtn)) + '</button></div>' +
-    '<div class="hsp-posts" id="hspPosts"></div></div>';
-}
-function hspFmtDate(iso) { try { var d = new Date(iso); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); } catch (e) { return ''; } }
-function hspStars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
-function hspPostHTML(p) {
-  var u = hspUser();
-  var mine = !!(u && p.user_id === u.id);
-  var cat = hspCat(p.category);
-  var img = p.photo_url || p.photo_data_url || '';
-  var ph = img ? '<img src="' + esc(img) + '" alt="' + esc(p.place_name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '';
-  var pending = (mine && !p.is_approved) ? '<span class="hsp-pending">⏳ ' + esc(hl(HSP_UI.pending)) + '</span>' : '';
-  var meta = [p.author_name || '', p.area ? p.area : '', hspFmtDate(p.created_at)].filter(function (x) { return !!x; }).join(' · ');
-  var acts = '';
-  if (p.map_url && /^https:\/\//i.test(p.map_url)) acts += '<a class="hsp-pmaplink" href="' + esc(p.map_url) + '" target="_blank" rel="noopener">🗺️ ' + esc(hl(HSP_UI.viewMap)) + '</a>';
-  if (mine) acts += '<button type="button" class="hsp-pdel" onclick="hspDeletePost(\'' + esc(p.id) + '\')">🗑 ' + esc(hl(HSP_UI.del)) + '</button>';
-  return '<article class="hsp-post' + (mine && !p.is_approved ? ' hsp-post-pending' : '') + '">' +
-    '<div class="hsp-post-photo' + (img ? '' : ' noimg') + '">' + ph + '<span class="hsp-post-cat">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span>' + pending + '</div>' +
-    '<div class="hsp-post-body"><div class="hsp-post-top"><span class="hsp-post-stars" aria-label="' + p.rating + ' / 5">' + hspStars(p.rating) + '</span></div>' +
-    '<b class="hsp-post-place">' + esc(p.place_name) + '</b><p class="hsp-post-comment">' + esc(p.comment) + '</p>' +
-    '<div class="hsp-post-meta">' + esc(meta) + '</div>' + (acts ? '<div class="hsp-post-acts">' + acts + '</div>' : '') + '</div></article>';
-}
-function hspRenderPosts() {
-  var box = el('hspPosts'); if (!box) return;
-  if (!HSP_POSTS_LOADED) { box.innerHTML = '<div class="hsp-empty">' + esc(hl(HSP_UI.loading)) + '</div>'; return; }
-  if (HSP_POSTS_ERR) { box.innerHTML = '<div class="hsp-empty">' + esc(hl(HSP_UI.loadErr)) + ' <button type="button" class="hsp-mini" onclick="hspLoadPosts(true)">↻</button></div>'; return; }
-  if (!HSP_POSTS.length) {
-    box.innerHTML = '<div class="hsp-empty hsp-empty-first"><span aria-hidden="true">📸</span><b>' + esc(hl(HSP_UI.emptyT)) + '</b><p>' + esc(hl(HSP_UI.emptyS)) + '</p>' +
-      '<button type="button" class="hsp-upload" onclick="hspOpenPost()">📸 ' + esc(hl(HSP_UI.uploadBtn)) + '</button></div>';
-    return;
-  }
-  box.innerHTML = HSP_POSTS.map(hspPostHTML).join('');
-}
-function hspLoadPosts(force) {
-  var u = hspUser();
-  if (force) { HSP_POSTS_LOADED = false; HSP_POSTS_ERR = false; hspRenderPosts(); }
-  hspSb().then(function (sb) {
-    var q = sb.from('hotspot_posts')
-      .select('id,user_id,author_name,place_name,category,area,rating,comment,map_url,photo_url,photo_data_url,is_approved,created_at')
-      .eq('is_hidden', false)
-      .order('created_at', { ascending: false })
-      .limit(60);
-    if (u) q = q.or('is_approved.eq.true,user_id.eq.' + u.id); else q = q.eq('is_approved', true);
-    return q;
-  }).then(function (res) {
-    if (res && res.error) throw res.error;
-    HSP_POSTS = (res && res.data) || [];
-    HSP_POSTS_LOADED = true; HSP_POSTS_ERR = false;
-    hspRenderPosts();
-  }).catch(function () {
-    HSP_POSTS_LOADED = true; HSP_POSTS_ERR = true;
-    hspRenderPosts();
-  });
-}
-
-/* ---------------- post modal ---------------- */
-function hspOpenPost() {
-  var u = hspUser();
-  HSP_POST_STATE = u ? 'form' : 'login';
-  HSP_RATING = 5;
-  HSP_PHOTO_BLOB = null;
-  hspResetForm();
-  hspRenderPostModal();
-  openOv('hotspotPostOv');
-}
-function hspClosePost() { closeOv('hotspotPostOv'); }
-function hspResetForm() { HSP_FORM = { place: '', cat: 'bts', area: '', comment: '', map: '' }; }
-function hspSnap() {
-  if (el('hpPlace')) HSP_FORM.place = el('hpPlace').value;
-  if (el('hpCat')) HSP_FORM.cat = el('hpCat').value;
-  if (el('hpArea')) HSP_FORM.area = el('hpArea').value;
-  if (el('hpComment')) HSP_FORM.comment = el('hpComment').value;
-  if (el('hpMap')) HSP_FORM.map = el('hpMap').value;
-}
-function hspRenderPostModal() {
-  var b = el('hpBody'); if (!b) return;
-  var u = hspUser();
-  if (HSP_POST_STATE === 'done') {
-    b.innerHTML = '<div class="hsp-done"><span class="hsp-done-ic" aria-hidden="true">✅</span><b>' + esc(hl(HSP_UI.doneT)) + '</b><p>' + esc(hl(HSP_UI.doneS)) + '</p>' +
-      '<button type="button" class="req-submit" onclick="hspAfterDone()">' + esc(hl(HSP_UI.ok)) + '</button></div>';
-    return;
-  }
-  if (!u || HSP_POST_STATE === 'login') {
-    b.innerHTML = '<div class="hsp-login"><span class="hsp-login-ic" aria-hidden="true">🔐</span><b>' + esc(hl(HSP_UI.loginT)) + '</b><p>' + esc(hl(HSP_UI.loginS)) + '</p>' +
-      '<button type="button" class="req-submit" onclick="hspLoginClick()">' + esc(hl(HSP_UI.loginBtn)) + '</button>' +
-      '<button type="button" class="hsp-mini hsp-mt" onclick="hspClosePost()">' + esc(hl(HSP_UI.close)) + '</button></div>';
-    return;
-  }
-  var opts = HSP_CATS.map(function (c) { return '<option value="' + c.k + '"' + (HSP_FORM.cat === c.k ? ' selected' : '') + '>' + c.ico + ' ' + esc(hl(c.label)) + '</option>'; }).join('');
-  var stars = '';
-  for (var i = 1; i <= 5; i++) stars += '<button type="button" class="hsp-star' + (i <= HSP_RATING ? ' on' : '') + '" onclick="hspStar(' + i + ')" aria-label="' + i + '">★</button>';
-  var prev = HSP_PHOTO_BLOB ? '<img src="" alt="preview">' : '<span aria-hidden="true">📷</span>';
-  b.innerHTML = '<p class="req-lead">' + esc(hl(HSP_UI.formLead)) + '</p>' +
-    '<form class="form hsp-pform" id="hpForm" onsubmit="return hspSubmitPost(event)">' +
-      '<label class="fl" for="hpFile">' + esc(hl(HSP_UI.fPhoto)) + '</label>' +
-      '<div class="hsp-photo-row"><div class="hsp-photo-prev" id="hpPrev">' + prev + '</div>' +
-      '<div class="hsp-photo-side"><label class="hsp-file-btn" for="hpFile">📷 ' + esc(hl(HSP_UI.fPick)) + '</label>' +
-      '<input id="hpFile" type="file" accept="image/*" onchange="hspPickPhoto(this)" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
-      '<small id="hpFileMeta">' + esc(hl(HSP_UI.fPickHint)) + '</small></div></div>' +
-      '<label class="fl" for="hpPlace">' + esc(hl(HSP_UI.fPlace)) + '</label>' +
-      '<input id="hpPlace" type="text" maxlength="80" oninput="hspSnap()" placeholder="' + esc(hl(HSP_UI.fPlacePh)) + '" value="' + esc(HSP_FORM.place) + '">' +
-      '<div class="row2"><div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hpCat">' + esc(hl(HSP_UI.fCat)) + '</label>' +
-      '<select id="hpCat" onchange="hspSnap()">' + opts + '</select></div>' +
-      '<div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hpArea">' + esc(hl(HSP_UI.fArea)) + '</label>' +
-      '<input id="hpArea" type="text" maxlength="40" oninput="hspSnap()" placeholder="' + esc(hl(HSP_UI.fAreaPh)) + '" value="' + esc(HSP_FORM.area) + '"></div></div>' +
-      '<label class="fl">' + esc(hl(HSP_UI.fRating)) + '</label>' +
-      '<div class="hsp-stars" id="hpStars" role="radiogroup">' + stars + '<span class="hsp-stars-v" id="hpStarsV">' + HSP_RATING + ' / 5</span></div>' +
-      '<label class="fl" for="hpComment">' + esc(hl(HSP_UI.fComment)) + ' <span class="hsp-cnt" id="hpCount">' + HSP_FORM.comment.length + '/300</span></label>' +
-      '<textarea id="hpComment" maxlength="300" rows="3" oninput="hspSnap();hspCount()" placeholder="' + esc(hl(HSP_UI.fCommentPh)) + '">' + esc(HSP_FORM.comment) + '</textarea>' +
-      '<label class="fl" for="hpMap">' + esc(hl(HSP_UI.fMap)) + '</label>' +
-      '<input id="hpMap" type="url" maxlength="300" oninput="hspSnap()" placeholder="' + esc(hl(HSP_UI.fMapPh)) + '" value="' + esc(HSP_FORM.map) + '">' +
-      '<div class="err" id="hpErr"></div>' +
-      '<button class="req-submit" type="submit" id="hpSubmit">' + esc(hl(HSP_UI.submit)) + '</button>' +
-      '<p class="req-note">' + esc(hl(HSP_UI.formNote)) + '</p>' +
-    '</form>';
-  if (HSP_PHOTO_PREVIEW && el('hpPrev')) el('hpPrev').innerHTML = '<img src="' + HSP_PHOTO_PREVIEW + '" alt="preview">';
-}
-function hspLoginClick() { try { RegentAuth.open('login'); } catch (e) {} }
-function hspAfterDone() {
-  hspClosePost();
-  HSP_FILTER = 'community';
-  renderHotspots();
-  scrollTo2('hotspots');
-}
-function hspStar(n) {
-  HSP_RATING = Math.max(1, Math.min(5, n | 0));
-  var box = el('hpStars');
-  if (box) box.querySelectorAll('.hsp-star').forEach(function (b, i) { b.classList.toggle('on', i < HSP_RATING); });
-  if (el('hpStarsV')) el('hpStarsV').textContent = HSP_RATING + ' / 5';
-}
-function hspCount() { var c = el('hpComment'), n = el('hpCount'); if (c && n) n.textContent = c.value.length + '/300'; }
-function hspErr(m) { var e = el('hpErr'); if (e) { e.textContent = m; if (m) e.classList.add('on'); else e.classList.remove('on'); } }
-
-var HSP_PHOTO_PREVIEW = '';
-function hspPickPhoto(inp) {
-  var f = inp.files && inp.files[0]; if (!f) return;
-  if (!/^image\//.test(f.type || '')) { hspErr(hl(HSP_UI.errPhoto)); return; }
-  hspErr('');
-  var fr = new FileReader();
-  fr.onload = function () {
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var MAX = 1000, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-        if (w >= h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
-        else if (h > w && h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        var qs = [0.82, 0.7, 0.58, 0.46, 0.36], qi = 0, mime = 'image/webp';
-        (function next() {
-          c.toBlob(function (blob) {
-            if (!blob) { if (mime === 'image/webp') { mime = 'image/jpeg'; qi = 0; return next(); } hspErr(hl(HSP_UI.errPhoto)); return; }
-            if (mime === 'image/webp' && blob.type && blob.type.indexOf('webp') === -1) { mime = 'image/jpeg'; qi = 0; return next(); }
-            if (blob.size > 200 * 1024 && qi < qs.length - 1) { qi++; return next(); }
-            if (blob.size > 300 * 1024) { hspErr(hl(HSP_UI.errPhoto)); return; }
-            HSP_PHOTO_BLOB = blob;
-            HSP_PHOTO_EXT = blob.type.indexOf('png') > -1 ? 'png' : (blob.type.indexOf('jpeg') > -1 ? 'jpg' : 'webp');
-            try { if (HSP_PHOTO_PREVIEW) URL.revokeObjectURL(HSP_PHOTO_PREVIEW); } catch (e) {}
-            HSP_PHOTO_PREVIEW = URL.createObjectURL(blob);
-            var pv = el('hpPrev'); if (pv) pv.innerHTML = '<img src="' + HSP_PHOTO_PREVIEW + '" alt="preview">';
-            var meta = el('hpFileMeta'); if (meta) meta.textContent = Math.round(blob.size / 1024) + ' KB · ' + w + '×' + h + ' · ' + (HSP_PHOTO_EXT || 'webp').toUpperCase();
-          }, mime, qs[qi]);
-        })();
-      } catch (e) { hspErr(hl(HSP_UI.errPhoto)); }
-    };
-    img.onerror = function () { hspErr(hl(HSP_UI.errPhoto)); };
-    img.src = fr.result;
-  };
-  fr.readAsDataURL(f);
-}
-function hspBlobToDataUrl(blob) {
-  return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result || '')); }; fr.onerror = rej; fr.readAsDataURL(blob); });
-}
-function hspSubmitPost(ev) {
-  if (ev && ev.preventDefault) ev.preventDefault();
-  var u = hspUser();
-  if (!u) { HSP_POST_STATE = 'login'; hspRenderPostModal(); return false; }
-  hspSnap();
-  var place = clean(HSP_FORM.place), cat = HSP_FORM.cat, area = clean(HSP_FORM.area), comment = clean(HSP_FORM.comment), map = clean(HSP_FORM.map);
-  hspErr('');
-  if (!place) { hspErr(hl(HSP_UI.errPlace)); if (el('hpPlace')) el('hpPlace').focus(); return false; }
-  if (!comment) { hspErr(hl(HSP_UI.errComment)); if (el('hpComment')) el('hpComment').focus(); return false; }
-  if (map && !/^https:\/\//i.test(map)) { hspErr(hl(HSP_UI.errMap)); if (el('hpMap')) el('hpMap').focus(); return false; }
-  if (!(HSP_RATING >= 1 && HSP_RATING <= 5)) { hspErr(hl(HSP_UI.errRating)); return false; }
-  var btn = el('hpSubmit'); if (btn) { btn.disabled = true; btn.textContent = hl(HSP_UI.working); }
-  var blob = HSP_PHOTO_BLOB, ext = HSP_PHOTO_EXT || 'webp';
-  hspSb().then(function (sb) {
-    return sb.auth.getSession().then(function (r) {
-      var sess = r && r.data && r.data.session;
-      if (!sess || !sess.user) throw { hspLogin: true };
-      var uid = sess.user.id;
-      var photoP = Promise.resolve({ url: null, dataUrl: null });
-      if (blob) {
-        var path = uid + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-        photoP = sb.storage.from('hotspot-photos').upload(path, blob, { contentType: blob.type || 'image/webp', upsert: false, cacheControl: '31536000' }).then(function (up) {
-          if (!up.error) return { url: sb.storage.from('hotspot-photos').getPublicUrl(path).data.publicUrl, dataUrl: null };
-          return hspBlobToDataUrl(blob).then(function (d) { return { url: null, dataUrl: (d.length <= 260000 ? d : null) }; }, function () { return { url: null, dataUrl: null }; });
-        }, function () { return { url: null, dataUrl: null }; });
-      }
-      return photoP.then(function (ph) {
-        var nmP = sb.from('profiles').select('full_name').eq('id', uid).maybeSingle().then(function (pr) { return pr && !pr.error && pr.data ? pr.data.full_name : null; }, function () { return null; });
-        return nmP.then(function (nm) {
-          var email = sess.user.email || '';
-          var meta = sess.user.user_metadata || {};
-          var fallback = email ? (email.split('@')[0].slice(0, 3) + '***') : 'Guest';
-          var author = (nm && String(nm).trim()) ? String(nm).trim() : ((meta.full_name && String(meta.full_name).trim()) || fallback);
-          var row = {
-            user_id: uid, author_name: author.slice(0, 40), place_name: place.slice(0, 80), category: cat,
-            area: area ? area.slice(0, 40) : null, rating: HSP_RATING, comment: comment.slice(0, 300),
-            map_url: map || null, photo_url: ph.url, photo_data_url: ph.dataUrl, is_approved: false, is_hidden: false
-          };
-          return sb.from('hotspot_posts').insert(row).select('id').single();
-        });
-      });
-    });
-  }).then(function (res) {
-    if (res && res.error) throw res.error;
-    HSP_POST_STATE = 'done';
-    HSP_PHOTO_BLOB = null;
-    try { if (HSP_PHOTO_PREVIEW) URL.revokeObjectURL(HSP_PHOTO_PREVIEW); } catch (e) {}
-    HSP_PHOTO_PREVIEW = '';
-    hspResetForm();
-    hspRenderPostModal();
-    hspLoadPosts(true);
-  }).catch(function (e) {
-    if (btn) { btn.disabled = false; btn.textContent = hl(HSP_UI.submit); }
-    if (e && e.hspLogin) { HSP_POST_STATE = 'login'; hspRenderPostModal(); return; }
-    var m = (e && (e.message || e.error_description || e.msg)) || '';
-    if (/row-level security|permission denied/i.test(m)) m = hl(HSP_UI.errRls);
-    hspErr(hl(HSP_UI.errSend) + (m ? ' (' + m + ')' : ''));
-  });
-  return false;
-}
-function hspDeletePost(id) {
-  var u = hspUser(); if (!u) return;
-  if (!window.confirm(hl(HSP_UI.delConfirm))) return;
-  var item = null;
-  for (var i = 0; i < HSP_POSTS.length; i++) if (HSP_POSTS[i].id === id) item = HSP_POSTS[i];
-  hspSb().then(function (sb) {
-    return sb.from('hotspot_posts').delete().eq('id', id).eq('user_id', u.id).then(function (res) {
-      if (res && res.error) throw res.error;
-      var url = item && item.photo_url;
-      if (url && url.indexOf('/hotspot-photos/') > -1) {
-        var p = url.split('/hotspot-photos/')[1].split('?')[0];
-        try { var d = decodeURIComponent(p); sb.storage.from('hotspot-photos').remove([d]).then(function () {}, function () {}); } catch (e) {}
-      }
-      toast(hl(HSP_UI.deleted));
-      hspLoadPosts(true);
-    });
-  }).catch(function () { toast(hl(HSP_UI.errSend)); });
-}
-
-/* ---------------- clipboard addr ---------------- */
-function hspLegacyCopy(txt) {
-  try {
-    var ta = document.createElement('textarea'); ta.value = txt; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.left = '-9999px';
-    document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta);
-  } catch (e) {}
-}
-function hspCopyAddr(i) {
-  var s = HSP_SPOTS[i]; if (!s || !s.addr) return;
-  var txt = s.addr;
-  try {
-    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt).then(function () { toast(hl(HSP_UI.copied)); }, function () { hspLegacyCopy(txt); toast(hl(HSP_UI.copied)); }); return; }
-  } catch (e) {}
-  hspLegacyCopy(txt); toast(hl(HSP_UI.copied));
-}
-
-/* ---------------- main render ---------------- */
-function renderHotspots() {
-  var chips = el('hspChips'); if (!chips) return;
-  chips.innerHTML = hspChipDefs().map(function (c) {
-    var on = HSP_FILTER === c.k;
-    return '<button type="button" class="chip hsp-chip' + (c.cls ? ' ' + c.cls : '') + (on ? ' on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" onclick="hspSetFilter(\'' + c.k + '\')">' + c.ico + ' ' + esc(hl(c.label)) + '</button>';
-  }).join('');
-  var body = el('hspBody'); if (!body) return;
-  if (HSP_GUIDES[HSP_FILTER]) { body.innerHTML = hspGuideViewHTML(HSP_FILTER); return; }
-  var html;
-  if (HSP_FILTER === 'community') {
-    html = hspCommunityHTML();
-  } else {
-    html = hspCuratedHTML(HSP_FILTER);
-    if (HSP_FILTER === 'all') html += hspCommunityHTML() + hspEssentialsHTML() + hspGuideTeaserHTML();
-  }
-  body.innerHTML = html;
-  if (el('hspPosts')) { hspRenderPosts(); hspLoadPosts(false); }
-}
-
-/* ---------------- boot ---------------- */
-function hspOnLang() {
-  renderHotspots();
-  var ov = el('hotspotPostOv');
-  if (ov && ov.classList.contains('open')) { hspSnap(); hspRenderPostModal(); }
-}
-function hspAuthChanged() {
-  if (el('hotspotPostOv') && el('hotspotPostOv').classList.contains('open')) {
-    var u = hspUser();
-    if (u && HSP_POST_STATE === 'login') { HSP_POST_STATE = 'form'; hspRenderPostModal(); }
-    if (!u && HSP_POST_STATE === 'form') { HSP_POST_STATE = 'login'; hspRenderPostModal(); }
-  }
-  if (el('hspPosts')) hspLoadPosts(true);
-}
-(function hspBoot() {
-  window.addEventListener('regentauth:change', function () { try { hspAuthChanged(); } catch (e) {} });
-  function start() {
-    renderHotspots();
-    if (location.hash === '#hotspots') setTimeout(function () { try { scrollTo2('hotspots'); } catch (e) {} }, 350);
-    window.addEventListener('hashchange', function () { if (location.hash === '#hotspots') { try { scrollTo2('hotspots'); } catch (e) {} } });
-    setTimeout(function () { if (el('hspPosts')) hspLoadPosts(false); }, 600);
-  }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', start); else start();
-})();
-
-</script>
 </body>
 </html>
