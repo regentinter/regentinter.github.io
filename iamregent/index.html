@@ -578,6 +578,16 @@ html[lang="th"] .launch-band-in{font-weight:600}
 .mr-btn:hover{border-color:var(--ink);color:var(--ink)}
 .req-stat{display:flex;gap:14px;font-size:11.5px;color:var(--muted);font-weight:800;margin-bottom:8px;flex-wrap:wrap}
 .req-stat b{color:var(--ink)}
+/* [2026-12-27] "이거 사주세요" — 메인 스크롤에서 빼고 클릭할 때만 여는 모달(#requestOv) */
+#requestOv .sheet{max-width:940px;padding-top:0}
+#requestOv .sheet-head{padding-top:12px}
+.req-lead{font-size:12px;color:var(--muted);line-height:1.6;margin:0 0 14px}
+.req-sheet .panel{background:var(--band)}
+.req-sheet .mr{background:#fff}
+@media (max-width:639px){
+  .req-lead{font-size:11.5px;margin-bottom:10px}
+  .req-sheet .panel{padding:14px}
+}
 
 /* ---------- shipping ticket ---------- */
 .ticket{background:#fff;border:1px solid var(--line);border-radius:var(--r);padding:16px;min-width:0}
@@ -620,7 +630,8 @@ html[lang="th"] .launch-band-in{font-weight:600}
   background:#fff;border:1px solid var(--line);
   transition:transform .16s ease,box-shadow .16s ease,border-color .16s ease;
 }
-.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--ink)}
+/* [2026-12-27] "이렇게 보내드립니다" 4개 카드 상단 4px 컬러 바 — iamregent 공식 블루 #3B6DFC · 옐로우 #FDC121 교차 */
+.svc::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:var(--blue)}
 .svc:hover{transform:translateY(-3px);box-shadow:0 22px 40px -30px rgba(16,24,40,.55);border-color:#C9CED8}
 .svc::after{
   content:"";position:absolute;right:-42px;bottom:-64px;width:190px;height:190px;border-radius:44px;
@@ -638,9 +649,9 @@ html[lang="th"] .launch-band-in{font-weight:600}
 }
 .svc-label{font-size:11px;font-weight:800;color:var(--muted);padding-left:2px}
 .svc-bkk::before{background:var(--blue)}
-.svc-kr::before{background:#6B7280}
-.svc-gb::before{background:var(--ink)}
-.svc-req::before{background:#C3C8D2}
+.svc-kr::before{background:#FDC121}
+.svc-gb::before{background:var(--blue)}
+.svc-req::before{background:#FDC121}
 @media (max-width:900px){
   .svc{min-height:176px;padding:19px 13px 13px;border-radius:16px}
   .svc-kicker{font-size:10px}
@@ -1712,6 +1723,71 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
 .hs-list li:before{content:"\2713";color:#3B6DFC;font-weight:800}
 .hs-note{margin-top:10px;font-size:11.5px;color:#64748B;line-height:1.55}
 .hs-ok{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;font-size:12.5px;line-height:1.55}
+/* ===== [2026-12-27] 한사모 공동구매 · 사전예약 — 히어로 슬라이드 · 상품 카드 · 모달 ===== */
+.hc0{background:linear-gradient(135deg,#3B6DFC 0%,#2F5AD8 58%,#2347BE 100%)}
+html[lang] .slide.hc0 .kicker{background:rgba(255,255,255,.95);color:#1F3FA8;border-color:rgba(255,255,255,.5)}
+html[lang] .slide.hc0 h2{color:#fff}
+html[lang] .slide.hc0 p{color:rgba(255,255,255,.92)}
+html[lang] .slide.hc0 .hero-cta{background:#FDC121;color:#3d2c00;border-color:transparent}
+html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);border-color:#fff}
+.hc0 .hc-art{left:auto;right:12px;top:auto;bottom:14px;width:116px;height:116px}
+.hc0-orb{display:flex;align-items:center;justify-content:center;width:100%;height:100%;border-radius:50%;background:radial-gradient(circle at 32% 28%,#FFE08A 0%,#FDC121 55%,#F0B200 100%);box-shadow:0 18px 26px -16px rgba(8,20,60,.55),inset 0 0 0 6px rgba(255,255,255,.35);font-size:58px;line-height:1}
+@media (max-width:640px){ .hc0 .hc-art{width:92px;height:92px;right:10px;bottom:12px} .hc0-orb{font-size:46px} html[lang] .slide.hc0 p{max-width:64%} }
+/* 상품 카드 (grid 맨 앞 · 사전예약 접수 중) */
+.card-hansamo{border-color:rgba(59,109,252,.32);box-shadow:0 10px 24px -20px rgba(59,109,252,.55)}
+.card-hansamo:hover{border-color:var(--blue)}
+.card-hansamo .thumb{background:linear-gradient(135deg,#3B6DFC 0%,#2F5AD8 55%,#FDC121 100%)}
+.hs-thumb-in{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;text-align:center;padding:30px 12px 12px}
+.hs-thumb-emoji{font-size:54px;line-height:1;filter:drop-shadow(0 6px 10px rgba(8,20,60,.35))}
+.hs-thumb-word{font-size:24px;font-weight:900;letter-spacing:-.02em;color:#fff;line-height:1.1;text-shadow:0 2px 10px rgba(8,20,60,.35)}
+.hs-thumb-tag{font-size:10.5px;font-weight:800;color:#3d2c00;background:#FDC121;border-radius:999px;padding:3px 10px;line-height:1.35}
+.shiptag.hs-open{top:10px;left:10px;background:#FDC121;color:#3d2c00;box-shadow:0 4px 10px -5px rgba(240,178,0,.6)}
+.hs-price{font-size:15px;font-weight:800;color:var(--blue-dark);margin-top:7px;line-height:1.3}
+.hs-add{border:1px solid var(--blue);background:var(--blue);color:#fff;font-size:11px;font-weight:800;padding:7px 10px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:0 0 auto}
+.hs-add:hover{background:var(--blue-dark);border-color:var(--blue-dark)}
+.card-hansamo .card-ship{white-space:normal;line-height:1.3}
+.card-hansamo .card-body{flex:1 1 auto}
+.card-hansamo .card-foot{margin-top:auto}
+/* 한사모 모달 */
+#hansamoOv .sheet{max-width:920px;padding-top:0}
+#hansamoOv .sheet-head{padding-top:12px}
+#hansamoOv .hs-badge{margin:0 0 12px}
+@media (max-width:639px){ #hansamoOv .hs-card{padding:14px} }
+/* ===== [2026-12-27] 모바일(≤640px) 상품 카드 전용 — 네이버+ 스토어처럼 작고 컴팩트한 3열 (PC·태블릿 레이아웃 무변경) ===== */
+@media (max-width:640px){
+  .wrap{padding-left:10px;padding-right:10px}
+  .grid,.teaser-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .card{border-radius:10px;border-color:transparent;box-shadow:0 1px 3px rgba(16,24,40,.09)}
+  .card:hover{box-shadow:0 1px 3px rgba(16,24,40,.09);transform:none;border-color:transparent}
+  .card .thumb{border-radius:8px}
+  .card .card-body{padding:6px 4px 10px;gap:2px}
+  html[lang] .card .card-name{font-size:11.5px;line-height:1.32;font-weight:600;letter-spacing:-.01em;min-height:2.64em}
+  html[lang] .card .card-brand{font-size:10px;font-weight:600;letter-spacing:0}
+  html[lang] .card .price-stack{margin-top:4px;gap:1px}
+  html[lang] .card .price-stack .p-was{font-size:10px}
+  html[lang] .card .price-stack .p-off{font-size:10px;line-height:1.4;padding:0 4px}
+  html[lang] .card .price-stack .p-now{font-size:14px;font-weight:800}
+  html[lang] .card .rank{min-width:22px;height:22px;font-size:11px;left:6px;top:6px;border-radius:6px;padding:0 4px}
+  html[lang] .card .shiptag{font-size:10px;line-height:1.2;padding:2px 5px;border-radius:5px;max-width:calc(100% - 12px);left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  html[lang] .card .shiptag.deal,html[lang] .card .shiptag.soon{padding:3px 6px;right:6px;left:auto;display:inline-block;max-width:calc(100% - 12px)}
+  html[lang] .card .wish-mini{width:28px;height:28px;right:6px;bottom:6px}
+  html[lang] .card .wish-mini svg{width:13px;height:13px}
+  html[lang] .card .share-mini{display:none}
+  html[lang] .card .soldout-b{left:6px;bottom:6px;font-size:10px;padding:3px 7px}
+  html[lang] .card .soldout-b:before{width:5px;height:5px}
+  html[lang] .card .card-foot{flex-direction:column;align-items:stretch;gap:4px;margin-top:4px}
+  html[lang] .card .card-ship{font-size:10px;line-height:1.25;white-space:normal;overflow:visible;text-overflow:clip;width:100%}
+  html[lang] .card .add-mini{width:100%;text-align:center;font-size:9.5px;padding:5px 2px;white-space:normal;line-height:1.25;border-radius:6px}
+  html[lang] .card-hansamo .hs-thumb-emoji{font-size:34px}
+  html[lang] .card-hansamo .hs-thumb-word{font-size:17px}
+  html[lang] .card-hansamo .hs-thumb-tag{font-size:8.5px;padding:2px 7px}
+  html[lang] .card-hansamo .hs-thumb-in{padding:22px 6px 6px;gap:2px}
+  html[lang] .card-hansamo .shiptag.hs-open{font-size:9.5px;padding:3px 6px;top:6px;left:6px;display:inline-block;max-width:calc(100% - 12px)}
+  html[lang] .card-hansamo .hs-price{font-size:12.5px}
+  html[lang] .card-hansamo .hs-add{width:100%;text-align:center;font-size:10px;padding:6px 2px;border-radius:6px}
+  html[lang] .card-hansamo .card-body{flex:1 1 auto}
+  html[lang] .card-hansamo .card-foot{margin-top:auto}
+}
 </style>
 </head>
 <body>
@@ -1813,6 +1889,16 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
     <div class="hero" id="hero" aria-roledescription="carousel" aria-label="iamregent picks">
       <div class="hero-view" id="heroView">
         <div class="hero-track" id="heroTrack">
+
+          <div class="slide hc hc0" role="link" tabindex="0" onclick="heroGo('hansamo')" onkeydown="heroKey(event,'hansamo')">
+            <div class="hc-copy">
+              <span class="kicker" data-i18n="hc0.kicker">한사모 커뮤니티 공동구매</span>
+              <h2 data-i18n="hc0.title">한사모 공동구매 · 사전예약</h2>
+              <p data-i18n="hc0.sub">일반 상품은 모두 품절 — 지금은 한사모 사전예약만 받습니다</p>
+            </div>
+            <div class="hc-art" aria-hidden="true"><span class="hc0-orb">🤝</span></div>
+            <span class="hero-cta" data-i18n="hc0.cta">사전예약 신청하기 →</span>
+          </div>
 
           <div class="slide hc hc1" role="link" tabindex="0" onclick="heroGo('newdrop')" onkeydown="heroKey(event,'newdrop')">
             <div class="hc-copy">
@@ -1951,126 +2037,6 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
       <div class="gb-rules" id="gbRules"></div>
       <div class="gb-grid" id="gbGrid"></div>
       <p class="req-note" style="margin-top:10px" data-i18n="gb.foot">* 모집은 매달 말일 23:59(방콕 시간)에 마감합니다. 목표 수량에 미달하면 영업일 3일 이내 100% 전액 자동 환불되고, 환불 수수료는 없습니다(당사 부담). 선결제(Prepaid)는 입금 확인 후 확정됩니다.</p>
-    </div>
-  </section>
-
-  <!-- ================= 한사모 사전예약 (공동구매/사전예약 · 예약금 일부 납부) [2026-12-26] ================= -->
-  <section class="sec band" id="hansamo">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-t"><span class="em">🤝</span> <span data-i18n="hs.title">한사모 커뮤니티 공동구매 · 사전예약 접수 중</span></h2>
-          <p class="sec-sub" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 커뮤니티 공동구매 · 사전예약만 받습니다 — 예약금 일부 납부.</p>
-        </div>
-        <span class="hs-badge"><i></i><span data-i18n="hs.badge">사전예약 접수 중 · 예약금 일부 납부</span></span>
-      </div>
-      <div class="hs-wrap">
-        <div class="hs-card">
-          <div class="panel-h" data-i18n="hs.cardT">한사모 커뮤니티 공동구매 · 사전예약</div>
-          <p class="sec-sub" style="margin:6px 0 0" data-i18n="hs.cardS">태국 한인 커뮤니티 한사모를 위한 공동구매 · 사전예약 창구입니다. 원하시는 상품과 수량을 접수해 주시면 모아서 안내드립니다.</p>
-          <ul class="hs-list">
-            <li data-i18n="hs.li1">한사모 커뮤니티 회원 대상 공동구매 · 사전예약</li>
-            <li data-i18n="hs.li2">원하시는 상품과 수량은 접수 후 담당자가 확인해 안내</li>
-            <li data-i18n="hs.li3">예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내</li>
-            <li data-i18n="hs.li4">예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내</li>
-          </ul>
-          <p class="hs-note" data-i18n="hs.depositNote">예약금 비율은 확정 전입니다 — 금액을 임의로 안내하지 않고, 접수 후 담당자가 예약금(현금·이체·PromptPay QR)과 일정을 안내드립니다.</p>
-        </div>
-        <div class="hs-card">
-          <form class="form" id="hsForm" onsubmit="return submitHansamoPreorder(event)">
-            <label class="fl" for="hsName" data-i18n="hs.name">이름 *</label>
-            <input id="hsName" type="text" maxlength="60" autocomplete="name">
-            <div class="row2">
-              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPhone" data-i18n="hs.phone">연락처 (전화·LINE·WhatsApp) *</label><input id="hsPhone" type="text" maxlength="60"></div>
-              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPeople" data-i18n="hs.people">수량 *</label><input id="hsPeople" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
-            </div>
-            <div class="row2">
-              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsDate" data-i18n="hs.date">희망 수령 시기</label><input id="hsDate" type="date"></div>
-              <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsProgram" data-i18n="hs.program">참여 유형</label>
-                <select id="hsProgram">
-                  <option value="oneday" data-i18n="hs.p1">공동구매 참여</option>
-                  <option value="multi" data-i18n="hs.p2">사전예약</option>
-                  <option value="week" data-i18n="hs.p3">단체 주문</option>
-                  <option value="ask" data-i18n="hs.p4">상담 후 결정</option>
-                </select></div>
-            </div>
-            <label class="fl" for="hsMemo" data-i18n="hs.memo">메모 (선택)</label>
-            <textarea id="hsMemo" maxlength="300" rows="2" data-i18n-ph="hs.memoPh" placeholder="원하시는 상품, 수량, 요청 사항 (선택)"></textarea>
-            <div class="err" id="hsErr"></div>
-            <button class="req-submit" type="submit" id="hsSubmit" data-i18n="hs.submit">사전예약 접수하기</button>
-            <div class="req-note" data-i18n="hs.note">회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.</div>
-            <div id="hsDone" hidden class="hs-ok"></div>
-          </form>
-        </div>
-      </div>
-    </div>
-  </section>
-
-  <section class="sec band" id="request">
-    <div class="wrap">
-      <div class="sec-head">
-        <div>
-          <h2 class="sec-t"><span class="em">🙋</span> <span data-i18n="rq.title">이거 사주세요</span></h2>
-          <p class="sec-sub" data-i18n="rq.sub">한국에서 사다 드렸으면 하는 제품을 적어 주세요. 일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다.</p>
-        </div>
-      </div>
-      <div class="req-wrap">
-        <div class="panel">
-          <h3 class="panel-h" data-i18n="rq.formTitle">제품 요청서</h3>
-          <p class="panel-s" data-i18n="rq.formSub">상품명과 연락처만 있으면 접수됩니다. 사진이나 링크가 있으면 더 정확합니다.</p>
-          <form class="form" id="rqForm" onsubmit="return submitRequest(event)">
-            <div class="row2">
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <label class="fl" for="rqName" data-i18n="rq.nameLbl">상품명 *</label>
-                <input id="rqName" type="text" maxlength="90" data-i18n-ph="rq.namePh" placeholder="예: 토리든 세럼 50ml">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <label class="fl" for="rqBrand" data-i18n="rq.brandLbl">브랜드</label>
-                <input id="rqBrand" type="text" maxlength="60" data-i18n-ph="rq.brandPh" placeholder="예: Torriden">
-              </div>
-            </div>
-            <label class="fl" for="rqLink" data-i18n="rq.linkLbl">참고 링크 또는 설명</label>
-            <input id="rqLink" type="text" maxlength="300" data-i18n-ph="rq.linkPh" placeholder="상품 링크, 색상·사이즈, 참고 정보 (선택)">
-            <div class="row2">
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <label class="fl" for="rqQty" data-i18n="rq.qtyLbl">수량</label>
-                <input id="rqQty" type="number" min="1" max="999" inputmode="numeric" value="1">
-              </div>
-              <div style="display:flex;flex-direction:column;gap:4px">
-                <label class="fl" for="rqContact" data-i18n="rq.contactLbl">연락처 *</label>
-                <input id="rqContact" type="text" maxlength="80" data-i18n-ph="rq.contactPh" placeholder="휴대폰 번호 또는 LINE ID">
-              </div>
-            </div>
-            <label class="fl" for="rqMemo" data-i18n="rq.memoLbl">요청사항</label>
-            <textarea id="rqMemo" maxlength="300" rows="2" data-i18n-ph="rq.memoPh" placeholder="원하는 가격대, 받는 시기, 선결제 희망 여부 (선택)"></textarea>
-            <div class="err" id="rqErr"></div>
-            <button class="req-submit" type="submit" data-i18n="rq.submit">요청서 만들기</button>
-            <div class="req-note" data-i18n="rq.privacy">연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료돼요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 빠르게 확인해 드립니다.</div>
-          </form>
-
-          <div id="rqResult" hidden>
-            <div class="order-no"><small data-i18n="rq.noLbl">요청번호</small><span id="rqNo"></span></div>
-            <div class="sum-box" id="rqSum"></div>
-            <div class="act-row two">
-              <a class="btn-primary" id="rqMail" href="#" data-i18n="rq.sendMail">📧 이메일로 보내기</a>
-              <button class="btn-secondary" type="button" onclick="copyReq()" data-i18n="rq.copy">📋 내용 복사</button>
-            </div>
-            <div class="req-note" style="margin-top:8px" data-i18n="rq.copyHint">메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 됩니다.</div>
-            <a class="dm-link" href="https://ig.me/m/iamregent.th" target="_blank" rel="noopener" data-i18n="dm.label">📷 인스타그램 @iamregent.th DM 보내기</a>
-            <button class="btn-plain" type="button" onclick="resetReq()" data-i18n="rq.again">새 요청서 쓰기</button>
-          </div>
-        </div>
-
-        <div class="panel">
-          <h3 class="panel-h" data-i18n="rq.listTitle">내가 올린 요청</h3>
-          <div class="req-stat">
-            <span><b id="myReqCount">0</b> <span id="myReqUnit" data-i18n="rq.listCount">건</span></span>
-            <span data-i18n="rq.listHint">공유해서 같이 살 사람을 모아 보세요</span>
-          </div>
-          <div class="myreq" id="myReqList"></div>
-          <div class="trust-point" style="margin:12px 0 0" data-i18n="rq.trust">일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다. 선결제는 입금 확인 후 확정됩니다.</div>
-        </div>
-      </div>
     </div>
   </section>
 
@@ -2389,6 +2355,123 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
   </div>
 </div>
 
+<div class="ov" id="requestOv" onclick="if(event.target===this)closeOv('requestOv')">
+  <div class="sheet req-sheet" role="dialog" aria-modal="true" aria-labelledby="rqTitle">
+    <div class="sheet-head">
+      <strong id="rqTitle">🙋 <span data-i18n="rq.title">이거 사주세요</span></strong>
+      <button class="x-btn" type="button" onclick="closeOv('requestOv')" aria-label="close">✕</button>
+    </div>
+    <p class="req-lead" data-i18n="rq.sub">한국에서 사다 드렸으면 하는 제품을 적어 주세요. 일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다.</p>
+    <div class="req-wrap">
+      <div class="panel">
+        <h3 class="panel-h" data-i18n="rq.formTitle">제품 요청서</h3>
+        <p class="panel-s" data-i18n="rq.formSub">상품명과 연락처만 있으면 접수됩니다. 사진이나 링크가 있으면 더 정확합니다.</p>
+        <form class="form" id="rqForm" onsubmit="return submitRequest(event)">
+          <div class="row2">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label class="fl" for="rqName" data-i18n="rq.nameLbl">상품명 *</label>
+              <input id="rqName" type="text" maxlength="90" data-i18n-ph="rq.namePh" placeholder="예: 토리든 세럼 50ml">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label class="fl" for="rqBrand" data-i18n="rq.brandLbl">브랜드</label>
+              <input id="rqBrand" type="text" maxlength="60" data-i18n-ph="rq.brandPh" placeholder="예: Torriden">
+            </div>
+          </div>
+          <label class="fl" for="rqLink" data-i18n="rq.linkLbl">참고 링크 또는 설명</label>
+          <input id="rqLink" type="text" maxlength="300" data-i18n-ph="rq.linkPh" placeholder="상품 링크, 색상·사이즈, 참고 정보 (선택)">
+          <div class="row2">
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label class="fl" for="rqQty" data-i18n="rq.qtyLbl">수량</label>
+              <input id="rqQty" type="number" min="1" max="999" inputmode="numeric" value="1">
+            </div>
+            <div style="display:flex;flex-direction:column;gap:4px">
+              <label class="fl" for="rqContact" data-i18n="rq.contactLbl">연락처 *</label>
+              <input id="rqContact" type="text" maxlength="80" data-i18n-ph="rq.contactPh" placeholder="휴대폰 번호 또는 LINE ID">
+            </div>
+          </div>
+          <label class="fl" for="rqMemo" data-i18n="rq.memoLbl">요청사항</label>
+          <textarea id="rqMemo" maxlength="300" rows="2" data-i18n-ph="rq.memoPh" placeholder="원하는 가격대, 받는 시기, 선결제 희망 여부 (선택)"></textarea>
+          <div class="err" id="rqErr"></div>
+          <button class="req-submit" type="submit" data-i18n="rq.submit">요청서 만들기</button>
+          <div class="req-note" data-i18n="rq.privacy">연락처는 담당자만 확인합니다. 요청서를 만든 뒤 이메일로 보내 주시면 접수가 완료돼요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 빠르게 확인해 드립니다.</div>
+        </form>
+
+        <div id="rqResult" hidden>
+          <div class="order-no"><small data-i18n="rq.noLbl">요청번호</small><span id="rqNo"></span></div>
+          <div class="sum-box" id="rqSum"></div>
+          <div class="act-row two">
+            <a class="btn-primary" id="rqMail" href="#" data-i18n="rq.sendMail">📧 이메일로 보내기</a>
+            <button class="btn-secondary" type="button" onclick="copyReq()" data-i18n="rq.copy">📋 내용 복사</button>
+          </div>
+          <div class="req-note" style="margin-top:8px" data-i18n="rq.copyHint">메일 앱이 열리지 않으면 복사한 내용을 info@regentinter.com 으로 보내 주세요. 인스타그램 @iamregent.th DM으로 요청번호를 보내 주셔도 됩니다.</div>
+          <a class="dm-link" href="https://ig.me/m/iamregent.th" target="_blank" rel="noopener" data-i18n="dm.label">📷 인스타그램 @iamregent.th DM 보내기</a>
+          <button class="btn-plain" type="button" onclick="resetReq()" data-i18n="rq.again">새 요청서 쓰기</button>
+        </div>
+      </div>
+
+      <div class="panel">
+        <h3 class="panel-h" data-i18n="rq.listTitle">내가 올린 요청</h3>
+        <div class="req-stat">
+          <span><b id="myReqCount">0</b> <span id="myReqUnit" data-i18n="rq.listCount">건</span></span>
+          <span data-i18n="rq.listHint">공유해서 같이 살 사람을 모아 보세요</span>
+        </div>
+        <div class="myreq" id="myReqList"></div>
+        <div class="trust-point" style="margin:12px 0 0" data-i18n="rq.trust">일반 주문으로 구매하시거나, 미리 선결제(Prepaid)로 공동구매에 참여하시면 물량을 모아 더 저렴하게 준비해 드립니다. 선결제는 입금 확인 후 확정됩니다.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<div class="ov" id="hansamoOv" onclick="if(event.target===this)closeOv('hansamoOv')">
+  <div class="sheet hs-sheet" role="dialog" aria-modal="true" aria-labelledby="hsTitle">
+    <div class="sheet-head">
+      <strong id="hsTitle">🤝 <span data-i18n="hs.title">한사모 커뮤니티 공동구매 · 사전예약 접수 중</span></strong>
+      <button class="x-btn" type="button" onclick="closeOv('hansamoOv')" aria-label="close">✕</button>
+    </div>
+    <p class="req-lead" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 커뮤니티 공동구매 · 사전예약만 받습니다 — 예약금 일부 납부.</p>
+    <span class="hs-badge"><i></i><span data-i18n="hs.badge">사전예약 접수 중 · 예약금 일부 납부</span></span>
+    <div class="hs-wrap">
+      <div class="hs-card">
+        <div class="panel-h" data-i18n="hs.cardT">한사모 커뮤니티 공동구매 · 사전예약</div>
+        <p class="sec-sub" style="margin:6px 0 0" data-i18n="hs.cardS">태국 한인 커뮤니티 한사모를 위한 공동구매 · 사전예약 창구입니다. 원하시는 상품과 수량을 접수해 주시면 모아서 안내드립니다.</p>
+        <ul class="hs-list">
+          <li data-i18n="hs.li1">한사모 커뮤니티 회원 대상 공동구매 · 사전예약</li>
+          <li data-i18n="hs.li2">원하시는 상품과 수량은 접수 후 담당자가 확인해 안내</li>
+          <li data-i18n="hs.li3">예약금 일부 납부 후 예약 확정 · 예약금은 접수 후 별도 안내</li>
+          <li data-i18n="hs.li4">예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내</li>
+        </ul>
+        <p class="hs-note" data-i18n="hs.depositNote">예약금 비율은 확정 전입니다 — 금액을 임의로 안내하지 않고, 접수 후 담당자가 예약금(현금·이체·PromptPay QR)과 일정을 안내드립니다.</p>
+      </div>
+      <div class="hs-card">
+        <form class="form" id="hsForm" onsubmit="return submitHansamoPreorder(event)">
+          <label class="fl" for="hsName" data-i18n="hs.name">이름 *</label>
+          <input id="hsName" type="text" maxlength="60" autocomplete="name">
+          <div class="row2">
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPhone" data-i18n="hs.phone">연락처 (전화·LINE·WhatsApp) *</label><input id="hsPhone" type="text" maxlength="60"></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsPeople" data-i18n="hs.people">수량 *</label><input id="hsPeople" type="number" min="1" max="20" value="1" inputmode="numeric"></div>
+          </div>
+          <div class="row2">
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsDate" data-i18n="hs.date">희망 수령 시기</label><input id="hsDate" type="date"></div>
+            <div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hsProgram" data-i18n="hs.program">참여 유형</label>
+              <select id="hsProgram">
+                <option value="oneday" data-i18n="hs.p1">공동구매 참여</option>
+                <option value="multi" data-i18n="hs.p2">사전예약</option>
+                <option value="week" data-i18n="hs.p3">단체 주문</option>
+                <option value="ask" data-i18n="hs.p4">상담 후 결정</option>
+              </select></div>
+          </div>
+          <label class="fl" for="hsMemo" data-i18n="hs.memo">메모 (선택)</label>
+          <textarea id="hsMemo" maxlength="300" rows="2" data-i18n-ph="hs.memoPh" placeholder="원하시는 상품, 수량, 요청 사항 (선택)"></textarea>
+          <div class="err" id="hsErr"></div>
+          <button class="req-submit" type="submit" id="hsSubmit" data-i18n="hs.submit">사전예약 접수하기</button>
+          <div class="req-note" data-i18n="hs.note">회원 로그인 후 접수됩니다. 접수 후 예약금(현금·이체·PromptPay QR)은 별도 안내드립니다.</div>
+          <div id="hsDone" hidden class="hs-ok"></div>
+        </form>
+      </div>
+    </div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 <script>
 /* =========================================================
@@ -2438,6 +2521,8 @@ var STR = {
     'hc4.sub': '가디건 · 포카 바인더 · 디퓨저 선결제 특가', 'hc4.cta': '공동구매 보기 →',
     'hc5.kicker': '이거 사주세요', 'hc5.title': '이거 사주세요 요청관',
     'hc5.sub': '찾는 상품, 상품명만 적으면 접수 끝', 'hc5.cta': '요청하러 가기 →',
+    'hc0.kicker': '한사모 커뮤니티 공동구매', 'hc0.title': '한사모 공동구매 · 사전예약',
+    'hc0.sub': '일반 상품은 모두 품절 — 지금은 한사모 사전예약만 받습니다', 'hc0.cta': '사전예약 신청하기 →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': '이전 배너', 'hc.next': '다음 배너',
 
     'deal.title': '오늘의 특가', 'deal.left': '마감까지',
@@ -2604,6 +2689,9 @@ var STR = {
     'hs.working': '접수 중…', 'hs.doneT': '사전예약이 접수되었습니다',
     'hs.doneS': '접수번호 {no} · 예약금(현금·이체·PromptPay QR)은 접수 후 별도 안내드립니다.',
     'hs.fail': '접수에 실패했습니다. 잠시 후 다시 시도해 주세요.', 'hs.item': '한사모 커뮤니티 공동구매 · 사전예약',
+    'hsc.brand': '한사모 커뮤니티', 'hsc.name': '한사모 커뮤니티 공동구매 · 사전예약', 'hsc.badge': '사전예약 접수 중',
+    'hsc.price': '접수 후 별도 안내', 'hsc.cta': '사전예약 신청', 'hsc.ship': '한사모 회원 대상 · 예약금 일부 납부',
+    'hsc.thumb': '한사모', 'hsc.thumbTag': '공동구매 · 사전예약',
     'toast.copied': '복사했습니다. 메일이나 메시지에 붙여넣어 주세요.',
     'toast.copyFail': '복사하지 못했습니다. 내용을 길게 눌러 직접 복사해 주세요.',
     'toast.mail': '메일 앱이 열립니다. 보내기까지 눌러 주세요.',
@@ -2729,6 +2817,8 @@ var STR = {
     'hc4.sub': 'Cardigan · photocard binder · diffuser', 'hc4.cta': 'See group buys →',
     'hc5.kicker': 'BUY FOR ME', 'hc5.title': 'We buy it for you',
     'hc5.sub': 'Name the product — we find it in Korea', 'hc5.cta': 'Send a request →',
+    'hc0.kicker': 'HANSAMO COMMUNITY GROUP BUY', 'hc0.title': 'Hansamo group buy · preorder',
+    'hc0.sub': 'All regular items are SOLD OUT — only Hansamo preorders are open now', 'hc0.cta': 'Preorder now →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'Previous banner', 'hc.next': 'Next banner',
 
     'deal.title': 'Today\'s deals', 'deal.left': 'ends in',
@@ -2895,6 +2985,9 @@ var STR = {
     'hs.working': 'Sending…', 'hs.doneT': 'Your preorder is received',
     'hs.doneS': 'Reference {no} · the deposit (cash · transfer · PromptPay QR) will be advised separately after we receive it.',
     'hs.fail': 'Could not register. Please try again in a moment.', 'hs.item': 'Hansamo community group buy · preorder',
+    'hsc.brand': 'Hansamo Community', 'hsc.name': 'Hansamo Community Group Buy · Preorder', 'hsc.badge': 'Preorders open',
+    'hsc.price': 'Advised after registration', 'hsc.cta': 'Preorder', 'hsc.ship': 'Hansamo members · partial deposit',
+    'hsc.thumb': 'Hansamo', 'hsc.thumbTag': 'Group buy · Preorder',
     'toast.copied': 'Copied — paste it into your mail or chat.',
     'toast.copyFail': 'Couldn\'t copy. Press and hold the text to copy.',
     'toast.mail': 'Opening your mail app — just hit send.',
@@ -3020,6 +3113,8 @@ var STR = {
     'hc4.sub': 'คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · ก้านไม้หอม ราคาพรีเพด', 'hc4.cta': 'ดูซื้อร่วมกัน →',
     'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — โต๊ะรับคำขอ',
     'hc5.sub': 'พิมพ์ชื่อสินค้าที่อยากได้ เราหาให้จากเกาหลี', 'hc5.cta': 'ส่งคำขอฝากซื้อ →',
+    'hc0.kicker': 'ซื้อร่วมกัน ชุมชน Hansamo', 'hc0.title': 'ซื้อร่วมกัน · จองล่วงหน้า Hansamo',
+    'hc0.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้า Hansamo เท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'แบนเนอร์ก่อนหน้า', 'hc.next': 'แบนเนอร์ถัดไป',
 
     'deal.title': 'ดีลพิเศษวันนี้', 'deal.left': 'เหลือเวลา',
@@ -3186,6 +3281,9 @@ var STR = {
     'hs.working': 'กำลังส่ง…', 'hs.doneT': 'ได้รับการจองล่วงหน้าแล้ว',
     'hs.doneS': 'เลขที่อ้างอิง {no} · เงินมัดจำ (เงินสด · โอน · PromptPay QR) จะแจ้งให้ทราบหลังรับการจอง',
     'hs.fail': 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง', 'hs.item': 'ซื้อร่วมกัน · จองล่วงหน้า ชุมชน Hansamo',
+    'hsc.brand': 'ชุมชน Hansamo', 'hsc.name': 'ซื้อร่วมกัน · จองล่วงหน้า ชุมชน Hansamo', 'hsc.badge': 'เปิดรับจองล่วงหน้า',
+    'hsc.price': 'แจ้งราคาหลังรับการจอง', 'hsc.cta': 'จองล่วงหน้า', 'hsc.ship': 'สำหรับสมาชิก Hansamo · มัดจำบางส่วน',
+    'hsc.thumb': 'Hansamo', 'hsc.thumbTag': 'ซื้อร่วมกัน · จองล่วงหน้า',
     'toast.copied': 'คัดลอกแล้ว วางในอีเมลหรือแชทได้เลย',
     'toast.copyFail': 'คัดลอกไม่สำเร็จ กดค้างที่ข้อความเพื่อคัดลอกเองนะ',
     'toast.mail': 'กำลังเปิดแอปอีเมล กดส่งเพื่อเสร็จสิ้น',
@@ -4121,6 +4219,7 @@ function restartHero() {
 }
 function heroGo(k) {
   if (heroSwipedAt && Date.now() - heroSwipedAt < 400) return;
+  if (k === 'hansamo') { openHansamoModal(); return; }
   if (k === 'newdrop') { curQuery = ''; var qi = el('q'); if (qi) qi.value = ''; var qc = el('qClear'); if (qc) qc.classList.remove('on'); curSort = 'new'; var ss = el('sortSel'); if (ss) ss.value = 'new'; chipGo('all'); scrollTo2('shop'); return; }
   if (k === 'beauty') { chipGo('c:skincare'); scrollTo2('soon'); return; }
   if (k === 'living') { chipGo('c:living'); scrollTo2('shop'); return; }
@@ -4488,11 +4587,12 @@ function renderGrid() {
   var box = el('grid');
   if (!box) return;
   var list = gridList();
+  var hcard = showHansamoCard() ? hansamoCardHTML() : '';
   var rk = ROUTES.indexOf(curFilter) !== -1 ? curFilter : '';
   var soonHit = PRODUCTS.some(function (p) {
     return p.status !== 'ready' && (curCat === 'all' || p.cat === curCat) && matchesQuery(p, curQuery);
   });
-  box.innerHTML = list.length ? list.map(function (p) { return cardHTML(p, curSort === 'pop'); }).join('')
+  box.innerHTML = (list.length || hcard) ? hcard + list.map(function (p) { return cardHTML(p, curSort === 'pop'); }).join('')
     : (rk
       ? '<div class="empty-note"><b>' + esc(t('grid.routeEmptyT')) + '</b>' + esc(t('grid.routeEmptyD')) +
         '<div style="margin-top:12px"><button class="pd-rev-btn primary" type="button" onclick="requestFor(\'\')">' + esc(t('grid.routeEmptyBtn')) + '</button></div></div>'
@@ -4510,7 +4610,7 @@ function renderGrid() {
   else { title = t('rank.title'); sub = t('rank.sub'); }
   el('gridTitle').textContent = title;
   el('gridSub').textContent = sub;
-  el('gridCount').textContent = countText('grid.count', list.length);
+  el('gridCount').textContent = countText('grid.count', list.length + (hcard ? 1 : 0));
 }
 
 /* ---------- group buy ---------- */
@@ -4571,10 +4671,41 @@ function joinGroup(id, prepaid) {
     if (el('rqQty')) el('rqQty').value = 1;
     if (el('rqMemo')) el('rqMemo').value = (lang === 'ko' ? '공동구매 참여 · 선결제가 ' : lang === 'th' ? 'ร่วมซื้อด้วยกัน · ราคาพรีเพด ' : 'Group Buy · prepay ') + money(Number(prepaid));
     if (el('rqMemo')) el('rqMemo').value += '\n' + t('gb.note');
-    var f = el('rqForm');
-    if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var sh = document.querySelector('#requestOv .sheet');
+    if (sh) sh.scrollTo({ top: 0, behavior: 'smooth' });
     toast(t('toast.gbJoin'));
   }, 260);
+}
+
+/* ---------- hansamo preorder ("한사모 공동구매 · 사전예약") ---------- */
+/* [2026-12-27] 메인 하단 섹션 제거 — 히어로 슬라이드 · 상품 카드 · #hansamo 해시에서만 모달(#hansamoOv)로 연다 */
+function openHansamoModal() {
+  var o = el('hansamoOv'); if (!o) return;
+  openOv('hansamoOv');
+  var sh = o.querySelector('.sheet');
+  if (sh) sh.scrollTop = 0;
+}
+function hansamoCardHTML() {
+  return '<article class="card card-hansamo" id="hansamoCard" data-crm-product data-crm-id="hansamo-preorder" data-crm-name="' + esc(t('hs.item')) + '" data-crm-category="' + esc(t('hsc.brand')) + '">' +
+    '<div class="thumb">' +
+      '<button class="thumblink" type="button" onclick="openHansamoModal()" aria-label="' + esc(t('hs.item')) + '">' +
+        '<span class="hs-thumb-in" aria-hidden="true"><span class="hs-thumb-emoji">🤝</span><span class="hs-thumb-word">' + esc(t('hsc.thumb')) + '</span><span class="hs-thumb-tag">' + esc(t('hsc.thumbTag')) + '</span></span>' +
+      '</button>' +
+      '<span class="shiptag hs-open">' + esc(t('hsc.badge')) + '</span>' +
+    '</div>' +
+    '<div class="card-body">' +
+      '<span class="card-brand">' + esc(t('hsc.brand')) + '</span>' +
+      '<button class="namebtn" type="button" onclick="openHansamoModal()"><span class="card-name">' + esc(t('hsc.name')) + '</span></button>' +
+      '<div class="hs-price">' + esc(t('hsc.price')) + '</div>' +
+      '<div class="card-foot"><span class="card-ship">' + esc(t('hsc.ship')) + '</span>' +
+        '<button type="button" class="hs-add" onclick="openHansamoModal()">' + esc(t('hsc.cta')) + '</button></div>' +
+    '</div>' +
+  '</article>';
+}
+function showHansamoCard() {
+  if (curCat !== 'all' || curFilter !== 'all') return false;
+  if (!curQuery) return true;
+  return /한사모|hansamo|사전\s*예약|preorder|จองล่วงหน้า/i.test(curQuery);
 }
 
 /* ---------- navigation ---------- */
@@ -4584,7 +4715,7 @@ function navGo(target, silent) {
     return;
   }
   if (target === 'groupbuy') { scrollTo2('groupbuy'); return; }
-  if (target === 'request') { scrollTo2('request'); return; }
+  if (target === 'request') { openRequestModal(); return; }
   if (target === 'rank') { chipGo('all'); scrollTo2('shop'); return; }
   if (target === 'new') { if (!silent) scrollTo2('soon'); return; }
   if (target === 'bkk' || target === 'kr') {
@@ -5672,14 +5803,21 @@ function copyText(txt) {
 function copyOrder() { if (lastOrder) copyText(orderBody(lastOrder)); }
 
 /* ---------- request ("이거 사주세요") ---------- */
+/* [2026-12-27] "이거 사주세요" — 메인 섹션을 없앴으니 클릭했을 때만 모달(#requestOv)로 연다 */
+function openRequestModal() {
+  var o = el('requestOv'); if (!o) return;
+  openOv('requestOv');
+  var sh = o.querySelector('.sheet');
+  if (sh) sh.scrollTop = 0;
+}
 function requestFor(id) {
   var p = byId(id);
   navGo('request', true);
   setTimeout(function () {
     if (p && el('rqName')) el('rqName').value = pick(p.name);
     if (p && el('rqBrand')) el('rqBrand').value = brandOf(p);
-    var f = el('rqForm');
-    if (f) f.scrollIntoView({ behavior: 'smooth', block: 'center' });
+    var sh = document.querySelector('#requestOv .sheet');
+    if (sh) sh.scrollTo({ top: 0, behavior: 'smooth' });
     toast(t('toast.noProd'));
   }, 260);
 }
@@ -5735,6 +5873,8 @@ function resetReq() {
   el('rqForm').style.display = '';
   el('rqForm').reset();
   el('rqErr').classList.remove('on');
+  var sh = document.querySelector('#requestOv .sheet');
+  if (sh) sh.scrollTo({ top: 0, behavior: 'smooth' });
 }
 function renderReqList() {
   var box = el('myReqList'), cnt = el('myReqCount');
@@ -5935,6 +6075,11 @@ function closeOv(id) {
   if (!openStack.length) document.body.classList.remove('lock');
   if (id === 'pdOv') syncProductUrl(null);
   if (id === 'pdLb') lbOnClose();
+  if ((id === 'requestOv' && location.hash === '#request') || (id === 'hansamoOv' && location.hash === '#hansamo')) {
+    if (window.history && history.replaceState) {
+      try { history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
+    }
+  }
 }
 document.addEventListener('keydown', function (e) { if (e.key === 'Escape' && openStack.length) closeOv(openStack[openStack.length - 1]); });
 var toastTimer = null;
@@ -6043,6 +6188,12 @@ function registerSW() {
   restartHero();
   var deepId = shareParam();
   if (deepId && byId(deepId)) openDetail(deepId);
+  if (location.hash === '#request') openRequestModal();
+  if (location.hash === '#hansamo') openHansamoModal();
+  window.addEventListener('hashchange', function () {
+    if (location.hash === '#request') openRequestModal();
+    if (location.hash === '#hansamo') openHansamoModal();
+  });
   var hero = el('hero');
   if (hero) {
     hero.addEventListener('mouseenter', function () { clearInterval(heroTimer); });
@@ -6111,6 +6262,7 @@ function submitHansamoPreorder(ev){
   }).then(function(ord){
     if(btn){ btn.disabled = false; btn.textContent = t('hs.submit'); }
     if(done){ done.hidden = false; done.innerHTML = '<b>' + esc(t('hs.doneT')) + '</b><br>' + esc(t('hs.doneS', { no: ord.order_no })); }
+    if(done && done.scrollIntoView){ try { done.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
     if(err){ err.classList.remove('on'); }
   }).catch(function(){
     if(btn){ btn.disabled = false; btn.textContent = t('hs.submit'); }
