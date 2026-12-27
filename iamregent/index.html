@@ -1355,6 +1355,8 @@ html[lang="th"] .pd-name,html[lang="th"] .sec-t,html[lang="th"] .pdp-sec-h{font-
 html[lang="th"] .pd-sub,html[lang="th"] .pd-desc,html[lang="th"] .card-brand{font-weight:400;line-height:1.55}
 html[lang="th"] .pd-price .p-now{font-weight:700}
 html[lang="th"] .price-stack .p-now{font-weight:700}
+/* [2026-12-27 미스우 감수 R-06] TH 원가(.p-was·.cur) 대비 2.54:1 → 7.07:1 — KO/EN 과 같은 #565959 */
+html[lang="th"] .price-stack .p-was,html[lang="th"] .pd-price .p-was,html[lang="th"] .gb-price .p-was,html[lang="th"] .sh-preview .pr .p-was,html[lang="th"] .p-was .cur,html[lang="th"] .sh-preview .pr .p-was .cur{color:#565959}
 .empty-note .pd-rev-btn{flex:0 0 auto;padding:11px 18px;margin:0 auto}
 
 /* ---------- EN mode · Amazon-style typography (fonts / weights / price) ---------- */
@@ -1829,6 +1831,24 @@ html[lang="th"] .hd-menu .nav-item{padding-top:8px;padding-bottom:8px}
   html[lang="th"] .hd-menu .nav-item{padding-left:7px;padding-right:7px}
 }
 
+/* ---------- [2026-12-27 대표님 지시] '한국 여행의 모든 것' — 헤더 메뉴 안 파란 알약 버튼 (누구나 클릭하게 크게 강조) ---------- */
+html[lang] .hd-menu .nav-item.hsp-nav{background:#3B6DFC;color:#fff;padding:7px 14px;margin:0 5px;border-radius:999px;font-weight:700;font-size:14px;line-height:1.2;letter-spacing:0;white-space:nowrap;box-shadow:0 6px 14px -8px rgba(59,109,252,.9)}
+html[lang] .hd-menu .nav-item.hsp-nav::after{display:none}
+html[lang] .hd-menu .nav-item.hsp-nav:focus-visible{background:#2547C9;color:#fff;transform:translateY(-2px)}
+@media (hover:hover) and (pointer:fine){
+  html[lang] .hd-menu .nav-item.hsp-nav:hover{background:#2547C9;color:#fff;transform:translateY(-2px)}
+}
+/* EN·TH 은 알약 글자가 길어 — 넓은 폭(≥1200: 가운데 칸 792.7px)에선 메뉴 간격만 살짝 조이고, 좁은 폭(≤820)에선 글자·여백을 조금 줄여 1줄 유지 */
+@media (min-width:1200px){
+  html[lang="en"] .hd-menu .nav-item{padding-left:3px;padding-right:3px;font-size:12px}
+  html[lang="th"] .hd-menu .nav-item{padding-left:5px;padding-right:5px}
+}
+@media (max-width:820px){
+  html[lang] .hd-menu .nav-item.hsp-nav{font-size:12.5px;padding:5px 10px;margin:0 3px}
+  html[lang="en"] .hd-menu .nav-item{padding-left:2px;padding-right:2px;font-size:12px}
+  html[lang="th"] .hd-menu .nav-item{padding-left:4px;padding-right:4px;font-size:12.5px}
+}
+
 /* ---------- 한국 여행 콤팩트 티저 (상품 하단 · 한 줄형 TOP 4 → ./trip/) ---------- */
 .tt-sec{padding-top:26px;padding-bottom:4px}
 .tt-head{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;flex-wrap:wrap;margin-bottom:12px}
@@ -1930,7 +1950,7 @@ html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
       <button class="nav-item" type="button" onclick="navGo('kr')" data-i18n="nav.kr">한국 합포장</button>
       <button class="nav-item" type="button" onclick="navGo('groupbuy')"><span data-i18n="nav.group">공동구매</span><span class="pill" data-i18n="nav.groupPill">Prepaid</span></button>
       <button class="nav-item" type="button" onclick="navGo('request')"><span data-i18n="nav.req">이거 사주세요</span><span class="pill blue" data-i18n="nav.reqPill">요청</span></button>
-      <a class="nav-item hsp-nav" href="./trip/" data-i18n="nav.trip">한국 여행하기</a>
+      <a class="nav-item hsp-nav" href="./trip/" data-i18n="nav.trip">한국 여행의 모든 것</a>
       <button class="nav-item" type="button" onclick="navGo('new')" data-i18n="nav.new">신상·출시 예정</button>
     </nav>
     <div class="hd-actions">
@@ -2001,7 +2021,7 @@ html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
             <div class="hc-copy">
               <span class="kicker" data-i18n="hc0.kicker">한사모 댄스컴퍼니 · 체험 프로그램</span>
               <h2 data-i18n="hc0.title">한국전통춤 배우기</h2>
-              <p data-i18n="hc0.sub">일반 상품은 모두 품절 — 지금은 사전예약만 받습니다</p>
+              <p data-i18n="hc0.sub">일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다</p>
             </div>
             <div class="hc-art" aria-hidden="true"><figure class="hc0-fig"><img src="img/hansamo-hero.webp" alt="" width="800" height="800" loading="lazy" decoding="async"></figure></div>
             <span class="hero-cta" data-i18n="hc0.cta">사전예약 신청하기 →</span>
@@ -2199,10 +2219,10 @@ html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
         <a class="tt-cta" href="./trip/" data-i18n="tt.cta">한국 여행의 모든 것 · 앱 설치 ↗</a>
       </div>
       <div class="tt-grid">
-        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c1">💜 BTS 성지</span><b data-i18n="tt.1.name">하이브 (HYBE) 용산 사옥</b><small data-i18n="tt.1.area">용산·신용산</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.1.pose">건물 건너편 횡단보도에서 로우앵글로 전경이 다 들어오게, 손 하트·뒷모습 인증샷.</span></p></a>
-        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c2">☕ 럭셔리 카페</span><b data-i18n="tt.2.name">디올 성수 (Dior Seongsu + Café Dior)</b><small data-i18n="tt.2.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.2.pose">정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.</span></p></a>
-        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c3">💄 K-뷰티 핫플</span><b data-i18n="tt.3.name">올리브영N 성수</b><small data-i18n="tt.3.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.3.pose">외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.</span></p></a>
-        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c4">🎭 체험</span><b data-i18n="tt.4.name">경복궁 한복 체험</b><small data-i18n="tt.4.area">종로·경복궁</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기 · 추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.4.pose">근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c1">☕ 럭셔리 카페</span><b data-i18n="tt.1.name">디올 성수 (Dior Seongsu + Café Dior)</b><small data-i18n="tt.1.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기·추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.1.pose">정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c2">💄 K-뷰티 핫플</span><b data-i18n="tt.2.name">올리브영N 성수</b><small data-i18n="tt.2.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기·추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.2.pose">외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c3">💄 K-뷰티 핫플</span><b data-i18n="tt.3.name">올리브영 명동 타운</b><small data-i18n="tt.3.area">명동</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기·추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.3.pose">입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.</span></p></a>
+        <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c4">🎭 체험</span><b data-i18n="tt.4.name">경복궁 한복 체험</b><small data-i18n="tt.4.area">종로·경복궁</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기·추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.4.pose">근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면.</span></p></a>
       </div>
     </div>
   </section>
@@ -2566,7 +2586,7 @@ html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
       </div>
       <button class="x-btn" type="button" onclick="closeOv('hansamoOv')" aria-label="close">✕</button>
     </div>
-    <p class="req-lead" data-i18n="hs.sub">일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.</p>
+    <p class="req-lead" data-i18n="hs.sub">일반 클래스는 모두 마감(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.</p>
     <span class="hs-badge"><i></i><span data-i18n="hs.badge">사전예약 접수 중 · 예약금 일부 납부</span></span>
     <div class="hs-wrap">
       <div class="hs-card">
@@ -2660,7 +2680,7 @@ var STR = {
     'hc5.kicker': '이거 사주세요', 'hc5.title': '이거 사주세요 요청관',
     'hc5.sub': '찾는 상품, 상품명만 적으면 접수 끝', 'hc5.cta': '요청하러 가기 →',
     'hc0.kicker': '한사모 댄스컴퍼니 · 체험 프로그램', 'hc0.title': '한국전통춤 배우기',
-    'hc0.sub': '일반 상품은 모두 품절 — 지금은 사전예약만 받습니다', 'hc0.cta': '사전예약 신청하기 →',
+    'hc0.sub': '일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다', 'hc0.cta': '사전예약 신청하기 →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': '이전 배너', 'hc.next': '다음 배너',
 
     'deal.title': '오늘의 특가', 'deal.left': '마감까지',
@@ -2811,7 +2831,7 @@ var STR = {
     'toast.added': '장바구니에 담았어요', 'toast.removed': '삭제했습니다',
     'soldout.badge': '품절', 'soldout.cta': 'SOLD OUT · 오픈 준비 중', 'soldout.toast': '품절된 상품입니다 — 오픈 준비 중이에요',
     'soldout.coBlocked': '현재 모든 상품이 품절(SOLD OUT)입니다 — 한국전통춤 배우기 사전예약만 접수 중이에요',
-    'hs.title': '한국전통춤 배우기 · 사전예약 접수 중', 'hs.sub': '일반 상품은 모두 품절(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.',
+    'hs.title': '한국전통춤 배우기 · 사전예약 접수 중', 'hs.sub': '일반 클래스는 모두 마감(SOLD OUT)입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.',
     'hs.badge': '사전예약 접수 중 · 예약금 일부 납부', 'hs.cardT': '한국전통춤 배우기 · 사전예약',
     'hs.cardS': '한사모 댄스컴퍼니의 한국전통춤 체험 프로그램입니다. 참여하실 인원과 희망 일정을 접수해 주시면 담당자가 확인해 안내드립니다.',
     'hs.li1': '한사모 댄스컴퍼니 한국전통춤 체험 프로그램 (한국전통무용)',
@@ -2956,7 +2976,7 @@ var STR = {
     'hc5.kicker': 'BUY FOR ME', 'hc5.title': 'We buy it for you',
     'hc5.sub': 'Name the product — we find it in Korea', 'hc5.cta': 'Send a request →',
     'hc0.kicker': 'HANSAMO DANCE COMPANY · CLASS', 'hc0.title': 'Learn Korean Traditional Dance',
-    'hc0.sub': 'All regular items SOLD OUT — only this preorder is open now', 'hc0.cta': 'Preorder now →',
+    'hc0.sub': 'All regular classes SOLD OUT — only this preorder is open now', 'hc0.cta': 'Preorder now →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'Previous banner', 'hc.next': 'Next banner',
 
     'deal.title': 'Today\'s deals', 'deal.left': 'ends in',
@@ -3107,7 +3127,7 @@ var STR = {
     'toast.added': 'Added to cart', 'toast.removed': 'Removed',
     'soldout.badge': 'SOLD OUT', 'soldout.cta': 'SOLD OUT · Opening soon', 'soldout.toast': 'Sold out — opening soon',
     'soldout.coBlocked': 'Every product is SOLD OUT right now — only Korean Traditional Dance preorders are being received',
-    'hs.title': 'Learn Korean Traditional Dance · preorders open', 'hs.sub': 'Every regular product is SOLD OUT. For now we are taking preorders only for the Korean traditional dance class by Hansamo Dance Company — with a partial deposit.',
+    'hs.title': 'Learn Korean Traditional Dance · preorders open', 'hs.sub': 'Every regular class is SOLD OUT. For now we are taking preorders only for the Korean traditional dance class by Hansamo Dance Company — with a partial deposit.',
     'hs.badge': 'Preorders open · partial deposit', 'hs.cardT': 'Learn Korean Traditional Dance · Preorder',
     'hs.cardS': 'The preorder desk for the Korean traditional dance experience program by Hansamo Dance Company. Tell us how many people will join and your preferred timing, and our team will confirm and follow up.',
     'hs.li1': 'Korean traditional dance experience program by Hansamo Dance Company',
@@ -3252,7 +3272,7 @@ var STR = {
     'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — โต๊ะรับคำขอ',
     'hc5.sub': 'พิมพ์ชื่อสินค้าที่อยากได้ เราหาให้จากเกาหลี', 'hc5.cta': 'ส่งคำขอฝากซื้อ →',
     'hc0.kicker': 'Hansamo Dance Company · โปรแกรมประสบการณ์', 'hc0.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
-    'hc0.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมเท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
+    'hc0.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมเท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'แบนเนอร์ก่อนหน้า', 'hc.next': 'แบนเนอร์ถัดไป',
 
     'deal.title': 'ดีลพิเศษวันนี้', 'deal.left': 'เหลือเวลา',
@@ -3269,7 +3289,7 @@ var STR = {
     'grid.emptyT': 'ไม่เจอไอเท็มที่ตรงเงื่อนไขเลย', 'grid.emptyD': 'ลองเปลี่ยนคำค้นหรือตัวกรองดูนะ',
     'add': '+ หยิบใส่ตะกร้า', 'add.long': 'หยิบใส่ตะกร้า', 'soon.cta': 'แจ้งเตือนฉัน',
     'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมส่งจากเกาหลี 5–7 วัน',
-    'card.thkr': '✈️ ส่งตรงจากไทย', 'card.krkr': '🚚 ส่งในเกาหลี 1–2 วัน',
+    'card.thkr': '✈️ ส่งตรงไปเกาหลี', 'card.krkr': '🚚 ส่งในเกาหลี 1–2 วัน',
     'route.bkk': '⚡ ไทย→ไทย • ส่งด่วนจากกทม.', 'route.kr': '✈️ เกาหลี→ไทย • รวมส่งจากเกาหลี',
     'route.thkr': '✈️ ไทย→เกาหลี • ส่งตรงจากไทย', 'route.krkr': '🚚 เกาหลี→เกาหลี • ส่งในเกาหลี',
     'route.sub': 'เลือกตามเส้นทางจัดส่ง',
@@ -3403,7 +3423,7 @@ var STR = {
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
     'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'สินค้าหมด · เตรียมเปิดเร็ว ๆ นี้', 'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
     'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดสินค้าหมด (SOLD OUT) — รับเฉพาะจองล่วงหน้า เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
-    'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'สินค้าทั่วไปสินค้าหมด (SOLD OUT) ทั้งหมด ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
+    'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) ทั้งหมด ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
     'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · จองล่วงหน้า',
     'hs.cardS': 'ช่องทางจองล่วงหน้าสำหรับโปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company แจ้งจำนวนผู้เข้าร่วมและช่วงเวลาที่ต้องการไว้ได้เลย ทีมงานจะตรวจสอบและติดต่อกลับ',
     'hs.li1': 'โปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิม โดย Hansamo Dance Company',
@@ -4105,12 +4125,12 @@ var POLICIES = {
 
 
 /* [2026-12-27] 한국 여행의 모든 것 → 전용 웹앱 ./trip/ 진입 (핫플·인증샷·이동 가이드는 trip 안으로 분리) */
-Object.assign(STR.ko, {"nav.trip": "한국 여행하기", "qk.trip": "한국 여행", "hc6.kicker": "KOREA TRAVEL · 여행 가이드", "hc6.title": "한국 여행의 모든 것", "hc6.sub": "핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물", "hc6.cta": "여행 가이드 보기 →", "rq.tripMemo": "한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요."});
-Object.assign(STR.en, {"nav.trip": "Korea Trip", "qk.trip": "Korea Travel", "hc6.kicker": "KOREA TRAVEL · TRAVEL GUIDE", "hc6.title": "All About Korea Trip", "hc6.sub": "17 hotspots · 5 transit guides · photos · pre-trip essentials", "hc6.cta": "View travel guide →", "rq.tripMemo": "Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date."});
-Object.assign(STR.th, {"nav.trip": "เที่ยวเกาหลี", "qk.trip": "เที่ยวเกาหลี", "hc6.kicker": "KOREA TRAVEL · คู่มือเที่ยวเกาหลี", "hc6.title": "ทุกเรื่องเที่ยวเกาหลี", "hc6.sub": "17 พิกัด · คู่มือเดินทาง 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "hc6.cta": "ดูคู่มือท่องเที่ยว →", "rq.tripMemo": "สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง"});
-Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.", "tt.cta": "한국 여행의 모든 것 · 앱 설치 ↗", "tt.popLbl": "인기 · 추천도", "tt.c1": "💜 BTS 성지", "tt.c2": "☕ 럭셔리 카페", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "하이브 (HYBE) 용산 사옥", "tt.1.area": "용산·신용산", "tt.1.pose": "건물 건너편 횡단보도에서 로우앵글로 전경이 다 들어오게, 손 하트·뒷모습 인증샷.", "tt.2.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.2.area": "성수", "tt.2.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.3.name": "올리브영N 성수", "tt.3.area": "성수", "tt.3.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
-Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 editor-verified hotspots — photo spot, pose guide and popularity score. All 17 live in the travel app (iamregent Trip).", "tt.cta": "Korea Travel Guide · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "💜 BTS Spots", "tt.c2": "☕ Luxury Café", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "HYBE HQ Yongsan", "tt.1.area": "Yongsan", "tt.1.pose": "From the crosswalk opposite, shoot low-angle to fit the whole building — try a hand-heart or a back-view shot.", "tt.2.name": "Dior Seongsu + Café Dior", "tt.2.area": "Seongsu", "tt.2.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.3.name": "Olive Young N Seongsu", "tt.3.area": "Seongsu", "tt.3.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
-Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่บรรณาธิการตรวจสอบ — จุดถ่ายรูป ไกด์โพสท่า และคะแนนความนิยม ดูทั้งหมด 17 แห่งในแอปท่องเที่ยว (iamregent Trip).", "tt.cta": "คู่มือเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "💜 จุด BTS", "tt.c2": "☕ คาเฟ่แบรนด์หรู", "tt.c3": "💄 บิวตี้ K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "อาคาร HYBE ยงซาน", "tt.1.area": "ยงซาน", "tt.1.pose": "ยืนฝั่งตรงข้ามที่ทางม้าลาย ถ่ายมุมต่ำให้เห็นตัวอาคารเต็มหลัง — ลองโพสต์มือทำหัวใจหรือถ่ายจากด้านหลัง", "tt.2.name": "Dior Seongsu + Café Dior", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.3.name": "Olive Young N Seongsu", "tt.3.area": "ซองซู", "tt.3.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
+Object.assign(STR.ko, {"nav.trip": "한국 여행의 모든 것", "qk.trip": "한국 여행", "hc6.kicker": "KOREA TRAVEL · 여행 가이드", "hc6.title": "한국 여행의 모든 것", "hc6.sub": "핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물", "hc6.cta": "여행 가이드 보기 →", "rq.tripMemo": "한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요."});
+Object.assign(STR.en, {"nav.trip": "Korea Trip Guide", "qk.trip": "Korea Travel", "hc6.kicker": "KOREA TRAVEL · TRAVEL GUIDE", "hc6.title": "All About Korea Trip", "hc6.sub": "17 hotspots · 5 transit guides · photos · pre-trip essentials", "hc6.cta": "View travel guide →", "rq.tripMemo": "Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date."});
+Object.assign(STR.th, {"nav.trip": "ครบเรื่องเกาหลี", "qk.trip": "เที่ยวเกาหลี", "hc6.kicker": "KOREA TRAVEL · คู่มือเที่ยวเกาหลี", "hc6.title": "ทุกเรื่องเที่ยวเกาหลี", "hc6.sub": "17 พิกัด · คู่มือเดินทาง 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "hc6.cta": "ดูคู่มือท่องเที่ยว →", "rq.tripMemo": "สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง"});
+Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.", "tt.cta": "한국 여행의 모든 것 · 앱 설치 ↗", "tt.popLbl": "인기·추천도", "tt.c1": "☕ 럭셔리 카페", "tt.c2": "💄 K-뷰티 핫플", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.1.area": "성수", "tt.1.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.2.name": "올리브영N 성수", "tt.2.area": "성수", "tt.2.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.3.name": "올리브영 명동 타운", "tt.3.area": "명동", "tt.3.pose": "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
+Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 hotspots verified by our editor & Miss Woo — photo spot, pose guide and popularity score. All 17 live in the travel app (iamregent Trip).", "tt.cta": "Korea Travel Guide · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "☕ Luxury Café", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "Seongsu", "tt.1.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "Seongsu", "tt.2.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.3.name": "Olive Young Myeongdong Town", "tt.3.area": "Myeongdong", "tt.3.pose": "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
+Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่ตรวจสอบโดยบรรณาธิการและมิสอู — จุดถ่ายรูป ไกด์โพสท่า และคะแนนความนิยม ดูทั้งหมด 17 แห่งในแอปท่องเที่ยว (iamregent Trip).", "tt.cta": "คู่มือเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "☕ คาเฟ่แบรนด์หรู", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "ซองซู", "tt.1.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.3.name": "Olive Young เมียงดง ทาวน์", "tt.3.area": "เมียงดง", "tt.3.pose": "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
 </script>
 <script>
 /* ---------- state ---------- */
