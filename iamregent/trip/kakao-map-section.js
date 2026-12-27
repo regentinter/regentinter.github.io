@@ -32,7 +32,17 @@
       kakaoMap: '카카오맵', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
       fbNote: '지도를 불러오지 못했어요. 아래 목록에서 카카오맵으로 바로 길찾기 하세요.',
-      pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세'
+      pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
+      /* [Phase 2] 직접 위치 찍기 · GPS · 도착 */
+      hintTip: '빈 곳을 눌러 원하는 위치를 직접 찍을 수도 있어요',
+      selTitle: '선택한 위치', selLabel: '선택한 위치', clearPin: '핀 지우기',
+      nearest: '가장 가까운 핫플', gotoSpot: '이 핫플 보기', distUnit: '',
+      addrLoading: '주소를 확인하는 중…', jibun: '지번',
+      gpsBtn: '📍 내 위치', gpsFinding: '현재 위치를 확인하는 중…',
+      gpsOutside: "태국 위치가 감지되어 '태국에서 · 출국 전' 화면을 유지해요.",
+      gpsDenied: '위치 권한이 꺼져 있어 서울 기본 지도를 보여 드려요.',
+      gpsNoGeo: '이 기기에서는 위치 확인을 쓸 수 없어 서울 기본 지도를 보여 드려요.',
+      selDeleted: '선택한 핀을 지웠어요'
     },
     en: {
       title: 'Seoul hotspot map', starsNote: '★ Editor’s rating',
@@ -42,7 +52,16 @@
       kakaoMap: 'KakaoMap', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', aiBadge: 'AI image',
       loading: 'Loading the map…',
       fbNote: 'Couldn’t load the map. Use the list below for KakaoMap directions.',
-      pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details'
+      pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
+      hintTip: 'You can also tap an empty spot on the map to drop your own pin',
+      selTitle: 'Selected Location', selLabel: 'Selected Location', clearPin: 'Clear pin',
+      nearest: 'Closest hotspot', gotoSpot: 'View hotspot', distUnit: '',
+      addrLoading: 'Checking the address…', jibun: 'Jibun',
+      gpsBtn: '📍 My Location', gpsFinding: 'Checking your current location…',
+      gpsOutside: "We detected a location in Thailand — keeping the ‘In Thailand · Pre-Trip’ view.",
+      gpsDenied: 'Location permission is off, so we are showing the default Seoul map.',
+      gpsNoGeo: 'Location is not available on this device — showing the default Seoul map.',
+      selDeleted: 'Pin removed'
     },
     th: {
       title: 'แผนที่ฮอตสปอตโซล', starsNote: '★ คะแนนแนะนำโดยกองบรรณาธิการ',
@@ -52,7 +71,16 @@
       kakaoMap: 'KakaoMap', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
       fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง KakaoMap',
-      pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่'
+      pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
+      hintTip: 'แตะพื้นที่ว่างบนแผนที่เพื่อปักหมุดตำแหน่งที่ต้องการได้เอง',
+      selTitle: 'ตำแหน่งที่เลือก', selLabel: 'ตำแหน่งที่เลือก', clearPin: 'ลบหมุด',
+      nearest: 'สถานที่ใกล้ที่สุด', gotoSpot: 'ดูสถานที่นี้', distUnit: '',
+      addrLoading: 'กำลังตรวจสอบที่อยู่…', jibun: 'ที่ดิน',
+      gpsBtn: '📍 ตำแหน่งของฉัน', gpsFinding: 'กำลังตรวจสอบตำแหน่งปัจจุบัน…',
+      gpsOutside: "ตรวจพบตำแหน่งในไทย — จึงคงหน้าจอ 'ที่ไทย · ก่อนเดินทาง' ไว้",
+      gpsDenied: 'สิทธิ์เข้าถึงตำแหน่งปิดอยู่ จึงแสดงแผนที่โซลค่าเริ่มต้นให้ก่อน',
+      gpsNoGeo: 'อุปกรณ์นี้ไม่รองรับการระบุตำแหน่ง จึงแสดงแผนที่โซลค่าเริ่มต้นให้ก่อน',
+      selDeleted: 'ลบหมุดที่เลือกแล้ว'
     }
   };
 
@@ -114,6 +142,29 @@
     return 'data:image/svg+xml;charset=utf-8,' + encodeURIComponent(svg);
   }
 
+  /* [Phase 2] 직접 위치 찍기 — 내 핀(SVG · #111827 / #FDC121) · GPS 파란 점 */
+  var SELPIN_SVG = '<svg width="34" height="44" viewBox="0 0 34 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false"><path d="M17 1.9C8.9 1.9 2.4 8.4 2.4 16.5c0 10.3 12.1 22.5 13.5 23.9a1.5 1.5 0 0 0 2.2 0c1.4-1.4 13.5-13.6 13.5-23.9 0-8.1-6.5-14.6-14.6-14.6z" fill="#111827" stroke="#FDC121" stroke-width="2.6"/><circle cx="17" cy="16.6" r="5.6" fill="#FDC121"/><path d="M17 12.9l1.2 2.5 2.7.4-2 1.9.5 2.7-2.4-1.3-2.4 1.3.5-2.7-2-1.9 2.7-.4z" fill="#111827"/></svg>';
+  var GPSDOT_HTML = '<div class="ikm-gpsdot" data-ikm-gpsdot aria-hidden="true"><span class="ikm-gpsdot-ring"></span><span class="ikm-gpsdot-core"></span></div>';
+
+  /* 대한민국(본토) 대략 범위 — 인천공항·서울·제주 포함 */
+  function inKorea(lat, lng) {
+    return typeof lat === 'number' && typeof lng === 'number' &&
+      lat >= 33.0 && lat <= 38.7 && lng >= 124.5 && lng <= 131.9;
+  }
+  /* Haversine 거리(m) */
+  function haversine(lat1, lng1, lat2, lng2) {
+    var R = 6371000, toRad = Math.PI / 180;
+    var dLat = (lat2 - lat1) * toRad, dLng = (lng2 - lng1) * toRad;
+    var a = Math.sin(dLat / 2) * Math.sin(dLat / 2) +
+      Math.cos(lat1 * toRad) * Math.cos(lat2 * toRad) * Math.sin(dLng / 2) * Math.sin(dLng / 2);
+    return 2 * R * Math.atan2(Math.sqrt(a), Math.sqrt(1 - a));
+  }
+  function fmtDist(m) {
+    if (!isFinite(m)) return '';
+    if (m < 1000) return Math.max(1, Math.round(m)) + 'm';
+    return (m / 1000).toFixed(m >= 10000 ? 0 : 1) + 'km';
+  }
+
   var instances = [];
 
   // ---------------- Widget ----------------
@@ -130,6 +181,19 @@
     self.markersById = {};
     self.markerList = [];
     self._sheetTimer = null;
+    /* [Phase 2] 내 핀 · GPS 상태 */
+    self.selPin = null;
+    self.selOverlay = null;
+    self.gpsOverlay = null;
+    self.gpsPos = null;
+    self.sheetIsSel = false;
+    self.lastSpotClickAt = 0;
+    self._geoToken = 0;
+    self._geocoder = null;
+    self._toastTimer = null;
+    self._pendingGps = null;
+    self._geoStartAt = 0;
+    self._focusPin = null;
 
     self.root.classList.add('ikm');
     self.root.setAttribute('data-lang', self.lang);
@@ -160,6 +224,7 @@
       '<b>' + esc(T.hintT) + '</b>' +
       '<p>' + T.hintB + '</p>' +
       '<ul class="ikm-hint-list">' + legend + '</ul>' +
+      '<p class="ikm-hint-tip"><span aria-hidden="true">📌</span> ' + esc(T.hintTip) + '</p>' +
       '</div>';
   };
 
@@ -178,6 +243,8 @@
           '<div class="ikm-mapwrap">' +
             '<div class="ikm-map" data-ikm-map></div>' +
             '<div class="ikm-loading" data-ikm-loading><span class="ikm-spin" aria-hidden="true"></span>' + esc(T.loading) + '</div>' +
+            '<button type="button" class="ikm-gps" data-ikm-gps aria-label="' + esc(T.gpsBtn) + '"><span data-ikm-gps-lbl>' + esc(T.gpsBtn) + '</span></button>' +
+            '<div class="ikm-toast" data-ikm-toast role="status" aria-live="polite" hidden></div>' +
           '</div>' +
         '</div>' +
         '<aside class="ikm-side" data-ikm-side>' + this._hintHtml() + '</aside>' +
@@ -212,6 +279,14 @@
       if (x) { self.closeSheet(); return; }
       var cp = t.closest ? t.closest('[data-ikm-copy]') : null;
       if (cp && self.root.contains(cp)) { self._copyAddr(cp.getAttribute('data-ikm-copy'), cp); return; }
+      var gps = t.closest ? t.closest('[data-ikm-gps]') : null;
+      if (gps && self.root.contains(gps)) { self.locate(false); return; }
+      var clr = t.closest ? t.closest('[data-ikm-clear]') : null;
+      if (clr && self.root.contains(clr)) { self.clearPin(); return; }
+      var gt = t.closest ? t.closest('[data-ikm-goto]') : null;
+      if (gt && self.root.contains(gt)) { self.gotoSpot(gt.getAttribute('data-ikm-goto')); return; }
+      var cps = t.closest ? t.closest('[data-ikm-copy-sel]') : null;
+      if (cps && self.root.contains(cps)) { if (self.selPin) self._copyText(self._selAddrText(self.selPin), cps); return; }
       if (t.closest && t.closest('[data-ikm-sheet-bg]')) { self.closeSheet(); }
     });
     this._onKey = function (e) { if (e.key === 'Escape' || e.keyCode === 27) self.closeSheet(); };
@@ -294,6 +369,39 @@
     self.ready = true;
     if (self.elLoading) self.elLoading.hidden = true;
     self.applyZone(true);
+
+    /* [Phase 2] 빈 곳 클릭/탭 → 내 핀. 핫플 핀·클러스터 클릭이 우선 */
+    K.maps.event.addListener(self.map, 'click', function (me) {
+      var ll = me && me.latLng;
+      if (!ll && me && me.coords && me.coords.getLatLng) ll = me.coords.getLatLng();
+      if (!ll) return;
+      var lat = ll.getLat(), lng = ll.getLng();
+      setTimeout(function () {
+        if (Date.now() - self.lastSpotClickAt < 400) return;   /* 핫플 핀/클러스터 클릭 우선 */
+        self.dropPin(lat, lng);
+      }, 0);
+    });
+    if (self.clusterer) {
+      K.maps.event.addListener(self.clusterer, 'clusterclick', function () { self.lastSpotClickAt = Date.now(); });
+    }
+
+    /* [Phase 2] 한국 도착 자동 확인 — 권한이 이미 granted 일 때만 조용히 체크 (팝업 금지) */
+    self._permissionSilentCheck();
+    if (self._pendingGps) {
+      var pg = self._pendingGps; self._pendingGps = null;
+      self._applyGps(pg.lat, pg.lng, true);
+    }
+  };
+
+  Widget.prototype._permissionSilentCheck = function () {
+    var self = this;
+    try {
+      if (navigator.permissions && navigator.permissions.query) {
+        navigator.permissions.query({ name: 'geolocation' }).then(function (st) {
+          if (st && st.state === 'granted') self.locate(true);
+        }).catch(function () {});
+      }
+    } catch (e) {}
   };
 
   Widget.prototype._makeMarker = function (s) {
@@ -308,7 +416,7 @@
       clickable: true
     });
     m.__spot = s;
-    K.maps.event.addListener(m, 'click', function () { self.onPinClick(s.id); });
+    K.maps.event.addListener(m, 'click', function () { self.lastSpotClickAt = Date.now(); self.onPinClick(s.id); });
     return m;
   };
 
@@ -367,7 +475,7 @@
     self.selected = id || null;
     if (prev && prev !== id && self.ready) self._setMarkerActive(prev, false);
     if (!id) {
-      if (self.elSide) self.elSide.innerHTML = self._hintHtml();
+      if (self.elSide) self.elSide.innerHTML = self.selPin ? self.selHtml({ variant: 'side', closable: false }) : self._hintHtml();
       self.closeSheet(true);
       return;
     }
@@ -427,8 +535,12 @@
   Widget.prototype._copyAddr = function (id, btn) {
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s || !s.addr) return;
+    this._copyText(s.addr, btn);
+  };
+
+  Widget.prototype._copyText = function (txt, btn) {
+    if (!txt) return;
     var self = this;
-    var txt = s.addr;
     var mark = function () {
       if (!btn) return;
       var lab = btn.querySelector('span:last-child');
@@ -499,11 +611,235 @@
     '</article>';
   };
 
+  // ---------------- [Phase 2] 내 핀 · 가까운 핫플 · GPS · 한국 도착 ----------------
+  Widget.prototype._selAddrText = function (p) {
+    if (!p) return '';
+    return p.addr || (Number(p.lat).toFixed(5) + ', ' + Number(p.lng).toFixed(5));
+  };
+
+  Widget.prototype.nearestSpot = function (lat, lng) {
+    var best = null, bd = Infinity;
+    for (var i = 0; i < D.spots.length; i++) {
+      var s = D.spots[i];
+      var d = haversine(lat, lng, s.lat, s.lng);
+      if (d < bd) { bd = d; best = s; }
+    }
+    return { s: best, m: bd };
+  };
+
+  Widget.prototype.dropPin = function (lat, lng) {
+    var self = this, K = window.kakao;
+    if (!self.ready || !self.map) return;
+    lat = Number(lat); lng = Number(lng);
+    if (!isFinite(lat) || !isFinite(lng)) return;
+    if (self.selected) { self._setMarkerActive(self.selected, false); self.selected = null; }
+    var token = ++self._geoToken;
+    self.selPin = { lat: lat, lng: lng, road: '', jibun: '', addr: '', loading: true };
+    try {
+      if (self.selOverlay) self.selOverlay.setMap(null);
+      self.selOverlay = new K.maps.CustomOverlay({
+        map: self.map,
+        position: new K.maps.LatLng(lat, lng),
+        content: '<div class="ikm-selpin" data-ikm-selpin aria-hidden="true">' + SELPIN_SVG + '</div>',
+        xAnchor: 0.5, yAnchor: 1, zIndex: 20, clickable: false
+      });
+    } catch (e) {}
+    self._renderSelPanel();
+    self._geocodeSel(lat, lng, token);
+  };
+
+  Widget.prototype._geocodeSel = function (lat, lng, token) {
+    var self = this, K = window.kakao;
+    var finish = function (road, jibun) {
+      if (token !== self._geoToken || !self.selPin) return;
+      self.selPin.road = road || '';
+      self.selPin.jibun = jibun || '';
+      self.selPin.addr = road || jibun || (Number(lat).toFixed(5) + ', ' + Number(lng).toFixed(5));
+      self.selPin.loading = false;
+      self._renderSelPanel();
+    };
+    try {
+      var Ctor = K.maps.services && K.maps.services.Geocoder;
+      if (!Ctor) { finish('', ''); return; }
+      if (!self._geocoder) self._geocoder = new Ctor();
+      self._geocoder.coord2Address(lng, lat, function (res, status) {
+        var road = '', jibun = '';
+        try {
+          if (status === K.maps.services.Status.OK && res && res.length) {
+            var r0 = res[0];
+            var ra = r0.roadAddress || r0.road_address || null;   /* SDK 버전별 camelCase / snake_case */
+            var ja = r0.address || null;
+            if (ra && ra.address_name) road = ra.address_name;
+            if (ja && ja.address_name) jibun = ja.address_name;
+          }
+        } catch (e) {}
+        finish(road, jibun);
+      });
+      /* 응답이 오지 않아도 좌표로 폴백 (오프라인 등) */
+      setTimeout(function () {
+        if (token === self._geoToken && self.selPin && self.selPin.loading) finish('', '');
+      }, 5000);
+    } catch (e) { finish('', ''); }
+  };
+
+  Widget.prototype.selHtml = function (o) {
+    o = o || {};
+    var T = this._t(), p = this.selPin;
+    if (!p) return '';
+    var road = p.road || '', jibun = p.jibun || '';
+    var addrMain = p.loading ? T.addrLoading : (road || jibun || this._selAddrText(p));
+    var subs = [];
+    if (road && jibun && jibun !== road) subs.push(T.jibun + ' ' + jibun);
+    subs.push(Number(p.lat).toFixed(5) + ', ' + Number(p.lng).toFixed(5));
+    var near = this.nearestSpot(p.lat, p.lng);
+    var nearHtml = '';
+    if (near.s) {
+      var nm = near.s.name[this.lang] || near.s.name.ko;
+      nearHtml = '<div class="ikm-sel-near" data-ikm-sel-near>' +
+        '<span class="ikm-sel-near-lbl">' + esc(T.nearest) + '</span>' +
+        '<span class="ikm-sel-near-row"><b>' + esc(nm) + '</b> <span class="ikm-sel-dist">(' + esc(fmtDist(near.m)) + ')</span></span>' +
+        '<button type="button" class="ikm-sel-goto" data-ikm-goto="' + esc(near.s.id) + '">' + esc(T.gotoSpot) + ' →</button>' +
+        '</div>';
+    }
+    var label = T.selLabel || 'Selected Location';
+    var kurl = 'https://map.kakao.com/link/map/' + encodeURIComponent(label) + ',' + p.lat + ',' + p.lng;
+    var gurl = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
+    var row = '<div class="ikm-btnrow">' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '" target="_blank" rel="noopener" data-ikm-sel-kakao aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span><span>' + esc(T.kakaoMap) + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-google" href="' + esc(gurl) + '" target="_blank" rel="noopener" data-ikm-sel-google aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span><span>' + esc(T.googleMap) + '</span></a>' +
+      '<button type="button" class="ikm-btn ikm-btn-copy" data-ikm-copy-sel aria-label="' + esc(T.copy) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_CLIP + '</span><span>' + esc(T.copy) + '</span></button>' +
+      '</div>';
+    var closeBtn = o.closable ? '<button type="button" class="ikm-sel-x" data-ikm-close aria-label="' + esc(T.close) + '">✕</button>' : '';
+    return '<article class="ikm-card ikm-card--' + (o.variant || 'side') + ' ikm-selcard" data-ikm-selcard>' +
+      '<div class="ikm-sel-body">' +
+        '<div class="ikm-sel-head">' +
+          '<h3 class="ikm-sel-title" data-ikm-sel-title>📌 ' + esc(T.selTitle) + '</h3>' +
+          '<span class="ikm-sel-tools"><button type="button" class="ikm-sel-clear" data-ikm-clear>' + esc(T.clearPin) + '</button>' + closeBtn + '</span>' +
+        '</div>' +
+        '<p class="ikm-sel-addr" data-ikm-sel-addr>' + esc(addrMain) + '</p>' +
+        '<p class="ikm-sel-sub" data-ikm-sel-sub>' + esc(subs.join(' · ')) + '</p>' +
+        nearHtml +
+        '<div class="ikm-actions">' + row + '</div>' +
+      '</div>' +
+    '</article>';
+  };
+
+  Widget.prototype._renderSelPanel = function () {
+    var self = this;
+    if (!self.selPin) return;
+    if (isMobileView()) {
+      if (!self.elSheet || self.elSheet.hidden) self.openSheetHtml(self.selHtml({ variant: 'sheet', closable: true }), true);
+      else if (self.sheetIsSel) self.elSheetIn.innerHTML = self.selHtml({ variant: 'sheet', closable: true });
+    } else if (self.elSide) {
+      self.elSide.innerHTML = self.selHtml({ variant: 'side', closable: false });
+    }
+  };
+
+  Widget.prototype.clearPin = function () {
+    var self = this;
+    self._geoToken++;
+    self.selPin = null;
+    try { if (self.selOverlay) self.selOverlay.setMap(null); } catch (e) {}
+    self.selOverlay = null;
+    if (self.selected) return;   /* 핫플 카드가 열려 있으면 그대로 */
+    if (isMobileView()) {
+      if (self.sheetIsSel) { self.sheetIsSel = false; self.closeSheet(); }
+    } else if (self.elSide) {
+      self.elSide.innerHTML = self._hintHtml();
+    }
+  };
+
+  Widget.prototype.gotoSpot = function (id) {
+    var self = this, K = window.kakao;
+    var s = D.spots.filter(function (x) { return x.id === id; })[0];
+    if (!s || !self.ready || !self.map) return;
+    if (!inZone(s, self.zone)) {
+      self.zone = 'all';
+      if (self.elPills) self.elPills.innerHTML = self._pillsHtml();
+      self.applyZone(false);
+    }
+    try {
+      self.map.setLevel(5);
+      self.map.panTo(new K.maps.LatLng(s.lat, s.lng));
+    } catch (e) {}
+    self.sheetIsSel = false;
+    self.select(s.id, true);
+  };
+
+  /* ---------- GPS ---------- */
+  Widget.prototype.locate = function (silent) {
+    var self = this, T = self._t();
+    if (!navigator.geolocation || !navigator.geolocation.getCurrentPosition) {
+      self._toast(T.gpsNoGeo, 4200);
+      return;
+    }
+    if (!silent) self._toast(T.gpsFinding, 1500);
+    var opts = { enableHighAccuracy: true, timeout: 10000, maximumAge: 60000 };
+    try {
+      navigator.geolocation.getCurrentPosition(function (pos) {
+        if (!pos || !pos.coords) { self._toast(self._t().gpsDenied, 4200); return; }
+        self._onGeo(pos.coords.latitude, pos.coords.longitude);
+      }, function () {
+        self._toast(self._t().gpsDenied, 4200);
+      }, opts);
+    } catch (e) { self._toast(T.gpsDenied, 4200); }
+  };
+
+  Widget.prototype._onGeo = function (lat, lng) {
+    var self = this;
+    if (inKorea(lat, lng)) {
+      self._pendingGps = null;
+      self._hideToast();
+      /* 탭 자동 전환(내부에서 지도 relayout→전체 핀 fit)을 먼저 끝낸 뒤 GPS 로 pan */
+      try { if (typeof window.tripOnGpsKorea === 'function') window.tripOnGpsKorea(); } catch (e) {}
+      if (self.ready && self.map) self._applyGps(lat, lng, true);
+      else self._pendingGps = { lat: lat, lng: lng };
+    } else {
+      self._toast(self._t().gpsOutside, 4500);
+    }
+  };
+
+  Widget.prototype._applyGps = function (lat, lng, pan) {
+    var self = this, K = window.kakao;
+    self.gpsPos = { lat: lat, lng: lng };
+    try {
+      if (self.gpsOverlay) self.gpsOverlay.setMap(null);
+      self.gpsOverlay = new K.maps.CustomOverlay({
+        map: self.map,
+        position: new K.maps.LatLng(lat, lng),
+        content: GPSDOT_HTML,
+        xAnchor: 0.5, yAnchor: 0.5, zIndex: 15, clickable: false
+      });
+      if (pan) { self.map.setLevel(5); self.map.panTo(new K.maps.LatLng(lat, lng)); }
+    } catch (e) {}
+  };
+
+  Widget.prototype._toast = function (msg, ms) {
+    var el = this.root.querySelector('[data-ikm-toast]');
+    clearTimeout(this._toastTimer);
+    if (el) { el.textContent = msg; el.hidden = false; el.classList.add('is-on'); }
+    this._toastTimer = setTimeout(function () { if (el) { el.classList.remove('is-on'); el.hidden = true; } }, ms || 3200);
+    /* 지도가 화면에 안 보일 때(출국 전 탭·이동 가이드 탭)는 페이지 토스트로도 보여 준다 */
+    try {
+      var visible = this.root.offsetParent !== null && this.root.getBoundingClientRect().width > 0;
+      if (!visible && typeof window.tripToast === 'function') window.tripToast(msg);
+    } catch (e) {}
+  };
+  Widget.prototype._hideToast = function () {
+    var el = this.root.querySelector('[data-ikm-toast]');
+    clearTimeout(this._toastTimer);
+    if (el) { el.classList.remove('is-on'); el.hidden = true; }
+  };
+
   // ---------------- mobile bottom sheet ----------------
   Widget.prototype.openSheet = function (s) {
+    this.openSheetHtml(this.cardHtml(s, { variant: 'sheet', closable: true }), false);
+  };
+  Widget.prototype.openSheetHtml = function (html, isSel) {
     var self = this;
     clearTimeout(self._sheetTimer);
-    self.elSheetIn.innerHTML = self.cardHtml(s, { variant: 'sheet', closable: true });
+    self.sheetIsSel = !!isSel;
+    self.elSheetIn.innerHTML = html;
     self.elSheetIn.scrollTop = 0;
     self.elSheetBg.hidden = false;
     self.elSheet.hidden = false;
@@ -527,6 +863,7 @@
 
   Widget.prototype._afterSheetClose = function () {
     this.elSheet.hidden = true; this.elSheetBg.hidden = true;
+    this.sheetIsSel = false;
     if (this.selected) {
       if (this.ready) this._setMarkerActive(this.selected, false);
       this.selected = null;
@@ -582,7 +919,14 @@
     if (this.elStarNote) this.elStarNote.textContent = T.starsNote;
     if (this.elPills) { this.elPills.setAttribute('aria-label', T.pillsAria); this.elPills.innerHTML = this._pillsHtml(); }
     if (this.elSheet) this.elSheet.setAttribute('aria-label', T.sheetAria);
+    var gLbl = this.root.querySelector('[data-ikm-gps-lbl]');
+    if (gLbl) gLbl.textContent = T.gpsBtn;
+    var gBtn = this.root.querySelector('[data-ikm-gps]');
+    if (gBtn) gBtn.setAttribute('aria-label', T.gpsBtn);
     if (this.fallback) { this.renderFallback(); return; }
+    if (this.sheetIsSel && this.selPin && this.elSheet && !this.elSheet.hidden) {
+      this.elSheetIn.innerHTML = this.selHtml({ variant: 'sheet', closable: true });
+    }
     if (this.selected) {
       var s = D.spots.filter(function (x) { return x.id === this.selected; }, this)[0];
       if (s) {
@@ -590,7 +934,7 @@
         if (!this.elSheet.hidden) this.elSheetIn.innerHTML = this.cardHtml(s, { variant: 'sheet', closable: true });
       }
     } else if (this.elSide) {
-      this.elSide.innerHTML = this._hintHtml();
+      this.elSide.innerHTML = this.selPin ? this.selHtml({ variant: 'side', closable: false }) : this._hintHtml();
     }
   };
 

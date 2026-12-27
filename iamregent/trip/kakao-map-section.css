@@ -150,3 +150,64 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
   .ikm-name{ font-size:18px; }
   .ikm-sheet .ikm-name{ font-size:20px; }
 }
+
+/* ============================================================
+   [Phase 2 · 2026-12-27] 직접 위치 찍기(내 핀) · GPS 내 위치 · 도착 토스트
+   ============================================================ */
+.ikm-hint-tip{ margin:10px 0 0; padding:9px 11px; border-radius:11px; background:#E2ECFF; border:1px solid #BFDBFE; color:#1E40AF; font-size:12px; font-weight:700; line-height:1.45; word-break:keep-all; }
+.ikm-hint-tip span{ font-size:12px; }
+
+/* 📍 내 위치 플로팅 버튼 — 지도 우상단 (카카오 로고·줌 컨트롤과 겹치지 않음) */
+.ikm-gps{ position:absolute; top:12px; right:12px; z-index:6; display:inline-flex; align-items:center; justify-content:center; height:38px; padding:0 14px; border:1px solid #BFDBFE; border-radius:999px; background:#FFFFFF; color:#1E40AF; font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; line-height:1; cursor:pointer; -webkit-tap-highlight-color:transparent; box-shadow:0 4px 14px rgba(16,24,40,.16); transition:background-color .15s ease, border-color .15s ease, transform .08s ease; }
+.ikm-gps:hover{ background:#E2ECFF; border-color:#93B4FF; }
+.ikm-gps:active{ transform:translateY(1px); }
+.ikm-gps:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
+.ikm[data-lang="th"] .ikm-gps{ font-weight:700; letter-spacing:0; }
+@media (max-width:768px){ .ikm-gps{ top:10px; right:10px; height:36px; padding:0 12px; font-size:12px; } }
+
+/* 조용한 인라인 토스트 — 지도 하단 중앙 */
+.ikm-toast{ position:absolute; left:50%; bottom:16px; z-index:8; transform:translateX(-50%); max-width:calc(100% - 28px); padding:9px 14px; border-radius:12px; background:rgba(17,24,39,.88); color:#FFFFFF; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.45; text-align:center; word-break:keep-all; box-shadow:0 8px 24px rgba(16,24,40,.28); pointer-events:none; }
+.ikm-toast.is-on{ display:block; }
+.ikm-toast[hidden]{ display:none !important; }
+.ikm[data-lang="en"] .ikm-toast, .ikm[data-lang="th"] .ikm-toast{ font-weight:600; word-break:normal; }
+
+/* 내 핀 (CustomOverlay) — 핫플 핀과 확실히 다른 #111827 · #FDC121 마커 */
+.ikm-selpin{ display:block; width:34px; height:44px; line-height:0; filter:drop-shadow(0 3px 4px rgba(16,24,40,.35)); pointer-events:none; }
+.ikm-selpin svg{ display:block; width:34px; height:44px; }
+@media (max-width:768px){ .ikm-selpin, .ikm-selpin svg{ width:42px; height:54px; } .ikm-selpin svg{ width:42px; height:54px; } }
+
+/* GPS 현재 위치 파란 점 (CustomOverlay) */
+.ikm-gpsdot{ position:relative; display:block; width:22px; height:22px; pointer-events:none; }
+.ikm-gpsdot-core{ position:absolute; left:50%; top:50%; width:14px; height:14px; margin:-7px 0 0 -7px; border-radius:50%; background:#3B6DFC; border:2.5px solid #FFFFFF; box-shadow:0 2px 8px rgba(59,109,252,.55); box-sizing:border-box; }
+.ikm-gpsdot-ring{ position:absolute; left:50%; top:50%; width:22px; height:22px; margin:-11px 0 0 -11px; border-radius:50%; background:rgba(59,109,252,.30); border:2px solid rgba(59,109,252,.55); box-sizing:border-box; animation:ikm-gpspulse 1.8s ease-out infinite; }
+@keyframes ikm-gpspulse{ 0%{ transform:scale(.7); opacity:.9; } 70%{ transform:scale(2.1); opacity:0; } 100%{ transform:scale(2.1); opacity:0; } }
+
+/* 선택한 위치 카드 (데스크톱 사이드 · 모바일 바텀시트 공용) */
+.ikm-selcard{ justify-content:flex-start; }
+.ikm-selcard .ikm-sel-body{ display:flex; flex-direction:column; gap:7px; padding:18px 18px 16px; min-width:0; flex:1; }
+.ikm-sel-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; }
+.ikm-sel-title{ margin:0; font-size:17.5px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#111827; }
+.ikm-sel-tools{ display:inline-flex; align-items:center; gap:6px; flex:0 0 auto; }
+.ikm-sel-clear{ display:inline-flex; align-items:center; height:28px; padding:0 10px; border:1px solid #E4E7EE; border-radius:999px; background:#FFFFFF; color:#64748B; font-family:inherit; font-size:11.5px; font-weight:700; line-height:1; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:border-color .15s ease, color .15s ease, background-color .15s ease; }
+.ikm-sel-clear:hover{ border-color:#C5CEDF; background:#F8FAFC; color:#1E293B; }
+.ikm-sel-x{ display:inline-flex; align-items:center; justify-content:center; width:30px; height:30px; padding:0; border:0; border-radius:50%; background:rgba(17,24,39,.08); color:#374151; font-size:14px; font-weight:700; line-height:1; cursor:pointer; }
+.ikm-sel-x:hover{ background:rgba(17,24,39,.16); }
+.ikm-sel-addr{ margin:0; font-size:17px; font-weight:800; letter-spacing:-.015em; line-height:1.38; color:#111827; word-break:keep-all; }
+.ikm[data-lang="en"] .ikm-sel-addr, .ikm[data-lang="th"] .ikm-sel-addr{ font-weight:700; word-break:normal; overflow-wrap:anywhere; }
+.ikm-sel-sub{ margin:0; font-size:11.5px; color:#6B7280; line-height:1.45; word-break:break-word; }
+.ikm-sel-near{ display:flex; flex-direction:column; gap:4px; margin-top:4px; padding:11px 12px; border:1px solid #BFDBFE; border-radius:13px; background:#E2ECFF; }
+.ikm-sel-near-lbl{ font-size:10.5px; font-weight:800; letter-spacing:.01em; color:#1E40AF; line-height:1.3; }
+.ikm-sel-near-row{ font-size:13.5px; line-height:1.4; color:#111827; word-break:keep-all; }
+.ikm-sel-near-row b{ font-weight:800; }
+.ikm-sel-dist{ font-size:12px; font-weight:700; color:#1E40AF; white-space:nowrap; }
+.ikm-sel-goto{ align-self:flex-start; display:inline-flex; align-items:center; height:30px; margin-top:2px; padding:0 11px; border:1px solid #93B4FF; border-radius:999px; background:#FFFFFF; color:#1E40AF; font-family:inherit; font-size:12px; font-weight:800; line-height:1; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .15s ease, border-color .15s ease; }
+.ikm-sel-goto:hover{ background:#D2E3FF; border-color:#3B6DFC; }
+.ikm[data-lang="th"] .ikm-sel-goto{ font-weight:700; }
+.ikm-selcard .ikm-actions{ margin-top:12px; padding-top:0; }
+.ikm-sheet .ikm-selcard .ikm-sel-body{ padding:2px 2px 0; }
+.ikm-sheet .ikm-sel-title{ font-size:20px; }
+.ikm-sheet .ikm-sel-addr{ font-size:20px; }
+.ikm-sheet .ikm-sel-near{ padding:13px 14px; }
+.ikm-sheet .ikm-sel-near-row{ font-size:15px; }
+.ikm-sheet .ikm-sel-goto{ height:36px; font-size:13px; padding:0 14px; }
+.ikm-sheet .ikm-selcard .ikm-actions{ margin-top:16px; }

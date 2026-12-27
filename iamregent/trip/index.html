@@ -678,7 +678,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
-<link rel="stylesheet" href="kakao-map-section.css?v=1">
+<link rel="stylesheet" href="kakao-map-section.css?v=p2">
 <style id="trip-extra-1227">
 /* ============================================================
    [2026-12-27] iamregent Trip 배포 패키지 추가분
@@ -734,6 +734,67 @@ html[lang="ko"] .tc-list b{font-weight:600}
 html[lang="ko"] .tc-list li,html[lang="ko"] .tc-note{word-break:keep-all}
 html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note,html[lang="th"] .tc-note{word-break:normal;overflow-wrap:anywhere}
 @media (max-width:560px){ .trip-creds{padding:12px 12px;font-size:10.5px} .tc-list b{white-space:normal} }
+/* ============================================================
+   [Phase 2 · 2026-12-27] ① 한국 도착 웰컴 배너  ② 인천공항 → 서울 시내 이동 카드
+   색: iamregent blue #3B6DFC · pastel #E2ECFF · accent #1E40AF · yellow #FDC121
+   ============================================================ */
+.trip-welcome{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid #BFDBFE;border-radius:16px;background:#E2ECFF;color:#1E40AF}
+.trip-welcome[hidden]{display:none !important}
+.tw-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#FFFFFF;font-size:20px;line-height:1}
+.tw-tx{flex:1 1 240px;min-width:0}
+.tw-msg{margin:0;font-size:14px;font-weight:800;line-height:1.5;color:#1E40AF;letter-spacing:-.01em;word-break:keep-all}
+html[lang="en"] .tw-msg,html[lang="th"] .tw-msg{font-weight:700;word-break:normal;overflow-wrap:anywhere}
+.tw-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 15px;border:0;border-radius:999px;background:#3B6DFC;color:#FFFFFF;font-family:inherit;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .08s ease}
+.tw-cta:hover{background:#2547c9}
+.tw-cta:active{transform:translateY(1px)}
+.tw-cta:focus-visible{outline:2px solid #1E40AF;outline-offset:2px}
+.tw-x{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#1E40AF;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
+.tw-x:hover{background:rgba(30,64,175,.10)}
+@media (max-width:560px){ .trip-welcome{padding:13px 13px 13px 14px;gap:9px} .tw-ico{width:34px;height:34px;font-size:18px} .tw-msg{font-size:13.5px;padding-right:22px} .tw-cta{width:100%;height:40px;font-size:13.5px} }
+
+.trip-airport{--ta-line:#E5E7EB;margin:20px 0 6px;padding:20px 20px 18px;border:1px solid var(--ta-line);border-radius:20px;background:#FFFFFF;scroll-margin-top:76px}
+.ta-head{margin:0 0 12px}
+.ta-kicker{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dark);font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.4}
+.ta-title{margin:0 0 5px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
+.ta-sub{margin:0;font-size:13px;line-height:1.55;color:var(--muted);word-break:keep-all}
+html[lang="en"] .ta-title,html[lang="th"] .ta-title{font-weight:700}
+html[lang="en"] .ta-sub,html[lang="th"] .ta-sub{word-break:normal;overflow-wrap:anywhere}
+.ta-tip{display:flex;align-items:flex-start;gap:10px;margin:0 0 14px;padding:13px 14px;border:1px solid #BFDBFE;border-radius:14px;background:#E2ECFF}
+.ta-tip-ico{flex:0 0 auto;font-size:19px;line-height:1.25}
+.ta-tip p{margin:0;font-size:13.5px;line-height:1.6;color:#1E40AF;word-break:keep-all}
+.ta-tip b{display:block;margin-bottom:2px;font-size:12.5px;font-weight:800;letter-spacing:-.01em;color:#1E40AF}
+html[lang="en"] .ta-tip p,html[lang="th"] .ta-tip p{word-break:normal;overflow-wrap:anywhere}
+.ta-routes{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+.ta-route{display:grid;grid-template-columns:74px minmax(0,1fr) auto;grid-template-areas:"no main meta" "no board board";align-items:center;gap:2px 12px;padding:12px 14px;border:1px solid var(--line);border-radius:14px;background:#FFFFFF;min-width:0;transition:border-color .15s ease,background-color .15s ease}
+.ta-route:hover{border-color:#BFDBFE;background:#F8FAFF}
+.ta-no{grid-area:no;display:inline-flex;align-items:center;justify-content:center;min-width:66px;height:38px;padding:0 8px;border-radius:11px;background:#FDC121;border:1px solid #E3B200;color:#191919;font-family:Inter,Pretendard,sans-serif;font-size:14px;font-weight:800;line-height:1;letter-spacing:-.01em;white-space:nowrap}
+.ta-route-train .ta-no{background:#3B6DFC;border-color:#2A52D6;color:#FFFFFF}
+.ta-main{grid-area:main;min-width:0;display:flex;flex-direction:column;gap:2px}
+.ta-main b{font-size:14.5px;font-weight:800;letter-spacing:-.01em;line-height:1.35;color:var(--ink);word-break:keep-all}
+.ta-main span{font-size:12px;line-height:1.45;color:var(--muted);word-break:keep-all}
+html[lang="en"] .ta-main b,html[lang="th"] .ta-main b{font-weight:700}
+html[lang="en"] .ta-main span,html[lang="th"] .ta-main span{word-break:normal;overflow-wrap:anywhere}
+.ta-meta{grid-area:meta;display:flex;flex-direction:column;align-items:flex-end;gap:3px;white-space:nowrap}
+.ta-fare{display:inline-flex;align-items:center;height:26px;padding:0 10px;border-radius:999px;background:#E2ECFF;border:1px solid #BFDBFE;color:#1E40AF;font-size:12.5px;font-weight:800;line-height:1;letter-spacing:-.01em}
+.ta-time{font-size:12px;font-weight:700;color:#374151;line-height:1.3}
+.ta-board{grid-area:board;margin-top:4px;font-size:11.5px;line-height:1.45;color:#6B7280;word-break:break-word}
+.ta-board b{font-weight:700;color:#374151}
+.ta-links{display:flex;flex-wrap:wrap;gap:8px;margin-top:14px;padding-top:13px;border-top:1px dashed var(--line)}
+.ta-link{display:inline-flex;align-items:center;gap:4px;height:36px;padding:0 13px;border:1px solid #BFDBFE;border-radius:999px;background:#FFFFFF;color:#1E40AF;font-size:12.5px;font-weight:800;line-height:1.2;text-decoration:none;white-space:nowrap;transition:background-color .15s ease,border-color .15s ease}
+.ta-link:hover{background:#E2ECFF;border-color:#93B4FF}
+.ta-link:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
+.ta-note{margin:10px 0 0;font-size:11px;line-height:1.55;color:#6B7280;word-break:keep-all}
+html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:640px){
+  .trip-airport{padding:16px 14px 15px;border-radius:18px}
+  .ta-title{font-size:18px}
+  .ta-route{grid-template-columns:58px minmax(0,1fr);grid-template-areas:"no main" "no meta" "board board";gap:5px 10px;padding:11px 12px}
+  .ta-no{min-width:54px;height:34px;font-size:13px;align-self:start;margin-top:2px}
+  .ta-meta{flex-direction:row;align-items:center;flex-wrap:wrap;gap:6px}
+  .ta-fare{height:24px;padding:0 9px;font-size:11.5px}
+  .ta-links{gap:6px}
+  .ta-link{height:34px;padding:0 11px;font-size:11.5px}
+}
 </style>
 </head>
 <body>
@@ -871,6 +932,12 @@ html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note
   <!-- ================= 패널 B · 📍 한국 도착 후 ================= -->
   <section class="mpanel" id="panelAfter" role="tabpanel" aria-labelledby="mtAfter" hidden>
     <div class="twrap">
+      <!-- [Phase 2] 한국 도착 자동 감지(GPS) 웰컴 배너 — 한국 좌표일 때만 표시 -->
+      <div class="trip-welcome" id="tripWelcome" role="status" aria-live="polite" hidden>
+        <p class="tw-msg" data-i18n="welcome.msg">🇰🇷 한국에 오신 걸 환영합니다! 현재 위치 주변 핫플과 공항 이동 안내를 준비했어요.</p>
+        <button type="button" class="tw-cta" id="tripWelcomeCta" onclick="tripOpenAirport()">✈️ <span data-i18n="welcome.cta">공항 → 서울 이동 보기</span></button>
+        <button type="button" class="tw-x" onclick="tripDismissWelcome()" aria-label="닫기" data-i18n-aria="welcome.close">✕</button>
+      </div>
       <!-- 서브 탭 3개 (1줄) -->
       <div class="subtabs" id="subTabs" role="tablist" aria-label="In Korea">
         <button class="subtab on" type="button" role="tab" data-sub="spots" aria-selected="true" onclick="tripSubTab('spots')">📍 <span data-i18n="sub.spots">핫플·포토스팟</span></button>
@@ -951,6 +1018,8 @@ html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note
       <!-- B2 · 이동 5종 -->
       <div class="subpanel" id="subGuides" role="tabpanel" hidden>
         <div id="tripGuide"></div>
+        <!-- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 (공항리무진 4노선 + AREX 직통열차 + 티켓 구매 팁) -->
+        <section class="trip-airport" id="tripAirportCard" aria-labelledby="tripAirportTitle"></section>
       </div>
 
       <!-- B3 · 고객 인증샷 -->
@@ -1105,6 +1174,8 @@ var TRIP_STR = {
     'legal.ai': 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.',
     'legal.hansamo': '※ 한사모 한국전통춤 배우기 카드 이미지는 AI 연출 이미지가 아닙니다.',
     'mt.before': '태국에서 · 출국 전', 'mt.after': '한국에서 · 여행 중',
+    'welcome.msg': '🇰🇷 한국에 오신 걸 환영합니다! 현재 위치 주변 핫플과 공항 이동 안내를 준비했어요.',
+    'welcome.cta': '공항 → 서울 이동 보기', 'welcome.close': '웰컴 배너 닫기',
     'sub.spots': '핫플·포토스팟', 'sub.guides': '이동 5종', 'sub.community': '고객 인증샷',
     'exp.title': '체험 & 투어 예약',
     'exp.sub': '직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.',
@@ -1158,6 +1229,8 @@ var TRIP_STR = {
     'legal.ai': 'AI-generated concept image · May differ from the actual location.',
     'legal.hansamo': '※ The Hansamo Korean Traditional Dance card image is not AI-generated.',
     'mt.before': 'In Thailand · Pre-Trip', 'mt.after': 'In Korea · Traveling',
+    'welcome.msg': "🇰🇷 Welcome to Korea! We've prepared nearby hotspots and airport-to-Seoul travel guides for you.",
+    'welcome.cta': 'Airport → Seoul guide', 'welcome.close': 'Dismiss welcome banner',
     'sub.spots': 'Hotspots', 'sub.guides': 'Transit 5', 'sub.community': 'Visitor Photos',
     'exp.title': 'Experiences & Tours',
     'exp.sub': 'Hands-on experiences and guided tours, split into two clear groups — from what is open for booking to what is coming soon.',
@@ -1211,6 +1284,8 @@ var TRIP_STR = {
     'legal.ai': 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง',
     'legal.hansamo': '※ รูปการ์ดเรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม ไม่ใช่ภาพจำลองโดย AI',
     'mt.before': 'ที่ไทย · ก่อนเดินทาง', 'mt.after': 'ที่เกาหลี · ระหว่างเที่ยว',
+    'welcome.msg': '🇰🇷 ยินดีต้อนรับสู่เกาหลี! เราเตรียมสถานที่ยอดนิยมใกล้คุณและคู่มือเดินทางจากสนามบินสู่โซลไว้ให้แล้ว',
+    'welcome.cta': 'ดูวิธีเดินทางจากสนามบิน → โซล', 'welcome.close': 'ปิดแบนเนอร์ต้อนรับ',
     'sub.spots': 'พิกัด·จุดถ่ายรูป', 'sub.guides': 'เดินทาง 5 แบบ', 'sub.community': 'รีวิว',
     'exp.title': 'กิจกรรม & ทัวร์เกาหลี',
     'exp.sub': 'กิจกรรมลงมือทำเอง และทัวร์ที่มีไกด์พาเที่ยว — แยกเป็นสองหมวดชัดเจน ตั้งแต่ที่เปิดจองแล้วจนถึงที่กำลังเตรียมเปิด',
@@ -2722,6 +2797,7 @@ function renderTrip() {
   renderBest();
   renderCurated();
   renderGuide();
+  renderAirportCard();
   renderCommunity();
   syncTabsUI();
 }
@@ -2757,8 +2833,9 @@ function tripHashNow() {
 function tripSetHash() {
   try { if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search + tripHashNow()); } catch (e) {}
 }
-function tripMainTab(t, noHash) {
+function tripMainTab(t, noHash, fromAuto) {
   TRIP_TAB = (t === 'after') ? 'after' : 'before';
+  if (TRIP_TAB === 'before' && !fromAuto) TRIP_MANUAL_BEFORE = true;   /* 사용자가 직접 출국 전 탭을 고른 경우 — GPS 자동 전환 존중 */
   syncTabsUI();
   if (TRIP_TAB === 'after') renderSubActive();
   if (!noHash) tripSetHash();
@@ -2798,6 +2875,122 @@ function hspAuthChanged() {
     if (!u && HSP_POST_STATE === 'form') { HSP_POST_STATE = 'login'; hspRenderPostModal(); }
   }
   if (el('hspPosts')) hspLoadPosts(true);
+}
+
+/* ---------- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 · 한국 도착 웰컴 배너 ---------- */
+var TRIP_ARRIVED = false;          /* GPS 로 한국 좌표 확인됨 */
+var TRIP_MANUAL_BEFORE = false;    /* 사용자가 직접 '출국 전' 탭을 선택함 → 자동 전환 안 함 */
+var TRIP_WELCOME_DISMISSED = false;
+var TRIP_AIRPORT = {
+  kicker: 'ARRIVAL · INCHEON → SEOUL',
+  title: { ko: '✈️ 인천공항 → 서울 시내', en: '✈️ Incheon Airport → Seoul', th: '✈️ สนามบินอินชอน → ใจกลางโซล' },
+  sub: {
+    ko: '짐이 많으면 공항리무진이 가장 편해요 — 대표 4개 노선과 AREX 직통열차를 한눈에. 요금·소요시간은 약값이며 교통 상황에 따라 달라져요.',
+    en: 'With heavy luggage the airport limousine bus is the easiest — 4 key routes and the AREX Express train at a glance. Fares and times are approximate and depend on traffic.',
+    th: 'ถ้ากระเป๋าใหญ่ นั่งรถลีมูซีนจากสนามบินสะดวกที่สุด — สรุป 4 สายหลักและรถไฟ AREX ด่วนในหน้าเดียว ค่าโดยสารและเวลาเป็นค่าประมาณ ขึ้นอยู่กับการจราจร'
+  },
+  tipTitle: { ko: '티켓 구매 팁 — 버스타고(Bustago) 예약 없이도 돼요', en: 'Ticket tip — no need to book on Bustago', th: 'เคล็ดลับซื้อตั๋ว — ไม่ต้องจองผ่าน Bustago ก็ได้' },
+  tip: {
+    ko: '버스타고(Bustago)는 외국인에게 복잡해요! 도착층(1F) 출구 밖 무인발권기(키오스크)나 매표소에서 해외카드·현금으로 바로 사는 게 가장 쉽습니다.',
+    en: 'Bustago is confusing for foreign visitors! The easiest way is to buy your ticket at the kiosk or ticket booth just outside the arrivals hall (1F) — overseas cards and cash accepted.',
+    th: 'การจองผ่าน Bustago ค่อนข้างซับซ้อนสำหรับชาวต่างชาติ! วิธีที่ง่ายที่สุดคือซื้อตั๋วที่ตู้ขายตั๋วอัตโนมัติ (คีออสก์) หรือเคาน์เตอร์ขายตั๋วบริเวณทางออกชั้น 1 (1F) ซึ่งรับบัตรต่างประเทศและเงินสด'
+  },
+  fareApprox: { ko: '약', en: 'approx.', th: 'ประมาณ' },
+  boardLbl: { ko: '승차', en: 'Board', th: 'ขึ้นรถ' },
+  routes: [
+    { no: '6015', kind: 'bus', fare: '17,000',
+      area: { ko: '명동 · 을지로 · 마포/공덕', en: 'Myeongdong · Euljiro · Mapo/Gongdeok', th: 'เมียงดง · อึลจีโร · มาพो/คงดอก' },
+      stops: { ko: '명동역 · 롯데호텔/이비스명동 · 을지로입구 · 마포역 · 공덕역 · 남대문시장', en: 'Myeongdong Stn · Lotte/Ibis Myeongdong · Euljiro 1-ga · Mapo & Gongdeok Stn · Namdaemun Market', th: 'สถานีเมียงดง · ล็อตเต/อิบิสเมียงดง · อึลจีโรอิบกู · สถานีมาโพ · สถานีคงดอก · ตลาดนัมแดมุน' },
+      time: { ko: '약 70–90분', en: 'about 70–90 min', th: 'ประมาณ 70–90 นาที' },
+      board: 'T1 1F 5B-2 · T2 B1F 28' },
+    { no: '6002', kind: 'bus', fare: '17,000',
+      area: { ko: '홍대입구 · 신촌 · 광화문 · 동대문', en: 'Hongdae · Sinchon · Gwanghwamun · Dongdaemun', th: 'ฮงแด · ชินชอน · ควังฮามุน · ทงแดมุน' },
+      stops: { ko: '홍대입구역 · 신촌역 · 광화문 · 종로3가 · 동대문역 · 충정로역 · 합정역 · 청량리역', en: 'Hongik Univ. Stn · Sinchon Stn · Gwanghwamun · Jongno 3-ga · Dongdaemun Stn · Chungjeongno Stn · Hapjeong Stn · Cheongnyangni Stn', th: 'สถานีฮงอิก ยูนิเวอร์ซิตี · สถานีชินชอน · ควังฮามุน · จงโนซัมกา · สถานีทงแดมุน · สถานีชุงจองโน · สถานีฮับจอง · สถานีชองยังนี' },
+      time: { ko: '약 70–90분', en: 'about 70–90 min', th: 'ประมาณ 70–90 นาที' },
+      board: 'T1 1F 5B · T2 B1F 30' },
+    { no: '6009', kind: 'bus', fare: '17,000',
+      area: { ko: '강남 · 신사 · 논현 · 양재', en: 'Gangnam · Sinsa · Nonhyeon · Yangjae', th: 'คังนัม · ชินซา · นนฮยอน · ยังแจ' },
+      stops: { ko: '강남역 · 신논현역 · 논현역 · 신사역 · 양재역 · 도곡역 · 대치동 · 학여울역', en: 'Gangnam Stn · Sinnonhyeon Stn · Nonhyeon Stn · Sinsa Stn · Yangjae Stn · Dogok Stn · Daechi-dong · Hangnyeoul Stn', th: 'สถานีคังนัม · สถานีชินนนฮยอน · สถานีนนฮยอน · สถานีชินซา · สถานียังแจ · สถานีโดกก · แดชิดง · สถานีฮังนยออุล' },
+      time: { ko: '약 70–90분', en: 'about 70–90 min', th: 'ประมาณ 70–90 นาที' },
+      board: 'T1 1F 4A · T2 B1F 15' },
+    { no: '6701', kind: 'bus', fare: '18,000',
+      area: { ko: '시청 · 광화문 · 을지로 · 명동 (프리미엄)', en: 'City Hall · Gwanghwamun · Euljiro · Myeongdong (premium)', th: 'ซิตี้ฮอลล์ · ควังฮามุน · อึลจีโร · เมียงดง (พรีเมียม)' },
+      stops: { ko: '광화문(코리아나호텔) · 시청(더플라자호텔) · 을지로입구 · 명동(해운센터) · 공덕역 · 마포역', en: 'Gwanghwamun (Koreana Hotel) · City Hall (The Plaza) · Euljiro 1-ga · Myeongdong (Haeun Center) · Gongdeok Stn · Mapo Stn', th: 'ควังฮามุน (โรงแรมโคเรียนา) · ซิตี้ฮอลล์ (เดอะพลาซ่า) · อึลจีโรอิบกู · เมียงดง (แฮอุนเซ็นเตอร์) · สถานีคงดอก · สถานีมาโพ' },
+      time: { ko: '약 65–85분', en: 'about 65–85 min', th: 'ประมาณ 65–85 นาที' },
+      board: 'T1 1F 3B · T2 B1F 18' },
+    { no: 'AREX', kind: 'train', fare: '13,000',
+      area: { ko: 'AREX 직통열차 — 서울역까지 무정차', en: 'AREX Express — non-stop to Seoul Station', th: 'AREX รถไฟด่วน — ไม่จอดระหว่างทางถึงสถานีโซล' },
+      stops: { ko: '인천공항 T1·T2 → 서울역 · 지정좌석 · 전용 승차권 별도 구매', en: 'Incheon Airport T1·T2 → Seoul Station · reserved seats · separate ticket required', th: 'สนามบินอินชอน T1·T2 → สถานีโซล · ที่นั่งกำหนด · ต้องซื้อตั๋วแยกต่างหาก' },
+      time: { ko: '약 43분(T1) · 51분(T2)', en: 'about 43 min (T1) · 51 min (T2)', th: 'ประมาณ 43 นาที (T1) · 51 นาที (T2)' },
+      board: 'T1 B1F · T2 B1F',
+      alt: { ko: '일반열차(교통카드)는 서울역·공덕·홍대입구까지 약 ₩4,750–5,350 · 약 59–66분', en: 'All-stop train (T-money card): Seoul Stn · Gongdeok · Hongdae — approx. ₩4,750–5,350 · about 59–66 min', th: 'รถไฟธรรมดา (บัตร T-money): สถานีโซล · คงดอก · ฮงแด — ประมาณ ₩4,750–5,350 · ประมาณ 59–66 นาที' } }
+  ],
+  note: {
+    ko: '※ 요금·소요시간·승강장 번호는 2026-12 기준 약값으로 운행·교통 사정에 따라 달라질 수 있어요. 첫차·막차와 배차 간격은 아래 공식 안내에서 확인하세요.',
+    en: '※ Fares, times and boarding stops are approximate as of Dec 2026 and may change with traffic or schedules. Check first/last bus times on the official links below.',
+    th: '※ ค่าโดยสาร เวลา และจุดขึ้นรถเป็นค่าประมาณ ณ เดือนธันวาคม 2026 อาจเปลี่ยนแปลงตามการจราจรหรือตารางเดินรถ เวลาเที่ยวแรก–สุดท้ายดูได้จากลิงก์ทางการด้านล่าง'
+  }
+};
+var TRIP_AIRPORT_LINKS = {
+  ko: [
+    { label: '인천공항 공식 홈페이지', url: 'https://www.airport.kr/ap_ko/index.do' },
+    { label: '공항버스 노선·시간표 검색', url: 'https://www.airport.kr/ap_ko/976/subview.do' },
+    { label: '도착편 확인', url: 'https://www.airport.kr/ap_ko/872/subview.do' },
+    { label: 'AREX 직통열차 공식 안내', url: 'https://www.airportrailroad.com/train/express/introduce' }
+  ],
+  en: [
+    { label: 'Incheon Airport official site', url: 'https://www.airport.kr/ap_en/index.do' },
+    { label: 'Airport bus guide', url: 'https://www.airport.kr/ap_en/1502/subview.do' },
+    { label: 'Flight arrivals', url: 'https://www.airport.kr/ap_en/1399/subview.do' },
+    { label: 'AREX Express official guide', url: 'https://www.airportrailroad.com/train/express/introduce' }
+  ],
+  th: [
+    { label: 'เว็บไซต์ทางการสนามบินอินชอน (EN)', url: 'https://www.airport.kr/ap_en/index.do' },
+    { label: 'คู่มือรถบัสสนามบิน (EN)', url: 'https://www.airport.kr/ap_en/1502/subview.do' },
+    { label: 'เที่ยวบินขาเข้า (EN)', url: 'https://www.airport.kr/ap_en/1399/subview.do' },
+    { label: 'ข้อมูลรถไฟ AREX ด่วน (ทางการ)', url: 'https://www.airportrailroad.com/train/express/introduce' }
+  ]
+};
+function renderAirportCard() {
+  var box = el('tripAirportCard'); if (!box) return;
+  var A = TRIP_AIRPORT;
+  var fareWord = hl(A.fareApprox);
+  var boardLbl = hl(A.boardLbl);
+  var routes = A.routes.map(function (r) {
+    return '<li class="ta-route' + (r.kind === 'train' ? ' ta-route-train' : '') + '" data-ta-route="' + esc(r.no) + '">' +
+      '<span class="ta-no">' + esc(r.no) + '</span>' +
+      '<div class="ta-main"><b>' + esc(hl(r.area)) + '</b><span>' + esc(hl(r.stops)) + '</span></div>' +
+      '<div class="ta-meta"><span class="ta-fare">' + esc(fareWord) + ' ₩' + esc(r.fare) + '</span><span class="ta-time">' + esc(hl(r.time)) + '</span></div>' +
+      '<div class="ta-board"><b>' + esc(boardLbl) + '</b> ' + esc(r.board) + (r.alt ? '<br>' + esc(hl(r.alt)) : '') + '</div>' +
+    '</li>';
+  }).join('');
+  var links = (TRIP_AIRPORT_LINKS[lang] || TRIP_AIRPORT_LINKS.en).map(function (l, i) {
+    return '<a class="ta-link" href="' + esc(l.url) + '" target="_blank" rel="noopener" data-ta-link="' + i + '">' + esc(l.label) + ' ↗</a>';
+  }).join('');
+  box.innerHTML = '<div class="ta-head">' +
+      '<span class="ta-kicker">' + esc(A.kicker) + '</span>' +
+      '<h2 class="ta-title" id="tripAirportTitle">' + esc(hl(A.title)) + '</h2>' +
+      '<p class="ta-sub">' + esc(hl(A.sub)) + '</p>' +
+    '</div>' +
+    '<div class="ta-tip"><span class="ta-tip-ico" aria-hidden="true">🎫</span><p><b>' + esc(hl(A.tipTitle)) + '</b>' + esc(hl(A.tip)) + '</p></div>' +
+    '<ul class="ta-routes" data-ta-routes>' + routes + '</ul>' +
+    '<div class="ta-links" data-ta-links>' + links + '</div>' +
+    '<p class="ta-note">' + esc(hl(A.note)) + '</p>';
+}
+function tripShowWelcome() { var b = el('tripWelcome'); if (b) b.hidden = false; }
+function tripToast(msg) { toast(msg); }
+function tripDismissWelcome() { TRIP_WELCOME_DISMISSED = true; var b = el('tripWelcome'); if (b) b.hidden = true; }
+/* 카카오 지도 모듈이 한국 좌표를 확인하면 호출 — 탭 자동 전환 + 웰컴 배너 */
+function tripOnGpsKorea() {
+  TRIP_ARRIVED = true;
+  if (!TRIP_WELCOME_DISMISSED) tripShowWelcome();
+  if (!TRIP_MANUAL_BEFORE) tripMainTab('after', false, true);
+}
+function tripOpenAirport() {
+  tripMainTab('after', false, true);
+  tripSubTab('guides');
+  renderGuide(); renderAirportCard();
+  setTimeout(function () { tripScroll('tripAirportCard'); }, 90);
 }
 
 /* ---------- PWA: 홈 화면에 추가 배너 ---------- */
@@ -2892,6 +3085,6 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
 <script src="spots-data.js?v=1"></script>
 <script>window.IAMREGENT_KAKAO_MAP_KEY = '36105e9897b8d635c781b17520186ad8';</script>
-<script src="kakao-map-section.js?v=1" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
+<script src="kakao-map-section.js?v=p2" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
 </body>
 </html>
