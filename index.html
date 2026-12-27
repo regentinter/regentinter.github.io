@@ -9,8 +9,8 @@
 <link rel="shortcut icon" href="favicon.ico?v=12">
 <link rel="apple-touch-icon" href="apple-touch-icon.png?v=12">
 <link rel="canonical" href="https://regentinter.com/">
-<meta name="description" content="리젠트 인터내셔널(Regent International)은 2009년 설립 이래 한국과 태국 방콕을 잇는 수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅 파트너입니다. 직영 쇼핑몰 iamregent와 한국식 창고형 아웃렛 Goeunshop을 운영합니다.">
-<meta name="keywords" content="리젠트 인터내셔널, Regent International, 한국 태국 비즈니스, 수출입 무역, 태국 인허가, 태국 FDA, K-뷰티, 의료, 3-Way 공동 마케팅, iamregent, 고은이네, Goeunshop">
+<meta name="description" content="리젠트 인터내셔널(Regent International)은 2009년 설립 이래 한국과 태국 방콕을 잇는 수출입 무역·인허가·컨설팅·K-뷰티·의료·3-Way 공동 마케팅 파트너입니다. 직영 쇼핑몰 아이엠리젠트(iamregent)와 한국식 창고형 아웃렛 고은이네(Goeunshop)를 운영합니다.">
+<meta name="keywords" content="리젠트 인터내셔널, Regent International, 한국 태국 비즈니스, 수출입 무역, 태국 인허가, 태국 FDA, K-뷰티, 의료, 3-Way 공동 마케팅, iamregent, 아이엠리젠트, 고은이네, Goeunshop">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="author" content="리젠트 인터내셔널 (Regent International)">
 <meta property="og:type" content="website">
@@ -1175,7 +1175,7 @@
       text-decoration: none; white-space: nowrap;
       box-shadow: 0 2px 8px rgba(253,193,33,0.42);
     }
-    .m-shop { display: inline-flex; position: relative; }
+    .m-shop { display: none; }
     .m-shop .nav-shop-menu { position: fixed; left: 10px; right: 10px; top: 62px; width: auto; transform: translateY(6px); }
     .m-burger {
       display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
@@ -2004,6 +2004,42 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
+<style id="m-drawer-shop-css">
+/* [2026-12-28] 모바일 서랍 메뉴 — PC 상단 메뉴와 같은 순서·이름:
+   01 NEWS · 02 BUSINESS · 03 SHOP(Online · iamregent / Offline · Goeunshop) · 04 ABOUT · 05 CONTACT
+   (기존 서랍 맨 아래 노란 알약 2개는 03 SHOP 안으로 옮기고 중복 제거) */
+.m-drawer-links details.m-drawer-shop { display: block; }
+.m-drawer-links summary.m-drawer-shop-btn {
+  display: flex; align-items: baseline; gap: 12px; width: 100%; margin: 0;
+  padding: 16px 20px; border: 0; border-bottom: 1px solid #e2e8f0; background: #fff;
+  color: var(--navy); font-family: 'AmazonLatin','Inter','Noto Sans',Arial,Helvetica,sans-serif;
+  font-size: 17px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.6;
+  text-align: left; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
+}
+.m-drawer-links summary.m-drawer-shop-btn::-webkit-details-marker { display: none; }
+.m-drawer-links summary.m-drawer-shop-btn::after {
+  content: ''; margin-left: auto; align-self: center; flex: none;
+  width: 7px; height: 7px; border-right: 2px solid var(--navy); border-bottom: 2px solid var(--navy);
+  transform: rotate(45deg) translateY(-2px); transition: transform 0.2s ease;
+}
+.m-drawer-links details.m-drawer-shop:not([open]) summary.m-drawer-shop-btn::after { transform: rotate(-45deg); }
+.m-drawer-links summary.m-drawer-shop-btn .n { font-size: 10.5px; font-weight: 600; letter-spacing: 1.05px; color: var(--navy); }
+.m-drawer-links summary.m-drawer-shop-btn:active { background: #f5f7fa; }
+.m-drawer-links .m-drawer-sub { display: flex; flex-direction: column; background: #f8fafc; }
+.m-drawer-links .m-drawer-sub a.m-drawer-subitem {
+  display: flex; align-items: center; gap: 6px;
+  padding: 12px 20px 12px 44px; border-bottom: 1px solid #e2e8f0; background: transparent;
+  font-size: 13.5px; font-weight: 600 !important; letter-spacing: 0.04em !important; line-height: 1.5 !important;
+  color: var(--navy) !important; text-decoration: none;
+}
+.m-drawer-links .m-drawer-sub a.m-drawer-subitem .sub-k { font-weight: 700; letter-spacing: 0.08em; }
+.m-drawer-links .m-drawer-sub a.m-drawer-subitem .sub-sep { color: #94a3b8; }
+.m-drawer-links .m-drawer-sub a.m-drawer-subitem:active { background: #eef2f7; }
+html[lang="ko"] body .m-drawer-links summary.m-drawer-shop-btn,
+html[lang="th"] body .m-drawer-links summary.m-drawer-shop-btn { font-family: 'AmazonLatin','Inter','Noto Sans',Arial,Helvetica,sans-serif !important; }
+html[lang="ko"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-family: 'AmazonLatin','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important; }
+html[lang="th"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-family: 'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important; }
+</style>
 </head>
 <body class="lang-ko">
 
@@ -2078,8 +2114,15 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   <nav class="m-drawer-links">
     <a href="#news" onclick="closeMobileMenu();activateVMenu(0)"><span class="n">01</span>NEWS</a>
     <a href="#business" onclick="closeMobileMenu();activateVMenu(1)"><span class="n">02</span>BUSINESS</a>
-    <a href="#about" onclick="closeMobileMenu();activateVMenu(2)"><span class="n">03</span>ABOUT</a>
-    <a href="#about-contact-tab" onclick="closeMobileMenu();activateVMenu(3);openContactPanel(event);return false;"><span class="n">04</span>CONTACT</a>
+    <details class="m-drawer-shop" id="mDrawerShop" open>
+      <summary class="m-drawer-shop-btn"><span class="n">03</span>SHOP</summary>
+      <div class="m-drawer-sub" id="mDrawerShopSub">
+        <a class="m-drawer-subitem" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)"><span class="sub-k">Online</span><span class="sub-sep" aria-hidden="true">&middot;</span><span class="sub-b" data-lang="ko">아이엠리젠트(iamregent)</span><span class="sub-b" data-lang="en">iamregent</span><span class="sub-b" data-lang="th">iamregent (ไอแอมรีเจนท์)</span></a>
+        <a class="m-drawer-subitem" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)"><span class="sub-k">Offline</span><span class="sub-sep" aria-hidden="true">&middot;</span><span class="sub-b" data-lang="ko">고은이네(Goeunshop)</span><span class="sub-b" data-lang="en">Goeunshop</span><span class="sub-b" data-lang="th">Goeunshop (โกอึนช้อป)</span></a>
+      </div>
+    </details>
+    <a href="#about" onclick="closeMobileMenu();activateVMenu(2)"><span class="n">04</span>ABOUT</a>
+    <a href="#about-contact-tab" onclick="closeMobileMenu();activateVMenu(3);openContactPanel(event);return false;"><span class="n">05</span>CONTACT</a>
   </nav>
   <div class="m-drawer-note">
     <div class="m-drawer-note-kicker">REGENT INTERNATIONAL</div>
@@ -2088,8 +2131,6 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
     <p data-lang="th">การค้าเกาหลี–ไทย · การขึ้นทะเบียนผลิตภัณฑ์ · การจัดจำหน่ายด้านการแพทย์และความงาม · การตลาดร่วม 3-Way</p>
   </div>
   <div class="m-drawer-foot">
-    <a class="m-drawer-ig" href="#iamregent-platform" onclick="closeMobileMenu();activateVMenu(1)"><span data-lang="ko">🛍️ 온라인 쇼핑몰 · iamregent &rarr;</span><span data-lang="en">🛍️ Online Shop · iamregent &rarr;</span><span data-lang="th">🛍️ ร้านค้าออนไลน์ · iamregent &rarr;</span></a>
-    <a class="m-drawer-ig" href="#goeunshop-platform" onclick="closeMobileMenu();activateVMenu(1)"><span data-lang="ko">🏬 한국식 창고형 아웃렛 · Goeunshop &rarr;</span><span data-lang="en">🏬 Korean-Style Warehouse Outlet · Goeunshop &rarr;</span><span data-lang="th">🏬 เอาท์เล็ตสไตล์โกดังสินค้าเกาหลี · Goeunshop (โกอึนช้อป) &rarr;</span></a>
     <div class="m-drawer-mail">info@regentinter.com &middot; SEOUL &amp; BANGKOK</div>
   </div>
 </aside>
@@ -2523,7 +2564,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
     <div class="sec-head">
       <div>
         <div class="sec-kicker">04 · B2C ONLINE PLATFORM · <span class="brand-lc">iamregent</span></div>
-        <h2><span data-lang="ko">iamregent — 태국 K-라이프스타일 이커머스</span><span data-lang="en">iamregent — K-LIFESTYLE E-COMMERCE</span><span data-lang="th">iamregent — อีคอมเมิร์ซ K-Lifestyle สำหรับคนไทย</span></h2>
+        <h2><span data-lang="ko">아이엠리젠트(iamregent) — 태국 K-라이프스타일 이커머스</span><span data-lang="en">iamregent — K-LIFESTYLE E-COMMERCE</span><span data-lang="th">iamregent (ไอแอมรีเจนท์) — อีคอมเมิร์ซ K-Lifestyle สำหรับคนไทย</span></h2>
         <p class="sec-sub"><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 온라인 쇼핑 플랫폼</span><span data-lang="en">Two-way online shopping platform built with Thai Gen Z &amp; Millennials</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งออนไลน์สองทางที่เติบโตไปพร้อมกับคนไทยวัย 10–30 ปี</span></p>
       </div>
       <span class="ig-pill">regentinter.com/iamregent/</span>
@@ -2538,7 +2579,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
         <p style="font-size:15px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
 
         <p style="font-size:16px;line-height:1.8;color:var(--muted);">
-          <span data-lang="ko">iamregent는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
+          <span data-lang="ko">아이엠리젠트(iamregent)는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
           <span data-lang="en">iamregent is a two-way online shopping platform that curates high-demand K-Lifestyle products based on local research into Thai Gen Z and Millennial consumers. It operates through three channels: direct sales of curated items, customer-requested purchases including group buys, and brand-run storefronts.</span>
           <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากผลการวิจัยความต้องการของผู้บริโภคไทยกลุ่ม Gen Z และ Millennials โดยดำเนินงาน 3 ช่องทาง ได้แก่ การขายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอลูกค้าพร้อมระบบซื้อร่วมกัน (Group Buy) และการเปิดพื้นที่ให้แบรนด์เกาหลีเข้ามาขายโดยตรง</span>
         </p>
@@ -2547,9 +2588,9 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
       <div>
         <div class="ig-mock ig-mock-link" role="link" tabindex="0" onclick="goSite('iamregent')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSite('iamregent')}" title="iamregent">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">regentinter.com/iamregent/</span></div>
-          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261220final" alt="iamregent 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261220final';">
+          <img id="ig-preview-img" src="iamregent-preview-ko.jpg?v=20261220final" alt="아이엠리젠트(iamregent) 쇼핑몰 메인 화면" onerror="this.onerror=null;this.src='iamregent-preview.jpg?v=20261220final';">
         </div>
-        <div class="ig-cap"><span data-lang="ko">iamregent 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront homepage</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
+        <div class="ig-cap"><span data-lang="ko">아이엠리젠트(iamregent) 쇼핑몰 메인 화면</span><span data-lang="en">iamregent storefront homepage</span><span data-lang="th">หน้าหลักร้าน iamregent</span></div>
       </div>
     </div>
 
@@ -2649,7 +2690,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
             <div class="ig-num" style="color:#BA414D;">03</div>
             <div>
               <div class="ig-title"><span data-lang="ko">온라인 쿠폰 · 오프라인 매장 연계</span><span data-lang="en">Online Coupons &amp; Joint Promotions</span><span data-lang="th">คูปองออนไลน์ · การส่งเสริมการขายร่วมกัน</span></div>
-              <div class="ig-desc"><span data-lang="ko">goeunshop.com 쿠폰으로 매장에서 바로 쓰는 혜택을 드리고, 리젠트·iamregent와 공동 프로모션 및 쿠폰을 연계해 온·오프라인을 아우르는 더 큰 쇼핑 혜택을 제공합니다.</span><span data-lang="en">Enjoy instant in-store benefits with goeunshop.com coupons, plus joint promotions across Regent and iamregent for greater online-and-offline value.</span><span data-lang="th">รับสิทธิพิเศษหน้าร้านผ่านคูปองจาก goeunshop.com พร้อมโปรโมชั่นและคูปองร่วมกับ Regent และ iamregent คุ้มค่าทั้งออนไลน์และออฟไลน์</span></div>
+              <div class="ig-desc"><span data-lang="ko">goeunshop.com 쿠폰으로 매장에서 바로 쓰는 혜택을 드리고, 리젠트·아이엠리젠트(iamregent)와 공동 프로모션 및 쿠폰을 연계해 온·오프라인을 아우르는 더 큰 쇼핑 혜택을 제공합니다.</span><span data-lang="en">Enjoy instant in-store benefits with goeunshop.com coupons, plus joint promotions across Regent and iamregent for greater online-and-offline value.</span><span data-lang="th">รับสิทธิพิเศษหน้าร้านผ่านคูปองจาก goeunshop.com พร้อมโปรโมชั่นและคูปองร่วมกับ Regent และ iamregent คุ้มค่าทั้งออนไลน์และออฟไลน์</span></div>
             </div>
           </div>
         </div>
@@ -2665,9 +2706,9 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
         <div class="ig-mock ig-mock-link" style="margin-top:18px;" role="link" tabindex="0" onclick="goSite('goeunshop')" onkeydown="if(event.key==='Enter'||event.key===' '){event.preventDefault();goSite('goeunshop')}" title="Goeunshop">
           <div class="ig-mock-bar"><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-dot"></span><span class="ig-mock-url">www.goeunshop.com</span></div>
-          <img id="gs-preview-img" src="goeunshop-preview-ko.jpg?v=20261220final" alt="Goeunshop 홈페이지 메인 화면" onerror="this.onerror=null;this.src='goeunshop-preview-ko.jpg?v=20261220final';">
+          <img id="gs-preview-img" src="goeunshop-preview-ko.jpg?v=20261220final" alt="고은이네(Goeunshop) 홈페이지 메인 화면" onerror="this.onerror=null;this.src='goeunshop-preview-ko.jpg?v=20261220final';">
         </div>
-        <div class="ig-cap"><span data-lang="ko">Goeunshop 홈페이지 메인 화면</span><span data-lang="en">Goeunshop homepage</span><span data-lang="th">หน้าหลักเว็บไซต์ Goeunshop</span></div>
+        <div class="ig-cap"><span data-lang="ko">고은이네(Goeunshop) 홈페이지 메인 화면</span><span data-lang="en">Goeunshop homepage</span><span data-lang="th">หน้าหลักเว็บไซต์ Goeunshop</span></div>
       </div>
     </div>
 
@@ -2924,8 +2965,8 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
           </div>
           <div class="tl-item">
             <div class="tl-year">2027.01</div>
-            <div class="tl-title"><span data-lang="ko">iamregent 정식 오픈 — 태국 K-라이프스타일 온라인 쇼핑 플랫폼</span><span data-lang="en">iamregent Official Launch — K-Lifestyle Online Shopping Platform for Thailand</span><span data-lang="th">เปิดตัว iamregent อย่างเป็นทางการ — แพลตฟอร์ม K-Lifestyle ออนไลน์สำหรับคนไทย</span></div>
-            <p class="tl-desc"><span data-lang="ko">2027년 1월 중, 태국 10~30대를 겨냥한 K-라이프스타일 온라인 쇼핑 플랫폼 iamregent 오픈 — 일반 판매·고객 요청 공동구매·브랜드 입점 3개 채널 운영</span><span data-lang="en">Opening January 2027 — a K-Lifestyle online shopping platform for Thai Gen Z and Millennials, running three channels: direct sale, customer-requested group buys, and brand onboarding.</span><span data-lang="th">เปิดตัว iamregent มกราคม 2027 แพลตฟอร์ม K-Lifestyle ออนไลน์สำหรับคนไทยวัย 10–30 ปี ดำเนินงาน 3 ช่องทาง ได้แก่ ขายตรง ซื้อร่วมกันตามคำขอลูกค้า และแบรนด์เข้าร่วมขาย</span></p>
+            <div class="tl-title"><span data-lang="ko">아이엠리젠트(iamregent) 정식 오픈 — 태국 K-라이프스타일 온라인 쇼핑 플랫폼</span><span data-lang="en">iamregent Official Launch — K-Lifestyle Online Shopping Platform for Thailand</span><span data-lang="th">เปิดตัว iamregent อย่างเป็นทางการ — แพลตฟอร์ม K-Lifestyle ออนไลน์สำหรับคนไทย</span></div>
+            <p class="tl-desc"><span data-lang="ko">2027년 1월 중, 태국 10~30대를 겨냥한 K-라이프스타일 온라인 쇼핑 플랫폼 아이엠리젠트(iamregent) 오픈 — 일반 판매·고객 요청 공동구매·브랜드 입점 3개 채널 운영</span><span data-lang="en">Opening January 2027 — a K-Lifestyle online shopping platform for Thai Gen Z and Millennials, running three channels: direct sale, customer-requested group buys, and brand onboarding.</span><span data-lang="th">เปิดตัว iamregent มกราคม 2027 แพลตฟอร์ม K-Lifestyle ออนไลน์สำหรับคนไทยวัย 10–30 ปี ดำเนินงาน 3 ช่องทาง ได้แก่ ขายตรง ซื้อร่วมกันตามคำขอลูกค้า และแบรนด์เข้าร่วมขาย</span></p>
           </div>
           <div class="tl-item">
             <div class="tl-year">2027.03</div>
@@ -2940,8 +2981,8 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
       <div class="about-subkicker">05 · CI &amp; BI</div>
       <div class="cibi-grid">
         <div class="bi-card bi-card-ci">
-          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">CI / Regent International</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 공식 CI입니다.</p>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">CI / Regent International · 리젠트 인터내셔널</span><span data-lang="en">CI / Regent International</span><span data-lang="th">CI / Regent International · รีเจ้นท์ อินเตอร์เนชั่นแนล</span></h3>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 인터내셔널(Regent International) 공식 CI입니다.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official Regent International CI, featuring a minimalist elephant—a symbol of wisdom and trust—bridging Korea and Thailand.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
           <div class="bi-logos ci-logos">
@@ -2954,8 +2995,8 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
           </div>
         </div>
         <div class="bi-card bi-card-ig">
-          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI / iamregent</h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / iamregent · 아이엠리젠트</span><span data-lang="en">BI / iamregent</span><span data-lang="th">BI / iamregent · ไอแอมรีเจนท์</span></h3>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">아이엠리젠트(iamregent)의 브랜드 이미지로서 리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
           <div class="bi-logos bi-logos-ig">
@@ -2968,7 +3009,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
           </div>
         </div>
         <div class="bi-card bi-card-gs">
-          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;">BI / Goeunshop · 고은이네</h3>
+          <h3 style="font-size:19px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / Goeunshop · 고은이네</span><span data-lang="en">BI / Goeunshop</span><span data-lang="th">BI / Goeunshop · โกอึนช้อป</span></h3>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The Goeunshop brand identity pairs a rainbow-and-flower symbol with its signature magenta pink, gold, and pastel palette.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ของ Goeunshop ถ่ายทอดสัญลักษณ์รุ้งและดอกไม้ด้วยโทนสีชมพูมาเจนตา สีทอง และสีพาสเทลอันเป็นเอกลักษณ์ของ Goeunshop</p>
@@ -3368,12 +3409,12 @@ function setLang(lang, manual) {
   const igPreview = document.getElementById('ig-preview-img');
   if (igPreview) {
     igPreview.src = 'iamregent-preview-' + lang + '.jpg?v=20261220final';
-    igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : 'iamregent 쇼핑몰 메인 화면');
+    igPreview.alt = lang === 'th' ? 'หน้าหลักร้าน iamregent' : (lang === 'en' ? 'iamregent storefront main screen' : '아이엠리젠트(iamregent) 쇼핑몰 메인 화면');
   }
   const gsPreview = document.getElementById('gs-preview-img');
   if (gsPreview) {
     gsPreview.src = 'goeunshop-preview-' + lang + '.jpg?v=20261220final';
-    gsPreview.alt = lang === 'th' ? 'หน้าหลักเว็บไซต์ Goeunshop' : (lang === 'en' ? 'Goeunshop homepage main screen' : 'Goeunshop 홈페이지 메인 화면');
+    gsPreview.alt = lang === 'th' ? 'หน้าหลักเว็บไซต์ Goeunshop' : (lang === 'en' ? 'Goeunshop homepage main screen' : '고은이네(Goeunshop) 홈페이지 메인 화면');
   }
   document.querySelectorAll('.lang-switch .lang-btn, .lang button[data-lang-btn]').forEach(b => {
     const on = b.getAttribute('data-lang-btn') === lang;
