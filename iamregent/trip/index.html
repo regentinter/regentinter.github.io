@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
-<meta name="theme-color" content="#3B6DFC">
+<meta name="theme-color" content="#F4F5F7">
 <meta name="color-scheme" content="light">
 <title>iamregent Trip — 한국 여행의 모든 것</title>
 <meta name="description" content="에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 이동 가이드·출발 전 준비물까지 — iamregent 한국 여행 전용 웹앱.">
@@ -678,7 +678,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
-<link rel="stylesheet" href="kakao-map-section.css?v=p2">
+<link rel="stylesheet" href="kakao-map-section.css?v=p3">
 <style id="trip-extra-1227">
 /* ============================================================
    [2026-12-27] iamregent Trip 배포 패키지 추가분
@@ -796,6 +796,456 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
   .ta-link{height:34px;padding:0 11px;font-size:11.5px}
 }
 </style>
+<style id="clean-ui-1228">
+/* ============================================================
+   [2026-12-28] iamregent Trip — Clean UI (Phase 3) · Kakao T / Kakao Map 감성
+   캔버스 #F4F5F7 · 카드 #FFFFFF radius 16~20 · 차콜 #191F28 · 보조 #6B7684
+   원색(#3B6DFC · #FDC121 · #FEE500)은 활성 탭 밑줄 · 작은 퀵 아이콘 · 화면당 핵심 CTA 1개에만.
+   ============================================================ */
+:root{
+  --c-bg:#F4F5F7; --c-card:#FFFFFF; --c-ink:#191F28; --c-sub:#6B7684; --c-mut:#8B95A1;
+  --c-line:#E8EBF0; --c-soft:#F7F8FA; --c-blue:#3B6DFC; --c-blue-soft:#E8EEFF; --c-blue-deep:#2547C9;
+  --c-yellow:#FDC121; --c-kakao:#FEE500; --max:1180px;
+}
+html,body{ background:var(--c-bg) !important; }
+body{ color:var(--c-ink); }
+@media (max-width:768px){ body{ padding-bottom:calc(66px + env(safe-area-inset-bottom)); } }
+button{ -webkit-tap-highlight-color:transparent; }
+
+/* ---------- 1) compact calm top bar + rounded search bar + install pill ---------- */
+.thd{ top:5px; background:rgba(255,255,255,.94); border-bottom:1px solid var(--c-line); }
+.thd-in{ max-width:1180px; padding:9px 18px; gap:12px; min-height:60px; }
+.tbrand-logo{ height:40px; }
+.tbrand-t{ color:var(--c-ink); }
+.thd-right{ margin-left:0; gap:10px; }
+.shoplink{ background:#fff; border:1px solid var(--c-line); color:var(--c-ink); font-weight:600; }
+.shoplink:hover{ background:var(--c-soft); color:var(--c-ink); border-color:#D7DCE5; }
+.sbar{ position:relative; flex:1 1 320px; max-width:460px; display:flex; align-items:center; gap:6px; height:44px; padding:0 6px 0 14px; background:#F1F3F6; border-radius:14px; min-width:0; }
+.sbar:focus-within{ background:#fff; box-shadow:inset 0 0 0 1.5px var(--c-blue); }
+.sbar-ico{ font-size:14px; opacity:.55; flex:0 0 auto; }
+.sbar-in{ flex:1 1 auto; min-width:0; height:100%; border:0; background:transparent; outline:0; font-size:14px; font-weight:600; color:var(--c-ink); padding:0 2px; }
+.sbar-in::placeholder{ color:#8B95A1; font-weight:500; }
+.sbar-in::-webkit-search-cancel-button{ -webkit-appearance:none; }
+.sbar-seg{ flex:0 0 auto; display:inline-flex; align-items:center; background:#fff; border:1px solid var(--c-line); border-radius:10px; padding:2px; height:32px; }
+.sbar-seg-b{ border:0; background:transparent; border-radius:8px; height:26px; padding:0 9px; font-size:11.5px; font-weight:700; color:var(--c-sub); cursor:pointer; line-height:1; white-space:nowrap; font-family:inherit; }
+.sbar-seg-b:hover{ background:#F1F3F6; color:var(--c-ink); }
+.sbar-seg-b + .sbar-seg-b{ border-left:1px solid var(--c-line); border-radius:0 8px 8px 0; }
+.sbar-res{ position:absolute; left:0; right:0; top:calc(100% + 6px); z-index:90; background:#fff; border:1px solid var(--c-line); border-radius:16px; box-shadow:0 18px 44px -20px rgba(16,24,40,.4); padding:6px; max-height:320px; overflow-y:auto; }
+.sres-item{ display:flex; align-items:center; gap:10px; width:100%; border:0; background:transparent; text-align:left; padding:9px 10px; border-radius:11px; cursor:pointer; font-family:inherit; color:var(--c-ink); }
+.sres-item:hover{ background:var(--c-bg); }
+.sres-ic{ flex:0 0 auto; width:30px; height:30px; border-radius:9px; background:#EEF2F8; display:inline-flex; align-items:center; justify-content:center; font-size:15px; }
+.sres-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.sres-tx b{ font-size:13px; font-weight:700; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sres-tx small{ font-size:11px; color:var(--c-sub); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.sres-go{ color:#9AA3AF; font-size:13px; }
+.sres-empty{ margin:0; padding:12px; font-size:12.5px; color:var(--c-sub); text-align:center; }
+.install-pill{ margin-left:auto; flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 13px; border:0; border-radius:999px; background:#E2ECFF; color:#1E40AF; font-family:inherit; font-size:12px; font-weight:700; white-space:nowrap; cursor:pointer; line-height:1; }
+.install-pill:hover{ background:#D2E3FF; }
+.install-pill:focus-visible{ outline:2px solid var(--c-blue); outline-offset:2px; }
+@media (max-width:760px){
+  .thd-in{ flex-wrap:wrap; padding:7px 12px 8px; row-gap:6px; gap:6px; min-height:0; }
+  .tbrand{ order:1; margin-right:0; gap:6px; flex:0 0 auto; min-width:0; }
+  .tbrand-logo{ height:28px; }
+  .tbrand-t{ font-size:15px; gap:4px; }
+  .tbrand-t em{ font-size:10px; padding:2px 6px; }
+  .install-pill{ order:2; margin-left:auto; height:30px; padding:0 9px; font-size:10.5px; }
+  .thd-right{ order:3; margin-left:0; gap:6px; flex:0 0 auto; }
+  .lang{ gap:4px; }
+  .lang button, .lang button .fl{ width:20px; height:20px; }
+  .sbar{ order:4; flex:1 1 100%; max-width:none; height:40px; padding:0 5px 0 12px; }
+  .sbar-seg{ height:30px; }
+  .sbar-seg-b{ height:24px; padding:0 8px; font-size:11px; }
+}
+@media (max-width:380px){ .tbrand-t{ font-size:14px; } .install-pill{ font-size:10px; padding:0 8px; } .lang button, .lang button .fl{ width:18px; height:18px; } }
+@media (max-width:600px){ .shoplink{ display:none; } }
+.pwa-bar{ background:#E2ECFF; border-bottom:1px solid #CBDCFF; }
+
+/* ---------- 2) home top : hero showcase + quick services + hidden tips + planner promo ---------- */
+.view-home .twrap{ max-width:1180px; padding:16px 18px 0; }
+@media (max-width:560px){ .view-home .twrap{ padding:12px 14px 0; } }
+.hshow{ background:var(--c-card); border-radius:20px; padding:22px; display:grid; grid-template-columns:minmax(0,1fr) minmax(0,1.06fr); gap:20px; align-items:stretch; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+.hshow-l{ display:flex; flex-direction:column; align-items:flex-start; gap:10px; min-width:0; padding:4px 2px; }
+.hshow .thero-kicker{ border:0; background:var(--c-blue-soft); color:var(--c-blue-deep); font-size:10.5px; padding:4px 10px; }
+.hshow h1{ margin:0; font-size:clamp(26px,3.2vw,38px); font-weight:800; letter-spacing:-.03em; line-height:1.15; color:var(--c-ink); }
+.hshow-sub{ margin:0; font-size:14px; line-height:1.6; color:var(--c-sub); max-width:470px; }
+.hshow-stats{ display:flex; flex-wrap:wrap; gap:7px; margin-top:2px; }
+.hstat{ display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 12px; border:1px solid var(--c-line); border-radius:999px; background:#fff; color:var(--c-ink); font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; white-space:nowrap; line-height:1; }
+.hstat:hover{ background:var(--c-soft); }
+.hstat-ic{ font-size:14px; }
+.hshow-legal{ margin:2px 0 0; font-size:11px; color:var(--c-mut); line-height:1.5; }
+.hshow-r{ display:grid; grid-template-columns:172px minmax(0,1fr); gap:12px; min-width:0; }
+.hero-vid{ position:relative; border-radius:16px; overflow:hidden; background:linear-gradient(160deg,#EEF2FF 0%,#F7F9FF 55%,#FFF7E2 100%); min-height:238px; display:flex; }
+.hv-poster{ display:flex; flex-direction:column; gap:9px; padding:12px; width:100%; }
+.hv-top{ display:flex; align-items:center; justify-content:space-between; gap:6px; }
+.hv-badge{ font-size:10px; font-weight:800; color:#1E40AF; background:#fff; border-radius:999px; padding:4px 8px; line-height:1.1; white-space:nowrap; }
+.hv-play{ flex:0 0 auto; width:36px; height:36px; border:0; border-radius:50%; background:var(--c-blue); color:#fff; font-size:12px; line-height:1; cursor:pointer; display:inline-flex; align-items:center; justify-content:center; box-shadow:0 8px 18px -8px rgba(59,109,252,.7); padding:0 0 0 2px; }
+.hv-play:hover{ background:var(--c-blue-deep); }
+.hv-play:focus-visible{ outline:2px solid var(--c-ink); outline-offset:2px; }
+.hv-list{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:7px; }
+.hv-list li{ display:flex; gap:5px; align-items:flex-start; min-width:0; }
+.hv-list li span{ flex:0 0 auto; font-size:11px; line-height:1.5; }
+.hv-list p{ margin:0; font-size:10.5px; line-height:1.45; color:#374151; display:-webkit-box; -webkit-line-clamp:3; -webkit-box-orient:vertical; overflow:hidden; word-break:keep-all; }
+html[lang="en"] .hv-list p, html[lang="th"] .hv-list p{ word-break:normal; overflow-wrap:anywhere; }
+.hv-cap{ margin-top:auto; font-size:8.5px; font-weight:700; color:#6B7684; letter-spacing:.02em; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+.hv-poster.is-hidden{ display:none; }
+.hv-video{ position:absolute; inset:0; width:100%; height:100%; object-fit:cover; background:#000; }
+.htips{ display:flex; flex-direction:column; min-width:0; }
+.htips-head{ display:flex; align-items:baseline; gap:8px; margin:2px 0 8px; }
+.htips-head h2{ margin:0; font-size:14px; font-weight:800; color:var(--c-ink); }
+.htips-head span{ font-size:11px; color:#9AA3AF; }
+.htips-row{ display:flex; gap:8px; overflow-x:auto; scroll-snap-type:x mandatory; scrollbar-width:none; -webkit-overflow-scrolling:touch; padding-bottom:2px; flex:1 1 auto; }
+.htips-row::-webkit-scrollbar{ display:none; }
+.htip{ flex:0 0 auto; width:172px; scroll-snap-align:start; background:#F6F7F9; border-radius:14px; padding:11px 12px; display:flex; flex-direction:column; gap:5px; min-height:120px; }
+.htip-ic{ font-size:17px; line-height:1; }
+.htip b{ font-size:12px; font-weight:800; color:var(--c-ink); line-height:1.35; word-break:keep-all; }
+.htip p{ margin:0; font-size:11px; line-height:1.5; color:var(--c-sub); word-break:keep-all; }
+html[lang="en"] .htip b, html[lang="th"] .htip b, html[lang="en"] .htip p, html[lang="th"] .htip p{ word-break:normal; overflow-wrap:anywhere; }
+
+.qs-grid{ display:grid; grid-template-columns:repeat(6,minmax(0,1fr)); gap:8px; margin-top:12px; background:var(--c-card); border-radius:20px; padding:14px 12px; box-shadow:0 1px 2px rgba(16,24,40,.04); }
+.qs{ display:flex; flex-direction:column; align-items:center; gap:6px; border:0; background:transparent; padding:6px 2px; border-radius:14px; cursor:pointer; font-family:inherit; color:var(--c-ink); min-width:0; }
+.qs:hover{ background:var(--c-soft); }
+.qs:focus-visible{ outline:2px solid var(--c-blue); outline-offset:2px; }
+.qs-ic{ width:46px; height:46px; border-radius:14px; display:inline-flex; align-items:center; justify-content:center; font-size:21px; background:#EEF2F8; line-height:1; }
+.qs-blue{ background:#E8EFFF; }
+.qs-yellow{ background:#FFF6D9; }
+.qs-kakao{ background:#FEE500; }
+.qs-mint{ background:#E4F6EE; }
+.qs-l{ font-size:11.5px; font-weight:700; color:#333D4B; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; max-width:100%; line-height:1.25; }
+@media (max-width:640px){ .qs-grid{ grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px 6px; padding:12px 8px; } }
+
+.plpromo{ margin-top:12px; display:flex; align-items:center; gap:14px; background:var(--c-card); border-radius:20px; padding:16px 18px; box-shadow:0 1px 2px rgba(16,24,40,.04); flex-wrap:wrap; }
+.plpromo-tx{ flex:1 1 260px; min-width:0; }
+.plpromo-k{ display:inline-block; font-size:10.5px; font-weight:800; color:var(--c-blue-deep); background:var(--c-blue-soft); border-radius:999px; padding:3px 8px; letter-spacing:.02em; margin-bottom:5px; }
+.plpromo h2{ margin:0 0 3px; font-size:16px; font-weight:800; letter-spacing:-.01em; color:var(--c-ink); line-height:1.35; }
+.plpromo p{ margin:0; font-size:12px; color:var(--c-sub); line-height:1.55; word-break:keep-all; }
+html[lang="en"] .plpromo h2, html[lang="th"] .plpromo h2, html[lang="en"] .plpromo p, html[lang="th"] .plpromo p{ word-break:normal; overflow-wrap:anywhere; }
+.plpromo-b{ flex:0 0 auto; height:42px; padding:0 18px; border:0; border-radius:12px; background:var(--c-ink); color:#fff; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.plpromo-b:hover{ background:#2E3746; }
+@media (max-width:900px){
+  .hshow{ grid-template-columns:1fr; padding:16px; gap:14px; }
+  .hshow h1{ font-size:26px; }
+  .hshow-r{ grid-template-columns:1fr; }
+  .hero-vid{ min-height:0; }
+  .hv-list{ gap:5px; }
+  .hv-list p{ -webkit-line-clamp:2; }
+  .hv-cap{ display:none; }
+  .htip{ width:164px; }
+}
+
+/* ---------- 3) clean underline 1-row tabs ---------- */
+.maintabs{ background:transparent; border-bottom:1px solid var(--c-line); box-shadow:none; margin-top:14px; }
+.maintabs-in{ max-width:none; margin:0; padding:0; display:flex; gap:22px; overflow-x:auto; scrollbar-width:none; -webkit-overflow-scrolling:touch; }
+.maintabs-in::-webkit-scrollbar{ display:none; }
+.mtab{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; border:0; background:transparent; border-radius:0; padding:12px 2px 13px; font-size:15px; font-weight:600; color:var(--c-sub); cursor:pointer; white-space:nowrap; line-height:1.2; letter-spacing:-.01em; font-family:inherit; box-shadow:none; }
+.mtab:hover{ background:transparent; border:0; color:var(--c-ink); }
+.mtab.on, .mtab.on:hover{ background:transparent; border:0; color:var(--c-ink); font-weight:800; box-shadow:none; }
+.mtab.on::after{ content:""; position:absolute; left:0; right:0; bottom:-1px; height:3px; border-radius:3px 3px 0 0; background:var(--c-blue); }
+.mtab:focus-visible{ outline:2px solid var(--c-blue); outline-offset:2px; border-radius:4px; }
+@media (max-width:560px){ .maintabs-in{ gap:18px; } .mtab{ font-size:14.5px; } }
+
+/* focus views (bottom nav 지도/꿀팁/안내) — 홈 상단을 접고 해당 내용만 보여 준다 */
+body[data-view="map"] #homeTop, body[data-view="tips"] #homeTop, body[data-view="info"] #homeTop{ display:none; }
+body[data-view="map"] .maintabs, body[data-view="tips"] .maintabs, body[data-view="info"] .maintabs{ margin-top:0; }
+.view-home[hidden], .view-planner[hidden]{ display:none !important; }
+
+/* ---------- 4) panels & legacy component clean skin ---------- */
+.mpanel{ padding:4px 0 0; }
+.pblock{ padding:18px 0 4px; }
+.pblock + .pblock{ border-top:1px solid var(--c-line); margin-top:14px; }
+.zone-head{ margin-bottom:12px; }
+.znum{ background:#EEF2F8; border:0; color:#4B5563; font-size:9.5px; letter-spacing:.08em; padding:3px 8px; }
+.zhead{ color:var(--c-ink); font-size:clamp(18px,2.2vw,22px); font-weight:800; letter-spacing:-.02em; }
+.zsub{ color:var(--c-sub); font-size:12.5px; }
+
+.hsp-grid{ gap:14px; }
+.hsp-card{ border:1px solid #EDEFF3; border-radius:18px; box-shadow:0 1px 2px rgba(16,24,40,.03); background:#fff; }
+.hsp-cbody{ padding:13px 14px 14px; gap:8px; }
+.hsp-name{ color:var(--c-ink); font-size:15.5px; }
+.hsp-pop-lbl{ background:#F1F4F9; border:0; color:#4B5563; }
+.hsp-pop-v{ background:#FFF7E2; border:0; color:#7A5A00; }
+.hsp-tip{ color:#4B5563; font-size:11.5px; }
+.hsp-pose{ background:#F6F8FB; border:0; border-radius:12px; }
+.hsp-pose-lbl{ color:var(--c-blue-deep); }
+.hsp-pose p{ color:#4B5563; }
+.hsp-hours{ background:#F6F8FB; color:#374151; border-radius:10px; font-weight:600; }
+.hsp-addrline{ color:var(--c-mut); }
+.hsp-acts{ gap:8px; margin-top:6px; }
+.hsp-act{ border-radius:999px; height:40px; font-size:12px; gap:5px; padding:0 6px; letter-spacing:-.01em; }
+.hsp-act.kk-map{ background:var(--c-kakao); border:1px solid #EBD000; color:#191F28; }
+.hsp-act.kk-map:hover{ background:#F5DC00; }
+.hsp-act.g-map{ background:#fff; border:1px solid #E1E5EC; color:#374151; font-weight:700; }
+.hsp-act.g-map:hover{ border-color:#C9CFD9; background:#F9FAFB; color:#191F28; }
+.hsp-act.a-copy, .hsp-act.a-share{ background:#fff; border:1px solid #E1E5EC; color:#374151; font-weight:700; }
+.hsp-act.a-copy:hover, .hsp-act.a-share:hover{ border-color:#C9CFD9; background:#F9FAFB; color:#191F28; }
+.hsp-act.a-copy.is-copied, .hsp-act.a-share.is-copied{ border-color:#86EFAC; background:#ECFDF5; color:#0B7F58; }
+.hsp-act > .kk-mico svg{ width:16px; height:16px; }
+html[lang="en"] .hsp-act, html[lang="th"] .hsp-act{ font-size:10px; gap:3px; padding:0 3px; }
+html[lang="en"] .hsp-act > .kk-mico svg, html[lang="th"] .hsp-act > .kk-mico svg{ width:14px; height:14px; }
+.hsp-was{ border:1px solid var(--c-line); background:#fff; color:#4B5563; border-radius:999px; height:34px; padding:0 12px; font-size:11.5px; font-weight:700; margin-top:0; }
+.hsp-was:hover{ background:var(--c-bg); border-style:solid; border-color:#D7DCE5; color:var(--c-ink); }
+
+.bts-block{ border:1px solid #EDEFF3; border-radius:18px; background:#fff; }
+.bts-ico{ background:#EEF2F8; border:0; }
+.bts-more{ border:1px solid #E1E5EC; background:#fff; color:#374151; font-weight:700; }
+.bts-more:hover{ background:var(--c-soft); color:var(--c-ink); border-color:#D7DCE5; }
+.best-more{ background:var(--c-blue-soft); color:var(--c-blue-deep); }
+.best-more:hover{ background:#DCE6FF; }
+
+.exp-card{ border:1px solid #EDEFF3; border-radius:18px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+.exp-card.exp-live{ border-color:#C9D8FF; background:#fff; }
+.exp-card.exp-live:hover{ border-color:var(--c-blue); }
+.exp-tag.live{ background:var(--c-blue); color:#fff; }
+.exp-tag.soon{ background:#F4F5F7; color:var(--c-sub); border:1px solid var(--c-line); }
+.exp-tag.season{ background:#FFF7E2; color:#7A5A00; border:0; }
+.exp-tag.partner{ background:#EEF2F8; color:#4B5563; border:0; }
+.exp-na{ background:#F4F5F7; border:0; }
+.exp-cta{ background:var(--c-blue); color:#fff; border-radius:999px; padding:8px 14px; }
+.exp-card.exp-live:hover .exp-cta{ background:var(--c-blue-deep); }
+.exp-group-ico{ background:#EEF2F8; border:0; }
+.exp-group-b .exp-group-ico{ background:#FFF6D9; border:0; }
+
+.hsp-ess{ border:1px solid #EDEFF3; border-radius:16px; }
+.hsp-ess-ico{ background:#F1F4F9; border:0; }
+.hsp-ess-soon{ background:#F1F4F9; border:0; color:#4B5563; }
+.hsp-ess-btn{ background:#fff; border:1px solid var(--c-line); color:#374151; border-radius:999px; }
+.hsp-ess-btn:hover{ background:var(--c-bg); color:var(--c-ink); border-color:#D7DCE5; }
+
+.subtabs{ display:inline-flex; max-width:100%; background:#ECEFF3; border-radius:14px; padding:4px; gap:2px; margin:12px 0; }
+.subtab{ border:0; background:transparent; border-radius:10px; padding:8px 14px; font-size:12.5px; font-weight:700; color:var(--c-sub); box-shadow:none; }
+.subtab:hover{ background:transparent; color:var(--c-ink); }
+.subtab.on, .subtab.on:hover{ background:#fff; color:var(--c-ink); box-shadow:0 1px 2px rgba(16,24,40,.08); }
+
+/* map widget clean skin */
+.ikm{ max-width:1180px; --ikm-line:#EDEFF3; --ikm-radius:20px; }
+.ikm-title{ font-size:18px; color:var(--c-ink); }
+.ikm-count{ background:#EEF2F8; color:#4B5563; }
+.ikm-starnote{ color:var(--c-mut); }
+.ikm-pill{ border:1px solid var(--c-line); background:#fff; color:#4B5563; height:38px; font-size:13px; font-weight:600; }
+.ikm-pill:hover{ border-color:#D2D8E2; }
+.ikm-pill.is-on{ background:#191F28; border-color:#191F28; color:#fff; }
+.ikm-pill.is-on b{ background:rgba(255,255,255,.2); color:#fff; }
+.ikm-mapwrap{ border:0; border-radius:20px; box-shadow:0 1px 2px rgba(16,24,40,.04); height:500px; }
+.ikm-hint{ border:1px solid #EDEFF3; border-radius:20px; }
+.ikm-hint-tip{ background:#F6F8FB; border:0; color:#4B5563; }
+.ikm-card{ border:1px solid #EDEFF3; border-radius:20px; }
+.ikm-sel-near{ background:#F6F8FB; border:0; }
+.ikm-sel-near-lbl{ color:#4B5563; }
+.ikm-sel-dist{ color:#4B5563; }
+.ikm-sel-goto{ background:#fff; border:1px solid var(--c-line); color:#374151; }
+.ikm-sel-goto:hover{ background:var(--c-bg); border-color:#D7DCE5; }
+.ikm-gps{ border:1px solid var(--c-line); color:var(--c-ink); background:#fff; }
+.ikm-gps:hover{ background:var(--c-soft); border-color:#D7DCE5; }
+.ikm-btn-kakao{ background:var(--c-kakao); border:1px solid #EBD000; color:#191F28; }
+.ikm-btn-google, .ikm-btn-share{ border:1px solid #E1E5EC; color:#374151; }
+.ikm-btnrow .ikm-btn{ border-radius:999px; }
+html[lang="th"] .ikm .ikm-btn, .ikm[data-lang="th"] .ikm-btn{ letter-spacing:0; }
+
+.hsp-list-toggle{ background:#fff; border:1px solid var(--c-line); color:var(--c-ink); border-radius:16px; font-weight:800; }
+.hsp-list-toggle:hover{ background:var(--c-soft); border-color:#D7DCE5; }
+.hsp-lt-count{ background:#EEF2F8; color:#4B5563; }
+
+.hsp-ghero{ background:#fff; border:1px solid #EDEFF3; border-radius:18px; }
+.hsp-ghero-em{ background:var(--c-kakao); color:#191F28; }
+.hsp-ghero-t h3{ color:var(--c-ink); }
+.hsp-ghero-t p, .hsp-ghero-note{ color:var(--c-sub); }
+.hsp-app{ background:#fff; border:1px solid #EDEFF3; border-radius:16px; }
+.hsp-app .hsp-app-ico{ background:var(--c-kakao); border:1px solid #EBD000; }
+.hsp-app .hsp-app-t small{ color:var(--c-sub); }
+.hsp-app .hsp-app-l a{ background:#FFFBE6; color:#191F28; border-color:#F0E28A; }
+.hsp-gtabs{ gap:7px; }
+.hsp-gtab{ border:1px solid var(--c-line); background:#fff; color:#4B5563; border-radius:999px; }
+.hsp-gtab.kk{ background:#fff; border-color:var(--c-line); color:#374151; }
+.hsp-gtab.kk:hover{ background:var(--c-soft); border-color:#D7DCE5; color:var(--c-ink); }
+.hsp-gtab.on, .hsp-gtab.on:hover, .hsp-gtab.kk.on, .hsp-gtab.kk.on:hover{ background:#191F28; border-color:#191F28; color:#fff; box-shadow:none; }
+.hsp-gcard{ border:1px solid #EDEFF3; border-radius:20px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+.hsp-gcard-ico{ background:#EEF2F8; color:#3B4A62; border-radius:14px; }
+.hsp-gcard-kk .hsp-gcard-ico{ background:var(--c-kakao); color:#191F28; }
+.hsp-step{ background:#F6F8FB; border:0; border-radius:14px; }
+.hsp-step h4, .hsp-gcard-kk .hsp-step h4{ color:var(--c-ink); }
+.hsp-glinks a, .hsp-glinks a.kk-link{ background:#fff; border:1px solid var(--c-line); color:#374151; }
+.hsp-glinks a:hover{ background:var(--c-bg); color:var(--c-ink); border-color:#D7DCE5; }
+
+.trip-airport{ border:1px solid #EDEFF3; border-radius:20px; margin:18px 0 6px; }
+.ta-kicker{ background:#F1F4F9; border:0; color:#4B5563; }
+.ta-sub{ color:var(--c-sub); }
+.ta-tip{ background:#F6F8FB; border:0; }
+.ta-tip p, .ta-tip b{ color:#374151; }
+.ta-route{ border:1px solid #EEF0F4; border-radius:14px; }
+.ta-route:hover{ border-color:#DDE3EC; background:#F9FAFB; }
+.ta-fare{ background:#F1F4F9; border:0; color:#374151; }
+.ta-link{ background:#fff; border:1px solid var(--c-line); color:#374151; }
+.ta-link:hover{ background:var(--c-bg); border-color:#D7DCE5; }
+
+.hsp-upload{ background:var(--c-blue); border-radius:14px; box-shadow:none; }
+.hsp-upload:hover{ background:var(--c-blue-deep); }
+.hsp-post{ border:1px solid #EDEFF3; border-radius:16px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+
+.trip-creds{ background:#fff; border:1px solid #EDEFF3; border-radius:16px; color:var(--c-sub); margin:16px 0 6px; }
+.tc-h{ color:var(--c-ink); }
+.tc-list b{ color:#374151; }
+.tlegal{ padding:6px 0 26px; background:transparent; }
+.tlegal .hsp-disc{ background:transparent; border:0; padding:4px 0; margin:6px 0 0; color:var(--c-mut); font-size:10.5px; }
+
+.sheet{ border-radius:24px 24px 0 0; }
+@media (min-width:640px){ .sheet{ border-radius:24px; } }
+.sheet-head strong{ color:var(--c-ink); }
+.x-btn{ background:var(--c-bg); border-color:var(--c-line); }
+
+/* ---------- 5) Phase 3 · Lost & Found concierge (info view) ---------- */
+.lfcard{ margin:14px 0 4px; background:#fff; border:1px solid #EDEFF3; border-radius:20px; padding:18px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+.lf-badge{ display:inline-block; font-size:10.5px; font-weight:800; color:#1E40AF; background:#E2ECFF; border-radius:999px; padding:3px 9px; letter-spacing:.02em; margin-bottom:6px; }
+.lfcard h3{ margin:0 0 6px; font-size:clamp(19px,2.2vw,23px); font-weight:800; letter-spacing:-.02em; color:var(--c-ink); line-height:1.3; word-break:keep-all; }
+.lf-lead{ margin:0; font-size:13px; line-height:1.65; color:#4B5563; word-break:keep-all; max-width:820px; }
+html[lang="en"] .lf-lead, html[lang="th"] .lf-lead{ word-break:normal; overflow-wrap:anywhere; }
+.lf-line{ margin:12px 0 0; padding:11px 13px; border-radius:14px; background:#F6F8FB; color:var(--c-ink); font-size:13.5px; font-weight:800; line-height:1.5; word-break:keep-all; }
+html[lang="en"] .lf-line, html[lang="th"] .lf-line{ word-break:normal; overflow-wrap:anywhere; }
+.lf-steps{ list-style:none; margin:12px 0 0; padding:0; display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.lf-steps li{ display:flex; gap:9px; align-items:flex-start; background:#F7F8FA; border-radius:14px; padding:11px 12px; min-width:0; }
+.lf-n{ flex:0 0 auto; width:22px; height:22px; border-radius:50%; background:#fff; border:1px solid var(--c-line); display:inline-flex; align-items:center; justify-content:center; font-size:11px; font-weight:800; color:var(--c-blue-deep); }
+.lf-steps b{ display:block; font-size:12.5px; font-weight:800; color:var(--c-ink); line-height:1.35; margin-bottom:2px; }
+.lf-steps p{ margin:0; font-size:11.5px; line-height:1.55; color:var(--c-sub); }
+html[lang="ko"] .lf-steps b, html[lang="ko"] .lf-steps p{ word-break:keep-all; }
+html[lang="en"] .lf-steps b, html[lang="th"] .lf-steps b, html[lang="en"] .lf-steps p, html[lang="th"] .lf-steps p{ word-break:normal; overflow-wrap:anywhere; }
+.lf-links{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; }
+.lf-links a{ display:inline-flex; align-items:center; height:34px; padding:0 12px; border:1px solid var(--c-line); border-radius:999px; background:#fff; color:#374151; font-size:11.5px; font-weight:700; text-decoration:none; white-space:nowrap; }
+.lf-links a:hover{ background:var(--c-bg); }
+.lf-cta{ display:inline-flex; align-items:center; justify-content:center; width:100%; height:46px; margin-top:12px; border:0; border-radius:14px; background:var(--c-blue); color:#fff; font-family:inherit; font-size:14px; font-weight:800; cursor:pointer; }
+.lf-cta:hover{ background:var(--c-blue-deep); }
+.lf-note{ margin:10px 0 0; font-size:11px; color:var(--c-mut); line-height:1.55; word-break:keep-all; }
+html[lang="en"] .lf-note, html[lang="th"] .lf-note{ word-break:normal; overflow-wrap:anywhere; }
+@media (max-width:640px){ .lfcard{ padding:15px; } .lf-steps{ grid-template-columns:1fr; } }
+#lineHintBody p{ margin:0; font-size:13px; line-height:1.7; color:#374151; white-space:pre-wrap; word-break:keep-all; }
+html[lang="en"] #lineHintBody p, html[lang="th"] #lineHintBody p{ word-break:normal; overflow-wrap:anywhere; }
+.line-ok{ display:block; width:100%; height:44px; margin-top:12px; border:0; border-radius:12px; background:var(--c-ink); color:#fff; font-family:inherit; font-size:13px; font-weight:800; cursor:pointer; }
+
+/* ---------- 6) Phase 3 · Shopping tips ---------- */
+.shcard{ margin-top:14px; background:#fff; border:1px solid #EDEFF3; border-radius:20px; padding:18px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+.sh-k{ display:inline-block; font-size:10.5px; font-weight:800; color:var(--c-blue-deep); background:var(--c-blue-soft); border-radius:999px; padding:3px 9px; margin-bottom:6px; }
+.shcard h2{ margin:0 0 5px; font-size:clamp(18px,2vw,21px); font-weight:800; letter-spacing:-.02em; color:var(--c-ink); line-height:1.3; }
+.sh-sub{ margin:0; font-size:12.5px; line-height:1.6; color:var(--c-sub); word-break:keep-all; }
+html[lang="en"] .shcard h2, html[lang="th"] .shcard h2, html[lang="en"] .sh-sub, html[lang="th"] .sh-sub{ word-break:normal; overflow-wrap:anywhere; }
+.sh-cmp{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; margin-top:12px; }
+.sh-col{ background:#F7F8FA; border-radius:16px; padding:13px 14px; min-width:0; }
+.sh-col h3{ margin:0 0 8px; font-size:13px; font-weight:800; color:var(--c-ink); line-height:1.4; }
+.sh-col ul{ list-style:none; margin:0; padding:0; display:flex; flex-direction:column; gap:6px; }
+.sh-col li{ position:relative; padding-left:13px; font-size:11.5px; line-height:1.55; color:#4B5563; }
+.sh-col li::before{ content:""; position:absolute; left:0; top:7px; width:5px; height:5px; border-radius:50%; background:#C3CAD5; }
+html[lang="ko"] .sh-col h3, html[lang="ko"] .sh-col li{ word-break:keep-all; }
+html[lang="en"] .sh-col h3, html[lang="th"] .sh-col h3, html[lang="en"] .sh-col li, html[lang="th"] .sh-col li{ word-break:normal; overflow-wrap:anywhere; }
+.sh-note{ margin:12px 0 0; padding:10px 12px; border-radius:12px; background:#FFF8E6; color:#6B5200; font-size:11.5px; line-height:1.55; }
+html[lang="ko"] .sh-note{ word-break:keep-all; }
+html[lang="en"] .sh-note, html[lang="th"] .sh-note{ word-break:normal; overflow-wrap:anywhere; }
+.sh-cta-row{ display:flex; align-items:center; gap:10px; flex-wrap:wrap; margin-top:12px; }
+.sh-cta-tx{ font-size:12px; font-weight:700; color:var(--c-ink); flex:1 1 200px; }
+.sh-cta-b{ display:inline-flex; align-items:center; height:40px; padding:0 16px; border-radius:12px; background:var(--c-blue); color:#fff; font-size:12.5px; font-weight:800; text-decoration:none; white-space:nowrap; }
+.sh-cta-b:hover{ background:var(--c-blue-deep); }
+.sh-buy{ display:flex; flex-wrap:wrap; gap:7px; margin-top:10px; }
+.sh-chip{ display:inline-flex; align-items:center; gap:5px; height:36px; padding:0 12px; border:1px solid var(--c-line); border-radius:999px; background:#fff; color:#4B5563; font-family:inherit; font-size:12px; font-weight:600; cursor:pointer; white-space:nowrap; }
+.sh-chip:hover{ background:var(--c-bg); }
+.sh-chip.on{ background:#191F28; border-color:#191F28; color:#fff; }
+.sh-buynote{ margin:10px 0 0; font-size:11px; color:var(--c-mut); }
+@media (max-width:640px){ .sh-cmp{ grid-template-columns:1fr; } .shcard{ padding:15px; } }
+
+/* ---------- 7) Planner view (#viewPlanner) ---------- */
+.view-planner{ padding:22px 0 34px; }
+.view-planner .twrap{ max-width:1180px; }
+.pl-head{ margin-bottom:14px; }
+.pl-back{ border:1px solid var(--c-line); background:#fff; color:#374151; border-radius:999px; height:34px; padding:0 12px; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.pl-back:hover{ background:var(--c-bg); }
+.pl-head h2{ margin:10px 0 4px; font-size:clamp(22px,2.6vw,28px); font-weight:800; letter-spacing:-.02em; color:var(--c-ink); }
+.pl-head p{ margin:0; font-size:13px; color:var(--c-sub); line-height:1.6; max-width:760px; word-break:keep-all; }
+html[lang="en"] .pl-head p, html[lang="th"] .pl-head p{ word-break:normal; overflow-wrap:anywhere; }
+.pl-grid{ display:grid; grid-template-columns:minmax(0, 430px) minmax(0, 1fr); gap:16px; align-items:start; }
+@media (max-width:960px){ .pl-grid{ grid-template-columns:1fr; } }
+.pl-form{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.pl-card{ background:#fff; border:1px solid #EDEFF3; border-radius:20px; padding:16px; box-shadow:0 1px 2px rgba(16,24,40,.03); min-width:0; }
+.pl-card h3{ margin:0 0 3px; font-size:14.5px; font-weight:800; color:var(--c-ink); line-height:1.35; }
+.pl-card .pl-s{ margin:0 0 10px; font-size:11.5px; color:var(--c-sub); line-height:1.55; }
+html[lang="ko"] .pl-card h3, html[lang="ko"] .pl-card .pl-s{ word-break:keep-all; }
+html[lang="en"] .pl-card h3, html[lang="th"] .pl-card h3, html[lang="en"] .pl-card .pl-s, html[lang="th"] .pl-card .pl-s{ word-break:normal; overflow-wrap:anywhere; }
+.pl-sel{ width:100%; height:44px; border:1px solid #DDE2EA; border-radius:12px; background:#fff; padding:0 12px; font-family:inherit; font-size:13px; font-weight:600; color:var(--c-ink); }
+.pl-sel:focus{ outline:0; border-color:var(--c-blue); box-shadow:0 0 0 3px rgba(59,109,252,.12); }
+.pl-row{ display:flex; gap:8px; flex-wrap:wrap; align-items:center; margin-top:10px; }
+.pl-lbl{ font-size:11px; font-weight:700; color:#6B7684; width:100%; margin-bottom:-2px; }
+.pl-seg{ display:inline-flex; gap:4px; background:#F1F3F6; border-radius:11px; padding:3px; flex-wrap:wrap; }
+.pl-seg-b{ border:0; background:transparent; border-radius:8px; height:32px; padding:0 11px; font-family:inherit; font-size:11.5px; font-weight:700; color:#6B7684; cursor:pointer; white-space:nowrap; }
+.pl-seg-b.on{ background:#fff; color:#191F28; box-shadow:0 1px 2px rgba(16,24,40,.1); }
+.pl-chips{ display:flex; flex-wrap:wrap; gap:6px; }
+.pl-chip{ display:inline-flex; align-items:center; gap:4px; height:32px; padding:0 10px; border:1px solid var(--c-line); border-radius:999px; background:#fff; color:#4B5563; font-family:inherit; font-size:11px; font-weight:600; cursor:pointer; white-space:nowrap; max-width:100%; }
+.pl-chip:hover{ background:var(--c-bg); }
+.pl-chip.on{ background:#191F28; border-color:#191F28; color:#fff; }
+.pl-chip.dis{ opacity:.35; cursor:not-allowed; }
+.pl-add{ display:flex; gap:6px; margin-top:8px; }
+.pl-add input{ flex:1 1 auto; min-width:0; height:38px; border:1px solid #DDE2EA; border-radius:10px; padding:0 11px; font-family:inherit; font-size:12px; color:var(--c-ink); background:#fff; }
+.pl-add input:focus{ outline:0; border-color:var(--c-blue); }
+.pl-add button{ flex:0 0 auto; height:38px; padding:0 12px; border:1px solid var(--c-line); border-radius:10px; background:#fff; color:#374151; font-family:inherit; font-size:12px; font-weight:700; cursor:pointer; }
+.pl-customs{ display:flex; flex-wrap:wrap; gap:5px; margin-top:7px; }
+.pl-cust{ display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 5px 0 9px; border-radius:999px; background:#F1F4F9; font-size:11px; color:#374151; }
+.pl-cust button{ border:0; background:transparent; color:#8B95A1; cursor:pointer; font-size:12px; padding:0 3px; line-height:1; }
+.pl-actions{ display:flex; gap:8px; flex-wrap:wrap; margin-top:2px; }
+.pl-build{ flex:1 1 160px; height:48px; border:0; border-radius:14px; background:var(--c-blue); color:#fff; font-family:inherit; font-size:14.5px; font-weight:800; cursor:pointer; }
+.pl-build:hover{ background:var(--c-blue-deep); }
+.pl-ghost{ height:48px; padding:0 14px; border:1px solid var(--c-line); border-radius:14px; background:#fff; color:#374151; font-family:inherit; font-size:12.5px; font-weight:700; cursor:pointer; white-space:nowrap; }
+.pl-ghost:hover{ background:var(--c-bg); }
+.pl-res{ display:flex; flex-direction:column; gap:10px; min-width:0; }
+.pl-empty{ background:#fff; border:1px dashed #D7DCE5; border-radius:20px; padding:26px 18px; text-align:center; color:var(--c-sub); font-size:13px; line-height:1.6; }
+.pl-empty b{ display:block; font-size:15px; color:var(--c-ink); margin-bottom:4px; }
+.pl-sum{ background:#fff; border:1px solid #EDEFF3; border-radius:20px; padding:14px 16px; display:flex; flex-direction:column; gap:4px; }
+.pl-sum b{ font-size:14px; font-weight:800; color:var(--c-ink); }
+.pl-sum span{ font-size:12px; color:var(--c-sub); }
+.pl-day{ background:#fff; border:1px solid #EDEFF3; border-radius:20px; padding:15px 16px; box-shadow:0 1px 2px rgba(16,24,40,.03); }
+.pl-day-h{ display:flex; align-items:center; gap:10px; margin-bottom:10px; }
+.pl-day-n{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; min-width:54px; height:28px; padding:0 10px; border-radius:999px; background:#EEF2F8; color:#374151; font-size:12px; font-weight:800; }
+.pl-day-1 .pl-day-n{ background:var(--c-blue); color:#fff; }
+.pl-day h4{ margin:0; font-size:15px; font-weight:800; color:var(--c-ink); line-height:1.3; }
+.pl-day-h p{ margin:2px 0 0; font-size:11.5px; color:var(--c-sub); }
+.pl-tl{ display:flex; flex-direction:column; gap:6px; }
+.pl-row2{ display:flex; align-items:flex-start; gap:9px; padding:9px 10px; border-radius:12px; background:#F7F8FA; min-width:0; }
+.pl-row2.pl-air{ background:#EEF4FF; }
+.pl-row2.pl-meal{ background:#FFF9EC; }
+.pl-ic{ flex:0 0 auto; width:26px; height:26px; border-radius:8px; background:#fff; display:inline-flex; align-items:center; justify-content:center; font-size:14px; line-height:1; }
+.pl-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.pl-tx b{ font-size:12.5px; font-weight:800; color:var(--c-ink); line-height:1.4; }
+.pl-tx small{ font-size:11px; color:var(--c-sub); line-height:1.45; }
+.pl-tx .pl-sub2{ font-size:10.5px; color:var(--c-mut); }
+.pl-tag{ display:inline-block; align-self:flex-start; font-size:9.5px; font-weight:800; border-radius:999px; padding:2px 7px; margin-top:2px; background:#fff; color:#6B5200; border:1px solid #F0E2B0; line-height:1.3; }
+.pl-tag.must{ background:#E8EEFF; color:#2547C9; border-color:#CBD9FF; }
+.pl-tag.auto{ background:#fff; color:#6B7684; border-color:#E5E8EE; }
+.pl-mlink{ flex:0 0 auto; align-self:center; font-size:10.5px; font-weight:700; color:#374151; background:#fff; border:1px solid var(--c-line); border-radius:999px; padding:5px 9px; text-decoration:none; white-space:nowrap; }
+.pl-mlink:hover{ background:var(--c-bg); }
+.pl-vs{ margin-top:8px; border:1px solid #EDEFF3; border-radius:14px; padding:11px 12px; background:#fff; }
+.pl-vs-h{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:var(--c-ink); margin-bottom:7px; flex-wrap:wrap; }
+.pl-vs-badge{ display:inline-flex; align-items:center; height:24px; padding:0 9px; border-radius:999px; font-size:11px; font-weight:800; background:#E8EEFF; color:#2547C9; }
+.pl-vs-badge.taxi{ background:#FFF7E2; color:#7A5A00; }
+.pl-vs-opts{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:7px; }
+.pl-vs-opt{ background:#F7F8FA; border-radius:11px; padding:9px 10px; min-width:0; }
+.pl-vs-opt.win{ background:#EEF4FF; box-shadow:inset 0 0 0 1.5px var(--c-blue); }
+.pl-vs-opt b{ display:block; font-size:12px; font-weight:800; color:var(--c-ink); margin-bottom:2px; }
+.pl-vs-opt span{ display:block; font-size:10.5px; color:var(--c-sub); line-height:1.45; }
+.pl-vs-note{ margin:7px 0 0; font-size:10px; color:var(--c-mut); line-height:1.5; }
+.pl-buy{ margin-top:8px; padding:9px 11px; border-radius:12px; background:#F7F8FA; font-size:11px; color:#4B5563; line-height:1.55; }
+.pl-buy b{ color:var(--c-ink); }
+.pl-buychips{ display:flex; flex-wrap:wrap; gap:4px; margin-top:5px; }
+.pl-buychip{ font-size:10.5px; font-weight:700; padding:3px 8px; border-radius:999px; background:#fff; border:1px solid var(--c-line); color:#374151; }
+.pl-note{ margin:10px 0 0; font-size:11px; color:var(--c-mut); line-height:1.55; }
+html[lang="ko"] .pl-tx b, html[lang="ko"] .pl-tx small, html[lang="ko"] .pl-note, html[lang="ko"] .pl-vs-note{ word-break:keep-all; }
+html[lang="en"] .pl-tx b, html[lang="th"] .pl-tx b, html[lang="en"] .pl-tx small, html[lang="th"] .pl-tx small{ word-break:normal; overflow-wrap:anywhere; }
+@media (max-width:560px){ .pl-vs-opts{ grid-template-columns:1fr; } .pl-day{ padding:13px; } .pl-row2{ flex-wrap:wrap; } .pl-mlink{ align-self:flex-start; } }
+
+/* ---------- 8) mobile fixed bottom 5-tab bar ---------- */
+.bnav{ display:none; }
+@media (max-width:768px){
+  .bnav{ display:flex; position:fixed; left:0; right:0; bottom:0; z-index:75; background:rgba(255,255,255,.96); -webkit-backdrop-filter:blur(10px); backdrop-filter:blur(10px); border-top:1px solid var(--c-line); padding:6px 6px calc(6px + env(safe-area-inset-bottom)); }
+  .bnav-i{ flex:1 1 0; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:2px; border:0; background:transparent; padding:5px 2px; border-radius:12px; cursor:pointer; font-family:inherit; color:#8B95A1; min-width:0; }
+  .bnav-i:focus-visible{ outline:2px solid var(--c-blue); outline-offset:-2px; }
+  .bnav-ic{ display:inline-flex; align-items:center; justify-content:center; width:22px; height:22px; line-height:1; }
+  .bnav-l{ font-size:10.5px; font-weight:700; line-height:1.2; white-space:nowrap; }
+  .bnav-i.on{ color:var(--c-blue); }
+  .bnav-i.on .bnav-ic{ color:var(--c-blue); }
+  .toast{ bottom:calc(76px + env(safe-area-inset-bottom)); }
+}
+
+</style>
 </head>
 <body>
 
@@ -807,6 +1257,16 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
       <img class="tbrand-logo" src="../../cibi-iamregent-v.png?v=4" alt="" width="422" height="354">
       <span class="tbrand-t"><span style="color:#3B6DFC;font-weight:700;letter-spacing:-.02em;font-family:'AmazonLatin','Inter',sans-serif">iamregent</span><em>Trip</em></span>
     </a>
+    <div class="sbar" role="search">
+      <span class="sbar-ico" aria-hidden="true">🔍</span>
+      <input class="sbar-in" id="tripSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="sb.ph" data-i18n-aria="sb.aria" placeholder="어디로 갈까요?" aria-label="여행지·핫플 검색">
+      <div class="sbar-seg" role="group" aria-label="Quick search">
+        <button type="button" class="sbar-seg-b" onclick="tripSearchGo('hotel')" data-i18n="sb.hotel">호텔</button>
+        <button type="button" class="sbar-seg-b" onclick="tripSearchGo('airport')" data-i18n="sb.airport">공항</button>
+      </div>
+      <div class="sbar-res" id="tripSearchRes" role="listbox" hidden></div>
+    </div>
+    <button type="button" class="install-pill" id="tripInstallPill" onclick="tripInstallTap()"><span data-i18n="pill.install">📲 여행 앱 설치</span></button>
     <div class="thd-right">
       <a class="shoplink js-shop-link" href="../?lang=th" data-i18n="hd.shop">← 쇼핑몰</a>
       <div class="lang" role="group" aria-label="Language">
@@ -827,38 +1287,104 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
   </div>
 </div>
 
-<section class="thero">
-  <div class="twrap">
-    <span class="thero-kicker" data-i18n="hero.kicker">KOREA TRAVEL · iamregent Trip</span>
-    <h1 data-i18n="hero.title">한국 여행의 모든 것</h1>
-    <p data-i18n="hero.sub">에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 이동 가이드·출발 전 준비물까지 — 한 화면에.</p>
-  </div>
-</section>
+<main id="tripMain">
+<section class="view-home" id="viewHome">
+ <div class="twrap">
+  <div class="home-top" id="homeTop">
+    <section class="hshow" aria-labelledby="heroTitle">
+      <div class="hshow-l">
+        <span class="thero-kicker" data-i18n="hero.kicker">KOREA TRAVEL · iamregent Trip</span>
+        <h1 id="heroTitle" data-i18n="hero.title">한국 여행의 모든 것</h1>
+        <p class="hshow-sub" data-i18n="hero.sub">에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 이동 가이드·출발 전 준비물까지 — 한 화면에.</p>
+        <div class="hshow-stats">
+          <button type="button" class="hstat" onclick="tripQuick('map')"><span class="hstat-ic" aria-hidden="true">🗺️</span><span data-i18n="st.spots">핫플 지도 17</span></button>
+          <button type="button" class="hstat" onclick="tripQuick('airport')"><span class="hstat-ic" aria-hidden="true">✈️</span><span data-i18n="st.bus">공항 리무진 5</span></button>
+          <button type="button" class="hstat" onclick="tripQuick('exp')"><span class="hstat-ic" aria-hidden="true">🎭</span><span data-i18n="st.exp">체험 4 · 투어 6</span></button>
+          <button type="button" class="hstat" onclick="tripQuick('lost')"><span class="hstat-ic" aria-hidden="true">🛡️</span><span data-i18n="st.lost">분실물 LINE</span></button>
+        </div>
+        <p class="hshow-legal" data-i18n="hero.legal">※ 여행사·운영사 직접 아님 · 비제휴 정보 가이드</p>
+      </div>
+      <div class="hshow-r">
+        <div class="hero-vid" id="tripIntroSlot" data-video-src="video/trip-intro-15s.mp4">
+          <div class="hv-poster" id="tripIntroPoster">
+            <div class="hv-top">
+              <span class="hv-badge" data-i18n="vid.badge">15초 인트로</span>
+              <button type="button" class="hv-play" id="tripIntroPlay" onclick="tripPlayIntro()" data-i18n-aria="vid.aria" aria-label="iamregent Trip 15초 인트로 영상 재생"><span aria-hidden="true">▶</span></button>
+            </div>
+            <ul class="hv-list">
+              <li><span aria-hidden="true">🎯</span><p data-i18n="intro.1">목적 · 한국 여행 준비부터 현지 이동·핫플·후기까지, 태국 여행자를 위한 무료 가이드</p></li>
+              <li><span aria-hidden="true">🤝</span><p data-i18n="intro.2">역할 · 에디터가 확인한 정보와 합법 파트너 체험 연결 (항공·숙박·여행사 업무는 직접 운영하지 않습니다)</p></li>
+              <li><span aria-hidden="true">📱</span><p data-i18n="intro.3">이용 방법 · ✈️ 태국에서 · 출국 전 탭에서 준비하고, 📍 한국에서 · 여행 중 탭에서 핫플·이동·인증샷 — 폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요</p></li>
+            </ul>
+            <span class="hv-cap" data-i18n="vid.cap">PURPOSE · ROLE · HOW TO USE</span>
+          </div>
+          <video id="tripIntroVideo" class="hv-video" playsinline muted preload="none" hidden></video>
+        </div>
+        <div class="htips" aria-labelledby="htipsTitle">
+          <div class="htips-head"><h2 id="htipsTitle" data-i18n="tips2.title">숨은 꿀팁</h2><span data-i18n="tips2.sub">옆으로 넘겨 보세요</span></div>
+          <div class="htips-row" id="htipsRow" role="list">
+          <article class="htip" role="listitem">
+            <span class="htip-ic" aria-hidden="true">✈️</span>
+            <b data-i18n="t2.1.t">공항버스 티켓은 도착층 키오스크에서</b>
+            <p data-i18n="t2.1.d">버스타고 예약 없이 1F 무인발권기·매표소에서 해외카드·현금으로 바로 사요.</p>
+          </article>
+          <article class="htip" role="listitem">
+            <span class="htip-ic" aria-hidden="true">💳</span>
+            <b data-i18n="t2.2.t">T-money 남은 잔액은 편의점에서</b>
+            <p data-i18n="t2.2.d">CU·GS25·세븐일레븐에서 “티머니로 결제할게요”라고 말하면 그대로 쓸 수 있어요.</p>
+          </article>
+          <article class="htip" role="listitem">
+            <span class="htip-ic" aria-hidden="true">🛍️</span>
+            <b data-i18n="t2.3.t">명동 매장 대신 이마트·롯데마트도 비교</b>
+            <p data-i18n="t2.3.d">같은 화장품·과자·라면도 행사 기준 마트가 더 저렴할 때가 있어요. 15,000원 이상 즉시 면세도 비교!</p>
+          </article>
+          <article class="htip" role="listitem">
+            <span class="htip-ic" aria-hidden="true">📌</span>
+            <b data-i18n="t2.4.t">빈 지도 한 번 탭 = 내 핀</b>
+            <p data-i18n="t2.4.d">지도 빈 곳을 누르면 도로명 주소와 가장 가까운 핫플을 바로 알려줘요.</p>
+          </article>
+          <article class="htip" role="listitem">
+            <span class="htip-ic" aria-hidden="true">🛟</span>
+            <b data-i18n="t2.5.t">물건을 두고 왔다면?</b>
+            <p data-i18n="t2.5.d">당황하지 말고 공식 LINE으로 연락하세요. 리젠트가 가게·역에 대신 확인해 드려요.</p>
+          </article>
+          </div>
+        </div>
+      </div>
+    </section>
 
-<!-- 우리의 목적 · 역할 · 이용 방법 — 짧은 3줄 소개 (2026-12-27) -->
-<section class="tintro" aria-label="About iamregent Trip">
-  <div class="twrap">
-    <ul class="tintro-list">
-      <li><span class="ti-ico" aria-hidden="true">🎯</span><p data-i18n="intro.1">목적 · 한국 여행 준비부터 현지 이동·핫플·후기까지, 태국 여행자를 위한 무료 가이드</p></li>
-      <li><span class="ti-ico" aria-hidden="true">🤝</span><p data-i18n="intro.2">역할 · 에디터가 확인한 정보와 합법 파트너 체험 연결 (항공·숙박·여행사 업무는 직접 운영하지 않습니다)</p></li>
-      <li><span class="ti-ico" aria-hidden="true">📱</span><p data-i18n="intro.3">이용 방법 · ✈️ 태국에서 · 출국 전 탭에서 준비하고, 📍 한국에서 · 여행 중 탭에서 핫플·이동·인증샷 — 폰에 앱으로 설치해 한국 여행 내내 꺼내 쓰세요</p></li>
-    </ul>
-  </div>
-</section>
+    <nav class="qs-grid" id="tripQuick" aria-label="Quick services">
+      <button type="button" class="qs" onclick="tripQuick('map')"><span class="qs-ic qs-blue" aria-hidden="true">🗺️</span><span class="qs-l" data-i18n="qs.map">핫플 지도</span></button>
+      <button type="button" class="qs" onclick="tripQuick('airport')"><span class="qs-ic qs-yellow" aria-hidden="true">🚌</span><span class="qs-l" data-i18n="qs.airport">공항 리무진</span></button>
+      <button type="button" class="qs" onclick="tripQuick('taxi')"><span class="qs-ic qs-kakao" aria-hidden="true"><svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M4.4 4.8h15.2v4.2h-5.4V19.4h-4.4V9H4.4z" fill="#191F28"/></svg></span><span class="qs-l" data-i18n="qs.taxi">택시 · k.ride</span></button>
+      <button type="button" class="qs" onclick="tripQuick('exp')"><span class="qs-ic qs-blue" aria-hidden="true">🎭</span><span class="qs-l" data-i18n="qs.exp">체험 4종</span></button>
+      <button type="button" class="qs" onclick="tripQuick('tour')"><span class="qs-ic qs-yellow" aria-hidden="true">🚐</span><span class="qs-l" data-i18n="qs.tour">투어 6종</span></button>
+      <button type="button" class="qs" onclick="tripQuick('lost')"><span class="qs-ic qs-mint" aria-hidden="true">🛟</span><span class="qs-l" data-i18n="qs.lost">분실물 LINE</span></button>
+    </nav>
 
-<main>
-  <!-- ===== 상단 탐색 · 큰 탭 2개 : ✈️ 가기 전 / 📍 도착 후 ===== -->
+    <section class="plpromo" aria-labelledby="plPromoT">
+      <div class="plpromo-tx">
+        <span class="plpromo-k" data-i18n="pl.promo.k">여행 일정 플래너</span>
+        <h2 id="plPromoT" data-i18n="pl.promo.t">호텔만 고르면 Day 1 ~ 귀국까지 30초 완성</h2>
+        <p data-i18n="pl.promo.d">호텔 · 꼭 가야 할 곳 · 방문지 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 권역별 최소 동선으로 자동 정리돼요.</p>
+      </div>
+      <button type="button" class="plpromo-b" onclick="tripSetView('planner')"><span data-i18n="pl.promo.b">일정 만들기 →</span></button>
+    </section>
+  </div>
+
   <div class="maintabs" id="mainTabs">
     <div class="maintabs-in" role="tablist" aria-label="Korea trip steps">
-      <button class="mtab on" type="button" role="tab" id="mtBefore" data-mtab="before" aria-selected="true" aria-controls="panelBefore" onclick="tripMainTab('before')">✈️ <span data-i18n="mt.before">태국에서 · 출국 전</span></button>
-      <button class="mtab" type="button" role="tab" id="mtAfter" data-mtab="after" aria-selected="false" aria-controls="panelAfter" onclick="tripMainTab('after')">📍 <span data-i18n="mt.after">한국에서 · 여행 중</span></button>
+      <button class="mtab on" type="button" role="tab" id="mtBefore" data-mtab="before" aria-selected="true" aria-controls="panelBefore" onclick="tripMainTab('before')"><span data-i18n="tab.before">태국 출국 전</span></button>
+      <button class="mtab" type="button" role="tab" id="mtAfter" data-mtab="after" aria-selected="false" aria-controls="panelAfter" onclick="tripMainTab('after')"><span data-i18n="tab.after">한국 도착</span></button>
+      <button class="mtab" type="button" role="tab" id="mtExp" data-mtab="exp" aria-selected="false" aria-controls="paneExp" onclick="tripMainTab('exp')"><span data-i18n="tab.exp">체험·투어</span></button>
+      <button class="mtab" type="button" role="tab" id="mtTips" data-mtab="tips" aria-selected="false" aria-controls="paneTips" onclick="tripMainTab('tips')"><span data-i18n="tab.tips">쇼핑 꿀팁</span></button>
     </div>
   </div>
 
-  <!-- ================= 패널 A · ✈️ 한국 도착 전 ================= -->
+  <!-- ================= 탭 1 · 태국 출국 전 ================= -->
   <section class="mpanel" id="panelBefore" role="tabpanel" aria-labelledby="mtBefore">
-    <div class="twrap">
-      <!-- A1 · 출발 전 필수 준비물 -->
+    <div class="tabwrap">
+<!-- A1 · 출발 전 필수 준비물 -->
       <div class="pblock" id="pbEss">
         <div class="zone-head">
           <span class="znum">STEP 1</span>
@@ -868,41 +1394,7 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
         <div id="hspEssentials"></div>
       </div>
 
-      <!-- A2 · STEP 2 — 🎭 체험(Experiences) / 🚌 투어(Tours) 2단 분리 (2026-12-27 대표님 지시) -->
-      <div class="pblock" id="pbExp">
-        <div class="zone-head">
-          <span class="znum">STEP 2</span>
-          <h2 class="zhead">🎭🚌 <span data-i18n="exp.title">체험 &amp; 투어 예약</span></h2>
-          <p class="zsub" data-i18n="exp.sub">직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.</p>
-        </div>
-        <div class="exp-groups">
-          <!-- A2-1 · 🎭 체험 (Experiences) — 한사모 LIVE + 오픈·시즌 준비 중 3종 -->
-          <section class="exp-group exp-group-a" aria-labelledby="expGroupAT">
-            <div class="exp-group-head">
-              <span class="exp-group-ico" aria-hidden="true">🎭</span>
-              <div class="exp-group-tx">
-                <h3 class="exp-group-title" id="expGroupAT"><span data-i18n="exp.a.title">체험</span></h3>
-                <p class="exp-group-sub" data-i18n="exp.a.sub">직접 배우고 즐기는 당일 체험 — 한사모 전통춤은 지금 사전예약 접수 중</p>
-              </div>
-            </div>
-            <div id="tripExp"></div>
-          </section>
-          <!-- A2-2 · 🚌 투어 (Tours) — 반일·1일·시즌 투어 6종 (계약 전 · 가격·링크 없음) -->
-          <section class="exp-group exp-group-b" aria-labelledby="expGroupBT">
-            <div class="exp-group-head">
-              <span class="exp-group-ico" aria-hidden="true">🚌</span>
-              <div class="exp-group-tx">
-                <h3 class="exp-group-title" id="expGroupBT"><span data-i18n="exp.b.title">투어</span></h3>
-                <p class="exp-group-sub" data-i18n="exp.b.sub">가이드·차량과 함께 떠나는 반일·1일·시즌 투어 — 운영 파트너를 확인한 뒤 예약을 엽니다</p>
-              </div>
-            </div>
-            <div id="tripTour"></div>
-            <p class="exp-disc" data-i18n="exp.b.disc">※ BTS·HYBE·넷플릭스 등과 공식 제휴 관계가 없는 비제휴 팬 투어입니다. 가격과 일정은 운영 파트너 계약 후 확정해 안내합니다.</p>
-          </section>
-        </div>
-      </div>
-
-      <!-- A3 · 출발 전 미리 보는 베스트 핫플 (★5) -->
+<!-- A3 · 출발 전 미리 보는 베스트 핫플 (★5) -->
       <div class="pblock" id="pbBest">
         <div class="zone-head">
           <span class="znum">BEST ★★★★★</span>
@@ -929,9 +1421,9 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
     </div>
   </section>
 
-  <!-- ================= 패널 B · 📍 한국 도착 후 ================= -->
+  <!-- ================= 탭 2 · 한국 도착 ================= -->
   <section class="mpanel" id="panelAfter" role="tabpanel" aria-labelledby="mtAfter" hidden>
-    <div class="twrap">
+    <div class="tabwrap">
       <!-- [Phase 2] 한국 도착 자동 감지(GPS) 웰컴 배너 — 한국 좌표일 때만 표시 -->
       <div class="trip-welcome" id="tripWelcome" role="status" aria-live="polite" hidden>
         <p class="tw-msg" data-i18n="welcome.msg">🇰🇷 한국에 오신 걸 환영합니다! 현재 위치 주변 핫플과 공항 이동 안내를 준비했어요.</p>
@@ -1017,6 +1509,27 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
 
       <!-- B2 · 이동 5종 -->
       <div class="subpanel" id="subGuides" role="tabpanel" hidden>
+        <!-- [Phase 3 · 2026-12-28] 시그니처 서비스 · 리젠트 분실물 대신 찾아주기 (LINE 한·태 릴레이 컨시어지) -->
+        <section class="lfcard" id="lostFound" aria-labelledby="lfTitle">
+          <span class="lf-badge" data-i18n="lf.kicker">시그니처 서비스</span>
+          <h3 id="lfTitle" data-i18n="lf.title">리젠트 분실물 대신 찾아주기</h3>
+          <p class="lf-lead" data-i18n="lf.lead">한국은 CCTV와 분실물 보관 문화가 잘 자리 잡아, 두고 온 장소와 시간을 정확히 기억하면 되찾는 경우가 매우 많아요. 당황하지 말고 다녀온 곳·역에 바로 확인해 보세요.</p>
+          <p class="lf-line" data-i18n="lf.line">당황하거나 서두르지 말고 공식 LINE으로 연락하세요!</p>
+          <ol class="lf-steps">
+            <li><span class="lf-n" aria-hidden="true">1</span><div><b data-i18n="lf.s1.t">공식 LINE 접수</b><p data-i18n="lf.s1.d">다녀온 곳·시간·물건 설명(사진 있으면 함께)을 태국 공식 LINE으로 보내 주세요.</p></div></li>
+            <li><span class="lf-n" aria-hidden="true">2</span><div><b data-i18n="lf.s2.t">태국 직원이 정리</b><p data-i18n="lf.s2.d">태국 직원이 내용을 태국어로 정리해 한국 직원에게 실시간으로 전달해요.</p></div></li>
+            <li><span class="lf-n" aria-hidden="true">3</span><div><b data-i18n="lf.s3.t">한국 직원이 대신 확인</b><p data-i18n="lf.s3.d">한국 직원이 해당 가게·역·택시에 직접 전화해 물건이 있는지 확인해요.</p></div></li>
+            <li><span class="lf-n" aria-hidden="true">4</span><div><b data-i18n="lf.s4.t">찾으면 정확한 위치 안내</b><p data-i18n="lf.s4.d">확인되면 찾아갈 정확한 위치와 지도 핀을 보내 드려요 — 가서 받으면 끝!</p></div></li>
+          </ol>
+          <div class="lf-links">
+            <a href="https://www.lost112.go.kr/" target="_blank" rel="noopener" data-i18n="lf.l1">경찰청 유실물 포털 Lost112</a>
+            <a href="tel:1330" data-i18n="lf.l2">1330 관광통역안내 (24시간 · 태국어)</a>
+            <a href="https://kride.kakaomobility.com/?lang=en" target="_blank" rel="noopener" data-i18n="lf.l3">k.ride 이용 내역 확인</a>
+          </div>
+          <button type="button" class="lf-cta" onclick="tripLostLine()" data-i18n="lf.cta">공식 LINE으로 접수하기</button>
+          <p class="lf-note" data-i18n="lf.note">직통 전화번호는 안내하지 않아요 — 공식 LINE 한 곳에서 한국·태국 직원이 함께 처리해요. 초기 운영 기간에는 무료로 도와드려요.</p>
+        </section>
+
         <div id="tripGuide"></div>
         <!-- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 (공항리무진 4노선 + AREX 직통열차 + 티켓 구매 팁) -->
         <section class="trip-airport" id="tripAirportCard" aria-labelledby="tripAirportTitle"></section>
@@ -1030,11 +1543,105 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
         </div>
         <div id="tripCommunity"></div>
       </div>
-
     </div>
   </section>
-</main>
 
+  <!-- ================= 탭 3 · 체험·투어 ================= -->
+  <section class="mpanel" id="paneExp" role="tabpanel" aria-labelledby="mtExp" hidden>
+    <div class="tabwrap">
+<!-- A2 · STEP 2 — 🎭 체험(Experiences) / 🚌 투어(Tours) 2단 분리 (2026-12-27 대표님 지시) -->
+      <div class="pblock" id="pbExp">
+        <div class="zone-head">
+          <span class="znum">STEP 2</span>
+          <h2 class="zhead">🎭🚌 <span data-i18n="exp.title">체험 &amp; 투어 예약</span></h2>
+          <p class="zsub" data-i18n="exp.sub">직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.</p>
+        </div>
+        <div class="exp-groups">
+          <!-- A2-1 · 🎭 체험 (Experiences) — 한사모 LIVE + 오픈·시즌 준비 중 3종 -->
+          <section class="exp-group exp-group-a" aria-labelledby="expGroupAT">
+            <div class="exp-group-head">
+              <span class="exp-group-ico" aria-hidden="true">🎭</span>
+              <div class="exp-group-tx">
+                <h3 class="exp-group-title" id="expGroupAT"><span data-i18n="exp.a.title">체험</span></h3>
+                <p class="exp-group-sub" data-i18n="exp.a.sub">직접 배우고 즐기는 당일 체험 — 한사모 전통춤은 지금 사전예약 접수 중</p>
+              </div>
+            </div>
+            <div id="tripExp"></div>
+          </section>
+          <!-- A2-2 · 🚌 투어 (Tours) — 반일·1일·시즌 투어 6종 (계약 전 · 가격·링크 없음) -->
+          <section class="exp-group exp-group-b" aria-labelledby="expGroupBT">
+            <div class="exp-group-head">
+              <span class="exp-group-ico" aria-hidden="true">🚌</span>
+              <div class="exp-group-tx">
+                <h3 class="exp-group-title" id="expGroupBT"><span data-i18n="exp.b.title">투어</span></h3>
+                <p class="exp-group-sub" data-i18n="exp.b.sub">가이드·차량과 함께 떠나는 반일·1일·시즌 투어 — 운영 파트너를 확인한 뒤 예약을 엽니다</p>
+              </div>
+            </div>
+            <div id="tripTour"></div>
+            <p class="exp-disc" data-i18n="exp.b.disc">※ BTS·HYBE·넷플릭스 등과 공식 제휴 관계가 없는 비제휴 팬 투어입니다. 가격과 일정은 운영 파트너 계약 후 확정해 안내합니다.</p>
+          </section>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ================= 탭 4 · 쇼핑 꿀팁 ================= -->
+  <section class="mpanel" id="paneTips" role="tabpanel" aria-labelledby="mtTips" hidden>
+    <div class="tabwrap">
+        <!-- [Phase 3 · 2026-12-28] 쇼핑 꿀팁 — 이마트·롯데마트 vs 명동 매장 + 정직한 가격 고지 -->
+        <section class="shcard" id="shoppingTips" aria-labelledby="shTitle">
+          <span class="sh-k" data-i18n="sh.k">쇼핑 꿀팁</span>
+          <h2 id="shTitle" data-i18n="sh.title">명동 매장 vs 이마트 · 롯데마트</h2>
+          <p class="sh-sub" data-i18n="sh.sub">같은 화장품·과자·라면·생활용품도 어디서 사느냐에 따라 값과 편의가 달라요. 쇼핑 전에 1분만 비교해 보세요.</p>
+          <div class="sh-cmp">
+            <div class="sh-col">
+              <h3 data-i18n="sh.a.t">이마트 · 롯데마트 (서울역 롯데마트 등)</h3>
+              <ul>
+                <li data-i18n="sh.a.1">행사·세트 상품이 많아 같은 품목도 더 저렴할 때가 있어요</li>
+                <li data-i18n="sh.a.2">짐 보관·포장이 편하고 즉시 면세(Tax Refund) 카운터가 있어요</li>
+                <li data-i18n="sh.a.3">넓은 매장에서 라면·과자·생활용품을 한 번에 장보기</li>
+              </ul>
+            </div>
+            <div class="sh-col">
+              <h3 data-i18n="sh.b.t">명동 거리 매장 · 올리브영</h3>
+              <ul>
+                <li data-i18n="sh.b.1">호텔·지하철역에서 가까워 짧게 들르기 좋아요</li>
+                <li data-i18n="sh.b.2">브랜드 플래그십·면세점·카페와 함께 둘러보기 좋아요</li>
+                <li data-i18n="sh.b.3">관광지 매장이라 같은 상품도 가격이 조금 더 높을 수 있어요</li>
+              </ul>
+            </div>
+          </div>
+          <p class="sh-note" data-i18n="sh.note">※ 행사·매장별 가격 상이 · 15,000원 이상 즉시 면세(Tax Refund) 비교 — 할인율·환율·면세 조건은 결제 전 매장에서 꼭 확인하세요.</p>
+          <div class="sh-cta-row">
+            <span class="sh-cta-tx" data-i18n="sh.cta">구경만 하고 온라인 사전 주문 → 호텔로 받기</span>
+            <a class="sh-cta-b js-shop-link" href="../?lang=ko" data-i18n="sh.ctaBtn">iamregent 사전 주문 →</a>
+          </div>
+        </section>
+
+        <section class="shcard" id="mustBuyCard" aria-labelledby="shBuyTitle">
+          <span class="sh-k" data-i18n="sh.k">쇼핑 꿀팁</span>
+          <h2 id="shBuyTitle" data-i18n="sh.buy.title">꼭 사야 할 것 체크리스트</h2>
+          <p class="sh-sub" data-i18n="sh.buy.sub">사고 싶은 것을 체크해 두면 일정 플래너의 쇼핑 일정과 연결돼요.</p>
+          <div class="sh-buy" id="tipMustBuy"></div>
+          <p class="sh-buynote" data-i18n="sh.buy.note">체크한 상품은 일정 플래너에 저장돼요.</p>
+        </section>
+    </div>
+  </section>
+ </div>
+</section>
+
+<!-- ================= Phase 3 · 5종 자동 일정 플래너 (phase3-planner.js 가 렌더) ================= -->
+<section class="view-planner" id="viewPlanner" hidden>
+  <div class="twrap">
+    <div class="pl-head">
+      <button type="button" class="pl-back" onclick="tripSetView('home')" data-i18n="pl.back">← 홈으로</button>
+      <h2 data-i18n="pl.title">5종 자동 일정 플래너</h2>
+      <p data-i18n="pl.sub">호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것까지 고르면 권역별 최소 동선으로 Day 1 ~ 귀국 일정을 자동으로 만들어요. 서버 저장 없이 이 브라우저에서만 계산해요.</p>
+    </div>
+    <div id="tripPlanner"></div>
+  </div>
+</section>
+</main>
 <!-- 고지 블록 — ① 기존 범위 안내 ② 글로벌 비제휴 디스클레이머 ③ AI 연출 이미지 고지 (미스우 감수 문구 그대로 · KR/EN/TH) -->
 <section class="tlegal" aria-label="Notices">
   <div class="twrap">
@@ -1059,14 +1666,14 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
         <a class="fta-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
         <ul class="fta-links">
           <li><a href="#subCommunity" onclick="tripOpenAfter('community');return false;" data-i18n="ft.reviews">고객 인증샷 · 리뷰</a></li>
-          <li><a href="#pbEss" onclick="tripMainTab('before');return false;" data-i18n="ft.ess">한국 출발 전 필수 준비물</a></li>
+          <li><a href="#pbEss" onclick="tripJump('before','pbEss');return false;" data-i18n="ft.ess">한국 출발 전 필수 준비물</a></li>
         </ul>
       </div>
       <div class="fta-col">
         <h4 class="fta-h" data-i18n="ft.quick">바로가기</h4>
         <ul class="fta-links">
           <li><a class="js-shop-link" href="../" data-i18n="ft.mall">쇼핑몰</a></li>
-          <li><a href="#pbExp" onclick="tripMainTab('before');return false;" data-i18n="ft.exp">체험 &amp; 투어 예약</a></li>
+          <li><a href="#pbExp" onclick="tripJump('exp','pbExp');return false;" data-i18n="ft.exp">체험 &amp; 투어 예약</a></li>
           <li><a href="#subSpots" onclick="tripOpenAfter('spots');return false;" data-i18n="ft.spots">핫플·포토스팟</a></li>
           <li><a href="#subGuides" onclick="tripOpenAfter('guides');return false;" data-i18n="ft.guides">이동 가이드</a></li>
         </ul>
@@ -1127,6 +1734,28 @@ html[lang="en"] .ta-note,html[lang="th"] .ta-note{word-break:normal;overflow-wra
     <div id="hpBody"></div>
   </div>
 </div>
+
+
+<!-- [Phase 3] 공식 LINE 접수 안내 시트 -->
+<div class="ov" id="lineHintOv" onclick="if(event.target===this)closeOv('lineHintOv')">
+  <div class="sheet" role="dialog" aria-modal="true" aria-labelledby="lineHintTitle">
+    <div class="sheet-head">
+      <strong id="lineHintTitle" data-i18n="lf.sheet.t">공식 LINE 접수 안내</strong>
+      <button class="x-btn" type="button" onclick="closeOv('lineHintOv')" aria-label="close">✕</button>
+    </div>
+    <div id="lineHintBody"><p data-i18n="lf.sheet.d">iamregent 공식 LINE 채널로 아래 3가지를 보내 주세요.</p></div>
+    <button type="button" class="line-ok" onclick="closeOv('lineHintOv')" data-i18n="lf.sheet.ok">확인</button>
+  </div>
+</div>
+
+<!-- Phase 3 · 모바일 하단 고정 5탭 (홈 · 지도 · 일정 · 꿀팁 · 안내) -->
+<nav class="bnav" id="tripBnav" aria-label="Quick views">
+  <button type="button" class="bnav-i on" data-bnav="home" onclick="tripSetView('home')"><span class="bnav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 10.6L12 4l8 6.6"/><path d="M6.2 9.4V19.5h11.6V9.4"/><path d="M10 19.5v-5h4v5"/></svg></span><span class="bnav-l" data-i18n="bn.home">홈</span></button>
+  <button type="button" class="bnav-i" data-bnav="map" onclick="tripSetView('map')"><span class="bnav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 20.4s6.4-5.7 6.4-10.6a6.4 6.4 0 1 0-12.8 0C5.6 14.7 12 20.4 12 20.4z"/><circle cx="12" cy="9.7" r="2.3"/></svg></span><span class="bnav-l" data-i18n="bn.map">지도</span></button>
+  <button type="button" class="bnav-i" data-bnav="planner" onclick="tripSetView('planner')"><span class="bnav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3.8" y="5.4" width="16.4" height="14.4" rx="3.2"/><path d="M3.8 10h16.4M8.2 3.4v3.6M15.8 3.4v3.6"/><path d="M8.4 14h2M13.6 14h2M8.4 17h2"/></svg></span><span class="bnav-l" data-i18n="bn.plan">일정</span></button>
+  <button type="button" class="bnav-i" data-bnav="tips" onclick="tripSetView('tips')"><span class="bnav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3.6l1.9 4.8 4.8 1.9-4.8 1.9L12 17l-1.9-4.8L5.3 10.3l4.8-1.9z"/><path d="M18.2 16.4l.7 1.7 1.7.7-1.7.7-.7 1.7-.7-1.7-1.7-.7 1.7-.7z"/></svg></span><span class="bnav-l" data-i18n="bn.tips">꿀팁</span></button>
+  <button type="button" class="bnav-i" data-bnav="info" onclick="tripSetView('info')"><span class="bnav-ic" aria-hidden="true"><svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="8.4"/><circle cx="12" cy="12" r="3.4"/><path d="M6.1 6.1l3.5 3.5M14.4 14.4l3.5 3.5M17.9 6.1l-3.5 3.5M9.6 14.4l-3.5 3.5"/></svg></span><span class="bnav-l" data-i18n="bn.info">안내</span></button>
+</nav>
 
 <div class="toast" id="toast"></div>
 
@@ -1328,6 +1957,11 @@ var TRIP_STR = {
     'ft.pol.close': 'ปิด'
   }
 };
+
+/* [2026-12-28] Clean UI + Phase 3 정적 문구 (ko/en/th) */
+Object.assign(TRIP_STR.ko, {"tab.before": "태국 출국 전", "tab.after": "한국 도착", "tab.exp": "체험·투어", "tab.tips": "쇼핑 꿀팁", "sb.ph": "어디로 갈까요?", "sb.aria": "여행지·핫플 검색", "sb.hotel": "호텔", "sb.airport": "공항", "sr.empty": "검색 결과가 없어요. 다른 이름으로 찾아보세요.", "sr.plan": "일정 플래너 열기 →", "pill.install": "📲 여행 앱 설치", "pill.hint": "브라우저 메뉴에서 「홈 화면에 추가」를 누르면 앱처럼 쓸 수 있어요.", "st.spots": "핫플 지도 17", "st.bus": "공항 리무진 5", "st.exp": "체험 4 · 투어 6", "st.lost": "분실물 LINE", "hero.legal": "※ 여행사·운영사 직접 아님 · 비제휴 정보 가이드", "vid.badge": "15초 인트로", "vid.play": "재생", "vid.aria": "iamregent Trip 15초 인트로 영상 재생", "vid.soon": "인트로 영상은 준비 중이에요. 곧 올라갑니다!", "vid.cap": "PURPOSE · ROLE · HOW TO USE", "tips2.title": "숨은 꿀팁", "tips2.sub": "옆으로 넘겨 보세요", "t2.1.t": "공항버스 티켓은 도착층 키오스크에서", "t2.1.d": "버스타고 예약 없이 1F 무인발권기·매표소에서 해외카드·현금으로 바로 사요.", "t2.2.t": "T-money 남은 잔액은 편의점에서", "t2.2.d": "CU·GS25·세븐일레븐에서 “티머니로 결제할게요”라고 말하면 그대로 쓸 수 있어요.", "t2.3.t": "명동 매장 대신 이마트·롯데마트도 비교", "t2.3.d": "같은 화장품·과자·라면도 행사 기준 마트가 더 저렴할 때가 있어요. 15,000원 이상 즉시 면세도 비교!", "t2.4.t": "빈 지도 한 번 탭 = 내 핀", "t2.4.d": "지도 빈 곳을 누르면 도로명 주소와 가장 가까운 핫플을 바로 알려줘요.", "t2.5.t": "물건을 두고 왔다면?", "t2.5.d": "당황하지 말고 공식 LINE으로 연락하세요. 리젠트가 가게·역에 대신 확인해 드려요.", "qs.aria": "빠른 서비스", "qs.map": "핫플 지도", "qs.airport": "공항 리무진", "qs.taxi": "택시 · k.ride", "qs.exp": "체험 4종", "qs.tour": "투어 6종", "qs.lost": "분실물 LINE", "pl.promo.k": "여행 일정 플래너", "pl.promo.t": "호텔만 고르면 Day 1 ~ 귀국까지 30초 완성", "pl.promo.d": "호텔 · 꼭 가야 할 곳 · 방문지 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 권역별 최소 동선으로 자동 정리돼요.", "pl.promo.b": "일정 만들기 →", "bn.aria": "빠른 메뉴", "bn.home": "홈", "bn.map": "지도", "bn.plan": "일정", "bn.tips": "꿀팁", "bn.info": "안내", "pl.back": "← 홈으로", "pl.title": "5종 자동 일정 플래너", "pl.sub": "호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것까지 고르면 권역별 최소 동선으로 Day 1 ~ 귀국 일정을 자동으로 만들어요. 서버 저장 없이 이 브라우저에서만 계산해요.", "lf.kicker": "시그니처 서비스", "lf.title": "리젠트 분실물 대신 찾아주기", "lf.lead": "한국은 CCTV와 분실물 보관 문화가 잘 자리 잡아, 두고 온 장소와 시간을 정확히 기억하면 되찾는 경우가 매우 많아요. 당황하지 말고 다녀온 곳·역에 바로 확인해 보세요.", "lf.line": "당황하거나 서두르지 말고 공식 LINE으로 연락하세요!", "lf.s1.t": "공식 LINE 접수", "lf.s1.d": "다녀온 곳·시간·물건 설명(사진 있으면 함께)을 태국 공식 LINE으로 보내 주세요.", "lf.s2.t": "태국 직원이 정리", "lf.s2.d": "태국 직원이 내용을 태국어로 정리해 한국 직원에게 실시간으로 전달해요.", "lf.s3.t": "한국 직원이 대신 확인", "lf.s3.d": "한국 직원이 해당 가게·역·택시에 직접 전화해 물건이 있는지 확인해요.", "lf.s4.t": "찾으면 정확한 위치 안내", "lf.s4.d": "확인되면 찾아갈 정확한 위치와 지도 핀을 보내 드려요 — 가서 받으면 끝!", "lf.l1": "경찰청 유실물 포털 Lost112", "lf.l2": "1330 관광통역안내 (24시간 · 태국어)", "lf.l3": "k.ride 이용 내역 확인", "lf.cta": "공식 LINE으로 접수하기", "lf.note": "직통 전화번호는 안내하지 않아요 — 공식 LINE 한 곳에서 한국·태국 직원이 함께 처리해요. 초기 운영 기간에는 무료로 도와드려요.", "lf.sheet.t": "공식 LINE 접수 안내", "lf.sheet.d": "iamregent 공식 LINE 채널로 아래 3가지를 보내 주세요.\n① 다녀온 장소와 시간 (예: 명동역 6번 출구, 오후 3시)\n② 물건 설명과 사진 (있으면)\n③ 돌아가서 찾을 수 있는 대략적인 위치\n태국 직원이 확인한 뒤 한국 직원이 가게·역에 대신 전화해 드려요.", "lf.sheet.ok": "확인", "sh.k": "쇼핑 꿀팁", "sh.title": "명동 매장 vs 이마트 · 롯데마트", "sh.sub": "같은 화장품·과자·라면·생활용품도 어디서 사느냐에 따라 값과 편의가 달라요. 쇼핑 전에 1분만 비교해 보세요.", "sh.a.t": "이마트 · 롯데마트 (서울역 롯데마트 등)", "sh.a.1": "행사·세트 상품이 많아 같은 품목도 더 저렴할 때가 있어요", "sh.a.2": "짐 보관·포장이 편하고 즉시 면세(Tax Refund) 카운터가 있어요", "sh.a.3": "넓은 매장에서 라면·과자·생활용품을 한 번에 장보기", "sh.b.t": "명동 거리 매장 · 올리브영", "sh.b.1": "호텔·지하철역에서 가까워 짧게 들르기 좋아요", "sh.b.2": "브랜드 플래그십·면세점·카페와 함께 둘러보기 좋아요", "sh.b.3": "관광지 매장이라 같은 상품도 가격이 조금 더 높을 수 있어요", "sh.note": "※ 행사·매장별 가격 상이 · 15,000원 이상 즉시 면세(Tax Refund) 비교 — 할인율·환율·면세 조건은 결제 전 매장에서 꼭 확인하세요.", "sh.cta": "구경만 하고 온라인 사전 주문 → 호텔로 받기", "sh.ctaBtn": "iamregent 사전 주문 →", "sh.buy.title": "꼭 사야 할 것 체크리스트", "sh.buy.sub": "사고 싶은 것을 체크해 두면 일정 플래너의 쇼핑 일정과 연결돼요.", "sh.buy.note": "체크한 상품은 일정 플래너에 저장돼요."});
+Object.assign(TRIP_STR.en, {"tab.before": "Before You Fly", "tab.after": "In Korea", "tab.exp": "Experiences & Tours", "tab.tips": "Shopping Tips", "sb.ph": "Where to?", "sb.aria": "Search places and hotspots", "sb.hotel": "Hotel", "sb.airport": "Airport", "sr.empty": "No results. Try another name.", "sr.plan": "Open Trip Planner →", "pill.install": "📲 Install app", "pill.hint": "Open your browser menu and tap “Add to Home screen” to use it like an app.", "st.spots": "Hotspots 17", "st.bus": "Airport Bus 5", "st.exp": "Experiences 4 · Tours 6", "st.lost": "Lost & Found LINE", "hero.legal": "Not a travel agency · unofficial info guide", "vid.badge": "15-sec intro", "vid.play": "Play", "vid.aria": "Play the 15-second iamregent Trip intro video", "vid.soon": "The intro video is coming soon!", "vid.cap": "PURPOSE · ROLE · HOW TO USE", "tips2.title": "Hidden Tips", "tips2.sub": "Swipe for more", "t2.1.t": "Buy airport bus tickets at the arrivals-hall kiosk", "t2.1.d": "Skip Bustago — buy at the 1F kiosk or ticket booth with an overseas card or cash.", "t2.2.t": "Spend leftover T-money at convenience stores", "t2.2.d": "Just tell the cashier “T-money” at CU, GS25 or 7-Eleven to pay with the balance.", "t2.3.t": "Compare E-mart · Lotte Mart with Myeongdong shops", "t2.3.d": "The same cosmetics, snacks and ramen can be cheaper on promotion at big marts — and compare instant tax refund over ₩15,000.", "t2.4.t": "Tap an empty spot on the map = my pin", "t2.4.d": "Tap anywhere on the map to see the road address and the closest hotspot right away.", "t2.5.t": "Left something behind?", "t2.5.d": "Don’t panic — message our official LINE and Regent will call the shop or station for you.", "qs.aria": "Quick services", "qs.map": "Hotspot Map", "qs.airport": "Airport Bus", "qs.taxi": "Taxi · k.ride", "qs.exp": "Experiences 4", "qs.tour": "Tours 6", "qs.lost": "Lost & Found", "pl.promo.k": "Trip Planner", "pl.promo.t": "Pick your hotel — Day 1 to departure in 30 seconds", "pl.promo.d": "Hotel · must-visit · want-to-visit · must-eat · must-buy — choose five things and we group them into the shortest routes by area.", "pl.promo.b": "Build my plan →", "bn.aria": "Quick views", "bn.home": "Home", "bn.map": "Map", "bn.plan": "Plan", "bn.tips": "Tips", "bn.info": "Info", "pl.back": "← Back to home", "pl.title": "Auto Trip Planner", "pl.sub": "Choose your hotel, must-visit places, must-eat spots and must-buy items — we build a Day 1 to departure plan with the shortest routes by area. Everything is calculated in this browser, with no server saving.", "lf.kicker": "Signature Service", "lf.title": "Regent Lost & Found Concierge", "lf.lead": "Korea has strong CCTV and lost-item desk culture — if you remember where and when you left something, it is often recovered. Don’t panic: check the place or station you visited right away.", "lf.line": "Don’t panic or rush — just message us on our official LINE!", "lf.s1.t": "Message us on official LINE", "lf.s1.d": "Send the place, time and a description (plus a photo if you have one) to our official LINE.", "lf.s2.t": "Thai staff organise it", "lf.s2.d": "Our Thai staff summarise the details and relay them to the Korea team in real time.", "lf.s3.t": "Korea staff call for you", "lf.s3.d": "Our Korea staff call the shop, station or taxi to check whether the item is there.", "lf.s4.t": "We send the exact spot", "lf.s4.d": "Once confirmed, we send the exact location and a map pin — just go and pick it up!", "lf.l1": "Lost112 (Korea Police lost & found)", "lf.l2": "1330 Tourist Helpline (24h · Thai)", "lf.l3": "Check k.ride trip history", "lf.cta": "Contact us on official LINE", "lf.note": "We never show direct phone numbers — Korean and Thai staff handle everything in one official LINE thread. Free during the launch period.", "lf.sheet.t": "How to reach us on official LINE", "lf.sheet.d": "Send these three things to our official LINE channel:\n① Where and when you visited (e.g. Myeongdong Station Exit 6, 3 p.m.)\n② A description and photo of the item (if any)\n③ The approximate spot you can return to\nOur Thai staff will check and our Korea staff will call the shop or station for you.", "lf.sheet.ok": "OK", "sh.k": "Shopping Tips", "sh.title": "Myeongdong shops vs E-mart · Lotte Mart", "sh.sub": "The same cosmetics, snacks, ramen and daily goods can cost and feel different depending on where you buy them. Take a minute to compare before you shop.", "sh.a.t": "E-mart · Lotte Mart (e.g. Lotte Mart Seoul Station)", "sh.a.1": "More promotions and sets — the same items can be cheaper", "sh.a.2": "Easy to pack and store luggage, with an instant tax refund counter", "sh.a.3": "One-stop grocery shopping for ramen, snacks and daily goods", "sh.b.t": "Myeongdong street shops · Olive Young", "sh.b.1": "Close to hotels and subway stations for a quick stop", "sh.b.2": "Great to combine with flagship stores, duty-free shops and cafés", "sh.b.3": "Tourist-area shops can price the same item a little higher", "sh.note": "※ Prices vary by promotion and store · compare instant tax refund over ₩15,000 — check discounts, exchange rates and refund conditions at the counter before paying.", "sh.cta": "Browse here, pre-order online → delivered to your hotel", "sh.ctaBtn": "Pre-order on iamregent →", "sh.buy.title": "Must-buy checklist", "sh.buy.sub": "Tick what you want to buy and it links to your Trip Planner shopping days.", "sh.buy.note": "Your ticks are saved to the Trip Planner."});
+Object.assign(TRIP_STR.th, {"tab.before": "ก่อนบินจากไทย", "tab.after": "ถึงเกาหลีแล้ว", "tab.exp": "กิจกรรม & ทัวร์", "tab.tips": "เคล็ดลับช้อปปิ้ง", "sb.ph": "จะไปไหนดี?", "sb.aria": "ค้นหาสถานที่และพิกัด", "sb.hotel": "โรงแรม", "sb.airport": "สนามบิน", "sr.empty": "ไม่พบผลลัพธ์ ลองค้นหาด้วยชื่ออื่น", "sr.plan": "เปิดวางแผนเที่ยว →", "pill.install": "📲 ติดตั้งแอป", "pill.hint": "เปิดเมนูเบราว์เซอร์แล้วแตะ “เพิ่มไปที่หน้าจอโฮม” เพื่อใช้งานเหมือนแอป", "st.spots": "พิกัด 17", "st.bus": "รถบัสสนามบิน 5", "st.exp": "กิจกรรม 4 · ทัวร์ 6", "st.lost": "ของหาย LINE", "hero.legal": "ไม่ใช่บริษัทนำเที่ยว · คู่มืออย่างไม่เป็นทางการ", "vid.badge": "อินโทร 15 วินาที", "vid.play": "เล่น", "vid.aria": "เล่นวิดีโอแนะนำ 15 วินาทีของ iamregent Trip", "vid.soon": "วิดีโอแนะนำกำลังจะมาเร็ว ๆ นี้!", "vid.cap": "PURPOSE · ROLE · HOW TO USE", "tips2.title": "เคล็ดลับที่คนไม่ค่อยรู้", "tips2.sub": "ปัดเพื่อดูเพิ่ม", "t2.1.t": "ซื้อตั๋วรถบัสสนามบินที่คีออสก์ชั้นขาเข้า", "t2.1.d": "ไม่ต้องจองผ่าน Bustago ซื้อที่ตู้ขายตั๋วหรือเคาน์เตอร์ชั้น 1 (1F) ด้วยบัตรต่างประเทศหรือเงินสดได้เลย", "t2.2.t": "ใช้เงิน T-money ที่เหลือจ่ายที่ร้านสะดวกซื้อ", "t2.2.d": "ที่ CU · GS25 · เซเว่นอีเลฟเว่น แค่บอกพนักงานว่า “T-money” ก็จ่ายด้วยยอดคงเหลือได้เลย", "t2.3.t": "เทียบอีมาร์ท · ลอตเต้ มาร์ท กับร้านย่านเมียงดง", "t2.3.d": "เครื่องสำอาง ขนม และบะหมี่ชนิดเดียวกันอาจถูกกว่าเมื่อมีโปรโมชันที่ห้างใหญ่ และเทียบภาษีคืนทันทีเมื่อซื้อครบ 15,000 วอนขึ้นไป", "t2.4.t": "แตะพื้นที่ว่างบนแผนที่ = หมุดของฉัน", "t2.4.d": "แตะตรงไหนก็ได้บนแผนที่ จะเห็นที่อยู่ถนนและสถานที่ใกล้ที่สุดทันที", "t2.5.t": "ทำของหายไว้ล่ะ?", "t2.5.d": "ไม่ต้องตกใจ ทัก LINE ทางการของเรา แล้ว Regent จะโทรไปถามร้านหรือสถานีให้คุณเอง", "qs.aria": "บริการด่วน", "qs.map": "แผนที่พิกัด", "qs.airport": "รถบัสสนามบิน", "qs.taxi": "แท็กซี่ · k.ride", "qs.exp": "กิจกรรม 4", "qs.tour": "ทัวร์ 6", "qs.lost": "ของหาย LINE", "pl.promo.k": "วางแผนเที่ยว", "pl.promo.t": "เลือกแค่โรงแรม ได้แผน Day 1 ถึงวันกลับใน 30 วินาที", "pl.promo.d": "โรงแรม · ที่ต้องไป · ที่อยากไป · ที่ต้องกิน · ที่ต้องซื้อ — เลือก 5 อย่าง แล้วระบบจัดเส้นทางสั้นที่สุดตามย่านให้อัตโนมัติ", "pl.promo.b": "สร้างแผนเที่ยว →", "bn.aria": "เมนูลัด", "bn.home": "หน้าแรก", "bn.map": "แผนที่", "bn.plan": "แผนเที่ยว", "bn.tips": "เคล็ดลับ", "bn.info": "แนะนำ", "pl.back": "← กลับหน้าแรก", "pl.title": "วางแผนเที่ยวอัตโนมัติ 5 อย่าง", "pl.sub": "เลือกโรงแรม · ที่ต้องไป · ที่อยากไป · ที่ต้องกิน · ที่ต้องซื้อ แล้วระบบจะจัดเส้นทางสั้นที่สุดตามย่านให้ ตั้งแต่ Day 1 จนถึงวันกลับ คำนวณในเบราว์เซอร์นี้เท่านั้น ไม่มีเซิร์ฟเวอร์", "lf.kicker": "บริการพิเศษ", "lf.title": "บริการตามหาของหายให้ฟรีโดย Regent", "lf.lead": "เกาหลีมีกล้องวงจรปิดและวัฒนธรรมฝากของหายที่แข็งแรง ถ้าจำสถานที่และเวลาที่ลืมไว้ได้แน่นอน บ่อยครั้งก็ได้คืน ไม่ต้องตกใจ ให้รีบเช็กกับร้านหรือสถานีที่เพิ่งไปมาเลย", "lf.line": "ไม่ต้องตกใจหรือรีบร้อน แค่ทักเราผ่าน LINE ทางการ!", "lf.s1.t": "แจ้งทาง LINE ทางการ", "lf.s1.d": "ส่งสถานที่ เวลา และรายละเอียดสิ่งของ (ถ้ามีรูปส่งมาด้วย) ทาง LINE ทางการของเรา", "lf.s2.t": "พนักงานไทยเรียบเรียง", "lf.s2.d": "พนักงานไทยสรุปรายละเอียดแล้วส่งต่อให้ทีมเกาหลีแบบเรียลไทม์", "lf.s3.t": "พนักงานเกาหลีโทรตรวจแทน", "lf.s3.d": "พนักงานเกาหลีโทรไปถามร้าน สถานี หรือคนขับแท็กซี่ว่ามีของอยู่ไหม", "lf.s4.t": "เจอแล้วส่งพิกัดให้", "lf.s4.d": "เมื่อยืนยันได้แล้ว เราจะส่งตำแหน่งที่แน่นอนและหมุดแผนที่ให้ ไปรับได้เลย!", "lf.l1": "Lost112 พอร์ทัลของหาย สตช.เกาหลี", "lf.l2": "1330 สายด่วนนักท่องเที่ยว (24 ชม. · ภาษาไทย)", "lf.l3": "ตรวจประวัติการเดินทาง k.ride", "lf.cta": "ทัก LINE ทางการเพื่อแจ้ง", "lf.note": "เราไม่เปิดเผยเบอร์โทรตรง — พนักงานเกาหลีและไทยดูแลทุกเรื่องใน LINE ทางการช่องทางเดียว ฟรีในช่วงเปิดตัว", "lf.sheet.t": "วิธีแจ้งทาง LINE ทางการ", "lf.sheet.d": "ส่ง 3 อย่างนี้มาที่ LINE ทางการของ iamregent:\n① สถานที่และเวลาที่ไปมา (เช่น ทางออก 6 สถานีเมียงดง บ่าย 3 โมง)\n② รายละเอียดและรูปของสิ่งของ (ถ้ามี)\n③ จุดที่กลับไปรับได้โดยประมาณ\nพนักงานไทยจะตรวจสอบ แล้วพนักงานเกาหลีจะโทรไปถามร้านหรือสถานีให้คุณ", "lf.sheet.ok": "ตกลง", "sh.k": "เคล็ดลับช้อปปิ้ง", "sh.title": "ร้านย่านเมียงดง vs อีมาร์ท · ลอตเต้ มาร์ท", "sh.sub": "เครื่องสำอาง ขนม บะหมี่ และของใช้ชนิดเดียวกัน ราคาและความสะดวกต่างกันตามที่ซื้อ ลองเทียบสัก 1 นาทีก่อนช้อป", "sh.a.t": "อีมาร์ท · ลอตเต้ มาร์ท (เช่น ลอตเต้ มาร์ท สถานีโซล)", "sh.a.1": "มีโปรโมชันและเซ็ตให้เลือกมาก สินค้าเดียวกันอาจถูกกว่า", "sh.a.2": "ฝากสัมภาระและแพ็กของสะดวก มีเคาน์เตอร์คืนภาษีทันที", "sh.a.3": "ซื้อบะหมี่ ขนม และของใช้ครบในที่เดียว", "sh.b.t": "ร้านริมถนนย่านเมียงดง · Olive Young", "sh.b.1": "อยู่ใกล้โรงแรมและสถานีรถไฟ ไปแป๊บเดียวก็ได้", "sh.b.2": "เดินต่อกับร้าน flagship ดิวตี้ฟรี และคาเฟ่ได้สะดวก", "sh.b.3": "ร้านในย่านนักท่องเที่ยวราคาอาจสูงกว่าเล็กน้อย", "sh.note": "※ ราคาต่างกันตามโปรโมชันและสาขา · เทียบภาษีคืนทันทีเมื่อซื้อครบ 15,000 วอนขึ้นไป — ตรวจส่วนลด อัตราแลกเปลี่ยน และเงื่อนไขคืนภาษีที่ร้านก่อนจ่าย", "sh.cta": "เดินดูอย่างเดียว แล้วพรีออเดอร์ออนไลน์ → ส่งถึงโรงแรม", "sh.ctaBtn": "พรีออเดอร์ที่ iamregent →", "sh.buy.title": "เช็กลิสต์ของที่ต้องซื้อ", "sh.buy.sub": "ติ๊กสิ่งที่อยากซื้อไว้ แล้วจะเชื่อมกับวันช้อปปิ้งในวางแผนเที่ยว", "sh.buy.note": "รายการที่ติ๊กจะบันทึกไว้ในวางแผนเที่ยว"});
 
 var TRIP_POLICIES = {
   terms: {
@@ -1988,9 +2622,9 @@ function hspCardHTML(s) {
   } else {
     var q = encodeURIComponent(s.name.ko + ' ' + s.addr);
     acts = '<div class="hsp-acts">' +
-      '<a class="hsp-act kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + KK_SVG.map + '</span><span>' + esc(hl(HSP_UI.kakaoMap)) + '</span></a>' +
+      '<a class="hsp-act kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.kmap + '</span><span>' + esc(hl(HSP_UI.kakaoMap)) + '</span></a>' +
       '<a class="hsp-act g-map" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener" aria-label="' + esc(hl(HSP_UI.googleMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.gmap + '</span><span>' + esc(hl(HSP_UI.googleMap)) + '</span></a>' +
-      '<button type="button" class="hsp-act a-copy" onclick="hspCopyAddr(' + i + ', this)" title="' + esc(hl(HSP_UI.copy)) + '" aria-label="' + esc(hl(HSP_UI.copy)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.clip + '</span><span>' + esc(hl(HSP_UI.copy)) + '</span></button>' +
+      '<button type="button" class="hsp-act a-share" onclick="hspShareSpot(' + i + ', this)" title="' + esc(hl(HSP_UI.share)) + '" aria-label="' + esc(hl(HSP_UI.share)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.share + '</span><span>' + esc(hl(HSP_UI.share)) + '</span></button>' +
       '</div>';
   }
   return '<article class="hsp-card hsp-card-' + s.cat + '">' + art +
@@ -2019,8 +2653,10 @@ var KK_SVG = {
 var KK_APP_SVG = { kakaomap: KK_SVG.map, kakaometro: KK_SVG.metro, kride: KK_SVG.t };
 /* [2026-12-27] 카드 액션 3버튼 아이콘 — 구글맵(멀티컬러 핀) · 주소 복사(클립보드) */
 var TACT_SVG = {
-  gmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 2.4C7.6 2.4 4 6 4 10.4c0 4.9 6.4 9.9 8 11.8 1.6-1.9 8-6.9 8-11.8C20 6 16.4 2.4 12 2.4z" fill="#4285F4"/><path d="M12 4.2a6.2 6.2 0 0 1 6.2 6.2" fill="none" stroke="#EA4335" stroke-width="2" stroke-linecap="round"/><path d="M18.2 10.4a6.2 6.2 0 0 1-6.2 6.2" fill="none" stroke="#FBBC05" stroke-width="2" stroke-linecap="round"/><path d="M12 16.6a6.2 6.2 0 0 1-6.2-6.2" fill="none" stroke="#34A853" stroke-width="2" stroke-linecap="round"/><circle cx="12" cy="10.4" r="2.4" fill="#fff"/></svg>',
-  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2a2.4 2.4 0 0 1 2.4-2.4H8"/><path d="M8.6 11.6h6.8M8.6 15.4h4.6"/></svg>'
+  kmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#FEE500" stroke="#E3CC00" stroke-width="1"/><path d="M12 5.1c-3.5 0-6.3 2.6-6.3 5.9 0 3.5 3.6 7.8 5.9 9.5.25.18.55.18.8 0 2.3-1.7 5.9-6 5.9-9.5 0-3.3-2.8-5.9-6.3-5.9z" fill="#191F28"/><circle cx="12" cy="10.9" r="2.25" fill="#FEE500"/></svg>',
+  gmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="hsp-gmp-clip"><path d="M12 3.1c-3.35 0-6.05 2.65-6.05 5.95 0 4.35 5.4 8.95 5.72 9.2.2.16.46.16.66 0 .32-.25 5.72-4.85 5.72-9.2 0-3.3-2.7-5.95-6.05-5.95z"/></clipPath></defs><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#FFFFFF" stroke="#D9E0EA" stroke-width="1"/><g clip-path="url(#hsp-gmp-clip)"><rect x="5" y="3" width="7" height="8.6" fill="#EA4335"/><rect x="12" y="3" width="7.5" height="8.6" fill="#FBBC04"/><rect x="5" y="11.6" width="7" height="7" fill="#34A853"/><rect x="12" y="11.6" width="7.5" height="7" fill="#4285F4"/></g><circle cx="12" cy="9.15" r="2.45" fill="#FFFFFF"/><circle cx="12" cy="9.15" r="1.05" fill="#4285F4"/></svg>',
+  share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="0.9" y="0.9" width="22.2" height="22.2" rx="6.4" fill="#EEF2F7" stroke="#DCE3EC" stroke-width="1"/><g fill="#374151"><circle cx="8" cy="12" r="2.05"/><circle cx="15.9" cy="7" r="2.05"/><circle cx="15.9" cy="17" r="2.05"/></g><path d="M9.8 11.05l4.3-2.75M9.8 12.95l4.3 2.75" fill="none" stroke="#374151" stroke-width="1.8" stroke-linecap="round"/></svg>',
+  clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>'
 };
 var KK_GUIDE_SVG = { taxi: KK_SVG.t, bus: KK_SVG.map, bike: KK_SVG.bike };
 
@@ -2355,6 +2991,23 @@ function hspCopyAddr(i, btn) {
   hspLegacyCopy(txt); done();
 }
 
+/* [2026-12-28 steering] Share 버튼 — navigator.share 우선, 미지원/실패 시 주소 복사 + 토스트 */
+function hspShareSpot(i, btn) {
+  var s = HSP_SPOTS[i]; if (!s || !s.addr) return;
+  var name = hl(s.name), addr = s.addr;
+  var fallback = function () { hspCopyAddr(i, btn); toast(hl(HSP_UI.shareCopied)); };
+  try {
+    if (navigator.share) {
+      navigator.share({ title: name, text: name + ' · ' + addr, url: location.href }).then(function () {}, function (err) {
+        if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
+        fallback();
+      });
+      return;
+    }
+  } catch (e) {}
+  fallback();
+}
+
 /* (trip: Zone 1·2·3 렌더 + PWA + SW 부팅은 src/trip-extra.js) */
 
 /* ==== trip-extra.js ==== */
@@ -2362,6 +3015,9 @@ function hspCopyAddr(i, btn) {
    iamregent Trip — trip 전용 확장 (HSP_UI 추가 문구 · 사계절 스트립 · 인기·추천도 별점 · PWA · 부팅)
    ============================================================ */
 Object.assign(HSP_UI, {
+  share: { ko: '공유하기', en: 'Share', th: 'แชร์' },
+  shareCopied: { ko: '주소를 복사했어요!', en: 'Address copied!', th: 'คัดลอกที่อยู่แล้ว!' },
+  copied: { ko: '주소를 복사했어요!', en: 'Address copied!', th: 'คัดลอกที่อยู่แล้ว!' },
   rewardNote: { ko: '사진·후기 승인 시 향후 리워드/혜택 안내 예정', en: 'Rewards and benefits for approved photos and reviews will be announced later', th: 'รางวัลและสิทธิพิเศษสำหรับรูปและรีวิวที่อนุมัติจะแจ้งให้ทราบภายหลัง' },
   seasonHead: { ko: '사계절 & 예정 체험', en: 'Four Seasons & Upcoming Experiences', th: 'สี่ฤดูกาล & กิจกรรมที่กำลังจะมา' },
   seasonSub: { ko: '오픈 준비 중 · 시즌 1~2개월 전 공지', en: 'Coming soon · announced 1–2 months before each season', th: 'เร็ว ๆ นี้ · จะประกาศล่วงหน้า 1–2 เดือนก่อนแต่ละฤดู' },
@@ -2799,6 +3455,7 @@ function renderTrip() {
   renderGuide();
   renderAirportCard();
   renderCommunity();
+  if (window.TripPlanner && TripPlanner.render) TripPlanner.render();
   syncTabsUI();
 }
 function tripScroll(id) {
@@ -2812,39 +3469,52 @@ function tripScroll(id) {
 /* ---------- 상단 큰 탭 2개 (한국 도착 전 / 한국 도착 후) + 서브 탭 3개 ---------- */
 function syncTabsUI() {
   document.querySelectorAll('.mtab').forEach(function (b) {
-    var on = b.getAttribute('data-mtab') === TRIP_TAB;
+    var on = b.getAttribute('data-mtab') === TRIP_EXT;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   document.querySelectorAll('.subtab').forEach(function (b) {
     var on = b.getAttribute('data-sub') === TRIP_SUB;
     b.classList.toggle('on', on); b.setAttribute('aria-selected', on ? 'true' : 'false');
   });
-  var pb = el('panelBefore'), pa = el('panelAfter');
-  if (pb) pb.hidden = TRIP_TAB !== 'before';
-  if (pa) pa.hidden = TRIP_TAB !== 'after';
+  var pb = el('panelBefore'), pa = el('panelAfter'), pe = el('paneExp'), pt = el('paneTips');
+  if (pb) pb.hidden = TRIP_EXT !== 'before';
+  if (pa) pa.hidden = TRIP_EXT !== 'after';
+  if (pe) pe.hidden = TRIP_EXT !== 'exp';
+  if (pt) pt.hidden = TRIP_EXT !== 'tips';
   var ids = { spots: 'subSpots', guides: 'subGuides', community: 'subCommunity' };
-  Object.keys(ids).forEach(function (k) { var n = el(ids[k]); if (n) n.hidden = (TRIP_TAB !== 'after') || (k !== TRIP_SUB); });
-  if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout();
+  Object.keys(ids).forEach(function (k) { var n = el(ids[k]); if (n) n.hidden = (TRIP_EXT !== 'after') || (k !== TRIP_SUB); });
+  tripApplyView();
+  if (TRIP_EXT === 'after' && TRIP_SUB === 'spots') tripMapRelayout();
 }
 function tripHashNow() {
-  if (TRIP_TAB === 'before') return '#before';
+  if (TRIP_VIEW === 'planner') return '#planner';
+  if (TRIP_EXT === 'before') return '#before';
+  if (TRIP_EXT === 'exp') return '#exp';
+  if (TRIP_EXT === 'tips') return '#tips';
   return '#after-' + TRIP_SUB;
 }
 function tripSetHash() {
   try { if (window.history && history.replaceState) history.replaceState(null, '', location.pathname + location.search + tripHashNow()); } catch (e) {}
 }
 function tripMainTab(t, noHash, fromAuto) {
-  TRIP_TAB = (t === 'after') ? 'after' : 'before';
-  if (TRIP_TAB === 'before' && !fromAuto) TRIP_MANUAL_BEFORE = true;   /* 사용자가 직접 출국 전 탭을 고른 경우 — GPS 자동 전환 존중 */
+  if (t === 'after') { TRIP_EXT = 'after'; TRIP_TAB = 'after'; }
+  else if (t === 'exp') { TRIP_EXT = 'exp'; TRIP_TAB = 'before'; }
+  else if (t === 'tips') { TRIP_EXT = 'tips'; TRIP_TAB = 'before'; }
+  else { TRIP_EXT = 'before'; TRIP_TAB = 'before'; if (!fromAuto) TRIP_MANUAL_BEFORE = true; }
+  if (TRIP_VIEW !== 'home') TRIP_VIEW = 'home';
   syncTabsUI();
-  if (TRIP_TAB === 'after') renderSubActive();
+  if (TRIP_EXT === 'after') renderSubActive();
+  if (TRIP_EXT === 'tips' && window.TripPlanner && TripPlanner.renderTips) TripPlanner.renderTips();
   if (!noHash) tripSetHash();
 }
 function tripSubTab(s, noHash) {
   if (['spots', 'guides', 'community'].indexOf(s) === -1) s = 'spots';
   TRIP_SUB = s;
+  if (TRIP_TAB !== 'after') TRIP_TAB = 'after';
+  if (TRIP_EXT !== 'after') TRIP_EXT = 'after';
+  if (TRIP_VIEW === 'map' && s !== 'spots') TRIP_VIEW = 'home';
+  if (TRIP_VIEW === 'info' && s !== 'guides') TRIP_VIEW = 'home';
   syncTabsUI();
-  if (TRIP_TAB !== 'after') { TRIP_TAB = 'after'; syncTabsUI(); }
   renderSubActive();
   if (!noHash) tripSetHash();
 }
@@ -2867,6 +3537,7 @@ function tripOnLang() {
   var ov = el('hotspotPostOv');
   if (ov && ov.classList.contains('open')) { hspSnap(); hspRenderPostModal(); }
   tripRefreshPwa();
+  var sr = el('tripSearchRes'); if (sr && !sr.hidden) tripSearchRender();
 }
 function hspAuthChanged() {
   if (el('hotspotPostOv') && el('hotspotPostOv').classList.contains('open')) {
@@ -2876,6 +3547,159 @@ function hspAuthChanged() {
   }
   if (el('hspPosts')) hspLoadPosts(true);
 }
+
+
+/* ============================================================
+   [2026-12-28] Clean UI — 4 underline tabs · 5 bottom views · search · intro slot
+   ============================================================ */
+var TRIP_EXT = 'before';    /* before | after | exp | tips (underline tab) */
+var TRIP_VIEW = 'home';     /* home | map | tips | info | planner (bottom nav / focus) */
+
+function tripApplyView() {
+  var b = document.body;
+  if (b) b.setAttribute('data-view', TRIP_VIEW);
+  var vp = el('viewPlanner'); if (vp) vp.hidden = TRIP_VIEW !== 'planner';
+  var vh = el('viewHome'); if (vh) {
+    vh.hidden = TRIP_VIEW === 'planner';
+    vh.classList.toggle('focus-map', TRIP_VIEW === 'map');
+    vh.classList.toggle('focus-tips', TRIP_VIEW === 'tips');
+    vh.classList.toggle('focus-info', TRIP_VIEW === 'info');
+  }
+  var key = (TRIP_VIEW === 'home') ? 'home' : TRIP_VIEW;
+  document.querySelectorAll('.bnav-i').forEach(function (x) {
+    var on = x.getAttribute('data-bnav') === key;
+    x.classList.toggle('on', on);
+    if (on) x.setAttribute('aria-current', 'page'); else x.removeAttribute('aria-current');
+  });
+}
+
+function tripSetView(v) {
+  if (v === 'planner') {
+    TRIP_VIEW = 'planner'; syncTabsUI();
+    if (window.TripPlanner && TripPlanner.render) TripPlanner.render();
+    try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+    return;
+  }
+  if (v === 'map') { TRIP_VIEW = 'map'; TRIP_EXT = 'after'; TRIP_TAB = 'after'; TRIP_SUB = 'spots'; syncTabsUI(); renderSubActive(); tripScroll('mainTabs'); return; }
+  if (v === 'tips') { TRIP_VIEW = 'tips'; TRIP_EXT = 'tips'; TRIP_TAB = 'before'; syncTabsUI(); if (window.TripPlanner && TripPlanner.renderTips) TripPlanner.renderTips(); tripScroll('mainTabs'); return; }
+  if (v === 'info') { TRIP_VIEW = 'info'; TRIP_EXT = 'after'; TRIP_TAB = 'after'; TRIP_SUB = 'guides'; syncTabsUI(); renderSubActive(); tripScroll('mainTabs'); return; }
+  TRIP_VIEW = 'home'; TRIP_EXT = 'before'; TRIP_TAB = 'before'; syncTabsUI();
+  try { window.scrollTo({ top: 0, behavior: 'smooth' }); } catch (e) { window.scrollTo(0, 0); }
+}
+
+function tripQuick(t) {
+  if (t === 'map') return tripSetView('map');
+  if (t === 'lost') return tripSetView('info');
+  if (t === 'planner') return tripSetView('planner');
+  if (t === 'airport') { TRIP_VIEW = 'home'; tripMainTab('after'); tripSubTab('guides'); renderGuide(); renderAirportCard(); setTimeout(function () { tripScroll('tripAirportCard'); }, 140); return; }
+  if (t === 'taxi') { TRIP_VIEW = 'home'; tripMainTab('after'); tripSubTab('guides'); HSP_GUIDE = 'taxi'; renderGuide(); renderAirportCard(); setTimeout(function () { tripScroll('tripGuide'); }, 140); return; }
+  if (t === 'exp') { TRIP_VIEW = 'home'; tripMainTab('exp'); setTimeout(function () { tripScroll('pbExp'); }, 100); return; }
+  if (t === 'tour') { TRIP_VIEW = 'home'; tripMainTab('exp'); setTimeout(function () { tripScroll('tripTour'); }, 100); return; }
+}
+
+function tripJump(tab, id) { TRIP_VIEW = 'home'; tripMainTab(tab); setTimeout(function () { tripScroll(id); }, 100); }
+
+function tripSearchGo(kind) {
+  var res = el('tripSearchRes'); if (res) res.hidden = true;
+  if (kind === 'hotel') {
+    tripSetView('planner');
+    setTimeout(function () {
+      var sel = el('plHotel');
+      if (sel && sel.scrollIntoView) { try { sel.scrollIntoView({ block: 'center' }); } catch (e) {} }
+      if (sel) { try { sel.focus({ preventScroll: true }); } catch (e) {} }
+    }, 200);
+    return;
+  }
+  if (kind === 'airport') tripQuick('airport');
+}
+
+function tripSearchNorm(x) { return String(x || '').toLowerCase().replace(/\s+/g, ''); }
+function tripSearchFind(q) {
+  q = tripSearchNorm(q); if (!q) return [];
+  var D = window.IAMREGENT_MAP_DATA; if (!D || !D.spots) return [];
+  var out = [];
+  D.spots.forEach(function (s) {
+    var hay = [s.name.ko, s.name.en, s.name.th, s.area && s.area.ko, s.area && s.area.en, s.area && s.area.th, s.addr, s.addrEn].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, '');
+    if (hay.indexOf(q) !== -1) out.push(s);
+  });
+  return out;
+}
+function tripSearchRender() {
+  var inp = el('tripSearch'), box = el('tripSearchRes'); if (!inp || !box) return;
+  var q = inp.value || '';
+  if (!tripSearchNorm(q)) { box.hidden = true; box.innerHTML = ''; return; }
+  var list = tripSearchFind(q).slice(0, 6);
+  if (!list.length) {
+    box.innerHTML = '<p class="sres-empty">' + esc(tTrip('sr.empty')) + '</p>';
+  } else {
+    box.innerHTML = list.map(function (s) {
+      return '<button type="button" class="sres-item" onclick="tripSearchPick(\'' + esc(s.id) + '\')">' +
+        '<span class="sres-ic" aria-hidden="true">' + (s.cat === 'bts' ? '💜' : '📍') + '</span>' +
+        '<span class="sres-tx"><b>' + esc(hl(s.name)) + '</b><small>' + esc(hl(s.area)) + ' · ' + esc(s.addr) + '</small></span>' +
+        '<span class="sres-go" aria-hidden="true">→</span></button>';
+    }).join('');
+  }
+  box.hidden = false;
+}
+function tripSearchPick(id) {
+  var inp = el('tripSearch'), box = el('tripSearchRes');
+  var D = window.IAMREGENT_MAP_DATA; var s = null;
+  if (D && D.spots) D.spots.forEach(function (x) { if (x.id === id) s = x; });
+  if (inp && s) inp.value = hl(s.name);
+  if (box) { box.hidden = true; box.innerHTML = ''; }
+  tripSetView('map');
+  setTimeout(function () {
+    var i = window.IamregentKakaoMap && IamregentKakaoMap.getInstance();
+    if (i && i.ready) { try { i.gotoSpot(id); } catch (e) {} }
+  }, 320);
+}
+function tripSearchBind() {
+  var inp = el('tripSearch'), box = el('tripSearchRes'); if (!inp) return;
+  inp.addEventListener('input', tripSearchRender);
+  inp.addEventListener('focus', function () { if (tripSearchNorm(inp.value)) tripSearchRender(); });
+  inp.addEventListener('keydown', function (e) {
+    if (e.key === 'Enter') {
+      e.preventDefault();
+      var list = tripSearchFind(inp.value);
+      if (list.length) tripSearchPick(list[0].id);
+      else { if (box) box.hidden = true; }
+    } else if (e.key === 'Escape') { if (box) box.hidden = true; inp.blur(); }
+  });
+  document.addEventListener('click', function (e) {
+    if (!box || box.hidden) return;
+    if (e.target === inp || box.contains(e.target)) return;
+    box.hidden = true;
+  });
+}
+
+function tripInstallTap() {
+  if (tripDeferredPrompt) { tripInstall(); return; }
+  toast(tTrip('pill.hint'));
+}
+
+/* 15초 인트로 쇼츠 슬롯 — video/trip-intro-15s.mp4 를 넣으면 재생 버튼이 그대로 재생 */
+function tripPlayIntro() {
+  var slot = el('tripIntroSlot'), vid = el('tripIntroVideo'), poster = el('tripIntroPoster');
+  if (!slot || !vid) return;
+  if (slot.getAttribute('data-ready') === '1') {
+    if (poster) poster.classList.add('is-hidden'); vid.hidden = false;
+    try { vid.currentTime = 0; vid.play(); } catch (e) {}
+    return;
+  }
+  if (slot.getAttribute('data-loading') === '1') return;
+  slot.setAttribute('data-loading', '1');
+  var done = false;
+  var fail = function () { if (done) return; done = true; slot.removeAttribute('data-loading'); toast(tTrip('vid.soon')); };
+  vid.addEventListener('error', fail, { once: true });
+  vid.addEventListener('loadeddata', function () {
+    if (done) return; done = true; slot.removeAttribute('data-loading'); slot.setAttribute('data-ready', '1');
+    if (poster) poster.classList.add('is-hidden'); vid.hidden = false;
+    try { vid.play(); } catch (e) {}
+  });
+  vid.src = slot.getAttribute('data-video-src'); vid.load();
+  setTimeout(function () { if (!done && vid.readyState < 2) fail(); }, 2200);
+}
+function tripLostLine() { openOv('lineHintOv'); }
 
 /* ---------- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 · 한국 도착 웰컴 배너 ---------- */
 var TRIP_ARRIVED = false;          /* GPS 로 한국 좌표 확인됨 */
@@ -2984,7 +3808,11 @@ function tripDismissWelcome() { TRIP_WELCOME_DISMISSED = true; var b = el('tripW
 function tripOnGpsKorea() {
   TRIP_ARRIVED = true;
   if (!TRIP_WELCOME_DISMISSED) tripShowWelcome();
-  if (!TRIP_MANUAL_BEFORE) tripMainTab('after', false, true);
+  if (!TRIP_MANUAL_BEFORE) {
+    TRIP_VIEW = 'home';
+    tripMainTab('after', false, true);
+    setTimeout(function () { tripScroll('mainTabs'); }, 160);
+  }
 }
 function tripOpenAirport() {
   tripMainTab('after', false, true);
@@ -3049,34 +3877,39 @@ function registerTripSW() {
 }
 function tripHandleHash() {
   var h = (location.hash || '').replace(/^#/, '');
-  if (!h) return;
+  if (!h || h.indexOf('plan=') === 0) return;
   var map = {
-    'before': ['before', 'spots'], 'after': ['after', 'spots'],
+    'before': ['before', null], 'after': ['after', 'spots'],
     'after-spots': ['after', 'spots'], 'after-guides': ['after', 'guides'], 'after-community': ['after', 'community'],
-    /* 구 링크(2026-12-27 1차 배포) 호환 */
+    'exp': ['exp', null], 'tips': ['tips', null],
     'zone1': ['after', 'spots'], 'zone2': ['after', 'community'], 'zone3': ['after', 'guides'],
     'hotspots': ['after', 'spots'], 'community': ['after', 'community'], 'guides': ['after', 'guides'], 'guide': ['after', 'guides']
   };
+  if (h === 'planner') { tripSetView('planner'); return; }
+  if (h === 'lostfound' || h === 'info') { tripSetView('info'); return; }
+  if (h === 'map') { tripSetView('map'); return; }
   var m = map[h]; if (!m) return;
+  TRIP_VIEW = 'home';
   tripMainTab(m[0], true);
-  tripSubTab(m[1], true);
+  if (m[1]) tripSubTab(m[1], true);
   setTimeout(function () { tripScroll('mainTabs'); }, 80);
 }
 
 /* ---------- boot ---------- */
 function tripStart() {
   window.addEventListener('regentauth:change', function () { try { hspAuthChanged(); } catch (e) {} });
-  TRIP_TAB = 'before'; TRIP_SUB = 'spots';
+  TRIP_TAB = 'before'; TRIP_SUB = 'spots'; TRIP_EXT = 'before'; TRIP_VIEW = 'home';
   if (!HSP_GUIDE_DEFAULT_DONE) { HSP_GUIDE = HSP_GUIDE_ORDER[0] || 'subway'; HSP_GUIDE_DEFAULT_DONE = true; }
-  setLang(tripInitialLang(), false);   /* → tripOnLang → renderTrip + PWA banner */
+  setLang(tripInitialLang(), false);   /* → tripOnLang → renderTrip + planner + PWA banner */
   tripInitPwa();
+  tripSearchBind();
+  if (window.TripPlanner && TripPlanner.init) TripPlanner.init();
   tripHandleHash();
   window.addEventListener('hashchange', tripHandleHash);
-  window.addEventListener('resize', function () { if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); });
-  /* 카카오 지도 모듈은 DOMContentLoaded 뒤 autoInit → 언어 한 번 더 동기화 */
+  window.addEventListener('resize', function () { if (TRIP_EXT === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); });
   setTimeout(tripSyncKakaoMapLang, 0);
   setTimeout(tripSyncKakaoMapLang, 350);
-  setTimeout(function () { if (TRIP_TAB === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); }, 400);
+  setTimeout(function () { if (TRIP_EXT === 'after' && TRIP_SUB === 'spots') tripMapRelayout(); }, 400);
   registerTripSW();
 }
 if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', tripStart); else tripStart();
@@ -3085,6 +3918,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
 <script src="spots-data.js?v=1"></script>
 <script>window.IAMREGENT_KAKAO_MAP_KEY = '36105e9897b8d635c781b17520186ad8';</script>
-<script src="kakao-map-section.js?v=p2" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
+<script src="kakao-map-section.js?v=p3" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
+<script src="phase3-planner.js?v=p3"></script>
 </body>
 </html>

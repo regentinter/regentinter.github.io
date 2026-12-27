@@ -8,7 +8,7 @@
        절대 가로채지도, 캐시하지도 않는다 → 로그인·인증샷 데이터는 항상 최신
      - 오프라인일 때만 캐시로 폴백
    ============================================================ */
-var TRIP_CACHE = 'iamregent-trip-shell-v3';
+var TRIP_CACHE = 'iamregent-trip-shell-v4';
 var TRIP_SHELL = [
   './',
   './index.html',
@@ -16,7 +16,8 @@ var TRIP_SHELL = [
   './icon-192.png?v=2',
   './icon-512.png?v=2',
   './icon-maskable-512.png?v=2',
-  './apple-touch-icon.png?v=2'
+  './apple-touch-icon.png?v=2',
+  './phase3-planner.js?v=p3'
 ];
 
 self.addEventListener('install', function (event) {
