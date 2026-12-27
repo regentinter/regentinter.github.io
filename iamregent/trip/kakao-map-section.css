@@ -87,9 +87,9 @@
 .ikm-btn-book{ width:100%; min-height:48px; height:48px; padding:0 12px; border-radius:14px; font-size:14.5px; background:var(--ikm-blue); color:#fff; box-shadow:0 6px 16px rgba(59,109,252,.28); }
 .ikm-btn-book:hover{ background:var(--ikm-blue-h); }
 .ikm-side .ikm-btnrow .ikm-btn{ font-size:12px; padding:0 6px; gap:4px; }
-.ikm-btnrow .ikm-btn-kakao{ flex:0.85 1 0; }
-.ikm-btnrow .ikm-btn-google{ flex:1.05 1 0; }
-.ikm-btnrow .ikm-btn-copy{ flex:1.1 1 0; }
+.ikm-btnrow .ikm-btn-kakao{ flex:1 1 0; }
+.ikm-btnrow .ikm-btn-google{ flex:1 1 0; }
+.ikm-btnrow .ikm-btn-copy{ flex:1 1 0; }
 .ikm[data-lang="en"] .ikm-side .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-side .ikm-btnrow .ikm-btn{ font-size:10.5px; padding:0 4px; gap:3px; letter-spacing:-.01em; }
 .ikm[data-lang="en"] .ikm-side .ikm-btnrow .ikm-btn-ico svg, .ikm[data-lang="th"] .ikm-side .ikm-btnrow .ikm-btn-ico svg{ width:12px; height:12px; }
 .ikm[data-lang="en"] .ikm-sheet .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-sheet .ikm-btnrow .ikm-btn{ font-size:11.5px; padding:0 5px; gap:3px; letter-spacing:-.01em; }
