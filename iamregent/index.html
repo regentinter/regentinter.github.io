@@ -1726,15 +1726,16 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
 .hs-note{margin-top:10px;font-size:11.5px;color:#64748B;line-height:1.55}
 .hs-ok{margin-top:10px;padding:10px 12px;border-radius:10px;background:#F0FDF4;border:1px solid #BBF7D0;color:#166534;font-size:12.5px;line-height:1.55}
 /* ===== [2026-12-27] 한사모 공동구매 · 사전예약 — 히어로 슬라이드 · 상품 카드 · 모달 ===== */
-.hc0{background:linear-gradient(135deg,#3B6DFC 0%,#2F5AD8 58%,#2347BE 100%)}
-html[lang] .slide.hc0 .kicker{background:rgba(255,255,255,.95);color:#1F3FA8;border-color:rgba(255,255,255,.5)}
-html[lang] .slide.hc0 h2{color:#fff}
-html[lang] .slide.hc0 p{color:rgba(255,255,255,.92)}
-html[lang] .slide.hc0 .hero-cta{background:#FDC121;color:#3d2c00;border-color:transparent}
-html[lang] .slide.hc0:hover .hero-cta{background:#fff;color:var(--blue-dark);border-color:#fff}
+/* [2026-12-27 대표님 확정] 큰 카드 표면은 클린 파스텔 블루 #E2ECFF + 테두리 #BDD4FF · 짙은 글씨(#111827/#1E3A8A). 선명한 #3B6DFC 는 작은 배지·버튼 강조에만. */
+.hc0{background:#E2ECFF;border:1.5px solid #BDD4FF;color:#111827}
+html[lang] .slide.hc0 .kicker{background:#FFFFFF;color:#1E3A8A;border-color:#BDD4FF}
+html[lang] .slide.hc0 h2{color:#111827}
+html[lang] .slide.hc0 p{color:#374151}
+html[lang] .slide.hc0 .hero-cta{background:#3B6DFC;color:#fff;border-color:transparent}
+html[lang] .slide.hc0:hover .hero-cta{background:#FDC121;color:#3d2c00;border-color:transparent}
 /* [2026-12-27] 히어로 1번 슬라이드 — 노란 🤝 원형 대신 한사모 무용 캐릭터 사진 타일(hansamo-hero.webp) */
 .hc0 .hc-art{left:auto;right:3.5%;top:auto;bottom:3.5%;width:auto;height:46%;aspect-ratio:1/1}
-.hc0-fig{position:absolute;inset:0;margin:0;border-radius:16px;overflow:hidden;background:#0f1f45;border:3px solid #fff;box-shadow:0 18px 30px -18px rgba(8,20,60,.65);transform:rotate(-4deg)}
+.hc0-fig{position:absolute;inset:0;margin:0;border-radius:16px;overflow:hidden;background:#0f1f45;border:3px solid #fff;box-shadow:0 10px 20px -14px rgba(30,58,138,.45);transform:rotate(-4deg)}
 .hc0-fig img{width:100%;height:100%;object-fit:cover;display:block}
 @media (max-width:640px){ .hc0 .hc-art{height:46%;right:3.5%;bottom:3.5%} .hc0-fig{border-radius:13px;border-width:2px} html[lang] .slide.hc0 p{max-width:64%} }
 /* [2026-12-27] 카테고리 칩 12개(🎭 체험 프로그램 추가)가 데스크톱 한 줄에 들어가도록 좌우 패딩만 10px로 */
