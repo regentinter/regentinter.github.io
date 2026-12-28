@@ -1288,14 +1288,17 @@ html[lang="en"] .pl-tx b, html[lang="th"] .pl-tx b, html[lang="en"] .pl-tx small
 }
 
 /* ============================================================
-   [2026-12-28] 목록 카드 3버튼 — 텍스트 제거 → 큼직한 아이콘 전용
-   높이 48px · 폭 1:1:1(flex 1 1 0) · 아이콘 27px · aria-label/title 유지
+   [2026-12-28] 목록 카드 4버튼(카카오맵·네이버지도·구글맵·공유하기) — 텍스트 제거 → 큼직한 아이콘 전용
+   높이 48px · 폭 1:1:1:1(grid repeat(4, minmax(0,1fr))) · 아이콘 27px · aria-label/title 유지
    ============================================================ */
-.hsp-acts{ gap:8px; }
-.hsp-acts .hsp-act{ height:48px; min-height:48px; padding:0; gap:0; border-radius:999px; }
+.hsp-acts{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+.hsp-acts > .hsp-map{ grid-column:1 / -1; }
+.hsp-acts .hsp-act{ width:100%; height:48px; min-height:48px; padding:0; gap:0; border-radius:999px; }
 .hsp-acts .hsp-act > .kk-mico svg, html[lang] .hsp-acts .hsp-act > .kk-mico svg{ width:27px; height:27px; }
 .hsp-acts .hsp-act.kk-map{ background:#FEE500; border:1px solid #E3CC00; }
 .hsp-acts .hsp-act.kk-map:hover{ background:#F5DC00; }
+.hsp-acts .hsp-act.n-map{ background:#03C75A; border:1px solid #02B350; }
+.hsp-acts .hsp-act.n-map:hover{ background:#02B350; }
 .hsp-acts .hsp-act.g-map{ background:#FFFFFF; border:1px solid #E2E8F0; }
 .hsp-acts .hsp-act.g-map:hover{ border-color:#CBD5E1; background:#F8FAFC; }
 .hsp-acts .hsp-act.a-share{ background:#F4F5F7; border:1px solid #E2E8F0; color:#1F2937; }
@@ -2684,8 +2687,15 @@ function hspCardHTML(s) {
     acts = '<div class="hsp-acts"><a class="hsp-map hsp-map-y" href="../#hansamo">🎭 ' + esc(hl(HSP_UI.hansamoCta)) + '</a></div>';
   } else {
     var q = encodeURIComponent(s.name.ko + ' ' + s.addr);
+    var kc = tripSpotCoord(s.id);
+    var korig = tripKakaoTransitOrigin();
+    var kdest = kc ? { name: s.name.ko, lat: Number(kc.lat), lng: Number(kc.lng) } : null;
+    var kurl = (kdest && tripKakaoTransitUrl(korig, kdest)) || ('https://map.kakao.com/link/search/' + q);
+    var nurl = (kdest && tripNaverTransitUrl(korig, kdest)) || ('https://map.naver.com/p/search/' + encodeURIComponent(s.name.ko));
+    var kid = kdest ? ' data-kk-name="' + esc(s.name.ko) + '" data-kk-lat="' + esc(kc.lat) + '" data-kk-lng="' + esc(kc.lng) + '"' : '';
     acts = '<div class="hsp-acts">' +
-      '<a class="hsp-act kk-map" href="https://map.kakao.com/link/search/' + q + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.kakaoMap)) + '" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.kmap + '</span></a>' +
+      '<a class="hsp-act kk-map" href="' + esc(kurl) + '"' + kid + ' data-kk-map="kakao" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.kakaoMap)) + '" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.kmap + '</span></a>' +
+      '<a class="hsp-act n-map" href="' + esc(nurl) + '"' + kid + ' data-kk-map="naver" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.naverMap)) + '" aria-label="' + esc(hl(HSP_UI.naverMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.nmap + '</span></a>' +
       '<a class="hsp-act g-map" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.googleMap)) + '" aria-label="' + esc(hl(HSP_UI.googleMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.gmap + '</span></a>' +
       '<button type="button" class="hsp-act a-share" onclick="hspShareSpot(' + i + ', this)" title="' + esc(hl(HSP_UI.share)) + '" aria-label="' + esc(hl(HSP_UI.share)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.share + '</span></button>' +
       '</div>';
@@ -2717,6 +2727,7 @@ var KK_APP_SVG = { kakaomap: KK_SVG.map, kakaometro: KK_SVG.metro, kride: KK_SVG
 /* [2026-12-27] 카드 액션 3버튼 아이콘 — 구글맵(멀티컬러 핀) · 주소 복사(클립보드) */
 var TACT_SVG = {
   kmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg>',
+  nmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#FFFFFF"/></svg>',
   gmap: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="hsp-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#hsp-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>',
   share: '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>',
   clip: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>'
@@ -3095,6 +3106,7 @@ Object.assign(HSP_UI, {
   wasBtn: { ko: '다녀왔어요', en: 'I’ve been here', th: 'ไปมาแล้ว' },
   aiBadge: { ko: 'AI 이미지', en: 'AI image', th: 'ภาพ AI' },
   kakaoMap: { ko: '카카오맵', en: 'KakaoMap', th: 'KakaoMap' },
+  naverMap: { ko: '네이버지도', en: 'Naver Map', th: 'Naver Map' },
   googleMap: { ko: '구글맵', en: 'Google Maps', th: 'Google Maps' },
   copiedShort: { ko: '복사됨', en: 'Copied', th: 'คัดลอกแล้ว' },
   aiNotice: { ko: 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.', en: 'AI-generated concept image · May differ from the actual location.', th: 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง' },
@@ -3851,6 +3863,42 @@ function tripKakaoTransitUrl(o, d) {
   return 'https://map.kakao.com/link/by/traffic/' + encodeURIComponent(o.name) + ',' + o.lat + ',' + o.lng + '/' + encodeURIComponent(d.name) + ',' + d.lat + ',' + d.lng;
 }
 function tripKakaoSearchUrl(q) { return 'https://map.kakao.com/link/search/' + encodeURIComponent(q); }
+/* [2026-12-28] 큰 카카오맵·네이버지도 버튼 → 대중교통 길찾기
+   · 지도 모듈의 GPS(한국)가 있으면 '현재 위치 → 장소', 없으면 '인천공항 T1 → 장소' (공항버스·목적지 칸과 같은 폴백)
+   · 카카오맵 /link/by/traffic/{출발지,lat,lng}/{도착지,lat,lng}  (link/to 는 자동차, link/search 는 검색으로 열림)
+   · 네이버지도 /p/directions/{출발지lng,lat,명}/{도착지lng,lat,명}/-/transit  (실브라우저에서 대중교통 경로 목록 확인) */
+function tripNaverTransitUrl(o, d) {
+  return 'https://map.naver.com/p/directions/' + o.lng + ',' + o.lat + ',' + encodeURIComponent(o.name) + '/' + d.lng + ',' + d.lat + ',' + encodeURIComponent(d.name) + '/-/transit';
+}
+function tripKakaoTransitOrigin() {
+  try {
+    var i = window.IamregentKakaoMap && window.IamregentKakaoMap.getInstance();
+    var g = i && i.gpsPos;
+    if (g && isFinite(g.lat) && isFinite(g.lng) && g.lat >= 33.0 && g.lat <= 38.7 && g.lng >= 124.5 && g.lng <= 131.9) {
+      return { name: tTrip('ta.dest.here') || '현재 위치', lat: Math.round(Number(g.lat) * 1e6) / 1e6, lng: Math.round(Number(g.lng) * 1e6) / 1e6 };
+    }
+  } catch (e) {}
+  return TRIP_AIRPORT_ORIGIN;
+}
+function tripSpotCoord(id) {
+  try {
+    var D = window.IAMREGENT_MAP_DATA;
+    if (D && D.spots) for (var i = 0; i < D.spots.length; i++) if (D.spots[i].id === id) return D.spots[i];
+  } catch (e) {}
+  return null;
+}
+function tripKakaoTransitClick(e) {
+  var t = e.target; if (!t || !t.closest) return;
+  var a = t.closest('a.hsp-act[data-kk-map][data-kk-lat]');
+  if (!a) return;
+  var la = a.getAttribute('data-kk-lat'), ln = a.getAttribute('data-kk-lng');
+  if (!la || !ln) return;
+  var o = tripKakaoTransitOrigin();
+  var d = { name: a.getAttribute('data-kk-name') || '', lat: Number(la), lng: Number(ln) };
+  var u = a.getAttribute('data-kk-map') === 'naver' ? tripNaverTransitUrl(o, d) : tripKakaoTransitUrl(o, d);
+  if (u) a.setAttribute('href', u);
+}
+document.addEventListener('click', tripKakaoTransitClick, true);
 function tripTaDestGo() {
   var inp = el('taDestInput'); if (!inp) return;
   var q = String(inp.value || '').replace(/\s+/g, ' ').trim();

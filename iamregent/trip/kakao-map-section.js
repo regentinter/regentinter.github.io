@@ -29,13 +29,13 @@
       hintT: '지도에서 핫플 핀을 눌러 보세요',
       hintB: '핀을 누르면 사진·별점·주소와 <b>카카오맵 길찾기 →</b> 버튼이 여기에 열려요.',
       route: '카카오맵 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
-      kakaoMap: '카카오맵', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', aiBadge: 'AI 이미지',
+      kakaoMap: '카카오맵', naverMap: '네이버지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
       fbNote: '지도를 불러오지 못했어요. 아래 목록에서 카카오맵으로 바로 길찾기 하세요.',
       pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
       /* [Phase 2] 직접 위치 찍기 · GPS · 도착 */
       hintTip: '빈 곳을 눌러 원하는 위치를 직접 찍을 수도 있어요',
-      selTitle: '선택한 위치', selLabel: '선택한 위치', clearPin: '핀 지우기',
+      selTitle: '선택한 위치', selLabel: '선택한 위치', clearPin: '핀 지우기', nowLabel: '현재 위치',
       nearest: '가장 가까운 핫플', gotoSpot: '이 핫플 보기', distUnit: '',
       addrLoading: '주소를 확인하는 중…', jibun: '지번',
       gpsBtn: '📍 내 위치', gpsFinding: '현재 위치를 확인하는 중…',
@@ -49,12 +49,12 @@
       hintT: 'Tap a hotspot pin on the map',
       hintB: 'Photo, rating, address and a <b>KakaoMap directions →</b> button open here.',
       route: 'KakaoMap directions →', book: 'Book · Inquire →', close: 'Close',
-      kakaoMap: 'KakaoMap', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', aiBadge: 'AI image',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', aiBadge: 'AI image',
       loading: 'Loading the map…',
       fbNote: 'Couldn’t load the map. Use the list below for KakaoMap directions.',
       pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
       hintTip: 'You can also tap an empty spot on the map to drop your own pin',
-      selTitle: 'Selected Location', selLabel: 'Selected Location', clearPin: 'Clear pin',
+      selTitle: 'Selected Location', selLabel: 'Selected Location', clearPin: 'Clear pin', nowLabel: 'Current location',
       nearest: 'Closest hotspot', gotoSpot: 'View hotspot', distUnit: '',
       addrLoading: 'Checking the address…', jibun: 'Jibun',
       gpsBtn: '📍 My Location', gpsFinding: 'Checking your current location…',
@@ -68,12 +68,12 @@
       hintT: 'แตะหมุดสถานที่บนแผนที่',
       hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง KakaoMap →</b> จะแสดงที่นี่',
       route: 'เส้นทาง KakaoMap →', book: 'จอง · สอบถาม →', close: 'ปิด',
-      kakaoMap: 'KakaoMap', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', aiBadge: 'ภาพ AI',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
       fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง KakaoMap',
       pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
       hintTip: 'แตะพื้นที่ว่างบนแผนที่เพื่อปักหมุดตำแหน่งที่ต้องการได้เอง',
-      selTitle: 'ตำแหน่งที่เลือก', selLabel: 'ตำแหน่งที่เลือก', clearPin: 'ลบหมุด',
+      selTitle: 'ตำแหน่งที่เลือก', selLabel: 'ตำแหน่งที่เลือก', clearPin: 'ลบหมุด', nowLabel: 'ตำแหน่งปัจจุบัน',
       nearest: 'สถานที่ใกล้ที่สุด', gotoSpot: 'ดูสถานที่นี้', distUnit: '',
       addrLoading: 'กำลังตรวจสอบที่อยู่…', jibun: 'ที่ดิน',
       gpsBtn: '📍 ตำแหน่งของฉัน', gpsFinding: 'กำลังตรวจสอบตำแหน่งปัจจุบัน…',
@@ -93,6 +93,7 @@
   // ---------------- action icons (inline SVG · original clean geometry) ----------------
   /* [2026-12-28 steering] 액션 3버튼 — 둥근 사각 앱 아이콘 배지 + 짧은 라벨 (1:1:1 · 클리핑 0) */
   var ICON_KAKAO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg>';
+  var ICON_NAVER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#FFFFFF"/></svg>';
   var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#ikm-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var ICON_CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>';
@@ -152,6 +153,21 @@
   function inKorea(lat, lng) {
     return typeof lat === 'number' && typeof lng === 'number' &&
       lat >= 33.0 && lat <= 38.7 && lng >= 124.5 && lng <= 131.9;
+  }
+  /* [2026-12-28] 큰 지도 버튼 → 대중교통 길찾기
+     · 카카오맵 /link/by/traffic/{출발지명,lat,lng}/{도착지명,lat,lng}  (link/to 는 target=car 자동차, link/search 는 검색)
+     · 네이버지도 /p/directions/{출발지lng,lat,명}/{도착지lng,lat,명}/-/transit  (실브라우저에서 대중교통 경로 목록 확인)
+     · 한국 GPS(gpsPos)가 있으면 '현재 위치 → 장소', 없으면 '인천공항 T1 → 장소' (공항버스·목적지 칸과 같은 폴백) */
+  function transitOrigin() {
+    var o = window.TRIP_AIRPORT_ORIGIN;
+    if (o && isFinite(o.lat) && isFinite(o.lng)) return { name: o.name || '인천공항 T1', lat: Number(o.lat), lng: Number(o.lng) };
+    return { name: '인천공항 T1', lat: 37.4497, lng: 126.4505 };
+  }
+  function transitUrl(o, name, lat, lng) {
+    return 'https://map.kakao.com/link/by/traffic/' + encodeURIComponent(o.name) + ',' + o.lat + ',' + o.lng + '/' + encodeURIComponent(name) + ',' + lat + ',' + lng;
+  }
+  function naverTransitUrl(o, name, lat, lng) {
+    return 'https://map.naver.com/p/directions/' + o.lng + ',' + o.lat + ',' + encodeURIComponent(o.name) + '/' + lng + ',' + lat + ',' + encodeURIComponent(name) + '/-/transit';
   }
   /* Haversine 거리(m) */
   function haversine(lat1, lng1, lat2, lng2) {
@@ -275,6 +291,8 @@
     var self = this;
     this.root.addEventListener('click', function (e) {
       var t = e.target;
+      var kkm = t.closest ? t.closest('a[data-kk-map][data-kk-lat]') : null;
+      if (kkm && self.root.contains(kkm)) self._refreshTransit(kkm);
       var pill = t.closest ? t.closest('[data-ikm-zone]') : null;
       if (pill && self.root.contains(pill)) { self.setZone(pill.getAttribute('data-ikm-zone')); return; }
       var x = t.closest ? t.closest('[data-ikm-close]') : null;
@@ -605,11 +623,40 @@
     legacy(); mark();
   };
 
+  /* [2026-12-28] 대중교통 길찾기 — GPS(한국) 있으면 현재 위치에서 출발 */
+  Widget.prototype._transitOrigin = function () {
+    var g = this.gpsPos;
+    if (g && inKorea(g.lat, g.lng)) return { name: this._t().nowLabel || '현재 위치', lat: Math.round(Number(g.lat) * 1e6) / 1e6, lng: Math.round(Number(g.lng) * 1e6) / 1e6 };
+    return transitOrigin();
+  };
+  Widget.prototype._transitUrl = function (name, lat, lng) {
+    lat = Number(lat); lng = Number(lng);
+    if (!name || !isFinite(lat) || !isFinite(lng)) return '';
+    return transitUrl(this._transitOrigin(), name, lat, lng);
+  };
+  Widget.prototype._naverUrl = function (name, lat, lng) {
+    lat = Number(lat); lng = Number(lng);
+    if (!name || !isFinite(lat) || !isFinite(lng)) return '';
+    return naverTransitUrl(this._transitOrigin(), name, lat, lng);
+  };
+  Widget.prototype._refreshTransit = function (a) {
+    var name = a.getAttribute('data-kk-name') || '';
+    var la = a.getAttribute('data-kk-lat'), ln = a.getAttribute('data-kk-lng');
+    if (!name || !la || !ln) return;
+    var u = a.getAttribute('data-kk-map') === 'naver' ? this._naverUrl(name, la, ln) : this._transitUrl(name, la, ln);
+    if (u) a.setAttribute('href', u);
+  };
+
   Widget.prototype.buttonsHtml = function (s) {
     var T = this._t();
     var gq = encodeURIComponent(s.name.ko + ' ' + (s.addr || ''));
+    var kkName = s.name.ko || '';
+    var kkUrl = this._transitUrl(kkName, s.lat, s.lng) || s.kakaoToUrl;
+    var nvUrl = this._naverUrl(kkName, s.lat, s.lng) || ('https://map.naver.com/p/search/' + encodeURIComponent(kkName));
+    var kattr = ' data-kk-name="' + esc(kkName) + '" data-kk-lat="' + esc(s.lat) + '" data-kk-lng="' + esc(s.lng) + '"';
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(s.kakaoToUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '"' + kattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '"' + kattr + ' data-kk-map="naver" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
@@ -742,10 +789,13 @@
         '</div>';
     }
     var label = T.selLabel || 'Selected Location';
-    var kurl = 'https://map.kakao.com/link/map/' + encodeURIComponent(label) + ',' + p.lat + ',' + p.lng;
+    var kurl = this._transitUrl(label, p.lat, p.lng) || ('https://map.kakao.com/link/map/' + encodeURIComponent(label) + ',' + p.lat + ',' + p.lng);
+    var nurl = this._naverUrl(label, p.lat, p.lng) || ('https://map.naver.com/p/search/' + encodeURIComponent(label));
     var gurl = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
+    var sattr = ' data-kk-name="' + esc(label) + '" data-kk-lat="' + esc(p.lat) + '" data-kk-lng="' + esc(p.lng) + '"';
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '" target="_blank" rel="noopener" data-ikm-sel-kakao title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '"' + sattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-sel-kakao title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-naver" href="' + esc(nurl) + '"' + sattr + ' data-kk-map="naver" target="_blank" rel="noopener" data-ikm-sel-naver title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="' + esc(gurl) + '" target="_blank" rel="noopener" data-ikm-sel-google title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share-sel title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
@@ -842,6 +892,18 @@
   Widget.prototype._applyGps = function (lat, lng, pan) {
     var self = this, K = window.kakao;
     self.gpsPos = { lat: lat, lng: lng };
+    /* [2026-12-28] GPS 확보 즉시 열려 있는 카드·내 핀의 지도 링크 출발지를 '현재 위치'로 갱신 */
+    try {
+      if (self.selected) {
+        var gs = D.spots.filter(function (x) { return x.id === self.selected; })[0];
+        if (gs) {
+          if (!isMobileView() && self.elSide) self.elSide.innerHTML = self.cardHtml(gs, { variant: 'side', closable: false });
+          if (self.elSheet && !self.elSheet.hidden) self.elSheetIn.innerHTML = self.cardHtml(gs, { variant: 'sheet', closable: true });
+        }
+      } else if (self.selPin) {
+        self._renderSelPanel();
+      }
+    } catch (e) {}
     try {
       if (self.gpsOverlay) self.gpsOverlay.setMap(null);
       self.gpsOverlay = new K.maps.CustomOverlay({
@@ -921,6 +983,7 @@
   };
 
   Widget.prototype.fallbackCard = function (s) {
+    var T = this._t();
     var cat = catOf(s.cat);
     var name = s.name[this.lang] || s.name.ko;
     var alt = this._altNames(s);
