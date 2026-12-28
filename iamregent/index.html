@@ -21,7 +21,7 @@
 <meta property="og:locale:alternate" content="en_US">
 <meta property="og:locale:alternate" content="ko_KR">
 <meta property="og:title" content="iamregent — ช้อปสินค้าไลฟ์สไตล์เกาหลีในไทย | K-Beauty · K-Fashion · K-POP · K-Food">
-<meta property="og:description" content="K-Lifestyle Shopping Mall">
+<meta property="og:description" content="ศูนย์รวมสินค้าไลฟ์สไตล์เกาหลีสำหรับคนไทย">
 <meta property="og:url" content="https://regentinter.com/iamregent/">
 <meta property="og:image" content="https://regentinter.com/iamregent/img/og-image-v8.jpg?v=8">
 <meta property="og:image:width" content="1200">
@@ -496,6 +496,10 @@ html[lang="th"] .launch-band-in{font-weight:600}
 .card-foot{display:flex;align-items:center;justify-content:space-between;gap:6px;margin-top:6px;min-width:0}
 .card-ship{font-size:10.5px;font-weight:800;color:var(--muted);display:inline-flex;align-items:center;gap:3px;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .card-ship.bkk{color:var(--muted)}
+/* [2026-12-28] R-02 — EN/TH 배송 문구는 데스크톱(1440)에서도 줄바꿈 허용(잘림 0) */
+html[lang="en"] .card-ship, html[lang="th"] .card-ship{white-space:normal;overflow:visible;text-overflow:clip;line-height:1.3}
+html[lang="en"] .card-foot, html[lang="th"] .card-foot{align-items:flex-start}
+html[lang="en"] .card-foot .add-mini, html[lang="th"] .card-foot .add-mini{margin-top:2px}
 .add-mini{
   border:1px solid var(--blue);background:var(--blue);color:#fff;
   font-size:11px;font-weight:var(--fw-900,900);padding:6px 11px;border-radius:8px;cursor:pointer;white-space:nowrap;flex:0 0 auto;
@@ -1693,6 +1697,9 @@ html[lang="ko"] .hd-ico .cnt{font-weight:600}
   .util-a{font-size:10.5px}
   .util-fam{font-size:10px}
   .util-alert-lbl{display:none}
+  /* [2026-12-28] Y-I7 — 모바일 알림받기(벨) 터치 타깃 34×34 (기존 12×12) */
+  .util-alert-link{min-width:34px;min-height:34px;padding:0 8px;justify-content:center;border-radius:999px;box-sizing:border-box}
+  .util-alert-link .ubell{width:18px;height:18px}
   .util-hide{display:none}
   .search-panel-in{padding:10px 14px}
 }
@@ -1776,7 +1783,7 @@ html[lang] .slide.hc0:hover .hero-cta{background:#FDC121;color:#3d2c00;border-co
   html[lang] .card .price-stack .p-off{font-size:10px;line-height:1.4;padding:0 4px}
   html[lang] .card .price-stack .p-now{font-size:14px;font-weight:800}
   html[lang] .card .rank{min-width:22px;height:22px;font-size:11px;left:6px;top:6px;border-radius:6px;padding:0 4px}
-  html[lang] .card .shiptag{font-size:10px;line-height:1.2;padding:2px 5px;border-radius:5px;max-width:calc(100% - 12px);left:6px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;display:block}
+  html[lang] .card .shiptag{font-size:10px;line-height:1.25;padding:2px 5px;border-radius:5px;max-width:calc(100% - 12px);left:6px;white-space:normal;overflow:visible;text-overflow:clip;display:inline-block;text-align:left}
   html[lang] .card .shiptag.deal,html[lang] .card .shiptag.soon{padding:3px 6px;right:6px;left:auto;display:inline-block;max-width:calc(100% - 12px)}
   html[lang] .card .wish-mini{width:28px;height:28px;right:6px;bottom:6px}
   html[lang] .card .wish-mini svg{width:13px;height:13px}
@@ -1795,7 +1802,7 @@ html[lang] .slide.hc0:hover .hero-cta{background:#FDC121;color:#3d2c00;border-co
 </style>
 <style id="iam-trip-entry-css">
 /* ============================================================
-   iamregent · 한국 여행의 모든 것 (iamregent Trip) 진입점 — 2026-12-27
+   iamregent · 한국 여행 치트키 (i am Trip Regent) 진입점 — 2026-12-27
    핫플·인증샷·이동 가이드는 전용 웹앱 /iamregent/trip/ 으로 분리.
    여기에는 메인 쇼핑몰에 남은 진입 UI(히어로 2번 슬라이드 · 퀵 6타일 · nav)에 필요한 규칙만 둡니다.
    ============================================================ */
@@ -1821,7 +1828,7 @@ html[lang] .slide.hsp-hero:hover .hero-cta{background:#FDC121;color:#3d2c00;bord
 .hsp-ha.ha3{right:34%;top:0;width:40%;height:48%;transform:rotate(-8deg);z-index:1;background:linear-gradient(150deg,#ffffff,#E3EBFF);color:#13205a}
 @media (max-width:640px){ .hsp-hero .hc-art{left:46%;top:42%} html[lang] .slide.hsp-hero p{max-width:64%} .hsp-ha span{font-size:16px} .hsp-ha{font-size:10px;border-width:2px;border-radius:11px} }
 
-/* ---------- [2026-12-27 대표님 지시] '한국 여행의 모든 것' — 2단 서브바(☰ 카테고리 왼쪽)로 이동 · 노란(#FDC121) 알약 버튼 ----------
+/* ---------- [2026-12-27 대표님 지시] '한국 여행 치트키' — 2단 서브바(☰ 카테고리 왼쪽)로 이동 · 노란(#FDC121) 알약 버튼 ----------
    상단 메뉴(.hd-menu)에서 빼고, 서브바(.nav .nav-in) 오른쪽에서 카테고리 버튼 바로 왼쪽에 붙인다.
    .nav-tools = 노란 알약 + 카테고리 버튼을 묶는 한 줄 flex 컨테이너(gap 10px, align-items center). */
 .nav-tools{display:flex;align-items:center;justify-content:flex-end;gap:10px;flex:0 0 auto;min-width:0;margin-left:auto}
@@ -1919,7 +1926,7 @@ html[lang] .chip:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
 <style id="fta-footer-css">
 /* ==========================================================================
    FOOTER A-SPEC LOCK v2 · 2026-12-27 · 5개 사이트 공통 푸터
-   (Regent International · iamregent · iamregent Trip · Goeunshop · SAMYANG Lens Thailand)
+   (Regent International · iamregent · i am Trip Regent · Goeunshop · SAMYANG Lens Thailand)
    브랜드마다 다른 것은 이름 · 카테고리 제목/목록 · 업무 문구 · SNS/액션 버튼 내용뿐.
    색 · 크기 · 굵기 · 행간 · 자간 · 여백은 이 블록 하나로 5개 사이트 × 3개 언어 × 2뷰포트 100% 고정한다.
    ========================================================================== */
@@ -2022,7 +2029,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
    · #3B6DFC · #FDC121 → small accents · icons · active underline · 1 key CTA only
    · Large surfaces stay #FFFFFF or soft #E2ECFF pastel
    Preserved: launch band · SOLD OUT + 한사모 사전예약 · aka badge PNG ·
-   yellow '한국 여행의 모든 것' pill · Footer A-spec · fonts · 3-language separation
+   yellow '한국 여행 치트키' pill · Footer A-spec · fonts · 3-language separation
    ============================================================================ */
 :root{
   --cu-canvas:#F4F5F7;
@@ -2351,7 +2358,7 @@ html[lang] .tt-card p{color:#6B7684!important}
       <img class="aka-img-badge" src="img/iamregent-aka-badge.png?v=1" alt="아이엠리젠트 · I am Regent · ไอแอมรีเจนท์" width="1054" height="99" style="display:block;width:263.5px;max-width:100%;height:auto;vertical-align:middle">
     </div>
     <div class="nav-tools">
-      <a class="nav-trip-pill" href="./trip/" data-i18n="nav.trip">한국 여행의 모든 것</a>
+      <a class="nav-trip-pill" href="./trip/" data-i18n="nav.trip">한국 여행 치트키</a>
       <button class="nav-cat" type="button" onclick="toggleCatPanel()">
         <svg viewBox="0 0 24 24" stroke-linecap="round"><path d="M3 6h18M3 12h18M3 18h18"/></svg>
         <span data-i18n="nav.cat">카테고리</span>
@@ -2398,8 +2405,8 @@ html[lang] .tt-card p{color:#6B7684!important}
           <div class="slide hc hsp-hero" role="link" tabindex="0" onclick="heroGo('hotspots')" onkeydown="heroKey(event,'hotspots')">
             <div class="hc-copy">
               <span class="kicker" data-i18n="hc6.kicker">KOREA TRAVEL · 여행 가이드</span>
-              <h2 data-i18n="hc6.title">한국 여행의 모든 것</h2>
-              <p data-i18n="hc6.sub">핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물</p>
+              <h2 data-i18n="hc6.title">한국 여행 치트키</h2>
+              <p data-i18n="hc6.sub">핫플 17곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물</p>
             </div>
             <div class="hc-art hsp-hero-art" aria-hidden="true">
               <figure class="hc-thumb"><img src="trip/img/gyeongbok.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
@@ -2575,16 +2582,16 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- [2026-12-27] 한국 여행의 모든 것 — 콤팩트 티저 (쇼핑 흐름을 방해하지 않는 한 줄형 미리보기 → ./trip/) -->
+  <!-- [2026-12-27] 한국 여행 치트키 — 콤팩트 티저 (쇼핑 흐름을 방해하지 않는 한 줄형 미리보기 → ./trip/) -->
   <section class="sec tt-sec" id="tripTeaser" aria-labelledby="ttTitle">
     <div class="wrap">
       <div class="tt-head">
         <div>
           <span class="tt-kicker" data-i18n="tt.kicker">K-HOTSPOTS · 미리보기</span>
           <h2 class="sec-t" id="ttTitle"><span data-i18n="tt.title">📍 인기 핫플 미리보기</span></h2>
-          <p class="sec-sub" data-i18n="tt.sub">에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.</p>
+          <p class="sec-sub" data-i18n="tt.sub">에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(i am Trip Regent)에서.</p>
         </div>
-        <a class="tt-cta" href="./trip/" data-i18n="tt.cta">한국 여행의 모든 것 · 앱 설치 ↗</a>
+        <a class="tt-cta" href="./trip/" data-i18n="tt.cta">한국 여행 치트키 · 앱 설치 ↗</a>
       </div>
       <div class="tt-grid">
         <a class="tt-card" href="./trip/#after-spots"><span class="tt-cat" data-i18n="tt.c1">☕ 럭셔리 카페</span><b data-i18n="tt.1.name">디올 성수 (Dior Seongsu + Café Dior)</b><small data-i18n="tt.1.area">성수</small><span class="tt-pop"><em data-i18n="tt.popLbl">인기·추천도</em><i aria-hidden="true">★★★★★</i><u>5.0</u></span><p><span aria-hidden="true">📸</span> <span data-i18n="tt.1.pose">정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.</span></p></a>
@@ -2636,7 +2643,7 @@ html[lang] .tt-card p{color:#6B7684!important}
         </select>
       </div>
       <div class="fta-col fta-right">
-        <div class="fta-brand">iamregent<small class="fta-tag" data-i18n="f.tagline">K-라이프스타일 쇼핑몰</small></div>
+        <div class="fta-brand">iamregent<small class="fta-tag" data-i18n="f.tagline">태국을 위한 K-라이프스타일 쇼핑몰</small></div>
         <a class="fta-pill fta-sns" href="https://www.instagram.com/iamregent.th" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>@iamregent.th</a>
         <button class="fta-pill fta-act" type="button" onclick="startInstall()" data-i18n="f.app">모바일 앱 설치</button>
         <button class="fta-pill fta-act" type="button" onclick="openOv('brandOv')" data-i18n="foot.brandZone">브랜드 입점 문의</button>
@@ -3010,7 +3017,7 @@ var META_DESC = {
   th: 'K-Beauty · K-Fashion · K-POP · K-Food ส่งไวจากสต็อกกรุงเทพฯ ใน 1–2 วัน รวมส่งจากเกาหลี ซื้อร่วมกันแบบพรีเพด และฝากซื้อจากเกาหลี ฟรีค่าส่งเมื่อครบ ฿499'
 };
 var OG_LOCALES = { ko: 'ko_KR', en: 'en_US', th: 'th_TH' };
-var OG_TAGLINE = { ko: 'K-라이프스타일 쇼핑몰', en: 'K-Lifestyle Shopping Mall', th: 'ช้อปปิ้งมอลล์ K-Lifestyle' };
+var OG_TAGLINE = { ko: '태국을 위한 K-라이프스타일 쇼핑몰', en: 'K-Lifestyle Shopping Mall for Thailand', th: 'ศูนย์รวมสินค้าไลฟ์สไตล์เกาหลีสำหรับคนไทย' };
 var SHOP_MAIL = 'info@regentinter.com';
 var FREE_SHIP = 499;
 var BASE_SHIP = 35;
@@ -3110,7 +3117,7 @@ var STR = {
     'f.cs': '고객센터', 'f.hours': '평일 09:00 – 18:00 (방콕 시간)', 'f.order': '주문 조회',
     'f.shipinfo': '배송·결제 안내', 'f.faq': '자주 묻는 질문 (FAQ)', 'f.contact': '1:1 문의',
     'f.shop': '쇼핑몰 안내', 'f.company': '회사소개', 'f.about': 'Regent International 소개',
-    'f.fam': '패밀리 사이트', 'f.famH': '패밀리 사이트', 'f.tagline': 'K-라이프스타일 쇼핑몰',
+    'f.fam': '패밀리 사이트', 'f.famH': '패밀리 사이트', 'f.tagline': '태국을 위한 K-라이프스타일 쇼핑몰',
     'f.app': '모바일 앱 설치',
     'f.terms': '이용약관', 'f.privacy': '개인정보처리방침', 'f.youth': '청소년보호·운영정책',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
@@ -3406,7 +3413,7 @@ var STR = {
     'f.cs': 'Customer Service', 'f.hours': 'Mon–Fri 09:00 – 18:00 (Bangkok time)', 'f.order': 'Track order',
     'f.shipinfo': 'Shipping & payment', 'f.faq': 'FAQ', 'f.contact': 'Chat with us',
     'f.shop': 'Explore', 'f.company': 'About us', 'f.about': 'About Regent International',
-    'f.fam': 'Family Site', 'f.famH': 'Family Sites', 'f.tagline': 'K-Lifestyle Shopping Mall',
+    'f.fam': 'Family Site', 'f.famH': 'Family Sites', 'f.tagline': 'K-Lifestyle Shopping Mall for Thailand',
     'f.app': 'Get the app',
     'f.terms': 'Terms of Use', 'f.privacy': 'Privacy Policy', 'f.youth': 'Youth Protection',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
@@ -3466,7 +3473,7 @@ var STR = {
     'done.lead': 'Your order is ready! Tap the button below to send it by email. You can also DM your order number to @iamregent.th on Instagram and we\'ll check it right away.',
     'done.no': 'Order no.', 'done.send': '📧 Send order by email', 'done.copy': '📋 Copy order',
     'done.hint': 'If your mail app doesn\'t open, copy the order and send it to info@regentinter.com. You can also DM your order number to @iamregent.th on Instagram.',
-    'done.after': 'We check stock as soon as we receive it and reply within a day. Please quote your order number.',
+    'done.after': 'We check stock as soon as we receive your order and reply within a day. Please quote your order number.',
     'done.close': 'Close',
     'eml.subject': '[iamregent] Order {no}', 'eml.header': '[iamregent order]',
     'eml.items': '■ Items', 'eml.sum': 'Subtotal: ฿{sub}\nShipping: {ship}\nTotal: ฿{total}',
@@ -3492,16 +3499,16 @@ var STR = {
     'hs.cardS': 'The preorder desk for the Korean traditional dance experience program by Hansamo Dance Company. Tell us how many people will join and your preferred timing, and our team will confirm and follow up.',
     'hs.li1': 'Korean traditional dance experience program by Hansamo Dance Company',
     'hs.li2': 'Participants and preferred timing are confirmed by our team after you register',
-    'hs.li3': 'Your reservation is confirmed after a partial deposit — the deposit is advised separately after you register',
-    'hs.li4': 'Deposit (cash · transfer · PromptPay QR) is advised separately after your reservation is received',
-    'hs.depositNote': 'The deposit rate is not fixed yet — we do not quote an amount here; after you register, our team will advise the deposit (cash · transfer · PromptPay QR) and the schedule.',
+    'hs.li3': 'Your reservation is confirmed after a partial deposit — the deposit will be advised separately after you register',
+    'hs.li4': 'Deposit (cash · transfer · PromptPay QR) will be advised separately after your reservation is received',
+    'hs.depositNote': 'The deposit amount is not yet fixed — we do not quote an amount here; after you register, our team will advise the deposit (cash · transfer · PromptPay QR) and the schedule.',
     'hs.name': 'Name *', 'hs.phone': 'Contact (phone · LINE · WhatsApp) *', 'hs.people': 'Participants *', 'hs.date': 'Preferred timing', 'hs.program': 'Request type',
     'hs.p1': 'Join the class', 'hs.p2': 'Preorder', 'hs.p3': 'Group session', 'hs.p4': 'Decide after consultation',
     'hs.memo': 'Memo (optional)', 'hs.memoPh': 'Preferred timing, number of participants or questions (optional)',
-    'hs.submit': 'Submit preorder', 'hs.note': 'Sign in to register. After you register, the deposit (cash · transfer · PromptPay QR) is advised separately.',
+    'hs.submit': 'Submit preorder', 'hs.note': 'Sign in to register. After you register, the deposit (cash · transfer · PromptPay QR) will be advised separately.',
     'hs.needName': 'Please enter your name and contact.', 'hs.needLogin': 'Please sign in to register your preorder — use Sign in / Join.',
     'hs.working': 'Sending…', 'hs.doneT': 'Your preorder is received',
-    'hs.doneS': 'Reference {no} · the deposit (cash · transfer · PromptPay QR) will be advised separately after we receive it.',
+    'hs.doneS': 'Reference {no} · the deposit (cash · transfer · PromptPay QR) will be advised after we receive your order.',
     'hs.fail': 'Could not register. Please try again in a moment.', 'hs.item': 'Learn Korean Traditional Dance',
     'hsc.brand': 'Experience Program', 'hsc.name': 'Learn Korean Traditional Dance', 'hsc.badge': 'Preorders open',
     'hsc.price': 'Advised after registration', 'hsc.cta': 'Preorder', 'hsc.ship': 'Hansamo Dance Company · partial deposit',
@@ -3547,7 +3554,7 @@ var STR = {
     'alert.btn': 'Get alerts', 'alert.title': 'New-drop alerts',
     'alert.lead': 'Be first to know about new drops, deals and group buys.',
     'alert.newT': 'New & restocked', 'alert.newD': 'New arrivals and restock news',
-    'alert.dealT': 'Today\'s deals', 'alert.dealD': 'One hot deal a day, refreshed at midnight',
+    'alert.dealT': 'Today\'s deals', 'alert.dealD': 'One hot deal a day',
     'alert.gbT': 'Group Buy closing', 'alert.gbD': 'A nudge before a group buy closes',
     'alert.label': 'Email or LINE ID', 'alert.ph': 'you@example.com or LINE ID',
     'alert.submit': 'Sign me up', 'alert.need': 'Please add an email or LINE ID',
@@ -3572,7 +3579,7 @@ var STR = {
     'lo.subject': '[iamregent] Lookup {no}', 'lo.body': 'Hi! Could you check the status of the number below?\n\nNumber: {no}\n\nName:\nContact:\n\nThanks!',
 
     'brand.title': 'Sell on iamregent', 'brand.headline': 'Your Korean brand, straight to Thai shoppers 10–30',
-    'brand.lead': 'iamregent is run directly by our Bangkok company and gives Korean brands a storefront for Thai shoppers in their teens and twenties. We handle logistics, local payment and customer service in Bangkok.',
+    'brand.lead': 'iamregent is run directly by our Bangkok company and gives Korean brands a storefront for Thai shoppers in their 10s to 30s. We handle logistics, local payment and customer service in Bangkok.',
     'brand.pending': 'Terms, commission and payout schedules are agreed directly.',
     'brand.mailBtn': '📧 Email us about partnering',
     'brand.mailHint': 'Tell us your brand, products and timing — we reply fast.',
@@ -3614,11 +3621,11 @@ var STR = {
   th: {
     'launch.banner': 'เตรียมเปิดตัวอย่างเป็นทางการราว ม.ค. 2027',
     'util.note': 'ดูแลโดยบริษัทเราที่กรุงเทพฯ · สินค้าเกาหลีแท้ 100%',
-    'util.order': 'เช็กคำสั่งซื้อ', 'util.brand': 'สำหรับแบรนด์', 'util.home': 'regentinter.com',
+    'util.order': 'เช็กคำสั่งซื้อ', 'util.brand': 'ติดต่อลงสินค้า', 'util.home': 'regentinter.com',
     'search.ph': 'ค้นหาไอเท็มเกาหลี แบรนด์ หรือหมวดหมู่', 'cart.label': 'ตะกร้า', 'search.label': 'ค้นหา',
     'nav.cat': 'หมวดหมู่', 'nav.rank': 'อันดับฮิต', 'nav.deal': 'ดีลวันนี้',
     'nav.bkk': 'ส่งไวจาก กทม.', 'nav.kr': 'รวมส่งจากเกาหลี', 'nav.group': 'ซื้อร่วมกัน', 'nav.groupPill': 'พรีเพด',
-    'nav.req': 'ฝากซื้อจากเกาหลี', 'nav.reqPill': 'รีเควสต์', 'nav.new': 'ใหม่ • กำลังจะมา',
+    'nav.req': 'ฝากซื้อจากเกาหลี', 'nav.reqPill': 'รีเควสต์', 'nav.new': 'ใหม่ · กำลังจะมา',
 
 
     'hc1.kicker': 'NEW DROP · ดิสนีย์ & ซานริโอ', 'hc1.title': 'ดิสนีย์ & ซานริโอ ของใหม่',
@@ -3628,11 +3635,11 @@ var STR = {
     'hc3.kicker': 'K-LIVING & เครื่องเขียน', 'hc3.title': 'ของใช้บ้าน & เครื่องเขียน',
     'hc3.sub': 'สมุดคัดลายมือกลอนเกาหลี · กล่องยา มายเมโลดี้ · ก้านไม้หอม', 'hc3.cta': 'ดูของใช้บ้าน →',
     'hc4.kicker': 'พรีเพด ซื้อร่วมกัน', 'hc4.title': 'รวมส่ง + ซื้อร่วมกัน',
-    'hc4.sub': 'คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · ก้านไม้หอม ราคาพรีเพด', 'hc4.cta': 'ดูซื้อร่วมกัน →',
-    'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — โต๊ะรับคำขอ',
+    'hc4.sub': 'คาร์ดิแกน · แฟ้มสะสมการ์ด · ก้านไม้หอม ราคาพรีเพด', 'hc4.cta': 'ดูซื้อร่วมกัน →',
+    'hc5.kicker': 'ฝากซื้อจากเกาหลี', 'hc5.title': 'ฝากซื้อ — มุมรับคำขอ',
     'hc5.sub': 'พิมพ์ชื่อสินค้าที่อยากได้ เราหาให้จากเกาหลี', 'hc5.cta': 'ส่งคำขอฝากซื้อ →',
     'hc0.kicker': 'Hansamo Dance Company · โปรแกรมประสบการณ์', 'hc0.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
-    'hc0.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมเท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
+    'hc0.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) — ตอนนี้เปิดรับจองล่วงหน้าเท่านั้น', 'hc0.cta': 'จองล่วงหน้า →',
     'qk.beauty': 'K-BEAUTY', 'hc.prev': 'แบนเนอร์ก่อนหน้า', 'hc.next': 'แบนเนอร์ถัดไป',
 
     'deal.title': 'ดีลพิเศษวันนี้', 'deal.left': 'เหลือเวลา',
@@ -3641,7 +3648,7 @@ var STR = {
     'rank.title': 'อันดับยอดนิยม', 'rank.sub': 'สินค้าที่คนเปิดดูเยอะที่สุดบน iamregent',
     'rank.titleBkk': '⚡ ของพร้อมส่งจาก กทม.', 'rank.subBkk': 'มีของรออยู่ในคลังกรุงเทพฯ ออกของวันถัดไป',
     'rank.titleKr': '✈️ ไอเท็มรวมส่งจากเกาหลี', 'rank.subKr': 'รวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว',
-    'rank.titleNew': '🆕 สินค้าใหม่ • เร็วๆ นี้', 'rank.subNew': 'ไอเท็มใหม่จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อน',
+    'rank.titleNew': '🆕 สินค้าใหม่ · เร็วๆ นี้', 'rank.subNew': 'ไอเท็มใหม่จะทยอยเปิดขายตามลำดับหลังขึ้นทะเบียนนำเข้าเรียบร้อย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อน',
     'sort.pop': 'ยอดนิยม', 'sort.low': 'ราคาต่ำไปสูง', 'sort.high': 'ราคาสูงไปต่ำ', 'sort.new': 'มาใหม่',
     'chip.all': 'ทั้งหมด', 'chip.bkk': '⚡ สต็อก กทม.', 'chip.kr': '✈️ รวมส่ง',
     'chip.gb': '💎 ซื้อร่วมกัน', 'chip.soon': '🆕 เร็ว ๆ นี้',
@@ -3650,20 +3657,20 @@ var STR = {
     'add': '+ หยิบใส่ตะกร้า', 'add.long': 'หยิบใส่ตะกร้า', 'soon.cta': 'แจ้งเตือนฉัน',
     'card.bkk': '⚡ กทม. 1–2 วัน', 'card.kr': '✈️ รวมส่งจากเกาหลี 5–7 วัน',
     'card.thkr': '✈️ ส่งตรงไปเกาหลี', 'card.krkr': '🚚 ส่งในเกาหลี 1–2 วัน',
-    'route.bkk': '⚡ ไทย→ไทย • ส่งด่วนจากกทม.', 'route.kr': '✈️ เกาหลี→ไทย • รวมส่งจากเกาหลี',
-    'route.thkr': '✈️ ไทย→เกาหลี • ส่งตรงจากไทย', 'route.krkr': '🚚 เกาหลี→เกาหลี • ส่งในเกาหลี',
+    'route.bkk': '⚡ ไทย→ไทย · ส่งด่วนจากกทม.', 'route.kr': '✈️ เกาหลี→ไทย · รวมส่งจากเกาหลี',
+    'route.thkr': '✈️ ไทย→เกาหลี · ส่งตรงจากไทย', 'route.krkr': '🚚 เกาหลี→เกาหลี · ส่งในเกาหลี',
     'route.sub': 'เลือกตามเส้นทางจัดส่ง',
     'chip.r.bkk': 'ไทย→ไทย', 'chip.r.kr': 'เกาหลี→ไทย', 'chip.r.thkr': 'ไทย→เกาหลี', 'chip.r.krkr': 'เกาหลี→เกาหลี',
     'grid.routeEmptyT': 'ยังไม่มีสินค้าในเส้นทางนี้',
     'grid.routeEmptyD': 'อยากได้อะไรฝากซื้อไว้ได้เลย เดี๋ยวเราหาให้ แล้วแจ้งราคากับกำหนดส่งให้',
     'grid.routeEmptyBtn': 'ฝากซื้อสินค้า',
-    'util.route': '📍 ไทย • เกาหลี',
+    'util.route': '📍 ไทย · เกาหลี',
     'ship.thkr': 'สต็อกอยู่ที่คลังไทย ส่งตรงจากไทยไปเกาหลี เราจะแจ้งกำหนดส่งและค่าส่งให้ทราบหลังสั่งซื้อ',
-    'ship.krkr': 'สต็อกคลังเกาหลี • ส่งในเกาหลี 1–2 วัน • ฟรีเมื่อครบ ฿499',
-    'ship.bkk': 'ของพร้อมส่งที่คลังกรุงเทพฯ • ออกของวันถัดไป • ส่งในไทย 1–2 วัน (Flash / J&T) • ฟรีเมื่อครบ ฿499',
-    'ship.kr': 'รวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ประมาณ 5–7 วัน + ส่งในไทย 1–2 วัน • ฟรีเมื่อครบ ฿499',
+    'ship.krkr': 'สต็อกคลังเกาหลี · ส่งในเกาหลี 1–2 วัน · ฟรีเมื่อครบ ฿499',
+    'ship.bkk': 'ของพร้อมส่งที่คลังกรุงเทพฯ · ออกของวันถัดไป · ส่งในไทย 1–2 วัน (Flash / J&T) · ฟรีเมื่อครบ ฿499',
+    'ship.kr': 'รวมออเดอร์ที่คลังเกาหลีแล้วส่งเป็นกล่องเดียว ประมาณ 5–7 วัน + ส่งในไทย 1–2 วัน · ฟรีเมื่อครบ ฿499',
 
-    'gb.title': 'ซื้อร่วมกัน • ราคาพรีเพด',
+    'gb.title': 'ซื้อร่วมกัน · ราคาพรีเพด',
     'gb.sub': 'พอมีคนอยากได้ไอเท็มเดียวกันหลายคน เรารวมออเดอร์นำเข้าให้ และคุณจ่ายถูกกว่าราคาปกติ',
     'gb.reqLink': 'หาไอเท็มที่อยากได้ไม่เจอ?',
     'gb.foot': '* แต่ละรอบปิดรับวันที่ 23:59 (เวลาไทย) ของวันสิ้นเดือน หากไม่ครบจำนวนเป้าหมาย เราคืนเงินเต็มจำนวน 100% ให้อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง) คำสั่งซื้อพรีเพดจะยืนยันหลังตรวจยอดโอน',
@@ -3702,7 +3709,7 @@ var STR = {
     'f.cs': 'ฝ่ายบริการลูกค้า', 'f.hours': 'จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)', 'f.order': 'เช็กคำสั่งซื้อ',
     'f.shipinfo': 'จัดส่งและการจ่ายเงิน', 'f.faq': 'คำถามที่พบบ่อย', 'f.contact': 'ติดต่อเรา',
     'f.shop': 'เลือกดูสินค้า', 'f.company': 'เกี่ยวกับเรา', 'f.about': 'เกี่ยวกับ Regent International',
-    'f.fam': 'เว็บไซต์ในเครือ', 'f.famH': 'เว็บไซต์ในเครือ', 'f.tagline': 'ช้อปปิ้งมอลล์ K-Lifestyle',
+    'f.fam': 'เว็บไซต์ในเครือ', 'f.famH': 'เว็บไซต์ในเครือ', 'f.tagline': 'ศูนย์รวมสินค้าไลฟ์สไตล์เกาหลีสำหรับคนไทย',
     'f.app': 'โหลดแอปมือถือ',
     'f.terms': 'ข้อกำหนดการใช้งาน', 'f.privacy': 'นโยบายความเป็นส่วนตัว', 'f.youth': 'นโยบายคุ้มครองเยาวชน',
     'f.copy': '© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.',
@@ -3714,7 +3721,7 @@ var STR = {
     'c.send': 'ส่งทางอีเมล', 'c.note': 'ถ้าแอปอีเมลเปิดขึ้น กดส่งได้เลย ถ้าไม่เปิด ส่งมาที่ info@regentinter.com หรือส่งข้อความมาที่ DM Instagram @iamregent.th ก็ได้',
     'c.err': 'พิมพ์ข้อความก่อนน้า',
     'c.subject': '[iamregent] สอบถาม', 'c.body': 'สวัสดีทีม iamregent\n\n{msg}\n\nชื่อ: {name}\nช่องทางติดต่อ: {contact}\n{ref}',
-    'c.ref': 'คุณรู้จัก iamregent จากช่องทางไหน?', 'c.refHint': 'ไม่บังคับ — ช่วยให้เราดูแลท่านได้ดีขึ้น',
+    'c.ref': 'คุณรู้จัก iamregent จากช่องทางไหน?', 'c.refHint': 'ไม่บังคับ — ช่วยให้เราดูแลคุณได้ดีขึ้น',
     'ref.select': 'กรุณาเลือก', 'ref.website': 'เว็บไซต์ทางการ / เข้าชมโดยตรง', 'ref.google': 'ค้นหาผ่าน Google', 'ref.naver': 'ค้นหาผ่าน Naver',
     'ref.facebook': 'โซเชียลมีเดีย · Facebook', 'ref.instagram': 'โซเชียลมีเดีย · Instagram', 'ref.tiktok': 'โซเชียลมีเดีย · TikTok', 'ref.yl': 'โซเชียลมีเดีย · YouTube / LINE',
     'ref.influencer': 'แนะนำจากอินฟลูเอนเซอร์ / ครีเอเตอร์', 'ref.partner': 'แนะนำจากคู่ค้า / พันธมิตรทางธุรกิจ', 'ref.personal': 'แนะนำจากคนรู้จัก', 'ref.other': 'อื่น ๆ',
@@ -3727,13 +3734,13 @@ var STR = {
     'tk.btn': 'เช็กเลย', 'tk.err': 'เลือกวันที่สั่งก่อนน้า',
     'tk.note': '* ระยะเวลาอาจเปลี่ยนแปลง พัสดุรวมออกสัปดาห์ละ 1 ครั้ง และส่งในไทยด้วย Flash / J&T ภายใน 1–2 วัน',
 
-    'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand • 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
+    'trust.1t': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'trust.1d': 'Regent International Thailand · 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310',
     'trust.2t': 'ของแท้จากเกาหลี', 'trust.2d': 'เราคัดและแพ็กจากคลังเกาหลีโดยตรง',
     'trust.3t': 'เลือกชำระเงินได้ตามสะดวก', 'trust.3d': 'จ่ายเมื่อของมาถึงผ่านพร้อมเพย์หรือเก็บเงินปลายทาง หรือจ่ายล่วงหน้าเพื่อล็อกราคาพิเศษ',
-    'trust.4t': 'รวมส่งจากเกาหลี • สต็อก กทม.', 'trust.4d': 'รวมออเดอร์จากเกาหลีเป็นกล่องเดียวช่วยลดค่าส่ง และไอเท็มขายดีส่งจากคลังกรุงเทพฯ ใน 1–2 วัน ฟรีเมื่อครบ ฿499',
+    'trust.4t': 'รวมส่งจากเกาหลี · สต็อก กทม.', 'trust.4d': 'รวมออเดอร์จากเกาหลีเป็นกล่องเดียวช่วยลดค่าส่ง และไอเท็มขายดีส่งจากคลังกรุงเทพฯ ใน 1–2 วัน ฟรีเมื่อครบ ฿499',
 
     'cart.title': '🛒 ตะกร้าสินค้า', 'cart.empty': 'ยังไม่มีสินค้าในตะกร้า', 'cart.emptyT': 'เลือกสินค้าที่ถูกใจแล้วเริ่มช้อปกันเลย',
-    'cart.items': 'ตะกร้า • {n} ชิ้น', 'cart.item1': 'ตะกร้า • 1 ชิ้น',
+    'cart.items': 'ตะกร้า · {n} ชิ้น', 'cart.item1': 'ตะกร้า · 1 ชิ้น',
     'cart.sub': 'ยอดสินค้า', 'cart.ship': 'ค่าส่ง', 'cart.free': 'ฟรี', 'cart.total': 'ยอดรวม',
     'cart.checkout': 'สั่งซื้อเลย', 'cart.remove': 'เอาออก', 'cart.keep': 'เลือกดูสินค้าต่อ',
     'cart.freeHint': 'เพิ่มอีก ฿{amt} ก็ได้ส่งฟรีแล้ว!', 'cart.freeDone': 'ได้ส่งฟรีแล้ว! 🎉',
@@ -3775,15 +3782,15 @@ var STR = {
     'detail.pay': 'พร้อมเพย์ QR หรือเก็บเงินปลายทาง — จ่ายหลังตรวจของ จ่ายล่วงหน้า (Prepaid) รับส่วนลดพิเศษ',
     'detail.soon': 'จะเริ่มขายหลังขึ้นทะเบียนนำเข้าไทยเรียบร้อย ฝากคำขอไว้ตอนนี้ เดี๋ยวเราทักหาคุณก่อนเลยตอนของถึง',
     'pdp.back': 'กลับไปช้อปต่อ', 'pdp.tab1': 'รายละเอียด', 'pdp.tab2': 'ข้อมูลสินค้า', 'pdp.tab3': 'จัดส่ง & จ่ายเงิน',
-    'pdp.optTitle': 'ตัวเลือก', 'pdp.optReq': 'จำเป็น', 'pdp.optPick': 'เลือกตัวเลือก', 'pdp.optNone': 'สินค้าเดียว • ไม่มีตัวเลือก',
+    'pdp.optTitle': 'ตัวเลือก', 'pdp.optReq': 'จำเป็น', 'pdp.optPick': 'เลือกตัวเลือก', 'pdp.optNone': 'สินค้าเดียว · ไม่มีตัวเลือก',
     'pdp.optNeed': 'เลือกตัวเลือกก่อนน้า', 'pdp.buy': 'ซื้อเลย', 'pdp.cart': 'หยิบใส่ตะกร้า', 'pdp.wish': 'ถูกใจ',
     'pdp.total': 'ยอดรวม', 'pdp.infoT': 'ข้อมูลสินค้า', 'pdp.detailT': 'รายละเอียดสินค้า', 'pdp.shipT': 'จัดส่ง & จ่ายเงิน',
     'pdp.buyT': 'การซื้อ', 'pdp.payShort': 'พร้อมเพย์หรือเก็บเงินปลายทาง (จ่ายหลังตรวจของ)',
 
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
     'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'สินค้าหมด · เตรียมเปิดเร็ว ๆ นี้', 'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
-    'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดสินค้าหมด (SOLD OUT) — รับเฉพาะจองล่วงหน้า เรียนเต้นระบำเกาหลีแบบดั้งเดิม',
-    'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) ทั้งหมด ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
+    'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดหมดแล้ว (SOLD OUT) — เปิดรับจองล่วงหน้าสำหรับคลาสเรียนเต้นระบำเกาหลี',
+    'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'คลาสทั่วไปเต็มหมดแล้ว (SOLD OUT) ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
     'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · จองล่วงหน้า',
     'hs.cardS': 'ช่องทางจองล่วงหน้าสำหรับโปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company แจ้งจำนวนผู้เข้าร่วมและช่วงเวลาที่ต้องการไว้ได้เลย ทีมงานจะตรวจสอบและติดต่อกลับ',
     'hs.li1': 'โปรแกรมประสบการณ์เต้นระบำเกาหลีแบบดั้งเดิม โดย Hansamo Dance Company',
@@ -3811,16 +3818,16 @@ var STR = {
 
     'share.btn': 'แชร์', 'share.shareT': 'แชร์ไอเท็มนี้', 'share.bar': 'แชร์',
     'share.gift': 'ส่งเป็นของขวัญ', 'share.detail': 'รายละเอียด',
-    'zoom.btn': 'ขยาย', 'zoom.aria': 'ดูภาพสินค้าขนาดใหญ่', 'zoom.hint': 'วางเมาส์เพื่อซูม • คลิกเพื่อดูภาพใหญ่',
+    'zoom.btn': 'ขยาย', 'zoom.aria': 'ดูภาพสินค้าขนาดใหญ่', 'zoom.hint': 'วางเมาส์เพื่อซูม · คลิกเพื่อดูภาพใหญ่',
     'zoom.tag': 'ซูม 2.4×', 'zoom.lbTitle': 'ซูมภาพสินค้า', 'zoom.close': 'ปิด',
     'zoom.in': 'ขยาย', 'zoom.out': 'ย่อ', 'zoom.reset': 'รีเซ็ตการซูม',
-    'zoom.hd': 'เลื่อนล้อหรือดับเบิลคลิกเพื่อซูม • ลากเพื่อเลื่อนดู', 'zoom.ht': 'สองนิ้วหรือแตะสองครั้งเพื่อซูม • ลากเพื่อเลื่อน',
+    'zoom.hd': 'เลื่อนล้อหรือดับเบิลคลิกเพื่อซูม · ลากเพื่อเลื่อนดู', 'zoom.ht': 'สองนิ้วหรือแตะสองครั้งเพื่อซูม · ลากเพื่อเลื่อน',
     'wish.btn': 'ถูกใจ', 'wish.added': 'บันทึกในรายการที่ถูกใจแล้ว', 'wish.removed': 'เอาออกจากรายการที่ถูกใจแล้ว',
     'gift.coTitle': '🎁 สั่งเป็นของขวัญ', 'gift.title': 'สั่งซื้อเป็นของขวัญ', 'gift.lead': 'เราส่งตรงถึงมือผู้รับเลย กรอกข้อมูลผู้รับกับข้อความของขวัญได้เลย',
-    'gift.to': 'ผู้รับ (ชื่อ • เบอร์ติดต่อ)', 'gift.toPh': 'เช่น สมชาย 081-234-5678',
+    'gift.to': 'ผู้รับ (ชื่อ · เบอร์ติดต่อ)', 'gift.toPh': 'เช่น สมชาย 081-234-5678',
     'gift.msg': 'ข้อความของขวัญ (ไม่บังคับ)', 'gift.msgPh': 'เช่น สุขสันต์วันเกิด!',
     'gift.errTo': 'ใส่ชื่อและเบอร์ติดต่อผู้รับก่อนน้า', 'gift.emlLabel': 'สั่งซื้อเป็นของขวัญ',
-    'gift.done': '🎁 สั่งซื้อเป็นของขวัญ • ผู้รับ: ', 'gift.msgLabel': 'ข้อความ: ',
+    'gift.done': '🎁 สั่งซื้อเป็นของขวัญ · ผู้รับ: ', 'gift.msgLabel': 'ข้อความ: ',
     'pdsec.kicker': 'รายละเอียดสินค้า', 'pdsec.title': 'รายละเอียดสินค้า', 'pdsec.badges': 'จุดเด่นที่ต้องรู้', 'pdsec.specs': 'ข้อมูลจำเพาะ',
     'pdsec.usage': 'วิธีใช้', 'pdsec.caution': 'ข้อควรระวัง', 'pdsec.brand': 'แบรนด์', 'pdsec.cat': 'หมวดหมู่',
     'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ราคาปกติ', 'pdsec.seller': 'ผู้ขาย',
@@ -3842,8 +3849,8 @@ var STR = {
     'hd.my': 'บัญชีของฉัน', 'hd.loginNeed': 'เข้าสู่ระบบก่อนน้า',
     'alert.btn': 'รับแจ้งเตือน', 'alert.title': 'แจ้งเตือนไอเท็มใหม่',
     'alert.lead': 'รู้ก่อนใครเรื่องไอเท็มใหม่ ดีลเด็ด และรอบซื้อร่วมกัน',
-    'alert.newT': 'ไอเท็มใหม่ • เติมสต็อก', 'alert.newD': 'แจ้งเมื่อมีของใหม่หรือเติมสต็อก',
-    'alert.dealT': 'ดีลพิเศษวันนี้', 'alert.dealD': 'วันละ 1 ดีลพิเศษ รีเฟรชทุกเที่ยงคืน',
+    'alert.newT': 'ไอเท็มใหม่ · เติมสต็อก', 'alert.newD': 'แจ้งเมื่อมีของใหม่หรือเติมสต็อก',
+    'alert.dealT': 'ดีลพิเศษวันนี้', 'alert.dealD': 'วันละ 1 ดีลพิเศษ',
     'alert.gbT': 'จะปิดรอบซื้อร่วมกัน', 'alert.gbD': 'เตือนก่อนรอบซื้อร่วมกันปิด',
     'alert.label': 'อีเมลหรือ LINE ID', 'alert.ph': 'you@example.com หรือ LINE ID',
     'alert.submit': 'สมัครเลย', 'alert.need': 'ใส่อีเมลหรือ LINE ID ก่อนน้า',
@@ -3852,10 +3859,10 @@ var STR = {
     'alert.mail': 'ส่งไปที่ info@regentinter.com', 'alert.hint': 'ยกเลิกการรับแจ้งเตือนได้ทุกเมื่อ',
     'sel.name': 'REGENT INTERNATIONAL COMPANY LIMITED · กรรมการผู้มีอำนาจ Gornrawan Khemkaw',
     'sel.reg': 'เลขทะเบียนนิติบุคคล', 'sel.addr': 'ที่ตั้งสำนักงานใหญ่',
-    'sel.email': 'อีเมล', 'sel.web': 'เว็บไซต์', 'sel.retT': 'เปลี่ยน • คืนสินค้า',
+    'sel.email': 'อีเมล', 'sel.web': 'เว็บไซต์', 'sel.retT': 'เปลี่ยน · คืนสินค้า',
     'sel.retD': 'ยกเลิกได้ตลอดก่อนออกของ คำสั่งซื้อซื้อร่วมกันแบบพรีเพดหากไม่ถึงเป้าหมายหรือยกเลิก จะคืนเงินเต็มจำนวนให้อัตโนมัติภายใน 3 วันทำการ ไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง) หากสินค้าเสียหายหรือส่งผิดชิ้น ถ่ายรูปในวันที่ได้รับส่งมาที่ info@regentinter.com หรือ DM Instagram @iamregent.th เราจะส่งใหม่หรือคืนเงินเต็มจำนวนให้ (กรณีเก็บเงินปลายทาง ตรวจพัสดุต่อหน้าพนักงานส่งของ)',
     'pdsec.notice': 'iamregent (Regent International) ตรวจสอบและแปลข้อมูลสินค้าของแท้ให้ หากพบว่าไม่ใช่ของแท้ คืนเงินเต็มจำนวน อยากได้ข้อมูลเพิ่มเติม ถามใน Q&A ได้เลย',
-    'share.msg': '{name} • {price}\niamregent — ไอเท็มเกาหลีที่คัดมาเพื่อคนไทย ส่งจากกรุงเทพฯ',
+    'share.msg': '{name} · {price}\niamregent — ไอเท็มเกาหลีที่คัดมาเพื่อคนไทย ส่งจากกรุงเทพฯ',
     'share.line': 'ส่งทาง LINE', 'share.copy': 'คัดลอกลิงก์', 'share.fb': 'Facebook', 'share.wa': 'WhatsApp',
     'share.native': 'เปิดแผงแชร์ของเครื่อง', 'share.preview': 'ตัวอย่างลิงก์',
     'share.copied': 'คัดลอกลิงก์แล้ว วางใน LINE หรือ DM Instagram ได้เลย',
@@ -3899,12 +3906,12 @@ var STR = {
     'soonT.note': '* สินค้าเร็ว ๆ นี้ยังไม่เปิดขาย กดแจ้งเตือนฉันไว้ได้เลย เดี๋ยวเราทักหาคุณก่อนเมื่อของถึง',
     'grid.soonEmptyT': 'ไอเท็มใหม่ในหมวดนี้กำลังจะมา',
     'grid.soonEmptyD': 'ตอนนี้ยังไม่มีสินค้าที่พร้อมขายในหมวดนี้ ลองดูของที่กำลังจะมาก่อนได้เลย',
-    'grid.soonEmptyBtn': 'ดูไอเท็มใหม่ • กำลังจะมา',
+    'grid.soonEmptyBtn': 'ดูไอเท็มใหม่ · กำลังจะมา',
     'dm.label': '📷 ส่ง DM ถึง @iamregent.th ใน Instagram',
     'f.famGoeunName': 'Goeunshop โกอึนช้อป', 'f.famGoeunRole': 'เอาท์เล็ตสไตล์โกดังสินค้าเกาหลีในกรุงเทพฯ',
     'install.qIos': 'แชร์ (□↑) → เพิ่มไปยังหน้าจอโฮม', 'install.qAnd': 'เมนู ⋮ → ติดตั้งแอป',
-    'pdsec.complianceT': '🛡️ โปรดตรวจสอบก่อนใช้',
-    'pdsec.compliance': 'สินค้าของแท้ตามล็อตการนำเข้า · iamregent ตรวจและแพ็กเองจากคลังเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนใช้ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
+    'pdsec.complianceT': '🛡️ โปรดตรวจสอบก่อนซื้อ',
+    'pdsec.compliance': 'สินค้าของแท้ 100% – iamregent ตรวจสอบและแพ็กเองโดยตรงจากคลังสินค้าเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนซื้อ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
   }
 };
 </script>
@@ -4484,13 +4491,13 @@ var POLICIES = {
 };
 
 
-/* [2026-12-27] 한국 여행의 모든 것 → 전용 웹앱 ./trip/ 진입 (핫플·인증샷·이동 가이드는 trip 안으로 분리) */
-Object.assign(STR.ko, {"nav.trip": "한국 여행의 모든 것", "qk.trip": "한국 여행", "hc6.kicker": "KOREA TRAVEL · 여행 가이드", "hc6.title": "한국 여행의 모든 것", "hc6.sub": "핫플 17곳 · 이동 5종 · 인증샷 · 출발 전 준비물", "hc6.cta": "여행 가이드 보기 →", "rq.tripMemo": "한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요."});
-Object.assign(STR.en, {"nav.trip": "Korea Trip Guide", "qk.trip": "Korea Travel", "hc6.kicker": "KOREA TRAVEL · TRAVEL GUIDE", "hc6.title": "All About Korea Trip", "hc6.sub": "17 hotspots · 5 transit guides · photos · pre-trip essentials", "hc6.cta": "View travel guide →", "rq.tripMemo": "Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date."});
-Object.assign(STR.th, {"nav.trip": "ครบเรื่องเกาหลี", "qk.trip": "เที่ยวเกาหลี", "hc6.kicker": "KOREA TRAVEL · คู่มือเที่ยวเกาหลี", "hc6.title": "ทุกเรื่องเที่ยวเกาหลี", "hc6.sub": "17 พิกัด · คู่มือเดินทาง 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "hc6.cta": "ดูคู่มือท่องเที่ยว →", "rq.tripMemo": "สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง"});
-Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(iamregent Trip)에서.", "tt.cta": "한국 여행의 모든 것 · 앱 설치 ↗", "tt.popLbl": "인기·추천도", "tt.c1": "☕ 럭셔리 카페", "tt.c2": "💄 K-뷰티 핫플", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.1.area": "성수", "tt.1.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.2.name": "올리브영N 성수", "tt.2.area": "성수", "tt.2.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.3.name": "올리브영 명동 타운", "tt.3.area": "명동", "tt.3.pose": "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
-Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 hotspots verified by our editor & Miss Woo — photo spot, pose guide and popularity score. All 17 live in the travel app (iamregent Trip).", "tt.cta": "Korea Travel Guide · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "☕ Luxury Café", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "Seongsu", "tt.1.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "Seongsu", "tt.2.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.3.name": "Olive Young Myeongdong Town", "tt.3.area": "Myeongdong", "tt.3.pose": "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
-Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่ตรวจสอบโดยบรรณาธิการและมิสอู — จุดถ่ายรูป ไกด์โพสท่า และคะแนนความนิยม ดูทั้งหมด 17 แห่งในแอปท่องเที่ยว (iamregent Trip).", "tt.cta": "คู่มือเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "☕ คาเฟ่แบรนด์หรู", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "ซองซู", "tt.1.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.3.name": "Olive Young เมียงดง ทาวน์", "tt.3.area": "เมียงดง", "tt.3.pose": "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
+/* [2026-12-27] 한국 여행 치트키 → 전용 웹앱 ./trip/ 진입 (핫플·인증샷·이동 가이드는 trip 안으로 분리) */
+Object.assign(STR.ko, {"nav.trip": "한국 여행 치트키", "qk.trip": "한국 여행", "hc6.kicker": "KOREA TRAVEL · 여행 가이드", "hc6.title": "한국 여행 치트키", "hc6.sub": "핫플 17곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물", "hc6.cta": "여행 가이드 보기 →", "rq.tripMemo": "한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요."});
+Object.assign(STR.en, {"nav.trip": "Korea Travel Cheat Sheet", "qk.trip": "Korea Travel", "hc6.kicker": "KOREA TRAVEL · TRAVEL GUIDE", "hc6.title": "Your Korea Travel Cheat Sheet", "hc6.sub": "17 hotspots · 5 transit guides · photos · pre-trip essentials", "hc6.cta": "View travel guide →", "rq.tripMemo": "Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date."});
+Object.assign(STR.th, {"nav.trip": "คัมภีร์เที่ยวเกาหลีฉบับรู้จริง", "qk.trip": "เที่ยวเกาหลี", "hc6.kicker": "KOREA TRAVEL · คู่มือเที่ยวเกาหลี", "hc6.title": "คัมภีร์เที่ยวเกาหลีฉบับรู้จริง", "hc6.sub": "17 พิกัด · ขนส่งสาธารณะ 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "hc6.cta": "ดูคู่มือท่องเที่ยว →", "rq.tripMemo": "สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง"});
+Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 가이드와 별점까지. 전체 17곳은 여행 앱(i am Trip Regent)에서.", "tt.cta": "한국 여행 치트키 · 앱 설치 ↗", "tt.popLbl": "인기·추천도", "tt.c1": "☕ 럭셔리 카페", "tt.c2": "💄 K-뷰티 핫플", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.1.area": "성수", "tt.1.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.2.name": "올리브영N 성수", "tt.2.area": "성수", "tt.2.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.3.name": "올리브영 명동 타운", "tt.3.area": "명동", "tt.3.pose": "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
+Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 hotspots verified by our editor & Miss Woo — photo spot, pose guide and popularity score. All 17 live in the travel app (i am Trip Regent).", "tt.cta": "Korea Travel Cheat Sheet · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "☕ Luxury Café", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "Seongsu", "tt.1.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "Seongsu", "tt.2.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.3.name": "Olive Young Myeongdong Town", "tt.3.area": "Myeongdong", "tt.3.pose": "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
+Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่ตรวจสอบโดยบรรณาธิการและมิสอู — จุดถ่ายรูป ไกด์โพสท่า และคะแนนความนิยม ดูทั้งหมด 17 แห่งในแอปท่องเที่ยว (i am Trip Regent).", "tt.cta": "คัมภีร์เที่ยวเกาหลีฉบับรู้จริง · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "☕ คาเฟ่แบรนด์หรู", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "ซองซู", "tt.1.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.3.name": "Olive Young เมียงดง ทาวน์", "tt.3.area": "เมียงดง", "tt.3.pose": "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
 </script>
 <script>
 /* ---------- state ---------- */
@@ -5241,7 +5248,7 @@ function showHansamoCard() {
 }
 
 /* ---------- navigation ---------- */
-/* [2026-12-27] 한국 여행의 모든 것 — 전용 웹앱 iamregent Trip(./trip/)으로 이동 */
+/* [2026-12-27] 한국 여행 치트키 — 전용 웹앱 i am Trip Regent(./trip/)으로 이동 */
 function goTrip() { location.href = './trip/'; }
 function navGo(target, silent) {
   if (target === 'hotspots') { goTrip(); return; }
@@ -6345,7 +6352,7 @@ function openRequestModal() {
   var sh = o.querySelector('.sheet');
   if (sh) sh.scrollTop = 0;
 }
-/* [2026-12-27] 구 #hotspots 해시 → iamregent Trip(./trip/)으로 이동 (옛 링크 보호) */
+/* [2026-12-27] 구 #hotspots 해시 → i am Trip Regent(./trip/)으로 이동 (옛 링크 보호) */
 function goTripHash() {
   var l = (typeof lang !== 'undefined' && lang) ? lang : 'th';
   location.replace('./trip/?lang=' + encodeURIComponent(l));
