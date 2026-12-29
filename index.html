@@ -800,23 +800,22 @@
   .ig-trust p { font-size: 13px; color: #ffffff; line-height: 1.66; margin: 0; }
   /* trust & delivery box (04 iamregent, bottom right): on desktop (861px+) the blue box is
      stretched to the row height so its top/bottom lines align exactly with the left
-     4-category block; its type, line-height and inner padding are compacted a little so
-     the content fits inside the 2×2 card height (KR·EN·TH). Mobile ≤860px keeps the sizes above. */
+     4-category block. [2026-12-29 #49408] 소제목 10.5/10px → 11px · 제목 13/12.5px → 15px ·
+     본문 11/10.5px → 13px/1.55 로 복원(옆 04 카드 .ig-title/.ig-desc와 동일 크기),
+     패딩·아이템 간격은 자연 높이에 맞춰 여유 있게 조정. Mobile ≤860px keeps the sizes above. */
   @media (min-width: 861px) {
     #iamregent-platform .ig-bottom { align-items: stretch; }
-    #iamregent-platform .ig-trust { display: flex; flex-direction: column; justify-content: center; padding: 9px 22px; }
-    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 10.5px; line-height: 1.2; letter-spacing: 0.1em; margin-bottom: 6px; }
-    #iamregent-platform .ig-trust-item { padding-bottom: 6px; margin-bottom: 5px; }
+    #iamregent-platform .ig-trust { display: flex; flex-direction: column; justify-content: center; padding: 14px 24px; }
+    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 11px; line-height: 1.3; letter-spacing: 0.08em; margin-bottom: 8px; }
+    #iamregent-platform .ig-trust-item { padding-bottom: 10px; margin-bottom: 10px; }
     #iamregent-platform .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; }
-    #iamregent-platform .ig-trust-h { font-size: 13px; line-height: 1.4; margin-bottom: 3px; }
-    #iamregent-platform .ig-trust p { font-size: 11px; line-height: 1.45; }
+    #iamregent-platform .ig-trust-h { font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
+    #iamregent-platform .ig-trust p { font-size: 13px; line-height: 1.55; }
   }
   @media (min-width: 861px) and (max-width: 1023px) {
-    #iamregent-platform .ig-trust { padding: 8px 18px; }
-    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 10px; margin-bottom: 5px; }
-    #iamregent-platform .ig-trust-item { padding-bottom: 5px; margin-bottom: 4px; }
-    #iamregent-platform .ig-trust-h { font-size: 12.5px; line-height: 1.38; margin-bottom: 2px; }
-    #iamregent-platform .ig-trust p { font-size: 10.5px; line-height: 1.4; }
+    #iamregent-platform .ig-trust { padding: 14px 18px; }
+    #iamregent-platform .ig-trust .ig-kicker2 { margin-bottom: 7px; }
+    #iamregent-platform .ig-trust-item { padding-bottom: 8px; margin-bottom: 8px; }
   }
   /* BUSINESS 05 · iamregent sales areas */
   .biz-sell { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
