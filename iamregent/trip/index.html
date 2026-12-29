@@ -1251,6 +1251,33 @@ html[lang="en"] .pl-card h3, html[lang="th"] .pl-card h3, html[lang="en"] .pl-ca
 .pl-chip:hover{ background:var(--c-bg); }
 .pl-chip.on{ background:#191F28; border-color:#191F28; color:#fff; }
 .pl-chip.dis{ opacity:.35; cursor:not-allowed; }
+/* [2026-12-29] 4종 개선 — 카테고리별 묶음 · 숙소 직접 입력 · 여행 일수 직접 입력 */
+.pl-cat-groups{ display:flex; flex-direction:column; gap:8px; }
+.pl-cat-group{ background:#F7F9FC; border:1px solid #EDF1F7; border-radius:14px; padding:9px 10px 10px; min-width:0; }
+.pl-cat-h{ display:flex; align-items:center; gap:5px; margin-bottom:6px; min-width:0; }
+.pl-cat-ico{ font-size:12px; line-height:1; flex:0 0 auto; }
+.pl-cat-t{ font-size:11.5px; font-weight:800; color:#3A4352; letter-spacing:-.01em; line-height:1.3; min-width:0; }
+html[lang="en"] .pl-cat-t, html[lang="th"] .pl-cat-t{ word-break:normal; overflow-wrap:anywhere; }
+.pl-cat-n{ flex:0 0 auto; margin-left:auto; font-size:10px; font-weight:800; color:#6B7684; background:#E9EEF6; border-radius:999px; padding:2px 7px; line-height:1.2; }
+.pl-custom-hotel{ display:flex; flex-direction:column; gap:8px; margin-top:8px; padding:10px; border:1px solid #DCE5FA; border-radius:14px; background:#F5F8FF; min-width:0; }
+.pl-custom-hotel .pl-ch-title{ font-size:11.5px; font-weight:800; color:#2547C9; line-height:1.3; }
+.pl-custom-hotel label{ display:flex; flex-direction:column; gap:4px; font-size:10.5px; font-weight:700; color:#4B5563; line-height:1.35; }
+.pl-custom-hotel input{ height:38px; border:1px solid #DDE2EA; border-radius:10px; padding:0 11px; font-family:inherit; font-size:12.5px; font-weight:600; color:var(--c-ink); background:#fff; width:100%; min-width:0; }
+.pl-custom-hotel input:focus{ outline:0; border-color:var(--c-blue); box-shadow:0 0 0 3px rgba(59,109,252,.12); }
+.pl-ch-row{ display:flex; align-items:center; gap:8px; flex-wrap:wrap; }
+.pl-ch-apply{ flex:0 0 auto; height:36px; padding:0 16px; border:0; border-radius:10px; background:var(--c-blue); color:#fff; font-family:inherit; font-size:12px; font-weight:800; cursor:pointer; white-space:nowrap; }
+.pl-ch-apply:hover{ background:var(--c-blue-deep); }
+.pl-ch-status{ font-size:10.5px; line-height:1.45; color:#6B7684; min-width:0; }
+.pl-ch-status.ok{ color:#0D7A43; font-weight:700; }
+.pl-ch-status.warn{ color:#A15C00; font-weight:700; }
+.pl-ch-hint{ font-size:10.5px; line-height:1.5; color:#6B7684; word-break:keep-all; }
+html[lang="en"] .pl-ch-hint, html[lang="th"] .pl-ch-hint{ word-break:normal; overflow-wrap:anywhere; }
+.pl-days-custom{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; margin-top:8px; padding:8px 10px; border:1px solid #DCE5FA; border-radius:12px; background:#F5F8FF; }
+.pl-days-custom .pl-days-lbl{ font-size:11.5px; font-weight:700; color:#4B5563; }
+.pl-days-custom input{ width:64px; height:34px; border:1px solid #DDE2EA; border-radius:9px; padding:0 6px; font-family:inherit; font-size:13px; font-weight:800; color:var(--c-ink); text-align:center; background:#fff; }
+.pl-days-custom input:focus{ outline:0; border-color:var(--c-blue); box-shadow:0 0 0 3px rgba(59,109,252,.12); }
+.pl-days-custom .pl-days-preview{ font-size:12px; font-weight:800; color:#2547C9; }
+.pl-approx{ color:#A15C00 !important; font-weight:700; }
 .pl-add{ display:flex; gap:6px; margin-top:8px; }
 .pl-add input{ flex:1 1 auto; min-width:0; height:38px; border:1px solid #DDE2EA; border-radius:10px; padding:0 11px; font-family:inherit; font-size:12px; color:var(--c-ink); background:#fff; }
 .pl-add input:focus{ outline:0; border-color:var(--c-blue); }
@@ -3333,7 +3360,7 @@ Object.assign(TRIP_STR.th, {
    ============================================================ */
 var IA_CHECK = [
   { id: 'card', t: { ko: '한국 이용 가능 신용카드 + 카카오 T / k.ride 등록', en: 'Credit card that works in Korea + Kakao T / k.ride set-up', th: 'บัตรเครดิตที่ใช้ในเกาหลีได้ + ลงทะเบียน Kakao T / k.ride' },
-    d: { ko: '출발 전 앱 설치·카드 등록 완료 확인 — k.ride는 해외 카드 전용, 카카오 T는 Visa·Master·JCB·Amex 등록 가능', en: 'Install and register your overseas card (Visa · Mastercard · JCB · Amex) before you fly — k.ride is built for overseas cards, Kakao T accepts those four brands', th: 'ติดตั้งและลงทะเบียนบัตรต่างประเทศ (Visa · Mastercard · JCB · Amex) ก่อนบิน — k.ride ใช้บัตรต่างประเทศ ส่วน Kakao T รับ 4 เครือข่ายนี้' } },
+    d: { ko: '택시와 공용자전거(따릉이)를 탈 때 바로 결제돼서 훨씬 편해요. 출발 전 앱 설치·카드 등록 완료 확인 — k.ride는 해외 카드 전용, 카카오 T는 Visa·Master·JCB·Amex 등록 가능', en: "Setting this up makes riding taxis and Seoul's public bikes (Ttareungyi) super easy with instant payment. Install and register your overseas card (Visa · Mastercard · JCB · Amex) before you fly — k.ride is built for overseas cards, Kakao T accepts those four brands", th: 'ตั้งค่าไว้ล่วงหน้าจะช่วยให้ขึ้นแท็กซี่และปั่นจักรยานสาธารณะ (Ttareungyi) จ่ายเงินได้สะดวกมาก ติดตั้งและลงทะเบียนบัตรต่างประเทศ (Visa · Mastercard · JCB · Amex) ก่อนบิน — k.ride ใช้บัตรต่างประเทศ ส่วน Kakao T รับ 4 เครือข่ายนี้' } },
   { id: 'tmoney', t: { ko: 'T-money 교통카드', en: 'T-money transit card', th: 'บัตรโดยสาร T-money' },
     d: { ko: '공항 편의점에서 구매(3,000~5,000원) → 현금 충전 → 지하철·버스·택시·편의점 결제, 남은 잔액은 편의점에서 사용', en: 'Buy at an airport convenience store (₩3,000–5,000) → top up with cash → subway, bus, taxi and convenience-store payments; spend the balance at convenience stores', th: 'ซื้อที่ร้านสะดวกซื้อในสนามบิน (3,000–5,000 วอน) → เติมเงินสด → ใช้ได้ทั้งรถไฟใต้ดิน รถเมล์ แท็กซี่ และร้านสะดวกซื้อ ยอดคงเหลือใช้จ่ายที่ร้านสะดวกซื้อได้' } },
   { id: 'transit', t: { ko: '대중교통 & 공항→호텔 · 택시 콜 타는 법', en: 'Public transit & airport → hotel · calling a taxi', th: 'ขนส่งสาธารณะ & สนามบิน→โรงแรม · เรียกแท็กซี่' },
@@ -6451,7 +6478,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script src="spots-data.js?v=2"></script>
 <script>window.IAMREGENT_KAKAO_MAP_KEY = '36105e9897b8d635c781b17520186ad8';</script>
 <script src="kakao-map-section.js?v=p6" data-kakao-key="36105e9897b8d635c781b17520186ad8"></script>
-<script src="phase3-planner.js?v=p3"></script>
+<script src="phase3-planner.js?v=p4"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
    [2026-12-29] I am Trip Regent — 리젠트 스타일 로컬 시안 스크립트

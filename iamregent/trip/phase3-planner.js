@@ -36,6 +36,17 @@
       party: '인원', party12: '1–2명', party34: '3–4명+',
       time: '공항 도착 시간대', timeDay: '주간 (06–22시)', timeNight: '심야 (22–06시)',
       days: '여행 일수', d3: '2박 3일', d4: '3박 4일', d5: '4박 5일',
+      daysCustom: '직접 입력', nightsLbl: '박 수', nightsUnit: '박', daysPreview: '{n}박 {d}일',
+      customHotelOpt: '✏️ 직접 입력 (호텔·Airbnb·숙소 이름/주소)', customHotelTitle: '숙소 직접 입력',
+      customHotelNameLbl: '숙소 이름 (호텔 · 아파트 · Airbnb)', customHotelNamePh: '예: 강남 OO아파트 101동 · Hongdae Airbnb',
+      customHotelAddrLbl: '도로명 주소 (선택)', customHotelAddrPh: '예: 서울 마포구 와우산로 123',
+      customHotelApply: '적용',
+      customHotelHint: '주소를 넣고 [적용]을 누르면 공항버스·동선을 실제 위치로 계산해요. 이름만 있으면 지도 탭에서 빈 곳을 눌러 핀을 찍고 「📌 지도에 찍은 핀을 호텔로 사용」을 고르세요.',
+      customHotelFound: '위치를 찾았어요 — 공항버스·동선에 반영했어요.', customHotelNotFound: '주소를 찾지 못했어요. 주소를 더 자세히 넣거나 지도에 핀을 찍어 주세요.',
+      customHotelSearching: '주소로 위치를 찾는 중…',
+      customHotelApprox: '※ 숙소 위치를 찾지 못해 서울 중심(명동) 기준으로 계산했어요. 주소를 정확히 넣거나 지도 핀을 쓰면 더 정확해져요.',
+      needCustomHotel: '숙소 이름이나 주소를 입력해 주세요.',
+      catOther: '서울 명소',
       approxNote: '※ 호텔 좌표는 대략값이며 직선거리 기준이라 실제 도보·도로 거리와 조금 다를 수 있어요.',
       s2t: '② 꼭 가야 할 곳 (Must-go)', s2s: '무조건 일정에 들어가는 고정 앵커예요. 고른 곳을 중심으로 가까운 곳이 같은 날로 묶여요.',
       s3t: '③ 가고 싶은 방문지 (Want-to-go)', s3s: '꼭 가야 할 곳과 가까운 순서로 Day 1 · Day 2 … 권역별로 자동으로 묶어요.',
@@ -83,6 +94,17 @@
       party: 'Travelers', party12: '1–2', party34: '3–4+',
       time: 'Airport arrival time', timeDay: 'Daytime (06–22)', timeNight: 'Late night (22–06)',
       days: 'Trip length', d3: '2 nights · 3 days', d4: '3 nights · 4 days', d5: '4 nights · 5 days',
+      daysCustom: 'Custom', nightsLbl: 'Nights', nightsUnit: 'nights', daysPreview: '{n} nights · {d} days',
+      customHotelOpt: '✏️ Enter your own (hotel · Airbnb · stay name / address)', customHotelTitle: 'Enter your stay',
+      customHotelNameLbl: 'Stay name (hotel · apartment · Airbnb)', customHotelNamePh: 'e.g. Gangnam OO Apartment 101 · Hongdae Airbnb',
+      customHotelAddrLbl: 'Street address (optional)', customHotelAddrPh: 'e.g. 123 Wausan-ro, Mapo-gu, Seoul',
+      customHotelApply: 'Apply',
+      customHotelHint: 'Add an address and tap Apply — the airport bus and route are calculated from the real location. With a name only, tap an empty spot on the Map tab to drop a pin, then pick “📌 Use the pin I dropped on the map”.',
+      customHotelFound: 'Location found — applied to the airport bus and route.', customHotelNotFound: 'Could not find that address. Add a more detailed address or drop a pin on the map.',
+      customHotelSearching: 'Looking up the location…',
+      customHotelApprox: '※ We could not find your stay on the map, so distances use central Seoul (Myeongdong). Add an exact address or use a map pin for better accuracy.',
+      needCustomHotel: 'Please enter your stay name or address.',
+      catOther: 'Seoul Highlights',
       approxNote: '※ Hotel coordinates are approximate and distances are straight-line — actual walking and road distance may differ slightly.',
       s2t: '② Must-go places', s2s: 'Fixed anchors that always make the plan. Nearby places are grouped on the same day around them.',
       s3t: '③ Want-to-go places', s3s: 'Grouped by closeness to your must-go anchors — Day 1, Day 2 and so on, minimising travel.',
@@ -130,6 +152,17 @@
       party: 'จำนวนคน', party12: '1–2 คน', party34: '3–4 คนขึ้นไป',
       time: 'เวลาถึงสนามบิน', timeDay: 'กลางวัน (06–22 น.)', timeNight: 'ดึก (22–06 น.)',
       days: 'จำนวนวัน', d3: '2 คืน 3 วัน', d4: '3 คืน 4 วัน', d5: '4 คืน 5 วัน',
+      daysCustom: 'กำหนดเอง', nightsLbl: 'จำนวนคืน', nightsUnit: 'คืน', daysPreview: '{n} คืน · {d} วัน',
+      customHotelOpt: '✏️ พิมพ์เอง (โรงแรม · Airbnb · ชื่อที่พัก / ที่อยู่)', customHotelTitle: 'พิมพ์ที่พักเอง',
+      customHotelNameLbl: 'ชื่อที่พัก (โรงแรม · อพาร์ตเมนต์ · Airbnb)', customHotelNamePh: 'เช่น อพาร์ตเมนต์คังนัม ห้อง 101 · Airbnb ฮงแด',
+      customHotelAddrLbl: 'ที่อยู่ถนน (ไม่บังคับ)', customHotelAddrPh: 'เช่น 123 วาอูซันโร มาโพ-กู โซล',
+      customHotelApply: 'ใช้',
+      customHotelHint: 'ใส่ที่อยู่แล้วกดใช้ ระบบจะคำนวณรถบัสสนามบินและเส้นทางจากตำแหน่งจริง ถ้ามีแค่ชื่อ ให้แตะพื้นที่ว่างในแท็บแผนที่เพื่อปักหมุด แล้วเลือก “📌 ใช้หมุดที่ปักบนแผนที่เป็นโรงแรม”',
+      customHotelFound: 'พบตำแหน่งแล้ว — นำไปใช้กับรถบัสสนามบินและเส้นทางแล้ว', customHotelNotFound: 'ไม่พบที่อยู่นี้ ลองใส่ที่อยู่ให้ละเอียดขึ้นหรือปักหมุดบนแผนที่',
+      customHotelSearching: 'กำลังค้นหาตำแหน่ง…',
+      customHotelApprox: '※ ไม่พบตำแหน่งที่พัก จึงคำนวณจากใจกลางโซล (เมียงดง) ใส่ที่อยู่ให้ชัดหรือใช้หมุดแผนที่จะแม่นขึ้น',
+      needCustomHotel: 'กรุณาพิมพ์ชื่อที่พักหรือที่อยู่',
+      catOther: 'ไฮไลต์โซล',
       approxNote: '※ พิกัดโรงแรมเป็นค่าประมาณและคิดจากระยะเส้นตรงจริง ระยะเดินและถนนจริงอาจต่างเล็กน้อย',
       s2t: '② ที่ต้องไป (Must-go)', s2s: 'สถานที่ที่ต้องอยู่ในแผนแน่นอน เป็นจุดหลักที่ดึงสถานที่ใกล้ๆ มาอยู่วันเดียวกัน',
       s3t: '③ ที่อยากไป (Want-to-go)', s3s: 'จัดกลุ่มตามความใกล้กับจุดหลักเป็น Day 1 · Day 2 … อัตโนมัติ',
@@ -239,14 +272,27 @@
   var HOTEL_BY_ID = {}; HOTELS.forEach(function (x) { HOTEL_BY_ID[x.id] = x; });
 
   // ---------------- state ----------------
-  var state = { hotel: '', party: '2', time: 'day', days: 4, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] };
+  var state = { hotel: '', party: '2', time: 'day', days: 4, daysCustom: false, hotelCustom: { name: '', addr: '', lat: null, lng: null, geo: '' }, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] };
   var plan = null;
+
+  function normHC(hc) {
+    hc = (hc && typeof hc === 'object') ? hc : {};
+    var lat = (typeof hc.lat === 'number' && isFinite(hc.lat)) ? hc.lat : ((hc.lat !== null && hc.lat !== undefined && hc.lat !== '' && isFinite(+hc.lat)) ? +hc.lat : null);
+    var lng = (typeof hc.lng === 'number' && isFinite(hc.lng)) ? hc.lng : ((hc.lng !== null && hc.lng !== undefined && hc.lng !== '' && isFinite(+hc.lng)) ? +hc.lng : null);
+    return { name: String(hc.name || '').slice(0, 60), addr: String(hc.addr || '').slice(0, 90), lat: lat, lng: lng, geo: String(hc.geo || '') };
+  }
+  function normState() {
+    ['must', 'want', 'eat', 'buy', 'cm', 'cw', 'ce'].forEach(function (k) { if (!Array.isArray(state[k])) state[k] = []; });
+    state.days = Math.max(2, Math.min(15, +state.days || 4));
+    state.daysCustom = !!state.daysCustom;
+    state.hotelCustom = normHC(state.hotelCustom);
+  }
 
   function save() { try { localStorage.setItem(STORE_KEY, JSON.stringify({ s: state, has: !!plan })); } catch (e) {} }
   function load() {
     try {
       var raw = localStorage.getItem(STORE_KEY); if (!raw) return;
-      var o = JSON.parse(raw); if (o && o.s) { ['must', 'want', 'eat', 'buy', 'cm', 'cw', 'ce'].forEach(function (k) { if (!Array.isArray(o.s[k])) o.s[k] = []; }); state = Object.assign(state, o.s); }
+      var o = JSON.parse(raw); if (o && o.s) { ['must', 'want', 'eat', 'buy', 'cm', 'cw', 'ce'].forEach(function (k) { if (!Array.isArray(o.s[k])) o.s[k] = []; }); state = Object.assign(state, o.s); normState(); }
     } catch (e) {}
   }
 
@@ -272,7 +318,26 @@
   function kakaoTo(name, lat, lng) { return 'https://map.naver.com/p/directions/126.4505,37.4497,' + encodeURIComponent('인천공항 T1') + '/' + lng + ',' + lat + ',' + encodeURIComponent(name) + '/-/transit'; }
   function kakaoFromTo(fn, flat, flng, tn, tlat, tlng) { return 'https://map.naver.com/p/directions/' + flng + ',' + flat + ',' + encodeURIComponent(fn) + '/' + tlng + ',' + tlat + ',' + encodeURIComponent(tn) + '/-/transit'; }
 
+  function customHotelName() {
+    var hc = state.hotelCustom || {};
+    return { name: String(hc.name || '').replace(/\s+/g, ' ').trim(), addr: String(hc.addr || '').replace(/\s+/g, ' ').trim() };
+  }
+  var CUSTOM_HOTEL_FALLBACK = { lat: 37.5635, lng: 126.9850 }; /* 서울 중심(명동) — 주소를 찾지 못했을 때만 */
   function resolveHotel() {
+    if (state.hotel === '__custom') {
+      var ch = customHotelName();
+      if (!ch.name && !ch.addr) return null;
+      var disp = ch.name || ch.addr;
+      var hc = normHC(state.hotelCustom);
+      var lat = hc.lat, lng = hc.lng, approx = false, src = 'geo';
+      if (lat === null || lng === null) {
+        var ikm0 = w.IamregentKakaoMap && w.IamregentKakaoMap.getInstance && w.IamregentKakaoMap.getInstance();
+        if (ikm0 && ikm0.selPin) { lat = ikm0.selPin.lat; lng = ikm0.selPin.lng; src = 'pin'; }
+        else { lat = CUSTOM_HOTEL_FALLBACK.lat; lng = CUSTOM_HOTEL_FALLBACK.lng; approx = true; src = 'center'; }
+      }
+      var areaTxt = ch.addr || T('customHotelTitle');
+      return { id: '__custom', custom: true, approx: approx, geoFrom: src, name: { ko: disp, en: disp, th: disp }, area: { ko: areaTxt, en: areaTxt, th: areaTxt }, addr: ch.addr || (Number(lat).toFixed(5) + ', ' + Number(lng).toFixed(5)), lat: lat, lng: lng };
+    }
     if (state.hotel === '__pin') {
       var ikm = w.IamregentKakaoMap && w.IamregentKakaoMap.getInstance && w.IamregentKakaoMap.getInstance();
       if (ikm && ikm.selPin) {
@@ -282,6 +347,37 @@
       return null;
     }
     return HOTEL_BY_ID[state.hotel] || null;
+  }
+
+  // ---------------- custom hotel geocode (Kakao services — 실패해도 조용히 폴백) ----------------
+  function geocodeCustom(qAddr, qName, cb) {
+    var K = w.kakao, Svc = K && K.maps && K.maps.services;
+    if (!Svc || (!qAddr && !qName)) { cb(null); return; }
+    var done = false;
+    function fin(lat, lng) {
+      if (done) return; done = true;
+      if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && isFinite(+lat) && isFinite(+lng)) cb({ lat: +lat, lng: +lng });
+      else cb(null);
+    }
+    function keyword(q) {
+      if (!Svc.Places) { fin(null); return; }
+      try {
+        var ps = new Svc.Places();
+        ps.keywordSearch(q, function (r, st) {
+          if (st === Svc.Status.OK && r && r.length) fin(r[0].y, r[0].x); else fin(null);
+        });
+      } catch (e) { fin(null); }
+    }
+    try {
+      if (Svc.Geocoder && qAddr) {
+        var gc = new Svc.Geocoder();
+        gc.addressSearch(qAddr, function (res, status) {
+          /* 주소를 넣었다면 이름으로 다른 동네를 찾지 않는다 — 주소 검색 실패 시 입력한 주소 문자열만 키워드로 한 번 더 */
+          if (status === Svc.Status.OK && res && res.length) fin(res[0].y, res[0].x); else keyword(qAddr);
+        });
+      } else keyword(qName || qAddr);
+      setTimeout(function () { fin(null); }, 5000);
+    } catch (e2) { fin(null); }
   }
 
   // ---------------- clustering ----------------
@@ -481,11 +577,24 @@
   function spotChips(kind) {
     var D = w.IAMREGENT_MAP_DATA || { spots: [] };
     var other = kind === 'must' ? state.want : state.must;
-    var cats = {}; ((D.cats) || []).forEach(function (c) { cats[c.k] = c.ico; });
-    return ((D.spots) || []).map(function (s) {
-      var on = state[kind].indexOf(s.id) !== -1, dis = other.indexOf(s.id) !== -1;
-      var cls = 'pl-chip' + (on ? ' on' : '') + (dis ? ' dis' : '');
-      return '<button type="button" class="' + cls + '"' + (dis ? ' aria-disabled="true"' : ' onclick="TripPlanner.toggle(\'' + kind + '\',\'' + s.id + '\')"') + '>' + (cats[s.cat] || '📍') + ' ' + h(hl(s.name)) + '</button>';
+    var catList = (D.cats || []).slice(), catByK = {}, order = [];
+    catList.forEach(function (c) { catByK[c.k] = c; order.push(c.k); });
+    var groups = {};
+    ((D.spots) || []).forEach(function (s) {
+      var k = s.cat || 'other';
+      if (!groups[k]) { groups[k] = []; if (!catByK[k]) { catByK[k] = { k: k, ico: '📍', label: { ko: k, en: k, th: k } }; order.push(k); } }
+      groups[k].push(s);
+    });
+    return order.filter(function (k) { return groups[k] && groups[k].length; }).map(function (k) {
+      var c = catByK[k];
+      var label = k === 'other' ? T('catOther') : hl(c.label);
+      return '<div class="pl-cat-group" data-pl-cat="' + h(k) + '">' +
+        '<div class="pl-cat-h"><span class="pl-cat-ico" aria-hidden="true">' + (c.ico || '📍') + '</span><span class="pl-cat-t">' + h(label) + '</span><span class="pl-cat-n">' + groups[k].length + '</span></div>' +
+        '<div class="pl-chips">' + groups[k].map(function (s) {
+          var on = state[kind].indexOf(s.id) !== -1, dis = other.indexOf(s.id) !== -1;
+          var cls = 'pl-chip' + (on ? ' on' : '') + (dis ? ' dis' : '');
+          return '<button type="button" class="' + cls + '"' + (dis ? ' aria-disabled="true"' : ' onclick="TripPlanner.toggle(\'' + kind + '\',\'' + s.id + '\')"') + '>' + h(hl(s.name)) + '</button>';
+        }).join('') + '</div></div>';
     }).join('');
   }
   function eatChips() {
@@ -510,6 +619,42 @@
     return '<div class="pl-add"><input type="text" id="plAdd_' + kind + '" maxlength="50" data-i18n-ph="addPh" placeholder="' + h(T('addPh')) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();TripPlanner.addCustom(\'' + kind + '\');}"><button type="button" onclick="TripPlanner.addCustom(\'' + kind + '\')">' + h(T('add')) + '</button></div>';
   }
 
+  function daysPreviewText(days) {
+    var dd = Math.max(2, Math.min(15, Math.round(+days || 4)));
+    return tf(T('daysPreview'), { n: dd - 1, d: dd });
+  }
+  function segDays() {
+    var isCustom = !!state.daysCustom;
+    var opts = [['3', T('d3')], ['4', T('d4')], ['5', T('d5')]];
+    var htm = '<div class="pl-seg" role="group">' + opts.map(function (o) {
+      return '<button type="button" class="pl-seg-b' + (!isCustom && String(state.days) === String(o[0]) ? ' on' : '') + '" onclick="TripPlanner.set(\'days\',\'' + o[0] + '\')">' + h(o[1]) + '</button>';
+    }).join('') +
+      '<button type="button" class="pl-seg-b pl-seg-custom' + (isCustom ? ' on' : '') + '" id="plDaysCustomBtn" onclick="TripPlanner.setDaysCustom()">' + h(T('daysCustom')) + '</button></div>';
+    if (isCustom) {
+      var n = Math.max(1, Math.min(14, Math.round(+state.days || 4) - 1));
+      htm += '<div class="pl-days-custom" id="plDaysCustom">' +
+        '<label class="pl-days-lbl" for="plNights">' + h(T('nightsLbl')) + '</label>' +
+        '<input type="number" id="plNights" min="1" max="14" step="1" inputmode="numeric" value="' + n + '" aria-label="' + h(T('nightsLbl')) + '" oninput="TripPlanner.previewNights(this.value)" onchange="TripPlanner.setNights(this.value)" onkeydown="if(event.key===\'Enter\'){event.preventDefault();TripPlanner.setNights(this.value);}">' +
+        '<span class="pl-days-lbl">' + h(T('nightsUnit')) + '</span>' +
+        '<span class="pl-days-preview" id="plDaysPreview">' + h(daysPreviewText(n + 1)) + '</span></div>';
+    }
+    return htm;
+  }
+  function customHotelHTML() {
+    if (state.hotel !== '__custom') return '';
+    var hc = normHC(state.hotelCustom);
+    var st = '';
+    if (hc.geo === 'ok') st = '<span class="pl-ch-status ok">✅ ' + h(T('customHotelFound')) + '</span>';
+    else if (hc.geo === 'fail') st = '<span class="pl-ch-status warn">⚠️ ' + h(T('customHotelNotFound')) + '</span>';
+    else if (hc.geo === 'pending') st = '<span class="pl-ch-status">⏳ ' + h(T('customHotelSearching')) + '</span>';
+    return '<div class="pl-custom-hotel" id="plCustomHotel">' +
+      '<span class="pl-ch-title">✏️ ' + h(T('customHotelTitle')) + '</span>' +
+      '<label>' + h(T('customHotelNameLbl')) + '<input type="text" id="plHotelName" maxlength="60" autocomplete="off" placeholder="' + h(T('customHotelNamePh')) + '" value="' + h(hc.name) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();TripPlanner.applyCustomHotel();}"></label>' +
+      '<label>' + h(T('customHotelAddrLbl')) + '<input type="text" id="plHotelAddr" maxlength="90" autocomplete="off" placeholder="' + h(T('customHotelAddrPh')) + '" value="' + h(hc.addr) + '" onkeydown="if(event.key===\'Enter\'){event.preventDefault();TripPlanner.applyCustomHotel();}"></label>' +
+      '<div class="pl-ch-row"><button type="button" class="pl-ch-apply" onclick="TripPlanner.applyCustomHotel()">' + h(T('customHotelApply')) + '</button>' + st + '</div>' +
+      '<span class="pl-ch-hint">' + h(T('customHotelHint')) + '</span>' +
+    '</div>';
+  }
   function renderForm() {
     var opts = HOTELS.map(function (x) {
       return '<option value="' + x.id + '"' + (state.hotel === x.id ? ' selected' : '') + '>' + h(hl(x.name)) + ' · ' + h(hl(x.area)) + '</option>';
@@ -519,21 +664,23 @@
       var ikm = w.IamregentKakaoMap.getInstance(), p = ikm.selPin;
       pinOpt = '<option value="__pin"' + (state.hotel === '__pin' ? ' selected' : '') + '>' + h(T('pinHotel')) + ' — ' + h((p.addr || ('pin ' + Number(p.lat).toFixed(4) + ', ' + Number(p.lng).toFixed(4))).slice(0, 46)) + '</option>';
     }
+    var customOpt = '<option value="__custom"' + (state.hotel === '__custom' ? ' selected' : '') + '>' + h(T('customHotelOpt')) + '</option>';
     return '<div class="pl-grid">' +
       '<div class="pl-form">' +
         '<section class="pl-card" id="plStepHotel"><h3>' + h(T('s1t')) + '</h3><p class="pl-s">' + h(T('s1s')) + '</p>' +
           '<select id="plHotel" class="pl-sel" aria-label="' + h(T('hotelLbl')) + '" onchange="TripPlanner.set(\'hotel\', this.value)">' +
-            '<option value="">' + h(T('hotelPh')) + '</option>' + opts + pinOpt +
+            '<option value="">' + h(T('hotelPh')) + '</option>' + opts + pinOpt + customOpt +
           '</select>' +
+          customHotelHTML() +
           '<div class="pl-row"><span class="pl-lbl">' + h(T('party')) + '</span>' + seg('party', [['2', T('party12')], ['4', T('party34')]]) + '</div>' +
           '<div class="pl-row"><span class="pl-lbl">' + h(T('time')) + '</span>' + seg('time', [['day', T('timeDay')], ['night', T('timeNight')]]) + '</div>' +
-          '<div class="pl-row"><span class="pl-lbl">' + h(T('days')) + '</span>' + seg('days', [['3', T('d3')], ['4', T('d4')], ['5', T('d5')]]) + '</div>' +
+          '<div class="pl-row"><span class="pl-lbl">' + h(T('days')) + '</span>' + segDays() + '</div>' +
           '<p class="pl-note">' + h(T('pinHint')) + '<br>' + h(T('approxNote')) + '</p>' +
         '</section>' +
         '<section class="pl-card" id="plStepMust"><h3>' + h(T('s2t')) + '</h3><p class="pl-s">' + h(T('s2s')) + '</p>' +
-          '<div class="pl-chips">' + spotChips('must') + '</div>' + addRow('must') + customRow('cm', state.cm) + '</section>' +
+          '<div class="pl-cat-groups">' + spotChips('must') + '</div>' + addRow('must') + customRow('cm', state.cm) + '</section>' +
         '<section class="pl-card" id="plStepWant"><h3>' + h(T('s3t')) + '</h3><p class="pl-s">' + h(T('s3s')) + '</p>' +
-          '<div class="pl-chips">' + spotChips('want') + '</div>' + addRow('want') + customRow('cw', state.cw) + '</section>' +
+          '<div class="pl-cat-groups">' + spotChips('want') + '</div>' + addRow('want') + customRow('cw', state.cw) + '</section>' +
         '<section class="pl-card" id="plStepEat"><h3>' + h(T('s4t')) + '</h3><p class="pl-s">' + h(T('s4s')) + '</p>' +
           '<div class="pl-chips">' + eatChips() + '</div>' + addRow('eat') + customRow('ce', state.ce) + '</section>' +
         '<section class="pl-card" id="plStepBuy"><h3>' + h(T('s5t')) + '</h3><p class="pl-s">' + h(T('s5s')) + '</p>' +
@@ -608,6 +755,7 @@
       var inSmall = a.bus.st.no + ' ' + limoName + ' · ' + tf(T('walk'), { m: a.bus.walkMin }) + ' · ' + tf(T('fare'), { f: a.bus.fare.toLocaleString('en-US') });
       html += '<div class="pl-row2 pl-air" data-pl-air="in"><span class="pl-ic" aria-hidden="true">✈️</span>' +
         '<div class="pl-tx"><b>' + h(tf(T('airIn'), { hotel: hl(hotel.name) })) + '</b>' +
+        (hotel.custom && hotel.addr ? '<small>📍 ' + h(hotel.addr) + '</small>' : '') +
         '<small>' + h(inSmall) + '</small>' +
         '<small class="pl-sub2">' + h(T('kioskTip')) + '</small></div>' +
         '<a class="pl-mlink" href="' + h(kakaoFromTo('인천국제공항', ICN.lat, ICN.lng, hotel.name.ko, hotel.lat, hotel.lng)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>' +
@@ -633,7 +781,9 @@
       var goTxt = a.verdict === 'taxi' ? tf(T('taxiEst'), { lo: a.taxi.lo.toLocaleString('en-US'), hi: a.taxi.hi.toLocaleString('en-US') })
         : (a.verdict === 'arex' ? tf(T('arexLine'), { m: a.arex.walkMin }) : a.bus.st.no + ' ' + hl(a.bus.st.name) + ' · ' + tf(T('walk'), { m: a.bus.walkMin }) + ' · ' + tf(T('fare'), { f: a.bus.fare.toLocaleString('en-US') }));
       html += '<div class="pl-row2 pl-air" data-pl-air="out"><span class="pl-ic" aria-hidden="true">🛫</span>' +
-        '<div class="pl-tx"><b>' + h(tf(T('airOut'), { hotel: hl(hotel.name) })) + '</b><small>' + h(goTxt) + '</small>' +
+        '<div class="pl-tx"><b>' + h(tf(T('airOut'), { hotel: hl(hotel.name) })) + '</b>' +
+        (hotel.custom && hotel.addr ? '<small>📍 ' + h(hotel.addr) + '</small>' : '') +
+        '<small>' + h(goTxt) + '</small>' +
         '<small class="pl-sub2">' + h(T('outTip')) + ' ' + h(T('lastNote')) + '</small></div>' +
         '<a class="pl-mlink" href="' + h(kakaoFromTo(hotel.name.ko, hotel.lat, hotel.lng, '인천국제공항', ICN.lat, ICN.lng)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
     }
@@ -654,6 +804,8 @@
     var p = plan;
     var html = '<div class="pl-sum" id="plSummary"><b>🏨 ' + h(hl(p.hotel.name)) + ' · ' + (p.party === 4 ? T('party34') : T('party12')) + ' · ' + (p.night ? T('timeNight') : T('timeDay')) + '</b>' +
       '<span>' + h(tf(T('summary'), { d: p.days, s: p.counts.stops, e: p.counts.eats })) + '</span>' +
+      (p.hotel && p.hotel.custom && p.hotel.addr ? '<span>📍 ' + h(p.hotel.addr) + '</span>' : '') +
+      (p.hotel && p.hotel.approx ? '<span class="pl-approx">' + h(T('customHotelApprox')) + '</span>' : '') +
       (p.counts.stops === 0 ? '<span>' + h(T('noStops')) + '</span>' : '') + '</div>';
     p.planDays.forEach(function (day) { html += renderDayHTML(day, p); });
     var cust = [];
@@ -677,18 +829,27 @@
     }).join('');
   }
 
+  var RENDERING = false;
   function render() {
     var root = d.getElementById('tripPlanner'); if (!root) return;
-    root.innerHTML = renderForm();
-    renderTips();
+    if (RENDERING) return;
+    RENDERING = true;
+    try {
+      /* 입력 칸에 포커스가 남은 채 innerHTML 을 갈아끼우면 blur→change 가 중간에 끼어들어 DOM 오류가 나므로 먼저 blur */
+      var ae = d.activeElement;
+      if (ae && ae !== d.body && root.contains(ae) && ae.blur) { try { ae.blur(); } catch (e) {} }
+      root.innerHTML = renderForm();
+      renderTips();
+    } finally { RENDERING = false; }
   }
 
   // ---------------- actions ----------------
   function compute(opts) {
     var hotel = resolveHotel();
     if (!hotel) {
-      toast(T(state.hotel === '__pin' ? 'pinHint' : 'needHotel'));
-      var sel = d.getElementById('plHotel'); if (sel) { try { sel.focus(); } catch (e) {} }
+      toast(T(state.hotel === '__pin' ? 'pinHint' : (state.hotel === '__custom' ? 'needCustomHotel' : 'needHotel')));
+      var focusEl = state.hotel === '__custom' ? (d.getElementById('plHotelName') || d.getElementById('plHotelAddr')) : d.getElementById('plHotel');
+      if (focusEl) { try { focusEl.focus(); } catch (e) {} }
       return null;
     }
     plan = buildPlan();
@@ -703,9 +864,56 @@
     if (key === 'hotel') state.hotel = val;
     else if (key === 'party') state.party = (val === '4') ? '4' : '2';
     else if (key === 'time') state.time = (val === 'night') ? 'night' : 'day';
-    else if (key === 'days') state.days = (+val === 3 || +val === 5) ? +val : 4;
+    else if (key === 'days') { state.days = (+val === 3 || +val === 5) ? +val : 4; state.daysCustom = false; }
     save();
     if (plan) { plan = buildPlan(); render(); } else render();
+    if (key === 'hotel' && val === '__custom') { setTimeout(function () { var f = d.getElementById('plHotelName'); if (f) { try { f.focus(); } catch (e) {} } }, 40); }
+  }
+  function setDaysCustom() {
+    state.daysCustom = true;
+    if (!(+state.days >= 2)) state.days = 4;
+    save();
+    if (plan) { plan = buildPlan(); render(); } else render();
+    setTimeout(function () { var f = d.getElementById('plNights'); if (f) { try { f.focus(); f.select(); } catch (e) {} } }, 40);
+  }
+  function refreshResultOnly() {
+    var res = d.getElementById('plResult');
+    if (res) res.innerHTML = renderResultHTML();
+  }
+  function previewNights(v) {
+    /* 타이핑하는 동안 실시간 반영 — 폼은 다시 그리지 않아 포커스가 유지된다 */
+    var n = Math.max(1, Math.min(14, Math.round(+v || 1)));
+    var el = d.getElementById('plDaysPreview'); if (el) el.textContent = daysPreviewText(n + 1);
+    state.days = n + 1; state.daysCustom = true;
+    save();
+    if (plan) { plan = buildPlan(); refreshResultOnly(); }
+  }
+  function setNights(v) {
+    var n = Math.round(+v);
+    if (!(n >= 1)) n = 1; if (n > 14) n = 14;
+    state.days = n + 1; state.daysCustom = true;
+    save();
+    var inp = d.getElementById('plNights'); if (inp && String(inp.value) !== String(n)) { try { inp.value = n; } catch (e) {} }
+    var el = d.getElementById('plDaysPreview'); if (el) el.textContent = daysPreviewText(n + 1);
+    if (plan) { plan = buildPlan(); refreshResultOnly(); }
+  }
+  function applyCustomHotel() {
+    var nmEl = d.getElementById('plHotelName'), adEl = d.getElementById('plHotelAddr');
+    var nm = nmEl ? String(nmEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 60) : '';
+    var ad = adEl ? String(adEl.value || '').replace(/\s+/g, ' ').trim().slice(0, 90) : '';
+    if (!nm && !ad) { toast(T('needCustomHotel')); try { (nmEl || adEl).focus(); } catch (e) {} return; }
+    state.hotel = '__custom';
+    state.hotelCustom = { name: nm, addr: ad, lat: null, lng: null, geo: 'pending' };
+    save(); render();
+    geocodeCustom(ad, nm, function (res) {
+      if (state.hotel !== '__custom') return;
+      var cur = customHotelName();
+      if (cur.name !== nm || cur.addr !== ad) return; /* 그 사이 다른 입력으로 바뀜 */
+      state.hotelCustom = { name: nm, addr: ad, lat: res ? res.lat : null, lng: res ? res.lng : null, geo: res ? 'ok' : 'fail' };
+      save();
+      if (plan) plan = buildPlan();
+      render();
+    });
   }
   function toggle(kind, id) {
     if (kind === 'must') {
@@ -740,7 +948,7 @@
     if (plan) { plan = buildPlan(); render(); } else render();
   }
   function reset() {
-    state = { hotel: '', party: '2', time: 'day', days: 4, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] };
+    state = { hotel: '', party: '2', time: 'day', days: 4, daysCustom: false, hotelCustom: { name: '', addr: '', lat: null, lng: null, geo: '' }, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] };
     plan = null;
     try { localStorage.removeItem(STORE_KEY); } catch (e) {}
     try { if (history.replaceState) history.replaceState(null, '', location.pathname + location.search); } catch (e) {}
@@ -748,7 +956,7 @@
     toast(T('resetDone'));
   }
   function share() {
-    var payload = { h: state.hotel, p: state.party, t: state.time, d: state.days, m: state.must, w: state.want, e: state.eat, b: state.buy, cm: state.cm, cw: state.cw, ce: state.ce };
+    var payload = { h: state.hotel, p: state.party, t: state.time, d: state.days, dc: !!state.daysCustom, hc: state.hotelCustom, m: state.must, w: state.want, e: state.eat, b: state.buy, cm: state.cm, cw: state.cw, ce: state.ce };
     var b64 = '';
     try { b64 = btoa(unescape(encodeURIComponent(JSON.stringify(payload)))).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); } catch (e) {}
     var url = location.href.split('#')[0] + '#plan=' + b64;
@@ -768,10 +976,11 @@
     try {
       var b64 = hsh.slice(6).replace(/-/g, '+').replace(/_/g, '/');
       var o = JSON.parse(decodeURIComponent(escape(atob(b64))));
-      state = Object.assign({ hotel: '', party: '2', time: 'day', days: 4, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] }, {
-        hotel: o.h || '', party: o.p || '2', time: o.t || 'day', days: +o.d || 4,
+      state = Object.assign({ hotel: '', party: '2', time: 'day', days: 4, daysCustom: false, hotelCustom: { name: '', addr: '', lat: null, lng: null, geo: '' }, must: [], want: [], eat: [], buy: [], cm: [], cw: [], ce: [] }, {
+        hotel: o.h || '', party: o.p || '2', time: o.t || 'day', days: +o.d || 4, daysCustom: !!o.dc, hotelCustom: o.hc || {},
         must: o.m || [], want: o.w || [], eat: o.e || [], buy: o.b || [], cm: o.cm || [], cw: o.cw || [], ce: o.ce || []
       });
+      normState();
       plan = buildPlan();
       render();
       toast(T('restored'));
@@ -788,6 +997,7 @@
   w.TripPlanner = {
     init: init, render: render, renderTips: renderTips, onLang: function () { render(); },
     set: setState, toggle: toggle, addCustom: addCustom, removeCustom: removeCustom,
+    setDaysCustom: setDaysCustom, previewNights: previewNights, setNights: setNights, applyCustomHotel: applyCustomHotel,
     compute: compute, reset: reset, share: share,
     getPlan: function () { return plan; },
     getState: function () { return state; }
