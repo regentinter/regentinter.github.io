@@ -1561,7 +1561,7 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 .rs-hero{ position:relative; margin-top:12px; border-radius:26px; overflow:hidden; background:#1B3AB4; box-shadow:0 22px 46px -30px rgba(24,52,140,.6); }
 .rs-slides{ position:relative; }
 .rs-slide{ position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s ease; display:flex; }
-.rs-slide.is-active{ position:relative; opacity:1; visibility:visible; min-height:420px; }
+.rs-slide.is-active{ position:relative; opacity:1; visibility:visible; min-height:300px; }
 .rs-bg{ position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.05); transition:transform 3.4s ease; }
 .rs-slide.is-active .rs-bg{ transform:scale(1); }
 .rs-bg-brand{ background:
@@ -1572,19 +1572,19 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 .rs-bg-brand::before{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.20) 1.3px, transparent 1.4px); background-size:24px 24px; opacity:.42; }
 .rs-bg-brand::after{ content:""; position:absolute; right:-130px; top:-170px; width:560px; height:560px; border-radius:50%; border:2px dashed rgba(255,255,255,.30); }
 .rs-scrim{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(9,20,66,.94) 0%, rgba(11,26,84,.82) 34%, rgba(14,32,100,.46) 66%, rgba(14,32,100,.18) 100%); }
-.rs-inner{ position:relative; z-index:2; width:100%; max-width:720px; padding:24px 52px 62px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
-.rs-eyebrow{ display:inline-flex; align-items:center; gap:8px; margin-bottom:10px; font-size:11.5px; font-weight:800; letter-spacing:.14em; color:#FDC121; line-height:1.3; text-transform:uppercase; }
+.rs-inner{ position:relative; z-index:2; width:100%; max-width:720px; padding:14px 46px 46px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
+.rs-eyebrow{ display:inline-flex; align-items:center; gap:8px; margin-bottom:6px; font-size:11px; font-weight:800; letter-spacing:.14em; color:#FDC121; line-height:1.3; text-transform:uppercase; }
 .rs-eyebrow::before{ content:""; flex:0 0 auto; width:18px; height:2px; border-radius:2px; background:#FDC121; }
-html[lang="ko"] .rs-eyebrow{ letter-spacing:.01em; font-size:12px; }
+html[lang="ko"] .rs-eyebrow{ letter-spacing:.01em; font-size:11.5px; }
 html[lang="th"] .rs-eyebrow{ letter-spacing:.01em; }
-.rs-h2{ margin:0 0 12px; font-size:clamp(27px,2.9vw,40px); line-height:1.2; letter-spacing:-.035em; font-weight:800; color:#fff; white-space:pre-line; word-break:keep-all; text-shadow:0 3px 18px rgba(6,14,50,.38); }
+.rs-h2{ margin:0 0 8px; font-size:clamp(22px,2.6vw,30px); line-height:1.18; letter-spacing:-.035em; font-weight:800; color:#fff; white-space:pre-line; word-break:keep-all; text-shadow:0 3px 18px rgba(6,14,50,.38); }
 html[lang="ko"] .rs-h2{ font-weight:700; }
 html[lang="en"] .rs-h2, html[lang="th"] .rs-h2{ font-weight:700; letter-spacing:-.012em; word-break:normal; overflow-wrap:anywhere; }
-.rs-sub{ margin:0 0 22px; max-width:566px; font-size:15px; line-height:1.68; color:rgba(255,255,255,.93); word-break:keep-all; text-shadow:0 1px 10px rgba(6,14,50,.32); }
+.rs-sub{ margin:0 0 12px; max-width:566px; font-size:13px; line-height:1.5; color:rgba(255,255,255,.93); word-break:keep-all; text-shadow:0 1px 10px rgba(6,14,50,.32); }
 html[lang="en"] .rs-sub, html[lang="th"] .rs-sub{ word-break:normal; overflow-wrap:anywhere; }
 .rs-actions{ display:flex; flex-wrap:wrap; gap:10px; }
 .rs-intro{ display:inline-flex; }
-.rs-btn{ display:inline-flex; align-items:center; justify-content:center; height:46px; padding:0 21px; border-radius:999px; border:1px solid transparent; font-family:inherit; font-size:13.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; text-decoration:none; transition:transform .15s ease, background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease; }
+.rs-btn{ display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 17px; border-radius:999px; border:1px solid transparent; font-family:inherit; font-size:12.5px; font-weight:800; letter-spacing:-.01em; cursor:pointer; white-space:nowrap; text-decoration:none; transition:transform .15s ease, background-color .18s ease, color .18s ease, border-color .18s ease, box-shadow .18s ease; }
 html[lang="ko"] .rs-btn{ font-weight:700; }
 .rs-btn-y{ background:#FDC121; border-color:#FDC121; color:#1B2340; box-shadow:0 12px 24px -14px rgba(253,193,33,.9); }
 .rs-btn-y:hover{ background:#FFD24F; border-color:#FFD24F; transform:translateY(-2px); }
@@ -1592,8 +1592,8 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 .rs-btn-g:hover{ background:#fff; border-color:#fff; color:#1E3A8A; transform:translateY(-2px); box-shadow:0 12px 24px -14px rgba(8,18,60,.6); }
 .rs-btn:focus-visible{ outline:2px solid #FDC121; outline-offset:3px; }
 .rs-intro-video{ position:fixed; inset:0; z-index:220; width:100%; height:100%; background:#000; object-fit:contain; }
-.rs-ctrl{ position:absolute; left:52px; bottom:20px; z-index:6; display:flex; align-items:center; gap:10px; }
-.rs-arrow{ width:36px; height:36px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.12); color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:all .18s ease; }
+.rs-ctrl{ position:absolute; left:46px; bottom:12px; z-index:6; display:flex; align-items:center; gap:9px; }
+.rs-arrow{ width:30px; height:30px; padding:0; border-radius:50%; border:1px solid rgba(255,255,255,.5); background:rgba(255,255,255,.12); color:#fff; display:inline-flex; align-items:center; justify-content:center; cursor:pointer; transition:all .18s ease; }
 .rs-arrow:hover{ border-color:#FDC121; color:#FDC121; background:rgba(10,22,74,.42); }
 .rs-arrow:focus-visible{ outline:2px solid #FDC121; outline-offset:2px; }
 .rs-dots{ display:flex; align-items:center; gap:2px; }
@@ -1608,8 +1608,7 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 /* ---------- ② 커튼(호버 확장 아코디언) 카테고리 메뉴 — 순백 6칸 사진 아코디언 (2026-12-29 통합 업그레이드) ----------
    · 외곽: 순백 #FFFFFF 카드 + 1px solid #E5E8EB · MENU 만 포인트 블루 #3B6DFC · 제목 #191F28 · 보조 #6B7684
    · 01·02(핵심): 아주 얇은 골드 상단 라인 + 작은 ★ 핵심 배지 (03~06 은 차분한 보조 톤)
-   · PC(≥900px): 6열 세로형 사진 카드 — 호버한 칸만 flex-grow 로 확장
-   · 모바일(<900px): 세로 스택 터치 아코디언 (썸네일 + 제목 + 클릭 펼침) */
+   · 전 뷰포트(PC·태블릿·모바일): 위→아래 6줄 세로형 커튼식 아코디언 — 클릭/터치로 펼침·접힘 (2026-12-29 통일) */
 .rs-curtain{ position:relative; margin:12px 0 0; border-radius:24px; overflow:hidden; color:#191F28; border:1px solid #E5E8EB; background:#FFFFFF;
   box-shadow:0 18px 40px -30px rgba(16,24,40,.35); }
 .rs-curtain-head{ position:relative; z-index:3; display:flex; align-items:center; gap:10px; padding:11px 22px; background:#FFFFFF; border-bottom:1px solid #E5E8EB; font-size:11.5px; line-height:1.3; min-width:0; }
@@ -1619,7 +1618,7 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 .rs-deck{ display:block; padding:0; }
 .rs-item{ position:relative; overflow:hidden; background:#FFFFFF; }
 .rs-item + .rs-item{ border-top:1px solid #E5E8EB; }
-/* 모바일 기본: 48px 썸네일 (PC 에서는 아래 미디어쿼리가 사진 전체 배경으로 덮음) */
+/* 공통: 50px 정사각 썸네일 (전 뷰포트 공통) */
 .rs-ibg{ position:absolute; left:14px; top:50%; width:50px; height:50px; margin-top:-25px; border-radius:12px; z-index:0; background-image:var(--rs-img); background-size:cover; background-position:center; opacity:1; pointer-events:none; }
 .rs-item::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; display:none; }
 .rs-item.is-core::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:#FDC121; z-index:3; pointer-events:none; }
@@ -1655,37 +1654,7 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
 .rs-pill:hover{ background:#3B6DFC; border-color:#3B6DFC; color:#fff; transform:translateY(-1px); }
 .rs-pill:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
 
-/* PC(≥900px) — 6열 세로형 사진 카드 · 호버한 칸만 부드럽게 확장 */
-@media (min-width:900px){
-  .rs-deck{ display:flex; align-items:stretch; gap:10px; padding:14px; }
-  .rs-item{ flex:1 1 0; min-width:0; min-height:440px; display:flex; flex-direction:column; border-radius:18px; background:#FFFFFF; border:1px solid #E5E8EB; transition:flex-grow .5s cubic-bezier(.22,1,.36,1), border-color .2s ease; }
-  .rs-item + .rs-item{ border-top:1px solid #E5E8EB; }
-  .rs-item.is-core{ border-color:#FDE08A; }
-  .rs-item.is-core::before{ left:0; right:0; bottom:auto; top:0; width:auto; height:4px; border-radius:18px 18px 0 0; }
-  .rs-item.is-hot{ flex-grow:3.3; }
-  .rs-ibg{ position:absolute; inset:0; left:0; top:0; width:auto; height:auto; margin:0; border-radius:0; transform:scale(1.01); transition:transform .6s ease, opacity .4s ease; }
-  .rs-item.is-hot .rs-ibg{ transform:scale(1.06); }
-  .rs-item::after{ display:block; background:linear-gradient(180deg, rgba(255,255,255,.10) 0%, rgba(255,255,255,.02) 30%, rgba(255,255,255,.82) 64%, #FFFFFF 100%); }
-  .rs-item.is-hot::after{ background:linear-gradient(180deg, rgba(255,255,255,.06) 0%, rgba(255,255,255,.02) 24%, rgba(255,255,255,.84) 58%, #FFFFFF 100%); }
-  .rs-bar{ flex:1 1 auto; min-height:0; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; padding:16px 15px 12px; background:transparent; transition:none; }
-  .rs-bar:hover{ background:transparent; }
-  .rs-head{ order:0; background:#FFFFFF; border:1px solid #E5E8EB; border-radius:999px; padding:3px 9px 3px 8px; box-shadow:0 2px 8px rgba(16,24,40,.10); }
-  .rs-num{ font-size:15px; color:#3B6DFC; }
-  .rs-item.is-current .rs-num{ color:#3B6DFC; }
-  .rs-ico{ order:1; display:inline-flex; width:36px; height:36px; border-radius:11px; background:#FFFFFF; font-size:17px; }
-  .rs-tx{ order:2; flex:0 0 auto; margin-top:auto; width:100%; gap:4px; }
-  .rs-t{ font-size:16.5px; line-height:1.3; }
-  .rs-s{ display:none; white-space:normal; overflow:visible; text-overflow:clip; font-size:12px; line-height:1.45; }
-  .rs-item.is-hot .rs-s{ display:block; }
-  .rs-chev{ display:none; }
-  .rs-body{ background:#FFFFFF; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
-  .rs-item.is-hot .rs-body{ grid-template-rows:1fr; opacity:1; }
-  .rs-item.is-open:not(.is-hot) .rs-body{ grid-template-rows:0fr; opacity:0; }
-  .rs-body-pad{ padding:0 16px 16px; }
-  .rs-desc{ font-size:12.5px; line-height:1.62; margin-bottom:10px; }
-  .rs-pill{ height:32px; padding:0 12px; font-size:11.5px; }
-  .rs-item.is-current .rs-t::before{ width:6px; height:6px; margin-right:7px; }
-}
+/* 2026-12-29 전 뷰포트 통일 — PC(≥900px) 6열 세로 카드 미디어쿼리 제거 · 위→아래 6줄 세로형 커튼식 아코디언을 전 화면 공통 기본 레이아웃으로 승격 */
 
 /* ---------- ③ 한 칸씩 네모칸 카드 그리드 ---------- */
 .view-home .mpanel{ padding:14px 0 0; }
@@ -1696,7 +1665,7 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
 #pbCheck, #pbEss{ grid-column:span 6; }
 #pbNext{ grid-column:1 / -1; padding:0 !important; border:0 !important; background:transparent !important; box-shadow:none !important; }
 #tripAirportCard, #tripMap, #hspListToggle, #hspListPanel, #iaMwGuides, #iaCommunitySec, #tripCredits,
-#tripHowTo, #pbExp, #pbShopTips, #iaInquiry, #lostFound, .ia-sos-disc{ grid-column:1 / -1; }
+#tripHowTo, #tripUse, #pbExp, #pbShopTips, #iaInquiry, #lostFound, .ia-sos-disc{ grid-column:1 / -1; }
 #iaTmoneyCard{ grid-column:span 5; }
 #pbGuides{ grid-column:span 7; }
 /* 내부 카드가 곧 네모칸인 구역은 바깥 보드 타일을 두지 않는다 */
@@ -1759,10 +1728,6 @@ html[lang="en"] .view-home .exp-how, html[lang="th"] .view-home .exp-how{ word-b
 /* 핫플 카드 강조(명동교자 위치 점프) */
 .rs-flash{ box-shadow:0 0 0 3px #FDC121, 0 14px 30px -16px rgba(59,109,252,.55) !important; transition:box-shadow .35s ease; }
 
-@media (min-width:761px){
-  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:484px; }
-}
-
 /* ---------- footer.fta — 대표님 캡처 피드백 반영 (2026-12-29) ----------
    내부 래퍼 가운데 정렬 + 4칸 균등 배분 + 4번째 칸 버튼 2개 정렬 */
 footer.fta .fta-in{ width:100%; max-width:1200px; margin-left:auto; margin-right:auto; }
@@ -1797,18 +1762,18 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
 @media (max-width:760px){
   .view-home .twrap{ padding-top:6px; }
   .rs-hero{ border-radius:20px; margin-top:8px; }
-  .rs-slide.is-active{ min-height:336px; }
-  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:452px; }
-  .rs-inner{ padding:12px 18px 52px; max-width:none; }
-  .rs-eyebrow{ font-size:11px; margin-bottom:8px; }
-  .rs-h2{ font-size:25px; margin-bottom:10px; line-height:1.26; }
-  .rs-sub{ font-size:12.8px; line-height:1.62; margin-bottom:15px; }
-  .rs-actions{ gap:7px; }
-  .rs-btn{ height:42px; padding:0 15px; font-size:12.5px; }
-  .rs-ctrl{ left:18px; bottom:14px; gap:8px; }
-  .rs-arrow{ width:32px; height:32px; }
-  .rs-dot{ width:19px; } .rs-dot.is-on{ width:32px; }
-  .rs-count{ font-size:10.5px; margin-left:2px; }
+  .rs-slide.is-active{ min-height:240px; }
+  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:310px; }
+  .rs-inner{ padding:10px 16px 40px; max-width:none; }
+  .rs-eyebrow{ font-size:10px; margin-bottom:5px; }
+  .rs-h2{ font-size:20px; margin-bottom:6px; line-height:1.22; }
+  .rs-sub{ font-size:11.5px; line-height:1.5; margin-bottom:10px; }
+  .rs-actions{ gap:6px; }
+  .rs-btn{ height:34px; padding:0 13px; font-size:11.5px; }
+  .rs-ctrl{ left:16px; bottom:8px; gap:7px; }
+  .rs-arrow{ width:28px; height:28px; }
+  .rs-dot{ width:17px; } .rs-dot.is-on{ width:28px; }
+  .rs-count{ font-size:10px; margin-left:2px; }
   .rs-scrim{ background:linear-gradient(180deg, rgba(9,20,66,.90) 0%, rgba(11,26,84,.82) 45%, rgba(12,28,92,.72) 100%); }
   .rs-curtain{ border-radius:20px; margin-top:8px; }
   .rs-curtain-head{ padding:8px 14px; gap:7px; font-size:10.5px; }
@@ -1823,6 +1788,19 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .rs-desc{ font-size:12.3px; line-height:1.62; }
   .rs-pill{ height:34px; padding:0 12px; font-size:11.5px; }
   .view-home .mpanel{ padding-top:12px; }
+}
+@media (max-width:380px){
+  .rs-slide.is-active{ min-height:248px; }
+  .rs-inner{ padding-left:14px; padding-right:14px; }
+  .rs-actions{ gap:5px; }
+  .rs-btn{ height:32px; padding:0 11px; font-size:11px; }
+  .rs-h2{ font-size:19px; }
+  .rs-sub{ font-size:11px; }
+  .rs-ctrl{ left:14px; }
+}
+@media (max-width:340px){
+  .rs-slide.is-active{ min-height:286px; }
+  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:346px; }
 }
 @media (max-width:560px){
   .view-home #pbEss .hsp-essgrid{ grid-template-columns:1fr; }
@@ -2322,16 +2300,6 @@ I am Trip Regent</h2>
     </div>
   </section>
 
-  <!-- ================= [2026-12-29] 사용방법 5단계 — 이미지 카드형 (KO/EN/TH · renderUse()) ================= -->
-  <section class="trip-use" id="tripUse" aria-labelledby="tripUseT">
-    <div class="use-head">
-      <span class="use-k" data-i18n="use.k">HOW TO USE · 10초면 끝</span>
-      <h2 class="use-h" id="tripUseT" data-i18n="use.h">이렇게 사용하세요 — 5단계</h2>
-      <p class="use-sub" data-i18n="use.sub">핫플 고르기부터 도착 후 결제까지, 태국 여행객이 10초 만에 따라 할 수 있는 순서예요.</p>
-    </div>
-    <div class="use-grid" id="tripUseGrid"></div>
-  </section>
-
   <!-- ================= 탭 ① · 출국 전 준비 ================= -->
   <!-- ================= 05 · 출국 전 준비물 (STEP 5) ================= -->
   <section class="mpanel" id="panelPre" role="tabpanel" aria-labelledby="mtPre" hidden>
@@ -2380,6 +2348,16 @@ I am Trip Regent</h2>
         <h2 class="zhead">🚌 <span data-i18n="ia.arrH">대중교통 이용방법</span></h2>
         <p class="zsub" data-i18n="ia.arrSub">인천공항에서 서울까지 — 공항 리무진 5노선, 실시간 하차 알림, 목적지 1칸 길찾기, T-money. ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법까지 한눈에.</p>
       </div>
+
+      <!-- ================= [2026-12-29] 사용방법 5단계 — 04 대중교통 이용방법 패널 안으로 이동 (KO/EN/TH · renderUse()) ================= -->
+      <section class="trip-use" id="tripUse" aria-labelledby="tripUseT">
+        <div class="use-head">
+          <span class="use-k" data-i18n="use.k">HOW TO USE · 10초면 끝</span>
+          <h2 class="use-h" id="tripUseT" data-i18n="use.h">이렇게 사용하세요 — 5단계</h2>
+          <p class="use-sub" data-i18n="use.sub">핫플 고르기부터 도착 후 결제까지, 태국 여행객이 10초 만에 따라 할 수 있는 순서예요.</p>
+        </div>
+        <div class="use-grid" id="tripUseGrid"></div>
+      </section>
 
       <!-- [2026-12-29] ① 어디서 타고 → ② 어디서 내리고 → ③ 결제 방법 — 1·2·3 실전 카드 (공항버스 · AREX/지하철 · 택시) -->
       <section class="trip-howto" id="tripHowTo" aria-labelledby="tripHowToTitle"></section>
@@ -6174,13 +6152,12 @@ function rsHeroInit() {
   rsResetTimer();
 }
 
-/* ---------- ② 커튼(호버 확장 아코디언) 카테고리 메뉴 ----------
-   PC(≥900px): 마우스를 올린 칸만 flex-grow 로 크게 확장 · 다른 칸은 슬림 세로 스트립
-   모바일(<900px): 마우스 오버 없이도 탭(클릭)으로 펼치는 세로 아코디언 그대로 */
+/* ---------- ② 커튼(세로 6줄 아코디언) 카테고리 메뉴 ----------
+   2026-12-29 전 뷰포트 통일: PC·태블릿·모바일 모두 클릭(탭)으로 펼침/접힘 토글 */
 var RS_HOT = null;
 function rsIsDesktop() {
-  try { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : window.innerWidth >= 900; }
-  catch (e) { return window.innerWidth >= 900; }
+  /* 2026-12-29: 전 뷰포트 세로 6줄 커튼 통일 — PC 에서도 호버 확장 없이 클릭(탭) 토글 사용 */
+  return false;
 }
 function rsCurtainHot(tab) {
   if (!rsIsDesktop()) return;
@@ -6211,17 +6188,7 @@ function rsSyncCurtain() {
   });
 }
 function rsCurtainClick(tab) {
-  if (rsIsDesktop()) {
-    /* PC: 클릭 = 해당 보드로 이동 + 보드 상단까지 스크롤 */
-    RS_OPEN = tab;
-    if (typeof TRIP_EXT !== 'undefined' && TRIP_EXT !== tab) tripMainTab(tab);
-    else rsSyncCurtain();
-    setTimeout(function () {
-      var pid = (typeof IA_PANEL !== 'undefined' && IA_PANEL[tab]) || null;
-      if (pid) tripScroll(pid);
-    }, 70);
-    return;
-  }
+  /* 2026-12-29 전 뷰포트 통일: 클릭 = 커튼 펼침/접힘 토글 (01 핫플 → spots · 02 일정 → plan 보드 전환은 그대로) */
   if (RS_OPEN === tab) {
     RS_OPEN = null;
     rsSyncCurtain();
