@@ -1658,7 +1658,7 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 .rs-bg{ position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.05); transition:transform 3.4s ease; }
 .rs-slide.is-active .rs-bg{ transform:scale(1); }
 .rs-scrim{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,14,50,.25) 0%, rgba(6,14,50,0) 14%), linear-gradient(90deg, rgba(8,18,60,.88) 0%, rgba(8,18,60,.72) 28%, rgba(8,18,60,.28) 56%, rgba(8,18,60,0) 78%); }
-/* [2026-12-29 미스우 감수] 히어로 배너 4장 — PC 2288×600 · 모바일 780×560 별도 자산 */
+/* [2026-12-29 에디터 감수] 히어로 배너 4장 — PC 2288×600 · 모바일 780×560 별도 자산 */
 .rs-bg-01{ background-image:url('img/rs-hero-01-d.webp'); }
 .rs-bg-02{ background-image:url('img/rs-hero-02-d.webp'); }
 .rs-bg-03{ background-image:url('img/rs-hero-03-d.webp'); }
@@ -2106,7 +2106,7 @@ html[lang="ko"] .trip-lines h3{ font-weight:700; }
 .tl-note{ margin:11px 0 0; font-size:10.5px; line-height:1.55; color:#8B95A1; word-break:keep-all; }
 @media (max-width:760px){ .tl-chip{ height:32px; font-size:11px; padding:0 9px 0 5px; } }
 
-/* 네이버 지도 vs 카카오맵 비교 + 미스우 태국어 4단계 길찾기 */
+/* 네이버 지도 vs 카카오맵 비교 + 에디터 태국어 4단계 길찾기 */
 .trip-compare{ margin:0; padding:16px 17px 15px; border:1px solid #E5E8EB; border-radius:22px; background:#FFFFFF; min-width:0; }
 .tc-k{ display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px; background:#E8EEFF; color:#2547C9; font-size:10.5px; font-weight:800; letter-spacing:.05em; font-family:'Inter',sans-serif; }
 .trip-compare h3{ margin:8px 0 4px; font-size:19px; font-weight:800; letter-spacing:-.02em; color:#191F28; line-height:1.3; word-break:keep-all; }
@@ -2223,7 +2223,7 @@ footer.fta .fta-brand{ display:flex; flex-wrap:wrap; align-items:center; gap:8px
 .hsp-lt-count{ font-size:11.5px; }
 .ia-badge{ font-size:11px; }
 .lnb{ font-size:11px; }
-/* ---- 미스우 가이드 표 ---- */
+/* ---- 여행 가이드 표 ---- */
 .ia-mw-tt small{ font-size:12.5px; }
 .ia-mw-mi span{ font-size:12.5px; }
 .ia-mw-day li{ font-size:12.5px; }
@@ -2233,6 +2233,21 @@ footer.fta .fta-brand{ display:flex; flex-wrap:wrap; align-items:center; gap:8px
 .ia-mw-time{ font-size:11px; }
 .ia-mw-n{ font-size:12px; }
 .ia-mw-note{ font-size:12px; }
+/* [2026-12-30] 한식 가이드(한국 맛집 필터 시 지도 바로 아래) + 코스·도보 가이드 접힘 토글(02 일정 만들기) */
+.ia-mw-food[hidden]{ display:none !important; }
+.ia-mw-panel{ background:#FFFFFF; border:1px solid #EDEFF3; border-radius:20px; box-shadow:0 1px 2px rgba(16,24,40,.03); padding:14px 16px 16px; display:flex; flex-direction:column; gap:10px; }
+details.ia-mw-more{ margin-top:18px; background:#FFFFFF; border:1px solid #EDEFF3; border-radius:20px; box-shadow:0 1px 2px rgba(16,24,40,.03); overflow:hidden; }
+details.ia-mw-more > summary{ list-style:none; cursor:pointer; display:flex; align-items:center; gap:10px; padding:15px 16px; min-width:0; }
+details.ia-mw-more > summary::-webkit-details-marker{ display:none; }
+details.ia-mw-more[open] > summary .ia-mw-caret{ transform:rotate(-135deg); }
+.ia-mw-more-body{ padding:0 16px 16px; display:flex; flex-direction:column; gap:10px; }
+.ia-mw-more-body:empty{ display:none; }
+#panelPlan .tabwrap > #iaMwMore{ grid-column:1 / -1; }
+@media (max-width:640px){
+  .ia-mw-panel{ padding:12px 13px 14px; }
+  details.ia-mw-more > summary{ padding:13px 13px; }
+  .ia-mw-more-body{ padding:0 13px 14px; }
+}
 .ia-ph span{ font-size:12.5px; }
 /* ---- 홈 슬라이드 · 커튼 ---- */
 .rs-curtain-head{ font-size:12px; }
@@ -2826,7 +2841,7 @@ I am Trip Regent</h2>
       <!-- [2026-12-29] 버스·지하철 공식 노선 색상표 (렌더: renderLineColors) -->
       <section class="trip-lines" id="tripColors" aria-labelledby="tripColorsT"></section>
 
-      <!-- [2026-12-29] 네이버 지도 vs 카카오맵 비교 카드 + 미스우 태국어 4단계 길찾기 (렌더: renderMapCompare) -->
+      <!-- [2026-12-29] 네이버 지도 vs 카카오맵 비교 카드 + 에디터 태국어 4단계 길찾기 (렌더: renderMapCompare) -->
       <section class="trip-compare" id="tripMapCompare" aria-labelledby="tripMapCompareT"></section>
 
       <!-- [IA v1] T-money 카드 -->
@@ -2870,6 +2885,11 @@ I am Trip Regent</h2>
         <div id="ikm-root" data-ikm-root></div>
       </section>
 
+      <!-- [2026-12-30] 한국 맛집 필터 선택 시에만 지도 바로 아래 표시 — 태국인 맞춤 한식 가이드 (기본 숨김 · 렌더: renderIAMw) -->
+      <section class="ia-mw ia-mw-food" id="iaMwGuides" aria-labelledby="iaMwT" hidden>
+        <div id="iaMwBody"></div>
+      </section>
+
       <!-- 전체 17곳 목록 — IA v1 기본 펼침(3줄 카드) · 토글 버튼으로 접기 -->
       <button type="button" class="hsp-list-toggle is-open" id="hspListToggle" aria-expanded="true" aria-controls="hspListPanel" onclick="tripToggleHspList()">
         <span class="hsp-lt-ico" aria-hidden="true">📋</span>
@@ -2891,16 +2911,6 @@ I am Trip Regent</h2>
         <p class="hsp-sortnote" data-i18n="pop.note">★ 인기·추천도는 에디터 검증 기준이며, 사용자 리뷰 평균이 아닙니다.</p>
         <div class="hsp-body" id="hspBody"></div>
       </div>
-
-      <!-- 여행 가이드 3종 (2026-12-28 정리 정본) -->
-      <section class="ia-mw" id="iaMwGuides" aria-labelledby="iaMwT">
-        <div class="zone-head">
-          <span class="znum">MISSWOO GUIDE</span>
-          <h2 class="zhead" id="iaMwT">🇹🇭 <span data-i18n="ia.mwH">태국인 맞춤 서울 가이드 3종</span></h2>
-          <p class="zsub" data-i18n="ia.mwSub">여행 가이드 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.</p>
-        </div>
-        <div id="iaMwBody"></div>
-      </section>
 
       <!-- 고객 인증샷 · 리뷰 -->
       <section class="ia-comm-sec" id="iaCommunitySec">
@@ -2965,6 +2975,16 @@ I am Trip Regent</h2>
         <button type="button" class="pl-back" onclick="tripSetView('home')" data-i18n="pl.back">← 홈으로</button>
       </div>
       <div id="tripPlanner" class="trip-planner-root"></div>
+
+      <!-- [2026-12-30] 서울 코스 가이드(2박 3일 권역별 코스 · 성수 도보) — 01 메인에서 이동 · 기본 접힘 · 데이터 보존 (렌더: renderIAMw) -->
+      <details class="ia-mw-more" id="iaMwMore">
+        <summary>
+          <span class="ia-mw-ico" aria-hidden="true">🗺️</span>
+          <span class="ia-mw-tt"><b data-i18n="ia.mwMoreT">서울 코스 가이드 — 2박 3일 권역별 코스 · 성수 도보</b><small data-i18n="ia.mwMoreS">2박 3일 서울 권역별 코스와 성수 3.5~4시간 도보 동선 — 필요할 때 펼쳐 보세요</small></span>
+          <span class="ia-mw-caret" aria-hidden="true"></span>
+        </summary>
+        <div class="ia-mw-more-body" id="iaMwMoreBody"></div>
+      </details>
     </div>
   </section>
 
@@ -3459,7 +3479,7 @@ Object.assign(TRIP_STR.ko, {"cap.aria": "7대 핵심역량", "cap.map": "핫플 
 Object.assign(TRIP_STR.en, {"cap.aria": "7 core services", "cap.map": "Hotspot Map", "cap.planner": "30-second Planner", "cap.airport": "Airport Bus", "cap.taxi": "Taxi · k.ride", "cap.exp": "Exp & Tours", "cap.lost": "Lost & Found", "cap.shop": "Shopping Tips", "ta.drop.title": "KakaoMap live stop alerts", "ta.drop.tip": "Start navigation in Naver Map and it tells you in real time when your stop is coming — you won’t miss it even if you don’t speak Korean! Tap a card to open KakaoMap public transit directions from Incheon Airport to that destination.", "ta.goAria": "{no} KakaoMap public transit directions — Incheon Airport T1 → {dest} (new window)", "ta.dest.label": "One-box destination — KakaoMap public transit", "ta.dest.ph": "Destination (e.g. Lotte Hotel Myeongdong, Hongdae, Gangnam Stn)", "ta.dest.aria": "Destination", "ta.dest.btn": "Naver Map directions →", "ta.dest.hint": "Allow location to start from where you are — otherwise the route starts from Incheon Airport T1. KakaoMap public transit directions open right away.", "ta.dest.empty": "Please enter a destination — e.g. Lotte Hotel Myeongdong, Hongdae, Gangnam Stn", "ta.dest.searching": "Finding…", "ta.dest.here": "Current location"});
 Object.assign(TRIP_STR.th, {"cap.aria": "7 บริการหลัก", "cap.map": "แผนที่ฮอตสปอต", "cap.planner": "จัดทริป 30 วิ", "cap.airport": "รถบัสสนามบิน", "cap.taxi": "แท็กซี่ k.ride", "cap.exp": "กิจกรรม·ทัวร์", "cap.lost": "ของหาย LINE", "cap.shop": "ทริคช้อปคุ้ม", "ta.drop.title": "KakaoMap แจ้งเตือนถึงป้ายแบบเรียลไทม์", "ta.drop.tip": "เริ่มนำทางใน KakaoMap แล้วแอปจะบอกแบบเรียลไทม์ว่าใกล้ถึงป้ายที่จะลงแล้ว — ไม่พูดเกาหลีก็ไม่พลาดป้าย! แตะการ์ดเพื่อเปิดนำทางด้วยขนส่งสาธารณะ KakaoMap จากสนามบินอินชอนไปยังจุดหมาย", "ta.goAria": "{no} นำทางด้วยขนส่งสาธารณะ KakaoMap — สนามบินอินชอน T1 → {dest} (หน้าต่างใหม่)", "ta.dest.label": "พิมพ์จุดหมายปลายทางในช่องเดียว — นำทางด้วยขนส่งสาธารณะ KakaoMap", "ta.dest.ph": "จุดหมายปลายทาง (เช่น โรงแรมลอตเต้ เมียงดง, ฮงแด, สถานีคังนัม)", "ta.dest.aria": "จุดหมายปลายทาง", "ta.dest.btn": "นำทางด้วย KakaoMap →", "ta.dest.hint": "ถ้าอนุญาตตำแหน่งจะเริ่มจากตำแหน่งปัจจุบัน ถ้าไม่อนุญาตจะเริ่มจากสนามบินอินชอน T1 — ระบบจะเปิดนำทางด้วยขนส่งสาธารณะ KakaoMap ทันที", "ta.dest.empty": "กรุณาพิมพ์จุดหมายปลายทาง — เช่น โรงแรมลอตเต้ เมียงดง, ฮงแด, สถานีคังนัม", "ta.dest.searching": "กำลังค้นหา…", "ta.dest.here": "ตำแหน่งปัจจุบัน"});
 
-/* [2026-12-28] 한국어 마스터 IA v1 — 신규 정적 문구 (ko 마스터 · en/th 초안: 미스우 감수 대기) */
+/* [2026-12-28] 한국어 마스터 IA v1 — 신규 정적 문구 (ko 마스터 · en/th 초안: 에디터 감수 대기) */
 Object.assign(TRIP_STR.ko, {
   'ia.badge': '태국 여행자용 실전 한국 가이드',
   'ia.h1': '서울 여행, 한 화면에서 끝',
@@ -3507,6 +3527,8 @@ Object.assign(TRIP_STR.ko, {
   'ia.spotsSub': '서울 핫플 17곳 카카오 지도 + 지도 3버튼(네이버 지도·카카오맵·구글맵) + 여행 가이드 3종.',
   'ia.mwH': '태국인 맞춤 서울 가이드 3종',
   'ia.mwSub': '여행 가이드 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.',
+  'ia.mwMoreT': '서울 코스 가이드 — 2박 3일 권역별 코스 · 성수 도보',
+  'ia.mwMoreS': '2박 3일 서울 권역별 코스와 성수 3.5~4시간 도보 동선 — 필요할 때 펼쳐 보세요',
   'ia.shopH': '쇼핑·체험',
   'ia.inqK': '준비 중 · 문의',
   'ia.inqT': '한국 여행 준비물 · 상품은 준비 중이에요',
@@ -3568,6 +3590,8 @@ Object.assign(TRIP_STR.en, {
   'ia.spotsSub': '17 Seoul hotspots on KakaoMap + 3 map buttons (Naver Map · KakaoMap · Google Maps) + 3 travel guides.',
   'ia.mwH': '3 Seoul Guides for Thai Travelers',
   'ia.mwSub': 'Travel guide · Fact-checked 2026-12-28 — 5 safe Korean dishes + phrases · 3-day Seoul course · Seongsu 3.5–4h walk.',
+  'ia.mwMoreT': 'Seoul course guides — 2-night 3-day course · Seongsu walk',
+  'ia.mwMoreS': '2-night 3-day Seoul course by area and the Seongsu 3.5–4 hour walking route — open when you need them',
   'ia.shopH': 'Shop & Experience',
   'ia.inqK': 'Coming soon · Inquiry',
   'ia.inqT': 'Travel essentials & products are coming soon',
@@ -3629,6 +3653,8 @@ Object.assign(TRIP_STR.th, {
   'ia.spotsSub': '17 พิกัดโซลบน KakaoMap + ปุ่มแผนที่ 3 ปุ่ม (Naver Map · KakaoMap · Google Maps) + คู่มือเที่ยว 3 ชุด',
   'ia.mwH': 'คู่มือโซลสำหรับคนไทย 3 ชุด',
   'ia.mwSub': 'คู่มือการเดินทาง · ตรวจสอบข้อเท็จจริงแล้ว 2026-12-28 — เมนูเกาหลี 5 อย่าง+ประโยค · แผน 2 คืน 3 วัน · เดินซองซู 3.5–4 ชม.',
+  'ia.mwMoreT': 'คู่มือเส้นทางโซล — แผน 2 คืน 3 วัน ตามย่าน · เดินซองซู',
+  'ia.mwMoreS': 'แผนเที่ยวโซล 2 คืน 3 วัน ตามย่าน และเส้นทางเดินซองซู 3.5–4 ชั่วโมง — เปิดดูเมื่อต้องการ',
   'ia.shopH': 'ช้อป·กิจกรรม',
   'ia.inqK': 'กำลังเตรียม · สอบถาม',
   'ia.inqT': 'ของเตรียมตัวเที่ยวเกาหลีและสินค้ากำลังจะมา',
@@ -3649,7 +3675,7 @@ Object.assign(TRIP_STR.th, {
    ① IA_CHECK : 출국 전 체크리스트 6
    ② IA_SPOT_META : 핫플 17곳 3줄 카드 — 1줄 요약 + 주의 뱃지(최대 2)
    ③ IA_MW : 여행 가이드 3종 (한식 5대 메뉴+한마디 / 2박 3일 코스 / 성수 도보 동선)
-   ko = 마스터 · en/th = 번역 초안(미스우 감수 대기)
+   ko = 마스터 · en/th = 번역 초안(에디터 감수 대기)
    ============================================================ */
 var IA_CHECK = [
   { id: 'card', t: { ko: '한국 이용 가능 신용카드 + 카카오 T / k.ride 등록', en: 'Credit card that works in Korea + Kakao T / k.ride set-up', th: 'บัตรเครดิตที่ใช้ในเกาหลีได้ + ลงทะเบียน Kakao T / k.ride' },
@@ -3938,7 +3964,7 @@ function tripOpenPolicy(kind){
 
 /* [2026-12-29] 리젠트 스타일 로컬 시안 문구 (KR·EN·TH) — 신규 + 정보성 문구로 교체 */
 Object.assign(TRIP_STR.ko, {"rs.car.aria": "중요 알림 · 신규 소식 슬라이드", "rs.prev": "이전 슬라이드", "rs.next": "다음 슬라이드", "rs.dot": "슬라이드 보기", "rs.s1.k": "KOREA TRAVEL TIPS", "rs.s1.t": "한국 여행 꿀팁,\nI am Trip Regent", "rs.s1.d": "에디터가 직접 확인한 서울 핫플 17곳, 공항 리무진 5노선, 5종 자동 일정 플래너까지 — 한국 여행의 처음부터 끝까지 한 화면에서 확인하세요.", "rs.s1.b1": "▶ 15초 인트로", "rs.s1.b2": "서울 핫플 17곳 보기 →", "rs.s2.k": "핵심 서비스 · 공항에서 호텔까지", "rs.s2.t": "공항에서 호텔까지,\n헤매지 않는 실전 교통", "rs.s2.d": "공항버스 표는 키오스크·매표소에서 구매하고, 택시는 카카오 T(또는 외국인용 k.ride) 호출 + 카드 등록으로 편하게 이용하세요. 공항 리무진 5노선 · 목적지 1칸 길찾기 · ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 · 10년 노하우 출국 전 준비까지 한눈에.", "rs.s2.b1": "도착 후 공항 · 교통 보기 →", "rs.s2.b2": "10년 노하우 출국 전 준비 →", "rs.s3.k": "NEW · 핫플 17곳 · 추천 동선", "rs.s3.t": "서울 핫플 17곳,\n30초 자동 일정으로 한 번에", "rs.s3.d": "네이버 지도·카카오맵에서 17곳을 한눈에 살펴보고, 호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 Day 1 ~ 귀국까지 최소 동선으로 자동 정리돼요.", "rs.s3.b1": "핫플 17곳 보기 →", "rs.s3.b2": "30초 일정 만들기 →", "rs.s4.k": "안심 서비스", "rs.s4.t": "물건을 두고 왔나요?\n리젠트가 대신 찾아 드려요", "rs.s4.d": "공식 LINE으로 다녀온 곳 · 시간 · 물건을 보내면 한국 직원이 가게와 역에 직접 전화해 확인해요. 경찰청 Lost112와 24시간 태국어 관광통역안내 1330도 함께 안내해 드려요.", "rs.s4.b1": "분실물 LINE 접수 →", "rs.s4.b2": "분실물 안내 보기 →", "rs.menu.aria": "I am Trip Regent 카테고리 메뉴", "rs.menu.k": "MENU", "rs.menu.h": "아이엠리젠트 여행 카테고리", "rs.menu.hint": "카테고리를 누르면 아래로 펼쳐져요", "rs.m1t": "일정 잡기 · 핫플 소개", "rs.m1s": "5종 자동 일정 · 카카오 지도 · 핫플 17곳", "rs.m1d": "서울 핫플 17곳 카카오 지도, 5종 자동 일정 플래너, 여행 가이드 3종, 고객 인증샷까지 한곳에.", "rs.m1p1": "핫플 지도", "rs.m1p2": "핫플 17곳 목록", "rs.m1p3": "30초 일정 플래너", "rs.m2t": "쇼핑 · 체험 정보", "rs.m2s": "한국전통춤 배우기 · 마트 꿀팁 · 체험 4 / 투어 6", "rs.m2d": "직접 배우고 즐기는 체험 4종과 투어 6종, 명동 매장 vs 이마트·롯데마트 쇼핑 꿀팁, 꼭 사야 할 것 체크리스트.", "rs.m2p1": "체험 4종", "rs.m2p2": "투어 6종", "rs.m2p3": "쇼핑 꿀팁", "rs.m3t": "도착 후 공항 · 대중교통", "rs.m3s": "공항 리무진 5노선 · ① 타고 ② 내리고 ③ 결제 · T-money", "rs.m3d": "인천공항에서 서울까지 — 공항 리무진 5노선과 AREX 직통열차, 실시간 하차 알림, T-money, 그리고 ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법까지.", "rs.m3p1": "① 타고 ② 내리고 ③ 결제", "rs.m3p2": "공항 리무진 5노선", "rs.m3p3": "T-money 카드", "rs.m3p4": "대중교통 5종 가이드", "rs.m4t": "출국 전 준비물", "rs.m4s": "리젠트 10년 노하우 — 카드 · T-money · 지도 · 계절템", "rs.m4d": "지난 10년간 많은 태국 지인들과 파트너사들의 한국 입국을 함께한 리젠트의 경험과 노하우로, 태국 여행객에게 정말 꼭 필요한 것들만 알려드립니다.", "rs.m4p1": "출국 전 체크리스트", "rs.m4p2": "필수 준비물 4", "rs.m4p3": "공항 · 교통 보기 →", "rs.m5t": "긴급 · 분실물", "rs.m5s": "리젠트 분실물 대신 찾아주기 · Lost112 · 1330", "rs.m5d": "물건을 두고 왔거나 도움이 필요할 때 — 리젠트 분실물 대신 찾아주기(LINE), 경찰청 Lost112, 1330 관광통역안내.", "rs.m5p1": "분실물 LINE 접수", "rs.m5p2": "Lost112", "rs.m5p3": "1330 안내", "rs.m5p4": "분실물 안내 보기 →", "exp.sub": "직접 배우고 즐기는 체험과 가이드와 함께 떠나는 투어 — 무엇을 어디서 즐길 수 있는지, 가는 법과 꿀팁을 정리했어요.", "exp.a.title": "체험 추천", "exp.a.sub": "직접 배우고 즐기는 한국 체험 — 무엇을 어디서 즐길 수 있는지, 가는 길과 꿀팁을 정리했어요.", "exp.b.title": "투어 · 코스 추천", "exp.b.sub": "서울과 근교를 하루에 둘러보는 반일·1일·시즌 코스 — 어디를 도는지, 언제가 좋은지, 가는 법과 꿀팁.", "exp.b.disc": "※ BTS·HYBE·넷플릭스 등과 공식 제휴 관계가 없는 비제휴 팬 코스입니다. 운영 일정은 날씨·교통 상황에 따라 달라질 수 있어요.", "ft.exp": "체험 & 투어 안내", "ft.biz.ceo": "", "ia.inqK": "안내", "ia.inqT": "준비물·체험·투어 정보는 준비 중이에요", "ia.inqD": "한국 여행 준비물과 체험·투어 상품은 준비되는 대로 iamregent에서 판매를 시작해요. 지금 궁금한 상품은 미리 문의해 주세요.", "ia.inqB": "안내 보기 →", "exp.title": "체험 & 투어 안내", "bts.sub": "아미(ARMY) 전용 · BTS 성지 4곳 — BTS 성지 스팟과 가는 법을 정리했어요", "ft.mall": "", "foot.shop": "", "sh.cta": "준비물·체험 정보는 준비 중이에요", "sh.ctaBtn": "안내 보기 →", "rs.m1p4": "여행 가이드 3종", "rs.m2p4": "꼭 살 것 체크리스트"});
-Object.assign(TRIP_STR.en, {"rs.car.aria": "Important notices and new updates", "rs.prev": "Previous slide", "rs.next": "Next slide", "rs.dot": "Show slide", "rs.s1.k": "KOREA TRAVEL TIPS", "rs.s1.t": "Korea Travel Tips,\nI am Trip Regent", "rs.s1.d": "17 Seoul hotspots checked by our editors, 5 airport limousine routes and a 5-way auto trip planner — everything for your Korea trip on one screen.", "rs.s1.b1": "▶ 15-sec intro", "rs.s1.b2": "See 17 Seoul hotspots →", "rs.s2.k": "CORE SERVICE · AIRPORT TO HOTEL", "rs.s2.t": "From the airport to your hotel —\npractical transit, no getting lost", "rs.s2.d": "Buy airport bus tickets at the kiosk or ticket counter, and call a taxi with Kakao T (or the visitor app k.ride) after registering your card. 5 airport limousine routes · one-box destination directions · ① where to board ② where to get off ③ how to pay · 10 years of Regent’s pre-departure know-how.", "rs.s2.b1": "See Airport Arrival & Public Transit →", "rs.s2.b2": "10-year know-how: Before You Fly →", "rs.s3.k": "NEW · 17 HOTSPOTS · ROUTES", "rs.s3.t": "17 Seoul hotspots,\nplanned in 30 seconds", "rs.s3.d": "Browse all 17 places on the Kakao map, then pick just five things — hotel, must-visit, must-eat, must-buy — and we arrange Day 1 to departure along the shortest routes.", "rs.s3.b1": "See 17 hotspots →", "rs.s3.b2": "Build my 30-sec plan →", "rs.s4.k": "PEACE OF MIND", "rs.s4.t": "Left something behind?\nRegent will check for you", "rs.s4.d": "Send the place, time and item on our official LINE — our Korea staff call the shop or station for you. We also link the police Lost112 portal and the 24h Thai-language 1330 helpline.", "rs.s4.b1": "Message us on LINE →", "rs.s4.b2": "Lost & found guide →", "rs.menu.aria": "I am Trip Regent category menu", "rs.menu.k": "MENU", "rs.menu.h": "I am Trip Regent trip categories", "rs.menu.hint": "Tap a category to unfold it below", "rs.m1t": "Trip Planner & Hotspots", "rs.m1s": "5 auto planners · Kakao map · 17 hotspots", "rs.m1d": "Kakao map of 17 Seoul hotspots, 5 auto trip planners, 3 Misswoo guides and traveller photos in one place.", "rs.m1p1": "Hotspot map", "rs.m1p2": "17 hotspots list", "rs.m1p3": "30-sec trip planner", "rs.m2t": "Shopping & Experience Info", "rs.m2s": "Korean dance class · Mart tips · 4 experiences / 6 tours", "rs.m2d": "4 hands-on experiences and 6 tours, Myeongdong vs E-mart / Lotte Mart shopping tips, and a must-buy checklist.", "rs.m2p1": "4 experiences", "rs.m2p2": "6 tours", "rs.m2p3": "Shopping tips", "rs.m3t": "Airport Arrival & Public Transit", "rs.m3s": "5 airport bus routes · One-box directions · ① board ② get off ③ pay", "rs.m3d": "Incheon Airport to Seoul — 5 airport limousine routes and the AREX train, live stop alerts, T-money, and ① where to board ② where to get off ③ how to pay.", "rs.m3p1": "① board ② get off ③ pay", "rs.m3p2": "5 airport bus routes", "rs.m3p3": "T-money card", "rs.m3p4": "5 transit guides", "rs.m4t": "Before You Fly · Essentials", "rs.m4s": "Regent’s 10-year know-how — card · T-money · maps · cash · seasonal", "rs.m4d": "Drawing on Regent’s 10 years of welcoming Thai friends and partners to Korea, we share only what Thai travellers truly need before flying.", "rs.m4p1": "Pre-departure checklist", "rs.m4p2": "4 travel essentials", "rs.m4p3": "Airport & transit →", "rs.m5t": "Emergency · Lost", "rs.m5s": "Regent lost & found · Lost112 · 1330", "rs.m5d": "Left something behind or need help — Regent lost & found on LINE, the police Lost112 portal, and the 1330 tourist helpline.", "rs.m5p1": "Lost & found LINE", "rs.m5p2": "Lost112", "rs.m5p3": "1330 helpline", "rs.m5p4": "Lost & found guide →", "exp.sub": "Hands-on experiences and guided tours — what to try, where to go, how to get there and handy tips.", "exp.a.title": "Experience ideas", "exp.a.sub": "Hands-on Korean experiences — what to try, where to find it, how to get there and tips.", "exp.b.title": "Tour ideas", "exp.b.sub": "Half-day, full-day and seasonal routes around Seoul and nearby — where they go, when to go, how to get there and tips.", "exp.b.disc": "※ These are unaffiliated fan routes — not officially affiliated with BTS, HYBE, Netflix or any production company. Schedules may change with weather and traffic.", "ft.exp": "Experiences & Tours", "ft.biz.ceo": "", "ia.inqK": "Info", "ia.inqT": "Travel essentials, experiences and tours are coming soon", "ia.inqD": "Korea travel essentials, plus experiences and tours, will go on sale on iamregent as soon as they are ready. Ask us in advance about anything you’re curious about.", "ia.inqB": "See info →", "exp.title": "Experiences & Tours", "bts.sub": "For ARMY · 4 BTS spots — BTS spot guides and how to get there", "ft.mall": "", "foot.shop": "", "sh.cta": "Essentials and experience info are coming soon", "sh.ctaBtn": "See info →", "rs.m1p4": "3 Misswoo guides", "rs.m2p4": "Must-buy checklist"});
+Object.assign(TRIP_STR.en, {"rs.car.aria": "Important notices and new updates", "rs.prev": "Previous slide", "rs.next": "Next slide", "rs.dot": "Show slide", "rs.s1.k": "KOREA TRAVEL TIPS", "rs.s1.t": "Korea Travel Tips,\nI am Trip Regent", "rs.s1.d": "17 Seoul hotspots checked by our editors, 5 airport limousine routes and a 5-way auto trip planner — everything for your Korea trip on one screen.", "rs.s1.b1": "▶ 15-sec intro", "rs.s1.b2": "See 17 Seoul hotspots →", "rs.s2.k": "CORE SERVICE · AIRPORT TO HOTEL", "rs.s2.t": "From the airport to your hotel —\npractical transit, no getting lost", "rs.s2.d": "Buy airport bus tickets at the kiosk or ticket counter, and call a taxi with Kakao T (or the visitor app k.ride) after registering your card. 5 airport limousine routes · one-box destination directions · ① where to board ② where to get off ③ how to pay · 10 years of Regent’s pre-departure know-how.", "rs.s2.b1": "See Airport Arrival & Public Transit →", "rs.s2.b2": "10-year know-how: Before You Fly →", "rs.s3.k": "NEW · 17 HOTSPOTS · ROUTES", "rs.s3.t": "17 Seoul hotspots,\nplanned in 30 seconds", "rs.s3.d": "Browse all 17 places on the Kakao map, then pick just five things — hotel, must-visit, must-eat, must-buy — and we arrange Day 1 to departure along the shortest routes.", "rs.s3.b1": "See 17 hotspots →", "rs.s3.b2": "Build my 30-sec plan →", "rs.s4.k": "PEACE OF MIND", "rs.s4.t": "Left something behind?\nRegent will check for you", "rs.s4.d": "Send the place, time and item on our official LINE — our Korea staff call the shop or station for you. We also link the police Lost112 portal and the 24h Thai-language 1330 helpline.", "rs.s4.b1": "Message us on LINE →", "rs.s4.b2": "Lost & found guide →", "rs.menu.aria": "I am Trip Regent category menu", "rs.menu.k": "MENU", "rs.menu.h": "I am Trip Regent trip categories", "rs.menu.hint": "Tap a category to unfold it below", "rs.m1t": "Trip Planner & Hotspots", "rs.m1s": "5 auto planners · Kakao map · 17 hotspots", "rs.m1d": "Kakao map of 17 Seoul hotspots, 5 auto trip planners, 3 travel guides and traveller photos in one place.", "rs.m1p1": "Hotspot map", "rs.m1p2": "17 hotspots list", "rs.m1p3": "30-sec trip planner", "rs.m2t": "Shopping & Experience Info", "rs.m2s": "Korean dance class · Mart tips · 4 experiences / 6 tours", "rs.m2d": "4 hands-on experiences and 6 tours, Myeongdong vs E-mart / Lotte Mart shopping tips, and a must-buy checklist.", "rs.m2p1": "4 experiences", "rs.m2p2": "6 tours", "rs.m2p3": "Shopping tips", "rs.m3t": "Airport Arrival & Public Transit", "rs.m3s": "5 airport bus routes · One-box directions · ① board ② get off ③ pay", "rs.m3d": "Incheon Airport to Seoul — 5 airport limousine routes and the AREX train, live stop alerts, T-money, and ① where to board ② where to get off ③ how to pay.", "rs.m3p1": "① board ② get off ③ pay", "rs.m3p2": "5 airport bus routes", "rs.m3p3": "T-money card", "rs.m3p4": "5 transit guides", "rs.m4t": "Before You Fly · Essentials", "rs.m4s": "Regent’s 10-year know-how — card · T-money · maps · cash · seasonal", "rs.m4d": "Drawing on Regent’s 10 years of welcoming Thai friends and partners to Korea, we share only what Thai travellers truly need before flying.", "rs.m4p1": "Pre-departure checklist", "rs.m4p2": "4 travel essentials", "rs.m4p3": "Airport & transit →", "rs.m5t": "Emergency · Lost", "rs.m5s": "Regent lost & found · Lost112 · 1330", "rs.m5d": "Left something behind or need help — Regent lost & found on LINE, the police Lost112 portal, and the 1330 tourist helpline.", "rs.m5p1": "Lost & found LINE", "rs.m5p2": "Lost112", "rs.m5p3": "1330 helpline", "rs.m5p4": "Lost & found guide →", "exp.sub": "Hands-on experiences and guided tours — what to try, where to go, how to get there and handy tips.", "exp.a.title": "Experience ideas", "exp.a.sub": "Hands-on Korean experiences — what to try, where to find it, how to get there and tips.", "exp.b.title": "Tour ideas", "exp.b.sub": "Half-day, full-day and seasonal routes around Seoul and nearby — where they go, when to go, how to get there and tips.", "exp.b.disc": "※ These are unaffiliated fan routes — not officially affiliated with BTS, HYBE, Netflix or any production company. Schedules may change with weather and traffic.", "ft.exp": "Experiences & Tours", "ft.biz.ceo": "", "ia.inqK": "Info", "ia.inqT": "Travel essentials, experiences and tours are coming soon", "ia.inqD": "Korea travel essentials, plus experiences and tours, will go on sale on iamregent as soon as they are ready. Ask us in advance about anything you’re curious about.", "ia.inqB": "See info →", "exp.title": "Experiences & Tours", "bts.sub": "For ARMY · 4 BTS spots — BTS spot guides and how to get there", "ft.mall": "", "foot.shop": "", "sh.cta": "Essentials and experience info are coming soon", "sh.ctaBtn": "See info →", "rs.m1p4": "3 travel guides", "rs.m2p4": "Must-buy checklist"});
 Object.assign(TRIP_STR.th, {"rs.car.aria": "สไลด์ประกาศสำคัญและเรื่องใหม่", "rs.prev": "สไลด์ก่อนหน้า", "rs.next": "สไลด์ถัดไป", "rs.dot": "ดูสไลด์", "rs.s1.k": "KOREA TRAVEL TIPS", "rs.s1.t": "เคล็ดลับเที่ยวเกาหลี\nฉบับ I am Trip Regent", "rs.s1.d": "17 พิกัดฮอตในโซลที่ทีมงานตรวจมาเอง, รถบัสสนามบิน 5 สาย และวางแผนเที่ยวอัตโนมัติ 5 สไตล์ — เรื่องเที่ยวเกาหลีครบจบในหน้าเดียว", "rs.s1.b1": "▶ อินโทร 15 วินาที", "rs.s1.b2": "ดูพิกัดโซล 17 แห่ง →", "rs.s2.k": "บริการหลัก · สนามบินถึงโรงแรม", "rs.s2.t": "จากสนามบินถึงโรงแรม\nขนส่งใช้จริง ไม่หลงทาง", "rs.s2.d": "ซื้อตั๋วรถบัสสนามบินที่คีออสก์หรือเคาน์เตอร์ขายตั๋ว และเรียกแท็กซี่ด้วย Kakao T (หรือ k.ride สำหรับชาวต่างชาติ) พร้อมลงทะเบียนบัตร — รถลีมูซีน 5 สาย · นำทางช่องจุดหมายเดียว · ① ขึ้นที่ไหน ② ลงที่ไหน ③ จ่ายยังไง · ของเตรียมตัวก่อนบินจากประสบการณ์ 10 ปีของ Regent", "rs.s2.b1": "ดูถึงสนามบิน · ขนส่งสาธารณะ →", "rs.s2.b2": "ของเตรียมก่อนบิน 10 ปี Regent →", "rs.s3.k": "ใหม่ · 17 พิกัด · เส้นทางแนะนำ", "rs.s3.t": "17 พิกัดโซล\nวางแผนใน 30 วินาที", "rs.s3.d": "ดูทั้ง 17 แห่งบนแผนที่ Kakao แล้วเลือกแค่ 5 อย่าง — โรงแรม · ที่ต้องไป · ที่ต้องกิน · ที่ต้องซื้อ ระบบจะจัดเส้นทางสั้นที่สุดให้ตั้งแต่วันแรกถึงวันกลับ", "rs.s3.b1": "ดู 17 พิกัด →", "rs.s3.b2": "วางแผนเที่ยว 30 วิ →", "rs.s4.k": "บริการอุ่นใจ", "rs.s4.t": "ทำของหายไว้?\nให้ Regent ช่วยตามหาให้", "rs.s4.d": "ส่งข้อมูลสถานที่ เวลา และสิ่งของผ่าน LINE ทางการ แล้วพนักงานเกาหลีจะโทรไปถามร้านหรือสถานีให้เอง พร้อมแนะนำพอร์ทัล Lost112 ของตำรวจและสายด่วน 1330 ภาษาไทย 24 ชม.", "rs.s4.b1": "ทัก LINE แจ้งของหาย →", "rs.s4.b2": "ดูคู่มือของหาย →", "rs.menu.aria": "เมนูหมวดหมู่ I am Trip Regent", "rs.menu.k": "MENU", "rs.menu.h": "หมวดหมู่ทริป I am Trip Regent", "rs.menu.hint": "แตะหมวดเพื่อกางดูด้านล่าง", "rs.m1t": "วางแผนเที่ยว · แนะนำจุดฮิต", "rs.m1s": "วางแผนอัตโนมัติ 5 สไตล์ · แผนที่ Kakao · 17 พิกัด", "rs.m1d": "แผนที่ Kakao 17 พิกัดโซล, วางแผนเที่ยวอัตโนมัติ 5 สไตล์, คู่มือเที่ยว 3 ชุด และภาพรีวิวจากนักเดินทาง", "rs.m1p1": "แผนที่พิกัด", "rs.m1p2": "รายการ 17 พิกัด", "rs.m1p3": "วางแผนเที่ยว 30 วิ", "rs.m2t": "ข้อมูลช้อปปิ้ง · ประสบการณ์", "rs.m2s": "เรียนเต้นเกาหลี · ทริคซูเปอร์มาร์เก็ต · กิจกรรม 4 / ทัวร์ 6", "rs.m2d": "กิจกรรมลงมือทำ 4 แบบและทัวร์ 6 แบบ, ทริคช้อปเมียงดง vs อีมาร์ท·ลอตเต้ มาร์ท และเช็กลิสต์ของที่ต้องซื้อ", "rs.m2p1": "กิจกรรม 4 แบบ", "rs.m2p2": "ทัวร์ 6 แบบ", "rs.m2p3": "ทริคช้อปปิ้ง", "rs.m3t": "ถึงสนามบิน · ใช้ขนส่งสาธารณะ", "rs.m3s": "รถบัสสนามบิน 5 สาย · นำทางช่องเดียว · ① ขึ้น ② ลง ③ จ่าย", "rs.m3d": "จากสนามบินอินชอนเข้าโซล — รถบัสสนามบิน 5 สายและรถไฟ AREX, แจ้งเตือนถึงป้ายแบบเรียลไทม์, T-money และ ① ขึ้นที่ไหน ② ลงที่ไหน ③ จ่ายยังไง", "rs.m3p1": "① ขึ้น ② ลง ③ จ่าย", "rs.m3p2": "รถบัสสนามบิน 5 สาย", "rs.m3p3": "บัตร T-money", "rs.m3p4": "คู่มือขนส่ง 5 แบบ", "rs.m4t": "ของเตรียมตัวก่อนบิน", "rs.m4s": "ประสบการณ์ 10 ปีของ Regent — บัตร · T-money · แผนที่ · แลกเงิน · ของตามฤดู", "rs.m4d": "ด้วยประสบการณ์และความเชี่ยวชาญ 10 ปีของ Regent ในการดูแลเพื่อนชาวไทยและพาร์ตเนอร์เข้าสู่เกาหลี เราคัดมาให้เฉพาะสิ่งที่นักท่องเที่ยวไทยจำเป็นจริง ๆ ก่อนออกเดินทาง", "rs.m4p1": "เช็กลิสต์ก่อนบิน", "rs.m4p2": "ของจำเป็น 4 อย่าง", "rs.m4p3": "ดูสนามบิน · ขนส่ง →", "rs.m5t": "ฉุกเฉิน · ของหาย", "rs.m5s": "Regent ตามหาของหาย · Lost112 · 1330", "rs.m5d": "ทำของหายหรือต้องการความช่วยเหลือ — บริการตามหาของหายของ Regent ทาง LINE, พอร์ทัล Lost112 ของตำรวจ และสายด่วน 1330", "rs.m5p1": "แจ้งของหายทาง LINE", "rs.m5p2": "Lost112", "rs.m5p3": "สายด่วน 1330", "rs.m5p4": "ดูคู่มือของหาย →", "exp.sub": "กิจกรรมลงมือทำและทัวร์พร้อมไกด์ — มีอะไรให้ลอง ที่ไหน และไปยังไง พร้อมเคล็ดลับ", "exp.a.title": "กิจกรรมแนะนำ", "exp.a.sub": "กิจกรรมเกาหลีแบบลงมือทำ — มีอะไรให้ลอง ที่ไหน และไปยังไง พร้อมเคล็ดลับ", "exp.b.title": "เส้นทางทัวร์แนะนำ", "exp.b.sub": "เส้นทางครึ่งวัน · 1 วัน · ตามฤดูกาลในโซลและใกล้เคียง — ไปที่ไหน ช่วงไหนดี การเดินทางและเคล็ดลับ", "exp.b.disc": "※ เป็นเส้นทางแฟนคลับอิสระ ไม่มีความเกี่ยวข้องหรือได้รับการรับรองอย่างเป็นทางการจาก BTS, HYBE, Netflix — กำหนดการอาจเปลี่ยนตามสภาพอากาศและการจราจร", "ft.exp": "กิจกรรม & ทัวร์", "ft.biz.ceo": "", "ia.inqK": "ข้อมูล", "ia.inqT": "ข้อมูลของจำเป็น · กิจกรรม · ทัวร์ กำลังจะมา", "ia.inqD": "ของเตรียมตัวเที่ยวเกาหลีและกิจกรรม·ทัวร์จะเปิดขายบน iamregent เมื่อพร้อม สอบถามล่วงหน้าได้เลย", "ia.inqB": "ดูข้อมูล →", "exp.title": "กิจกรรม & ทัวร์", "bts.sub": "สำหรับ ARMY · 4 พิกัด BTS — รวมพิกัดและวิธีเดินทาง", "ft.mall": "", "foot.shop": "", "sh.cta": "ข้อมูลของจำเป็นและกิจกรรมกำลังจะมา", "sh.ctaBtn": "ดูข้อมูล →", "rs.m1p4": "คู่มือเที่ยว 3 ชุด", "rs.m2p4": "เช็กลิสต์ของต้องซื้อ"});
 /* [2026-12-29] 통합 업그레이드 — i18n override (KO/EN/TH) */
 Object.assign(TRIP_STR.ko, {"rs.core": "★ 핵심", "rs.m1t": "핫플 소개", "rs.m1s": "네이버 지도·카카오맵 핫플 17곳 · 포즈 가이드", "rs.m1d": "서울 핫플 17곳을 지도에서 한눈에 — 카드마다 네이버 지도·카카오맵·구글맵 길찾기, 한글 주소 복사, 기사님 화면, 포즈 가이드까지.", "rs.m1p1": "핫플 지도", "rs.m1p2": "핫플 17곳 목록", "rs.m1p4": "여행 가이드 3종", "rs.m1p3": "핫플 지도", "rs.m2t": "나만의 일정 만들기", "rs.m2s": "5종 자동 일정 플래너 · 30초 완성", "rs.m2d": "호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 권역별 최소 동선으로 Day 1 ~ 귀국까지 자동으로 짜 드려요.", "rs.m2p1": "일정 플래너 열기", "rs.m2p2": "꼭 살 것 체크리스트", "rs.m2p3": "쇼핑 꿀팁", "rs.m3t": "쇼핑 · 체험 프로그램 정보", "rs.m3s": "체험 4종 · 투어 6종 · 쇼핑 꿀팁 · 꼭 살 것", "rs.m3d": "직접 배우고 즐기는 체험 4종과 투어 6종, 명동 매장 vs 이마트·롯데마트 쇼핑 꿀팁, 꼭 사야 할 것 체크리스트.", "rs.m3p1": "체험 4종", "rs.m3p2": "투어 6종", "rs.m3p3": "쇼핑 꿀팁", "rs.m3p4": "꼭 살 것 체크리스트", "rs.m4t": "대중교통 이용방법", "rs.m4s": "공항→호텔 리무진 · AREX · 지하철 노선 색 · 택시 k.ride", "rs.m4d": "인천공항에서 서울까지 — 공항 리무진 6015·6002·6009·6701과 AREX, 서울 지하철 노선 색 배지, ① 타고 ② 내리고 ③ 결제, 네이버 지도 vs 카카오맵 비교까지.", "rs.m4p1": "① 타고 ② 내리고 ③ 결제", "rs.m4p2": "공항 리무진 · AREX", "rs.m4p3": "버스 · 지하철 색상표", "rs.m4p4": "T-money 카드", "rs.m5t": "출국 전 준비물", "rs.m5s": "리젠트 10년 노하우 — 카드·택시 앱 · T-money · 지도 · 계절템", "rs.m5d": "지난 10년간 많은 태국 지인들과 파트너사들의 한국 입국을 함께한 리젠트의 경험과 노하우로, 태국 여행객에게 정말 꼭 필요한 것들만 알려드립니다. 공항 도착 후 일정으로 바로 이어지게 준비하세요.", "rs.m5p1": "출국 전 체크리스트", "rs.m5p2": "필수 준비물 4", "rs.m5p3": "공항 도착 후 교통 →", "rs.m6t": "긴급 · 분실물", "rs.m6s": "형법 제360조 안심 안내 · Lost112 · 1330 · 리젠트 LINE", "rs.m6d": "물건을 두고 왔거나 도움이 필요할 때 — 한국에는 점유이탈물횡령죄(형법 제360조)가 있어 남의 물건을 함부로 가져가지 않아요. 당황하지 말고 차분히 떠올려 보고 Lost112·1330·리젠트 LINE으로 확인하세요.", "rs.m6p1": "분실물 LINE 접수", "rs.m6p2": "Lost112", "rs.m6p3": "1330 안내", "rs.m6p4": "분실물 안내 보기 →", "rs.s2.d": "공항버스 표는 키오스크·매표소에서 구매하고, 택시는 k.ride·카카오 T(우버(Uber Taxi)는 네이버 지도 안에서 호출 연동)로 편하게 이용하세요. 공항 리무진 5노선 · 목적지 1칸 길찾기 · ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 · 10년 노하우 출국 전 준비까지 한눈에.", "rs.s3.d": "네이버 지도·카카오맵에서 17곳을 한눈에 살펴보고, 호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 Day 1 ~ 귀국까지 최소 동선으로 자동 정리돼요.", "ia.nav1s": "카드 · T-money · 지도 · 계절템", "ia.preH": "출국 전 준비물", "ia.essSub": "출발 전에 미리 준비하면 공항에서 바로 편해지는 4가지 — 결제 카드·택시 앱, T-money, 지도 앱, 계절 필수템.", "ia.arrH": "대중교통 이용방법", "ia.arrSub": "인천공항에서 서울까지 — 공항 리무진 6015·6002·6009·6701과 AREX, 실시간 하차 알림, 목적지 1칸 길찾기, T-money. ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법까지 한눈에.", "ia.guideSub": "지하철·교통카드 · 택시 k.ride · 버스 네이버 지도·카카오맵 · 한강버스 · 카카오 T 바이크.", "ia.spotsH": "핫플 소개", "ia.spotsSub": "서울 핫플 17곳 통합 지도 + 지도 3버튼(네이버 지도·카카오맵·구글맵) + 여행 가이드 3종.", "ia.shopH": "쇼핑 · 체험 프로그램 정보", "ia.sosH": "긴급 · 분실물", "ia.sosSub": "물건을 두고 왔거나 도움이 필요할 때 — 형법 제360조 안심 안내 · 리젠트 분실물 대신 찾아주기(LINE) · Lost112 · 1330.", "ia.planH": "나만의 일정 만들기", "ia.planSub": "호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것까지 고르면 권역별 최소 동선으로 Day 1 ~ 귀국 일정을 자동으로 만들어요. 서버 저장 없이 이 브라우저에서만 계산해요.", "ia.connectH": "공항 도착 후 일정 연결", "ia.connectSub": "출국 전 준비를 마쳤다면, 공항에 도착한 순간부터 이어지게 — ① 공항에서 호텔까지 교통 → ② 나만의 일정 만들기 순서로 바로 이어서 보세요.", "ia.connect1t": "① 공항 → 호텔 대중교통 이용방법", "ia.connect1d": "공항 리무진 6015·6002·6009·6701 · AREX · ① 타고 ② 내리고 ③ 결제 · 택시 k.ride", "ia.connect2t": "② 나만의 일정 만들기 (5종 자동 플래너)", "ia.connect2d": "호텔만 골라도 Day 1 ~ 귀국까지 30초 완성 — 권역별 최소 동선으로 자동 정리", "use.k": "HOW TO USE · 10초면 끝", "use.h": "이렇게 사용하세요 — 5단계", "use.sub": "핫플 고르기부터 도착 후 결제까지, 태국 여행객이 10초 만에 따라 할 수 있는 순서예요.", "use.1t": "핫플 고르기", "use.1d": "01 핫플 소개에서 지도·목록을 보고 가고 싶은 곳을 고르세요. 카드마다 포즈 가이드와 꿀팁이 있어요.", "use.1tag": "01 핫플 소개", "use.2t": "네이버 지도로 길찾기", "use.2d": "네이버 지도(1순위)에서 대중교통 길찾기 — 실시간 하차 알림을 켜 두면 내릴 곳을 놓치지 않아요. 카카오맵·구글맵·공유하기도 한 줄에.", "use.2tag": "1순위 · 네이버 지도", "use.3t": "한글 주소 복사 → 택시 앱에 붙여넣기", "use.3d": "카드의 [한글 주소 복사]를 누르고 k.ride · 카카오 T · 우버(Uber Taxi) 목적지 칸에 그대로 붙여넣으세요. (우버는 네이버 지도에서도 호출 연동)", "use.3tag": "k.ride · 카카오 T · 우버", "use.4t": "기사님 화면 전체화면으로 보여주기", "use.4d": "[기사님 화면]을 누르면 초고대비 전체화면 전광판이 열려요. 상호명·도로명 주소를 기사님께 크게 보여 주세요. 가로로 돌리면 더 커요.", "use.4tag": "노안 배려 · 전체화면", "use.5t": "도착 후 카드 · 현금으로 결제", "use.5d": "내리면 카드·현금으로 바로 결제하면 끝! k.ride · 카카오 T · 우버에 카드를 미리 등록해 두면 내릴 때 훨씬 편해요.", "use.5tag": "사전 카드 등록 추천!", "law.k": "안심 안내 · 형법 제360조", "law.t": "한국에서는 너무 걱정하지 마세요!", "law.lead": "한국에는 길거리나 카페·지하철에 놓인 남의 물건을 함부로 가져가면 처벌받는 법(형법 제360조, 점유이탈물횡령죄)이 있습니다. 그래서 대부분의 한국인은 남의 물건을 건드리지 않고 그대로 두거나 근처 직원·경찰에 맡깁니다.", "law.s1t": "① 마지막으로 물건을 본 곳부터 차분히 떠올려 보세요", "law.s1d": "다녀온 매장·카페·택시·역을 시간 순서대로 기억해 보세요. 서두르지 않아도 괜찮아요.", "law.s2t": "② 매장 · 역무실에 먼저 확인하세요", "law.s2d": "있으면 보관해 두는 경우가 많아요. 신분증으로 본인 확인 후 받을 수 있어요.", "law.s3t": "③ Lost112 · 1330 · 리젠트 LINE 순서로 확인", "law.s3d": "경찰청 유실물 포털 Lost112, 24시간 태국어 관광통역안내 1330, 그리고 리젠트 분실물 LINE에서 대신 확인해 드려요.", "law.quote": "「형법 제360조(점유이탈물횡령) ①유실물, 표류물 또는 타인의 점유를 이탈한 재물을 횡령한 자는 1년 이하의 징역이나 300만원 이하의 벌금 또는 과료에 처한다.」", "law.note": "※ 형법 제360조(시행 2026. 10. 2., 법률 제22007호) 조문 기준 — 대부분의 한국인이 이 법을 지키며 남의 물건을 건드리지 않습니다.", "drv.please": "기사님! 우리를 여기로 데려다 주세요. 🙏", "drv.sub": "Driver, please go here", "drv.nameLbl": "상호명", "drv.addrLbl": "도로명 주소", "drv.rotate": "📱 가로로 돌리면 더 크게 보여요", "drv.close": "닫기", "tl.k": "OFFICIAL LINE COLORS", "tl.h": "서울 버스 · 지하철 공식 노선 색", "tl.sub": "버스 4색(간선·지선·광역·순환)과 서울 지하철 1~9호선·공항철도·경의중앙·수인분당·신분당·우이신설 공식 색상을 배지로 정리했어요. 핫플 카드의 역 배지와 같은 색이에요.", "tl.busH": "버스 — 색으로 노선 종류 구분", "tl.b1": "간선버스", "tl.b1s": "파랑 · 도심↔외곽 장거리", "tl.b2": "지선버스", "tl.b2s": "초록 · 주거지↔지하철 연결", "tl.b3": "광역버스", "tl.b3s": "빨강 · 수도권↔서울 급행", "tl.b4": "순환버스", "tl.b4s": "노랑 · 도심 단거리", "tl.b5": "공항 리무진", "tl.b5s": "6015 · 6002 · 6009 · 6701", "tl.airH": "공항 리무진 · AREX — 인천공항 → 서울", "tl.a6015": "명동 · 을지로 · 공덕 · 마포", "tl.a6002": "홍대입구 · 신촌 · 광화문 · 종로3가", "tl.a6009": "강남 · 신사 · 논현 · 양재", "tl.a6701": "시청 · 광화문 · 을지로 · 명동 (K-리무진)", "tl.aarex": "AREX 직통열차 — 서울역까지 무정차", "tl.metroH": "서울 지하철 1~9호선 · 광역철도", "tl.note": "※ 색상은 서울시 버스 색 체계 · 서울 지하철 공식 노선 컬러 · 운영사(공항리무진·서울공항리무진·K-리무진·AREX) 도색·BI 기준(2026-12). 차량 도색과 운행은 바뀔 수 있어요.", "tc.k": "MAP · 나에게 맞는 지도 앱", "tc.h": "네이버 지도 vs 카카오맵 — 뭘 쓸까요?", "tc.sub": "외국인 지인들의 실제 사용 경험 기준! 하나만 고른다면 네이버 지도, 실시간 버스 추적과 카카오 T를 자주 쓴다면 카카오맵을 함께 쓰세요.", "tc.nName": "네이버 지도", "tc.kName": "카카오맵", "tc.nPick": "1순위 추천", "tc.kPick": "2순위 · 함께", "tc.pros": "장점", "tc.cons": "단점", "tc.np1": "영어·중국어·일본어 UI + 리뷰 자동 번역 (국내 지도 앱 중 유일 4개 언어)", "tc.np2": "우버(Uber Taxi) 호출 연동 — 승용차 탭에서 우버택시로 바로 연결", "tc.np3": "외국인 실사용 최다 · 국내 지도 앱 사용자 1위", "tc.np4": "대중교통·도보 길찾기 정밀 · 실시간 하차 알림", "tc.nc1": "태국어 UI 미지원 (설정 → 언어에서 English 선택)", "tc.kp1": "영어 UI · 실시간 버스·하차 알림", "tc.kp2": "k.ride(외국인 전용 카카오택시) · 카카오 T 연계", "tc.kp3": "카카오지하철 등 카카오 앱과 함께 쓰기 편함", "tc.kp4": "한국인 상호·영업시간·브레이크타임 정보가 자세함", "tc.kc1": "태국어 미지원 · 앱 언어는 한국어·영어 2개", "tc.kc2": "앱 안에서 우버(Uber) 호출 미연동", "tc.thaiH": "태국어 길찾기 4단계", "tc.thaiSub": "태국 여행자에게 익숙한 태국어 그대로 — 여행 가이드가 정리한 네이버 지도 길찾기 4단계예요.", "tc.thaiT": "วิธีเดินทางไป {장소}", "tc.thai1": "กด เปิดสถานที่ใน NAVER Map", "tc.thai2": "เลือกค้นหาเส้นทาง แล้วใส่จุดเริ่มต้นของคุณ", "tc.thai3": "เลือกการเดินทางด้วยรถไฟใต้ดินหรือรถบัส", "tc.thai4": "ดูเส้นทาง จุดเปลี่ยนรถ และสถานีหรือป้ายที่ต้องลง", "tc.thaiP": "คุณสามารถตั้งค่า NAVER Map เป็นภาษาอังกฤษได้ หากเดินทางด้วยแท็กซี่ สามารถแสดงชื่อสถานที่ภาษาเกาหลี {한글장소명} ให้คนขับดูได้", "tc.foot": "※ 공식 지원 언어·기능은 앱 업데이트에 따라 달라질 수 있어요 (2026-12 기준).", "ta.drop.title": "네이버 지도 실시간 하차 알림", "ta.drop.tip": "네이버 지도로 길찾기를 시작하면 내릴 정류장을 실시간으로 미리 알려 줘요 — 한국어 몰라도 절대 안 지나쳐요! 카드를 누르면 인천공항 → 목적지 네이버 지도 대중교통 길찾기가 열려요.", "ta.goAria": "{no} 네이버 지도 대중교통 길찾기 — 인천공항 T1 → {dest} (새 창)", "ta.dest.label": "목적지 한 칸 입력 — 네이버 지도 대중교통 길찾기", "ta.dest.btn": "네이버 지도 길찾기 →", "ta.dest.hint": "내 위치를 허용하면 현재 위치에서, 허용하지 않으면 인천공항 T1에서 출발하는 네이버 지도 대중교통 길찾기가 바로 열려요.", "best.sub": "인기·추천도 5점(에디터 검증) 대표 핫플 5곳 — 포토 스팟과 포즈 가이드까지. BTS 성지 5곳은 아래 전용 칸에, 전체 17곳은 ‘01 핫플 소개’에서.", "bts.sub": "아미(ARMY) 전용 · BTS 성지 5곳 — 성지투어 상품은 체험 & 투어 예약에서 준비 중"});
@@ -5599,7 +5625,7 @@ var HSP_TOURS = [
 ];
 
 /* ============================================================
-   [2026-12-27] 대중교통 5종 가이드 — 2026 검증 팩트 보강 (미스우 확인)
+   [2026-12-27] 대중교통 5종 가이드 — 2026 검증 팩트 보강 (에디터 확인)
    실물 T-money 현금 충전 한도 · 신형 발권기(2026.03~) · 아이폰 모바일 티머니(Foreigner) · 남은 잔액 편의점 결제 · 출발 전 k.ride 카드 등록
    ============================================================ */
 (function reviseTransitGuides() {
@@ -5766,7 +5792,7 @@ var HSP_TOURS = [
   } catch (err) {}
 })();
 
-/* ---------- 인기·추천도 별점 (에디터+미스우 검증 기준 · 사용자 리뷰 평균 아님) ---------- */
+/* ---------- 인기·추천도 별점 (에디터 검증 기준 · 사용자 리뷰 평균 아님) ---------- */
 function tripStars(n) {
   n = Math.max(0, Math.min(5, n | 0));
   var s = '';
@@ -5925,6 +5951,14 @@ function renderChips() {
   }).join('');
   var sel = el('hspSort'); if (sel && sel.value !== HSP_SORT) sel.value = HSP_SORT;
 }
+/* [2026-12-30] 지도 '한국 맛집' 필터(food)일 때만 지도 바로 아래 한식 가이드 노출 — 다른 필터·전체면 다시 숨김 */
+function tripSyncFoodGuide() {
+  var sec = el('iaMwGuides'); if (!sec) return;
+  var on = (HSP_FILTER === 'food');
+  var body = el('iaMwBody');
+  if (on && body && !body.innerHTML) renderIAMw();
+  sec.hidden = !on;
+}
 function renderCurated() {
   renderChips();
   hspRenderRegions();
@@ -5943,6 +5977,7 @@ function renderCurated() {
   }
   body.innerHTML = night + (empty || ('<div class="hsp-grid">' + list.map(hspCardHTML).join('') + '</div>')) + note;
   var lc = el('hspListCount'); if (lc) lc.textContent = String(list.length);
+  tripSyncFoodGuide();
 }
 function tripSortSet(v) {
   HSP_SORT = (v === 'default') ? 'default' : 'pop';
@@ -6010,7 +6045,7 @@ function iaChkToggle(inp) {
   }
 }
 function renderIAMw() {
-  var box = el('iaMwBody'); if (!box) return;
+  var box = el('iaMwBody'), moreBox = el('iaMwMoreBody');
   var F = IA_MW.food, C = IA_MW.course, W = IA_MW.walk;
   var foodBody = '<p class="ia-mw-lead">' + esc(hl(F.lead)) + '</p>' +
     '<div class="ia-mw-menu">' + F.items.map(function (it) { return '<div class="ia-mw-mi"><b>' + esc(hl(it.k)) + '</b><span>' + esc(hl(it.d)) + '</span></div>'; }).join('') + '</div>' +
@@ -6027,10 +6062,20 @@ function renderIAMw() {
   function card(g, body, open) {
     return '<details class="ia-mw-card"' + (open ? ' open' : '') + '><summary><span class="ia-mw-ico" aria-hidden="true">' + g.ico + '</span><span class="ia-mw-tt"><b>' + esc(hl(g.title)) + '</b><small>' + esc(hl(g.sub)) + '</small></span><span class="ia-mw-caret" aria-hidden="true"></span></summary><div class="ia-mw-body">' + body + '</div></details>';
   }
-  box.innerHTML = '<div class="ia-mw-list">' + card(F, foodBody, true) + card(C, courseBody, false) + card(W, walkBody, false) + '</div>';
+  /* [2026-12-30] 한식 가이드 = 지도 아래(한국 맛집 필터일 때만 노출) · 코스/도보 = 02 일정 만들기 접힘 토글 */
+  if (box) {
+    box.innerHTML = '<div class="zone-head">' +
+        '<span class="znum">SEOUL TRAVEL GUIDE</span>' +
+        '<h2 class="zhead" id="iaMwT">' + F.ico + ' <span>' + esc(hl(F.title)) + '</span></h2>' +
+        '<p class="zsub">' + esc(hl(F.sub)) + '</p>' +
+      '</div>' +
+      '<div class="ia-mw-panel">' + foodBody + '</div>';
+  }
+  if (moreBox) moreBox.innerHTML = card(C, courseBody, false) + card(W, walkBody, false);
+  var sec = el('iaMwGuides'); if (sec) sec.hidden = (HSP_FILTER !== 'food');
 }
 /* ============================================================
-   [2026-12-29] 통합 업그레이드 — 사용방법 5단계 · 노선 색 배지 · 공식 색상표 · 네이버 지도 vs 카카오맵 + 미스우 4단계
+   [2026-12-29] 통합 업그레이드 — 사용방법 5단계 · 노선 색 배지 · 공식 색상표 · 네이버 지도 vs 카카오맵 + 에디터 4단계
    ============================================================ */
 var METRO_LINES = {
   '1': { c: '#0052A4', t: '1', n: { ko: '1호선', en: 'Line 1', th: 'สาย 1' } },
@@ -6132,7 +6177,7 @@ function renderLineColors() {
     '<p class="tl-note">' + T('tl.note') + '</p>';
 }
 
-/* ---------- 네이버 지도 vs 카카오맵 + 미스우 태국어 4단계 ---------- */
+/* ---------- 네이버 지도 vs 카카오맵 + 에디터 태국어 4단계 ---------- */
 function renderMapCompare() {
   var box = el('tripMapCompare'); if (!box) return;
   var T = function (k) { return tTrip(k) || ''; };
@@ -6583,6 +6628,7 @@ function tripIAJump(tab, scrollId) {
   TRIP_VIEW = 'home'; TRIP_EXT = tab; TRIP_TAB = tab; TRIP_MANUAL_BEFORE = true;
   if (typeof RS_OPEN !== 'undefined') RS_OPEN = tab;
   syncTabsUI();
+  if (tab === 'spots' && scrollId === 'iaMwGuides') hspSetFilter('food');
   if (tab === 'spots') { renderCurated(); renderIAMw(); }
   if (tab === 'plan' && window.TripPlanner && TripPlanner.render) TripPlanner.render();
   if (tab === 'arrival') { renderGuide(); renderAirportCard(); }
