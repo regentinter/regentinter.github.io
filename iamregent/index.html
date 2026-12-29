@@ -2467,24 +2467,17 @@ html[lang] .tt-card p{color:#6B7684!important}
 .cc-sub{margin:0;font-size:12.5px;color:#6B7684;line-height:1.5}
 .cc-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .cc-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;min-width:0}
-.cc-ico{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;display:flex;align-items:center;justify-content:center;overflow:hidden;background:#FFF6EE center/cover no-repeat;box-shadow:var(--cu-sh);transition:transform .18s ease,box-shadow .18s ease,background-color .18s ease}
-.cc-ico>svg{position:absolute;left:10px;bottom:10px;z-index:2;width:22px;height:22px;padding:7px;border-radius:50%;background:rgba(255,255,255,.94);box-shadow:0 4px 12px -4px rgba(16,24,40,.45);display:block;box-sizing:content-box}
+.cc-ico{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:var(--cu-sh);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
+.cc-ico>svg{width:46%;height:46%;display:block}
 .cc-lbl{font-size:12.5px;font-weight:600;color:#191F28;line-height:1.25;text-align:center;letter-spacing:-.01em;word-break:keep-all}
-.cc-n{position:absolute;top:7px;right:7px;z-index:2;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:rgba(255,255,255,.94);color:#191F28;box-shadow:0 4px 10px -4px rgba(16,24,40,.35);font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
+.cc-n{position:absolute;top:7px;right:7px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#F2F4F7;color:#6B7684;font-size:10.5px;font-weight:700;display:flex;align-items:center;justify-content:center;line-height:1}
 @media (hover:hover) and (pointer:fine){
   .cc-tile:hover .cc-ico{transform:translateY(-3px);box-shadow:var(--cu-sh-lg)}
   .cc-tile:hover .cc-lbl{color:#3B6DFC}
 }
-.cc-tile.on .cc-ico{background-color:#F1F6FF;box-shadow:0 0 0 2px #3B6DFC,0 10px 22px -14px rgba(59,109,252,.6)}
+.cc-tile.on .cc-ico{background:#F1F6FF;box-shadow:0 0 0 2px #3B6DFC,0 10px 22px -14px rgba(59,109,252,.6)}
 .cc-tile.on .cc-lbl{color:#3B6DFC;font-weight:700}
 .cc-tile.on .cc-n{background:#3B6DFC;color:#fff}
-/* [2026-12-29] 카테고리 6칸 — 풀-이미지 사진 카드(원색 여백 0%) */
-.cc-tile[data-k="beauty"] .cc-ico{background-image:url(img/cat/beauty.webp)}
-.cc-tile[data-k="living"] .cc-ico{background-image:url(img/cat/living.webp)}
-.cc-tile[data-k="stationery"] .cc-ico{background-image:url(img/cat/stationery.webp)}
-.cc-tile[data-k="food"] .cc-ico{background-image:url(img/cat/food.webp)}
-.cc-tile[data-k="popular"] .cc-ico{background-image:url(img/cat/popular.webp)}
-.cc-tile[data-k="experience"] .cc-ico{background-image:url(img/cat/experience.webp)}
 .cc-tile:focus-visible{outline:none}
 .cc-tile:focus-visible .cc-ico{outline:2px solid #3B6DFC;outline-offset:2px}
 
@@ -2550,7 +2543,6 @@ html[lang] .tt-card p{color:#6B7684!important}
   .cc-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}
   .cc-tile{gap:5px}
   .cc-ico{border-radius:16px}
-  .cc-ico>svg{width:15px;height:15px;padding:5px;left:6px;bottom:6px}
   .cc-lbl{font-size:10px}
   .cc-n{top:4px;right:4px;min-width:15px;height:15px;font-size:9px}
   .cc-curtain{top:101px;width:calc(100% - 24px)}
