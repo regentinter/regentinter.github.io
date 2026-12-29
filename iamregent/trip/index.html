@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F5F7">
 <meta name="color-scheme" content="light">
 <title>I am Trip Regent — 한국 여행 꿀팁</title>
-<meta name="description" content="에디터가 직접 확인한 서울 핫플 17곳, 여행자 인증샷, 한국 대중교통 가이드·출발 전 준비물까지 — I am Trip Regent 한국 여행 전용 웹앱.">
+<meta name="description" content="에디터가 직접 확인한 서울 핫플 32곳, 여행자 인증샷, 한국 대중교통 가이드·출발 전 준비물까지 — I am Trip Regent 한국 여행 전용 웹앱.">
 <meta name="keywords" content="I am Trip Regent, 한국 여행, 서울 핫플, 포토스팟, BTS 성지, 카카오맵, k.ride, 한국 여행 준비물, Korea travel, Seoul hotspots, พิกัดเกาหลี, เที่ยวเกาหลี">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,8 +32,14 @@
 <meta property="og:image:alt" content="I am Trip Regent · 한국 여행 꿀팁">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I am Trip Regent — 한국 여행 꿀팁">
-<meta name="twitter:description" content="서울 핫플 17곳 · 여행자 인증샷 · 한국 대중교통 가이드 5종 · 출발 전 준비물 4종">
+<meta name="twitter:description" content="서울 핫플 32곳 · 여행자 인증샷 · 한국 대중교통 가이드 5종 · 출발 전 준비물 4종">
 <meta name="twitter:image" content="https://regentinter.com/iamregent/trip/og-trip-v4.jpg?v=4">
+<link rel="preload" as="image" href="img/menu-01-spots.webp" fetchpriority="high">
+<link rel="preload" as="image" href="img/menu-02-plan.webp">
+<link rel="preload" as="image" href="img/menu-03-shop.webp">
+<link rel="preload" as="image" href="img/menu-04-transit.webp">
+<link rel="preload" as="image" href="img/menu-05-prep.webp">
+<link rel="preload" as="image" href="img/menu-06-sos.webp">
 <link rel="manifest" href="manifest.json">
 <link rel="apple-touch-icon" sizes="180x180" href="apple-touch-icon.png?v=4">
 <link rel="icon" type="image/png" sizes="192x192" href="icon-192.png?v=4">
@@ -248,6 +254,15 @@ html[lang="en"] .hsp-pose p,html[lang="th"] .hsp-pose p{word-break:normal;overfl
 .hsp-was:hover{background:var(--blue);border-style:solid;border-color:var(--blue);color:#fff}
 .hsp-was:focus-visible{outline:2px solid var(--blue);outline-offset:2px}
 .hsp-note{margin-top:12px;font-size:11.5px;line-height:1.65;color:#4B5563;background:var(--band);border:1px dashed var(--line);border-radius:12px;padding:11px 13px}
+/* [2026-12-29] 홍대 클럽 공통 안내 — Before you go · Getting there */
+.hsp-night-note{display:flex;flex-direction:column;gap:10px;margin:0 0 14px}
+.hsp-nnote{padding:14px 16px;border-radius:16px;border:1px solid #E9D5FF;background:#FAF5FF}
+.hsp-nnote.nn-before{border-color:#FDE68A;background:#FFFBEB}
+.hsp-nnote-h{display:flex;align-items:center;gap:7px;margin:0 0 6px;font-size:14px;font-weight:800;line-height:1.35;color:#4C1D95}
+.hsp-nnote.nn-before .hsp-nnote-h{color:#78350F}
+.hsp-nnote-p{margin:0;font-size:13px;line-height:1.7;color:#1F2937;word-break:keep-all}
+html[lang="en"] .hsp-nnote-p,html[lang="th"] .hsp-nnote-p{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:640px){ .hsp-nnote{padding:12px 13px;border-radius:14px} .hsp-nnote-h{font-size:13px} .hsp-nnote-p{font-size:12.5px} }
 
 /* ---------- guide header ---------- */
 .hsp-ghero{background:linear-gradient(135deg,#EEF2FF 0%,#F7F9FF 48%,#FFF7E2 100%);border:1px solid var(--blue-line);border-radius:18px;padding:16px;margin-bottom:14px;min-width:0}
@@ -1605,56 +1620,117 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 .rs-count{ margin-left:4px; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:rgba(255,255,255,.62); }
 .rs-count b{ color:#fff; font-weight:800; }
 
-/* ---------- ② 커튼(호버 확장 아코디언) 카테고리 메뉴 — 순백 6칸 사진 아코디언 (2026-12-29 통합 업그레이드) ----------
-   · 외곽: 순백 #FFFFFF 카드 + 1px solid #E5E8EB · MENU 만 포인트 블루 #3B6DFC · 제목 #191F28 · 보조 #6B7684
-   · 01·02(핵심): 아주 얇은 골드 상단 라인 + 작은 ★ 핵심 배지 (03~06 은 차분한 보조 톤)
-   · 전 뷰포트(PC·태블릿·모바일): 위→아래 6줄 세로형 커튼식 아코디언 — 클릭/터치로 펼침·접힘 (2026-12-29 통일) */
+/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편) ----------
+   · 전 뷰포트 "세로로 길쭉한(portrait) 사진 카드" — 가로 납작 리스트 없음
+   · PC(≥900px)      : 6칸 순백 사진 호버 아코디언 (마우스 올린 칸만 부드럽게 확장)
+   · 태블릿·폴더블(600~899px): 3열 × 2행 세로 카드(3:4) 그리드
+   · 모바일(<600px)  : 2열 × 3행 세로 카드(3:4) 그리드
+   · 카드마다 은은한 포인트 색 : 상단 4px 컬러 바 · 번호 배지 · 하단 그라데이션 · 테두리 틴트
+     01 골드 #FDC121 · 02 블루 #3B6DFC · 03 코랄 #EC6D8A · 04 에메랄드 #0F9D7A · 05 인디고 #5B7CFA · 06 로즈오렌지 #E05A47 */
+.rs-item[data-rs-tab="spots"], .rs-detail[data-rs-tab="spots"]{ --rs-accent:#FDC121; --rs-ink:#A26500; --rs-tint:#FEF9E7; --rs-line:#F8E3A3; --rs-fade:rgba(254,249,231,.88); }
+.rs-item[data-rs-tab="plan"], .rs-detail[data-rs-tab="plan"]{ --rs-accent:#3B6DFC; --rs-ink:#2B52D8; --rs-tint:#EEF3FF; --rs-line:#C9D8FF; --rs-fade:rgba(238,243,255,.90); }
+.rs-item[data-rs-tab="shop"], .rs-detail[data-rs-tab="shop"]{ --rs-accent:#EC6D8A; --rs-ink:#C23E60; --rs-tint:#FFF1F4; --rs-line:#F9C9D4; --rs-fade:rgba(255,241,244,.90); }
+.rs-item[data-rs-tab="arrival"], .rs-detail[data-rs-tab="arrival"]{ --rs-accent:#0F9D7A; --rs-ink:#0B7A5F; --rs-tint:#ECFDF5; --rs-line:#B7E9D8; --rs-fade:rgba(236,253,245,.90); }
+.rs-item[data-rs-tab="pre"], .rs-detail[data-rs-tab="pre"]{ --rs-accent:#5B7CFA; --rs-ink:#3F5CDB; --rs-tint:#F0F4FF; --rs-line:#CBD7FF; --rs-fade:rgba(240,244,255,.90); }
+.rs-item[data-rs-tab="sos"], .rs-detail[data-rs-tab="sos"]{ --rs-accent:#E05A47; --rs-ink:#B93B2A; --rs-tint:#FEF2F2; --rs-line:#F8C9C2; --rs-fade:rgba(254,242,242,.90); }
+
 .rs-curtain{ position:relative; margin:12px 0 0; border-radius:24px; overflow:hidden; color:#191F28; border:1px solid #E5E8EB; background:#FFFFFF;
   box-shadow:0 18px 40px -30px rgba(16,24,40,.35); }
 .rs-curtain-head{ position:relative; z-index:3; display:flex; align-items:center; gap:10px; padding:11px 22px; background:#FFFFFF; border-bottom:1px solid #E5E8EB; font-size:11.5px; line-height:1.3; min-width:0; }
 .rs-curtain-k{ flex:0 0 auto; font-family:'Inter',sans-serif; font-weight:800; letter-spacing:.16em; font-size:11px; color:#3B6DFC; }
 .rs-curtain-h{ flex:0 0 auto; font-weight:800; color:#191F28; letter-spacing:-.01em; }
 .rs-curtain-hint{ margin-left:auto; flex:1 1 auto; min-width:0; text-align:right; color:#6B7684; font-weight:500; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.rs-deck{ display:block; padding:0; }
-.rs-item{ position:relative; overflow:hidden; background:#FFFFFF; }
-.rs-item + .rs-item{ border-top:1px solid #E5E8EB; }
-/* 공통: 50px 정사각 썸네일 (전 뷰포트 공통) */
-.rs-ibg{ position:absolute; left:14px; top:50%; width:50px; height:50px; margin-top:-25px; border-radius:12px; z-index:0; background-image:var(--rs-img); background-size:cover; background-position:center; opacity:1; pointer-events:none; }
-.rs-item::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none; display:none; }
-.rs-item.is-core::before{ content:""; position:absolute; left:0; top:0; bottom:0; width:3px; background:#FDC121; z-index:3; pointer-events:none; }
-.rs-bar{ position:relative; z-index:2; width:100%; display:flex; align-items:center; gap:12px; min-height:72px; padding:10px 18px 10px 76px; margin:0; border:0; background:transparent; color:#191F28; text-align:left; font-family:inherit; cursor:pointer; transition:background-color .18s ease; }
-.rs-bar:hover{ background:#F7F8FA; }
-.rs-bar:focus-visible{ outline:2px solid #3B6DFC; outline-offset:-3px; }
-.rs-head{ flex:0 0 auto; display:flex; align-items:center; gap:6px; }
-.rs-num{ flex:0 0 auto; width:auto; font-family:'Inter',sans-serif; font-size:13.5px; font-weight:800; letter-spacing:.06em; line-height:1.2; color:#8B95A1; transition:color .2s ease; }
-.rs-item.is-current .rs-num{ color:#3B6DFC; }
-.rs-core{ display:none; align-items:center; height:20px; padding:0 7px; border-radius:999px; background:#FDC121; color:#3A2C00; font-size:10px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; line-height:1; box-shadow:0 0 0 1px rgba(58,44,0,.06) inset; }
+
+/* ---------- 모바일(<600px) 기본: 2열 × 3행 세로(3:4) 사진 카드 ---------- */
+.rs-deck{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; padding:12px; }
+.rs-item{ position:relative; overflow:hidden; display:flex; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB); border-radius:18px; aspect-ratio:3 / 4; min-width:0;
+  transition:border-color .2s ease, box-shadow .2s ease; }
+.rs-ibg{ position:absolute; inset:0; left:0; top:0; width:100%; height:100%; margin:0; border-radius:0; display:block; object-fit:cover; object-position:center; opacity:1; pointer-events:none; z-index:0; transform:scale(1.01); transition:transform .6s ease; }
+.rs-item::before{ content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--rs-accent,#3B6DFC); z-index:3; pointer-events:none; }
+.rs-item::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
+  background:linear-gradient(180deg, rgba(255,255,255,.04) 0%, rgba(255,255,255,0) 28%, var(--rs-fade,#FFFFFF) 58%, #FFFFFF 100%); }
+.rs-bar{ position:relative; z-index:2; flex:1 1 auto; width:100%; min-width:0; display:flex; flex-direction:column; align-items:flex-start; gap:8px; padding:12px 12px 12px; margin:0; border:0; background:transparent; color:#191F28; text-align:left; font-family:inherit; cursor:pointer; }
+.rs-bar:hover{ background:transparent; }
+.rs-bar:focus-visible{ outline:2px solid var(--rs-accent,#3B6DFC); outline-offset:-3px; border-radius:18px; }
+.rs-head{ flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:26px; padding:0 8px; border-radius:999px; background:var(--rs-tint,#FFFFFF); border:1px solid var(--rs-line,#E5E8EB); box-shadow:0 2px 8px rgba(16,24,40,.08); }
+.rs-num{ font-family:'Inter',sans-serif; font-size:12.5px; font-weight:800; letter-spacing:.04em; line-height:1; color:var(--rs-ink,#3B6DFC); }
+.rs-item.is-current .rs-num{ color:var(--rs-ink,#3B6DFC); }
+.rs-core{ display:none; align-items:center; height:17px; padding:0 6px; border-radius:999px; background:#FDC121; color:#3A2C00; font-size:9.5px; font-weight:800; letter-spacing:-.01em; white-space:nowrap; line-height:1; }
 .rs-item.is-core .rs-core{ display:inline-flex; }
-.rs-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:2px; }
-.rs-t{ display:flex; align-items:center; font-size:18px; font-weight:800; letter-spacing:-.025em; line-height:1.28; color:#191F28; word-break:keep-all; }
+.rs-ico{ display:none; }
+.rs-tx{ margin-top:auto; flex:0 0 auto; width:100%; min-width:0; display:flex; flex-direction:column; gap:3px; }
+.rs-t{ display:block; font-size:14.5px; font-weight:800; letter-spacing:-.025em; line-height:1.28; color:#191F28; word-break:keep-all; overflow-wrap:anywhere; }
 html[lang="ko"] .rs-t{ font-weight:700; }
 html[lang="en"] .rs-t, html[lang="th"] .rs-t{ font-weight:700; letter-spacing:-.01em; }
-.rs-item.is-current .rs-t::before{ content:""; flex:0 0 auto; width:7px; height:7px; margin-right:8px; border-radius:50%; background:#3B6DFC; }
-.rs-item.is-core.is-current .rs-t::before{ background:#FDC121; box-shadow:0 0 0 3px rgba(253,193,33,.2); }
-.rs-s{ display:block; font-size:12.5px; font-weight:500; color:#6B7684; line-height:1.4; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-.rs-ico{ display:none; flex:0 0 auto; width:38px; height:38px; border-radius:12px; background:#F2F4F6; border:1px solid #E5E8EB; align-items:center; justify-content:center; font-size:17px; line-height:1; }
-.rs-chev{ flex:0 0 auto; width:9px; height:9px; margin:0 6px 4px 2px; border-right:2px solid #6B7684; border-bottom:2px solid #6B7684; transform:rotate(45deg); transition:transform .35s cubic-bezier(.22,1,.36,1), margin .35s ease; }
-.rs-item.is-open .rs-chev{ transform:rotate(-135deg); margin-bottom:0; margin-top:4px; }
-.rs-item.is-open{ background:#FFFFFF; }
-.rs-item.is-open .rs-bar{ background:#FAFBFC; }
-.rs-body{ position:relative; z-index:2; display:grid; grid-template-rows:0fr; opacity:0; transition:grid-template-rows .55s cubic-bezier(.22,1,.36,1), opacity .4s ease; }
-.rs-item.is-open .rs-body{ grid-template-rows:1fr; opacity:1; }
-.rs-body-in{ overflow:hidden; min-height:0; background:#FFFFFF; }
-.rs-body-pad{ padding:0 22px 18px 76px; }
-.rs-desc{ margin:0 0 12px; max-width:860px; font-size:13px; line-height:1.68; color:#4E5968; word-break:keep-all; }
-html[lang="en"] .rs-desc, html[lang="th"] .rs-desc{ word-break:normal; overflow-wrap:anywhere; }
-.rs-pills{ display:flex; flex-wrap:wrap; gap:8px; }
-.rs-pill{ display:inline-flex; align-items:center; justify-content:center; height:36px; padding:0 15px; border-radius:999px; border:1px solid #E5E8EB; background:#FFFFFF; color:#191F28; font-family:inherit; font-size:12.5px; font-weight:700; letter-spacing:-.01em; line-height:1; text-decoration:none; cursor:pointer; white-space:nowrap; transition:background-color .18s ease, color .18s ease, border-color .18s ease, transform .12s ease; }
-html[lang="th"] .rs-pill{ letter-spacing:0; }
-.rs-pill:hover{ background:#3B6DFC; border-color:#3B6DFC; color:#fff; transform:translateY(-1px); }
-.rs-pill:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
+.rs-item.is-current .rs-t::before{ content:""; display:inline-block; width:6px; height:6px; margin-right:6px; margin-bottom:2px; border-radius:50%; background:var(--rs-accent,#3B6DFC); }
+.rs-s{ display:none; }
+.rs-chev{ display:none; }
+.rs-body{ display:none; }
+.rs-item.is-open{ border-color:var(--rs-accent,#3B6DFC); box-shadow:0 0 0 2px var(--rs-line,#E5E8EB), 0 14px 26px -20px rgba(16,24,40,.35); }
+.rs-item.is-open .rs-ibg{ transform:scale(1.05); }
 
-/* 2026-12-29 전 뷰포트 통일 — PC(≥900px) 6열 세로 카드 미디어쿼리 제거 · 위→아래 6줄 세로형 커튼식 아코디언을 전 화면 공통 기본 레이아웃으로 승격 */
+/* 펼친 카드의 설명 + 바로가기 알약 — 그리드 아래 전체 폭 상세 패널 (모바일·태블릿) */
+.rs-detail{ display:none; margin:0 12px 12px; border:1px solid var(--rs-line,#E5E8EB); border-radius:16px; background:#FFFFFF; overflow:hidden; scroll-margin-top:86px; }
+.rs-detail.is-on{ display:block; }
+.rs-detail > .rs-body-pad{ padding:14px 14px 14px 15px; border-left:4px solid var(--rs-accent,#3B6DFC); }
+.rs-dhead{ display:flex; align-items:center; gap:7px; margin:0 0 9px; min-width:0; }
+.rs-dhead .rs-head{ box-shadow:none; }
+.rs-dhead .rs-t{ font-size:15.5px; line-height:1.28; }
+.rs-detail.is-core .rs-core{ display:inline-flex; }
+.rs-detail .rs-desc{ margin:0 0 11px; max-width:none; font-size:12.5px; line-height:1.62; color:#4E5968; word-break:keep-all; }
+html[lang="en"] .rs-detail .rs-desc, html[lang="th"] .rs-detail .rs-desc{ word-break:normal; overflow-wrap:anywhere; }
+.rs-pills{ display:flex; flex-wrap:wrap; gap:8px; }
+.rs-pill{ display:inline-flex; align-items:center; justify-content:center; height:34px; padding:0 13px; border-radius:999px; border:1px solid #E5E8EB; background:#FFFFFF; color:#191F28; font-family:inherit; font-size:12px; font-weight:700; letter-spacing:-.01em; line-height:1; text-decoration:none; cursor:pointer; white-space:nowrap; transition:background-color .18s ease, color .18s ease, border-color .18s ease; }
+html[lang="th"] .rs-pill{ letter-spacing:0; }
+.rs-pill:hover{ background:var(--rs-accent,#3B6DFC); border-color:var(--rs-accent,#3B6DFC); color:#fff; }
+.rs-pill:focus-visible{ outline:2px solid var(--rs-accent,#3B6DFC); outline-offset:2px; }
+
+/* ---------- 태블릿·폴더블(600~899px): 3열 × 2행 세로 카드 ---------- */
+@media (min-width:600px){
+  .rs-deck{ grid-template-columns:repeat(3, minmax(0,1fr)); gap:12px; padding:14px; }
+  .rs-bar{ padding:13px 14px 14px; gap:9px; }
+  .rs-head{ height:28px; padding:0 9px; }
+  .rs-num{ font-size:13.5px; }
+  .rs-core{ height:18px; padding:0 6px; font-size:10px; }
+  .rs-t{ font-size:16px; }
+  .rs-detail{ margin:0 14px 14px; }
+  .rs-detail > .rs-body-pad{ padding:15px 16px 16px 17px; }
+  .rs-detail .rs-desc{ font-size:13px; }
+  .rs-pill{ height:35px; padding:0 14px; font-size:12.3px; }
+}
+
+/* ---------- PC(≥900px): 6칸 세로형 사진 카드 · 호버한 칸만 부드럽게 확장 ---------- */
+@media (min-width:900px){
+  .rs-deck{ display:flex; align-items:stretch; gap:10px; padding:14px; }
+  .rs-detail{ display:none !important; }
+  .rs-item{ flex:1 1 0; min-width:0; aspect-ratio:auto; min-height:440px; display:flex; flex-direction:column; border-radius:18px; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB);
+    transition:flex-grow .5s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease; }
+  .rs-item.is-open{ border-color:var(--rs-line,#E5E8EB); box-shadow:none; }
+  .rs-item.is-hot{ flex-grow:3.3; border-color:var(--rs-accent,#3B6DFC); box-shadow:0 18px 36px -26px rgba(16,24,40,.40); }
+  .rs-item.is-open.is-hot{ border-color:var(--rs-accent,#3B6DFC); }
+  .rs-item::before{ left:0; right:0; bottom:auto; top:0; width:auto; height:4px; border-radius:18px 18px 0 0; }
+  .rs-ibg{ position:absolute; inset:0; width:100%; height:100%; margin:0; border-radius:0; object-fit:cover; transform:scale(1.01); }
+  .rs-item.is-hot .rs-ibg{ transform:scale(1.05); }
+  .rs-item::after{ background:linear-gradient(180deg, rgba(255,255,255,.08) 0%, rgba(255,255,255,.01) 27%, var(--rs-fade,#FFFFFF) 60%, #FFFFFF 100%); }
+  .rs-bar{ flex:1 1 auto; min-height:0; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; padding:16px 15px 12px; }
+  .rs-head{ order:0; height:auto; padding:3px 9px 3px 8px; border-radius:999px; background:var(--rs-tint,#FFFFFF); border:1px solid var(--rs-line,#E5E8EB); box-shadow:0 2px 8px rgba(16,24,40,.10); }
+  .rs-num{ font-size:15px; }
+  .rs-ico{ order:1; display:inline-flex; flex:0 0 auto; width:36px; height:36px; align-items:center; justify-content:center; border-radius:11px; background:#FFFFFF; border:1px solid #E5E8EB; font-size:17px; line-height:1; }
+  .rs-tx{ order:2; flex:0 0 auto; margin-top:auto; width:100%; gap:4px; }
+  .rs-t{ font-size:16.5px; line-height:1.3; }
+  .rs-s{ display:none; white-space:normal; overflow:visible; text-overflow:clip; font-size:12px; line-height:1.45; color:#6B7684; }
+  .rs-item.is-hot .rs-s{ display:block; }
+  .rs-chev{ display:none; }
+  .rs-item.is-current .rs-t::before{ width:6px; height:6px; margin-right:7px; }
+  .rs-body{ position:relative; z-index:2; display:grid; grid-template-rows:0fr; opacity:0; background:#FFFFFF; transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
+  .rs-body-in{ overflow:hidden; min-height:0; background:#FFFFFF; }
+  .rs-item.is-hot .rs-body{ grid-template-rows:1fr; opacity:1; }
+  .rs-item.is-open:not(.is-hot) .rs-body{ grid-template-rows:0fr; opacity:0; }
+  .rs-body-pad{ padding:0 16px 16px; }
+  .rs-desc{ margin:0 0 10px; max-width:860px; font-size:12.5px; line-height:1.62; color:#4E5968; word-break:keep-all; }
+  html[lang="en"] .rs-desc, html[lang="th"] .rs-desc{ word-break:normal; overflow-wrap:anywhere; }
+  .rs-pill{ height:32px; padding:0 12px; font-size:11.5px; }
+}
 
 /* ---------- ③ 한 칸씩 네모칸 카드 그리드 ---------- */
 .view-home .mpanel{ padding:14px 0 0; }
@@ -1778,15 +1854,11 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .rs-curtain{ border-radius:20px; margin-top:8px; }
   .rs-curtain-head{ padding:8px 14px; gap:7px; font-size:10.5px; }
   .rs-curtain-hint{ font-size:10px; }
-  .rs-bar{ gap:10px; padding:9px 14px 9px 74px; min-height:66px; }
-  .rs-num{ font-size:12.5px; }
-  .rs-t{ font-size:15.5px; }
-  .rs-s{ font-size:11px; }
-  .rs-core{ height:18px; padding:0 6px; font-size:9px; }
-  .rs-chev{ margin-right:2px; }
-  .rs-body-pad{ padding:0 14px 16px 14px; }
-  .rs-desc{ font-size:12.3px; line-height:1.62; }
-  .rs-pill{ height:34px; padding:0 12px; font-size:11.5px; }
+  .rs-deck{ padding:10px; gap:8px; }
+  .rs-bar{ padding:11px 10px 11px; }
+  .rs-t{ font-size:14px; }
+  .rs-detail{ margin:0 10px 10px; }
+  .rs-detail .rs-desc{ font-size:12.3px; line-height:1.62; }
   .view-home .mpanel{ padding-top:12px; }
 }
 @media (max-width:380px){
@@ -2168,8 +2240,8 @@ I am Trip Regent</h2>
       <span class="rs-curtain-hint" data-i18n="rs.menu.hint">카테고리를 누르면 아래로 펼쳐져요</span>
     </div>
     <div class="rs-deck" id="rsDeck">
-      <article class="rs-item is-current is-core" data-rs-tab="spots" style="--rs-img:url('img/menu-01-spots.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item is-current is-core" data-rs-tab="spots">
+        <img class="rs-ibg" src="img/menu-01-spots.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarSpots" aria-expanded="false" aria-controls="rsBodySpots" onclick="rsCurtainClick('spots')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">01</span><span class="rs-core" data-i18n="rs.core">★ 핵심</span></span>
           <span class="rs-ico" aria-hidden="true">📍</span>
@@ -2189,8 +2261,8 @@ I am Trip Regent</h2>
           </div>
         </div>
       </article>
-      <article class="rs-item is-core" data-rs-tab="plan" style="--rs-img:url('img/menu-02-plan.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item is-core" data-rs-tab="plan">
+        <img class="rs-ibg" src="img/menu-02-plan.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarPlan" aria-expanded="false" aria-controls="rsBodyPlan" onclick="rsCurtainClick('plan')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">02</span><span class="rs-core" data-i18n="rs.core">★ 핵심</span></span>
           <span class="rs-ico" aria-hidden="true">🗓️</span>
@@ -2210,8 +2282,8 @@ I am Trip Regent</h2>
           </div>
         </div>
       </article>
-      <article class="rs-item" data-rs-tab="shop" style="--rs-img:url('img/menu-03-shop.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item" data-rs-tab="shop">
+        <img class="rs-ibg" src="img/menu-03-shop.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarShop" aria-expanded="false" aria-controls="rsBodyShop" onclick="rsCurtainClick('shop')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">03</span></span>
           <span class="rs-ico" aria-hidden="true">🛍️</span>
@@ -2232,8 +2304,8 @@ I am Trip Regent</h2>
           </div>
         </div>
       </article>
-      <article class="rs-item" data-rs-tab="arrival" style="--rs-img:url('img/menu-04-transit.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item" data-rs-tab="arrival">
+        <img class="rs-ibg" src="img/menu-04-transit.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarArrival" aria-expanded="false" aria-controls="rsBodyArrival" onclick="rsCurtainClick('arrival')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">04</span></span>
           <span class="rs-ico" aria-hidden="true">🚌</span>
@@ -2254,8 +2326,8 @@ I am Trip Regent</h2>
           </div>
         </div>
       </article>
-      <article class="rs-item" data-rs-tab="pre" style="--rs-img:url('img/menu-05-prep.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item" data-rs-tab="pre">
+        <img class="rs-ibg" src="img/menu-05-prep.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarPre" aria-expanded="false" aria-controls="rsBodyPre" onclick="rsCurtainClick('pre')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">05</span></span>
           <span class="rs-ico" aria-hidden="true">✈️</span>
@@ -2275,8 +2347,8 @@ I am Trip Regent</h2>
           </div>
         </div>
       </article>
-      <article class="rs-item" data-rs-tab="sos" style="--rs-img:url('img/menu-06-sos.webp')">
-        <div class="rs-ibg" aria-hidden="true"></div>
+      <article class="rs-item" data-rs-tab="sos">
+        <img class="rs-ibg" src="img/menu-06-sos.webp" alt="" width="1200" height="800" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarSos" aria-expanded="false" aria-controls="rsBodySos" onclick="rsCurtainClick('sos')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">06</span></span>
           <span class="rs-ico" aria-hidden="true">🛟</span>
@@ -2298,6 +2370,7 @@ I am Trip Regent</h2>
         </div>
       </article>
     </div>
+    <div class="rs-detail" id="rsDetail" role="region" aria-live="polite"></div>
   </section>
 
   <!-- ================= 탭 ① · 출국 전 준비 ================= -->
@@ -2416,7 +2489,7 @@ I am Trip Regent</h2>
       <button type="button" class="hsp-list-toggle is-open" id="hspListToggle" aria-expanded="true" aria-controls="hspListPanel" onclick="tripToggleHspList()">
         <span class="hsp-lt-ico" aria-hidden="true">📋</span>
         <span class="hsp-lt-label" data-i18n="list.close">전체 목록 접기</span>
-        <span class="hsp-lt-count" id="hspListCount">17</span>
+        <span class="hsp-lt-count" id="hspListCount">32</span>
         <span class="hsp-lt-caret" aria-hidden="true"></span>
       </button>
       <div class="hsp-list-panel" id="hspListPanel">
@@ -3328,6 +3401,30 @@ var IA_SPOT_META = {
   suyeonsanbang: {
     sum: { ko: '이태준 한옥 전통찻집 — 시그니처 단호박 빙수', en: 'Lee Tae-jun’s hanok tea house — signature pumpkin bingsu', th: 'ร้านน้ำชาโบราณในบ้านอีแทจุน — น้ำแข็งฟักทองซิกเนเจอร์' },
     badges: [ { t: { ko: '월·화 휴무', en: 'Closed Mon–Tue', th: 'ปิด จ.–อ.' }, tone: 'warn' } ]
+  },
+  'club-nb2': {
+    sum: { ko: "힙합 음악으로 알려진 홍대 클럽", en: "Hongdae club where visitors mention hip-hop music", th: "คลับฮงแดที่มีผู้มาเยือนพูดถึงเพลงฮิปฮอป" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'club-ocean': {
+    sum: { ko: "요일별 프로그램이 다른 홍대 클럽", en: "Hongdae club with different programs through the week", th: "คลับฮงแดที่มีโปรแกรมต่างกันในแต่ละวัน" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'club-bermuda': {
+    sum: { ko: "홍대의 밤을 즐기기 위한 또 하나의 선택", en: "Another option for experiencing Hongdae after dark", th: "อีกหนึ่งตัวเลือกสำหรับคืนในฮงแด" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'club-sabotage': {
+    sum: { ko: "예약·단체 방문 정보가 있는 홍대 클럽", en: "Hongdae club that lists reservations and group visits", th: "คลับฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'sinkhole': {
+    sum: { ko: "한국 힙합·R&B 음악이 언급되는 클럽", en: "Club where visitors mention Korean hip-hop and R&B", th: "คลับที่ผู้มาเยือนพูดถึงเพลงฮิปฮอปเกาหลีและ R&B" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'club-purple': {
+    sum: { ko: "예약·단체 방문 정보가 있는 홍대 클럽", en: "Hongdae club that lists reservations and group visits", th: "คลับฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม" },
+    badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
   }
 };
 
@@ -3456,7 +3553,7 @@ function tripSpotCount() {
     if (D && D.spots && D.spots.length) return D.spots.length;
     if (typeof HSP_SPOTS !== 'undefined' && HSP_SPOTS && HSP_SPOTS.length) return HSP_SPOTS.length;
   } catch (e) {}
-  return 26;
+  return 32;
 }
 function tripSpotCountPatch() {
   var n = tripSpotCount();
@@ -3603,6 +3700,7 @@ var HSP_CATS = [
   { k: 'food', ico: '🍽️', label: { ko: '한국 맛집', en: 'Korean Food', th: 'ร้านอร่อยเกาหลี' } },
   { k: 'experience', ico: '🎭', label: { ko: '체험', en: 'Experiences', th: 'กิจกรรม' } },
   { k: 'kdrama', ico: '🎬', label: { ko: 'K-촬영지', en: 'K-Film Spots', th: 'จุดถ่ายทำ' } },
+  { k: 'nightlife', ico: '🪩', label: { ko: "홍대 클럽", en: "Hongdae Clubs", th: "คลับฮงแด" } },
   { k: 'other', ico: '📍', label: { ko: '기타', en: 'Other', th: 'อื่น ๆ' } }
 ];
 function hspCat(k) { for (var i = 0; i < HSP_CATS.length; i++) if (HSP_CATS[i].k === k) return HSP_CATS[i]; return HSP_CATS[HSP_CATS.length - 1]; }
@@ -3862,7 +3960,69 @@ var HSP_SPOTS = [
     addr: '서울 성북구 성북로26길 8',
     hours: { ko: '수~금 11:30–17:50 · 토 11:30–20:00 · 일 11:30–19:50 · 월·화 휴무', en: 'Wed–Fri 11:30–17:50 · Sat 11:30–20:00 · Sun 11:30–19:50 · closed Mon–Tue', th: 'พ.–ศ. 11:30–17:50 · ส. 11:30–20:00 · อา. 11:30–19:50 · ปิด จ.–อ.' },
     tip: { ko: '소설가 이태준이 살던 한옥을 1998년부터 전통찻집으로 운영 — 마루에 앉아 차 한 잔, 여름엔 단호박 빙수가 시그니처예요. 4호선 한성대입구역 5번 출구 도보 약 20분(1.3km).', en: 'A traditional tea house since 1998 in the hanok where novelist Lee Tae-jun lived — a cup of tea on the wooden floor, and pumpkin bingsu in summer. About 20 min on foot (1.3km) from Hansung Univ. Stn Exit 5 (Line 4).', th: 'ร้านน้ำชาโบราณในบ้านฮันอกของนักเขียนอีแทจุน เปิดตั้งแต่ปี 1998 — นั่งจิบชาบนพื้นไม้ หน้าร้อนมีน้ำแข็งฟักทองเป็นซิกเนเจอร์ เดินประมาณ 20 นาที (1.3 กม.) จากทางออก 5 สถานีฮันซองแดอิบกู (สาย 4)' },
-    en_addr: '8 Seongbuk-ro 26-gil, Seongbuk-gu' }
+    en_addr: '8 Seongbuk-ro 26-gil, Seongbuk-gu' },
+
+  /* ---------------- 🪩 홍대 클럽 (nightlife) ---------------- */
+  { id: 'club-nb2', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/club-nb2.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 2번 출구 방면", en: "Sangsu Stn Exit 2 side", th: "ทางออก 2 สถานีซังซู" } },
+    pose: { ko: "클럽 입구 간판 옆에서 사선 45° 반신샷. 실내에서는 다른 손님 얼굴이 담기지 않게 조명과 무대 위주로.", en: "A 45° half-body shot beside the entrance sign. Inside, keep other guests out of frame and shoot the lights and stage instead.", th: "ถ่ายครึ่งตัวมุม 45° ข้างป้ายทางเข้า ภายในให้หลบหน้าลูกค้าคนอื่น แล้วถ่ายแสงสีกับเวทีแทน" },
+    name: { ko: "클럽nb2", en: "Club NB2", th: "Club NB2" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 와우산로 72',
+    hours: { ko: "22:00~06:00 · 문의 0507-1323-8213", en: "22:00–06:00 · tel 0507-1323-8213", th: "22:00–06:00 · โทร 0507-1323-8213" },
+    tip: { ko: "방문객들이 힙합 음악으로 많이 언급하는 홍대 클럽이에요. 서울의 밤을 즐길 곳을 찾는다면 리스트에 추가해 보세요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Club NB2 is a Hongdae nightlife spot where visitors have mentioned hip-hop music. Add it to your list for a night out in Seoul. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Club NB2 คลับในย่านฮงแดที่มีผู้มาเยือนพูดถึงเพลงฮิปฮอป เหมาะสำหรับเพิ่มไว้ในลิสต์เที่ยวกลางคืนของคุณ ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '72 Wausan-ro, Mapo-gu (B1)' },
+  { id: 'club-ocean', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/club-ocean.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 1번 출구 방면", en: "Sangsu Stn Exit 1 side", th: "ทางออก 1 สถานีซังซู" } },
+    pose: { ko: "입구나 계단에서 측면 실루엣샷. 실내에서는 다른 손님 얼굴을 피하고 무대 조명을 배경으로.", en: "A side silhouette shot at the entrance or stairs. Inside, avoid other guests’ faces and use the stage lights as your backdrop.", th: "ถ่ายเงาด้านข้างที่ทางเข้าหรือบันได ภายในให้หลบหน้าลูกค้าคนอื่นและใช้แสงเวทีเป็นฉากหลัง" },
+    name: { ko: "클럽오션", en: "Club Ocean", th: "Club Ocean" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 잔다리로 6',
+    hours: { ko: "22:00~06:30 · 요일별 프로그램 상이", en: "22:00–06:30 · programs vary by day", th: "22:00–06:30 · โปรแกรมต่างกันในแต่ละวัน" },
+    tip: { ko: "요일마다 다른 프로그램을 선보이는 홍대 클럽이에요. 방문할 날짜의 행사 일정을 미리 확인해 보세요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Club Ocean offers different programs throughout the week. Check its event schedule when planning your night out. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Club Ocean คลับในย่านฮงแดที่มีโปรแกรมแตกต่างกันในแต่ละวัน ลองดูตารางงานก่อนเลือกคืนที่อยากไป ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '6 Jandari-ro, Mapo-gu (B1)' },
+  { id: 'club-bermuda', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/club-bermuda.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 2번 출구 방면", en: "Sangsu Stn Exit 2 side", th: "ทางออก 2 สถานีซังซู" } },
+    pose: { ko: "입구에서 정면 반신샷, 실내에서는 조명을 등지고 뒷모습이나 실루엣으로.", en: "A front half-body shot at the entrance; inside, turn your back to the lights for a back view or silhouette.", th: "ถ่ายครึ่งตัวด้านหน้าตรงทางเข้า ภายในหันหลังให้แสงเพื่อถ่ายด้านหลังหรือเงา" },
+    name: { ko: "클럽 버뮤다", en: "Club Bermuda", th: "Club Bermuda" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 와우산로 70',
+    hours: { ko: "22:00~07:00", en: "22:00–07:00", th: "22:00–07:00" },
+    tip: { ko: "홍대의 밤 분위기를 느껴 보고 싶은 여행자를 위한 또 하나의 선택지예요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Club Bermuda is another option for travelers looking to experience Hongdae after dark. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Club Bermuda อีกหนึ่งตัวเลือกสำหรับผู้ที่อยากสัมผัสบรรยากาศยามค่ำคืนในฮงแด ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '70 Wausan-ro, Mapo-gu (B1–2)' },
+  { id: 'club-sabotage', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/club-sabotage.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 1번 출구 방면", en: "Sangsu Stn Exit 1 side", th: "ทางออก 1 สถานีซังซู" } },
+    pose: { ko: "입구에서 로우앵글로 반신샷. 실내에서는 조명이 터지는 순간을 노려 실루엣으로 담아 보세요.", en: "A low-angle half-body shot at the entrance. Inside, catch the moment the lights flash and frame a silhouette.", th: "ถ่ายครึ่งตัวมุมต่ำตรงทางเข้า ภายในรอจังหวะแสงแฟลชแล้วถ่ายเป็นเงา" },
+    name: { ko: "클럽 사보타지", en: "Club Sabotage", th: "Club Sabotage" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 와우산로17길 22',
+    hours: { ko: "22:00~08:00 · 문의 02-5640-7890", en: "22:00–08:00 · tel 02-5640-7890", th: "22:00–08:00 · โทร 02-5640-7890" },
+    tip: { ko: "예약과 단체 방문 정보를 안내하는 홍대 클럽이에요. 친구들과 함께하는 밤 외출 후보로 추가해 보세요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Club Sabotage is a Hongdae club that lists reservations and group visits among its amenities. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Club Sabotage คลับในย่านฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม เหมาะสำหรับเพิ่มเป็นตัวเลือกเมื่อมาเที่ยวกับเพื่อน ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '22 Wausan-ro 17-gil, Mapo-gu (B1)' },
+  { id: 'sinkhole', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/sinkhole.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 1번 출구 방면", en: "Sangsu Stn Exit 1 side", th: "ทางออก 1 สถานีซังซู" } },
+    pose: { ko: "무대나 DJ 부스 옆에서 측면샷. 실내에서는 다른 손님 얼굴을 피하고 조명을 배경으로.", en: "A side shot beside the stage or DJ booth. Inside, avoid other guests’ faces and use the lights as your backdrop.", th: "ถ่ายด้านข้างข้างเวทีหรือบูธดีเจ ภายในหลบหน้าลูกค้าคนอื่นและใช้แสงเป็นฉากหลัง" },
+    name: { ko: "싱크홀", en: "Sinkhole", th: "Sinkhole" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 잔다리로 10',
+    hours: { ko: "22:00~08:00", en: "22:00–08:00", th: "22:00–08:00" },
+    tip: { ko: "방문객들이 한국 힙합과 R&B 음악을 언급하는 클럽이에요. 음악은 날짜와 행사에 따라 달라질 수 있어요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Sinkhole is a club where visitors have mentioned Korean hip-hop and R&B. Music may vary by night and event. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Sinkhole คลับที่ผู้มาเยือนพูดถึงเพลงฮิปฮอปเกาหลีและ R&B เพลงอาจแตกต่างกันไปตามคืนและงาน ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '10 Jandari-ro, Mapo-gu (B1)' },
+  { id: 'club-purple', cat: 'nightlife', art: 'purple',
+    pop: 4, img: 'img/club-purple.webp', ai: true,
+    metro: { lines: ['6'], station: { ko: "상수역 1번 출구 방면", en: "Sangsu Stn Exit 1 side", th: "ทางออก 1 สถานีซังซู" } },
+    pose: { ko: "보라빛 조명을 배경으로 실루엣샷. 레이저가 지나가는 순간을 노려 정면으로 담아 보세요.", en: "A silhouette shot against the violet lights. Catch the moment a laser sweeps past and shoot from the front.", th: "ถ่ายเงาโดยให้แสงสีม่วงเป็นฉากหลัง รอจังหวะแสงเลเซอร์พาดผ่านแล้วถ่ายจากด้านหน้า" },
+    name: { ko: "퍼플", en: "Purple", th: "Purple" },
+    area: { ko: '홍대 · 상수', en: 'Hongdae · Sangsu', th: 'ฮงแด · ซังซู' },
+    addr: '서울 마포구 와우산로17길 25',
+    hours: { ko: "22:00~07:00", en: "22:00–07:00", th: "22:00–07:00" },
+    tip: { ko: "예약과 단체 방문 정보를 안내하는 홍대 클럽이에요. 친구들과의 밤 외출 계획에 추가해 보세요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Purple is another Hongdae club that lists reservations and group visits among its amenities. Consider it when planning a night out with friends. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Purple คลับอีกแห่งในย่านฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม ลองเพิ่มไว้ในแผนเที่ยวกลางคืนกับเพื่อน ๆ ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
+    en_addr: '25 Wausan-ro 17-gil, Mapo-gu (B1)' }
 ];
 
 /* ==== hotspots-guides.js ==== */
@@ -4135,6 +4295,25 @@ var HSP_NOTE_KD = {
   en: 'ℹ️ The Squid Game sets (Daejeon) were removed after filming. Official merch like Young-hee items sells via seasonal pop-ups / online stores — check official notices for any Seoul store. iamregent is not an official seller or partner.',
   th: 'ℹ️ ฉากเกม Squid Game (แทจอน) ถูกรื้อหลังถ่ายทำ สินค้าทางการเช่นตุ๊กตายองฮี ขายเฉพาะป๊อปอัปตามฤดูกาล/ออนไลน์ — เช็กประกาศทางการว่ามีหน้าร้านถาวรในโซลก่อนไป iamregent ไม่ใช่ตัวแทนหรือผู้ขายทางการ'
 };
+
+/* [2026-12-29] 홍대 클럽 6곳 공통 안내 — Before you go(안전) · Getting there(막차). 대표님 전달 원문 그대로 */
+var HSP_NIGHT_NOTICE = {
+  before: {
+    title: { ko: '🎧 방문 전 확인 | Before you go', en: '🎧 Before you go', th: '🎧 ก่อนออกเดินทาง | Before you go' },
+    body: {"ko": "영업시간, 입장료, 드레스코드, 연령 제한 및 인정되는 신분증은 장소나 행사마다 다를 수 있으니 방문 전 클럽에 미리 확인하세요.", "en": "Opening hours, admission fees, dress codes, age limits and accepted identification may vary by venue or event. Please check with the club before visiting.", "th": "เวลาเปิด ค่าเข้า กฎการแต่งกาย ข้อกำหนดด้านอายุ และเอกสารยืนยันตัวตนอาจแตกต่างกันไปในแต่ละสถานที่หรืองาน กรุณาตรวจสอบกับทางคลับก่อนเดินทาง"}
+  },
+  getting: {
+    title: { ko: '🧭 가는 길 · 막차 안내 | Getting there', en: '🧭 Getting there', th: '🧭 วิธีเดินทาง | Getting there' },
+    body: {"th": "กดลิงก์ NAVER Map ของสถานที่ เลือกค้นหาเส้นทาง ใส่จุดเริ่มต้น แล้วเลือกการเดินทางด้วยรถไฟใต้ดินหรือรถบัส หากกลับดึก ควรวางแผนการเดินทางกลับและตรวจสอบรถเที่ยวสุดท้ายล่วงหน้า", "en": "Open the venue's NAVER Map link, select directions, enter your starting point and choose public transportation. If you're staying out late, plan your return trip and check the last train or bus in advance.", "ko": "장소의 네이버 지도 링크를 열어 길찾기를 누르고 출발지를 입력한 뒤 대중교통을 선택하세요. 늦게까지 머무르신다면 막차 시간을 미리 확인해 귀가 동선을 계획하세요."}
+  }
+};
+function hspNightNoticeHTML() {
+  function nn(cls, t, b) {
+    return '<section class="hsp-nnote ' + cls + '"><h4 class="hsp-nnote-h">' + esc(hl(t)) + '</h4><p class="hsp-nnote-p">' + esc(hl(b)) + '</p></section>';
+  }
+  var N = HSP_NIGHT_NOTICE;
+  return '<div class="hsp-night-note" data-night-note>' + nn('nn-before', N.before.title, N.before.body) + nn('nn-getting', N.getting.title, N.getting.body) + '</div>';
+}
 
 var HSP_ESSENTIALS = [
   { ico: '💳', go: "tripQuick('taxi')",
@@ -5166,7 +5345,8 @@ function renderCurated() {
   var filter = HSP_FILTER;
   var list = tripSortedSpots(filter);
   var note = filter === 'kdrama' ? '<div class="hsp-note">' + esc(hl(HSP_NOTE_KD)) + '</div>' : '';
-  body.innerHTML = '<div class="hsp-grid">' + list.map(hspCardHTML).join('') + '</div>' + note;
+  var night = filter === 'nightlife' ? hspNightNoticeHTML() : '';
+  body.innerHTML = night + '<div class="hsp-grid">' + list.map(hspCardHTML).join('') + '</div>' + note;
 }
 function tripSortSet(v) {
   HSP_SORT = (v === 'default') ? 'default' : 'pop';
@@ -6152,18 +6332,47 @@ function rsHeroInit() {
   rsResetTimer();
 }
 
-/* ---------- ② 커튼(세로 6줄 아코디언) 카테고리 메뉴 ----------
-   2026-12-29 전 뷰포트 통일: PC·태블릿·모바일 모두 클릭(탭)으로 펼침/접힘 토글 */
+/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편) ----------
+   PC(≥900px): 6칸 사진 호버 아코디언 — 마우스 올린 칸만 확장 · 클릭 = 해당 보드로 전환 + 스크롤
+   태블릿(600~899px)·모바일(<600px): 세로 사진 카드 그리드(3×2 / 2×3) — 클릭 = 그리드 아래 상세 펼침 + 해당 보드 전환 */
 var RS_HOT = null;
+var RS_DETAIL_FOR = null;
 function rsIsDesktop() {
-  /* 2026-12-29: 전 뷰포트 세로 6줄 커튼 통일 — PC 에서도 호버 확장 없이 클릭(탭) 토글 사용 */
-  return false;
+  try { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : window.innerWidth >= 900; }
+  catch (e) { return window.innerWidth >= 900; }
 }
 function rsCurtainHot(tab) {
   if (!rsIsDesktop()) return;
   if (RS_HOT === tab) return;
   RS_HOT = tab;
   rsSyncCurtain();
+}
+function rsSyncDetail(items, desk) {
+  var detail = el('rsDetail'); if (!detail) return;
+  if (desk || !RS_OPEN) {
+    detail.classList.remove('is-on'); detail.removeAttribute('data-rs-tab');
+    RS_DETAIL_FOR = null;
+    return;
+  }
+  var openIt = null;
+  items.forEach(function (it) { if (it.getAttribute('data-rs-tab') === RS_OPEN) openIt = it; });
+  if (!openIt) { detail.classList.remove('is-on'); RS_DETAIL_FOR = null; return; }
+  if (RS_DETAIL_FOR !== RS_OPEN) {
+    var pad = openIt.querySelector('.rs-body-pad');
+    detail.innerHTML = pad ? pad.outerHTML : '';
+    var dpad = detail.querySelector('.rs-body-pad');
+    if (dpad) {
+      var dhead = document.createElement('div'); dhead.className = 'rs-dhead';
+      var hhead = openIt.querySelector('.rs-head'), htitle = openIt.querySelector('.rs-t');
+      if (hhead) dhead.appendChild(hhead.cloneNode(true));
+      if (htitle) dhead.appendChild(htitle.cloneNode(true));
+      dpad.insertBefore(dhead, dpad.firstChild);
+    }
+    detail.classList.toggle('is-core', openIt.classList.contains('is-core'));
+    RS_DETAIL_FOR = RS_OPEN;
+  }
+  detail.setAttribute('data-rs-tab', RS_OPEN);
+  detail.classList.add('is-on');
 }
 function rsSyncCurtain() {
   var items = document.querySelectorAll('.rs-curtain .rs-item');
@@ -6181,14 +6390,26 @@ function rsSyncCurtain() {
     it.classList.toggle('is-current', cur === tab);
     if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
     if (body) {
-      var show = desk ? (hot || open) : open;
+      var show = desk ? (hot || open) : false;
       body.setAttribute('aria-hidden', show ? 'false' : 'true');
       try { body.inert = !show; } catch (e) {}
     }
   });
+  rsSyncDetail(items, desk);
 }
 function rsCurtainClick(tab) {
-  /* 2026-12-29 전 뷰포트 통일: 클릭 = 커튼 펼침/접힘 토글 (01 핫플 → spots · 02 일정 → plan 보드 전환은 그대로) */
+  if (rsIsDesktop()) {
+    /* PC: 클릭 = 해당 보드로 이동 + 보드 상단까지 스크롤 (호버 확장은 그대로) */
+    RS_OPEN = tab;
+    if (typeof TRIP_EXT !== 'undefined' && TRIP_EXT !== tab) tripMainTab(tab);
+    else rsSyncCurtain();
+    setTimeout(function () {
+      var pid = (typeof IA_PANEL !== 'undefined' && IA_PANEL[tab]) || null;
+      if (pid) tripScroll(pid);
+    }, 70);
+    return;
+  }
+  /* 태블릿·모바일: 클릭 = 그리드 아래 상세 펼침/접힘 토글 + 해당 보드 전환 */
   if (RS_OPEN === tab) {
     RS_OPEN = null;
     rsSyncCurtain();
@@ -6200,6 +6421,7 @@ function rsCurtainClick(tab) {
   } else {
     rsSyncCurtain();
   }
+  setTimeout(function () { if (!rsIsDesktop() && RS_OPEN === tab) tripScroll('rsDetail'); }, 90);
 }
 function rsCurtainInit() {
   var deck = el('rsDeck'); if (!deck) return;
@@ -6207,6 +6429,15 @@ function rsCurtainInit() {
     var tab = it.getAttribute('data-rs-tab');
     it.addEventListener('mouseenter', function () { rsCurtainHot(tab); });
     it.addEventListener('focusin', function () { rsCurtainHot(tab); });
+  });
+  /* 6장 사진 즉시 로딩 보강 — 로드 실패 시 1회 재시도 (2026-12-29) */
+  deck.querySelectorAll('img.rs-ibg').forEach(function (img) {
+    img.addEventListener('error', function () {
+      if (img.getAttribute('data-retry') === '1') return;
+      img.setAttribute('data-retry', '1');
+      var src = img.getAttribute('src').split('?')[0];
+      img.src = src + '?r=1';
+    });
   });
   deck.addEventListener('mouseleave', function () {
     if (!rsIsDesktop()) return;
@@ -6219,7 +6450,7 @@ function rsCurtainInit() {
       if (!deck.contains(document.activeElement) && !hov) { RS_HOT = null; rsSyncCurtain(); }
     }, 0);
   });
-  window.addEventListener('resize', function () { rsSyncCurtain(); });
+  window.addEventListener('resize', function () { RS_DETAIL_FOR = null; rsSyncCurtain(); });
 }
 
 /* ---------- 명동교자 카드로 점프 (슬라이드 ② 버튼) ---------- */

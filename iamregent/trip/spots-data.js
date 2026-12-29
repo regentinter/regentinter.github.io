@@ -1,12 +1,12 @@
 /* I am Trip Regent · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
-   · 17곳 · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+   · 32곳 · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
-   · 날짜: 2026-12-27 */
+   · 날짜: 2026-12-29 */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
  "version": "2026-12-29",
- "source": "work/trip-upgrade-6col-1229 (base 2026-12-27 17곳 + 신규 9곳)",
- "coords": "maps geocode · Kakao Map source · OSM Nominatim · 2026-12-29",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳)",
+ "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
    "k": "bts",
@@ -69,6 +69,16 @@
    }
   },
   {
+   "k": "nightlife",
+   "ico": "🪩",
+   "color": "#C026D3",
+   "label": {
+    "ko": "홍대 클럽",
+    "en": "Hongdae Clubs",
+    "th": "คลับฮงแด"
+   }
+  },
+  {
    "k": "other",
    "ico": "📍",
    "color": "#64748B",
@@ -126,6 +136,14 @@
     "ko": "강남·용산",
     "en": "Gangnam·Yongsan",
     "th": "คังนัม·ยงซาน"
+   }
+  },
+  {
+   "k": "hongdae",
+   "label": {
+    "ko": "홍대",
+    "en": "Hongdae",
+    "th": "ฮงแด"
    }
   },
   {
@@ -889,8 +907,176 @@
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9,37.59498,126.99497",
    "addrSource": "visitseoul KOP000979 · ktourmap 1664105 (수~금 11:30–17:50 · 토·일 ~19:50 · 월·화 휴무) · 2026-12-29",
    "coordSource": "OSM Nominatim 수연산방 (37.59498, 126.99497)"
+  },
+  {
+   "id": "club-nb2",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "클럽nb2",
+    "en": "Club NB2",
+    "th": "Club NB2"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 와우산로 72",
+   "addrEn": "72 Wausan-ro, Mapo-gu (B1)",
+   "lat": 37.5508807,
+   "lng": 126.9233023,
+   "img": "img/club-nb2.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BDnb2%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2072",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BDnb2,37.5508807,126.9233023",
+   "addrSource": "네이버 플레이스·Google Maps (클럽nb2) · 2026-12-29",
+   "coordSource": "Google Maps 클럽nb2 (37.5508807, 126.9233023)"
+  },
+  {
+   "id": "club-ocean",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "클럽오션",
+    "en": "Club Ocean",
+    "th": "Club Ocean"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 잔다리로 6",
+   "addrEn": "6 Jandari-ro, Mapo-gu (B1)",
+   "lat": 37.5509205,
+   "lng": 126.9225296,
+   "img": "img/club-ocean.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%EC%98%A4%EC%85%98%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EB%A1%9C%206",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%EC%98%A4%EC%85%98,37.5509205,126.9225296",
+   "addrSource": "네이버 플레이스·Google Maps (클럽오션) · 2026-12-29",
+   "coordSource": "Google Maps 클럽오션 (37.5509205, 126.9225296)"
+  },
+  {
+   "id": "club-bermuda",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "클럽 버뮤다",
+    "en": "Club Bermuda",
+    "th": "Club Bermuda"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 와우산로 70",
+   "addrEn": "70 Wausan-ro, Mapo-gu (B1–2)",
+   "lat": 37.5505946,
+   "lng": 126.9232083,
+   "img": "img/club-bermuda.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%20%EB%B2%84%EB%AE%A4%EB%8B%A4%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2070",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%20%EB%B2%84%EB%AE%A4%EB%8B%A4,37.5505946,126.9232083",
+   "addrSource": "네이버 플레이스·Google Maps (홍대클럽 버뮤다) · 2026-12-29",
+   "coordSource": "Google Maps 홍대클럽 버뮤다 (37.5505946, 126.9232083)"
+  },
+  {
+   "id": "club-sabotage",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "클럽 사보타지",
+    "en": "Club Sabotage",
+    "th": "Club Sabotage"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 와우산로17길 22",
+   "addrEn": "22 Wausan-ro 17-gil, Mapo-gu (B1)",
+   "lat": 37.5502908,
+   "lng": 126.9217844,
+   "img": "img/club-sabotage.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%20%EC%82%AC%EB%B3%B4%ED%83%80%EC%A7%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C17%EA%B8%B8%2022",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%20%EC%82%AC%EB%B3%B4%ED%83%80%EC%A7%80,37.5502908,126.9217844",
+   "addrSource": "네이버 플레이스·Google Maps (홍대 힙합 클럽 사보타지) · 2026-12-29",
+   "coordSource": "Google Maps 홍대 힙합 클럽 사보타지 (37.5502908, 126.9217844)"
+  },
+  {
+   "id": "sinkhole",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "싱크홀",
+    "en": "Sinkhole",
+    "th": "Sinkhole"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 잔다리로 10",
+   "addrEn": "10 Jandari-ro, Mapo-gu (B1)",
+   "lat": 37.5508737,
+   "lng": 126.9219968,
+   "img": "img/sinkhole.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%8B%B1%ED%81%AC%ED%99%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EB%A1%9C%2010",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%8B%B1%ED%81%AC%ED%99%80,37.5508737,126.9219968",
+   "addrSource": "네이버 플레이스·Google Maps (싱크홀) · 2026-12-29",
+   "coordSource": "Google Maps 싱크홀 (37.5508737, 126.9219968)"
+  },
+  {
+   "id": "club-purple",
+   "cat": "nightlife",
+   "catColor": "#C026D3",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "퍼플",
+    "en": "Purple",
+    "th": "Purple"
+   },
+   "area": {
+    "ko": "홍대 · 상수",
+    "en": "Hongdae · Sangsu",
+    "th": "ฮงแด · ซังซู"
+   },
+   "addr": "서울 마포구 와우산로17길 25",
+   "addrEn": "25 Wausan-ro 17-gil, Mapo-gu (B1)",
+   "lat": 37.5500439,
+   "lng": 126.9214171,
+   "img": "img/club-purple.webp",
+   "zone": "hongdae",
+   "kakaoUrl": "https://map.kakao.com/link/search/%ED%8D%BC%ED%94%8C%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C17%EA%B8%B8%2025",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%8D%BC%ED%94%8C,37.5500439,126.9214171",
+   "addrSource": "네이버 플레이스·Google Maps (클럽퍼플) · 2026-12-29",
+   "coordSource": "Google Maps 클럽퍼플 (37.5500439, 126.9214171)"
   }
  ],
- "count": 26
+ "count": 32
 };
 })(window);
