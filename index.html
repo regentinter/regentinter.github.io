@@ -1609,6 +1609,11 @@ html.xmas-season header{top:36px}
   #business .biz-grid { grid-template-columns: 1fr; gap: 12px; }
 }
 </style>
+<style id="core-services-keepall-1229-css">
+/* [2026-12-29] CORE SERVICES 5장 제목·설명 — 단어 중간/1글자 어색한 줄바꿈 방지(keep-all) + 짧은 단어만 남는 줄 방지(text-wrap: pretty). 카드 크기·글자 크기(16.5px/15.5px)·색·폰트·마크업 순서는 변경 없음 */
+html[lang="ko"] #business .core-grid > div > div:nth-child(2),
+html[lang="ko"] #business .core-grid > div > div:nth-child(3) { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
+</style>
 <style id="misswoo-top3-1225-css">
 /* [2026-12-25] 미스우 컬러 자문 TOP 3 반영 — ① 고은이네 CTA·소형 핑크 텍스트 가독성 ② BUSINESS CORE SERVICES 상단 바 2px ③ 히어로 슬라이드 2 기능적 스크림. 색 토큰·문구·마크업 무변경. */
 /* ② BUSINESS CORE SERVICES 5장 — 상단 옐로우 바 4px → 2px (투톤 리듬 유지) */
@@ -2449,28 +2454,28 @@ html[lang="th"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-fam
     <div class="core-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">01 · CONSULTING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">컨설팅</span><span data-lang="en">Consulting</span><span data-lang="th">ที่ปรึกษาด้านตลาดไทย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 구조·규제·진출 전략 자문</span><span data-lang="en">In-depth Thai market &amp; regulatory insights</span><span data-lang="th">วิเคราะห์ตลาดและกฎระเบียบไทยอย่างเจาะลึก</span></div>
+        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">시장 분석 · 진출 전략</span><span data-lang="en">Market Analysis &amp; Entry</span><span data-lang="th">วิเคราะห์ตลาด · กลยุทธ์</span></div>
+        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 진출 전략 자문</span><span data-lang="en">Thailand market entry strategy</span><span data-lang="th">ที่ปรึกษากลยุทธ์เจาะตลาดไทย</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">02 · TRADE</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 통관 대행</span><span data-lang="en">Export / Import &amp; Customs</span><span data-lang="th">นำเข้า–ส่งออกและศุลกากร</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–방콕 직영 수출입 및 통관 실행</span><span data-lang="en">Direct Korea–Bangkok shipping &amp; customs clearance</span><span data-lang="th">ดำเนินพิธีการศุลกากรและขนส่งครบวงจร</span></div>
+        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 · 통관 대행</span><span data-lang="en">Import &amp; Customs</span><span data-lang="th">นำเข้า · พิธีการศุลกากร</span></div>
+        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–태국 직영 수입 · 통관 실행</span><span data-lang="en">Direct Korea–Thailand import &amp; clearance</span><span data-lang="th">นำเข้าและเดินพิธีการไทย–เกาหลีโดยตรง</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">03 · LICENSING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 FDA 인허가</span><span data-lang="en">Thai FDA Licensing</span><span data-lang="th">ขึ้นทะเบียน อย. ไทย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">화장품·의료기기·의약품·식품 허가 대행</span><span data-lang="en">Cosmetics, medical devices, pharmaceuticals &amp; food registration</span><span data-lang="th">จดแจ้งเครื่องสำอาง เครื่องมือแพทย์ ยา และอาหาร</span></div>
+        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 인허가 대행</span><span data-lang="en">Thailand Licensing</span><span data-lang="th">ขึ้นทะเบียน · ใบอนุญาตไทย</span></div>
+        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FDA · 인증 허가 및 품목 신고</span><span data-lang="en">FDA, certifications &amp; product filings</span><span data-lang="th">ดำเนินการ อย. ใบรับรอง และจดแจ้งสินค้า</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">유통 · 바이어 연결</span><span data-lang="en">Distribution &amp; Buyer Matching</span><span data-lang="th">จัดจำหน่ายและจับคู่พันธมิตรทางธุรกิจ</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">클리닉·리테일·이커머스 판로 매칭</span><span data-lang="en">Clinic, retail, and e-commerce channel matching</span><span data-lang="th">เชื่อมโยงคลินิก ค้าปลีก และอีคอมเมิร์ซ</span></div>
+        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">온·오프라인 판로 개척</span><span data-lang="en">Omnichannel Distribution</span><span data-lang="th">ขยายช่องทางขาย</span></div>
+        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">유통처 매칭 · <span class="ksf-nowrap">온·오프라인</span> 판매</span><span data-lang="en">Buyer matching, online &amp; offline sales</span><span data-lang="th">จับคู่ผู้จัดจำหน่าย ขายออนไลน์และออฟไลน์</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">05 · MARKETING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">현지 맞춤형 SNS 마케팅</span><span data-lang="en">Localized SNS Marketing</span><span data-lang="th">การตลาด SNS สำหรับตลาดไทย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">Key Doctor·인플루언서·SNS 브랜딩</span><span data-lang="en">Key Doctor, influencer &amp; SNS branding</span><span data-lang="th">โปรโมตผ่าน Key Doctor อินฟลูเอนเซอร์และ SNS</span></div>
+        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">SNS · 현지 마케팅</span><span data-lang="en">SNS &amp; Local Marketing</span><span data-lang="th">การตลาด · โซเชียลมีเดีย</span></div>
+        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FB·IG·TikTok 운영 · 인플루언서 · CS</span><span data-lang="en">FB·IG·TikTok ops, influencers &amp; CS</span><span data-lang="th">ดูแล FB·IG·TikTok อินฟลูเอนเซอร์ และ CS</span></div>
       </div>
     </div>
 
