@@ -236,7 +236,7 @@ html[lang="th"] .hsp-chip,html[lang="th"] .hsp-gtab{letter-spacing:0}
 .hsp-art-img .hsp-cat-tag{z-index:2}
 .hsp-art-img .hsp-area-big{color:#fff;text-shadow:0 2px 14px rgba(6,12,28,.7)}
 .hsp-art-img.hsp-art-yellow .hsp-area-big,.hsp-art-img.hsp-art-soft .hsp-area-big{text-shadow:0 2px 14px rgba(6,12,28,.7)}
-.hsp-ai{position:absolute;right:10px;top:10px;z-index:2;background:rgba(17,24,39,.72);color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;line-height:1.3;letter-spacing:.01em;white-space:nowrap;-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px)}
+.hsp-ai{position:absolute;right:10px;top:10px;z-index:2;background:rgba(17,24,39,.90);color:#fff;font-size:9.5px;font-weight:800;padding:3px 7px;border-radius:999px;line-height:1.3;letter-spacing:.01em;white-space:nowrap}
 html[lang="th"] .hsp-ai{letter-spacing:0}
 @media (max-width:640px){ .hsp-ai{right:8px;top:8px;font-size:9px;padding:2px 6px} }
 .hsp-cat-tag{position:absolute;left:12px;top:12px;display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.94);color:#1F2F6B;font-size:10.5px;font-weight:800;padding:4px 9px;border-radius:999px;line-height:1.2;letter-spacing:.01em;max-width:calc(100% - 24px);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
@@ -529,6 +529,38 @@ html[lang="en"] .exp-na,html[lang="th"] .exp-na{word-break:normal;overflow-wrap:
 .exp-card.exp-live:hover .exp-cta{background:#f0b200}
 .exp-disc{margin:10px 0 0;font-size:11px;line-height:1.6;color:#6b7280;word-break:keep-all}
 html[lang="en"] .exp-disc,html[lang="th"] .exp-disc{word-break:normal;overflow-wrap:anywhere}
+
+/* ---------- [2026-12-29 #50126] 체험·투어 카드 — 호버 들썩(transform 전용) + 클릭 상세 모달 ---------- */
+.exp-card.exp-click{ position:relative; cursor:pointer; -webkit-tap-highlight-color:transparent; will-change:transform;
+  transition:transform .16s ease-out, border-color .16s ease-out, box-shadow .16s ease-out; }
+.exp-card.exp-click:hover, .exp-card.exp-click:focus-visible{ transform:translateY(-4px) translateZ(0); border-color:#3B6DFC;
+  box-shadow:0 12px 22px -14px rgba(59,109,252,.48), 0 2px 6px rgba(16,24,40,.06); }
+.exp-card.exp-click:active{ transform:translateY(-1px) translateZ(0); }
+.exp-card.exp-click:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
+.exp-more{ align-self:flex-start; display:inline-flex; align-items:center; gap:4px; margin-top:2px; font-size:11.5px; font-weight:800; letter-spacing:-.01em; color:#6B7684; transition:color .16s ease, gap .16s ease; }
+html[lang="ko"] .exp-more{ font-weight:700; }
+html[lang="en"] .exp-more, html[lang="th"] .exp-more{ letter-spacing:.01em; }
+.exp-card.exp-click:hover .exp-more, .exp-card.exp-click:focus-visible .exp-more{ color:#2547C9; gap:8px; }
+.expd-sheet{ max-width:560px; }
+.expd-sheet .expd-title{ margin:8px 0 0; font-size:20px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#101828; word-break:keep-all; }
+html[lang="en"] .expd-sheet .expd-title, html[lang="th"] .expd-sheet .expd-title{ word-break:normal; overflow-wrap:anywhere; }
+.expd-meta{ margin:7px 0 0; font-size:12.5px; font-weight:700; color:#2547C9; line-height:1.5; word-break:keep-all; }
+html[lang="en"] .expd-meta, html[lang="th"] .expd-meta{ word-break:normal; overflow-wrap:anywhere; }
+.expd-sec{ margin:14px 0 0; }
+.expd-sec h4{ margin:0 0 3px; font-size:10.5px; font-weight:800; letter-spacing:.08em; color:#6B7684; }
+.expd-sec p{ margin:0; font-size:13.5px; line-height:1.65; color:#374151; word-break:keep-all; }
+html[lang="en"] .expd-sec p, html[lang="th"] .expd-sec p{ word-break:normal; overflow-wrap:anywhere; }
+.expd-na{ margin:12px 0 0; }
+.expd-actions{ display:flex; flex-wrap:wrap; gap:8px; margin-top:16px; }
+.expd-map{ display:inline-flex; align-items:center; justify-content:center; height:42px; padding:0 18px; border-radius:999px; font-size:13px; font-weight:800; text-decoration:none; border:1px solid #E1E5EC; color:#191F28; background:#FFFFFF; }
+.expd-map.naver{ background:#03C75A; border-color:#02B350; color:#FFFFFF; }
+.expd-map.kakao{ background:#FEE500; border-color:#E3CC00; color:#191F28; }
+.expd-map:hover{ filter:brightness(.96); }
+.expd-map:focus-visible{ outline:2px solid #FDC121; outline-offset:2px; }
+.expd-iam{ display:inline-flex; margin-top:10px; font-size:12px; font-weight:700; color:#2547C9; text-decoration:underline; }
+html[lang="th"] .expd-sheet, html[lang="en"] .expd-sheet{ letter-spacing:0; }
+.expd-note{ margin:14px 0 0; font-size:11px; line-height:1.55; color:#6B7684; }
+@media (prefers-reduced-motion: reduce){ .exp-card.exp-click{ transition:none; } .exp-card.exp-click:hover, .exp-card.exp-click:focus-visible, .exp-card.exp-click:active{ transform:none; } }
 
 /* best hotspots more button */
 /* [2026-12-27] 💜 BTS 성지투어 스팟 — 일반 베스트 핫플 아래 전용 칸 */
@@ -1625,14 +1657,12 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 .rs-slide.is-active{ position:relative; opacity:1; visibility:visible; min-height:300px; }
 .rs-bg{ position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.05); transition:transform 3.4s ease; }
 .rs-slide.is-active .rs-bg{ transform:scale(1); }
-.rs-bg-brand{ background:
-  radial-gradient(62% 100% at 96% 0%, rgba(255,255,255,.24) 0%, rgba(255,255,255,0) 62%),
-  radial-gradient(34% 52% at 86% 92%, rgba(253,193,33,.30) 0%, rgba(253,193,33,0) 72%),
-  radial-gradient(70% 95% at 2% 100%, rgba(147,197,253,.38) 0%, rgba(147,197,253,0) 58%),
-  linear-gradient(118deg, #2448CC 0%, #3B6DFC 46%, #6E9BFF 100%); }
-.rs-bg-brand::before{ content:""; position:absolute; inset:0; background-image:radial-gradient(rgba(255,255,255,.20) 1.3px, transparent 1.4px); background-size:24px 24px; opacity:.42; }
-.rs-bg-brand::after{ content:""; position:absolute; right:-130px; top:-170px; width:560px; height:560px; border-radius:50%; border:2px dashed rgba(255,255,255,.30); }
-.rs-scrim{ position:absolute; inset:0; background:linear-gradient(90deg, rgba(9,20,66,.94) 0%, rgba(11,26,84,.82) 34%, rgba(14,32,100,.46) 66%, rgba(14,32,100,.18) 100%); }
+.rs-scrim{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,14,50,.25) 0%, rgba(6,14,50,0) 14%), linear-gradient(90deg, rgba(8,18,60,.88) 0%, rgba(8,18,60,.72) 28%, rgba(8,18,60,.28) 56%, rgba(8,18,60,0) 78%); }
+/* [2026-12-29 미스우 감수] 히어로 배너 4장 — PC 2288×600 · 모바일 780×560 별도 자산 */
+.rs-bg-01{ background-image:url('img/rs-hero-01-d.webp'); }
+.rs-bg-02{ background-image:url('img/rs-hero-02-d.webp'); }
+.rs-bg-03{ background-image:url('img/rs-hero-03-d.webp'); }
+.rs-bg-04{ background-image:url('img/rs-hero-04-d.webp'); }
 .rs-inner{ position:relative; z-index:2; width:100%; max-width:720px; padding:14px 46px 46px; display:flex; flex-direction:column; align-items:flex-start; justify-content:center; }
 .rs-eyebrow{ display:inline-flex; align-items:center; gap:8px; margin-bottom:6px; font-size:11px; font-weight:800; letter-spacing:.14em; color:#FDC121; line-height:1.3; text-transform:uppercase; }
 .rs-eyebrow::before{ content:""; flex:0 0 auto; width:18px; height:2px; border-radius:2px; background:#FDC121; }
@@ -1689,9 +1719,9 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 
 /* ---------- 모바일(<600px) 기본: 2열 × 3행 세로(3:4) 사진 카드 ---------- */
 .rs-deck{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; padding:12px; }
-.rs-item{ position:relative; overflow:hidden; display:flex; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB); border-radius:18px; aspect-ratio:3 / 4; min-width:0;
+.rs-item{ position:relative; overflow:hidden; display:flex; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB); border-radius:18px; aspect-ratio:3 / 4; min-width:0; contain:layout paint;
   transition:border-color .2s ease, box-shadow .2s ease; }
-.rs-ibg{ position:absolute; inset:0; left:0; top:0; width:100%; height:100%; margin:0; border-radius:0; display:block; object-fit:cover; object-position:center; opacity:1; pointer-events:none; z-index:0; transform:scale(1.01); transition:transform .6s ease; }
+.rs-ibg{ position:absolute; inset:0; left:0; top:0; width:100%; height:100%; margin:0; border-radius:0; display:block; object-fit:cover; object-position:center; opacity:1; pointer-events:none; z-index:0; transform:translateZ(0); }
 .rs-item::before{ content:""; position:absolute; left:0; right:0; top:0; height:4px; background:var(--rs-accent,#3B6DFC); z-index:3; pointer-events:none; }
 .rs-item::after{ content:""; position:absolute; inset:0; z-index:1; pointer-events:none;
   /* [2026-12-29 #49485] 제목 첫 줄 위쪽까지 페이드가 닿도록 시작점을 70%→62% 로 앞당김 (대비 ≥4.5:1) */
@@ -1714,7 +1744,6 @@ html[lang="en"] .rs-t, html[lang="th"] .rs-t{ font-weight:700; letter-spacing:-.
 .rs-chev{ display:none; }
 .rs-body{ display:none; }
 .rs-item.is-open{ border-color:var(--rs-accent,#3B6DFC); box-shadow:0 0 0 2px var(--rs-line,#E5E8EB), 0 14px 26px -20px rgba(16,24,40,.35); }
-.rs-item.is-open .rs-ibg{ transform:scale(1.05); }
 
 /* 펼친 카드의 설명 + 바로가기 알약 — 그리드 아래 전체 폭 상세 패널 (모바일·태블릿) */
 .rs-detail{ display:none; margin:0 12px 12px; border:1px solid var(--rs-line,#E5E8EB); border-radius:16px; background:#FFFFFF; overflow:hidden; scroll-margin-top:86px; }
@@ -1751,14 +1780,14 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
   .rs-deck{ display:flex; align-items:stretch; gap:10px; padding:14px; }
   .rs-detail{ display:none !important; }
   .rs-item{ flex:1 1 0; min-width:0; aspect-ratio:auto; min-height:440px; display:flex; flex-direction:column; border-radius:18px; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB);
-    transition:flex-grow .5s cubic-bezier(.22,1,.36,1), border-color .2s ease, box-shadow .2s ease; }
+    contain:layout paint;
+    transition:flex-grow .22s ease-out, border-color .18s ease; }
   .rs-item.is-open{ border-color:var(--rs-line,#E5E8EB); box-shadow:none; }
   .rs-item.is-hot{ flex-grow:3.3; border-color:var(--rs-accent,#3B6DFC); box-shadow:0 18px 36px -26px rgba(16,24,40,.40); }
   .rs-item.is-open.is-hot{ border-color:var(--rs-accent,#3B6DFC); }
   .rs-item::before{ left:0; right:0; bottom:auto; top:0; width:auto; height:4px; border-radius:18px 18px 0 0; }
-  .rs-ibg{ position:absolute; inset:0; width:100%; height:100%; margin:0; border-radius:0; object-fit:cover; transform:scale(1.01); }
+  .rs-ibg{ position:absolute; inset:0; width:100%; height:100%; margin:0; border-radius:0; object-fit:cover; transform:translateZ(0); }
   .rs-item[data-rs-tab="arrival"] .rs-ibg{ object-position:30% 50%; }
-  .rs-item.is-hot .rs-ibg{ transform:scale(1.05); }
   .rs-item::after{ background:linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 70%, rgba(255,255,255,.40) 80%, rgba(255,255,255,.78) 88%, var(--rs-fade,#FFFFFF) 94%, var(--rs-fade,#FFFFFF) 100%); }
   .rs-bar{ flex:1 1 auto; min-height:0; flex-direction:column; align-items:flex-start; justify-content:flex-start; gap:10px; padding:16px 15px 12px; }
   .rs-head{ order:0; height:auto; padding:3px 9px 3px 8px; border-radius:999px; background:var(--rs-tint,#FFFFFF); border:1px solid var(--rs-line,#E5E8EB); box-shadow:0 2px 8px rgba(16,24,40,.10); }
@@ -1777,7 +1806,7 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
   .rs-item.is-hot .rs-s{ margin-top:2px; font-size:12.5px; line-height:1.45; color:#4B5563; }
   .rs-chev{ display:none; }
   .rs-item.is-current .rs-t::before{ width:6px; height:6px; margin-right:7px; }
-  .rs-body{ position:relative; z-index:2; display:grid; grid-template-rows:0fr; opacity:0; background:#FFFFFF; transition:grid-template-rows .5s cubic-bezier(.22,1,.36,1), opacity .35s ease; }
+  .rs-body{ position:relative; z-index:2; display:grid; grid-template-rows:0fr; opacity:0; background:#FFFFFF; transition:grid-template-rows .22s ease-out, opacity .18s ease; contain:layout paint; }
   .rs-body-in{ overflow:hidden; min-height:0; background:#FFFFFF; }
   .rs-item.is-hot .rs-body{ grid-template-rows:1fr; opacity:1; }
   .rs-item.is-open:not(.is-hot) .rs-body{ grid-template-rows:0fr; opacity:0; }
@@ -1905,7 +1934,11 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .rs-arrow{ width:28px; height:28px; }
   .rs-dot{ width:17px; } .rs-dot.is-on{ width:28px; }
   .rs-count{ font-size:10px; margin-left:2px; }
-  .rs-scrim{ background:linear-gradient(180deg, rgba(9,20,66,.90) 0%, rgba(11,26,84,.82) 45%, rgba(12,28,92,.72) 100%); }
+  .rs-scrim{ background:linear-gradient(180deg, rgba(8,18,60,.86) 0%, rgba(8,18,60,.70) 45%, rgba(8,18,60,.42) 100%); }
+  .rs-bg-01{ background-image:url('img/rs-hero-01-m.webp'); }
+  .rs-bg-02{ background-image:url('img/rs-hero-02-m.webp'); }
+  .rs-bg-03{ background-image:url('img/rs-hero-03-m.webp'); }
+  .rs-bg-04{ background-image:url('img/rs-hero-04-m.webp'); }
   .rs-curtain{ border-radius:20px; margin-top:8px; }
   .rs-curtain-head{ padding:8px 14px; gap:7px; font-size:10.5px; }
   .rs-curtain-hint{ font-size:10px; }
@@ -1934,7 +1967,7 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .view-home #pbEss .hsp-ess{ min-height:0; flex-direction:row; align-items:flex-start; gap:10px; }
 }
 
-/* ---------- ④ [2026-12-29] 03 도착 후 공항 · 대중교통 — ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 ---------- */
+/* ---------- ④ [2026-12-29] 04 도착 후 공항 · 대중교통 — ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 ---------- */
 .trip-howto{ margin:0; }
 .hw-kick{ display:inline-flex; align-items:center; height:22px; padding:0 9px; border-radius:999px; background:#E8EEFF; color:#2547C9; font-size:10.5px; font-weight:800; letter-spacing:.05em; line-height:1; font-family:'Inter',sans-serif; }
 .trip-howto h3{ margin:8px 0 4px; font-size:19px; font-weight:800; letter-spacing:-.02em; line-height:1.3; color:#191F28; word-break:keep-all; }
@@ -2268,7 +2301,8 @@ footer.fta .fta-brand{ display:flex; flex-wrap:wrap; align-items:center; gap:8px
     <section class="rs-hero" id="rsHero" aria-roledescription="carousel" aria-label="중요 알림 · 신규 소식 슬라이드" data-i18n-aria="rs.car.aria">
       <div class="rs-slides" id="rsSlides">
         <article class="rs-slide is-active" data-rs-slide="0" role="group" aria-roledescription="slide" aria-label="1 / 4">
-          <div class="rs-bg rs-bg-brand" aria-hidden="true"></div>
+          <div class="rs-bg rs-bg-photo rs-bg-01" aria-hidden="true"></div>
+          <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
             <span class="rs-eyebrow" data-i18n="rs.s1.k">KOREA TRAVEL TIPS</span>
             <h2 class="rs-h2" data-i18n="rs.s1.t">한국 여행 꿀팁,
@@ -2284,7 +2318,7 @@ I am Trip Regent</h2>
           </div>
         </article>
         <article class="rs-slide" data-rs-slide="1" role="group" aria-roledescription="slide" aria-label="2 / 4" aria-hidden="true">
-          <div class="rs-bg rs-bg-photo" style="background-image:url('img/hybe.webp')" aria-hidden="true"></div>
+          <div class="rs-bg rs-bg-photo rs-bg-02" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
             <span class="rs-eyebrow" data-i18n="rs.s2.k">핵심 서비스 · 공항에서 호텔까지</span>
@@ -2298,7 +2332,7 @@ I am Trip Regent</h2>
           </div>
         </article>
         <article class="rs-slide" data-rs-slide="2" role="group" aria-roledescription="slide" aria-label="3 / 4" aria-hidden="true">
-          <div class="rs-bg rs-bg-photo" style="background-image:url('img/dior.webp')" aria-hidden="true"></div>
+          <div class="rs-bg rs-bg-photo rs-bg-03" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
             <span class="rs-eyebrow" data-i18n="rs.s3.k">NEW · 핫플 17곳 · 추천 동선</span>
@@ -2312,7 +2346,7 @@ I am Trip Regent</h2>
           </div>
         </article>
         <article class="rs-slide" data-rs-slide="3" role="group" aria-roledescription="slide" aria-label="4 / 4" aria-hidden="true">
-          <div class="rs-bg rs-bg-photo" style="background-image:url('img/hikr.webp')" aria-hidden="true"></div>
+          <div class="rs-bg rs-bg-photo rs-bg-04" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
             <span class="rs-eyebrow" data-i18n="rs.s4.k">안심 서비스</span>
@@ -2356,7 +2390,7 @@ I am Trip Regent</h2>
     </div>
     <div class="rs-deck" id="rsDeck">
       <article class="rs-item is-current is-core" data-rs-tab="spots">
-        <img class="rs-ibg" src="img/menu-01-spots.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-01-spots.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarSpots" aria-expanded="false" aria-controls="rsBodySpots" onclick="rsCurtainClick('spots')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">01</span><span class="rs-core" data-i18n="rs.core">★ 핵심</span></span>
           <span class="rs-ico" aria-hidden="true">📍</span>
@@ -2377,7 +2411,7 @@ I am Trip Regent</h2>
         </div>
       </article>
       <article class="rs-item is-core" data-rs-tab="plan">
-        <img class="rs-ibg" src="img/menu-02-plan.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-02-plan.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarPlan" aria-expanded="false" aria-controls="rsBodyPlan" onclick="rsCurtainClick('plan')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">02</span><span class="rs-core" data-i18n="rs.core">★ 핵심</span></span>
           <span class="rs-ico" aria-hidden="true">🗓️</span>
@@ -2398,7 +2432,7 @@ I am Trip Regent</h2>
         </div>
       </article>
       <article class="rs-item" data-rs-tab="shop">
-        <img class="rs-ibg" src="img/menu-03-shop.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-03-shop.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarShop" aria-expanded="false" aria-controls="rsBodyShop" onclick="rsCurtainClick('shop')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">03</span></span>
           <span class="rs-ico" aria-hidden="true">🛍️</span>
@@ -2420,7 +2454,7 @@ I am Trip Regent</h2>
         </div>
       </article>
       <article class="rs-item" data-rs-tab="arrival">
-        <img class="rs-ibg" src="img/menu-04-transit.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-04-transit.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarArrival" aria-expanded="false" aria-controls="rsBodyArrival" onclick="rsCurtainClick('arrival')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">04</span></span>
           <span class="rs-ico" aria-hidden="true">🚌</span>
@@ -2442,7 +2476,7 @@ I am Trip Regent</h2>
         </div>
       </article>
       <article class="rs-item" data-rs-tab="pre">
-        <img class="rs-ibg" src="img/menu-05-prep.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-05-prep.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarPre" aria-expanded="false" aria-controls="rsBodyPre" onclick="rsCurtainClick('pre')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">05</span></span>
           <span class="rs-ico" aria-hidden="true">✈️</span>
@@ -2463,7 +2497,7 @@ I am Trip Regent</h2>
         </div>
       </article>
       <article class="rs-item" data-rs-tab="sos">
-        <img class="rs-ibg" src="img/menu-06-sos.webp" alt="" width="900" height="1200" loading="eager" decoding="async" fetchpriority="high">
+        <img class="rs-ibg" src="img/menu-06-sos.webp" alt="" width="480" height="640" loading="eager" decoding="async" fetchpriority="high">
         <button type="button" class="rs-bar" id="rsBarSos" aria-expanded="false" aria-controls="rsBodySos" onclick="rsCurtainClick('sos')">
           <span class="rs-head"><span class="rs-num" aria-hidden="true">06</span></span>
           <span class="rs-ico" aria-hidden="true">🛟</span>
@@ -2627,7 +2661,7 @@ I am Trip Regent</h2>
         <div class="zone-head">
           <span class="znum">MISSWOO GUIDE</span>
           <h2 class="zhead" id="iaMwT">🇹🇭 <span data-i18n="ia.mwH">태국인 맞춤 서울 가이드 3종</span></h2>
-          <p class="zsub" data-i18n="ia.mwSub">미스우(Gemini) 정리 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.</p>
+          <p class="zsub" data-i18n="ia.mwSub">미스우 가이드 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.</p>
         </div>
         <div id="iaMwBody"></div>
       </section>
@@ -2954,6 +2988,17 @@ I am Trip Regent</h2>
   </div>
 </div>
 
+<!-- [2026-12-29 #50126] 체험·투어 카드 상세 안내 모달 — 판매·예약 없음 (지도 2버튼 + 정보) -->
+<div class="ov" id="expDetailOv" onclick="if(event.target===this)tripExpClose()">
+  <div class="sheet expd-sheet" role="dialog" aria-modal="true" aria-labelledby="expdTitle">
+    <div class="sheet-head">
+      <strong data-i18n="expd.head">체험 · 투어 상세 안내</strong>
+      <button class="x-btn" type="button" onclick="tripExpClose()" aria-label="닫기" data-i18n-aria="expd.close">✕</button>
+    </div>
+    <div id="expdBody"></div>
+  </div>
+</div>
+
 <div class="toast" id="toast"></div>
 
 <script>window.REGENT_AUTH={brand:'iamregent'};</script>
@@ -3213,7 +3258,7 @@ Object.assign(TRIP_STR.ko, {
   'ia.spotsH': '일정·핫플',
   'ia.spotsSub': '서울 핫플 17곳 카카오 지도 + 네이버 지도·카카오맵·구글·공유하기 4버튼 + 미스우 가이드 3종.',
   'ia.mwH': '태국인 맞춤 서울 가이드 3종',
-  'ia.mwSub': '미스우(Gemini) 정리 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.',
+  'ia.mwSub': '미스우 가이드 · 팩트 검증 완료(2026-12-28) — 태국인 맞춤 한식 5대 메뉴+한마디 · 2박 3일 코스 · 성수 3.5~4시간 도보.',
   'ia.shopH': '쇼핑·체험',
   'ia.inqK': '준비 중 · 문의',
   'ia.inqT': '한국 여행 준비물 · 상품은 준비 중이에요',
@@ -3274,7 +3319,7 @@ Object.assign(TRIP_STR.en, {
   'ia.spotsH': 'Plan & Hotspots',
   'ia.spotsSub': '17 Seoul hotspots on KakaoMap + 4 buttons (Naver Map · KakaoMap · Google · Share) + 3 Miss Woo guides.',
   'ia.mwH': '3 Seoul Guides for Thai Travelers',
-  'ia.mwSub': 'Curated by Miss Woo (Gemini), fact-checked 2026-12-28 — 5 safe Korean dishes + phrases · 3-day Seoul course · Seongsu 3.5–4h walk.',
+  'ia.mwSub': 'Curated by Miss Woo · Fact-checked 2026-12-28 — 5 safe Korean dishes + phrases · 3-day Seoul course · Seongsu 3.5–4h walk.',
   'ia.shopH': 'Shop & Experience',
   'ia.inqK': 'Coming soon · Inquiry',
   'ia.inqT': 'Travel essentials & products are coming soon',
@@ -3335,7 +3380,7 @@ Object.assign(TRIP_STR.th, {
   'ia.spotsH': 'แผนเที่ยว·พิกัด',
   'ia.spotsSub': '17 พิกัดโซลบน KakaoMap + ปุ่ม 4 ปุ่ม (Naver Map · KakaoMap · Google · แชร์) + คู่มือมิสอู 3 ชุด',
   'ia.mwH': 'คู่มือโซลสำหรับคนไทย 3 ชุด',
-  'ia.mwSub': 'จัดทำโดยมิสอู (Gemini) ตรวจสอบข้อเท็จจริงแล้ว 2026-12-28 — เมนูเกาหลี 5 อย่าง+ประโยค · แผน 2 คืน 3 วัน · เดินซองซู 3.5–4 ชม.',
+  'ia.mwSub': 'จัดทำโดยมิสอู · ตรวจสอบข้อเท็จจริงแล้ว 2026-12-28 — เมนูเกาหลี 5 อย่าง+ประโยค · แผน 2 คืน 3 วัน · เดินซองซู 3.5–4 ชม.',
   'ia.shopH': 'ช้อป·กิจกรรม',
   'ia.inqK': 'กำลังเตรียม · สอบถาม',
   'ia.inqT': 'ของเตรียมตัวเที่ยวเกาหลีและสินค้ากำลังจะมา',
@@ -3355,7 +3400,7 @@ Object.assign(TRIP_STR.th, {
    [2026-12-28] 한국어 마스터 IA v1 — 데이터
    ① IA_CHECK : 출국 전 체크리스트 6
    ② IA_SPOT_META : 핫플 17곳 3줄 카드 — 1줄 요약 + 주의 뱃지(최대 2)
-   ③ IA_MW : 미스우(Gemini) 가이드 3종 (한식 5대 메뉴+한마디 / 2박 3일 코스 / 성수 도보 동선)
+   ③ IA_MW : 미스우 가이드 3종 (한식 5대 메뉴+한마디 / 2박 3일 코스 / 성수 도보 동선)
    ko = 마스터 · en/th = 번역 초안(미스우 감수 대기)
    ============================================================ */
 var IA_CHECK = [
@@ -3371,7 +3416,7 @@ var IA_CHECK = [
     d: { ko: '겨울 핫팩·보습 / 여름 선크림·쿨패치 — 다이소·올리브영·편의점에서 현지 구매', en: 'Winter: hot packs & moisturiser / Summer: sun cream & cooling patches — buy at Daiso, Olive Young or convenience stores', th: 'ฤดูหนาว: แผ่นร้อน · มอยส์เจอร์ / ฤดูร้อน: กันแดด · แผ่นเจลเย็น — ซื้อได้ที่ Daiso · Olive Young · ร้านสะดวกซื้อ' } }
 ];
 
-/* [2026-12-29] 03 도착 후 공항 · 대중교통 — ① 어디서 타고 → ② 어디서 내리고 → ③ 결제 방법 (1·2·3 실전 카드) */
+/* [2026-12-29] 04 도착 후 공항 · 대중교통 — ① 어디서 타고 → ② 어디서 내리고 → ③ 결제 방법 (1·2·3 실전 카드) */
 var TRIP_HOWTO = {
   kick: 'HOW TO RIDE · 1 → 2 → 3',
   title: { ko: '🧭 어디서 타고 · 어디서 내리고 · 어떻게 결제하나요?', en: '🧭 Where to board · where to get off · how to pay', th: '🧭 ขึ้นที่ไหน · ลงที่ไหน · จ่ายยังไง' },
@@ -3651,6 +3696,11 @@ Object.assign(TRIP_STR.th, {"rs.car.aria": "สไลด์ประกาศส
 Object.assign(TRIP_STR.ko, {"rs.core": "★ 핵심", "rs.m1t": "핫플 소개", "rs.m1s": "네이버 지도·카카오맵 핫플 17곳 · 포즈 가이드", "rs.m1d": "서울 핫플 17곳을 지도에서 한눈에 — 카드마다 네이버 지도·카카오맵·구글맵 길찾기, 한글 주소 복사, 기사님 화면, 포즈 가이드까지.", "rs.m1p1": "핫플 지도", "rs.m1p2": "핫플 17곳 목록", "rs.m1p4": "미스우 가이드 3종", "rs.m1p3": "핫플 지도", "rs.m2t": "나만의 일정 만들기", "rs.m2s": "5종 자동 일정 플래너 · 30초 완성", "rs.m2d": "호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 권역별 최소 동선으로 Day 1 ~ 귀국까지 자동으로 짜 드려요.", "rs.m2p1": "일정 플래너 열기", "rs.m2p2": "꼭 살 것 체크리스트", "rs.m2p3": "쇼핑 꿀팁", "rs.m3t": "쇼핑 · 체험 프로그램 정보", "rs.m3s": "체험 4종 · 투어 6종 · 쇼핑 꿀팁 · 꼭 살 것", "rs.m3d": "직접 배우고 즐기는 체험 4종과 투어 6종, 명동 매장 vs 이마트·롯데마트 쇼핑 꿀팁, 꼭 사야 할 것 체크리스트.", "rs.m3p1": "체험 4종", "rs.m3p2": "투어 6종", "rs.m3p3": "쇼핑 꿀팁", "rs.m3p4": "꼭 살 것 체크리스트", "rs.m4t": "대중교통 이용방법", "rs.m4s": "공항→호텔 리무진 · AREX · 지하철 노선 색 · 택시 k.ride", "rs.m4d": "인천공항에서 서울까지 — 공항 리무진 6015·6002·6009·6701과 AREX, 서울 지하철 노선 색 배지, ① 타고 ② 내리고 ③ 결제, 네이버 지도 vs 카카오맵 비교까지.", "rs.m4p1": "① 타고 ② 내리고 ③ 결제", "rs.m4p2": "공항 리무진 · AREX", "rs.m4p3": "버스 · 지하철 색상표", "rs.m4p4": "T-money 카드", "rs.m5t": "출국 전 준비물", "rs.m5s": "리젠트 10년 노하우 — 카드·택시 앱 · T-money · 지도 · 계절템", "rs.m5d": "지난 10년간 많은 태국 지인들과 파트너사들의 한국 입국을 함께한 리젠트의 경험과 노하우로, 태국 여행객에게 정말 꼭 필요한 것들만 알려드립니다. 공항 도착 후 일정으로 바로 이어지게 준비하세요.", "rs.m5p1": "출국 전 체크리스트", "rs.m5p2": "필수 준비물 4", "rs.m5p3": "공항 도착 후 교통 →", "rs.m6t": "긴급 · 분실물", "rs.m6s": "형법 제360조 안심 안내 · Lost112 · 1330 · 리젠트 LINE", "rs.m6d": "물건을 두고 왔거나 도움이 필요할 때 — 한국에는 점유이탈물횡령죄(형법 제360조)가 있어 남의 물건을 함부로 가져가지 않아요. 당황하지 말고 차분히 떠올려 보고 Lost112·1330·리젠트 LINE으로 확인하세요.", "rs.m6p1": "분실물 LINE 접수", "rs.m6p2": "Lost112", "rs.m6p3": "1330 안내", "rs.m6p4": "분실물 안내 보기 →", "rs.s2.d": "공항버스 표는 키오스크·매표소에서 구매하고, 택시는 k.ride·카카오 T(우버(Uber Taxi)는 네이버 지도 안에서 호출 연동)로 편하게 이용하세요. 공항 리무진 5노선 · 목적지 1칸 길찾기 · ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 · 10년 노하우 출국 전 준비까지 한눈에.", "rs.s3.d": "네이버 지도·카카오맵에서 17곳을 한눈에 살펴보고, 호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것 — 5가지만 고르면 Day 1 ~ 귀국까지 최소 동선으로 자동 정리돼요.", "ia.nav1s": "카드 · T-money · 지도 · 계절템", "ia.preH": "출국 전 준비물", "ia.essSub": "출발 전에 미리 준비하면 공항에서 바로 편해지는 4가지 — 결제 카드·택시 앱, T-money, 지도 앱, 계절 필수템.", "ia.arrH": "대중교통 이용방법", "ia.arrSub": "인천공항에서 서울까지 — 공항 리무진 6015·6002·6009·6701과 AREX, 실시간 하차 알림, 목적지 1칸 길찾기, T-money. ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법까지 한눈에.", "ia.guideSub": "지하철·교통카드 · 택시 k.ride · 버스 네이버 지도·카카오맵 · 한강버스 · 카카오 T 바이크.", "ia.spotsH": "핫플 소개", "ia.spotsSub": "서울 핫플 17곳 통합 지도 + 네이버 지도·카카오맵·구글맵·공유하기 4버튼 + 미스우 가이드 3종.", "ia.shopH": "쇼핑 · 체험 프로그램 정보", "ia.sosH": "긴급 · 분실물", "ia.sosSub": "물건을 두고 왔거나 도움이 필요할 때 — 형법 제360조 안심 안내 · 리젠트 분실물 대신 찾아주기(LINE) · Lost112 · 1330.", "ia.planH": "나만의 일정 만들기", "ia.planSub": "호텔 · 꼭 가야 할 곳 · 꼭 먹어야 할 곳 · 꼭 사야 할 것까지 고르면 권역별 최소 동선으로 Day 1 ~ 귀국 일정을 자동으로 만들어요. 서버 저장 없이 이 브라우저에서만 계산해요.", "ia.connectH": "공항 도착 후 일정 연결", "ia.connectSub": "출국 전 준비를 마쳤다면, 공항에 도착한 순간부터 이어지게 — ① 공항에서 호텔까지 교통 → ② 나만의 일정 만들기 순서로 바로 이어서 보세요.", "ia.connect1t": "① 공항 → 호텔 대중교통 이용방법", "ia.connect1d": "공항 리무진 6015·6002·6009·6701 · AREX · ① 타고 ② 내리고 ③ 결제 · 택시 k.ride", "ia.connect2t": "② 나만의 일정 만들기 (5종 자동 플래너)", "ia.connect2d": "호텔만 골라도 Day 1 ~ 귀국까지 30초 완성 — 권역별 최소 동선으로 자동 정리", "use.k": "HOW TO USE · 10초면 끝", "use.h": "이렇게 사용하세요 — 5단계", "use.sub": "핫플 고르기부터 도착 후 결제까지, 태국 여행객이 10초 만에 따라 할 수 있는 순서예요.", "use.1t": "핫플 고르기", "use.1d": "01 핫플 소개에서 지도·목록을 보고 가고 싶은 곳을 고르세요. 카드마다 포즈 가이드와 꿀팁이 있어요.", "use.1tag": "01 핫플 소개", "use.2t": "네이버 지도로 길찾기", "use.2d": "네이버 지도(1순위)에서 대중교통 길찾기 — 실시간 하차 알림을 켜 두면 내릴 곳을 놓치지 않아요. 카카오맵·구글맵·공유하기도 한 줄에.", "use.2tag": "1순위 · 네이버 지도", "use.3t": "한글 주소 복사 → 택시 앱에 붙여넣기", "use.3d": "카드의 [한글 주소 복사]를 누르고 k.ride · 카카오 T · 우버(Uber Taxi) 목적지 칸에 그대로 붙여넣으세요. (우버는 네이버 지도에서도 호출 연동)", "use.3tag": "k.ride · 카카오 T · 우버", "use.4t": "기사님 화면 전체화면으로 보여주기", "use.4d": "[기사님 화면]을 누르면 초고대비 전체화면 전광판이 열려요. 상호명·도로명 주소를 기사님께 크게 보여 주세요. 가로로 돌리면 더 커요.", "use.4tag": "노안 배려 · 전체화면", "use.5t": "도착 후 카드 · 현금으로 결제", "use.5d": "내리면 카드·현금으로 바로 결제하면 끝! k.ride · 카카오 T · 우버에 카드를 미리 등록해 두면 내릴 때 훨씬 편해요.", "use.5tag": "사전 카드 등록 추천!", "law.k": "안심 안내 · 형법 제360조", "law.t": "한국에서는 너무 걱정하지 마세요!", "law.lead": "한국에는 길거리나 카페·지하철에 놓인 남의 물건을 함부로 가져가면 처벌받는 법(형법 제360조, 점유이탈물횡령죄)이 있습니다. 그래서 대부분의 한국인은 남의 물건을 건드리지 않고 그대로 두거나 근처 직원·경찰에 맡깁니다.", "law.s1t": "① 마지막으로 물건을 본 곳부터 차분히 떠올려 보세요", "law.s1d": "다녀온 매장·카페·택시·역을 시간 순서대로 기억해 보세요. 서두르지 않아도 괜찮아요.", "law.s2t": "② 매장 · 역무실에 먼저 확인하세요", "law.s2d": "있으면 보관해 두는 경우가 많아요. 신분증으로 본인 확인 후 받을 수 있어요.", "law.s3t": "③ Lost112 · 1330 · 리젠트 LINE 순서로 확인", "law.s3d": "경찰청 유실물 포털 Lost112, 24시간 태국어 관광통역안내 1330, 그리고 리젠트 분실물 LINE에서 대신 확인해 드려요.", "law.quote": "「형법 제360조(점유이탈물횡령) ①유실물, 표류물 또는 타인의 점유를 이탈한 재물을 횡령한 자는 1년 이하의 징역이나 300만원 이하의 벌금 또는 과료에 처한다.」", "law.note": "※ 형법 제360조(시행 2026. 10. 2., 법률 제22007호) 조문 기준 — 대부분의 한국인이 이 법을 지키며 남의 물건을 건드리지 않습니다.", "drv.please": "기사님! 우리를 여기로 데려다 주세요. 🙏", "drv.sub": "Driver, please go here", "drv.nameLbl": "상호명", "drv.addrLbl": "도로명 주소", "drv.rotate": "📱 가로로 돌리면 더 크게 보여요", "drv.close": "닫기", "tl.k": "OFFICIAL LINE COLORS", "tl.h": "서울 버스 · 지하철 공식 노선 색", "tl.sub": "버스 4색(간선·지선·광역·순환)과 서울 지하철 1~9호선·공항철도·경의중앙·수인분당·신분당·우이신설 공식 색상을 배지로 정리했어요. 핫플 카드의 역 배지와 같은 색이에요.", "tl.busH": "버스 — 색으로 노선 종류 구분", "tl.b1": "간선버스", "tl.b1s": "파랑 · 도심↔외곽 장거리", "tl.b2": "지선버스", "tl.b2s": "초록 · 주거지↔지하철 연결", "tl.b3": "광역버스", "tl.b3s": "빨강 · 수도권↔서울 급행", "tl.b4": "순환버스", "tl.b4s": "노랑 · 도심 단거리", "tl.b5": "공항 리무진", "tl.b5s": "6015 · 6002 · 6009 · 6701", "tl.airH": "공항 리무진 · AREX — 인천공항 → 서울", "tl.a6015": "명동 · 을지로 · 공덕 · 마포", "tl.a6002": "홍대입구 · 신촌 · 광화문 · 종로3가", "tl.a6009": "강남 · 신사 · 논현 · 양재", "tl.a6701": "시청 · 광화문 · 을지로 · 명동 (K-리무진)", "tl.aarex": "AREX 직통열차 — 서울역까지 무정차", "tl.metroH": "서울 지하철 1~9호선 · 광역철도", "tl.note": "※ 색상은 서울시 버스 색 체계 · 서울 지하철 공식 노선 컬러 · 운영사(공항리무진·서울공항리무진·K-리무진·AREX) 도색·BI 기준(2026-12). 차량 도색과 운행은 바뀔 수 있어요.", "tc.k": "MAP · 나에게 맞는 지도 앱", "tc.h": "네이버 지도 vs 카카오맵 — 뭘 쓸까요?", "tc.sub": "외국인 지인들의 실제 사용 경험 기준! 하나만 고른다면 네이버 지도, 실시간 버스 추적과 카카오 T를 자주 쓴다면 카카오맵을 함께 쓰세요.", "tc.nName": "네이버 지도", "tc.kName": "카카오맵", "tc.nPick": "1순위 추천", "tc.kPick": "2순위 · 함께", "tc.pros": "장점", "tc.cons": "단점", "tc.np1": "영어·중국어·일본어 UI + 리뷰 자동 번역 (국내 지도 앱 중 유일 4개 언어)", "tc.np2": "우버(Uber Taxi) 호출 연동 — 승용차 탭에서 우버택시로 바로 연결", "tc.np3": "외국인 실사용 최다 · 국내 지도 앱 사용자 1위", "tc.np4": "대중교통·도보 길찾기 정밀 · 실시간 하차 알림", "tc.nc1": "태국어 UI 미지원 (설정 → 언어에서 English 선택)", "tc.kp1": "영어 UI · 실시간 버스·하차 알림", "tc.kp2": "k.ride(외국인 전용 카카오택시) · 카카오 T 연계", "tc.kp3": "카카오지하철 등 카카오 앱과 함께 쓰기 편함", "tc.kp4": "한국인 상호·영업시간·브레이크타임 정보가 자세함", "tc.kc1": "태국어 미지원 · 앱 언어는 한국어·영어 2개", "tc.kc2": "앱 안에서 우버(Uber) 호출 미연동", "tc.thaiH": "มิสอู(Miss Woo) 태국어 길찾기 4단계", "tc.thaiSub": "태국 여행자에게 익숙한 태국어 그대로 — 미스우가 정리한 네이버 지도 길찾기 4단계예요.", "tc.thaiT": "วิธีเดินทางไป {장소}", "tc.thai1": "กด เปิดสถานที่ใน NAVER Map", "tc.thai2": "เลือกค้นหาเส้นทาง แล้วใส่จุดเริ่มต้นของคุณ", "tc.thai3": "เลือกการเดินทางด้วยรถไฟใต้ดินหรือรถบัส", "tc.thai4": "ดูเส้นทาง จุดเปลี่ยนรถ และสถานีหรือป้ายที่ต้องลง", "tc.thaiP": "คุณสามารถตั้งค่า NAVER Map เป็นภาษาอังกฤษได้ หากเดินทางด้วยแท็กซี่ สามารถแสดงชื่อสถานที่ภาษาเกาหลี {한글장소명} ให้คนขับดูได้", "tc.foot": "※ 공식 지원 언어·기능은 앱 업데이트에 따라 달라질 수 있어요 (2026-12 기준).", "ta.drop.title": "네이버 지도 실시간 하차 알림", "ta.drop.tip": "네이버 지도로 길찾기를 시작하면 내릴 정류장을 실시간으로 미리 알려 줘요 — 한국어 몰라도 절대 안 지나쳐요! 카드를 누르면 인천공항 → 목적지 네이버 지도 대중교통 길찾기가 열려요.", "ta.goAria": "{no} 네이버 지도 대중교통 길찾기 — 인천공항 T1 → {dest} (새 창)", "ta.dest.label": "목적지 한 칸 입력 — 네이버 지도 대중교통 길찾기", "ta.dest.btn": "네이버 지도 길찾기 →", "ta.dest.hint": "내 위치를 허용하면 현재 위치에서, 허용하지 않으면 인천공항 T1에서 출발하는 네이버 지도 대중교통 길찾기가 바로 열려요.", "best.sub": "인기·추천도 5점(에디터·미스우 검증) 대표 핫플 5곳 — 포토 스팟과 포즈 가이드까지. BTS 성지 5곳은 아래 전용 칸에, 전체 17곳은 ‘01 핫플 소개’에서.", "bts.sub": "아미(ARMY) 전용 · BTS 성지 5곳 — 성지투어 상품은 체험 & 투어 예약에서 준비 중"});
 Object.assign(TRIP_STR.en, {"rs.core": "★ TOP", "rs.m1t": "Hotspots", "rs.m1s": "Naver Map · KakaoMap · 17 spots · pose guide", "rs.m1d": "17 Seoul hotspots on one map — every card has Naver Map · KakaoMap · Google Maps directions, Korean address copy, Driver screen and a pose guide.", "rs.m1p1": "Hotspot map", "rs.m1p2": "All 17 spots", "rs.m1p4": "3 Miss Woo guides", "rs.m1p3": "Hotspot map", "rs.m2t": "Build My Own Plan", "rs.m2s": "5-style auto trip planner · 30 seconds", "rs.m2d": "Hotel · must-visit · must-eat · must-buy — pick five things and we build a Day 1 to departure route with the shortest paths by area.", "rs.m2p1": "Open the planner", "rs.m2p2": "Must-buy checklist", "rs.m2p3": "Shopping tips", "rs.m3t": "Shopping · Experience Programs", "rs.m3s": "4 experiences · 6 tours · shopping tips · must-buys", "rs.m3d": "Four hands-on experiences and six tours, Myeongdong shops vs E-mart · Lotte Mart shopping tips, and a must-buy checklist.", "rs.m3p1": "4 experiences", "rs.m3p2": "6 tours", "rs.m3p3": "Shopping tips", "rs.m3p4": "Must-buy checklist", "rs.m4t": "How to Use Public Transit", "rs.m4s": "Airport→hotel limousine · AREX · subway line colours · taxi k.ride", "rs.m4d": "From Incheon Airport to Seoul — airport limousine 6015·6002·6009·6701 and AREX, Seoul subway line colour badges, ① board ② get off ③ pay, and Naver Map vs KakaoMap.", "rs.m4p1": "① Board ② Get off ③ Pay", "rs.m4p2": "Airport limousine · AREX", "rs.m4p3": "Bus · subway colour chart", "rs.m4p4": "T-money card", "rs.m5t": "Before You Fly · Essentials", "rs.m5s": "Regent's 10-year know-how — card & taxi apps · T-money · maps · seasonal items", "rs.m5d": "Drawing on Regent's 10 years of welcoming Thai friends and partners to Korea, we share only what Thai travellers truly need before flying — prepared so you move straight into your plan on arrival.", "rs.m5p1": "Pre-departure checklist", "rs.m5p2": "4 essentials", "rs.m5p3": "Transit after landing →", "rs.m6t": "Emergency · Lost & Found", "rs.m6s": "Criminal Act Art. 360 · don't worry · Lost112 · 1330 · Regent LINE", "rs.m6d": "Left something behind or need help — in Korea, Criminal Act Article 360 (embezzlement of lost property) means people do not just take what is not theirs. Calm down, retrace your steps, then check Lost112 · 1330 · Regent LINE.", "rs.m6p1": "Lost & Found LINE", "rs.m6p2": "Lost112", "rs.m6p3": "1330 helpline", "rs.m6p4": "Lost & Found guide →", "rs.s2.d": "Buy airport bus tickets at the kiosk or ticket counter, and call a taxi with k.ride · Kakao T (Uber Taxi is linked inside Naver Map). Airport limousine routes, a one-box destination finder, ① board ② get off ③ pay and our 10-year pre-trip know-how — all in one view.", "rs.s3.d": "See all 17 spots on Naver Map · KakaoMap, then pick your hotel, must-visit places, must-eat spots and must-buy items — five choices and we arrange Day 1 to departure on the shortest routes.", "ia.nav1s": "Card · T-money · Maps · Seasonal", "ia.preH": "Before You Fly · Essentials", "ia.essSub": "Four things to prepare before you fly — payment card & taxi apps, T-money, map apps, seasonal must-haves.", "ia.arrH": "How to Use Public Transit", "ia.arrSub": "From Incheon Airport to Seoul — airport limousine 6015·6002·6009·6701 and AREX, live stop alerts, a one-box destination finder and T-money. ① where to board ② where to get off ③ how to pay at a glance.", "ia.guideSub": "Subway & card · taxi k.ride · bus with Naver Map·KakaoMap · Hangang Bus · Kakao T Bike.", "ia.spotsH": "Hotspots", "ia.spotsSub": "17 Seoul hotspots on one map + 4 buttons (Naver Map · KakaoMap · Google Maps · Share) + 3 Miss Woo guides.", "ia.shopH": "Shopping · Experience Programs", "ia.sosH": "Emergency · Lost & Found", "ia.sosSub": "Left something behind or need help — Criminal Act Article 360 (don't worry) · Regent Lost & Found (LINE) · Lost112 · 1330.", "ia.planH": "Build My Own Plan", "ia.planSub": "Choose your hotel, must-visit places, must-eat spots and must-buy items — we build a Day 1 to departure plan with the shortest routes by area. Everything is calculated in this browser, with no server saving.", "ia.connectH": "After landing — connect to your plan", "ia.connectSub": "Once you're packed, keep the flow going from the moment you land — ① airport to hotel transit → ② build your own plan.", "ia.connect1t": "① Airport → hotel public transit", "ia.connect1d": "Airport limousine 6015·6002·6009·6701 · AREX · ① board ② get off ③ pay · taxi k.ride", "ia.connect2t": "② Build my own plan (5-style auto planner)", "ia.connect2d": "Pick just your hotel — Day 1 to departure in 30 seconds, arranged on the shortest routes by area", "use.k": "HOW TO USE · in 10 seconds", "use.h": "How to use — 5 steps", "use.sub": "From picking a hotspot to paying after you arrive — the order a Thai traveller follows in 10 seconds.", "use.1t": "Pick a hotspot", "use.1d": "Browse the map and list in 01 Hotspots and choose where to go. Every card has a pose guide and tips.", "use.1tag": "01 Hotspots", "use.2t": "Directions with Naver Map", "use.2d": "Public-transit directions in Naver Map (our No.1 pick) — turn on live stop alerts so you never miss your stop. KakaoMap · Google Maps · Share sit in the same row.", "use.2tag": "No.1 · Naver Map", "use.3t": "Copy the Korean address → paste into a taxi app", "use.3d": "Tap Copy Korean address on the card, then paste it straight into the destination box of k.ride · Kakao T · Uber Taxi (Uber Taxi is also linked inside Naver Map).", "use.3tag": "k.ride · Kakao T · Uber", "use.4t": "Show the Driver screen in full screen", "use.4d": "Tap Driver screen to open a full-screen, ultra-high-contrast board. Show the Korean name and road address to your driver in huge type — rotate to landscape for even bigger text.", "use.4tag": "Large-print · full screen", "use.5t": "Pay by card or cash on arrival", "use.5d": "Tap your card or hand over cash when you get out. Register a card in k.ride · Kakao T · Uber in advance to make getting out even easier.", "use.5tag": "Pre-register your card!", "law.k": "Good to know · Criminal Act Article 360", "law.t": "In Korea, don't worry too much!", "law.lead": "In Korea, taking someone else's property left on the street, in a café or on the subway and keeping it is punishable by law (Criminal Act Article 360, embezzlement of lost property). Most Koreans therefore never touch what is not theirs — they leave it as it is or hand it to nearby staff or the police.", "law.s1t": "① Calmly retrace where you last saw it", "law.s1d": "Think back through the shops, cafés, taxis and stations you visited in order. There is no need to rush.", "law.s2t": "② Check the shop or station office first", "law.s2d": "Staff often keep found items safe. You can collect them after verifying your identity.", "law.s3t": "③ Then check Lost112 · 1330 · Regent LINE", "law.s3d": "Lost112 (Korea Police lost-and-found portal), the 24-hour Thai-speaking tourist helpline 1330, and Regent's Lost & Found LINE will check on your behalf.", "law.quote": "Criminal Act Article 360 (Embezzlement of Lost Property) ① A person who embezzles a lost article, a drifting article, or other property which has left the possession of another shall be punished by imprisonment for not more than one year or by a fine of not more than three million won or a minor fine.", "law.note": "※ Criminal Act Article 360 (in force 2 Oct 2026, Act No. 22007) — most Koreans follow this law and do not touch what belongs to others.", "drv.please": "기사님! 우리를 여기로 데려다 주세요. 🙏", "drv.sub": "Driver, please go here", "drv.nameLbl": "상호명", "drv.addrLbl": "도로명 주소", "drv.rotate": "📱 Rotate to landscape for even bigger text", "drv.close": "Close", "tl.k": "OFFICIAL LINE COLORS", "tl.h": "Official Seoul bus & subway colours", "tl.sub": "The four Seoul bus colours (trunk · branch · wide-area · circular) and the official colours of Seoul subway Lines 1–9, AREX, Gyeongui–Jungang, Suin–Bundang, Shinbundang and Ui–Sinseol — the same badges used on hotspot cards.", "tl.busH": "Buses — colour tells the type", "tl.b1": "Trunk bus", "tl.b1s": "Blue · long routes across the city", "tl.b2": "Branch bus", "tl.b2s": "Green · neighbourhood ↔ subway", "tl.b3": "Wide-area bus", "tl.b3s": "Red · express from Gyeonggi", "tl.b4": "Circular bus", "tl.b4s": "Yellow · short city-centre loops", "tl.b5": "Airport limousine", "tl.b5s": "6015 · 6002 · 6009 · 6701", "tl.airH": "Airport limousine · AREX — Incheon Airport → Seoul", "tl.a6015": "Myeongdong · Euljiro · Gongdeok · Mapo", "tl.a6002": "Hongdae · Sinchon · Gwanghwamun · Jongno 3-ga", "tl.a6009": "Gangnam · Sinsa · Nonhyeon · Yangjae", "tl.a6701": "City Hall · Gwanghwamun · Euljiro · Myeongdong (K-Limousine)", "tl.aarex": "AREX Express — non-stop to Seoul Station", "tl.metroH": "Seoul subway Lines 1–9 · metropolitan rail", "tl.note": "※ Colours follow the Seoul bus colour system, official Seoul subway line colours and operator liveries/BI (Airport Limousine · Seoul Airport Limousine · K-Limousine · AREX), Dec 2026. Liveries and services may change.", "tc.k": "MAP · Which map app suits you", "tc.h": "Naver Map vs KakaoMap — which one?", "tc.sub": "Based on how Thai friends actually use them: if you install only one, use Naver Map; keep KakaoMap too if you want live bus tracking and Kakao T.", "tc.nName": "Naver Map", "tc.kName": "KakaoMap", "tc.nPick": "No.1 pick", "tc.kPick": "No.2 · use together", "tc.pros": "Pros", "tc.cons": "Cons", "tc.np1": "English · Chinese · Japanese UI + auto-translated reviews (the only Korean map app with 4 languages)", "tc.np2": "Uber Taxi integration — call an Uber taxi straight from the car tab", "tc.np3": "Most used by foreign visitors · No.1 map app in Korea", "tc.np4": "Detailed transit & walking routes · live stop alerts", "tc.nc1": "No Thai UI (Settings → Language → English)", "tc.kp1": "English UI · live bus and stop alerts", "tc.kp2": "Links to k.ride (taxi app for visitors) and Kakao T", "tc.kp3": "Pairs well with KakaoMetro and other Kakao apps", "tc.kp4": "Rich Korean shop names, hours and break times", "tc.kc1": "No Thai UI — app languages are Korean and English only", "tc.kc2": "No Uber calling inside the app", "tc.thaiH": "มิสอู (Miss Woo) — Thai 4-step directions", "tc.thaiSub": "In Thai, exactly as Thai travellers read it — four steps for Naver Map directions prepared by Miss Woo.", "tc.thaiT": "วิธีเดินทางไป {장소}", "tc.thai1": "กด เปิดสถานที่ใน NAVER Map", "tc.thai2": "เลือกค้นหาเส้นทาง แล้วใส่จุดเริ่มต้นของคุณ", "tc.thai3": "เลือกการเดินทางด้วยรถไฟใต้ดินหรือรถบัส", "tc.thai4": "ดูเส้นทาง จุดเปลี่ยนรถ และสถานีหรือป้ายที่ต้องลง", "tc.thaiP": "คุณสามารถตั้งค่า NAVER Map เป็นภาษาอังกฤษได้ หากเดินทางด้วยแท็กซี่ สามารถแสดงชื่อสถานที่ภาษาเกาหลี {한글장소명} ให้คนขับดูได้", "tc.foot": "※ Company-supported languages and features may change with app updates (as of Dec 2026).", "ta.drop.title": "Naver Map live stop alerts", "ta.drop.tip": "Start navigation in Naver Map and it tells you in real time when your stop is coming — you won't miss it even if you don't speak Korean! Tap a card to open Naver Map public transit directions from Incheon Airport to that destination.", "ta.goAria": "{no} Naver Map public transit directions — Incheon Airport T1 → {dest} (new window)", "ta.dest.label": "One-box destination — Naver Map public transit", "ta.dest.btn": "Naver Map directions →", "ta.dest.hint": "Allow location to start from where you are — otherwise the route starts from Incheon Airport T1. Naver Map public transit directions open right away.", "best.sub": "Top 5 general hotspots with a 5-star popularity score (editor-verified) — photo spots and pose guides included. The 5 BTS spots sit in their own block below; all 17 live in ‘01 Hotspots’.", "bts.sub": "For ARMY · 5 BTS spots — the pilgrimage tour is being prepared in Experiences & Tours"});
 Object.assign(TRIP_STR.th, {"rs.core": "★ แนะนำ", "rs.m1t": "สถานที่ยอดนิยม", "rs.m1s": "แผนที่ Naver Map · KakaoMap · 17 พิกัด · ไกด์โพสท่า", "rs.m1d": "17 พิกัดในโซลในแผนที่เดียว — ทุกการ์ดมีนำทางด้วย Naver Map · KakaoMap · Google Maps, คัดลอกที่อยู่ภาษาเกาหลี, หน้าจอให้คนขับ และไกด์โพสท่า", "rs.m1p1": "แผนที่พิกัด", "rs.m1p2": "รายการ 17 พิกัด", "rs.m1p4": "คู่มือมิสอู 3 ชุด", "rs.m1p3": "แผนที่พิกัด", "rs.m2t": "วางแผนเที่ยวของฉัน", "rs.m2s": "วางแผนอัตโนมัติ 5 สไตล์ · 30 วินาที", "rs.m2d": "โรงแรม · ที่ต้องไป · ที่ต้องกิน · ที่ต้องซื้อ — เลือกแค่ 5 อย่าง ระบบจัดเส้นทางสั้นที่สุดตามย่านตั้งแต่วันแรกจนวันกลับให้อัตโนมัติ", "rs.m2p1": "เปิดวางแผนเที่ยว", "rs.m2p2": "เช็กลิสต์ของที่ต้องซื้อ", "rs.m2p3": "เคล็ดลับช้อปปิ้ง", "rs.m3t": "ช้อปปิ้ง · กิจกรรม", "rs.m3s": "กิจกรรม 4 · ทัวร์ 6 · เคล็ดลับช้อปปิ้ง · ของที่ต้องซื้อ", "rs.m3d": "กิจกรรมลงมือทำ 4 อย่างและทัวร์ 6 รายการ เคล็ดลับเทียบร้านย่านเมียงดงกับอีมาร์ท · ลอตเต้ มาร์ท และเช็กลิสต์ของที่ต้องซื้อ", "rs.m3p1": "กิจกรรม 4 อย่าง", "rs.m3p2": "ทัวร์ 6 รายการ", "rs.m3p3": "เคล็ดลับช้อปปิ้ง", "rs.m3p4": "เช็กลิสต์ของที่ต้องซื้อ", "rs.m4t": "วิธีใช้ขนส่งสาธารณะ", "rs.m4s": "สนามบิน→โรงแรม รถลีมูซีน · AREX · สีสายรถไฟใต้ดิน · แท็กซี่ k.ride", "rs.m4d": "จากสนามบินอินชอนเข้าโซล — รถลีมูซีน 6015·6002·6009·6701 กับ AREX ป้ายสีสายรถไฟใต้ดินโซล ① ขึ้น ② ลง ③ จ่าย และเทียบ Naver Map กับ KakaoMap", "rs.m4p1": "① ขึ้น ② ลง ③ จ่าย", "rs.m4p2": "รถลีมูซีนสนามบิน · AREX", "rs.m4p3": "ตารางสีรถเมล์ · รถไฟ", "rs.m4p4": "บัตร T-money", "rs.m5t": "ของเตรียมก่อนบิน", "rs.m5s": "ประสบการณ์ 10 ปีของ Regent — บัตร·แอปแท็กซี่ · T-money · แผนที่ · ของตามฤดู", "rs.m5d": "ประสบการณ์และความรู้ 10 ปีของ Regent ในการดูแลเพื่อนชาวไทยและพาร์ทเนอร์เข้าประเทศเกาหลี เราคัดเฉพาะสิ่งที่นักท่องเที่ยวไทยจำเป็นจริง ๆ — เตรียมไว้ให้ต่อกับแผนเที่ยวทันทีที่ถึงสนามบิน", "rs.m5p1": "เช็กลิสต์ก่อนบิน", "rs.m5p2": "ของจำเป็น 4 อย่าง", "rs.m5p3": "การเดินทางหลังถึงสนามบิน →", "rs.m6t": "ฉุกเฉิน · ของหาย", "rs.m6s": "มาตรา 360 อุ่นใจ · Lost112 · 1330 · LINE ของ Regent", "rs.m6d": "ทำของหายหรือต้องการความช่วยเหลือ — เกาหลีมีกฎหมายอาญามาตรา 360 (ยักยอกทรัพย์ที่หลุดจากความครอบครอง) คนจึงไม่หยิบของของผู้อื่นไปง่าย ๆ ตั้งสติ นึกย้อนที่ทาง แล้วเช็ก Lost112 · 1330 · LINE ของ Regent", "rs.m6p1": "แจ้งของหายทาง LINE", "rs.m6p2": "Lost112", "rs.m6p3": "1330", "rs.m6p4": "ดูวิธีตามหาของหาย →", "rs.s2.d": "ซื้อตั๋วรถบัสสนามบินที่คีออสก์หรือเคาน์เตอร์ และเรียกแท็กซี่ด้วย k.ride · Kakao T (Uber Taxi เชื่อมต่อใน Naver Map) — รถลีมูซีนสนามบิน ค้นหาจุดหมายช่องเดียว ① ขึ้น ② ลง ③ จ่าย และความรู้ 10 ปีก่อนบิน ครบในหน้าเดียว", "rs.s3.d": "ดู 17 พิกัดใน Naver Map · KakaoMap ในหน้าเดียว แล้วเลือกโรงแรม · ที่ต้องไป · ที่ต้องกิน · ที่ต้องซื้อ — แค่ 5 อย่าง ระบบจัดเส้นทางสั้นที่สุดตั้งแต่วันแรกจนวันกลับให้", "ia.nav1s": "บัตร · T-money · แผนที่ · ของตามฤดู", "ia.preH": "ของเตรียมก่อนบิน", "ia.essSub": "เตรียม 4 อย่างก่อนบินแล้วสะดวกทันทีที่สนามบิน — บัตรชำระเงิน·แอปแท็กซี่, T-money, แอปแผนที่, ของตามฤดู", "ia.arrH": "วิธีใช้ขนส่งสาธารณะ", "ia.arrSub": "จากสนามบินอินชอนเข้าโซล — รถลีมูซีน 6015·6002·6009·6701 กับ AREX แจ้งเตือนลงป้ายเรียลไทม์ ค้นหาจุดหมายช่องเดียว และ T-money ① ขึ้นที่ไหน ② ลงที่ไหน ③ จ่ายยังไง ครบในหน้าเดียว", "ia.guideSub": "รถไฟใต้ดิน·บัตร · แท็กซี่ k.ride · รถเมล์ด้วย Naver Map·KakaoMap · เรือ Hangang Bus · จักรยาน Kakao T Bike", "ia.spotsH": "สถานที่ยอดนิยม", "ia.spotsSub": "17 พิกัดในโซลบนแผนที่เดียว + ปุ่ม 4 ปุ่ม (Naver Map · KakaoMap · Google Maps · แชร์) + คู่มือมิสอู 3 ชุด", "ia.shopH": "ช้อปปิ้ง · กิจกรรม", "ia.sosH": "ฉุกเฉิน · ของหาย", "ia.sosSub": "ทำของหายหรือต้องการความช่วยเหลือ — มาตรา 360 อุ่นใจ · บริการตามหาของหาย Regent (LINE) · Lost112 · 1330", "ia.planH": "วางแผนเที่ยวของฉัน", "ia.planSub": "เลือกโรงแรม · ที่ต้องไป · ที่ต้องกิน · ที่ต้องซื้อ แล้วระบบจะสร้างแผนตั้งแต่วันแรกจนวันกลับด้วยเส้นทางสั้นที่สุดตามย่าน — คำนวณในเบราว์เซอร์นี้เท่านั้น ไม่มีเซิร์ฟเวอร์", "ia.connectH": "ต่อแผนเที่ยวทันทีที่ถึงสนามบิน", "ia.connectSub": "เตรียมของครบแล้ว ให้ต่อเนื่องตั้งแต่วินาทีที่ถึงสนามบิน — ① การเดินทางจากสนามบินถึงโรงแรม → ② วางแผนเที่ยวของฉัน", "ia.connect1t": "① วิธีเดินทางสนามบิน → โรงแรม", "ia.connect1d": "รถลีมูซีน 6015·6002·6009·6701 · AREX · ① ขึ้น ② ลง ③ จ่าย · แท็กซี่ k.ride", "ia.connect2t": "② วางแผนเที่ยวของฉัน (วางแผนอัตโนมัติ 5 สไตล์)", "ia.connect2d": "เลือกแค่โรงแรม ก็ได้แผนวันแรกถึงวันกลับใน 30 วินาที — จัดเส้นทางสั้นที่สุดตามย่านอัตโนมัติ", "use.k": "HOW TO USE · 10 วินาทีจบ", "use.h": "วิธีใช้ — 5 ขั้นตอน", "use.sub": "ตั้งแต่เลือกพิกัดจนถึงจ่ายเงินหลังถึงที่หมาย — ลำดับที่นักท่องเที่ยวไทยทำตามได้ใน 10 วินาที", "use.1t": "เลือกพิกัด", "use.1d": "ดูแผนที่และรายการใน 01 สถานที่ยอดนิยม แล้วเลือกที่อยากไป ทุกการ์ดมีไกด์โพสท่าและเคล็ดลับ", "use.1tag": "01 สถานที่ยอดนิยม", "use.2t": "นำทางด้วย Naver Map", "use.2d": "นำทางขนส่งสาธารณะใน Naver Map (อันดับ 1) — เปิดแจ้งเตือนลงป้ายแบบเรียลไทม์จะไม่พลาดป้ายที่จะลง ส่วน KakaoMap · Google Maps · แชร์ อยู่ในแถวเดียวกัน", "use.2tag": "อันดับ 1 · Naver Map", "use.3t": "คัดลอกที่อยู่ภาษาเกาหลี → วางในแอปแท็กซี่", "use.3d": "กดคัดลอกที่อยู่ภาษาเกาหลีบนการ์ด แล้ววางในช่องจุดหมายของ k.ride · Kakao T · Uber Taxi ได้เลย (Uber Taxi เชื่อมต่อใน Naver Map ด้วย)", "use.3tag": "k.ride · Kakao T · Uber", "use.4t": "แสดงหน้าจอให้คนขับแบบเต็มจอ", "use.4d": "กดหน้าจอให้คนขับ จะเปิดกระดานเต็มจอ contrast สูงพิเศษ แสดงชื่อร้านและที่อยู่ถนนภาษาเกาหลีตัวใหญ่ให้คนขับดู พลิกแนวนอนจะใหญ่ขึ้นอีก", "use.4tag": "ตัวใหญ่ · เต็มจอ", "use.5t": "จ่ายด้วยบัตร · เงินสดเมื่อถึงที่หมาย", "use.5d": "ลงรถแล้วจ่ายด้วยบัตรหรือเงินสดได้ทันที ลงทะเบียนบัตรไว้ล่วงหน้าใน k.ride · Kakao T · Uber จะลงรถได้สะดวกขึ้นมาก", "use.5tag": "แนะนำลงทะเบียนบัตรล่วงหน้า!", "law.k": "ข้อมูลอุ่นใจ · ประมวลกฎหมายอาญา มาตรา 360", "law.t": "ที่เกาหลี ไม่ต้องกังวลมากเกินไปนะคะ!", "law.lead": "ในเกาหลี การหยิบทรัพย์สินของผู้อื่นที่วางอยู่บนถนน ในคาเฟ่ หรือบนรถไฟใต้ดินไปเป็นของตัวเองมีโทษตามกฎหมาย (ประมวลกฎหมายอาญา มาตรา 360 ความผิดฐานยักยอกทรัพย์ที่หลุดจากความครอบครอง) คนเกาหลีส่วนใหญ่จึงไม่แตะของของผู้อื่น — ปล่อยไว้ที่เดิมหรือส่งให้พนักงานหรือตำรวจใกล้ ๆ", "law.s1t": "① ค่อย ๆ นึกย้อนดูว่าลืมของไว้ที่ไหนล่าสุด", "law.s1d": "ไล่เรียงร้าน คาเฟ่ แท็กซี่ และสถานีที่ไปมาเรียงตามเวลา ไม่ต้องรีบร้อนนะคะ", "law.s2t": "② เช็กที่ร้านหรือห้องประชาสัมพันธ์สถานีก่อน", "law.s2d": "พนักงานมักเก็บของไว้ให้อย่างดี รับคืนได้หลังยืนยันตัวตน", "law.s3t": "③ จากนั้นเช็ก Lost112 · 1330 · LINE ของ Regent", "law.s3d": "พอร์ทัลของหาย Lost112 สายด่วนท่องเที่ยวภาษาไทย 24 ชม. 1330 และ LINE ของหายของ Regent จะช่วยตรวจสอบให้คุณ", "law.quote": "ประมวลกฎหมายอาญา มาตรา 360 (ยักยอกทรัพย์ที่หลุดจากความครอบครอง) ① ผู้ใดยักยอกทรัพย์ที่หล่นหาย ทรัพย์ที่ลอยมา หรือทรัพย์อื่นที่หลุดจากความครอบครองของผู้อื่น ต้องระวางโทษจำคุกไม่เกินหนึ่งปี หรือปรับไม่เกินสามล้านวอน หรือปรับเป็นพินัย", "law.note": "※ อ้างอิงประมวลกฎหมายอาญา มาตรา 360 (มีผลบังคับใช้ 2 ต.ค. 2026 กฎหมายฉบับที่ 22007) — คนเกาหลีส่วนใหญ่ปฏิบัติตามกฎหมายนี้และไม่แตะของของผู้อื่น", "drv.please": "기사님! 우리를 여기로 데려다 주세요. 🙏", "drv.sub": "คนขับคะ/ครับ กรุณาไปส่งที่นี่ด้วย", "drv.nameLbl": "상호명", "drv.addrLbl": "도로명 주소", "drv.rotate": "📱 หมุนแนวนอนจะเห็นตัวใหญ่ขึ้น", "drv.close": "ปิด", "tl.k": "OFFICIAL LINE COLORS", "tl.h": "สีสายรถเมล์และรถไฟใต้ดินโซลอย่างเป็นทางการ", "tl.sub": "สีรถเมล์โซล 4 สี (สายหลัก · สายย่อย · สายไกล · สายวน) และสีอย่างเป็นทางการของรถไฟใต้ดินโซลสาย 1–9 · AREX · คยองอึย–จุงอัง · ซูอิน–บุนดัง · ชินบุนดัง · อึย–ชินซอล — ป้ายสีเดียวกับบนการ์ดสถานที่", "tl.busH": "รถเมล์ — ดูสีก็รู้ประเภท", "tl.b1": "สายหลัก (Trunk)", "tl.b1s": "สีน้ำเงิน · เส้นทางยาวในเมือง", "tl.b2": "สายย่อย (Branch)", "tl.b2s": "สีเขียว · ชุมชน ↔ รถไฟใต้ดิน", "tl.b3": "สายไกล (Wide-area)", "tl.b3s": "สีแดง · ด่วนจากปริมณฑล", "tl.b4": "สายวน (Circular)", "tl.b4s": "สีเหลือง · ระยะสั้นในใจกลางเมือง", "tl.b5": "รถลีมูซีนสนามบิน", "tl.b5s": "6015 · 6002 · 6009 · 6701", "tl.airH": "รถลีมูซีนสนามบิน · AREX — สนามบินอินชอน → โซล", "tl.a6015": "เมียงดง · อึลจีโร · คงดอก · มาโพ", "tl.a6002": "ฮงแด · ชินชอน · ควังฮามุน · จงโนซัมกา", "tl.a6009": "คังนัม · ชินซา · นนฮยอน · ยังแจ", "tl.a6701": "ซิตี้ฮอลล์ · ควังฮามุน · อึลจีโร · เมียงดง (K-ลีมูซีน)", "tl.aarex": "AREX รถด่วน — ไม่จอดระหว่างทางถึงสถานีโซล", "tl.metroH": "รถไฟใต้ดินโซลสาย 1–9 · รถไฟชานเมือง", "tl.note": "※ สีอ้างอิงระบบสีรถเมล์โซล สีสายรถไฟใต้ดินโซลอย่างเป็นทางการ และสีตัวรถ/BI ของผู้ให้บริการ (Airport Limousine · Seoul Airport Limousine · K-Limousine · AREX) ณ เดือน ธ.ค. 2026 สีและเส้นทางอาจเปลี่ยนได้", "tc.k": "MAP · แผนที่ไหนเหมาะกับคุณ", "tc.h": "Naver Map vs KakaoMap — ใช้ตัวไหนดี?", "tc.sub": "อ้างอิงจากประสบการณ์จริงของเพื่อนชาวต่างชาติ — ถ้าเลือกแอปเดียวใช้ Naver Map ถ้าชอบดูรถเมล์เรียลไทม์และใช้ Kakao T ให้ใช้ KakaoMap เพิ่ม", "tc.nName": "Naver Map", "tc.kName": "KakaoMap", "tc.nPick": "แนะนำอันดับ 1", "tc.kPick": "อันดับ 2 · ใช้คู่กัน", "tc.pros": "ข้อดี", "tc.cons": "ข้อเสีย", "tc.np1": "UI ภาษาอังกฤษ · จีน · ญี่ปุ่น + แปลรีวิวอัตโนมัติ (แอปแผนที่เกาหลีเดียวที่รองรับ 4 ภาษา)", "tc.np2": "เชื่อมต่อเรียก Uber Taxi — เรียกจากแท็บรถยนต์ได้เลย", "tc.np3": "ชาวต่างชาติใช้มากที่สุด · แอปแผนที่อันดับ 1 ในเกาหลี", "tc.np4": "นำทางขนส่งสาธารณะและเดินละเอียด · แจ้งเตือนลงป้ายเรียลไทม์", "tc.nc1": "ไม่มี UI ภาษาไทย (ตั้งค่า → ภาษา → English)", "tc.kp1": "UI อังกฤษ · ติดตามรถเมล์และแจ้งเตือนป้ายเรียลไทม์", "tc.kp2": "เชื่อม k.ride (แท็กซี่สำหรับชาวต่างชาติ) และ Kakao T", "tc.kp3": "ใช้คู่กับ KakaoMetro และแอปในเครือ Kakao ได้สะดวก", "tc.kp4": "ข้อมูลชื่อร้าน เวลาเปิด-ปิด และเบรกไทม์ละเอียด", "tc.kc1": "ไม่มีภาษาไทย · แอปมีเพียงเกาหลีและอังกฤษ", "tc.kc2": "เรียก Uber ในแอปไม่ได้", "tc.thaiH": "มิสอู (Miss Woo) วิธีนำทางภาษาไทย 4 ขั้นตอน", "tc.thaiSub": "ภาษาไทยตามที่นักท่องเที่ยวไทยคุ้นเคย — 4 ขั้นตอนนำทาง Naver Map ที่มิสอูเรียบเรียง", "tc.thaiT": "วิธีเดินทางไป {장소}", "tc.thai1": "กด เปิดสถานที่ใน NAVER Map", "tc.thai2": "เลือกค้นหาเส้นทาง แล้วใส่จุดเริ่มต้นของคุณ", "tc.thai3": "เลือกการเดินทางด้วยรถไฟใต้ดินหรือรถบัส", "tc.thai4": "ดูเส้นทาง จุดเปลี่ยนรถ และสถานีหรือป้ายที่ต้องลง", "tc.thaiP": "คุณสามารถตั้งค่า NAVER Map เป็นภาษาอังกฤษได้ หากเดินทางด้วยแท็กซี่ สามารถแสดงชื่อสถานที่ภาษาเกาหลี {한글장소명} ให้คนขับดูได้", "tc.foot": "※ ภาษาและฟีเจอร์ที่รองรับอาจเปลี่ยนตามการอัปเดตแอป (ณ เดือน ธ.ค. 2026)", "ta.drop.title": "Naver Map แจ้งเตือนถึงป้ายแบบเรียลไทม์", "ta.drop.tip": "เริ่มนำทางใน Naver Map แล้วแอปจะบอกแบบเรียลไทม์ว่าใกล้ถึงป้ายที่จะลงแล้ว — ไม่พูดเกาหลีก็ไม่พลาดป้าย! แตะการ์ดเพื่อเปิดนำทางด้วยขนส่งสาธารณะ Naver Map จากสนามบินอินชอนไปยังจุดหมาย", "ta.goAria": "{no} นำทางด้วยขนส่งสาธารณะ Naver Map — สนามบินอินชอน T1 → {dest} (หน้าต่างใหม่)", "ta.dest.label": "พิมพ์จุดหมายปลายทางในช่องเดียว — นำทางด้วยขนส่งสาธารณะ Naver Map", "ta.dest.btn": "นำทางด้วย Naver Map →", "ta.dest.hint": "ถ้าอนุญาตตำแหน่งจะเริ่มจากตำแหน่งปัจจุบัน ถ้าไม่อนุญาตจะเริ่มจากสนามบินอินชอน T1 — ระบบจะเปิดนำทางด้วยขนส่งสาธารณะ Naver Map ทันที", "best.sub": "5 พิกัดทั่วไปคะแนนความนิยม 5 ดาว (บรรณาธิการตรวจสอบ) — พร้อมจุดถ่ายรูปและไกด์โพสท่า ส่วนพิกัดตามรอย BTS 5 แห่งอยู่ในกล่องด้านล่าง ทั้ง 17 แห่งอยู่ใน ‘01 สถานที่ยอดนิยม’", "bts.sub": "สำหรับอาร์มี่ · 5 พิกัดตามรอย BTS — ทัวร์ตามรอย BTS กำลังเตรียมในกิจกรรม & ทัวร์เกาหลี"});
+
+/* [2026-12-29 #50126] 체험·투어 카드 상세 모달 i18n */
+Object.assign(TRIP_STR.ko, {"expd.head": "체험 · 투어 상세 안내", "expd.region": "지역 · 시기", "expd.summary": "요약", "expd.how": "가는 법", "expd.tip": "꿀팁", "expd.naver": "네이버 지도", "expd.kakao": "카카오맵", "expd.iam": "iamregent에서 체험 소개 보기 →", "expd.close": "닫기", "expd.more": "자세히 보기 →", "expd.aria": "자세히 보기", "expd.note": "※ 판매·예약을 받지 않는 여행 정보 안내입니다. 지도 버튼은 해당 장소를 지도 앱에서 검색해 열어요."});
+Object.assign(TRIP_STR.en, {"expd.head": "Experience & Tour Details", "expd.region": "Where · When", "expd.summary": "Overview", "expd.how": "Getting there", "expd.tip": "Tip", "expd.naver": "Naver Map", "expd.kakao": "KakaoMap", "expd.iam": "See it on iamregent →", "expd.close": "Close", "expd.more": "View details →", "expd.aria": "View details", "expd.note": "※ Travel information only — no bookings or payments. Map buttons open a search in the map app."});
+Object.assign(TRIP_STR.th, {"expd.head": "รายละเอียดกิจกรรมและทัวร์", "expd.region": "พื้นที่ · ช่วงเวลา", "expd.summary": "สรุป", "expd.how": "วิธีเดินทาง", "expd.tip": "เคล็ดลับ", "expd.naver": "Naver Map", "expd.kakao": "KakaoMap", "expd.iam": "ดูรายละเอียดกิจกรรมบน iamregent →", "expd.close": "ปิด", "expd.more": "ดูรายละเอียด →", "expd.aria": "ดูรายละเอียด", "expd.note": "※ ข้อมูลการท่องเที่ยวเท่านั้น — ไม่มีบริการจองหรือชำระเงิน ปุ่มแผนที่จะเปิดค้นหาสถานที่ในแอปแผนที่"});
 
 function tTrip(key) {
   var d = TRIP_STR[lang] || {};
@@ -4469,9 +4519,9 @@ var HSP_UI = {
   essSub: { ko: '출발 전에 미리 챙기면 공항에서 바로 편해지는 것들 — 지금 사전 문의를 받고 있어요.', en: 'Things that make arrival smooth — we’re taking pre-orders / inquiries now.', th: 'ของที่ช่วยให้ถึงสนามบินแล้วสะดวกทันที — เปิดรับสอบถาม/จองล่วงหน้าแล้ว' },
   soon: { ko: '준비 중 · 문의', en: 'Coming soon · Inquiry', th: 'กำลังเตรียม · สอบถาม' },
   essAsk: { ko: '사전 문의', en: 'Ask / pre-order', th: 'สอบถาม / จอง' },
-  essAskAll: { ko: '구매요청', en: 'Purchase Request', th: 'คำขอซื้อ' },
+  essAskAll: { ko: '구매요청', en: 'Purchase Request', th: 'ฝากซื้อ' },
   essMemo: { ko: '한국 출발 전 준비물 사전 문의 — 원하는 상품·수량·출발일을 적어 주세요.', en: 'Korea Trip Essentials pre-order inquiry — tell us the item, quantity and travel date.', th: 'สอบถามของจำเป็นก่อนบินไปเกาหลี — ระบุสินค้า จำนวน และวันเดินทาง' },
-  essToast: { ko: '아래 “구매요청” 창에 상품명을 채워 두었어요 — 수량·연락처를 적어 보내 주세요.', en: 'We filled the item name in the “Purchase Request” form — add quantity & contact and send.', th: 'ใส่ชื่อสินค้าในฟอร์ม “คำขอซื้อ” แล้ว — กรอกจำนวนและช่องทางติดต่อแล้วส่งได้เลย' },
+  essToast: { ko: '아래 “구매요청” 창에 상품명을 채워 두었어요 — 수량·연락처를 적어 보내 주세요.', en: 'We filled the item name in the “Purchase Request” form — add quantity & contact and send.', th: 'ใส่ชื่อสินค้าในฟอร์ม “ฝากซื้อ” แล้ว — กรอกจำนวนและช่องทางติดต่อแล้วส่งได้เลย' },
   essItem: function (e) { return hl(e.name); }
 };
 
@@ -4508,9 +4558,9 @@ var HSP_ESSENTIALS = [
          th: 'ก่อนบิน ติดตั้ง k.ride (เฉพาะบัตรต่างประเทศ) หรือ Kakao T แล้วลงทะเบียนบัตรต่างประเทศ (Visa · Mastercard · JCB · Amex) ในช่องทางการชำระเงิน — Uber Taxi เชื่อมต่อเรียกใน Naver Map ได้ทันที และใช้แอป Uber เดิมได้เหมือนเคย Kakao T เลือก “จ่ายกับคนขับ” ได้ด้วย จักรยานสาธารณะ Ttareungi เปิดแอปเลือก Foreigner แล้วจ่ายด้วยบัตรต่างประเทศ (1 ชม. ₩1,000)' } },
   { ico: '🚇', go: "tripIAJump('arrival','iaTmoneyCard')",
     name: { ko: 'T-money · 지하철·버스·택시 타는 법', en: 'T-money · how to ride subway, bus & taxi', th: 'T-money · วิธีขึ้นรถไฟ รถเมล์ แท็กซี่' },
-    d: { ko: '공항 편의점(GS25·CU·세븐일레븐)에서 T-money 구매(3,000~5,000원) → 현금 충전 → 지하철 개찰구 Tap in/out, 버스 앞문 승차·뒷문 하차 Tap. 공항버스·AREX·택시는 03 도착 후 공항 · 대중교통에서 ① 타고 ② 내리고 ③ 결제로 확인!',
-         en: 'Buy T-money at an airport convenience store (GS25 · CU · 7-Eleven, ₩3,000–5,000) → top up with cash → tap in and out at subway gates, tap on at the bus front door and off at the rear. For airport bus, AREX and taxi, see 03 Airport Arrival & Public Transit — ① board ② get off ③ pay.',
-         th: 'ซื้อ T-money ที่ร้านสะดวกซื้อสนามบิน (GS25 · CU · เซเว่นอีเลฟเว่น 3,000–5,000 วอน) → เติมเงินสด → แตะเข้า–ออกที่ประตูรถไฟ แตะขึ้นประตูหน้า–แตะลงประตูหลังรถเมล์ ส่วนรถบัสสนามบิน AREX และแท็กซี่ ดู 03 ถึงสนามบิน · ขนส่งสาธารณะ — ① ขึ้น ② ลง ③ จ่าย' } },
+    d: { ko: '공항 편의점(GS25·CU·세븐일레븐)에서 T-money 구매(3,000~5,000원) → 현금 충전 → 지하철 개찰구 Tap in/out, 버스 앞문 승차·뒷문 하차 Tap. 공항버스·AREX·택시는 04 도착 후 공항 · 대중교통에서 ① 타고 ② 내리고 ③ 결제로 확인!',
+         en: 'Buy T-money at an airport convenience store (GS25 · CU · 7-Eleven, ₩3,000–5,000) → top up with cash → tap in and out at subway gates, tap on at the bus front door and off at the rear. For airport bus, AREX and taxi, see 04 Airport Arrival & Public Transit — ① board ② get off ③ pay.',
+         th: 'ซื้อ T-money ที่ร้านสะดวกซื้อสนามบิน (GS25 · CU · เซเว่นอีเลฟเว่น 3,000–5,000 วอน) → เติมเงินสด → แตะเข้า–ออกที่ประตูรถไฟ แตะขึ้นประตูหน้า–แตะลงประตูหลังรถเมล์ ส่วนรถบัสสนามบิน AREX และแท็กซี่ ดู 04 ถึงสนามบิน · ขนส่งสาธารณะ — ① ขึ้น ② ลง ③ จ่าย' } },
   { ico: '🗺️', go: "HSP_GUIDE='bus';tripIAJump('arrival','tripGuide')",
     name: { ko: '네이버 지도 · 카카오맵 보는 법', en: 'How to use Naver Map · KakaoMap', th: 'วิธีใช้ Naver Map · KakaoMap' },
     d: { ko: '태국에서 쓰던 구글지도는 한국 도보 길찾기가 제한돼요. 네이버 지도(설정 → 언어 → English)에서 출발지 → 도착지 → 대중교통을 검색하고, 출구 번호(Exit #)와 실시간 하차 알림을 확인하세요. 카카오맵도 함께 쓰면 좋아요.',
@@ -5220,25 +5270,29 @@ var HSP_EXP = [
     name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม' },
     meta: { ko: '한사모 댄스컴퍼니 · 신사점·종로점', en: 'Hansamo Dance Company · Sinsa & Jongno studios', th: 'ฮันซาโม แดนซ์ คัมปานี · สาขาซินซา · จงโน' },
     desc: { ko: '한복을 입고 한국전통춤을 한 곡 배워 보는 서울의 체험 — 강사의 안내에 맞춰 기본 동작부터 천천히 따라 해요.', en: 'Try a Korean traditional dance in hanbok in Seoul — follow the instructor through the basic moves at a relaxed pace.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบกที่โซล — ทำตามครูฝึกทีละท่าตั้งแต่ท่าพื้นฐานแบบช้า ๆ' },
-    how: { ko: '신사역·종로3가역 주변 — 한사모 댄스컴퍼니 신사점·종로점', en: 'Near Sinsa Stn & Jongno 3-ga Stn — Hansamo Dance Company, Sinsa & Jongno studios', th: 'ใกล้สถานีซินซา · จงโน 3-กา — ฮันซาโม แดนซ์ คัมปานี สาขาซินซา · จงโน' } },
+    how: { ko: '신사역·종로3가역 주변 — 한사모 댄스컴퍼니 신사점·종로점', en: 'Near Sinsa Stn & Jongno 3-ga Stn — Hansamo Dance Company, Sinsa & Jongno studios', th: 'ใกล้สถานีซินซา · จงโน 3-กา — ฮันซาโม แดนซ์ คัมปานี สาขาซินซา · จงโน' },
+    tip: { ko: '예약제로 운영되니 방문 전 시간대를 먼저 확인하고, 한복을 입을 때는 편한 신발을 준비하세요. 신사점·종로점 중 가까운 지점을 고르세요.', en: 'Sessions run by reservation — check the time slot first, and wear comfortable shoes with hanbok. Pick whichever studio is closer: Sinsa or Jongno.', th: 'เปิดแบบต้องจองล่วงหน้า — ตรวจสอบรอบเวลาก่อนไป และใส่รองเท้าที่สบายเมื่อสวมฮันบก เลือกสาขาซินซาหรือจงโนที่ใกล้กว่า' } },
   { k: 'kpop', ico: '💃',
     tag: { ko: 'K-POP · 서울', en: 'K-POP · Seoul', th: 'K-POP · โซล' },
     name: { ko: 'K-POP 댄스 원데이 클래스', en: 'K-POP Dance One-Day Class', th: 'คลาสเต้น K-POP วันเดียว' },
     meta: { ko: '90분 · 홍대·강남·잠실 스튜디오', en: '90 min · Studios in Hongdae, Gangnam & Jamsil', th: '90 นาที · สตูดิโอ ฮงแด · คังนัม · ชัมซิล' },
     desc: { ko: 'K-POP 안무를 한 곡 통째로 배워 보는 원데이 클래스 — 초보자도 홍대·강남·잠실의 스튜디오에서 참여할 수 있어요.', en: 'Learn one full K-POP choreography in a single session — beginners are welcome at studios in Hongdae, Gangnam and Jamsil.', th: 'เรียนท่าเต้น K-POP จบหนึ่งเพลงในคลาสวันเดียว — มือใหม่ก็เข้าร่วมได้ที่สตูดิโอฮงแด คังนัม และชัมซิล' },
-    how: { ko: '홍대입구역 · 강남역 · 잠실역 주변 스튜디오', en: 'Studios around Hongdae Stn · Gangnam Stn · Jamsil Stn', th: 'สตูดิโอรอบสถานีฮงแด · สถานีคังนัม · สถานีชัมซิล' } },
+    how: { ko: '홍대입구역 · 강남역 · 잠실역 주변 스튜디오', en: 'Studios around Hongdae Stn · Gangnam Stn · Jamsil Stn', th: 'สตูดิโอรอบสถานีฮงแด · สถานีคังนัม · สถานีชัมซิล' },
+    tip: { ko: '90분 원데이 클래스예요 — 홍대·강남·잠실 중 일정에 맞는 스튜디오를 고르고, 시작 시간을 미리 확인하세요.', en: 'A 90-minute one-day class — choose the studio closest to your route (Hongdae, Gangnam or Jamsil) and confirm the start time in advance.', th: 'คลาสวันเดียว 90 นาที — เลือกสตูดิโอฮงแด คังนัม หรือชัมซิลที่ใกล้เส้นทางของคุณ แล้วเช็กเวลาเริ่มล่วงหน้า' } },
   { k: 'ski', ico: '⛷️',
     tag: { ko: '겨울 · 수도권', en: 'Winter · Near Seoul', th: 'ฤดูหนาว · ใกล้โซล' },
     name: { ko: '겨울 스키 · 눈썰매 강습', en: 'Winter Ski & Snow Sledding Lesson', th: 'คลาสสกี · เลื่อนหิมะฤดูหนาว' },
     meta: { ko: '12~2월 · 수도권 근교 리조트', en: 'Dec–Feb · Resorts near Seoul', th: 'ธ.ค.–ก.พ. · รีสอร์ตใกล้กรุงโซล' },
     desc: { ko: '지산·비발디·엘리시안 등 수도권 근교 리조트에서 초급 스키 강습과 눈썰매를 즐기는 겨울 코스.', en: 'Beginner ski lessons and sledding at resorts near Seoul such as Jisan, Vivaldi and Elysian.', th: 'เรียนสกีระดับเริ่มต้นและเล่นเลื่อนหิมะที่รีสอร์ตใกล้กรุงโซล เช่น ชีซาน วีวัลดี เอลีเซียน' },
-    how: { ko: '지산·비발디·엘리시안 리조트 — 스키장 셔틀버스 이용', en: 'Jisan · Vivaldi · Elysian resorts — ski shuttle buses', th: 'รีสอร์ตชีซาน · วีวัลดี · เอลีเซียน — ใช้รถรับส่งของสกีรีสอร์ต' } },
+    how: { ko: '지산·비발디·엘리시안 리조트 — 스키장 셔틀버스 이용', en: 'Jisan · Vivaldi · Elysian resorts — ski shuttle buses', th: 'รีสอร์ตชีซาน · วีวัลดี · เอลีเซียน — ใช้รถรับส่งของสกีรีสอร์ต' },
+    tip: { ko: '12~2월 겨울 한정이에요 — 방한 장갑·고글을 챙기고, 초급 강습과 셔틀버스 운행 시간을 미리 확인하세요.', en: 'Winter only (Dec–Feb) — bring warm gloves and goggles, and check the beginner lesson and shuttle bus times in advance.', th: 'เฉพาะฤดูหนาว ธ.ค.–ก.พ. — เตรียมถุงมือกันหนาวและแว่นสกี และเช็กเวลาเรียนเริ่มต้นกับรอบรถรับส่งล่วงหน้า' } },
   { k: 'berry', ico: '🍓',
     tag: { ko: '딸기 · 양평', en: 'Strawberry · Yangpyeong', th: 'สตรอว์เบอร์รี · ยางพยอง' },
     name: { ko: '양평 딸기농장 체험', en: 'Yangpyeong Strawberry Farm Experience', th: 'กิจกรรมฟาร์มสตรอว์เบอร์รียางพยอง' },
     meta: { ko: '12~5월 · 양평 두물머리 일대 · 당일 수확 체험', en: 'Dec–May · Yangpyeong · same-day picking', th: 'ธ.ค.–พ.ค. · ยางพยอง · เก็บสดในวันเดียว' },
     desc: { ko: '양평 두물머리 일대 농장에서 직접 딸기를 수확하는 당일 체험 — 수확량은 시즌에 따라 달라질 수 있어요.', en: 'Pick strawberries yourself at farms in Yangpyeong — harvest may vary by season.', th: 'เก็บสตรอว์เบอร์รีด้วยตัวเองที่ฟาร์มในยางพยอง — ปริมาณผลผลิตอาจแตกต่างตามฤดูกาล' },
-    how: { ko: '양평역·용문역 방면 — 농장마다 위치가 달라 지도에서 확인', en: 'Yangpyeong Stn · Yongmun Stn area — check each farm on the map', th: 'แถวสถานี양พยอง · สถานียงมุน — ตำแหน่งฟาร์มต่างกัน ดูจากแผนที่' } }
+    how: { ko: '양평역·용문역 방면 — 농장마다 위치가 달라 지도에서 확인', en: 'Yangpyeong Stn · Yongmun Stn area — check each farm on the map', th: 'แถวสถานี양พยอง · สถานียงมุน — ตำแหน่งฟาร์มต่างกัน ดูจากแผนที่' },
+    tip: { ko: '딸기 수확은 시즌·농장별로 달라요 — 방문 전 수확 가능 여부와 운영 시간을 꼭 확인하세요.', en: 'Strawberry picking depends on the season and the farm — confirm availability and opening hours before you go.', th: 'ช่วงเก็บสตรอว์เบอร์รีขึ้นอยู่กับฤดูกาลและแต่ละฟาร์ม — เช็กว่ามีผลให้เก็บและเวลาเปิดก่อนเดินทาง' } }
 ];
 
 /* 비제휴 고지 칩 — BTS(공식 아님 · 비제휴 팬 투어) / K-드라마(제작사 비제휴) */
@@ -5252,37 +5306,43 @@ var HSP_TOURS = [
     name: { ko: 'BTS 서울 반일·1일 투어', en: 'BTS Seoul Half-Day & Full-Day Tour', th: 'ทัวร์ตามรอย BTS กรุงโซล ครึ่งวัน·1 วัน' },
     meta: { ko: '명동·용산·논현 등 주요 팬 스팟 · 반일·1일', en: 'Myeongdong · Yongsan · Nonhyeon and more · half or full day', th: 'จุดแฟนคลับสำคัญ เมียงดง · ยงซาน · นนฮยอน · ครึ่งวันหรือ 1 วัน' },
     desc: { ko: 'BTS가 머물렀던 서울의 주요 팬 스팟(명동·용산·논현 등)을 도는 반일·1일 코스 — 공식 투어가 아닌 비제휴 팬 코스예요.', en: 'A half-day or full-day course through BTS’s key Seoul fan spots (Myeongdong, Yongsan, Nonhyeon and more) — an unaffiliated fan course, not an official tour.', th: 'เส้นทางครึ่งวันถึง 1 วัน ผ่านจุดแฟนคลับสำคัญในกรุงโซล (เมียงดง · ยงซาน · นนฮยอน ฯลฯ) — เป็นเส้นทางแฟนคลับอิสระ ไม่ใช่ทัวร์ทางการ' },
-    how: { ko: '서울 시내 — 지하철 2·4호선으로 명동·용산·논현 이동', en: 'In Seoul — subway Lines 2 & 4 link Myeongdong, Yongsan and Nonhyeon', th: 'ในกรุงโซล — รถไฟสาย 2 และ 4 เชื่อมเมียงดง ยงซาน นนฮยอน' } },
+    how: { ko: '서울 시내 — 지하철 2·4호선으로 명동·용산·논현 이동', en: 'In Seoul — subway Lines 2 & 4 link Myeongdong, Yongsan and Nonhyeon', th: 'ในกรุงโซล — รถไฟสาย 2 และ 4 เชื่อมเมียงดง ยงซาน นนฮยอน' },
+    tip: { ko: '비제휴 팬 코스예요 — 지하철 2·4호선으로 명동·용산·논현을 묶으면 반나절이면 충분해요.', en: 'An unaffiliated fan course — linking Myeongdong, Yongsan and Nonhyeon on subway Lines 2 & 4 takes about half a day.', th: 'เส้นทางแฟนคลับอิสระ — รวมเมียงดง ยงซาน นนฮยอน ด้วยรถไฟสาย 2 และ 4 ใช้เวลาราวครึ่งวัน' } },
   { k: 'gangneung', ico: '🌊', na: HSP_NA_BTS,
     tag: { ko: '강릉 · 동해', en: 'Gangneung · East Coast', th: 'คังนึง · ชายฝั่งตะวันออก' },
     name: { ko: '강릉 BTS 버스정류장 + 드라마 촬영지', en: 'Gangneung BTS Bus Stop & K-Drama Filming Spots', th: 'ตามรอย BTS เมืองคังนึง + โลเคชันซีรีส์ดัง' },
     meta: { ko: '강릉 주문진 · 동해안 1일', en: 'Jumunjin, Gangneung · East Coast day trip', th: 'จูมุนจิน เมืองคังนึง · ชายฝั่งตะวันออก 1 วัน' },
     desc: { ko: '동해 주문진의 BTS ‘봄날’ 버스정류장과 드라마 ‘도깨비’ 촬영지를 잇는 강릉 1일 코스.', en: 'A Gangneung day course linking the BTS “Spring Day” bus stop in Jumunjin with the “Goblin” drama filming spots on the East Coast.', th: 'เส้นทาง 1 วันในคังนึง เชื่อมป้ายรถเมล์ตามรอย BTS “Spring Day” ที่จูมุนจิน กับโลเคชันซีรีส์ Goblin ริมชายฝั่งตะวันออก' },
-    how: { ko: '서울역·청량리역에서 KTX 약 2시간 → 주문진·강릉', en: 'KTX about 2 hours from Seoul Stn / Cheongnyangni Stn → Jumunjin · Gangneung', th: 'นั่ง KTX ประมาณ 2 ชม. จากสถานีโซล · ช็องนยางนี → จูมุนจิน · คังนึง' } },
+    how: { ko: '서울역·청량리역에서 KTX 약 2시간 → 주문진·강릉', en: 'KTX about 2 hours from Seoul Stn / Cheongnyangni Stn → Jumunjin · Gangneung', th: 'นั่ง KTX ประมาณ 2 ชม. จากสถานีโซล · ช็องนยางนี → จูมุนจิน · คังนึง' },
+    tip: { ko: 'KTX로 약 2시간 — 주문진 버스정류장과 드라마 촬영지를 잇는 하루 코스이니, 바람과 날씨를 확인하세요.', en: 'About 2 hours by KTX — a day course linking the Jumunjin bus stop and drama filming spots; check the weather and wind first.', th: 'นั่ง KTX ประมาณ 2 ชม. — เส้นทางวันเดียวเชื่อมป้ายรถเมล์จูมุนจินกับโลเคชันซีรีส์ ตรวจสอบอากาศและลมก่อนไป' } },
   { k: 'winter', ico: '❄️',
     tag: { ko: '겨울 · 근교', en: 'Winter · Near Seoul', th: 'ฤดูหนาว · ใกล้โซล' },
-    name: { ko: '겨울 눈 · 에비계곡 + 딸기 + 스키', en: 'Winter: Eobi Ice Valley + Strawberry + Ski', th: 'ฤดูหนาว: หุบเขาน้ำแข็งเอโอบี + เก็บสตรอว์เบอร์รี + สกี' },
-    meta: { ko: '12~2월 · 가평 에비계곡·엘리시안 등', en: 'Dec–Feb · Gapyeong, Elysian and nearby', th: 'ธ.ค.–ก.พ. · กาพยอง เอโอบี เอลีเซียน ฯลฯ' },
-    desc: { ko: '에비 얼음계곡과 딸기따기, 스키(또는 눈썰매)를 하루에 담는 겨울 코스 — 딸기 수확량은 시즌에 따라 달라질 수 있어요.', en: 'A winter day course combining Eobi Ice Valley, strawberry picking and skiing (or sledding) — strawberry harvest may vary by season.', th: 'เส้นทางฤดูหนาว 1 วัน รวมหุบเขาน้ำแข็งเอโอบี กิจกรรมเก็บสตรอว์เบอร์รี และสกี (หรือเลื่อนหิมะ) — ปริมาณสตรอว์เบอร์รีอาจแตกต่างตามฤดูกาล' },
-    how: { ko: '가평 에비계곡·엘리시안 — 경춘선 ITX·셔틀버스 이용', en: 'Gapyeong Eobi Valley · Elysian — ITX Gyeongchun line or shuttle bus', th: 'กาพยอง เอโอบีวัลเลย์ · เอลีเซียน — รถไฟ ITX สายคยองชุนหรือรถรับส่ง' } },
+    name: { ko: '겨울 눈 · 어비계곡 + 딸기 + 스키', en: 'Winter: Eobi Ice Valley + Strawberry + Ski', th: 'ฤดูหนาว: หุบเขาน้ำแข็งเอโอบี + เก็บสตรอว์เบอร์รี + สกี' },
+    meta: { ko: '12~2월 · 가평 어비계곡·엘리시안 등', en: 'Dec–Feb · Gapyeong, Elysian and nearby', th: 'ธ.ค.–ก.พ. · กาพยอง เอโอบี เอลีเซียน ฯลฯ' },
+    desc: { ko: '어비 얼음계곡과 딸기따기, 스키(또는 눈썰매)를 하루에 담는 겨울 코스 — 딸기 수확량은 시즌에 따라 달라질 수 있어요.', en: 'A winter day course combining Eobi Ice Valley, strawberry picking and skiing (or sledding) — strawberry harvest may vary by season.', th: 'เส้นทางฤดูหนาว 1 วัน รวมหุบเขาน้ำแข็งเอโอบี กิจกรรมเก็บสตรอว์เบอร์รี และสกี (หรือเลื่อนหิมะ) — ปริมาณสตรอว์เบอร์รีอาจแตกต่างตามฤดูกาล' },
+    how: { ko: '가평 어비계곡·엘리시안 — 경춘선 ITX·셔틀버스 이용', en: 'Gapyeong Eobi Valley · Elysian — ITX Gyeongchun line or shuttle bus', th: 'กาพยอง เอโอบีวัลเลย์ · เอลีเซียน — รถไฟ ITX สายคยองชุนหรือรถรับส่ง' },
+    tip: { ko: '12~2월 한정이에요 — 어비계곡·엘리시안을 잇는 경춘선 ITX·셔틀버스를 미리 확인하고, 방한 준비를 하세요.', en: 'Dec–Feb only — check the Gyeongchun-line ITX and shuttle bus linking Eobi Valley and Elysian, and dress warmly.', th: 'เฉพาะ ธ.ค.–ก.พ. — เช็กรอบรถไฟ ITX สายคยองชุนและรถรับส่งที่เชื่อมเอโอบีวัลเลย์กับเอลีเซียน และเตรียมเสื้อกันหนาว' } },
   { k: 'spring', ico: '🌸',
     tag: { ko: '봄 · 서울/근교', en: 'Spring · Seoul & nearby', th: 'ฤดูใบไม้ผลิ · โซล/ใกล้เคียง' },
     name: { ko: '봄 여의도 · 전국 벚꽃 투어', en: 'Spring: Yeouido & Korea Cherry Blossom Tour', th: 'ฤดูใบไม้ผลิ: ทัวร์ชมซากุระยออีโดและทั่วเกาหลี' },
     meta: { ko: '3~4월 · 여의도 윤중로·근교 벚꽃 명소', en: 'Mar–Apr · Yeouido Yunjung-ro & nearby blossom spots', th: 'มี.ค.–เม.ย. · ถนนยุนจุงโร ยออีโด และจุดชมซากุระใกล้เคียง' },
     desc: { ko: '여의도 윤중로와 근교의 개화 명소를 찾아가는 봄 벚꽃 1일 코스 — 개화 시기에 따라 장소가 바뀌어요.', en: 'A spring cherry blossom day course through Yeouido’s Yunjung-ro and nearby blooming spots — the route follows the bloom season.', th: 'เส้นทางชมซากุระ 1 วัน ตามถนนยุนจุงโรที่ยออีโดและจุดชมซากุระใกล้เคียง — เส้นทางอาจเปลี่ยนตามช่วงที่ดอกบาน' },
-    how: { ko: '여의도역·국회의사당역 → 윤중로 도보', en: 'Yeouido Stn · National Assembly Stn → walk to Yunjung-ro', th: 'สถานียออีโด · สถานีรัฐสภา → เดินไปยุนจุงโร' } },
+    how: { ko: '여의도역·국회의사당역 → 윤중로 도보', en: 'Yeouido Stn · National Assembly Stn → walk to Yunjung-ro', th: 'สถานียออีโด · สถานีรัฐสภา → เดินไปยุนจุงโร' },
+    tip: { ko: '3~4월 벚꽃 시즌이에요 — 개화 상황에 따라 장소가 바뀌니, 가기 전에 개화 소식을 확인하세요.', en: 'Cherry blossom season (Mar–Apr) — the route shifts with the bloom, so check blossom updates before you go.', th: 'ฤดูซากุระ มี.ค.–เม.ย. — เส้นทางเปลี่ยนตามช่วงดอกบาน ตรวจสอบข่าวการบานก่อนไป' } },
   { k: 'autumn', ico: '🍁',
     tag: { ko: '가을 · 근교', en: 'Autumn · Near Seoul', th: 'ฤดูใบไม้ร่วง · ใกล้โซล' },
     name: { ko: '가을 단풍 투어 (화담숲 · 남이섬)', en: 'Autumn Foliage Tour (Hwadam Forest · Nami Island)', th: 'ทัวร์ใบไม้เปลี่ยนสี (ป่าฮวาดัม · เกาะนามิ)' },
     meta: { ko: '10~11월 · 화담숲·남이섬', en: 'Oct–Nov · Hwadam Forest · Nami Island', th: 'ต.ค.–พ.ย. · ป่าฮวาดัม · เกาะนามิ' },
     desc: { ko: '화담숲과 남이섬의 단풍을 하루에 보는 가을 코스 — 화담숲은 시즌별 입장 시간이 정해져 있어요.', en: 'An autumn day course covering the foliage of Hwadam Forest and Nami Island — Hwadam Forest uses timed seasonal entry.', th: 'เส้นทางฤดูใบไม้ร่วง 1 วัน ชมใบไม้เปลี่ยนสีที่ป่าฮวาดัมและเกาะนามิ — ป่าฮวาดัมมีรอบเข้าตามช่วงเวลาของฤดูกาล' },
-    how: { ko: '경기 광주 화담숲 · 가평 남이섬 — 경기버스·ITX', en: 'Hwadam Forest, Gwangju · Nami Island, Gapyeong — Gyeonggi bus or ITX', th: 'ป่าฮวาดัม กวางจู · เกาะนามิ กาพยอง — รถบัสคยองกีหรือ ITX' } },
+    how: { ko: '경기 광주 화담숲 · 가평 남이섬 — 경기버스·ITX', en: 'Hwadam Forest, Gwangju · Nami Island, Gapyeong — Gyeonggi bus or ITX', th: 'ป่าฮวาดัม กวางจู · เกาะนามิ กาพยอง — รถบัสคยองกีหรือ ITX' },
+    tip: { ko: '10~11월 단풍 시즌이에요 — 화담숲은 시간제 입장이라 입장 시간을 먼저 확인하세요.', en: 'Foliage season (Oct–Nov) — Hwadam Forest uses timed entry, so check the entry time in advance.', th: 'ฤดูใบไม้เปลี่ยนสี ต.ค.–พ.ย. — ป่าฮวาดัมเข้าตามรอบเวลา ควรตรวจสอบรอบเข้าก่อน' } },
   { k: 'kdrama', ico: '🎬', na: HSP_NA_DRAMA,
     tag: { ko: '드라마 · 근교', en: 'K-Drama · Near Seoul', th: 'ซีรีส์ · ใกล้โซล' },
     name: { ko: 'K-드라마 · 근교 인기 데이투어', en: 'K-Drama & Seoul Vicinity Day Tours', th: 'ทัวร์วันเดียวซีรีส์เกาหลี · โลเคชันยอดนิยมใกล้กรุงโซล' },
     meta: { ko: '도깨비 촬영지·DMZ 등 · 서울 출발', en: 'Goblin filming spots · DMZ and more · from Seoul', th: 'โลเคชันซีรีส์ Goblin · DMZ ฯลฯ · ออกจากกรุงโซล' },
     desc: { ko: '드라마 촬영지와 DMZ 등 서울 근교 인기 코스를 하루에 도는 데이 코스 — 제작사와 무관한 비제휴 팬 코스예요.', en: 'A day course covering K-drama filming spots, the DMZ and other popular places near Seoul — an unaffiliated fan course, not tied to any studio.', th: 'เส้นทางวันเดียวชมโลเคชันซีรีส์เกาหลี DMZ และสถานที่ยอดนิยมใกล้กรุงโซล — เป็นเส้นทางแฟนคลับอิสระ ไม่เกี่ยวข้องกับค่ายผู้ผลิต' },
-    how: { ko: '서울 출발 — 근교 투어 버스·기차 이용', en: 'From Seoul — regional tour bus or train', th: 'ออกจากกรุงโซล — รถทัวร์หรือรถไฟไปยังเมืองใกล้เคียง' } }
+    how: { ko: '서울 출발 — 근교 투어 버스·기차 이용', en: 'From Seoul — regional tour bus or train', th: 'ออกจากกรุงโซล — รถทัวร์หรือรถไฟไปยังเมืองใกล้เคียง' },
+    tip: { ko: '제작사와 무관한 비제휴 팬 코스예요 — 촬영지·DMZ 등은 날씨와 운영 상황에 따라 달라질 수 있어요.', en: 'An unaffiliated fan course — filming spots and the DMZ may change with weather and operations.', th: 'เส้นทางแฟนคลับอิสระ ไม่เกี่ยวข้องกับค่ายผู้ผลิต — โลเคชันซีรีส์และ DMZ อาจเปลี่ยนตามอากาศและการ 운영' } }
 ];
 
 /* ============================================================
@@ -5526,14 +5586,58 @@ function expTagHTML(x) {
   return '<span class="exp-tag ' + cls + '">' + esc(txt) + '</span>';
 }
 function expCardHTML(x) {
-  return '<article class="exp-card">' +
+  /* [2026-12-29 #50126] 카드 전체 = 버튼 (호버 들썩 · 클릭/Enter/Space → 상세 안내 모달 · 판매·예약 없음) */
+  var more = tTrip('expd.more') || '자세히 보기 →';
+  var aria = (tTrip('expd.aria') || '자세히 보기') + ' — ' + hl(x.name);
+  return '<article class="exp-card exp-click" role="button" tabindex="0" data-exp-k="' + esc(x.k) + '" aria-haspopup="dialog" aria-label="' + esc(aria) + '" onclick="tripExpOpen(\'' + esc(x.k) + '\')" onkeydown="tripExpKey(event,\'' + esc(x.k) + '\')">' +
     (x.tag ? '<span class="exp-tag info">' + esc(hl(x.tag)) + '</span>' : '') +
     '<b>' + x.ico + ' ' + esc(hl(x.name)) + '</b>' +
     (x.meta ? '<span class="exp-meta">' + esc(hl(x.meta)) + '</span>' : '') +
     '<p>' + esc(hl(x.desc)) + '</p>' +
     (x.how ? '<span class="exp-how"><span aria-hidden="true">🧭</span> ' + esc(hl(x.how)) + '</span>' : '') +
     (x.na ? '<span class="exp-na">' + esc(hl(x.na)) + '</span>' : '') +
+    '<span class="exp-more" aria-hidden="true">' + esc(more) + '</span>' +
   '</article>';
+}
+function tripExpKey(e, k) {
+  if (e.key === 'Enter' || e.key === ' ' || e.key === 'Spacebar') { e.preventDefault(); tripExpOpen(k); }
+}
+var TRIP_EXP_LAST = null;
+function tripExpFind(k) {
+  for (var i = 0; i < HSP_EXP.length; i++) if (HSP_EXP[i].k === k) return { x: HSP_EXP[i], kind: 'exp' };
+  for (var j = 0; j < HSP_TOURS.length; j++) if (HSP_TOURS[j].k === k) return { x: HSP_TOURS[j], kind: 'tour' };
+  return null;
+}
+function tripExpOpen(k) {
+  var f = tripExpFind(k); if (!f) return;
+  var x = f.x, D = el('expdBody'); if (!D) return;
+  TRIP_EXP_LAST = k;
+  var q = encodeURIComponent(x.name.ko || '');
+  var nv = 'https://map.naver.com/p/search/' + q;
+  var kk = 'https://map.kakao.com/link/search/' + q;
+  D.innerHTML =
+    (x.tag ? '<span class="exp-tag info">' + esc(hl(x.tag)) + '</span>' : '') +
+    '<h3 class="expd-title" id="expdTitle">' + x.ico + ' ' + esc(hl(x.name)) + '</h3>' +
+    (x.meta ? '<p class="expd-meta">' + esc(hl(x.meta)) + '</p>' : '') +
+    '<section class="expd-sec"><h4>' + esc(tTrip('expd.summary')) + '</h4><p>' + esc(hl(x.desc)) + '</p></section>' +
+    (x.how ? '<section class="expd-sec"><h4>' + esc(tTrip('expd.how')) + '</h4><p>' + esc(hl(x.how)) + '</p></section>' : '') +
+    (x.tip ? '<section class="expd-sec"><h4>' + esc(tTrip('expd.tip')) + '</h4><p>' + esc(hl(x.tip)) + '</p></section>' : '') +
+    (x.na ? '<p class="expd-na"><span class="exp-na">' + esc(hl(x.na)) + '</span></p>' : '') +
+    '<div class="expd-actions">' +
+      '<a class="expd-map naver" href="' + esc(nv) + '" target="_blank" rel="noopener" data-expd-map="naver" aria-label="' + esc(tTrip('expd.naver') + ' — ' + hl(x.name)) + '">' + esc(tTrip('expd.naver')) + '</a>' +
+      '<a class="expd-map kakao" href="' + esc(kk) + '" target="_blank" rel="noopener" data-expd-map="kakao" aria-label="' + esc(tTrip('expd.kakao') + ' — ' + hl(x.name)) + '">' + esc(tTrip('expd.kakao')) + '</a>' +
+    '</div>' +
+    (k === 'hansamo' ? '<a class="expd-iam" href="../?lang=' + encodeURIComponent(lang) + '#hansamo" target="_blank" rel="noopener">' + esc(tTrip('expd.iam')) + '</a>' : '') +
+    '<p class="expd-note">' + esc(tTrip('expd.note')) + '</p>';
+  openOv('expDetailOv');
+  var sb = document.querySelector('#expDetailOv .sheet'); if (sb) sb.scrollTop = 0;
+}
+function tripExpClose() {
+  closeOv('expDetailOv');
+  if (TRIP_EXP_LAST) {
+    var c = document.querySelector('.exp-card[data-exp-k="' + TRIP_EXP_LAST + '"]');
+    if (c && c.focus) { try { c.focus({ preventScroll: true }); } catch (e) { c.focus(); } }
+  }
 }
 /* [2026-12-27] STEP 2 2단 분리 — #tripExp = 🎭 체험 4종(4열 · 2×2 · 1열) / #tripTour = 🚌 투어 6종(3×2 · 2×3 · 1열) */
 function renderExp() {
@@ -5610,7 +5714,7 @@ function renderEssentials() {
   var box = el('hspEssentials'); if (!box) return;
   box.innerHTML = hspEssentialsGridHTML();
 }
-/* [2026-12-29] 03 도착 후 공항 · 대중교통 — ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 */
+/* [2026-12-29] 04 도착 후 공항 · 대중교통 — ① 어디서 타고 ② 어디서 내리고 ③ 결제 방법 */
 function renderHowTo() {
   var box = el('tripHowTo'); if (!box) return;
   var H = TRIP_HOWTO;
@@ -6566,15 +6670,30 @@ function rsHeroInit() {
    태블릿(600~899px)·모바일(<600px): 세로 사진 카드 그리드(3×2 / 2×3) — 클릭 = 그리드 아래 상세 펼침 + 해당 보드 전환 */
 var RS_HOT = null;
 var RS_DETAIL_FOR = null;
+var RS_HOT_RAF = 0, RS_HOT_PEND = null;
 function rsIsDesktop() {
   try { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : window.innerWidth >= 900; }
   catch (e) { return window.innerWidth >= 900; }
 }
+/* [2026-12-29 #50068 성능] 마우스가 6장 카드를 연속으로 스칠 때 mouseenter마다 DOM 갱신이 폭주하지 않도록
+   requestAnimationFrame 1프레임에 한 번만 반영 (연속 이벤트 합침 = 짧은 debounce 효과) */
 function rsCurtainHot(tab) {
   if (!rsIsDesktop()) return;
   if (RS_HOT === tab) return;
-  RS_HOT = tab;
-  rsSyncCurtain();
+  RS_HOT_PEND = tab;
+  if (RS_HOT_RAF) return;
+  RS_HOT_RAF = requestAnimationFrame(function () {
+    RS_HOT_RAF = 0;
+    var t = RS_HOT_PEND; RS_HOT_PEND = null;
+    if (t === null || RS_HOT === t) return;
+    if (!rsIsDesktop()) return;
+    RS_HOT = t;
+    rsSyncCurtain();
+  });
+}
+function rsCurtainHotFlush() {
+  if (RS_HOT_RAF) { cancelAnimationFrame(RS_HOT_RAF); RS_HOT_RAF = 0; }
+  RS_HOT_PEND = null;
 }
 function rsSyncDetail(items, desk) {
   var detail = el('rsDetail'); if (!detail) return;
@@ -6614,14 +6733,16 @@ function rsSyncCurtain() {
     var hot = desk && (RS_HOT === tab);
     var body = it.querySelector('.rs-body');
     var btn = it.querySelector('.rs-bar');
-    it.classList.toggle('is-open', open);
-    it.classList.toggle('is-hot', hot);
-    it.classList.toggle('is-current', cur === tab);
-    if (btn) btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    /* [2026-12-29 #50068 성능] 바뀐 값만 DOM에 반영 (classList/attr 무효 쓰기 제거) */
+    if (it.classList.contains('is-open') !== open) it.classList.toggle('is-open', open);
+    if (it.classList.contains('is-hot') !== hot) it.classList.toggle('is-hot', hot);
+    if (it.classList.contains('is-current') !== (cur === tab)) it.classList.toggle('is-current', cur === tab);
+    if (btn) { var ae = open ? 'true' : 'false'; if (btn.getAttribute('aria-expanded') !== ae) btn.setAttribute('aria-expanded', ae); }
     if (body) {
       var show = desk ? (hot || open) : false;
-      body.setAttribute('aria-hidden', show ? 'false' : 'true');
-      try { body.inert = !show; } catch (e) {}
+      var ah = show ? 'false' : 'true';
+      if (body.getAttribute('aria-hidden') !== ah) body.setAttribute('aria-hidden', ah);
+      try { if (body.inert !== !show) body.inert = !show; } catch (e) {}
     }
   });
   rsSyncDetail(items, desk);
@@ -6670,13 +6791,15 @@ function rsCurtainInit() {
   });
   deck.addEventListener('mouseleave', function () {
     if (!rsIsDesktop()) return;
+    rsCurtainHotFlush();
+    if (RS_HOT === null) return;
     RS_HOT = null; rsSyncCurtain();
   });
   deck.addEventListener('focusout', function () {
     setTimeout(function () {
       if (!rsIsDesktop()) return;
       var hov = false; try { hov = deck.matches(':hover'); } catch (e) {}
-      if (!deck.contains(document.activeElement) && !hov) { RS_HOT = null; rsSyncCurtain(); }
+      if (!deck.contains(document.activeElement) && !hov) { rsCurtainHotFlush(); if (RS_HOT !== null) { RS_HOT = null; rsSyncCurtain(); } }
     }, 0);
   });
   window.addEventListener('resize', function () { RS_DETAIL_FOR = null; rsSyncCurtain(); });

@@ -35,7 +35,7 @@
       title: '핫플 지도', regionTitle: '{r} 핫플 지도', regionsAria: '권역 선택', starsNote: '★ 에디터 추천도',
       soon: '준비 중', soonTitle: '{r} 핫플은 준비 중이에요', soonBody: '곧 추가 예정이에요! 그동안 다른 권역의 핫플을 둘러보세요.', soonFilterTitle: '이 카테고리는 아직 준비 중이에요', soonFilterBody: '곧 추가 예정이에요! 다른 카테고리를 골라 보세요.',
       hintT: '지도에서 핫플 핀을 눌러 보세요',
-      hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 · 카카오맵 · 구글맵 · 공유</b> 버튼이 여기에 열려요. 버튼을 누르면 장소 상세 화면이 열려요.',
+      hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 · 카카오맵 · 구글맵</b> 버튼이 여기에 열려요. 버튼을 누르면 장소 상세 화면이 열려요.',
       route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
       kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '공유 문구를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
@@ -56,7 +56,7 @@
       title: 'Hotspot map', regionTitle: '{r} hotspots', regionsAria: 'Choose a region', starsNote: '★ Editor’s rating',
       soon: 'Coming soon', soonTitle: '{r} hotspots are coming soon', soonBody: 'Coming soon! In the meantime, explore the other regions.', soonFilterTitle: 'This category is coming soon', soonFilterBody: 'Coming soon! Try another category.',
       hintT: 'Tap a hotspot pin on the map',
-      hintB: 'Photo, rating, address and <b>Naver Map · KakaoMap · Google Maps · Share</b> buttons open here. Each button opens the place page.',
+      hintB: 'Photo, rating, address and <b>Naver Map · KakaoMap · Google Maps</b> buttons open here. Each button opens the place page.',
       route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Share text copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
       loading: 'Loading the map…',
@@ -76,7 +76,7 @@
       title: 'แผนที่ฮอตสปอต', regionTitle: 'ฮอตสปอต{r}', regionsAria: 'เลือกภูมิภาค', starsNote: '★ คะแนนแนะนำโดยกองบรรณาธิการ',
       soon: 'เร็ว ๆ นี้', soonTitle: 'ฮอตสปอต{r} กำลังเตรียมการ', soonBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ระหว่างนี้ลองดูสถานที่ยอดนิยมในภูมิภาคอื่นก่อนนะคะ', soonFilterTitle: 'หมวดนี้กำลังเตรียมการ', soonFilterBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ลองเลือกหมวดอื่นก่อนนะคะ',
       hintT: 'แตะหมุดสถานที่บนแผนที่',
-      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>Naver Map · KakaoMap · Google Maps · แชร์</b> จะแสดงที่นี่ กดปุ่มเพื่อเปิดหน้าสถานที่',
+      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>Naver Map · KakaoMap · Google Maps</b> จะแสดงที่นี่ กดปุ่มเพื่อเปิดหน้าสถานที่',
       route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกข้อความแชร์แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
@@ -930,7 +930,7 @@
   /* [2026-12-29 대표님 #49093] 네이버·카카오 버튼 = 길찾기(1번) 대신 '장소 상세 화면'(3번) 직통
      · 네이버 지도  https://map.naver.com/p/search/<장소명 + 도로명 주소>
      · 카카오맵    https://map.kakao.com/link/search/<장소명 + 도로명 주소>
-     · 순서는 네이버 → 카카오 → 구글 → 공유 그대로. data-kk-* 를 붙이지 않아 방향 전환으로 덮어쓰이지 않는다. */
+     · 순서는 네이버 → 카카오 → 구글 3버튼 (공유 버튼은 2026-12-29 #50101 로 제거). data-kk-* 를 붙이지 않아 방향 전환으로 덮어쓰이지 않는다. */
   Widget.prototype.buttonsHtml = function (s) {
     var T = this._t();
     var query = ((s.name.ko || '') + ' ' + (s.addr || '')).replace(/\s+/g, ' ').trim();
@@ -941,7 +941,7 @@
       '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
       '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
-      '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
+      /* [2026-12-29 대표님 #50101] 지도 상세 카드 4번째 [공유하기] 버튼 제거 — 네이버지도·카카오맵·구글맵 3버튼만 (지도 앱 자체 공유로 대체) */
       '</div>';
     var book = '';
     if (s.bookingUrl) {

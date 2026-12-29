@@ -249,9 +249,11 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
 
 /* ============================================================
    [2026-12-28] 4버튼(카카오맵·네이버지도·구글맵·공유하기) 텍스트 제거 → 큼직한 아이콘 전용
-   높이 48px · 폭 1:1:1:1(grid repeat(4, minmax(0,1fr))) · 아이콘 27px · aria-label/title 유지
+   높이 48px · 폭 1:1:1 · 아이콘 27px · aria-label/title 유지
+   [2026-12-29 #50101] 지도 상세 카드 공유 버튼 제거 → 3버튼(네이버·카카오·구글) 균등 폭 1:1:1 로 변경
    ============================================================ */
-.ikm .ikm-btnrow{ display:grid; grid-template-columns:repeat(4, minmax(0, 1fr)); gap:8px; }
+.ikm .ikm-btnrow{ display:grid; grid-template-columns:repeat(3, minmax(0, 1fr)); gap:8px; }   /* [2026-12-29 #50101] 지도 상세 카드: 네이버·카카오·구글 3버튼 균등 정렬 (공유 버튼 제거) */
+.ikm .ikm-selcard .ikm-btnrow{ grid-template-columns:repeat(4, minmax(0, 1fr)); }   /* 내 핀(선택 위치) 카드는 기존 4버튼 유지 */
 .ikm .ikm-btnrow .ikm-btn{ width:100%; height:48px; min-height:48px; padding:0; gap:0; border-radius:999px; }
 .ikm .ikm-btnrow .ikm-btn .ikm-btn-ico svg{ width:27px; height:27px; }
 .ikm[data-lang] .ikm-side .ikm-btnrow .ikm-btn,
