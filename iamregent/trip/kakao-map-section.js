@@ -29,7 +29,7 @@
       hintT: '지도에서 핫플 핀을 눌러 보세요',
       hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 길찾기 →</b> 버튼이 여기에 열려요.',
       route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
-      kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
+      kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '공유 문구를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
       fbNote: '지도를 불러오지 못했어요. 아래 목록에서 네이버 지도로 바로 길찾기 하세요.',
       pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
@@ -49,7 +49,7 @@
       hintT: 'Tap a hotspot pin on the map',
       hintB: 'Photo, rating, address and a <b>Naver Map directions →</b> button open here.',
       route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
-      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Share text copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
       loading: 'Loading the map…',
       fbNote: 'Couldn’t load the map. Use the list below for Naver Map directions.',
       pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
@@ -68,7 +68,7 @@
       hintT: 'แตะหมุดสถานที่บนแผนที่',
       hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง Naver Map →</b> จะแสดงที่นี่',
       route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
-      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกข้อความแชร์แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
       fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง Naver Map',
       pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
@@ -568,7 +568,16 @@
     return (this.opts.imgBase || '') + (s.img || '');
   };
 
-  /* [2026-12-28 steering] Share 버튼 — navigator.share 우선, 미지원/실패 시 주소 복사 + 토스트 "주소를 복사했어요!" */
+  /* [2026-12-29 steering] Share 버튼 — 상호명(언어별) + 순수 한글 도로명 주소 + 네이버 지도 직통 링크
+     · navigator.share({ title, text }) 우선 — url 파라미터로 홈페이지 루트를 덮어쓰지 않음
+     · 미지원/데스크톱: 같은 공유 문구를 클립보드에 복사 + 토스트 */
+  Widget.prototype._shareText = function (name, addr, fallbackQuery) {
+    var nm = name || '';
+    var ad = addr || '';
+    var q = ad || fallbackQuery || nm;
+    return nm + '\n📍 ' + ad + '\n🗺️ 네이버 지도: https://map.naver.com/p/search/' + encodeURIComponent(q);
+  };
+
   Widget.prototype._shareOrCopy = function (title, text, copyText, btn) {
     var self = this, T = self._t();
     var fallback = function () {
@@ -577,7 +586,7 @@
     };
     try {
       if (navigator.share) {
-        navigator.share({ title: title || '', text: text || '', url: location.href }).then(function () {}, function (err) {
+        navigator.share({ title: title || '', text: text || '' }).then(function () {}, function (err) {
           if (err && (err.name === 'AbortError' || err.name === 'NotAllowedError')) return;
           fallback();
         });
@@ -591,15 +600,17 @@
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s) return;
     var name = s.name[this.lang] || s.name.ko;
-    var addr = this.lang === 'en' ? (s.addrEn || s.addr) : s.addr;
-    this._shareOrCopy(name, name + ' · ' + addr, addr, btn);
+    var addr = s.addr || '';
+    var text = this._shareText(name, addr, s.name.ko);
+    this._shareOrCopy(name, text, text, btn);
   };
 
   Widget.prototype._shareSel = function (btn) {
     var p = this.selPin; if (!p) return;
     var T = this._t();
-    var addr = this._selAddrText(p);
-    this._shareOrCopy(T.selTitle, addr + ' (' + Number(p.lat).toFixed(5) + ', ' + Number(p.lng).toFixed(5) + ')', addr, btn);
+    var addr = p.road || p.jibun || this._selAddrText(p);
+    var text = this._shareText(T.selTitle, addr, T.selLabel);
+    this._shareOrCopy(T.selTitle, text, text, btn);
   };
 
   Widget.prototype._copyAddr = function (id, btn) {
