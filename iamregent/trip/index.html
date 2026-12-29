@@ -2257,6 +2257,225 @@ footer.fta .fta-brand{ display:flex; flex-wrap:wrap; align-items:center; gap:8px
   .rs-eyebrow{ font-size:11px; }
 }
 </style>
+<style id="kto-refine-1230">
+/* ============================================================================
+   [2026-12-30] KTO 벤치마킹 + 리젠트 공통 글자 크기 표준 + 카카오 T / 무신사 UI
+   · 이 블록은 마지막 <style> 뒤(</head> 직전)에 들어가 모든 기존 규칙을 덮어쓴다.
+   ============================================================================ */
+:root{
+  --rg-h1:34px; --rg-h2:24px; --rg-h3:17px; --rg-body:14.5px; --rg-btn:14px; --rg-min:12px;
+  --rg-ink:#191F28; --rg-sub:#4E5968; --rg-mute:#6B7684; --rg-line:#E5E6E8; --rg-tint:#F5F6F7;
+  --rg-blue:#3B6DFC; --rg-blue-ink:#2B52D8; --rg-blue-tint:#EEF3FF; --rg-navy:#1F2B7B; --rg-gold:#C59B27; --rg-yellow:#FDC121;
+}
+@media (max-width:760px){
+  :root{ --rg-h1:25px; --rg-h2:20px; --rg-h3:15.5px; --rg-body:14px; --rg-btn:13.5px; }
+}
+/* ---------- 1. 히어로 H1 ---------- */
+.rs-h2{ font-size:var(--rg-h1) !important; line-height:1.24 !important; letter-spacing:-.03em; }
+html[lang="th"] .rs-h2{ font-size:33px !important; line-height:1.34 !important; letter-spacing:-.005em; }
+@media (max-width:760px){
+  html[lang="th"] .rs-h2{ font-size:24px !important; line-height:1.36 !important; }
+}
+/* ---------- 2. 섹션 H2 ---------- */
+.zhead, .use-h, .ta-title, #shTitle, #shBuyTitle, .kto-t, .ms-title, .ktl-title{
+  font-size:var(--rg-h2) !important; line-height:1.3 !important; letter-spacing:-.02em;
+}
+html[lang="th"] .zhead, html[lang="th"] .use-h, html[lang="th"] .ta-title, html[lang="th"] #shTitle, html[lang="th"] #shBuyTitle, html[lang="th"] .kto-t, html[lang="th"] .ms-title, html[lang="th"] .ktl-title{ line-height:1.42 !important; }
+/* ---------- 3. 카드 H3 ---------- */
+.rs-t, .hsp-name, .use-t, .expd-title, .exp-group-title, .kto-card-t, .ms-name, .ktl-route-t, .hw-name{
+  font-size:var(--rg-h3) !important; line-height:1.36 !important;
+}
+/* ---------- 4. 본문 · 설명 ---------- */
+.zsub, .rs-sub, .rs-desc, .rs-detail .rs-desc, .use-d, .ia-sum, .hsp-tip, .sh-sub, .sh-col ul li, .ta-sub,
+.kto-s, .kto-tl span, .kto-off span, .ms-sub, .ms-addr, .ms-note, .ktl-sub, .ktl-leg-d, .hw-steps p, .sh-note, .sh-buynote, .exp-disc{
+  font-size:var(--rg-body) !important; line-height:1.6 !important;
+}
+html[lang="th"] .zsub, html[lang="th"] .rs-sub, html[lang="th"] .rs-desc, html[lang="th"] .rs-detail .rs-desc, html[lang="th"] .use-d,
+html[lang="th"] .ia-sum, html[lang="th"] .hsp-tip, html[lang="th"] .sh-sub, html[lang="th"] .sh-col ul li, html[lang="th"] .ta-sub,
+html[lang="th"] .kto-s, html[lang="th"] .kto-tl span, html[lang="th"] .kto-off span, html[lang="th"] .ms-sub, html[lang="th"] .ms-addr,
+html[lang="th"] .ms-note, html[lang="th"] .ktl-sub, html[lang="th"] .ktl-leg-d, html[lang="th"] .hw-steps p, html[lang="th"] .sh-note,
+html[lang="th"] .sh-buynote, html[lang="th"] .exp-disc{ line-height:1.72 !important; }
+html[lang="th"] .kto-tl b, html[lang="th"] .ms-name, html[lang="th"] .kto-card-t, html[lang="th"] .ktl-route-t{ line-height:1.5 !important; }
+/* ---------- 5. 버튼 · 메뉴 (13~15px) ---------- */
+.rs-btn, .rs-pill, .ia-plan-btn, .ikm-pill, .ikm-btn, .ia-tm-btn, .lf-cta, .pl-build, .ia-chk-item, .btn, .fta-pill{
+  font-size:var(--rg-btn) !important;
+}
+/* ---------- 6. 절대 하한 12px (11px 이하 전면 금지) ---------- */
+.rs-pill, .pl-chip, .lnb, .ikm-cat, .hsp-cat-tag, .hsp-pose-lbl, .ikm-ai, .hsp-ai-cap, .ia-badge, .pl-cat-t, .pl-cat-n,
+.rs-core, .znum, .ia-mw-time, .rs-eyebrow, .rs-curtain-k, .rs-curtain-h, .rs-curtain-hint, .fta-hours, .fta-tag, .ikm-soon,
+.pl-s, .use-step, .use-tag, .ta-board, .pl-seg-b, .exp-tag, .exp-meta, .exp-how, .exp-more, .tc-lbl, .hsp-ess-go, .lf-n,
+.bnav-l, .ta-fare, .ta-link, .rs-count, .use-d, .rs-num, .ikm-stars, .ikm-alt, .ikm-btn-lbl, .rs-count b, .fta-legal,
+.fta-legallink, .fta-copy, .ms-chip, .ms-hours, .ms-btn, .ms-note, .kto-tag, .kto-src, .kto-srcb, .ktl-chip, .ktl-badge,
+.hsp-sub, .hsp-sortnote, .hsp-sortlbl, .hsp-lt-count, .hsp-more summary, .hsp-was, .hsp-hours, .hsp-addrline, .hsp-metro,
+.hsp-pose p, .ia-mw-tt small, .ia-mw-mi span, .ia-mw-day li, .ia-mw-dayn, .ia-mw-stx p, .ia-mw-note, .ia-ph span,
+.tc-note, .ikm-starnote, .ia-chk-tx small, .expd-meta, .ta-drop-badge, .lf-links, .lf-steps li div, .law360-steps li div{
+  font-size:12px !important;
+}
+.rs-eyebrow{ letter-spacing:.1em; }
+html[lang="ko"] .rs-eyebrow{ letter-spacing:.02em; }
+.tl-chip, .tl-chip span, .tl-grid span{ font-size:12px !important; line-height:1.45 !important; }
+.ikm-region{ font-size:12.5px !important; }
+.hsp-app-l, .hsp-app-t, .hsp-glinks, .ia-sos-disc, .ia-sos-disc p, .ia-connect, .ia-connect b, .ia-connect span{ font-size:12px !important; }
+.fta-copy{ font-size:12px !important; }
+.ikm .ikm-fbcard .ikm-btnrow2 .ikm-btn2{ font-size:12px !important; }
+/* 12px로 올린 배지들이 줄바꿈으로 레이아웃을 밀지 않게 */
+.rs-pill, .pl-chip, .ia-badge, .hsp-cat-tag, .hsp-pose-lbl, .ikm-cat, .ikm-ai, .hsp-ai-cap, .tl-chip, .lnb{ line-height:1.35; }
+/* 2차: 남은 소형 라벨 12px 고정 */
+.tl-chip small, .install-pill span, .ikm-pill b, .ikm-region b, .sh-k, .use-k, .hw-kick, .hw-tag, .hw-note, .ta-kicker,
+.ta-dest-hint, .ta-note, .tl-k, .tl-note, .tc-k, .tc-pill, .ia-tm-k, .pl-lbl, .pl-note, .hsp-ghero-note, .ia-chk-prog,
+.law360-k, .law360-quote, .law360-note, .lf-badge, .lf-note, .expd-meta, .hsp-lt-label{ font-size:12px !important; }
+.fta-biz, .fta-biz span, .fta-biz b{ font-size:12px !important; line-height:1.65 !important; }
+.hw-note, .ta-note, .tl-note, .law360-note, .lf-note, .ta-dest-hint{ line-height:1.6 !important; }
+/* 설명·메타 텍스트는 모바일에서도 읽기 쉽게 13.5px */
+.hsp-pose p, .hsp-hours, .hsp-addrline, .exp-meta, .exp-how, .ia-mw-stx p, .ia-mw-day li, .ia-mw-mi span,
+.law360-steps li div, .law360-steps li p, .lf-steps li div, .lf-steps li p, .lf-links a, .ia-chk-tx small, .expd-meta, .hsp-metro{ font-size:13.5px !important; line-height:1.6 !important; }
+@media (min-width:761px){ .hsp-pose p, .hsp-hours, .hsp-addrline, .exp-meta, .exp-how, .ia-mw-stx p, .ia-mw-day li, .ia-mw-mi span, .law360-steps li div, .law360-steps li p, .lf-steps li div, .lf-steps li p, .lf-links a, .ia-chk-tx small{ font-size:14px !important; } }
+.hsp-app small, .hsp-app a, .hsp-app-t small, .hsp-app-l a, .hsp-glinks a{ font-size:12px !important; line-height:1.45 !important; }
+/* ---------- 7. KNTO풍 여백 · 라운드 · 그림자 다듬기 ---------- */
+.zsub{ max-width:780px; color:var(--rg-sub); }
+.zone-head{ margin-bottom:10px; }
+.pblock{ margin-top:clamp(26px,4vw,44px); }
+/* ---------- 8. KTO 정책 · 공식 정보 허브 ---------- */
+.kto-hub{ max-width:1180px; margin:26px auto 6px; padding:0 20px; }
+.kto-head{ margin:0 0 16px; }
+.kto-k{ display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.12em; color:var(--rg-blue-ink); text-transform:uppercase; }
+.kto-k::before{ content:""; width:18px; height:2px; border-radius:2px; background:var(--rg-blue); }
+.kto-t{ margin:6px 0 6px; color:var(--rg-ink); font-weight:800; }
+.kto-s{ margin:0; color:var(--rg-sub); max-width:820px; }
+.kto-grid{ display:grid; grid-template-columns:1.25fr 1fr; gap:14px; }
+.kto-card{ background:#fff; border:1px solid var(--rg-line); border-radius:16px; padding:20px 22px; box-shadow:0 2px 12px rgba(16,24,40,.05); }
+.kto-card-head{ display:flex; align-items:center; gap:12px; margin-bottom:14px; }
+.kto-ico{ flex:0 0 auto; width:40px; height:40px; border-radius:12px; background:var(--rg-blue-tint); color:var(--rg-blue-ink); display:inline-flex; align-items:center; justify-content:center; }
+.kto-ico svg, .kto-off-ico svg, .ms-ico svg, .ktl-ico svg, .ktl-leg-ico svg, .hw-ico svg{ width:22px; height:22px; display:block; }
+.kto-card-t{ margin:0; color:var(--rg-ink); font-weight:800; }
+.kto-tag{ display:inline-block; margin-top:3px; font-weight:700; color:var(--rg-blue-ink); background:var(--rg-blue-tint); border-radius:999px; padding:2px 9px; }
+.kto-tl{ list-style:none; margin:0; padding:0; }
+.kto-tl li{ position:relative; padding:0 0 12px 22px; }
+.kto-tl li:last-child{ padding-bottom:0; }
+.kto-tl li::before{ content:""; position:absolute; left:3px; top:6px; width:10px; height:10px; border-radius:50%; background:var(--rg-blue); box-shadow:0 0 0 3px #E2ECFF; }
+.kto-tl li.is-gold::before{ background:var(--rg-gold); box-shadow:0 0 0 3px #FBF1D6; }
+.kto-tl li::after{ content:""; position:absolute; left:7px; top:20px; bottom:-2px; width:2px; background:#DCE4F5; border-radius:2px; }
+.kto-tl li:last-child::after{ display:none; }
+.kto-tl b{ display:block; font-weight:800; color:var(--rg-ink); }
+.kto-tl span{ display:block; color:var(--rg-mute); margin-top:2px; }
+.kto-src{ display:inline-flex; align-items:center; gap:6px; margin-top:12px; font-weight:700; color:var(--rg-blue-ink); text-decoration:none; }
+.kto-src:hover{ text-decoration:underline; }
+.kto-src svg{ width:14px; height:14px; flex:0 0 auto; }
+.kto-zone-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:10px 0 10px; }
+.kto-zc{ display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:5px 11px; font-size:12px; font-weight:700; background:var(--rg-tint); color:#475569; }
+.kto-zc.is-on{ background:var(--rg-blue-tint); color:var(--rg-blue-ink); }
+.kto-zc.is-soon{ background:#fff; border:1px dashed #C9D0DB; color:#6B7684; }
+.kto-zone-p{ margin:8px 0 0; color:var(--rg-sub); font-size:var(--rg-body); line-height:1.6; }
+.kto-zone-note{ margin:8px 0 0; color:var(--rg-sub); font-size:12px; line-height:1.55; }
+.kto-official{ grid-column:1 / -1; }
+.kto-off-grid{ display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:10px; }
+.kto-off{ display:flex; flex-direction:column; gap:6px; padding:14px; border-radius:14px; border:1px solid var(--rg-line); background:#fff; text-decoration:none; color:inherit; transition:border-color .15s ease, background-color .15s ease, transform .15s ease; }
+.kto-off:hover{ border-color:var(--rg-blue); background:#F8FAFF; transform:translateY(-1px); }
+.kto-off-top{ display:flex; align-items:center; justify-content:space-between; }
+.kto-off-ico{ width:34px; height:34px; border-radius:10px; background:var(--rg-tint); display:inline-flex; align-items:center; justify-content:center; color:#334155; }
+.kto-off-ico svg{ width:19px; height:19px; }
+.kto-off em{ font-style:normal; font-size:12px; font-weight:700; color:var(--rg-blue-ink); }
+.kto-off em svg{ width:16px; height:16px; display:block; }
+.kto-tels{ display:flex; flex-wrap:wrap; gap:6px; margin-top:2px; }
+.kto-tels a{ flex:1 1 auto; display:inline-flex; align-items:center; justify-content:center; min-height:34px; padding:0 10px; border-radius:999px; background:#FFF4E5; color:#8A4B08; font-size:13px; font-weight:800; text-decoration:none; }
+.kto-tels a:hover{ background:#FFE7C7; }
+.kto-off b{ font-size:15px; font-weight:800; color:var(--rg-ink); line-height:1.35; }
+.kto-off span{ color:var(--rg-mute); }
+.kto-off.is-tel .kto-off-ico{ background:#FFF4E5; color:#B45309; }
+.kto-srcbar{ display:flex; flex-wrap:wrap; gap:6px; margin-top:12px; align-items:center; }
+.kto-srcbar-k{ font-size:12px; font-weight:800; color:#475569; }
+.kto-srcb{ font-size:12px; font-weight:700; color:#334155; background:var(--rg-tint); border-radius:999px; padding:4px 10px; }
+@media (max-width:900px){
+  .kto-grid{ grid-template-columns:1fr; }
+  .kto-off-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); }
+}
+@media (max-width:520px){
+  .kto-hub{ padding:0 14px; }
+  .kto-card{ padding:16px 16px; border-radius:14px; }
+  .kto-off b{ font-size:14.5px; }
+}
+/* ---------- 9. 무신사 오프라인 스토어 (03 쇼핑) ---------- */
+#musinsaCard, #kakaoTTransit{ grid-column:1 / -1; }
+#pbShopTips > .ms-card{ grid-column:1 / -1; }
+.ms-card{ background:#fff; border:1px solid var(--rg-line); border-radius:18px; padding:clamp(18px,2.6vw,28px); margin-top:18px; box-shadow:0 2px 14px rgba(16,24,40,.05); }
+.ms-head{ margin-bottom:14px; }
+.ms-k{ display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.1em; color:#C23E60; text-transform:uppercase; }
+.ms-k::before{ content:""; width:18px; height:2px; border-radius:2px; background:#EC6D8A; }
+.ms-title{ margin:6px 0 6px; color:var(--rg-ink); font-weight:800; }
+.ms-sub{ margin:0; color:var(--rg-sub); max-width:820px; }
+.ms-grid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:12px; margin-top:14px; }
+.ms-store{ display:flex; flex-direction:column; gap:8px; background:#fff; border:1px solid var(--rg-line); border-radius:14px; padding:14px; }
+.ms-store:hover{ border-color:#F3A6B8; }
+.ms-store-top{ display:flex; align-items:flex-start; gap:10px; }
+.ms-ico{ flex:0 0 auto; width:36px; height:36px; border-radius:10px; background:#FFF1F4; color:#C23E60; display:inline-flex; align-items:center; justify-content:center; }
+.ms-ico svg{ width:19px; height:19px; }
+.ms-name{ margin:0; color:var(--rg-ink); font-weight:800; line-height:1.36; }
+.ms-chip{ display:inline-block; margin-top:3px; font-weight:700; color:#9D174D; background:#FFE4EA; border-radius:999px; padding:1px 8px; }
+.ms-meta{ display:flex; flex-direction:column; gap:4px; margin:0; }
+.ms-row{ display:flex; align-items:center; gap:6px; color:var(--rg-sub); font-size:var(--rg-body); line-height:1.6; }
+html[lang="th"] .ms-row{ line-height:1.72; }
+.ms-row svg{ flex:0 0 auto; width:16px; height:16px; color:#94A3B8; }
+.ms-row b{ font-weight:700; color:var(--rg-ink); }
+.ms-btns{ display:flex; gap:6px; margin-top:auto; padding-top:8px; }
+.ms-btn{ flex:1 1 0; display:inline-flex; align-items:center; justify-content:center; gap:5px; height:38px; border-radius:10px; border:1px solid var(--rg-line); background:#fff; color:var(--rg-ink); font-weight:700; text-decoration:none; cursor:pointer; font-family:inherit; padding:0 6px; white-space:nowrap; }
+.ms-btn:hover{ border-color:var(--rg-blue); background:#F8FAFF; }
+.ms-btn{ font-size:13.5px !important; }
+@media (min-width:761px){ .ms-btn{ font-size:14px !important; } }
+.ms-btn svg{ width:15px; height:15px; }
+.ms-btn.ms-naver{ border-color:#E1E6F6; }
+.ms-btn.ms-kakao{ border-color:#F6E7A1; background:#FFFDF3; }
+.ms-note{ margin:14px 0 0; color:var(--rg-sub); background:var(--rg-tint); border-radius:12px; padding:12px 14px; }
+.ms-note b{ color:var(--rg-ink); }
+@media (max-width:960px){ .ms-grid{ grid-template-columns:repeat(2,minmax(0,1fr)); } }
+@media (max-width:560px){ .ms-grid{ grid-template-columns:1fr; } .ms-btns{ flex-wrap:nowrap; } }
+/* ---------- 10. 카카오 T 스타일 이동 타임라인 ---------- */
+.ktl{ background:#fff; border:1px solid var(--rg-line); border-radius:18px; padding:clamp(18px,2.6vw,28px); margin-top:16px; box-shadow:0 2px 14px rgba(16,24,40,.05); }
+.ktl-k{ display:inline-flex; align-items:center; gap:8px; font-size:12px; font-weight:800; letter-spacing:.1em; color:#0B7A5F; text-transform:uppercase; }
+.ktl-k::before{ content:""; width:18px; height:2px; border-radius:2px; background:#0F9D7A; }
+.ktl-title{ margin:6px 0 6px; color:var(--rg-ink); font-weight:800; }
+.ktl-sub{ margin:0; color:var(--rg-sub); max-width:820px; }
+.ktl-chips{ display:flex; flex-wrap:wrap; gap:6px; margin:12px 0 4px; }
+.ktl-chip{ display:inline-flex; align-items:center; gap:5px; border-radius:999px; padding:5px 11px; font-weight:700; background:var(--rg-tint); color:#334155; }
+.ktl-chip svg{ width:14px; height:14px; }
+.ktl-routes{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; margin-top:12px; }
+.ktl-route{ background:#fff; border:1px solid var(--rg-line); border-radius:16px; padding:16px 16px 14px; box-shadow:0 2px 10px rgba(16,24,40,.04); }
+.ktl-route-head{ display:flex; align-items:center; justify-content:space-between; gap:8px; margin-bottom:12px; }
+.ktl-route-t{ margin:0; color:var(--rg-ink); font-weight:800; }
+.ktl-badge{ flex:0 0 auto; font-weight:700; color:#0B7A5F; background:#E7F8F2; border-radius:999px; padding:3px 10px; white-space:nowrap; }
+.ktl-legs{ list-style:none; margin:0; padding:0; }
+.ktl-leg{ position:relative; display:flex; gap:12px; padding:0 0 14px 0; }
+.ktl-leg:last-child{ padding-bottom:0; }
+.ktl-leg::before{ content:""; position:absolute; left:15px; top:34px; bottom:-2px; width:2px; background:#E2E8F0; border-radius:2px; }
+.ktl-leg:last-child::before{ display:none; }
+.ktl-leg-ico{ flex:0 0 auto; position:relative; z-index:1; width:32px; height:32px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; background:var(--rg-tint); color:#334155; }
+.ktl-leg-ico svg{ width:18px; height:18px; }
+.ktl-leg-ico.m-plane{ background:#EEF3FF; color:#2B52D8; }
+.ktl-leg-ico.m-train{ background:#E6F4FC; color:#0079B5; }
+.ktl-leg-ico.m-subway{ background:#E3F3FC; color:#0089C0; }
+.ktl-leg-ico.m-bus{ background:#EAF7EE; color:#0B7A5F; }
+.ktl-leg-ico.m-taxi{ background:#FFF6CC; color:#7A5B00; }
+.ktl-leg-ico.m-walk{ background:#F1F5F9; color:#475569; }
+.ktl-leg-body{ flex:1 1 auto; min-width:0; }
+.ktl-leg-t{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-weight:800; color:var(--rg-ink); font-size:15px; line-height:1.4; }
+.ktl-lineb{ display:inline-flex; align-items:center; justify-content:center; min-width:24px; height:22px; padding:0 6px; border-radius:999px; color:#fff; font-size:12px; font-weight:800; line-height:1; }
+.ktl-leg-d{ margin:2px 0 0; color:var(--rg-mute); }
+.ktl-foot{ margin:14px 0 0; color:var(--rg-sub); font-size:12px; line-height:1.6; }
+.hw-n{ background:#2B52D8 !important; }
+.ktl-lineb.is-dark, .ikm-tt-lineb.is-dark{ color:#0B1220 !important; }
+/* tripHowTo 카드 — 카카오 T 카드 톤 (흰 카드 · 16px 라운드 · 타임라인 스텝) */
+.hw-card{ border-radius:16px; border:1px solid var(--rg-line); box-shadow:0 2px 10px rgba(16,24,40,.04); }
+.hw-steps li{ position:relative; }
+.hw-steps li .hw-n{ position:relative; z-index:1; }
+@media (max-width:860px){ .ktl-routes{ grid-template-columns:1fr; } .ktl-route-head{ flex-wrap:wrap; } }
+/* 지도 핫플 상세 카드 탑승 안내 (카카오 T 스타일) */
+.ikm-tt{ margin:8px 0 2px; border:1px solid var(--rg-line); border-radius:14px; background:#fff; padding:10px 12px; }
+.ikm-tt-head{ display:flex; align-items:center; gap:6px; font-size:12px; font-weight:800; color:#0B7A5F; letter-spacing:.02em; margin-bottom:6px; }
+.ikm-tt-head svg{ width:15px; height:15px; }
+.ikm-tt-row{ display:flex; align-items:center; gap:6px; flex-wrap:wrap; font-size:13px; font-weight:700; color:var(--rg-ink); line-height:1.4; }
+.ikm-tt-lineb{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:21px; padding:0 6px; border-radius:999px; color:#fff; font-size:12px; font-weight:800; }
+.ikm-tt-hint{ margin:5px 0 0; font-size:12px; color:var(--rg-mute); line-height:1.5; }
+
+</style>
 </head>
 <body>
 
@@ -2522,6 +2741,9 @@ I am Trip Regent</h2>
     <div class="rs-detail" id="rsDetail" role="region" aria-live="polite"></div>
   </section>
 
+  <!-- [2026-12-30] KTO 벤치마킹 — 국가정책 & 공식 정부제공 여행 정보 허브 (renderKtoHub) -->
+  <section class="kto-hub" id="ktoHub" aria-label="한국 정부 공식 여행 정보"></section>
+
   <!-- ================= 탭 ① · 출국 전 준비 ================= -->
   <!-- ================= 05 · 출국 전 준비물 (STEP 5) ================= -->
   <section class="mpanel" id="panelPre" role="tabpanel" aria-labelledby="mtPre" hidden>
@@ -2583,6 +2805,9 @@ I am Trip Regent</h2>
 
       <!-- [2026-12-29] ① 어디서 타고 → ② 어디서 내리고 → ③ 결제 방법 — 1·2·3 실전 카드 (공항버스 · AREX/지하철 · 택시) -->
       <section class="trip-howto" id="tripHowTo" aria-labelledby="tripHowToTitle"></section>
+
+      <!-- [2026-12-30] 카카오 T 스타일 이동 타임라인 (renderKakaoTTL) -->
+      <section class="ktl" id="kakaoTTransit" aria-labelledby="kakaoTT"></section>
 
       <!-- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 (공항리무진 5노선 + AREX 직통열차 + 하차 알림 + 목적지 1칸) -->
       <section class="trip-airport" id="tripAirportCard" aria-labelledby="tripAirportTitle"></section>
@@ -2803,6 +3028,8 @@ I am Trip Regent</h2>
           <div class="sh-buy" id="tipMustBuy"></div>
           <p class="sh-buynote" data-i18n="sh.buy.note">체크한 상품은 일정 플래너에 저장돼요.</p>
         </section>
+        <!-- [2026-12-30] 무신사(MUSINSA) 오프라인 스토어 — 100% 무료 쇼핑 정보 (renderMusinsa) -->
+        <section class="ms-card" id="musinsaCard" aria-labelledby="msTitle"></section>
       </div>
 
     </div>
@@ -5722,7 +5949,8 @@ function renderHowTo() {
     var rows = it.d.map(function (dd, i) {
       return '<li><span class="hw-n" aria-hidden="true">' + (i + 1) + '</span><div><b>' + (i + 1) + '. ' + esc(hl(H.stepLbl[i])) + '</b><p>' + esc(hl(dd)) + '</p></div></li>';
     }).join('');
-    return '<article class="hw-card"><div class="hw-head"><span class="hw-ico" aria-hidden="true">' + it.ico + '</span><b>' + esc(hl(it.name)) + '</b><span class="hw-tag">' + esc(hl(it.tag)) + '</span></div><ol class="hw-steps">' + rows + '</ol></article>';
+    var hwIcos = ['bus', 'train', 'taxi'];
+    return '<article class="hw-card"><div class="hw-head"><span class="hw-ico" aria-hidden="true">' + rgI(hwIcos[H.items.indexOf(it)] || 'bus') + '</span><b class="hw-name">' + esc(hl(it.name)) + '</b><span class="hw-tag">' + esc(hl(it.tag)) + '</span></div><ol class="hw-steps">' + rows + '</ol></article>';
   }).join('');
   box.innerHTML = '<span class="hw-kick">' + esc(H.kick) + '</span>' +
     '<h3 id="tripHowToTitle">' + esc(hl(H.title)) + '</h3>' +
@@ -5907,6 +6135,310 @@ function renderMapCompare() {
     '<p class="tl-note">' + esc(T('tc.foot')) + '</p>';
 }
 
+/* ============================================================================
+   [2026-12-30] KTO 벤치마킹 시안 — ① 국가정책·공식 정보 허브 ② 무신사 무료 쇼핑 정보
+                        ③ 카카오 T 스타일 이동 타임라인 (04 대중교통)
+   · 100% 무료 정보 · 판매·예약·결제 버튼 없음
+   ============================================================================ */
+var RG_ICON = {
+  flag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M4 22V4"/><path d="M4 4h13l-2 4 2 4H4"/></svg>',
+  globe: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M3 12h18"/><path d="M12 3a14.5 14.5 0 0 1 0 18"/><path d="M12 3a14.5 14.5 0 0 0 0 18"/></svg>',
+  phone: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1 1 .4 1.9.7 2.8a2 2 0 0 1-.5 2.1L8.1 9.9a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.8.7a2 2 0 0 1 1.7 2z"/></svg>',
+  cloud: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19a4.5 4.5 0 0 0 .5-8.97A6 6 0 0 0 6.3 11.1 3.5 3.5 0 0 0 7 18h10.5Z"/></svg>',
+  passport: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="2" width="16" height="20" rx="2"/><circle cx="12" cy="10" r="3"/><path d="M8.5 17h7"/></svg>',
+  train: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M12 3v8"/><path d="m8 21-2-4"/><path d="m16 21 2-4"/><path d="M8.5 15h.01"/><path d="M15.5 15h.01"/></svg>',
+  subway: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="m8 21-2-4"/><path d="m16 21 2-4"/><path d="M8.5 15h.01"/><path d="M15.5 15h.01"/><path d="M9 7h6"/></svg>',
+  bus: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="M8 15h.01"/><path d="M16 15h.01"/><path d="M7 21v-3"/><path d="M17 21v-3"/></svg>',
+  taxi: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 3h4"/><path d="M5 10l1.6-3.4A2 2 0 0 1 8.4 5.5h7.2a2 2 0 0 1 1.8 1.1L19 10"/><rect x="3" y="10" width="18" height="7" rx="2"/><path d="M7 14h.01"/><path d="M17 14h.01"/><path d="M5 17v2"/><path d="M19 17v2"/></svg>',
+  walk: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="4.5" r="1.7"/><path d="m9 21 2.5-5.5L10 12l3-2 3 2.5 1.5.5"/><path d="m6 9 4-1.5 4 1.5 3 4"/><path d="M10 12.5 8.5 16 10 21"/></svg>',
+  plane: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.8 19.2 16 11l3.5-3.5C21 6 21.5 4 21 3c-1-.5-3 0-4.5 1.5L13 8 4.8 6.2c-.5-.1-.9.1-1.1.5l-.3.5c-.2.5-.1 1 .3 1.3L9 12l-2 3H4l-1 1 3 2 2 3 1-1v-3l3-2 3.5 5.3c.3.4.8.5 1.3.3l.5-.2c.4-.3.6-.7.5-1.2z"/></svg>',
+  card: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="2" y="5" width="20" height="14" rx="3"/><path d="M2 10h20"/><path d="M6 15h4"/></svg>',
+  pin: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 6-8 12-8 12s-8-6-8-12a8 8 0 0 1 16 0Z"/><circle cx="12" cy="10" r="3"/></svg>',
+  clock: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg>',
+  ext: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 17 17 7"/><path d="M8 7h9v9"/></svg>',
+  copy: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="9" y="9" width="12" height="12" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>',
+  siren: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M7 18v-5a5 5 0 0 1 10 0v5"/><rect x="5" y="18" width="14" height="3" rx="1"/><path d="M12 5V3"/><path d="m5 7-2-2"/><path d="m19 7 2-2"/></svg>',
+  db: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><ellipse cx="12" cy="5" rx="8" ry="3"/><path d="M4 5v6c0 1.7 3.6 3 8 3s8-1.3 8-3V5"/><path d="M4 11v6c0 1.7 3.6 3 8 3s8-1.3 8-3v-6"/></svg>',
+  map: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14"/><path d="M15 6v14"/></svg>',
+  bag: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M6 8h12l1 12H5L6 8Z"/><path d="M9 8V6a3 3 0 0 1 6 0v2"/></svg>',
+  verify: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3 4.5 6v6c0 4.2 3.2 7.4 7.5 9 4.3-1.6 7.5-4.8 7.5-9V6L12 3Z"/><path d="m8.8 12 2.2 2.2 4.2-4.4"/></svg>'
+};
+function rgI(n){ return RG_ICON[n] || ''; }
+
+/* ---------------- ① KTO 정책 · 공식 정보 허브 ---------------- */
+var KTO_PR_URL = 'https://knto.or.kr/pressRelease/551017';
+var KTO_HUB = {
+  k: 'KOREA TOURISM · OFFICIAL INFO',
+  t: { ko: '한국 정부가 제공하는 공식 여행 정보', en: 'Official Korea travel information from the Korean government', th: 'ข้อมูลท่องเที่ยวเกาหลีจากรัฐบาลอย่างเป็นทางการ' },
+  s: { ko: '한국관광공사(KTO)가 2026년 12월 24일 발표한 2027~2029 관광 정책 방향과, 외국인 여행자가 무료로 바로 쓸 수 있는 공식 지원 창구를 한곳에 모았어요. 공식 출처에서 직접 확인한 정보만 담았어요.',
+       en: 'On 24 December 2026 the Korea Tourism Organization (KTO) announced its 2027–2029 tourism direction. Here are those targets along with the official, free help channels for international travellers — only what we checked on official sources.',
+       th: 'ททท.เกาหลี (KTO) ประกาศทิศทางท่องเที่ยวปี 2027–2029 เมื่อ 24 ธ.ค. 2026 นี่คือเป้าหมายเหล่านั้น พร้อมช่องทางช่วยเหลือทางการที่นักท่องเที่ยวต่างชาติใช้ได้ฟรี — รวบรวมเฉพาะข้อมูลที่ตรวจสอบจากแหล่งทางการแล้ว' },
+  policy: {
+    t: { ko: '2027~2029 한국관광공사 정책 로드맵', en: 'KTO policy roadmap 2027–2029', th: 'แผนนโยบาย KTO ปี 2027–2029' },
+    tag: { ko: '출처 · KTO 보도자료 2026-12-24', en: 'Source · KTO press release, 24 Dec 2026', th: 'ที่มา · ข่าวประชาสัมพันธ์ KTO 24 ธ.ค. 2026' },
+    items: [
+      { b: { ko: '2028년 방한객 3,000만 명 · 지역 입국 1,000만 명', en: '30 million visitors and 10 million regional arrivals by 2028', th: 'นักท่องเที่ยว 30 ล้านคน และเข้าประเทศทางภูมิภาค 10 ล้านคน ภายในปี 2028' },
+        s: { ko: '2026-12-07 제12차 국가관광전략회의에서 정부가 제시한 목표', en: 'Target set by the government at the 12th National Tourism Strategy Meeting (7 Dec 2026)', th: 'เป้าหมายที่รัฐบาลกำหนดในการประชุมยุทธศาสตร์การท่องเที่ยวแห่งชาติครั้งที่ 12 (7 ธ.ค. 2026)' } },
+      { gold: true,
+        b: { ko: '수도권 : 지역 방문 비중 5 : 5 (2029년까지)', en: 'Capital area : regions = 5 : 5 by 2029', th: 'สัดส่วนการเยือนพื้นที่ 수도권 : ภูมิภาค = 5 : 5 ภายในปี 2029' },
+        s: { ko: '현재 약 7 : 3 — 한국관광공사가 2026-12-24 발표', en: 'Currently about 7 : 3 — announced by KTO on 24 Dec 2026', th: 'ปัจจุบันราว 7 : 3 — KTO ประกาศเมื่อ 24 ธ.ค. 2026' } },
+      { b: { ko: '지방공항 중심 5대 관광권', en: 'Five regional tourism zones centred on provincial airports', th: '5 เขตท่องเที่ยวภูมิภาคที่ยึดสนามบินต่างจังหวัด' },
+        s: { ko: '청주 · 김해 · 대구 · 양양 등 지방공항 중심, 광역 관광권 협의체 정례화', en: 'Cheongju, Gimhae, Daegu, Yangyang and other provincial airports — with regular wide-area tourism councils', th: 'เน้นสนามบินช็องจู · คิมแฮ · แดกู · ยางยาง และอื่น ๆ พร้อมจัดประชุมสภาท่องเที่ยวระดับภูมิภาคเป็นประจำ' } },
+      { b: { ko: '2027년 1월 1일 조직개편', en: 'Organisation reshuffle from 1 January 2027', th: 'ปรับโครงสร้างองค์กร 1 ม.ค. 2027' },
+        s: { ko: '지역콘텐츠본부 · 마케팅본부로 재편, 관광브랜드실 신설', en: 'Reorganised into Regional Content HQ and Marketing HQ, plus a new Tourism Brand Office', th: 'ปรับเป็นสำนักคอนเทนต์ภูมิภาคและสำนักการตลาด พร้อมตั้งสำนักงานแบรนด์ท่องเที่ยวแห่งใหม่' } },
+      { b: { ko: '2027년 2월 AI 여행비서(가칭) 공개 예정', en: 'AI travel assistant (working name) due in February 2027', th: 'ผู้ช่วยท่องเที่ยว AI (ชื่อชั่วคราว) เปิดตัว ก.พ. 2027' },
+        s: { ko: 'KTO 12개 플랫폼 데이터 결합 · 2월 2일 사업설명회 예정', en: 'Combines data from 12 KTO platforms · business briefing slated for 2 February', th: 'รวมข้อมูลจาก 12 แพลตฟอร์มของ KTO · แถลงแผนธุรกิจ 2 ก.พ.' } }
+    ],
+    src: { ko: '한국관광공사 보도자료 원문 보기', en: 'Read the KTO press release', th: 'อ่านข่าวประชาสัมพันธ์ KTO ฉบับเต็ม' }
+  },
+  zone: {
+    t: { ko: 'I am Trip Regent 5대 권역 확장 계획', en: 'I am Trip Regent 5-region expansion plan', th: 'แผนขยาย 5 ภูมิภาคของ I am Trip Regent' },
+    tag: { ko: '우리 계획 · 정책 방향 연계', en: 'Our plan · aligned with the policy direction', th: 'แผนของเรา · สอดคล้องกับทิศทางนโยบาย' },
+    chips: [
+      { on: true, t: { ko: '서울권 30곳 · 운영 중', en: 'Seoul · 30 places · live', th: 'โซล 30 แห่ง · เปิดใช้แล้ว' } },
+      { soon: true, t: { ko: '부산권 준비 중', en: 'Busan · coming soon', th: 'ปูซาน · เร็ว ๆ นี้' } },
+      { soon: true, t: { ko: '제주권 준비 중', en: 'Jeju · coming soon', th: 'เชจู · เร็ว ๆ นี้' } },
+      { soon: true, t: { ko: '강원권 준비 중', en: 'Gangwon · coming soon', th: 'คังวอน · เร็ว ๆ นี้' } },
+      { soon: true, t: { ko: '경주권 준비 중', en: 'Gyeongju · coming soon', th: 'คยองจู · เร็ว ๆ นี้' } },
+      { soon: true, t: { ko: '전주권 준비 중', en: 'Jeonju · coming soon', th: 'ชอนจู · เร็ว ๆ นี้' } }
+    ],
+    p: { ko: '지금은 서울권 핫플 30곳을 지도와 일정 플래너로 먼저 안내하고 있어요. KTO가 밝힌 5 : 5 지역관광 방향에 맞춰 부산 · 제주 · 강원 · 경주 · 전주 5개 권역으로 차례로 넓혀 갈게요.',
+         en: 'We start with 30 Seoul hotspots on the map and trip planner. Following KTO’s 5 : 5 regional tourism goal, we will expand to five regions — Busan, Jeju, Gangwon, Gyeongju and Jeonju — one by one.',
+         th: 'ตอนนี้เราดูแลพิกัดโซล 30 แห่งบนแผนที่และวางแผนเที่ยวก่อน ตามทิศทางท่องเที่ยวภูมิภาค 5 : 5 ของ KTO เราจะขยายไป 5 ภูมิภาค — ปูซาน · เชจู · คังวอน · คยองจู · ชอนจู — ตามลำดับ' },
+    note: { ko: '※ 이 확장 계획은 I am Trip Regent의 자체 계획이며, 한국관광공사의 공식 사업이 아니에요.', en: '※ This expansion is I am Trip Regent’s own plan — not an official KTO programme.', th: '※ แผนขยายนี้เป็นแผนของ I am Trip Regent เอง ไม่ใช่โครงการทางการของ KTO' }
+  },
+  off: {
+    t: { ko: '외국인 여행객 공식 무료 지원 허브', en: 'Official free support hub for travellers', th: 'ศูนย์รวมความช่วยเหลือฟรีทางการสำหรับนักท่องเที่ยว' },
+    tag: { ko: '공식 직통 링크 · 2026-12-30 확인', en: 'Official direct links · checked 30 Dec 2026', th: 'ลิงก์ทางการโดยตรง · ตรวจสอบ 30 ธ.ค. 2026' },
+    items: [
+      { ico: 'siren', b: '1330 관광통역안내', href: 'https://english.visitkorea.or.kr/svc/contents/infoHtmlView.do?vcontsId=140632',
+        s: { ko: '전화 1330 (한국) · +82-2-1330 (해외). 관광안내·통역·불편신고. 한국어·영어·일본어·중국어 24시간, 태국어 08:00~19:00', en: 'Call 1330 (in Korea) · +82-2-1330 (from abroad). Tourist info, interpretation, complaints. Korean·English·Japanese·Chinese 24h; Thai 08:00–19:00', th: 'โทร 1330 (ในเกาหลี) · +82-2-1330 (จากต่างประเทศ) ข้อมูลInterpretation · ร้องเรียน เกาหลี·อังกฤษ·ญี่ปุ่น·จีน 24 ชม. ไทย 08:00–19:00' },
+        lbl: { ko: 'VisitKorea 1330 안내', en: 'VisitKorea 1330 guide', th: 'คู่มือ 1330 บน VisitKorea' } },
+      { ico: 'globe', b: 'VisitKorea', href: 'https://korean.visitkorea.or.kr/', hrefEn: 'https://english.visitkorea.or.kr/',
+        s: { ko: '한국관광공사 공식 관광 포털 — 관광지·축제·숙박·추천 코스', en: 'KTO’s official tourism portal — attractions, festivals, stays, suggested routes', th: 'พอร์ทัลท่องเที่ยวทางการของ KTO — สถานที่ เทศกาล ที่พัก เส้นทางแนะนำ' },
+        lbl: { ko: 'visitkorea.or.kr', en: 'english.visitkorea.or.kr', th: 'english.visitkorea.or.kr' } },
+      { ico: 'plane', b: '인천국제공항', href: 'https://www.airport.kr/',
+        s: { ko: '공식 홈페이지 — 터미널 안내·시설·교통', en: 'Official site — terminals, facilities, transport', th: 'เว็บทางการ — อาคารผู้โดยสาร สิ่งอำนวยความสะดวก การเดินทาง' },
+        lbl: { ko: 'airport.kr', en: 'airport.kr', th: 'airport.kr' } },
+      { ico: 'train', b: 'AREX 공항철도', href: 'https://www.airportrailroad.com/',
+        s: { ko: '직통열차 서울역~인천공항 T1 43분 · T2 51분 (공식 소요시간)', en: 'Express train: Seoul Stn–Incheon Airport T1 43 min · T2 51 min (official)', th: 'รถด่วน: โซล–อินชอน T1 43 นาที · T2 51 นาที (ทางการ)' },
+        lbl: { ko: 'airportrailroad.com', en: 'airportrailroad.com', th: 'airportrailroad.com' } },
+      { ico: 'cloud', b: '기상청 날씨누리', href: 'https://www.weather.go.kr/',
+        s: { ko: '한국 공식 날씨 예보', en: 'Official Korean weather forecast', th: 'พยากรณ์อากาศทางการของเกาหลี' },
+        lbl: { ko: 'weather.go.kr', en: 'weather.go.kr', th: 'weather.go.kr' } },
+      { ico: 'passport', b: '하이코리아 (출입국·외국인청)', href: 'https://www.hikorea.go.kr/',
+        s: { ko: '체류·출입국 안내, 외국인종합안내센터 1345', en: 'Stay and immigration info, Foreigner Information Centre 1345', th: 'ข้อมูลการพำนักและตรวจคนเข้าเมือง ศูนย์ข้อมูลชาวต่างชาติ 1345' },
+        lbl: { ko: 'hikorea.go.kr', en: 'hikorea.go.kr', th: 'hikorea.go.kr' } },
+      { ico: 'db', b: 'TourAPI (한국관광공사)', href: 'https://api.visitkorea.or.kr/',
+        s: { ko: '한국관광공사 공식 관광 데이터 오픈 API', en: 'KTO’s official open tourism data API', th: 'API ข้อมูลท่องเที่ยวเปิดทางการของ KTO' },
+        lbl: { ko: 'api.visitkorea.or.kr', en: 'api.visitkorea.or.kr', th: 'api.visitkorea.or.kr' } }
+    ],
+    tel: {
+      b: { ko: '긴급 전화', en: 'Emergency numbers', th: 'เบอร์ฉุกเฉิน' },
+      s: { ko: '112 경찰 · 119 소방·구급 · 1345 외국인종합안내', en: '112 Police · 119 Fire & ambulance · 1345 Foreigner help', th: '112 ตำรวจ · 119 ดับเพลิง·รถพยาบาล · 1345 ช่วยเหลือชาวต่างชาติ' },
+      lbl: { ko: '눌러서 바로 걸기', en: 'Tap to call', th: 'แตะเพื่อโทร' }
+    }
+  },
+  srcs: {
+    k: { ko: '확인한 공식 출처', en: 'Official sources checked', th: 'แหล่งทางการที่ตรวจสอบ' },
+    list: ['한국관광공사 knto.or.kr', 'VisitKorea visitkorea.or.kr', '인천국제공항 airport.kr', 'AREX airportrailroad.com', '기상청 weather.go.kr', '하이코리아 hikorea.go.kr', 'TourAPI api.visitkorea.or.kr'],
+    d: { ko: '2026-12-30 확인 · 확인되지 않은 수치와 혜택은 넣지 않았어요.', en: 'Checked 30 Dec 2026 · unverified figures and benefits are left out.', th: 'ตรวจสอบ 30 ธ.ค. 2026 · ไม่ใส่ตัวเลขหรือสิทธิประโยชน์ที่ยืนยันไม่ได้' }
+  }
+};
+function renderKtoHub(){
+  var box = el('ktoHub'); if (!box) return;
+  var H = KTO_HUB;
+  var pol = H.policy.items.map(function(it){
+    return '<li' + (it.gold ? ' class="is-gold"' : '') + '><b>' + esc(hl(it.b)) + '</b><span>' + esc(hl(it.s)) + '</span></li>';
+  }).join('');
+  var zchips = H.zone.chips.map(function(c){
+    return '<span class="kto-zc' + (c.on ? ' is-on' : ' is-soon') + '">' + esc(hl(c.t)) + '</span>';
+  }).join('');
+  var offs = H.off.items.map(function(it){
+    var href = (lang === 'ko') ? it.href : (it.hrefEn || it.href);
+    return '<a class="kto-off" href="' + esc(href) + '" target="_blank" rel="noopener">' +
+      '<div class="kto-off-top"><span class="kto-off-ico">' + rgI(it.ico) + '</span><em>' + rgI('ext') + '</em></div>' +
+      '<b>' + esc(it.b) + '</b><span>' + esc(hl(it.s)) + '</span></a>';
+  }).join('');
+  var tel = '<div class="kto-off is-tel"><div class="kto-off-top"><span class="kto-off-ico">' + rgI('phone') + '</span></div>' +
+    '<b>' + esc(hl(H.off.tel.b)) + '</b><span>' + esc(hl(H.off.tel.s)) + '</span>' +
+    '<div class="kto-tels"><a href="tel:112">112</a><a href="tel:119">119</a><a href="tel:1345">1345</a></div></div>';
+  var srcs = H.srcs.list.map(function(x){ return '<span class="kto-srcb">' + esc(x) + '</span>'; }).join('');
+  box.innerHTML =
+    '<div class="kto-head">' +
+      '<span class="kto-k">' + esc(H.k) + '</span>' +
+      '<h2 class="kto-t" id="ktoHubT">' + esc(hl(H.t)) + '</h2>' +
+      '<p class="kto-s">' + esc(hl(H.s)) + '</p>' +
+    '</div>' +
+    '<div class="kto-grid">' +
+      '<article class="kto-card kto-policy">' +
+        '<div class="kto-card-head"><span class="kto-ico">' + rgI('flag') + '</span><div><h3 class="kto-card-t">' + esc(hl(H.policy.t)) + '</h3><span class="kto-tag">' + esc(hl(H.policy.tag)) + '</span></div></div>' +
+        '<ol class="kto-tl">' + pol + '</ol>' +
+        '<a class="kto-src" href="' + KTO_PR_URL + '" target="_blank" rel="noopener">' + rgI('ext') + ' ' + esc(hl(H.policy.src)) + '</a>' +
+      '</article>' +
+      '<article class="kto-card kto-zone">' +
+        '<div class="kto-card-head"><span class="kto-ico">' + rgI('pin') + '</span><div><h3 class="kto-card-t">' + esc(hl(H.zone.t)) + '</h3><span class="kto-tag">' + esc(hl(H.zone.tag)) + '</span></div></div>' +
+        '<div class="kto-zone-chips">' + zchips + '</div>' +
+        '<p class="kto-zone-p">' + esc(hl(H.zone.p)) + '</p>' +
+        '<p class="kto-zone-note">' + esc(hl(H.zone.note)) + '</p>' +
+      '</article>' +
+      '<article class="kto-card kto-official">' +
+        '<div class="kto-card-head"><span class="kto-ico">' + rgI('verify') + '</span><div><h3 class="kto-card-t">' + esc(hl(H.off.t)) + '</h3><span class="kto-tag">' + esc(hl(H.off.tag)) + '</span></div></div>' +
+        '<div class="kto-off-grid">' + offs + tel + '</div>' +
+        '<div class="kto-srcbar"><span class="kto-srcbar-k">' + esc(hl(H.srcs.k)) + '</span>' + srcs + '</div>' +
+        '<p class="kto-zone-note">' + esc(hl(H.srcs.d)) + '</p>' +
+      '</article>' +
+    '</div>';
+}
+
+/* ---------------- ② 무신사(MUSINSA) 오프라인 스토어 — 무료 쇼핑 정보 ---------------- */
+var MS_STORES = [
+  { ko: '무신사 스토어 성수 @대림창고', en: 'Musinsa Store Seongsu @Daelim Changgo', th: 'มูซินซา สโตร์ ซองซู @แทลิมชังโก', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 성동구 성수이로 74', hours: '11:00–22:00' },
+  { ko: '무신사 스토어 홍대', en: 'Musinsa Store Hongdae', th: 'มูซินซา สโตร์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 마포구 양화로 164', hours: '11:00–23:00' },
+  { ko: '무신사 스탠다드 성수', en: 'Musinsa Standard Seongsu', th: 'มูซินซา สแตนดาร์ด ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 연무장길 83 1F–2F', hours: '11:00–22:00' },
+  { ko: '무신사 스탠다드 홍대', en: 'Musinsa Standard Hongdae', th: 'มูซินซา สแตนดาร์ด ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 마포구 양화로 144 B1–2F', hours: '11:00–23:00' },
+  { ko: '무신사 스탠다드 명동', en: 'Musinsa Standard Myeongdong', th: 'มูซินซา สแตนดาร์ด เมียงดง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 남대문로 90 1F–3F', hours: '11:00–22:00' },
+  { ko: '무신사 스탠다드 명동중앙', en: 'Musinsa Standard Myeongdong Jungang', th: 'มูซินซา สแตนดาร์ด เมียงดงจุงอัง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 명동8길 40 1–4F', hours: '11:00–22:00' },
+  { ko: '무신사 스탠다드 한남', en: 'Musinsa Standard Hannam', th: 'มูซินซา สแตนดาร์ด ฮันนัม', area: { ko: '한남', en: 'Hannam', th: 'ฮันนัม' }, type: { ko: '무신사 자체 브랜드 · 플래그십', en: 'Musinsa label · flagship', th: 'แบรนด์มูซินซา · แฟล็กชิป' }, addr: '서울 용산구 이태원로 255 B1–6F', hours: '11:00–21:00' },
+  { ko: '무신사 스탠다드 강남', en: 'Musinsa Standard Gangnam', th: 'มูซินซา สแตนดาร์ด คังนัม', area: { ko: '강남', en: 'Gangnam', th: 'คังนัม' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 서초구 서초대로77길 54 B2–1F', hours: '11:00–23:00' },
+  { ko: '무신사 스탠다드 서울숲 랜드마크', en: 'Musinsa Standard Seoul Forest Landmark', th: 'มูซินซา สแตนดาร์ด โซลฟอเรสต์', area: { ko: '서울숲', en: 'Seoul Forest', th: 'โซลฟอเรสต์' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 왕십리로 121 1F–3F', hours: '11:00–22:00' },
+  { ko: '무신사 메가스토어 성수', en: 'Musinsa Megastore Seongsu', th: 'มูซินซา เมก้าสโตร์ ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '대형 편집숍', en: 'Megastore', th: 'เมก้าสโตร์' }, addr: '서울 성동구 성수이로 62', hours: '11:00–22:00' },
+  { ko: '무신사 킥스 홍대', en: 'Musinsa Kicks Hongdae', th: 'มูซินซา คิกส์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '슈즈 편집숍', en: 'Sneaker store', th: 'ร้านรองเท้า' }, addr: '서울 마포구 홍익로 29', hours: '11:00–23:00' },
+  { ko: '무신사 뷰티 홍대', en: 'Musinsa Beauty Hongdae', th: 'มูซินซา บิวตี้ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: 'K-뷰티 편집숍', en: 'K-beauty store', th: 'ร้านบิวตี้เกาหลี' }, addr: '서울 마포구 홍익로 18 B1–3F', hours: '10:00–23:00' }
+];
+var MS_TXT = {
+  k: { ko: 'MUSINSA · 무료 쇼핑 정보', en: 'MUSINSA · FREE SHOPPING GUIDE', th: 'MUSINSA · ข้อมูลช้อปปิ้งฟรี' },
+  t: { ko: '무신사(MUSINSA) 오프라인 스토어 — 가볼 만한 지점', en: 'MUSINSA offline stores worth a visit', th: 'มูซินซา (MUSINSA) ออฟไลน์สโตร์ที่น่าไป' },
+  s: { ko: '태국 10~30대 여행자에게 인기 있는 무신사 오프라인 지점을 공식 스토어 페이지에서 직접 확인해 정리했어요. 판매·예약 없이 위치와 운영시간만 무료로 안내해요.',
+       en: 'We checked MUSINSA’s official store pages for the offline branches popular with Thai travellers in their teens to thirties. Free location and opening-hours info only — nothing for sale or booking here.',
+       th: 'คัดสาขาออฟไลน์มูซินซาที่นักท่องเที่ยวไทยวัย 10–30 ไปกันบ่อย จากหน้าสโตร์ทางการโดยตรง แจ้งแค่ที่ตั้งและเวลาเปิด–ปิด ฟรี ไม่มีการขายหรือจอง' },
+  hourL: { ko: '영업시간', en: 'Hours', th: 'เวลาเปิด' },
+  addrL: { ko: '주소', en: 'Address', th: 'ที่อยู่' },
+  naver: { ko: '네이버 지도', en: 'Naver Map', th: 'Naver Map' },
+  kakao: { ko: '카카오맵', en: 'KakaoMap', th: 'KakaoMap' },
+  copy: { ko: '주소 복사', en: 'Copy address', th: 'คัดลอกที่อยู่' },
+  copied: { ko: '주소를 복사했어요', en: 'Address copied', th: 'คัดลอกที่อยู่แล้ว' },
+  note: { ko: '※ I am Trip Regent는 무신사와 제휴·광고 관계가 없어요. 판매·예약을 받지 않는 100% 무료 위치·운영시간 안내이며, 주소와 시간은 무신사 공식 오프라인 스토어 페이지(2026-12-30 확인) 기준이에요. 운영시간은 바뀔 수 있으니 방문 전에 확인하세요.',
+          en: '※ I am Trip Regent is not affiliated with or sponsored by MUSINSA. This is a 100% free location and hours guide with no sales or bookings. Addresses and hours come from MUSINSA’s official offline store pages (checked 30 Dec 2026) and may change — please check before you go.',
+          th: '※ I am Trip Regent ไม่มีความเกี่ยวข้องหรือได้รับการสนับสนุนจาก MUSINSA เป็นข้อมูลที่ตั้งและเวลาเปิด–ปิดฟรี 100% ไม่มีการขายหรือจอง ที่อยู่และเวลาอ้างอิงจากหน้าสโตร์ออฟไลน์ทางการของ MUSINSA (ตรวจสอบ 30 ธ.ค. 2026) อาจเปลี่ยนแปลง โปรดตรวจสอบก่อนไป' },
+  excl: { ko: '안내 · 2026-12-24 무신사 발표: 무신사 스토어 강남점·명동점은 2027년 1월 운영을 종료할 예정이라 이 목록에서 뺐어요. 무신사 스탠다드 강남·명동·명동중앙점은 계속 운영돼요.',
+          en: 'Note · MUSINSA announced on 24 Dec 2026 that Musinsa Store Gangnam and Myeongdong will close in January 2027, so they are left out of this list. Musinsa Standard Gangnam, Myeongdong and Myeongdong Jungang continue to operate.',
+          th: 'หมายเหตุ · MUSINSA ประกาศเมื่อ 24 ธ.ค. 2026 ว่า Musinsa Store คังนัมและเมียงดงจะปิดให้บริการในม.ค. 2027 จึงไม่รวมในรายการนี้ ส่วน Musinsa Standard คังนัม · เมียงดง · เมียงดงจุงอัง ยังเปิดให้บริการตามปกติ' }
+};
+function msCopyAddr(btn){
+  var a = (btn && btn.getAttribute('data-addr')) || '';
+  var done = function(){ try { toast(hl(MS_TXT.copied)); } catch (e) {} };
+  try {
+    if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(a).then(done, function(){ msFallbackCopy(a); done(); }); return; }
+  } catch (e) {}
+  msFallbackCopy(a); done();
+}
+function msFallbackCopy(t){
+  try { var ta = document.createElement('textarea'); ta.value = t; ta.setAttribute('readonly', ''); ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0'; document.body.appendChild(ta); ta.select(); document.execCommand('copy'); document.body.removeChild(ta); } catch (e) {}
+}
+function renderMusinsa(){
+  var box = el('musinsaCard'); if (!box) return;
+  var M = MS_TXT;
+  var cards = MS_STORES.map(function(st){
+    var nm = (lang === 'ko') ? st.ko : (st.en || st.ko);
+    var q = encodeURIComponent(st.ko + ' ' + st.addr);
+    var nurl = 'https://map.naver.com/p/search/' + q;
+    var kurl = 'https://map.kakao.com/link/search/' + encodeURIComponent(st.ko);
+    var nameHtml = (lang === 'th') ? esc(hl(st.area)) + ' · ' + esc(st.ko) : esc(nm);
+    return '<article class="ms-store">' +
+      '<div class="ms-store-top"><span class="ms-ico" aria-hidden="true">' + rgI('bag') + '</span><div><h3 class="ms-name">' + nameHtml + '</h3>' +
+        '<span class="ms-chip">' + esc(hl(st.area)) + ' · ' + esc(hl(st.type)) + '</span></div></div>' +
+      '<div class="ms-meta">' +
+        '<div class="ms-row">' + rgI('clock') + '<span>' + esc(hl(M.hourL)) + ' <b>' + esc(st.hours) + '</b></span></div>' +
+        '<div class="ms-row">' + rgI('pin') + '<span>' + esc(st.addr) + '</span></div>' +
+      '</div>' +
+      '<div class="ms-btns">' +
+        '<a class="ms-btn ms-naver" href="' + esc(nurl) + '" target="_blank" rel="noopener" aria-label="' + esc(hl(M.naver)) + ' — ' + esc(st.ko) + '">' + rgI('map') + esc(hl(M.naver)) + '</a>' +
+        '<a class="ms-btn ms-kakao" href="' + esc(kurl) + '" target="_blank" rel="noopener" aria-label="' + esc(hl(M.kakao)) + ' — ' + esc(st.ko) + '">' + rgI('pin') + esc(hl(M.kakao)) + '</a>' +
+        '<button type="button" class="ms-btn ms-copy" data-addr="' + esc(st.addr) + '" onclick="msCopyAddr(this)" aria-label="' + esc(hl(M.copy)) + '">' + rgI('copy') + esc(hl(M.copy)) + '</button>' +
+      '</div>' +
+    '</article>';
+  }).join('');
+  box.innerHTML =
+    '<div class="ms-head">' +
+      '<span class="ms-k">' + esc(hl(M.k)) + '</span>' +
+      '<h2 class="ms-title" id="msTitle">' + esc(hl(M.t)) + '</h2>' +
+      '<p class="ms-sub">' + esc(hl(M.s)) + '</p>' +
+    '</div>' +
+    '<div class="ms-grid">' + cards + '</div>' +
+    '<p class="ms-note">' + esc(hl(M.note)) + '</p>' +
+    '<p class="kto-zone-note">' + esc(hl(M.excl)) + '</p>';
+}
+
+/* ---------------- ③ 카카오 T 스타일 이동 타임라인 (04 대중교통) ---------------- */
+var KTL_LINES = {
+  'AREX-X': { c: '#F15F22', t: 'AREX', dark: true }, 'AREX': { c: '#0090D2', t: 'AREX', dark: true },
+  '4': { c: '#00A4E3', t: '4', dark: true }, '2': { c: '#00A84D', t: '2', dark: true }, '1': { c: '#0052A4', t: '1' }
+};
+function ktlLum(hex){ try { var r=parseInt(hex.slice(1,3),16)/255, g=parseInt(hex.slice(3,5),16)/255, b=parseInt(hex.slice(5,7),16)/255; var f=function(v){ return v<=0.04045? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); } catch(e){ return 0; } }
+function ktlInk(hex){ return ktlLum(hex) > 0.16 ? 'color:#0B1220' : 'color:#fff'; }
+var KTL = {
+  k: 'KAKAO T STYLE · 이동 타임라인',
+  h: { ko: '공항에서 호텔까지 — 한눈에 보는 이동 타임라인', en: 'Airport to hotel — your trip at a glance', th: 'จากสนามบินถึงโรงแรม — ไทม์ไลน์การเดินทางในพริบตา' },
+  s: { ko: '카카오 T 앱처럼 출발 · 환승 · 도착을 도트와 연결선 타임라인으로 정리했어요. 수단별 아이콘과 노선 색은 서울 공식 노선 색과 맞췄어요.',
+       en: 'Like the Kakao T app, your departure, transfer and arrival are laid out on a dot-and-line timeline. Mode icons and line colours follow the official Seoul line colours.',
+       th: 'จัดขั้นตอนออกเดินทาง · เปลี่ยนสาย · ถึงที่หมายเป็นไทม์ไลน์จุดและเส้นแบบแอป Kakao T ไอคอนและสีสายตรงกับสีสายทางการของโซล' },
+  chips: [
+    { ico: 'card', t: { ko: 'T-money', en: 'T-money', th: 'T-money' } },
+    { ico: 'train', t: { ko: 'AREX 직통 43분 (서울역~T1)', en: 'AREX Express 43 min (Seoul Stn–T1)', th: 'AREX ด่วน 43 นาที (โซล–T1)' } },
+    { ico: 'subway', t: { ko: '4호선 2정거장', en: 'Line 4, 2 stops', th: 'สาย 4 สองสถานี' } },
+    { ico: 'bell', t: { ko: '네이버 지도 하차 알림', en: 'Naver Map stop alerts', th: 'แจ้งเตือนถึงป้ายใน Naver Map' } }
+  ],
+  routes: [
+    { t: { ko: '① 명동 · 남대문 숙소 가는 길', en: '① To a Myeongdong / Namdaemun hotel', th: '① ไปโรงแรมย่านเมียงดง · นัมแดมุน' },
+      badge: { ko: 'AREX 직통 43분 + 4호선 2정거장', en: 'AREX Express 43 min + Line 4, 2 stops', th: 'AREX ด่วน 43 นาที + สาย 4 สองสถานี' },
+      legs: [
+        { m: 'plane', t: { ko: '인천공항 1터미널 1F 도착', en: 'Arrive at Incheon Airport T1, 1F', th: 'ถึงสนามบินอินชอน T1 ชั้น 1F' }, d: { ko: '입국 후 1F로 나와 AREX(공항철도) 표지판을 따라 지하로 이동', en: 'After arrivals go out to 1F and follow the AREX signs down', th: 'ผ่านตม. ออกมาชั้น 1F แล้วเดินตามป้าย AREX ลงไปใต้ดิน' } },
+        { m: 'train', badge: 'AREX-X', t: { ko: 'AREX 직통열차 · 인천공항 T1 → 서울역', en: 'AREX Express · Incheon Airport T1 → Seoul Station', th: 'AREX รถด่วน · อินชอน T1 → สถานีโซล' }, d: { ko: '무정차 43분 (공항철도 공식 소요시간) · 전용 승차권 필요', en: 'Non-stop, 43 min (official AREX time) · dedicated ticket required', th: 'ไม่จอดกลางทาง 43 นาที (เวลาทางการ AREX) · ต้องมีตั๋วเฉพาะ' } },
+        { m: 'subway', badge: '4', t: { ko: '4호선 서울역 → 명동역', en: 'Line 4 · Seoul Station → Myeongdong', th: 'สาย 4 · สถานีโซล → เมียงดง' }, d: { ko: '2정거장 (회현역 경유) · 개찰구 T-money 태그', en: '2 stops (via Hoehyeon) · tap T-money at the gate', th: '2 สถานี (ผ่านโฮฮยอน) · แตะ T-money ที่ประตู' } },
+        { m: 'walk', t: { ko: '명동역 출구 → 호텔', en: 'Myeongdong Station exit → hotel', th: 'ทางออกสถานีเมียงดง → โรงแรม' }, d: { ko: '출구 번호는 네이버 지도 길찾기에서 확인하세요', en: 'Check the right exit number in Naver Map directions', th: 'ดูเลขทางออกที่ถูกต้องในเส้นทางของ Naver Map' } }
+      ] },
+    { t: { ko: '② 홍대 · 신촌 숙소 가는 길', en: '② To a Hongdae / Sinchon hotel', th: '② ไปโรงแรมย่านฮงแด · ชินชอน' },
+      badge: { ko: 'AREX 일반열차 환승 없음', en: 'AREX all-stop, no transfer', th: 'AREX ธรรมดา ไม่ต้องเปลี่ยนสาย' },
+      legs: [
+        { m: 'plane', t: { ko: '인천공항 1터미널 1F 도착', en: 'Arrive at Incheon Airport T1, 1F', th: 'ถึงสนามบินอินชอน T1 ชั้น 1F' }, d: { ko: '입국 후 1F로 나와 AREX 표지판을 따라 이동', en: 'After arrivals go out to 1F and follow the AREX signs', th: 'ผ่านตม. ออกมาชั้น 1F แล้วเดินตามป้าย AREX' } },
+        { m: 'train', badge: 'AREX', t: { ko: 'AREX 일반열차 · 인천공항 T1 → 홍대입구역', en: 'AREX all-stop · Incheon Airport T1 → Hongik Univ.', th: 'AREX ธรรมดา · อินชอน T1 → ฮงอิกแด' }, d: { ko: '환승 없이 한 번에 · T-money로 바로 탑승', en: 'Direct, no transfer · board with T-money', th: 'ตรงไม่ต้องต่อรถ · แตะ T-money ขึ้นได้เลย' } },
+        { m: 'walk', t: { ko: '홍대입구역 출구 → 호텔', en: 'Hongik Univ. Station exit → hotel', th: 'ทางออกสถานีฮงอิกแด → โรงแรม' }, d: { ko: '출구 번호는 네이버 지도 길찾기에서 확인하세요', en: 'Check the right exit number in Naver Map directions', th: 'ดูเลขทางออกที่ถูกต้องในเส้นทางของ Naver Map' } }
+      ] }
+  ],
+  foot: { ko: '※ 소요 시간은 시간대 · 교통 상황에 따라 달라질 수 있어요. 실시간 경로와 도착 안내는 네이버 지도(1순위) → 카카오맵에서 확인하세요. 이 화면은 무료 안내이며 티켓 예약·결제를 받지 않아요.',
+          en: '※ Travel times vary by time of day and traffic. Check live routes and arrivals in Naver Map (first choice) → KakaoMap. This is free information only — no ticket booking or payment here.',
+          th: '※ เวลาเดินทางขึ้นอยู่กับช่วงเวลาและการจราจร ดูเส้นทางและเวลาถึงแบบเรียลไทม์ได้ใน Naver Map (อันดับแรก) → KakaoMap หน้านี้เป็นข้อมูลฟรี ไม่มีการจองหรือชำระเงินตั๋ว' }
+};
+function renderKakaoTTL(){
+  var box = el('kakaoTTransit'); if (!box) return;
+  var K = KTL;
+  var chips = K.chips.map(function(c){ return '<span class="ktl-chip">' + rgI(c.ico === 'bell' ? 'siren' : c.ico) + esc(hl(c.t)) + '</span>'; }).join('');
+  var routes = K.routes.map(function(r){
+    var legs = r.legs.map(function(lg){
+      var lb = '';
+      if (lg.badge) { var L = KTL_LINES[lg.badge] || { c: '#334155', t: lg.badge }; lb = '<span class="ktl-lineb" style="background:' + L.c + ';' + ktlInk(L.c) + '">' + esc(L.t) + '</span>'; }
+      var ico = (lg.m === 'train') ? 'train' : (lg.m === 'subway' ? 'subway' : (lg.m === 'walk' ? 'walk' : (lg.m === 'bus' ? 'bus' : (lg.m === 'taxi' ? 'taxi' : 'plane'))));
+      return '<li class="ktl-leg"><span class="ktl-leg-ico m-' + lg.m + '" aria-hidden="true">' + rgI(ico) + '</span>' +
+        '<div class="ktl-leg-body"><div class="ktl-leg-t">' + lb + '<span>' + esc(hl(lg.t)) + '</span></div><p class="ktl-leg-d">' + esc(hl(lg.d)) + '</p></div></li>';
+    }).join('');
+    return '<article class="ktl-route"><div class="ktl-route-head"><h3 class="ktl-route-t">' + esc(hl(r.t)) + '</h3><span class="ktl-badge">' + esc(hl(r.badge)) + '</span></div><ol class="ktl-legs">' + legs + '</ol></article>';
+  }).join('');
+  box.innerHTML = '<span class="ktl-k">' + esc(K.k) + '</span>' +
+    '<h3 class="ktl-title" id="kakaoTT">' + esc(hl(K.h)) + '</h3>' +
+    '<p class="ktl-sub">' + esc(hl(K.s)) + '</p>' +
+    '<div class="ktl-chips">' + chips + '</div>' +
+    '<div class="ktl-routes">' + routes + '</div>' +
+    '<p class="ktl-foot">' + esc(hl(K.foot)) + '</p>';
+}
+/* 핫플 미니맵 지도카드 탑승 안내용 메트로 사전 (HSP_SPOTS.metro → id 사전) */
+window.TRIP_METRO = window.TRIP_METRO || {};
+(function(){
+  try {
+    (typeof HSP_SPOTS !== 'undefined' ? HSP_SPOTS : []).forEach(function (s) { if (s && s.id && s.metro) window.TRIP_METRO[s.id] = s.metro; });
+  } catch (e) {}
+})();
+
 function renderTrip() {
   renderUse();
   renderEssentials();
@@ -5918,6 +6450,9 @@ function renderTrip() {
   renderGuide();
   renderAirportCard();
   renderHowTo();
+  renderKtoHub();
+  renderMusinsa();
+  renderKakaoTTL();
   renderCommunity();
   renderIAMw();
   renderIAChecklist();

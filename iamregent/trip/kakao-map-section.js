@@ -36,6 +36,7 @@
       soon: '준비 중', soonTitle: '{r} 핫플은 준비 중이에요', soonBody: '곧 추가 예정이에요! 그동안 다른 권역의 핫플을 둘러보세요.', soonFilterTitle: '이 카테고리는 아직 준비 중이에요', soonFilterBody: '곧 추가 예정이에요! 다른 카테고리를 골라 보세요.',
       hintT: '지도에서 핫플 핀을 눌러 보세요',
       hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 · 카카오맵 · 구글맵</b> 버튼이 여기에 열려요. 버튼을 누르면 장소 상세 화면이 열려요.',
+      ttHead: '탑승 안내', ttTip: '가장 가까운 지하철역', ttHint: '네이버 지도 → 카카오맵 순서로 대중교통 길찾기를 열어 실시간 하차 알림을 켜 두세요.',
       route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
       kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '공유 문구를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
@@ -57,6 +58,7 @@
       soon: 'Coming soon', soonTitle: '{r} hotspots are coming soon', soonBody: 'Coming soon! In the meantime, explore the other regions.', soonFilterTitle: 'This category is coming soon', soonFilterBody: 'Coming soon! Try another category.',
       hintT: 'Tap a hotspot pin on the map',
       hintB: 'Photo, rating, address and <b>Naver Map · KakaoMap · Google Maps</b> buttons open here. Each button opens the place page.',
+      ttHead: 'How to get there', ttTip: 'Nearest station', ttHint: 'Open transit directions in Naver Map first, then KakaoMap, and turn on stop alerts.',
       route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Share text copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
       loading: 'Loading the map…',
@@ -77,6 +79,7 @@
       soon: 'เร็ว ๆ นี้', soonTitle: 'ฮอตสปอต{r} กำลังเตรียมการ', soonBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ระหว่างนี้ลองดูสถานที่ยอดนิยมในภูมิภาคอื่นก่อนนะคะ', soonFilterTitle: 'หมวดนี้กำลังเตรียมการ', soonFilterBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ลองเลือกหมวดอื่นก่อนนะคะ',
       hintT: 'แตะหมุดสถานที่บนแผนที่',
       hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>Naver Map · KakaoMap · Google Maps</b> จะแสดงที่นี่ กดปุ่มเพื่อเปิดหน้าสถานที่',
+      ttHead: 'วิธีไป', ttTip: 'สถานีรถไฟใต้ดินใกล้สุด', ttHint: 'เปิดเส้นทางขนส่งสาธารณะใน Naver Map ก่อน แล้วค่อย KakaoMap พร้อมเปิดแจ้งเตือนถึงป้าย',
       route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกข้อความแชร์แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
@@ -106,6 +109,7 @@
   var ICON_NAVER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#FFFFFF"/></svg>';
   var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#ikm-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
+  var ICON_TT_SUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="m8 21-2-4"/><path d="m16 21 2-4"/><path d="M8.5 15h.01"/><path d="M15.5 15h.01"/></svg>';
   var ICON_CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>';
   /* [2026-12-29] 기사님 화면 버튼 아이콘 — 앞모습 자동차 (currentColor) */
   var ICON_DRIVER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.6 11.2l1.7-4.1A2.3 2.3 0 0 1 8.5 5.6h7a2.3 2.3 0 0 1 2.2 1.5l1.7 4.1"/><rect x="2.8" y="11.2" width="18.4" height="6.6" rx="2.1"/><path d="M6.6 17.8v1.6M17.4 17.8v1.6"/><circle cx="7.4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.6" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
@@ -779,6 +783,32 @@
   /* [2026-12-29] 지도 상세 카드/시트 보조 2버튼 — 한글 주소 복사 · 기사님 화면
      · 한글 주소 복사: spot.addr(순수 한글 도로명 주소)만 클립보드로 — URL·영문·상호명 없음
      · 기사님 화면: index.html 의 100vw×100vh 초고대비 전광판(#hspDriverOv)을 그대로 호출 */
+  /* [2026-12-30] 카카오 T 스타일 탑승 안내 — 핫플 상세 카드 안 타임라인 블록 */
+  Widget.prototype.transitBoxHtml = function (s) {
+    try {
+      if (!s || !s.id) return '';
+      var M = window.TRIP_METRO || {};
+      var metro = M[s.id];
+      if (!metro || (!metro.station && !(metro.lines && metro.lines.length))) return '';
+      var T = this._t(), lang = this.lang || 'ko';
+      var st = metro.station ? (metro.station[lang] || metro.station.ko || '') : '';
+      var cols = { '1': '#0052A4', '2': '#00A84D', '3': '#EF7C1C', '4': '#00A4E3', '5': '#996CAC', '6': '#CD7C2F', '7': '#747F00', '8': '#E6186C', '9': '#BDB092', 'AREX': '#0090D2', 'GJ': '#77C4A3', 'SB': '#ECA300', 'SHIN': '#D4003B', 'UI': '#BACC50' };
+      var badges = (metro.lines || []).map(function (c) {
+        var col = cols[c] || '#334155';
+        var txt = (c === 'GJ' || c === 'SB' || c === 'SHIN' || c === 'UI') ? c : c;
+        var lum = (function(hex){ try { var r=parseInt(hex.slice(1,3),16)/255, g=parseInt(hex.slice(3,5),16)/255, b=parseInt(hex.slice(5,7),16)/255; var f=function(v){ return v<=0.04045? v/12.92 : Math.pow((v+0.055)/1.055,2.4); }; return 0.2126*f(r)+0.7152*f(g)+0.0722*f(b); } catch (e) { return 0; } })(col);
+        var crW = 1.05 / (lum + 0.05), crD = (lum + 0.05) / 0.057;
+        var st = (Math.max(crW, crD) < 4.5) ? ('background:#fff;color:#0B1220;border:2px solid ' + col) : ('background:' + col + ';' + (crD > crW ? 'color:#0B1220' : 'color:#fff'));
+        return '<span class="ikm-tt-lineb" style="' + st + '">' + txt + '</span>';
+      }).join('');
+      return '<div class="ikm-tt" data-ikm-tt>' +
+        '<div class="ikm-tt-head">' + ICON_TT_SUB + '<span>' + esc(T.ttHead || '탑승 안내') + '</span></div>' +
+        '<div class="ikm-tt-row">' + badges + '<span>' + esc(T.ttTip || '') + ' · ' + esc(st) + '</span></div>' +
+        '<p class="ikm-tt-hint">' + esc(T.ttHint || '') + '</p>' +
+      '</div>';
+    } catch (e) { return ''; }
+  };
+
   Widget.prototype.subRowHtml = function (s) {
     var T = this._t();
     var id = esc((s && s.id) || '');
@@ -976,6 +1006,7 @@
         '<h3 class="ikm-name">' + esc(name) + '</h3>' +
         '<p class="ikm-alt">' + esc(alt) + '</p>' +
         '<p class="ikm-addr"><span aria-hidden="true">📍</span><span>' + esc(area ? area + ' · ' : '') + esc(addr) + (s.phone ? ' · ☎ ' + esc(s.phone) : '') + '</span></p>' +
+        this.transitBoxHtml(s) +
         this.buttonsHtml(s) +
       '</div>' +
     '</article>';
@@ -1297,6 +1328,7 @@
         '<h4>' + esc(name) + '</h4>' +
         '<p class="ikm-alt">' + esc(alt) + '</p>' +
         '<p class="ikm-addr"><span aria-hidden="true">📍</span><span>' + esc(area ? area + ' · ' : '') + esc(addr) + (s.phone ? ' · ☎ ' + esc(s.phone) : '') + '</span></p>' +
+        this.transitBoxHtml(s) +
         this.buttonsHtml(s) +
       '</div>' +
     '</article>';
