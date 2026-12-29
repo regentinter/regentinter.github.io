@@ -29,7 +29,7 @@
       hintT: '지도에서 핫플 핀을 눌러 보세요',
       hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 길찾기 →</b> 버튼이 여기에 열려요.',
       route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
-      kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', aiBadge: 'AI 이미지',
+      kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
       fbNote: '지도를 불러오지 못했어요. 아래 목록에서 네이버 지도로 바로 길찾기 하세요.',
       pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
@@ -49,7 +49,7 @@
       hintT: 'Tap a hotspot pin on the map',
       hintB: 'Photo, rating, address and a <b>Naver Map directions →</b> button open here.',
       route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
-      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', aiBadge: 'AI image',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
       loading: 'Loading the map…',
       fbNote: 'Couldn’t load the map. Use the list below for Naver Map directions.',
       pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
@@ -68,7 +68,7 @@
       hintT: 'แตะหมุดสถานที่บนแผนที่',
       hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง Naver Map →</b> จะแสดงที่นี่',
       route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
-      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', aiBadge: 'ภาพ AI',
+      kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
       fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง Naver Map',
       pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
@@ -97,6 +97,8 @@
   var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#ikm-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var ICON_CLIP = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="8" y="2.8" width="8" height="4" rx="1.2"/><path d="M16 4.8h1.4A2.4 2.4 0 0 1 19.8 7.2v11.4a2.4 2.4 0 0 1-2.4 2.4H6.6a2.4 2.4 0 0 1-2.4-2.4V7.2A2.4 2.4 0 0 1 6.6 4.8H8"/></svg>';
+  /* [2026-12-29] 기사님 화면 버튼 아이콘 — 앞모습 자동차 (currentColor) */
+  var ICON_DRIVER = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><path d="M4.6 11.2l1.7-4.1A2.3 2.3 0 0 1 8.5 5.6h7a2.3 2.3 0 0 1 2.2 1.5l1.7 4.1"/><rect x="2.8" y="11.2" width="18.4" height="6.6" rx="2.1"/><path d="M6.6 17.8v1.6M17.4 17.8v1.6"/><circle cx="7.4" cy="14.5" r="1.1" fill="currentColor" stroke="none"/><circle cx="16.6" cy="14.5" r="1.1" fill="currentColor" stroke="none"/></svg>';
 
   // Kakao MarkerClusterer: calculator(클러스터 개수) → styles 배열 인덱스, texts(개수) → 표시 숫자
   function clusterStyleIndex(n) {
@@ -272,6 +274,7 @@
       '<div class="ikm-sheet" data-ikm-sheet hidden role="dialog" aria-modal="true" aria-label="' + esc(T.sheetAria) + '">' +
         '<div class="ikm-sheet-grab" aria-hidden="true"></div>' +
         '<div class="ikm-sheet-in" data-ikm-sheet-in></div>' +
+        '<div class="ikm-toast ikm-toast--sheet" data-ikm-sheet-toast role="status" aria-live="polite" hidden></div>' +
       '</div>';
 
     this.elTitle = this.root.querySelector('[data-ikm-title]');
@@ -309,6 +312,15 @@
       if (shs && self.root.contains(shs)) { self._shareSel(shs); return; }
       var shp = t.closest ? t.closest('[data-ikm-share]') : null;
       if (shp && self.root.contains(shp)) { self._shareSpot(shp.getAttribute('data-ikm-share'), shp); return; }
+      /* [2026-12-29] 보조 2버튼 — 한글 주소 복사(순수 한글 도로명) · 기사님 화면(기존 전광판) */
+      var ckr = t.closest ? t.closest('[data-ikm-copykr]') : null;
+      if (ckr && self.root.contains(ckr)) { self._copyKrSpot(ckr.getAttribute('data-ikm-copykr'), ckr); return; }
+      var ckrs = t.closest ? t.closest('[data-ikm-copykr-sel]') : null;
+      if (ckrs && self.root.contains(ckrs)) { self._copyKrSel(ckrs); return; }
+      var drv = t.closest ? t.closest('[data-ikm-driver]') : null;
+      if (drv && self.root.contains(drv)) { self._openDriverSpot(drv.getAttribute('data-ikm-driver')); return; }
+      var drvs = t.closest ? t.closest('[data-ikm-driver-sel]') : null;
+      if (drvs && self.root.contains(drvs)) { self._openDriverSel(); return; }
       var cps = t.closest ? t.closest('[data-ikm-copy-sel]') : null;
       if (cps && self.root.contains(cps)) { if (self.selPin) self._copyText(self._selAddrText(self.selPin), cps); return; }
       if (t.closest && t.closest('[data-ikm-sheet-bg]')) { self.closeSheet(); }
@@ -596,6 +608,106 @@
     this._copyText(s.addr, btn);
   };
 
+  /* [2026-12-29] 지도 상세 카드/시트 보조 2버튼 — 한글 주소 복사 · 기사님 화면
+     · 한글 주소 복사: spot.addr(순수 한글 도로명 주소)만 클립보드로 — URL·영문·상호명 없음
+     · 기사님 화면: index.html 의 100vw×100vh 초고대비 전광판(#hspDriverOv)을 그대로 호출 */
+  Widget.prototype.subRowHtml = function (s) {
+    var T = this._t();
+    var id = esc((s && s.id) || '');
+    var hasAddr = !!(s && s.addr);
+    var copy = hasAddr
+      ? '<button type="button" class="ikm-btn2 ikm-btn2-copy" data-ikm-copykr="' + id + '" title="' + esc(T.copyKrAddr) + '" aria-label="' + esc(T.copyKrAddr) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_CLIP + '</span><span class="ikm-btn-lbl">' + esc(T.copyKrAddr) + '</span></button>'
+      : '';
+    var drv = '<button type="button" class="ikm-btn2 ikm-btn2-drv" data-ikm-driver="' + id + '" title="' + esc(T.driverView) + '" aria-label="' + esc(T.driverView) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_DRIVER + '</span><span class="ikm-btn-lbl">' + esc(T.driverView) + '</span></button>';
+    return '<div class="ikm-btnrow2' + (copy ? '' : ' ikm-btnrow2--one') + '">' + copy + drv + '</div>';
+  };
+
+  Widget.prototype.selSubRowHtml = function () {
+    var T = this._t(), p = this.selPin;
+    if (!p) return '';
+    var hasAddr = !!(p.road || p.jibun);
+    var copy = hasAddr
+      ? '<button type="button" class="ikm-btn2 ikm-btn2-copy" data-ikm-copykr-sel="1" title="' + esc(T.copyKrAddr) + '" aria-label="' + esc(T.copyKrAddr) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_CLIP + '</span><span class="ikm-btn-lbl">' + esc(T.copyKrAddr) + '</span></button>'
+      : '';
+    var drv = '<button type="button" class="ikm-btn2 ikm-btn2-drv" data-ikm-driver-sel="1" title="' + esc(T.driverView) + '" aria-label="' + esc(T.driverView) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_DRIVER + '</span><span class="ikm-btn-lbl">' + esc(T.driverView) + '</span></button>';
+    return '<div class="ikm-btnrow2' + (copy ? '' : ' ikm-btnrow2--one') + '">' + copy + drv + '</div>';
+  };
+
+  Widget.prototype._copyKrText = function (txt, btn) {
+    var T = this._t();
+    if (!txt) { this._toast(T.noAddr, 2200); return; }
+    this._copyText(txt, btn);
+    this._toast(T.krCopied, 2600);
+  };
+
+  Widget.prototype._copyKrSpot = function (id, btn) {
+    var s = D.spots.filter(function (x) { return x.id === id; })[0];
+    if (!s) return;
+    this._copyKrText(s.addr || '', btn);
+  };
+
+  Widget.prototype._copyKrSel = function (btn) {
+    var p = this.selPin; if (!p) return;
+    this._copyKrText(p.road || p.jibun || '', btn);
+  };
+
+  Widget.prototype._openDriverOverlay = function (nameKo, addrKo, copyFn) {
+    var self = this, T = this._t();
+    if (!addrKo) { this._toast(T.noAddr, 2200); return; }
+    var ov = document.getElementById('hspDriverOv');
+    if (!ov) { this._toast(addrKo, 3200); return; }
+    this._prepDriverOverlay();
+    var nm = document.getElementById('hspDriverName'); if (nm) nm.textContent = nameKo || '';
+    var ad = document.getElementById('hspDriverAddr'); if (ad) ad.textContent = addrKo;
+    var cb = document.getElementById('drvCopyBtn');
+    if (cb) {
+      cb.textContent = T.copyKrAddr;
+      cb.onclick = function (ev) {
+        if (ev && ev.preventDefault) ev.preventDefault();
+        if (typeof copyFn === 'function') copyFn(cb); else self._copyKrText(addrKo, null);
+      };
+    }
+    if (typeof window.openOv === 'function') window.openOv('hspDriverOv');
+    else ov.classList.add('open');
+  };
+
+  /* 모바일 지도 시트(z-index 1001) 위로 전광판(1300)·토스트(1400)를 올린다 — 시트를 연 채로 기사님 화면을 열어도 가려지지 않게 */
+  Widget.prototype._prepDriverOverlay = function () {
+    var ov = document.getElementById('hspDriverOv');
+    if (ov) ov.style.zIndex = '1300';
+    var tt = document.getElementById('toast');
+    if (tt) tt.style.zIndex = '1400';
+    return ov;
+  };
+
+  Widget.prototype._openDriverSpot = function (id) {
+    var self = this;
+    var s = D.spots.filter(function (x) { return x.id === id; })[0];
+    if (!s) return;
+    var HS = (typeof window.HSP_SPOTS !== 'undefined' && window.HSP_SPOTS) ? window.HSP_SPOTS : null;
+    var idx = -1;
+    if (HS) { for (var i = 0; i < HS.length; i++) { if (HS[i] && HS[i].id === id) { idx = i; break; } } }
+    /* index.html 기사님 전광판 함수(hspOpenDriver)를 그대로 호출 — 주소가 비어 있는 항목(hansamo 등)만 지도 데이터로 채워 연다 */
+    if (idx >= 0 && HS[idx].addr && HS[idx].addr === s.addr && typeof window.hspOpenDriver === 'function') {
+      window.hspOpenDriver(idx);
+      this._prepDriverOverlay();
+      return;
+    }
+    var koName = (s.name && s.name.ko) || '';
+    var nm = String(koName).replace(/\s*\([^)]*\)\s*/g, ' ').replace(/\s+/g, ' ').trim() || koName;
+    this._openDriverOverlay(nm, s.addr || '', function (btn) { self._copyKrText(s.addr || '', btn); });
+  };
+
+  Widget.prototype._openDriverSel = function () {
+    var p = this.selPin; if (!p) return;
+    var T = this._t();
+    var koAddr = p.road || p.jibun || '';
+    if (!koAddr) { this._toast(T.noAddr, 2200); return; }
+    var near = this.nearestSpot(p.lat, p.lng);
+    var nm = (near && near.s && near.m < 150) ? (near.s.name.ko || T.selLabel) : T.selLabel;
+    this._openDriverOverlay(nm, koAddr, null);
+  };
+
   Widget.prototype._copyText = function (txt, btn) {
     if (!txt) return;
     var self = this;
@@ -666,7 +778,7 @@
       var ext = isTel(s.bookingUrl) ? '' : ' target="_blank" rel="noopener"';
       book = '<a class="ikm-btn ikm-btn-book" href="' + esc(s.bookingUrl) + '"' + ext + ' data-ikm-book="' + esc(s.id) + '">' + esc(label) + '</a>';
     }
-    return '<div class="ikm-actions">' + row + book + '</div>';
+    return '<div class="ikm-actions">' + row + this.subRowHtml(s) + book + '</div>';
   };
 
   Widget.prototype.cardHtml = function (s, o) {
@@ -809,7 +921,7 @@
         '<p class="ikm-sel-addr" data-ikm-sel-addr>' + esc(addrMain) + '</p>' +
         '<p class="ikm-sel-sub" data-ikm-sel-sub>' + esc(subs.join(' · ')) + '</p>' +
         nearHtml +
-        '<div class="ikm-actions">' + row + '</div>' +
+        '<div class="ikm-actions">' + row + this.selSubRowHtml() + '</div>' +
       '</div>' +
     '</article>';
   };
@@ -918,9 +1030,15 @@
 
   Widget.prototype._toast = function (msg, ms) {
     var el = this.root.querySelector('[data-ikm-toast]');
+    var sel = this.root.querySelector('[data-ikm-sheet-toast]');
+    var sheetOn = !!(this.elSheet && !this.elSheet.hidden);
     clearTimeout(this._toastTimer);
     if (el) { el.textContent = msg; el.hidden = false; el.classList.add('is-on'); }
-    this._toastTimer = setTimeout(function () { if (el) { el.classList.remove('is-on'); el.hidden = true; } }, ms || 3200);
+    if (sel) { sel.textContent = msg; sel.hidden = !sheetOn; sel.classList.toggle('is-on', sheetOn); }
+    this._toastTimer = setTimeout(function () {
+      if (el) { el.classList.remove('is-on'); el.hidden = true; }
+      if (sel) { sel.classList.remove('is-on'); sel.hidden = true; }
+    }, ms || 3200);
     /* 지도가 화면에 안 보일 때(출국 전 탭·이동 가이드 탭)는 페이지 토스트로도 보여 준다 */
     try {
       var visible = this.root.offsetParent !== null && this.root.getBoundingClientRect().width > 0;
@@ -929,8 +1047,10 @@
   };
   Widget.prototype._hideToast = function () {
     var el = this.root.querySelector('[data-ikm-toast]');
+    var sel = this.root.querySelector('[data-ikm-sheet-toast]');
     clearTimeout(this._toastTimer);
     if (el) { el.classList.remove('is-on'); el.hidden = true; }
+    if (sel) { sel.classList.remove('is-on'); sel.hidden = true; }
   };
 
   // ---------------- mobile bottom sheet ----------------

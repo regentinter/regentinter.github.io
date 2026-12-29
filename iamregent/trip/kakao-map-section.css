@@ -246,3 +246,37 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
 .ikm .ikm-btnrow .ikm-btn-share:hover{ border-color:#CBD5E1; background:#ECEFF3; color:#1F2937; }
 .ikm .ikm-btnrow .ikm-btn-share.is-copied{ border-color:#86EFAC; background:#ECFDF5; color:#0B7F58; }
 .ikm .ikm-btnrow .ikm-btn:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
+
+/* ============================================================
+   [2026-12-29] 지도 상세 카드 · 모바일 시트 보조 2버튼
+   [한글 주소 복사] · [기사님 화면] — 4버튼 row 바로 아래 · 1:1 · 높이 44/48px
+   순백 바탕 · 얇은 보더 · 둥근 알약 + iamregent Blue #3B6DFC 포인트
+   ============================================================ */
+.ikm .ikm-btnrow2{ display:grid; grid-template-columns:repeat(2, minmax(0, 1fr)); gap:8px; width:100%; }
+.ikm .ikm-btnrow2--one{ grid-template-columns:1fr; }
+.ikm .ikm-btn2{ display:inline-flex; align-items:center; justify-content:center; gap:6px; min-width:0; width:100%; height:44px; min-height:44px; padding:0 10px; border:1px solid #C7D7FE; border-radius:999px; background:#FFFFFF; color:#1D4ED8; font-family:inherit; font-size:13px; font-weight:800; letter-spacing:-.01em; line-height:1.15; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background-color .15s ease, border-color .15s ease, transform .08s ease; }
+.ikm .ikm-btn2 .ikm-btn-ico{ display:inline-flex; align-items:center; justify-content:center; flex:0 0 auto; }
+.ikm .ikm-btn2 .ikm-btn-ico svg{ width:16px; height:16px; display:block; }
+.ikm .ikm-btn2 .ikm-btn-lbl{ min-width:0; overflow:hidden; text-overflow:ellipsis; }
+.ikm .ikm-btn2:hover{ background:#EEF3FF; border-color:#3B6DFC; }
+.ikm .ikm-btn2:active{ transform:translateY(1px); }
+.ikm .ikm-btn2:focus-visible{ outline:2px solid #3B6DFC; outline-offset:2px; }
+.ikm .ikm-btn2-copy{ background:#EEF3FF; border-color:#3B6DFC; color:#1D4ED8; }
+.ikm .ikm-btn2-copy:hover{ background:#DCE8FF; }
+.ikm .ikm-btn2-copy.is-copied{ background:#ECFDF5; border-color:#86EFAC; color:#0B7F58; }
+.ikm .ikm-btn2-drv{ background:#3B6DFC; border-color:#3B6DFC; color:#FFFFFF; }
+.ikm .ikm-btn2-drv:hover{ background:#2A52D6; border-color:#2A52D6; }
+.ikm[data-lang="en"] .ikm-btn2, .ikm[data-lang="th"] .ikm-btn2{ letter-spacing:-.01em; }
+.ikm[data-lang="th"] .ikm-btn2{ letter-spacing:0; font-weight:700; }
+/* 데스크톱 사이드바(340px) — EN/TH 라벨이 잘리지 않게 살짝 작게 */
+.ikm[data-lang="en"] .ikm-side .ikm-btnrow2 .ikm-btn2, .ikm[data-lang="th"] .ikm-side .ikm-btnrow2 .ikm-btn2{ font-size:11px; padding:0 6px; gap:4px; }
+.ikm[data-lang="en"] .ikm-side .ikm-btnrow2 .ikm-btn2 .ikm-btn-ico svg, .ikm[data-lang="th"] .ikm-side .ikm-btnrow2 .ikm-btn2 .ikm-btn-ico svg{ width:14px; height:14px; }
+/* 모바일 하단 시트 — 탭하기 편하게 48px */
+.ikm .ikm-sheet .ikm-btnrow2 .ikm-btn2{ height:48px; min-height:48px; font-size:14px; gap:7px; }
+.ikm .ikm-sheet .ikm-btnrow2 .ikm-btn2 .ikm-btn-ico svg{ width:17px; height:17px; }
+.ikm[data-lang="en"] .ikm-sheet .ikm-btnrow2 .ikm-btn2, .ikm[data-lang="th"] .ikm-sheet .ikm-btnrow2 .ikm-btn2{ font-size:12.5px; padding:0 8px; gap:5px; }
+/* SDK 실패 폴백 카드 */
+.ikm .ikm-fbcard .ikm-btnrow2 .ikm-btn2{ height:40px; min-height:40px; font-size:12px; padding:0 8px; }
+.ikm[data-lang="en"] .ikm-fbcard .ikm-btnrow2 .ikm-btn2, .ikm[data-lang="th"] .ikm-fbcard .ikm-btnrow2 .ikm-btn2{ font-size:11px; padding:0 6px; }
+/* 모바일 시트 안 토스트 — 시트(z-index 1001) 위에 보이게 */
+.ikm-sheet .ikm-toast--sheet{ position:absolute; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:6; transform:translateX(-50%); max-width:calc(100% - 28px); }

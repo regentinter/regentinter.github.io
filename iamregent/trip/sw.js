@@ -8,7 +8,7 @@
        절대 가로채지도, 캐시하지도 않는다 → 로그인·인증샷 데이터는 항상 최신
      - 오프라인일 때만 캐시로 폴백
    ============================================================ */
-var TRIP_CACHE = 'iamregent-trip-shell-v7';
+var TRIP_CACHE = 'iamregent-trip-shell-v8';
 var TRIP_SHELL = [
   './',
   './index.html',
