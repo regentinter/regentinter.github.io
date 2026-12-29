@@ -2297,73 +2297,162 @@ html[lang] .tt-card p{color:#6B7684!important}
    · 색: iamregent 공식 #3B6DFC · #FDC121 · #F4F5F7 · #FFFFFF 유지
    ============================================================================ */
 
-/* ---------- ① Hero auto slider ---------- */
+/* ---------- ① Hero full-bleed image slider [2026-12-29 imgfirst] ---------- */
 .rs-sec{padding:16px 0 4px}
-.rs-hero{position:relative;border-radius:28px;overflow:hidden;background:#fff;box-shadow:0 2px 6px rgba(25,31,40,.05),0 26px 50px -32px rgba(25,31,40,.35);isolation:isolate;outline:none}
+.rs-hero{position:relative;border-radius:28px;overflow:hidden;background:#0B1220;box-shadow:0 2px 6px rgba(25,31,40,.06),0 30px 56px -34px rgba(16,24,40,.55);isolation:isolate;outline:none}
 .rs-view{overflow:hidden}
 .rs-track{display:flex;transition:transform .62s cubic-bezier(.22,.61,.36,1);will-change:transform}
-.rs-slide{position:relative;flex:0 0 100%;min-width:0;height:440px;display:flex;align-items:center;padding:34px 56px 62px 98px;overflow:hidden}
-.rs-slide::before{content:"";position:absolute;right:-150px;top:-170px;width:480px;height:480px;border-radius:50%;background:rgba(255,255,255,.42);pointer-events:none}
-.rs-s1{background:linear-gradient(118deg,#14296E 0%,#2B53D8 52%,#3B6DFC 100%);color:#fff}
-.rs-s1::before{background:rgba(255,255,255,.06)}
-.rs-s2{background:linear-gradient(118deg,#DCE9FF 0%,#ECF3FF 55%,#FFFFFF 100%)}
-.rs-s3{background:linear-gradient(118deg,#FFE4EF 0%,#FFF3E8 60%,#FFFBF4 100%)}
-.rs-s4{background:linear-gradient(118deg,#DFF5EA 0%,#E9F2FF 55%,#F7FAFF 100%)}
-.rs-s5{background:linear-gradient(118deg,#FFE8A6 0%,#FFF4CC 55%,#FFFBEA 100%)}
-.rs-copy{position:relative;z-index:2;width:54%;max-width:560px;min-width:0}
-.rs-kicker{display:inline-flex;align-items:center;font-size:11.5px;font-weight:700;letter-spacing:.02em;background:#fff;color:#3B6DFC;border-radius:999px;padding:7px 13px;box-shadow:0 4px 12px -6px rgba(16,24,40,.28)}
-.rs-s1 .rs-kicker{background:#FDC121;color:#3D2C00}
-.rs-title{margin:15px 0 0;font-size:clamp(30px,3.3vw,46px);line-height:1.17;font-weight:900;letter-spacing:-.03em;color:#191F28;word-break:keep-all}
-.rs-s1 .rs-title{color:#fff;font-size:clamp(34px,3.9vw,54px)}
-.rs-sub{margin:13px 0 0;font-size:15px;line-height:1.6;font-weight:500;color:#4E5968;max-width:540px;word-break:keep-all}
-.rs-s1 .rs-sub{color:#DCE6FF}
-.rs-chips{display:flex;flex-wrap:wrap;gap:7px;margin-top:13px}
-.rs-chips span{background:#fff;border:1px solid #D7E3FF;color:#1E3A8A;font-size:12px;font-weight:700;padding:6px 12px;border-radius:999px;white-space:nowrap}
+.rs-slide{position:relative;flex:0 0 100%;min-width:0;width:100%;aspect-ratio:2328/880;display:flex;align-items:center;overflow:hidden;background:#0B1220;color:#fff}
+.rs-bg{position:absolute;inset:0;z-index:0;display:block;margin:0;pointer-events:none}
+.rs-bg img{width:100%;height:100%;object-fit:cover;object-position:center;display:block}
+.rs-slide::after{content:"";position:absolute;inset:0;z-index:1;pointer-events:none;background:linear-gradient(90deg,rgba(7,11,24,.90) 0%,rgba(7,11,24,.80) 18%,rgba(7,11,24,.52) 32%,rgba(7,11,24,.18) 46%,rgba(7,11,24,0) 58%)}
+.rs-s1::after{background:linear-gradient(90deg,rgba(4,7,18,.72) 0%,rgba(4,7,18,.52) 22%,rgba(4,7,18,.20) 40%,rgba(4,7,18,0) 54%)}
+.rs-copy{position:relative;z-index:2;width:calc(46.8% - 100px);max-width:460px;min-width:0;margin-left:82px;padding:0 0 60px}
+.rs-kicker{display:inline-flex;align-items:center;gap:6px;font-size:11.5px;font-weight:800;letter-spacing:.02em;background:#fff;color:#1B3A8A;border-radius:999px;padding:7px 14px;box-shadow:0 6px 18px -8px rgba(0,0,0,.55);white-space:nowrap;max-width:100%}
+.rs-s1 .rs-kicker,.rs-s5 .rs-kicker{background:#FDC121;color:#3D2C00}
+.rs-title{margin:15px 0 0;font-size:clamp(30px,3.25vw,46px);line-height:1.14;font-weight:900;letter-spacing:-.03em;color:#fff;word-break:keep-all;text-shadow:0 2px 20px rgba(0,0,0,.45)}
+.rs-s1 .rs-title{font-size:clamp(34px,3.9vw,54px)}
+.rs-sub{margin:12px 0 0;font-size:14.5px;line-height:1.55;font-weight:500;color:rgba(255,255,255,.92);max-width:430px;word-break:keep-all;text-shadow:0 1px 12px rgba(0,0,0,.5)}
 .rs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:10px;margin-top:20px}
-.rs-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:#3B6DFC;color:#fff;font-size:14.5px;font-weight:700;padding:14px 26px;cursor:pointer;font-family:inherit;line-height:1.25;box-shadow:0 12px 24px -14px rgba(59,109,252,.85);transition:transform .18s ease,background .18s ease}
+.rs-cta{display:inline-flex;align-items:center;justify-content:center;gap:6px;border:0;border-radius:999px;background:#3B6DFC;color:#fff;font-size:14.5px;font-weight:700;padding:14px 26px;cursor:pointer;font-family:inherit;line-height:1.25;box-shadow:0 14px 28px -14px rgba(0,0,0,.75);transition:transform .18s ease,background .18s ease}
 .rs-cta:hover{background:#2547C9;transform:translateY(-2px)}
-.rs-cta.s1{background:#FDC121;color:#3D2C00;box-shadow:0 14px 26px -14px rgba(200,140,0,.7)}
+.rs-cta.s1{background:#FDC121;color:#3D2C00;box-shadow:0 14px 28px -12px rgba(0,0,0,.65)}
 .rs-cta.s1:hover{background:#FFD24D}
-.rs-cta.ghost{background:#fff;color:#191F28;box-shadow:0 8px 18px -12px rgba(16,24,40,.35)}
+.rs-cta.ghost{background:rgba(255,255,255,.94);color:#191F28}
 .rs-cta.ghost:hover{background:#191F28;color:#fff}
+.rs-brand{position:absolute;right:24px;top:20px;z-index:3;background:#3B6DFC;color:#fff;font-size:12.5px;font-weight:800;letter-spacing:.01em;padding:8px 15px;border-radius:999px;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
+.rs-stamp{position:absolute;right:24px;top:20px;z-index:3;background:#FDC121;color:#3D2C00;font-size:12.5px;font-weight:800;padding:8px 15px;border-radius:999px;box-shadow:0 10px 22px -10px rgba(0,0,0,.6)}
+/* slide 6 — 3 service steps on the 3 photo tiles */
+.rs-steps{position:absolute;left:46.8%;right:0;bottom:62px;z-index:3;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px;pointer-events:none}
+.rs-step{display:flex;flex-direction:column;align-items:center;gap:4px;text-align:center;color:#fff;padding:0 4px;min-width:0}
+.rs-step-ic{width:36px;height:36px;border-radius:50%;background:rgba(255,255,255,.95);color:#3B6DFC;display:flex;align-items:center;justify-content:center;box-shadow:0 8px 18px -8px rgba(0,0,0,.6);flex:0 0 auto}
+.rs-step-ic svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.rs-step b{font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1.25;text-shadow:0 2px 10px rgba(0,0,0,.75);white-space:nowrap}
+.rs-step i{font-style:normal;font-size:11px;font-weight:600;color:rgba(255,255,255,.9);text-shadow:0 1px 8px rgba(0,0,0,.75);white-space:nowrap}
+.rs-steps-m{display:none}
 
-.rs-art{position:absolute;right:0;top:0;bottom:0;width:46%;z-index:1;pointer-events:none}
-.rs-fig{position:absolute;margin:0;border-radius:24px;overflow:hidden;background:#fff;box-shadow:0 30px 50px -28px rgba(16,24,40,.5)}
-.rs-fig img{width:100%;height:100%;object-fit:cover;display:block}
-/* s1 — 한국전통춤 배우기 */
-.rs-s1 .f1{right:98px;top:50%;width:290px;height:290px;transform:translateY(-54%) rotate(-3.5deg);border:6px solid #fff;border-radius:32px}
-.rs-stamp{position:absolute;right:62px;bottom:72px;background:#FDC121;color:#3D2C00;font-size:12px;font-weight:800;padding:8px 14px;border-radius:999px;transform:rotate(3deg);box-shadow:0 14px 24px -12px rgba(0,0,0,.45)}
-/* s2 — 한국 여행 꿀팁 */
-.rs-s2 .f1{right:74px;top:30px;width:318px;height:252px;border:6px solid #fff;border-radius:26px;transform:rotate(1.5deg)}
-.rs-s2 .f2{right:308px;bottom:34px;width:188px;height:146px;border:5px solid #fff;border-radius:20px;transform:rotate(-4deg)}
-.rs-s2 .f3{right:66px;bottom:46px;width:148px;height:116px;border:5px solid #fff;border-radius:18px;transform:rotate(4deg)}
-.rs-brand{position:absolute;right:92px;top:14px;background:#3B6DFC;color:#fff;font-size:12px;font-weight:800;letter-spacing:.01em;padding:8px 14px;border-radius:999px;box-shadow:0 10px 20px -10px rgba(59,109,252,.75);transform:rotate(2deg)}
-/* s3 — 디즈니·산리오 신상 */
-.rs-s3 .f1{right:168px;top:50%;width:246px;height:246px;transform:translateY(-50%) rotate(-4deg);border:6px solid #fff}
-.rs-s3 .f2{right:74px;top:32px;width:166px;height:166px;transform:rotate(5deg);border:5px solid #fff}
-.rs-s3 .f3{right:92px;bottom:58px;width:150px;height:150px;transform:rotate(-3deg);border:5px solid #fff}
-/* s4 — K-뷰티 & 리빙·문구 */
-.rs-s4 .f1{right:198px;top:44px;width:206px;height:206px;transform:rotate(-3deg);border:6px solid #fff}
-.rs-s4 .f2{right:74px;top:88px;width:168px;height:168px;transform:rotate(4deg);border:5px solid #fff}
-.rs-s4 .f3{right:122px;bottom:50px;width:162px;height:162px;transform:rotate(2deg);border:5px solid #fff}
-/* s5 — 공동구매·요청관 */
-.rs-s5 .f1{right:198px;top:46px;width:212px;height:212px;transform:rotate(-3deg);border:6px solid #fff}
-.rs-s5 .f2{right:74px;top:78px;width:168px;height:168px;transform:rotate(4deg);border:5px solid #fff}
-.rs-s5 .f3{right:104px;bottom:50px;width:158px;height:158px;transform:rotate(-2deg);border:5px solid #fff}
-
-.rs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.94);color:#191F28;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(16,24,40,.4);transition:background .18s,color .18s}
+.rs-arrow{position:absolute;top:50%;transform:translateY(-50%);z-index:6;width:44px;height:44px;border-radius:50%;border:0;background:rgba(255,255,255,.92);color:#191F28;display:flex;align-items:center;justify-content:center;cursor:pointer;box-shadow:0 8px 20px -8px rgba(0,0,0,.55);transition:background .18s,color .18s}
 .rs-arrow:hover{background:#3B6DFC;color:#fff}
-.rs-arrow.prev{left:16px}
-.rs-arrow.next{right:16px}
+.rs-arrow.prev{left:14px}
+.rs-arrow.next{right:14px}
 .rs-arrow svg{display:block}
-.rs-dock{position:absolute;left:50%;bottom:16px;transform:translateX(-50%);z-index:6;display:flex;align-items:center;gap:10px;background:rgba(255,255,255,.95);border-radius:999px;padding:7px 12px 7px 15px;box-shadow:0 10px 24px -12px rgba(16,24,40,.45)}
+.rs-dock{position:absolute;left:82px;bottom:16px;z-index:6;display:flex;align-items:center;gap:10px;background:rgba(10,14,28,.52);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border:1px solid rgba(255,255,255,.18);border-radius:999px;padding:6px 11px 6px 14px;box-shadow:0 10px 24px -12px rgba(0,0,0,.6)}
 .rs-dots{display:flex;align-items:center;gap:6px}
-.rs-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:#CBD2DC;cursor:pointer;transition:width .22s ease,background .22s ease}
-.rs-dots button.on{width:24px;background:#3B6DFC}
-.rs-count{font-size:11.5px;font-weight:700;color:#4E5968;letter-spacing:.02em;min-width:42px;text-align:center}
-.rs-pause{width:28px;height:28px;border-radius:50%;border:0;background:#F2F4F7;color:#191F28;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
-.rs-pause:hover{background:#E9F0FF;color:#3B6DFC}
-.rs-dock button:focus-visible,.rs-arrow:focus-visible,.rs-cta:focus-visible{outline:2px solid #3B6DFC;outline-offset:2px}
+.rs-dots button{width:8px;height:8px;border-radius:999px;border:0;padding:0;background:rgba(255,255,255,.45);cursor:pointer;transition:width .22s ease,background .22s ease}
+.rs-dots button.on{width:24px;background:#fff}
+.rs-count{font-size:11.5px;font-weight:700;color:#fff;letter-spacing:.02em;min-width:42px;text-align:center}
+.rs-pause{width:28px;height:28px;border-radius:50%;border:0;background:rgba(255,255,255,.16);color:#fff;display:flex;align-items:center;justify-content:center;cursor:pointer;padding:0}
+.rs-pause:hover{background:#fff;color:#1B3A8A}
+.rs-dock button:focus-visible,.rs-arrow:focus-visible,.rs-cta:focus-visible{outline:2px solid #fff;outline-offset:2px}
+
+/* ---------- ①-1 구매·배송 4가지 슬림 신뢰 바 ---------- */
+.tbar-sec{padding:18px 0 2px}
+.tbar-head{display:flex;align-items:center;justify-content:space-between;gap:12px;margin:0 2px 8px}
+.tbar-hl{display:flex;align-items:baseline;gap:8px;min-width:0;flex-wrap:wrap}
+.tbar-kick{font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#3B6DFC}
+.tbar-t{margin:0;font-size:17px;font-weight:900;letter-spacing:-.02em;color:#191F28;line-height:1.25}
+.tbar-more{border:0;background:none;color:#3B6DFC;font-family:inherit;font-size:12px;font-weight:800;cursor:pointer;padding:4px 2px;white-space:nowrap}
+.tbar-more:hover{text-decoration:underline}
+.tbar{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:0;background:#fff;border-radius:18px;box-shadow:var(--cu-sh);overflow:hidden}
+.tb-item{display:flex;align-items:center;gap:10px;border:0;background:none;font-family:inherit;text-align:left;padding:13px 14px;cursor:pointer;min-width:0;position:relative;transition:background .15s}
+.tb-item+.tb-item::before{content:"";position:absolute;left:0;top:14px;bottom:14px;width:1px;background:#E6E9ED}
+.tb-item:hover{background:#F5F8FF}
+.tb-ic{flex:0 0 auto;width:34px;height:34px;border-radius:11px;background:#EAF1FF;color:#3B6DFC;display:flex;align-items:center;justify-content:center}
+.tb-ic svg{width:20px;height:20px;display:block;fill:none;stroke:currentColor;stroke-width:1.9;stroke-linecap:round;stroke-linejoin:round}
+.tb-item:nth-child(2) .tb-ic,.tb-item:nth-child(4) .tb-ic{background:#FFF4D1;color:#B07800}
+.tb-tx{display:flex;flex-direction:column;min-width:0;gap:1px}
+.tb-tx b{font-size:13.5px;font-weight:800;letter-spacing:-.01em;color:#191F28;line-height:1.25;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-tx i{font-style:normal;font-size:11px;font-weight:600;color:#6B7684;line-height:1.3;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.tb-go{margin-left:auto;color:#C6CCD6;font-size:13px;font-weight:800;flex:0 0 auto}
+
+/* ---------- ①-2 오늘의 특가 · 실시간 인기 상품 (가로 진열) ---------- */
+.rail-sec{padding:18px 0 2px}
+.rail-head{display:flex;align-items:flex-end;justify-content:space-between;gap:10px;margin:0 2px 10px}
+.rail-kick{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#3B6DFC;line-height:1.3}
+.rail-t{margin:2px 0 0;font-size:21px;font-weight:900;letter-spacing:-.02em;color:#191F28;line-height:1.2}
+.rail-sub{margin:3px 0 0;font-size:12px;color:#6B7684;font-weight:500;word-break:keep-all}
+.rail-more{flex:0 0 auto;border:1px solid #E3E7EE;background:#fff;color:#191F28;font-family:inherit;font-size:12px;font-weight:700;border-radius:999px;padding:7px 13px;cursor:pointer;white-space:nowrap}
+.rail-more:hover{border-color:#3B6DFC;color:#3B6DFC}
+.rail{display:flex;gap:14px;overflow-x:auto;scroll-snap-type:x proximity;padding:2px 2px 10px;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.rail::-webkit-scrollbar{display:none}
+.rail .card{flex:0 0 calc((100% - 42px) / 4);scroll-snap-align:start;min-width:0}
+.rail.r5 .card{flex:0 0 calc((100% - 56px) / 5)}
+.rail .card:hover{transform:none}
+
+/* ---------- 하단 특별 프로그램 헤더 ---------- */
+.special-head{padding:30px 0 0}
+.special-head .wrap{border-top:2px solid #191F28;padding-top:16px}
+.sp-kick{display:block;font-size:10.5px;font-weight:800;letter-spacing:.1em;color:#3B6DFC;line-height:1.3}
+.sp-t{margin:2px 0 0;font-size:21px;font-weight:900;letter-spacing:-.02em;color:#191F28;line-height:1.2}
+
+/* ---------- 구매·배송 안내 모달 (svcOv) ---------- */
+.sg-lead{margin:0 0 12px;font-size:13px;line-height:1.6;color:#4E5968;word-break:keep-all}
+.sg-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+.sg-card{position:relative;text-align:left;border:1px solid #E7EAF0;background:#fff;border-radius:16px;padding:15px 14px 14px;cursor:pointer;font-family:inherit;display:flex;flex-direction:column;gap:4px;min-height:128px;overflow:hidden;transition:box-shadow .15s ease,border-color .15s ease,transform .15s ease}
+.sg-card:hover{border-color:#C9D6FF;box-shadow:0 14px 28px -22px rgba(16,24,40,.6);transform:translateY(-2px)}
+.sg-card::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:#3B6DFC}
+.sg-card.c2::before,.sg-card.c4::before{background:#FDC121}
+.sg-kick{font-size:10.5px;font-weight:800;color:#6B7280;line-height:1.35}
+.sg-t{font-size:17px;font-weight:900;letter-spacing:-.02em;color:#191F28;line-height:1.25}
+.sg-s{font-size:11.5px;font-weight:700;color:#4B5563;line-height:1.45}
+.sg-d{font-size:11px;font-weight:800;color:#191F28;margin-top:2px}
+.sg-ic{position:absolute;right:11px;bottom:11px;width:26px;height:26px;border-radius:50%;background:#F2F4F7;display:flex;align-items:center;justify-content:center;color:#191F28;font-size:12px;font-weight:800}
+.sg-note{margin-top:12px;font-size:11.5px;line-height:1.55;color:#6B7684;background:#F7F8FA;border-radius:10px;padding:10px 12px}
+.sheet-back{border:0;background:none;color:#3B6DFC;font-family:inherit;font-size:12px;font-weight:800;padding:0 6px 0 0;cursor:pointer;white-space:nowrap}
+.sheet-head-l{display:flex;align-items:center;gap:8px;min-width:0}
+@media (max-width:760px){
+  .rs-sec{padding:8px 0 2px}
+  .rs-hero{border-radius:22px}
+  .rs-slide{align-items:flex-end;aspect-ratio:780/1240}
+  .rs-slide::after{background:linear-gradient(180deg,rgba(7,11,24,0) 36%,rgba(7,11,24,.50) 52%,rgba(7,11,24,.88) 72%,rgba(7,11,24,.94) 100%)}
+  .rs-s1::after{background:linear-gradient(180deg,rgba(4,7,18,0) 32%,rgba(4,7,18,.55) 56%,rgba(4,7,18,.92) 82%,rgba(4,7,18,.96) 100%)}
+  .rs-copy{width:100%;max-width:none;margin:0;padding:0 16px 46px}
+  .rs-kicker{font-size:10px;padding:5px 10px}
+  .rs-title{margin-top:8px;font-size:25px;line-height:1.16}
+  .rs-s1 .rs-title{font-size:27px}
+  .rs-sub{display:none}
+  .rs-acts{margin-top:12px;gap:7px}
+  .rs-cta{font-size:12.5px;padding:10px 18px}
+  .rs-brand,.rs-stamp{right:12px;top:12px;font-size:10px;padding:5px 10px}
+  .rs-steps{display:none}
+  .rs-steps-m{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+  .rs-steps-m span{display:inline-flex;align-items:center;gap:4px;background:rgba(255,255,255,.16);border:1px solid rgba(255,255,255,.32);border-radius:999px;padding:4px 9px;font-size:10.5px;font-weight:700;color:#fff}
+  .rs-steps-m span b{font-weight:800;color:#FDC121}
+  .thumb .soldout-b{max-width:calc(100% - 46px);overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+  .rs-arrow{display:none}
+  .rs-dock{left:50%;transform:translateX(-50%);bottom:9px;padding:5px 10px 5px 12px;gap:8px}
+  .rs-count{font-size:10.5px;min-width:36px}
+  .rs-pause{width:24px;height:24px}
+  .tbar-sec{padding:12px 0 0}
+  .tbar-head{margin:0 2px 7px}
+  .tbar-t{font-size:15px}
+  .tbar{grid-template-columns:repeat(2,minmax(0,1fr));border-radius:16px}
+  .tb-item{padding:10px 10px;gap:8px}
+  .tb-item:nth-child(3)::before{display:none}
+  .tb-item:nth-child(n+3){border-top:1px solid #EEF0F3}
+  .tb-tx b{font-size:11.5px}
+  .tb-tx i{font-size:9.5px}
+  .tb-ic{width:28px;height:28px;border-radius:9px}
+  .tb-ic svg{width:16px;height:16px}
+  .tb-go{display:none}
+  .rail-sec{padding:14px 0 0}
+  .rail-t{font-size:17px}
+  .rail-sub{font-size:11px}
+  .rail{gap:9px;margin:0 -10px;padding:2px 10px 8px}
+  .rail .card,.rail.r5 .card{flex:0 0 42%}
+  .special-head{padding:22px 0 0}
+  .sp-t{font-size:17px}
+  .sg-grid{grid-template-columns:1fr}
+  .sg-card{min-height:0}
+}
+
+@media (min-width:761px) and (max-width:1023px){
+  .rs-arrow{width:38px;height:38px}
+  .rs-arrow.prev{left:10px}.rs-arrow.next{right:10px}
+  .rs-copy{margin-left:56px;width:calc(46.8% - 72px)}
+  .rs-dock{left:56px}
+  .rs-brand,.rs-stamp{right:16px;top:14px}
+}
 
 /* ---------- ② Curtain category menu (기존 네모칸 타일 통합) ---------- */
 .cc-sec{padding:14px 0 6px}
@@ -2371,7 +2460,7 @@ html[lang] .tt-card p{color:#6B7684!important}
 .cc-kicker{display:inline-block;font-size:11px;font-weight:800;letter-spacing:.1em;color:#3B6DFC;line-height:1.3}
 .cc-title{margin:2px 0 0;font-size:22px;font-weight:900;letter-spacing:-.02em;color:#191F28;line-height:1.2}
 .cc-sub{margin:0;font-size:12.5px;color:#6B7684;line-height:1.5}
-.cc-tiles{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:10px}
+.cc-tiles{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:10px}
 .cc-tile{position:relative;display:flex;flex-direction:column;align-items:center;gap:7px;border:0;background:none;padding:0;cursor:pointer;font-family:inherit;min-width:0}
 .cc-ico{position:relative;width:100%;aspect-ratio:1/1;border-radius:22px;display:flex;align-items:center;justify-content:center;background:#fff;box-shadow:var(--cu-sh);transition:transform .18s ease,box-shadow .18s ease,background .18s ease}
 .cc-ico>svg{width:46%;height:46%;display:block}
@@ -2441,64 +2530,12 @@ html[lang] .tt-card p{color:#6B7684!important}
 @media (max-width:1023px){
   .cc-tiles{grid-template-columns:repeat(6,minmax(0,1fr));gap:9px 8px}
   .cat-grid.g5{grid-template-columns:repeat(3,minmax(0,1fr))}
-  .rs-slide{padding:30px 44px 58px}
-  .rs-title{font-size:clamp(26px,3.6vw,36px)}
-  .rs-s1 .rs-title{font-size:clamp(30px,4.2vw,42px)}
-  .rs-arrow{width:38px;height:38px}
-  .rs-arrow.prev{left:10px}.rs-arrow.next{right:10px}
-  .rs-s1 .f1{right:36px;width:230px;height:230px}
-  .rs-s2 .f1{right:22px;width:240px;height:196px}
-  .rs-s2 .f2{right:220px;width:150px;height:116px}
-  .rs-s2 .f3{display:none}
-  .rs-s3 .f1{right:90px;width:196px;height:196px}
-  .rs-s3 .f2{right:8px;top:26px;width:132px;height:132px}
-  .rs-s3 .f3{right:30px;bottom:48px;width:120px;height:120px}
-  .rs-s4 .f1{right:112px;top:36px;width:168px;height:168px}
-  .rs-s4 .f2{right:6px;top:74px;width:138px;height:138px}
-  .rs-s4 .f3{right:64px;bottom:44px;width:130px;height:130px}
-  .rs-s5 .f1{right:112px;top:36px;width:170px;height:170px}
-  .rs-s5 .f2{right:8px;top:66px;width:136px;height:136px}
-  .rs-s5 .f3{right:52px;bottom:44px;width:126px;height:126px}
 }
 @media (max-width:760px){
-  .rs-sec{padding:8px 0 2px}
-  .rs-hero{border-radius:22px}
-  .rs-slide{display:block;height:auto;min-height:0;padding:14px 16px 42px}
-  .rs-slide::before{width:280px;height:280px;right:-110px;top:-120px}
-  .rs-copy{width:100%;max-width:none}
-  .rs-kicker{font-size:10px;padding:5px 10px}
-  .rs-title{margin-top:8px;font-size:23px;line-height:1.18}
-  .rs-s1 .rs-title{font-size:26px}
-  .rs-sub{margin-top:6px;font-size:11.5px;line-height:1.48}
-  .rs-chips{display:none}
-  .rs-acts{margin-top:10px;gap:7px}
-  .rs-cta{font-size:12px;padding:10px 16px}
-  .rs-art{position:relative;right:auto;top:auto;bottom:auto;width:100%;height:92px;margin-top:8px}
-  .rs-s1 .f1{right:auto;left:50%;top:0;width:92px;height:92px;transform:translateX(-50%) rotate(-3deg);border-width:4px;border-radius:20px}
-  .rs-stamp{right:auto;left:50%;bottom:0;transform:translateX(34%) rotate(3deg);font-size:9.5px;padding:4px 9px}
-  .rs-s2 .f1{right:0;top:0;width:146px;height:92px;border-width:4px;border-radius:18px}
-  .rs-s2 .f2{right:120px;bottom:0;width:86px;height:60px;border-width:3px;border-radius:14px}
-  .rs-s2 .f3{display:none}
-  .rs-brand{right:6px;top:4px;font-size:9px;padding:4px 8px}
-  .rs-s3 .f1{right:46px;top:0;width:90px;height:90px;transform:rotate(-3deg);border-width:4px;border-radius:18px}
-  .rs-s3 .f2{right:0;top:4px;width:64px;height:64px;border-width:3px;border-radius:14px}
-  .rs-s3 .f3{right:14px;bottom:0;width:60px;height:60px;border-width:3px;border-radius:14px}
-  .rs-s4 .f1{right:46px;top:0;width:90px;height:90px;border-width:4px;border-radius:18px}
-  .rs-s4 .f2{right:0;top:6px;width:64px;height:64px;border-width:3px;border-radius:14px}
-  .rs-s4 .f3{right:14px;bottom:0;width:58px;height:58px;border-width:3px;border-radius:14px}
-  .rs-s5 .f1{right:46px;top:0;width:90px;height:90px;border-width:4px;border-radius:18px}
-  .rs-s5 .f2{right:0;top:6px;width:64px;height:64px;border-width:3px;border-radius:14px}
-  .rs-s5 .f3{right:14px;bottom:0;width:58px;height:58px;border-width:3px;border-radius:14px}
-  .rs-arrow{width:30px;height:30px;top:auto;bottom:74px;transform:none}
-  .rs-arrow.prev{left:8px}
-  .rs-arrow.next{right:8px}
-  .rs-dock{bottom:9px;padding:5px 10px 5px 12px;gap:8px}
-  .rs-count{font-size:10.5px;min-width:36px}
-  .rs-pause{width:24px;height:24px}
 
   .cc-sec{padding:6px 0 0}
   .cc-head{display:none}
-  .cc-tiles{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .cc-tiles{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px 6px}
   .cc-tile{gap:5px}
   .cc-ico{border-radius:16px}
   .cc-lbl{font-size:10px}
@@ -2622,95 +2659,111 @@ html[lang] .tt-card p{color:#6B7684!important}
       <div class="rs-view" id="rsView">
         <div class="rs-track" id="rsTrack">
 
-          <!-- ① 한국전통춤 배우기 (신상 체험 상품) -->
+          <!-- ① 특별 체험 · 한국전통춤 배우기 -->
           <article class="rs-slide rs-s1" data-k="hansamo" aria-label="한국전통춤 배우기">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero1-hansamo-m.webp" width="780" height="1240">
+              <img src="img/banners/hero1-hansamo-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
             <div class="rs-copy">
               <span class="rs-kicker" data-i18n="rs1.kicker">한사모 댄스컴퍼니 · 특별 체험 프로그램</span>
               <h1 class="rs-title" data-i18n="rs1.title">한국전통춤 배우기</h1>
-              <p class="rs-sub" data-i18n="rs1.sub">일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다. 한사모 댄스컴퍼니와 함께하는 특별한 한국 문화 체험, 신상 체험 상품으로 먼저 만나보세요.</p>
+              <p class="rs-sub" data-i18n="rs1.sub">일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다.</p>
               <div class="rs-acts">
                 <button type="button" class="rs-cta s1" onclick="heroGo('hansamo')"><span data-i18n="rs1.cta">사전예약 신청하기 →</span></button>
               </div>
             </div>
-            <div class="rs-art" aria-hidden="true">
-              <figure class="rs-fig f1"><img src="img/hansamo-hero.webp" alt="" width="800" height="800" decoding="async"></figure>
-              <span class="rs-stamp" data-i18n="rs1.stamp">신상 체험 상품</span>
-            </div>
+            <span class="rs-stamp" data-i18n="rs1.stamp">신상 체험 상품</span>
           </article>
 
           <!-- ② 한국 여행 꿀팁 · I am Trip Regent -->
           <article class="rs-slide rs-s2" data-k="trip" aria-label="한국 여행 꿀팁">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero2-trip-m.webp" width="780" height="1240">
+              <img src="img/banners/hero2-trip-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
+            <span class="rs-brand" data-i18n="rs2.brand">I am Trip Regent</span>
             <div class="rs-copy">
               <span class="rs-kicker" data-i18n="rs2.kicker">KOREA TRAVEL · 여행 꿀팁</span>
               <h2 class="rs-title" data-i18n="rs2.title">한국 여행 꿀팁</h2>
-              <p class="rs-sub" data-i18n="rs2.sub">서울 핫플 17곳 · 대중교통 5종 · 인증샷 포즈 · 출발 전 준비물까지 — I am Trip Regent가 알려주는 한국 여행의 모든 것.</p>
-              <div class="rs-chips">
-                <span data-i18n="rs2.c1">핫플 17곳</span>
-                <span data-i18n="rs2.c2">대중교통 5종</span>
-                <span data-i18n="rs2.c3">인증샷 포즈</span>
-                <span data-i18n="rs2.c4">출발 전 준비물</span>
-              </div>
               <div class="rs-acts">
                 <button type="button" class="rs-cta" onclick="heroGo('hotspots')"><span data-i18n="rs2.cta">궁금하면 클릭! →</span></button>
               </div>
             </div>
-            <div class="rs-art" aria-hidden="true">
-              <figure class="rs-fig f1"><img src="trip/img/gyeongbok.webp" alt="" width="1200" height="800" decoding="async"></figure>
-              <figure class="rs-fig f2"><img src="trip/img/dior.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f3"><img src="trip/img/oyseongsu.webp" alt="" width="1200" height="800" loading="lazy" decoding="async"></figure>
-              <span class="rs-brand" data-i18n="rs2.brand">I am Trip Regent</span>
-            </div>
           </article>
 
-          <!-- ③ 디즈니·산리오 신상 -->
+          <!-- ③ 신상 콜라보 · 디즈니·산리오 신상 -->
           <article class="rs-slide rs-s3" data-k="newdrop" aria-label="디즈니·산리오 신상">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero3-newdrop-m.webp" width="780" height="1240">
+              <img src="img/banners/hero3-newdrop-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
             <div class="rs-copy">
               <span class="rs-kicker" data-i18n="rs3.kicker">NEW DROP · 디즈니·산리오</span>
               <h2 class="rs-title" data-i18n="rs3.title">디즈니·산리오 신상</h2>
-              <p class="rs-sub" data-i18n="rs3.sub">플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나보는 신상 캐릭터 아이템.</p>
+              <p class="rs-sub" data-i18n="rs3.sub">플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나는 신상 캐릭터 아이템.</p>
               <div class="rs-acts">
-                <button type="button" class="rs-cta" onclick="heroGo('newdrop')"><span data-i18n="rs3.cta">신상 먼저 보기 →</span></button>
+                <button type="button" class="rs-cta" onclick="heroGo('newdrop')"><span data-i18n="rs3.cta">신상 보기 →</span></button>
               </div>
-            </div>
-            <div class="rs-art" aria-hidden="true">
-              <figure class="rs-fig f1"><img src="img/mariekey.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f2"><img src="img/kittypouch.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f3"><img src="img/melodycase.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
             </div>
           </article>
 
-          <!-- ④ K-뷰티 베스트 & 리빙·문구 인기템 -->
-          <article class="rs-slide rs-s4" data-k="beauty" aria-label="K-뷰티 베스트 &amp; 리빙·문구 인기템">
+          <!-- ④ 베스트 · K-뷰티 · 리빙 인기템 -->
+          <article class="rs-slide rs-s4" data-k="beauty" aria-label="K-뷰티 · 리빙 인기템">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero4-beauty-m.webp" width="780" height="1240">
+              <img src="img/banners/hero4-beauty-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
             <div class="rs-copy">
-              <span class="rs-kicker" data-i18n="rs4.kicker">K-BEAUTY · K-LIVING · 문구</span>
-              <h2 class="rs-title" data-i18n="rs4.title">K-뷰티 베스트 &amp; 리빙·문구 인기템</h2>
-              <p class="rs-sub" data-i18n="rs4.sub">립틴트 · 시트 마스크팩 · 시 필사 노트 · 룸 디퓨저 — 매일 쓰는 인기 아이템을 한곳에 모았습니다.</p>
+              <span class="rs-kicker" data-i18n="rs4.kicker">K-BEAUTY · K-LIVING</span>
+              <h2 class="rs-title" data-i18n="rs4.title">K-뷰티 · 리빙 인기템</h2>
+              <p class="rs-sub" data-i18n="rs4.sub">립틴트 · 마스크팩 · 살롱 헤어마스크 — 매일 쓰는 인기 아이템.</p>
               <div class="rs-acts">
-                <button type="button" class="rs-cta" onclick="heroGo('beauty')"><span data-i18n="rs4.cta">뷰티·리빙 보기 →</span></button>
+                <button type="button" class="rs-cta" onclick="heroGo('beauty')"><span data-i18n="rs4.cta">인기템 보기 →</span></button>
               </div>
-            </div>
-            <div class="rs-art" aria-hidden="true">
-              <figure class="rs-fig f1"><img src="img/liptint.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f2"><img src="img/poetrynote.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f3"><img src="img/diffuser.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
             </div>
           </article>
 
-          <!-- ⑤ 한국 합포장 공동구매 · 이거 사주세요 요청관 -->
-          <article class="rs-slide rs-s5" data-k="groupbuy" aria-label="한국 합포장 공동구매 · 이거 사주세요 요청관">
+          <!-- ⑤ 커스텀 · 합포장 공동구매 · 이거 사주세요 -->
+          <article class="rs-slide rs-s5" data-k="groupbuy" aria-label="합포장 공동구매 · 이거 사주세요">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero5-groupbuy-m.webp" width="780" height="1240">
+              <img src="img/banners/hero5-groupbuy-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
             <div class="rs-copy">
               <span class="rs-kicker" data-i18n="rs5.kicker">PREPAID 공동구매 · 이거 사주세요</span>
-              <h2 class="rs-title" data-i18n="rs5.title">한국 합포장 공동구매 · 이거 사주세요 요청관</h2>
-              <p class="rs-sub" data-i18n="rs5.sub">가디건 · 포카 바인더 · 디퓨저 선결제 특가 / 찾는 상품, 상품명만 적으면 접수 끝.</p>
+              <h2 class="rs-title" data-i18n="rs5.title">합포장 공동구매 · 이거 사주세요</h2>
+              <p class="rs-sub" data-i18n="rs5.sub">가디건 · 포카 바인더 · 디퓨저 선결제 특가 — 찾는 상품, 상품명만 적으면 접수 끝.</p>
               <div class="rs-acts">
-                <button type="button" class="rs-cta" onclick="heroGo('request')"><span data-i18n="rs5.cta">요청하러 가기 →</span></button>
+                <button type="button" class="rs-cta" onclick="heroGo('request')"><span data-i18n="rs5.cta">요청하기 →</span></button>
                 <button type="button" class="rs-cta ghost" onclick="heroGo('groupbuy')"><span data-i18n="rs5.cta2">공동구매 보기 →</span></button>
               </div>
             </div>
-            <div class="rs-art" aria-hidden="true">
-              <figure class="rs-fig f1"><img src="img/cardigan.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f2"><img src="img/kpop.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
-              <figure class="rs-fig f3"><img src="img/diffuser.webp" alt="" width="900" height="900" loading="lazy" decoding="async"></figure>
+          </article>
+
+          <!-- ⑥ 구매 · 배송 방법 안내 -->
+          <article class="rs-slide rs-s6" data-k="shipguide" aria-label="구매 · 배송 방법 안내">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero6-ship-m.webp" width="780" height="1240">
+              <img src="img/banners/hero6-ship-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
+            <div class="rs-steps" aria-hidden="true">
+              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10v9H2z"/><path d="M12 10h4.6l3.4 3.4V16H12z"/><circle cx="6" cy="18" r="1.7"/><circle cx="16.6" cy="18" r="1.7"/><path d="M6.6 9.4l1.9 2.3H4.7z"/></svg></span><b data-i18n="rs6.st1">방콕 바로배송</b><i data-i18n="rs6.st1d">1~2일 도착</i></div>
+              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.6 10.2l5.2 2.1 2.1 5.2z"/><path d="M8.8 12.3l5.6-5.6"/><path d="M3.5 17.8h7"/><path d="M3.5 20.6h11"/></svg></span><b data-i18n="rs6.st2">한국 합포장</b><i data-i18n="rs6.st2d">주 1회 출고</i></div>
+              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M20.5 20.5l-4.4-4.4"/><path d="M8.6 11h4.8M11 8.6v4.8"/></svg></span><b data-i18n="rs6.st3">이거 사주세요</b><i data-i18n="rs6.st3d">1일 내 연락</i></div>
+            </div>
+            <div class="rs-copy">
+              <span class="rs-kicker" data-i18n="rs6.kicker">HOW WE DELIVER · 구매·배송 안내</span>
+              <h2 class="rs-title" data-i18n="rs6.title">구매 · 배송 방법 안내</h2>
+              <p class="rs-sub" data-i18n="rs6.sub">한국에서 방콕까지 — 주문부터 도착까지 이렇게 보내드립니다.</p>
+              <div class="rs-steps-m">
+                <span><b>①</b> <em data-i18n="rs6.st1" style="font-style:normal">방콕 바로배송</em></span>
+                <span><b>②</b> <em data-i18n="rs6.st2" style="font-style:normal">한국 합포장</em></span>
+                <span><b>③</b> <em data-i18n="rs6.st3" style="font-style:normal">이거 사주세요</em></span>
+              </div>
+              <div class="rs-acts">
+                <button type="button" class="rs-cta s1" onclick="heroGo('shipguide')"><span data-i18n="rs6.cta">자세히 보기 →</span></button>
+              </div>
             </div>
           </article>
 
@@ -2764,29 +2817,53 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 01 · 소개 -->
-  <section class="sec cat-sec" id="services" data-cat="about">
+  <!-- ①-1 지금 가장 핫한 것 · 구매·배송 4가지 슬림 신뢰 바 -->
+  <section class="sec tbar-sec" id="shipBar" aria-labelledby="tbarT">
     <div class="wrap">
-      <div class="cat-head">
-        <span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><rect x="8" y="19" width="32" height="20" rx="5" fill="#E4ECFF" stroke="#3B6DFC" stroke-width="2.8"/><path d="M7 19l3.6-8.4h26.8L41 19z" fill="#FDC121" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><rect x="19" y="26" width="10" height="13" rx="2.6" fill="#3B6DFC"/></svg></span>
-        <div class="cat-hd-t">
-          <span class="cat-kick" data-i18n="cc.k.about">01 · ABOUT iamregent</span>
-          <h2 class="cat-t" data-i18n="cc.lbl.about">소개</h2>
-          <p class="cat-sub" data-i18n="cat.sub.about">방콕 법인 직영 · 100% 정품 한국 상품 — 주문부터 배송까지 이렇게 보내드립니다.</p>
+      <div class="tbar-head">
+        <div class="tbar-hl">
+          <span class="tbar-kick" data-i18n="tbar.kick">HOW WE SHIP</span>
+          <h2 class="tbar-t" id="tbarT" data-i18n="tbar.title">구매·배송 4가지</h2>
         </div>
-        
+        <button type="button" class="tbar-more" onclick="openShipGuide()"><span data-i18n="tbar.more">자세히 보기 →</span></button>
       </div>
-      <div class="svc-grid" id="svcGrid"></div>
-      <div class="svc-chips">
-        <span data-i18n="svc.c1">🏢 방콕 법인 운영</span>
-        <span data-i18n="svc.c2">✅ 한국 정품</span>
-        <span data-i18n="svc.c3">💳 도착 확인 후 결제</span>
-        <span data-i18n="svc.c4">🌐 TH · EN · KR</span>
-      </div>
+      <div class="tbar" id="tbar"></div>
     </div>
   </section>
 
-  <!-- 02 · 뷰티 -->
+  <!-- ①-2 오늘의 특가 (가로 진열) -->
+  <section class="sec rail-sec" id="dealSec" aria-labelledby="dealT">
+    <div class="wrap">
+      <div class="rail-head">
+        <div>
+          <span class="rail-kick">TODAY'S DEAL</span>
+          <h2 class="rail-t" id="dealT" data-i18n="deal.title">오늘의 특가</h2>
+          <p class="rail-sub" data-i18n="deal.sub">방콕 시간 자정까지 이 가격 · ฿499 이상 무료배송</p>
+        </div>
+        <button type="button" class="rail-more" onclick="openLens('deal')"><span data-i18n="rail.more">전체 보기 →</span></button>
+      </div>
+      <div class="rail" id="dealRail"></div>
+    </div>
+  </section>
+
+  <!-- ①-3 실시간 인기 상품 (가로 진열) -->
+  <section class="sec rail-sec" id="rankSec" aria-labelledby="rankT">
+    <div class="wrap">
+      <div class="rail-head">
+        <div>
+          <span class="rail-kick">BEST NOW</span>
+          <h2 class="rail-t" id="rankT" data-i18n="rail.rankT">실시간 인기 상품</h2>
+          <p class="rail-sub" data-i18n="rank.sub">지금 아이엠리젠트(iamregent)에서 가장 많이 보는 상품</p>
+        </div>
+        <button type="button" class="rail-more" onclick="openLens('rank')"><span data-i18n="rail.more">전체 보기 →</span></button>
+      </div>
+      <div class="rail r5" id="rankRail"></div>
+    </div>
+  </section>
+
+  <!-- ② 카테고리별 상품 진열 (아이콘 카테고리와 1:1 순서) -->
+
+  <!-- 01 · 뷰티 -->
   <section class="sec cat-sec" id="cat-beauty" data-cat="beauty">
     <div class="wrap">
       <div class="cat-head">
@@ -2803,7 +2880,7 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 03 · 리빙 -->
+  <!-- 02 · 리빙 -->
   <section class="sec cat-sec" id="cat-living" data-cat="living">
     <div class="wrap">
       <div class="cat-head">
@@ -2819,7 +2896,7 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 04 · 문구 -->
+  <!-- 03 · 문구 -->
   <section class="sec cat-sec" id="cat-stationery" data-cat="stationery">
     <div class="wrap">
       <div class="cat-head">
@@ -2835,7 +2912,24 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 05 · 인기템 -->
+  <!-- 04 · K-푸드 -->
+  <section class="sec cat-sec" id="cat-food" data-cat="food">
+    <div class="wrap">
+      <div class="cat-head">
+        <span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 23h34a17 17 0 0 1-34 0z" fill="#FFE1A6" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 18c0-3.5 2.6-3.5 2.6-7M24 18c0-3.5 2.6-3.5 2.6-7M32 18c0-3.5 2.6-3.5 2.6-7" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/><path d="M15 41h18" stroke="#3B6DFC" stroke-width="2.8" stroke-linecap="round"/></svg></span>
+        <div class="cat-hd-t">
+          <span class="cat-kick" data-i18n="cc.k.food">07 · K-FOOD</span>
+          <h2 class="cat-t" data-i18n="cc.lbl.food">K-푸드</h2>
+          <p class="cat-sub" data-i18n="cat.sub.food">태국 식품 수입 신고 후 순차 출시 — K-분말 소스</p>
+        </div>
+        <span class="cat-count" id="catCount-food"></span>
+      </div>
+      <div class="grid cat-grid" id="catGrid-food"></div>
+      <p class="req-note soon-note" data-i18n="soonT.note">* 출시 예정 상품은 아직 결제되지 않습니다. 알림 신청만 해 두시면 출시될 때 가장 먼저 알려드립니다.</p>
+    </div>
+  </section>
+
+  <!-- 05 · 캐릭터·패션 -->
   <section class="sec cat-sec" id="cat-popular" data-cat="popular">
     <div class="wrap">
       <div class="cat-head">
@@ -2867,24 +2961,15 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 07 · K-푸드 -->
-  <section class="sec cat-sec" id="cat-food" data-cat="food">
+  <!-- ③ 하단 특별 프로그램 -->
+  <div class="special-head" id="specialProg">
     <div class="wrap">
-      <div class="cat-head">
-        <span class="cat-ic" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M7 23h34a17 17 0 0 1-34 0z" fill="#FFE1A6" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><path d="M16 18c0-3.5 2.6-3.5 2.6-7M24 18c0-3.5 2.6-3.5 2.6-7M32 18c0-3.5 2.6-3.5 2.6-7" stroke="#FDC121" stroke-width="3" stroke-linecap="round"/><path d="M15 41h18" stroke="#3B6DFC" stroke-width="2.8" stroke-linecap="round"/></svg></span>
-        <div class="cat-hd-t">
-          <span class="cat-kick" data-i18n="cc.k.food">07 · K-FOOD</span>
-          <h2 class="cat-t" data-i18n="cc.lbl.food">K-푸드</h2>
-          <p class="cat-sub" data-i18n="cat.sub.food">태국 식품 수입 신고 후 순차 출시 — K-분말 소스</p>
-        </div>
-        <span class="cat-count" id="catCount-food"></span>
-      </div>
-      <div class="grid cat-grid" id="catGrid-food"></div>
-      <p class="req-note soon-note" data-i18n="soonT.note">* 출시 예정 상품은 아직 결제되지 않습니다. 알림 신청만 해 두시면 출시될 때 가장 먼저 알려드립니다.</p>
+      <span class="sp-kick" data-i18n="sp.kick">SPECIAL PROGRAM</span>
+      <h2 class="sp-t" data-i18n="sp.title">특별 프로그램</h2>
     </div>
-  </section>
+  </div>
 
-  <!-- 08 · 공동구매 -->
+  <!-- 07 · 공동구매 (Prepaid) -->
   <section class="sec cat-sec" id="cat-groupbuy" data-cat="groupbuy">
     <div class="wrap">
       <div class="cat-head">
@@ -2902,7 +2987,7 @@ html[lang] .tt-card p{color:#6B7684!important}
     </div>
   </section>
 
-  <!-- 09 · 요청관 -->
+  <!-- 08 · 이거 사주세요 요청관 -->
   <section class="sec cat-sec" id="cat-request" data-cat="request">
     <div class="wrap">
       <div class="cat-head">
@@ -2947,7 +3032,7 @@ html[lang] .tt-card p{color:#6B7684!important}
         <a class="fta-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
         <ul class="fta-links">
           <li><button type="button" onclick="openOv('orderOv')" data-i18n="f.order">주문 조회</button></li>
-          <li><button type="button" onclick="scrollTo2('services')" data-i18n="f.shipinfo">배송·결제 안내</button></li>
+          <li><button type="button" onclick="openShipGuide()" data-i18n="f.shipinfo">배송·결제 안내</button></li>
           <li><button type="button" onclick="openFaq()" data-i18n="f.faq">자주 묻는 질문 (FAQ)</button></li>
           <li><button type="button" onclick="openContact()" data-i18n="f.contact">1:1 문의</button></li>
         </ul>
@@ -4829,9 +4914,9 @@ Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พร
 </script>
 <script>
 /* [2026-12-29] regent-style main (로컬 시안) — i18n additions */
-Object.assign(STR.ko, {"rs.prev": "이전 슬라이드", "rs.next": "다음 슬라이드", "rs.pause": "자동 넘김 일시정지", "rs.play": "자동 넘김 재생", "rs.dot": "슬라이드 {n} 보기", "rs1.kicker": "한사모 댄스컴퍼니 · 특별 체험 프로그램", "rs1.title": "한국전통춤 배우기", "rs1.sub": "일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다. 한사모 댄스컴퍼니와 함께하는 특별한 한국 문화 체험, 신상 체험 상품으로 먼저 만나보세요.", "rs1.cta": "사전예약 신청하기 →", "rs1.stamp": "신상 체험 상품", "rs2.kicker": "KOREA TRAVEL · 여행 꿀팁", "rs2.title": "한국 여행 꿀팁", "rs2.sub": "서울 핫플 17곳 · 대중교통 5종 · 인증샷 포즈 · 출발 전 준비물까지 — I am Trip Regent가 알려주는 한국 여행의 모든 것.", "rs2.cta": "궁금하면 클릭! →", "rs2.c1": "핫플 17곳", "rs2.c2": "대중교통 5종", "rs2.c3": "인증샷 포즈", "rs2.c4": "출발 전 준비물", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · 디즈니·산리오", "rs3.title": "디즈니·산리오 신상", "rs3.sub": "플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나보는 신상 캐릭터 아이템.", "rs3.cta": "신상 먼저 보기 →", "rs4.kicker": "K-BEAUTY · K-LIVING · 문구", "rs4.title": "K-뷰티 베스트 & 리빙·문구 인기템", "rs4.sub": "립틴트 · 시트 마스크팩 · 살롱 헤어마스크 · 시 필사 노트 · 룸 디퓨저 — 매일 쓰는 인기 아이템을 한곳에 모았습니다.", "rs4.cta": "뷰티·리빙 보기 →", "rs5.kicker": "PREPAID 공동구매 · 이거 사주세요", "rs5.title": "한국 합포장 공동구매 · 이거 사주세요 요청관", "rs5.sub": "가디건 · 포카 바인더 · 디퓨저 선결제 특가 / 찾는 상품, 상품명만 적으면 접수 끝.", "rs5.cta": "요청하러 가기 →", "rs5.cta2": "공동구매 보기 →", "cc.kicker": "CATEGORY", "cc.title": "카테고리", "cc.sub": "카테고리를 누르면 커튼처럼 안내가 펼쳐지고, 아래 제품 리스트로 바로 이동합니다.", "cc.lbl.about": "소개", "cc.lbl.beauty": "뷰티", "cc.lbl.living": "리빙", "cc.lbl.stationery": "문구", "cc.lbl.popular": "인기템", "cc.lbl.experience": "체험 프로그램", "cc.lbl.food": "K-푸드", "cc.lbl.groupbuy": "공동구매", "cc.lbl.request": "요청관", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "02 · K-BEAUTY", "cc.k.living": "03 · K-LIVING", "cc.k.stationery": "04 · STATIONERY", "cc.k.popular": "05 · BEST", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "07 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "방콕 법인 직영 · 100% 정품 한국 상품. 방콕 바로배송, 한국 합포장, 선결제 공동구매, 이거 사주세요 요청 구매까지 — 주문부터 배송까지 이렇게 보내드립니다.", "cc.d.beauty": "태국 화장품 신고를 마치고 순서대로 출시되는 K-뷰티 라인업 — 벨벳/글로우 립틴트, 시트 마스크팩 5매 세트, K-살롱 헤어마스크.", "cc.d.living": "매일 쓰는 물건일수록 제대로 — 옥수수·디즈니 수세미, 룸 디퓨저, 네일·헤어 소품, 마이멜로디 약통 케이스.", "cc.d.stationery": "한국 대표 시 19편을 따라 쓰는 시 필사 노트와 포토카드 바인더·탑로더 세트 — 책상 위 K-감성.", "cc.d.popular": "지금 가장 많이 찾는 인기템 — 디즈니 플러피 마리 2차, 헬로키티, 마이멜로디, 루즈핏 카디건과 키링.", "cc.d.experience": "한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 신상 체험 프로그램, 지금은 사전예약만 받습니다.", "cc.d.food": "떡볶이·불닭 K-분말 소스 — 태국 식품 수입 신고를 마치면 순서대로 판매를 시작합니다.", "cc.d.groupbuy": "같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.", "cc.d.request": "찾는 상품, 상품명만 적으면 접수 끝. 저희가 찾아 가격과 일정을 안내드립니다.", "cc.go": "제품 리스트 보기 ↓", "cc.go.about": "소개 보기 ↓", "cc.go.groupbuy": "공동구매 보기 ↓", "cc.go.request": "요청하러 가기 →", "cat.sub.about": "방콕 법인 직영 · 100% 정품 한국 상품 — 주문부터 배송까지 이렇게 보내드립니다.", "cat.sub.beauty": "태국 화장품 신고 후 순차 출시 — 립틴트 · 시트 마스크팩 · 살롱 헤어마스크", "cat.sub.living": "매일 쓰는 생활용품을 깔끔하게 — 주방 · 룸 · 네일 · 수납 아이템", "cat.sub.stationery": "한국 대표 시 필사 노트 · 포토카드 바인더 세트", "cat.sub.popular": "지금 가장 많이 찾는 아이템 — 디즈니·산리오 신상부터 베스트까지", "cat.sub.experience": "한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 사전예약 접수 중", "cat.sub.food": "태국 식품 수입 신고 후 순차 출시 — K-분말 소스", "cat.sub.groupbuy": "같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.", "cat.sub.request": "찾는 상품, 상품명만 적으면 접수 끝 — 저희가 찾아 가격과 일정을 안내드립니다.", "cat.reqCount": "상시 접수", "reqc.kick": "이거 사주세요", "reqc.title": "찾는 상품, 상품명만 적으면 접수 끝", "reqc.desc": "한국에 있는 어떤 상품이든 상품명이나 링크를 남겨 주세요. iamregent가 찾아서 가격과 일정을 안내드립니다.", "reqc.c1": "상품명만 적어도 OK", "reqc.c2": "찾아서 가격·일정 안내", "reqc.c3": "한국 어디든 대행", "reqc.cta": "요청하러 가기 →", "lens.close": "← 카테고리별 전체 상품으로 돌아가기"});
-Object.assign(STR.en, {"rs.prev": "Previous slide", "rs.next": "Next slide", "rs.pause": "Pause automatic slides", "rs.play": "Resume automatic slides", "rs.dot": "Show slide {n}", "rs1.kicker": "HANSAMO DANCE COMPANY · SPECIAL EXPERIENCE", "rs1.title": "Learn Korean Traditional Dance", "rs1.sub": "Regular classes are full — pre-orders only for now. A special Korean culture experience from Hansamo Dance Company, debuting as a brand-new experience product.", "rs1.cta": "Pre-order a spot →", "rs1.stamp": "New experience", "rs2.kicker": "KOREA TRAVEL · Travel Tips", "rs2.title": "Korea Travel Tips", "rs2.sub": "17 Seoul hotspots · 5 transit guides · photo-spot poses · pre-trip essentials — everything you need for Korea, from I am Trip Regent.", "rs2.cta": "Curious? Click! →", "rs2.c1": "17 hotspots", "rs2.c2": "5 transit guides", "rs2.c3": "Photo poses", "rs2.c4": "Pre-trip essentials", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · Disney & Sanrio", "rs3.title": "Disney & Sanrio New Arrivals", "rs3.sub": "Fluffy Marie 2nd drop · Hello Kitty · My Melody — meet the newest character items first.", "rs3.cta": "See new arrivals →", "rs4.kicker": "K-BEAUTY · K-LIVING · Stationery", "rs4.title": "K-Beauty Best & Living·Stationery Picks", "rs4.sub": "Lip tint · sheet masks · salon hair mask · Korean poetry copybook · room diffuser — everyday favourites in one place.", "rs4.cta": "See beauty & living →", "rs5.kicker": "PREPAID GROUP BUY · Buy for Me", "rs5.title": "Korea Bundle Group Buy · Buy for Me Requests", "rs5.sub": "Cardigan · photocard binder · diffuser prepaid deals / Just type the product name and we take it from there.", "rs5.cta": "Make a request →", "rs5.cta2": "See group buys →", "cc.kicker": "CATEGORY", "cc.title": "Category", "cc.sub": "Tap a category to unfold its guide like a curtain and jump straight to its product list below.", "cc.lbl.about": "About", "cc.lbl.beauty": "Beauty", "cc.lbl.living": "Living", "cc.lbl.stationery": "Stationery", "cc.lbl.popular": "Bestsellers", "cc.lbl.experience": "Experience", "cc.lbl.food": "K-Food", "cc.lbl.groupbuy": "Group Buy", "cc.lbl.request": "Requests", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "02 · K-BEAUTY", "cc.k.living": "03 · K-LIVING", "cc.k.stationery": "04 · STATIONERY", "cc.k.popular": "05 · BEST", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "07 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "A Bangkok-based company · 100% genuine Korean products. Bangkok Express, Korea Bundle, prepaid group buys and Buy-for-Me requests — here is how we deliver.", "cc.d.beauty": "K-Beauty line-up launching in order after Thai cosmetic notification — velvet/glow lip tint, a 5-sheet mask pack set and a K-salon hair mask.", "cc.d.living": "Everyday items done right — corn and Disney scrubbers, room diffuser, nail & hair accessories, My Melody pill case.", "cc.d.stationery": "A poetry copybook with 19 classic Korean poems and a photocard binder + toploader set — K-mood on your desk.", "cc.d.popular": "Most-loved picks right now — Disney Fluffy Marie 2nd drop, Hello Kitty, My Melody, loose-fit cardigan and keyrings.", "cc.d.experience": "Learn Korean traditional dance with Hansamo Dance Company — a new experience program, currently taking pre-orders only.", "cc.d.food": "Tteokbokki & buldak K-powder sauce — sales begin in order once Thai food import notification is complete.", "cc.d.groupbuy": "When enough people want the same item, we bring it in together. Prepay and pay less than the regular price.", "cc.d.request": "Just type the product name — that is all it takes. We find it and come back with price and timing.", "cc.go": "See the product list ↓", "cc.go.about": "See about ↓", "cc.go.groupbuy": "See group buys ↓", "cc.go.request": "Make a request →", "cat.sub.about": "Bangkok-based company · 100% genuine Korean products — how we ship, explained.", "cat.sub.beauty": "Launching after Thai cosmetic notification — lip tint · sheet mask · salon hair mask", "cat.sub.living": "Everyday living picks — kitchen · room · nail · storage", "cat.sub.stationery": "Korean poetry copybook · photocard binder set", "cat.sub.popular": "Most-loved items right now — from Disney & Sanrio arrivals to bestsellers", "cat.sub.experience": "Learn Korean traditional dance with Hansamo Dance Company — pre-orders open", "cat.sub.food": "Launching after Thai food import notification — K-powder sauce", "cat.sub.groupbuy": "When enough people want the same item, we bring it in together. Prepay and pay less than the regular price.", "cat.sub.request": "Just type the product name — we find it and come back with price and timing.", "cat.reqCount": "Always open", "reqc.kick": "Buy for Me", "reqc.title": "Just type the product name — that is all", "reqc.desc": "Leave the name or a link of anything in Korea. iamregent finds it and tells you the price and schedule.", "reqc.c1": "Product name is enough", "reqc.c2": "We find it — price & timing", "reqc.c3": "Anywhere in Korea", "reqc.cta": "Make a request →", "lens.close": "← Back to all products by category"});
-Object.assign(STR.th, {"rs.prev": "สไลด์ก่อนหน้า", "rs.next": "สไลด์ถัดไป", "rs.pause": "หยุดเลื่อนอัตโนมัติ", "rs.play": "เล่นสไลด์อัตโนมัติต่อ", "rs.dot": "ดูสไลด์ที่ {n}", "rs1.kicker": "หันซาโม แดนซ์ คัมปานี · โปรแกรมประสบการณ์พิเศษ", "rs1.title": "เรียนระบำเกาหลีดั้งเดิม", "rs1.sub": "คลาสปกติเต็มหมดแล้ว — ตอนนี้รับเฉพาะจองล่วงหน้า ประสบการณ์วัฒนธรรมเกาหลีสุดพิเศษจากหันซาโม แดนซ์ คัมปานี สินค้าประสบการณ์ใหม่ล่าสุด", "rs1.cta": "จองล่วงหน้า →", "rs1.stamp": "สินค้าประสบการณ์ใหม่", "rs2.kicker": "KOREA TRAVEL · เคล็ดลับเที่ยว", "rs2.title": "เคล็ดลับเที่ยวเกาหลี", "rs2.sub": "17 พิกัดเด่นในโซล · ขนส่งสาธารณะ 5 แบบ · ท่าโพสต์ถ่ายรูป · ของจำเป็นก่อนบิน — ทุกเรื่องเที่ยวเกาหลีจาก I am Trip Regent", "rs2.cta": "อยากรู้? คลิกเลย! →", "rs2.c1": "17 พิกัด", "rs2.c2": "ขนส่ง 5 แบบ", "rs2.c3": "ท่าโพสต์ถ่ายรูป", "rs2.c4": "ของจำเป็นก่อนบิน", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · ดิสนีย์ & ซานริโอ", "rs3.title": "สินค้าใหม่ดิสนีย์ & ซานริโอ", "rs3.sub": "ฟลัฟฟี่ มารี รอบ 2 · เฮลโลคิตตี้ · มายเมโลดี้ — พบกับไอเท็มคาแรกเตอร์ใหม่ก่อนใคร", "rs3.cta": "ดูสินค้าใหม่ก่อนใคร →", "rs4.kicker": "K-BEAUTY · K-LIVING · เครื่องเขียน", "rs4.title": "K-Beauty ยอดนิยม & ไอเท็มไลฟ์สไตล์·เครื่องเขียน", "rs4.sub": "ลิปทินต์ · แผ่นมาส์ก · มาส์กผมสไตล์ซาลอน · สมุดคัดลายมือบทกวีเกาหลี · น้ำหอมหัวเชื้อห้อง — ไอเท็มยอดนิยมในชีวิตประจำวัน", "rs4.cta": "ดูบิวตี้·ไลฟ์สไตล์ →", "rs5.kicker": "PREPAID ซื้อร่วมกัน · ฝากซื้อจากเกาหลี", "rs5.title": "ซื้อร่วมกันรวมส่งเกาหลี · ฝากซื้อจากเกาหลี", "rs5.sub": "คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · น้ำหอมหัวเชื้อ ราคาพิเศษพรีเพด / พิมพ์ชื่อสินค้าก็รับเรื่องทันที", "rs5.cta": "ไปที่ฝากซื้อ →", "rs5.cta2": "ดูซื้อร่วมกัน →", "cc.kicker": "CATEGORY", "cc.title": "หมวดหมู่", "cc.sub": "แตะหมวดหมู่เพื่อให้แผงแนะนำกางลงเหมือนม่าน แล้วเลื่อนไปยังรายการสินค้าด้านล่างทันที", "cc.lbl.about": "เกี่ยวกับเรา", "cc.lbl.beauty": "บิวตี้", "cc.lbl.living": "ไลฟ์สไตล์", "cc.lbl.stationery": "เครื่องเขียน", "cc.lbl.popular": "สินค้ายอดนิยม", "cc.lbl.experience": "โปรแกรมประสบการณ์", "cc.lbl.food": "K-Food", "cc.lbl.groupbuy": "ซื้อร่วมกัน", "cc.lbl.request": "ฝากซื้อ", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "02 · K-BEAUTY", "cc.k.living": "03 · K-LIVING", "cc.k.stationery": "04 · STATIONERY", "cc.k.popular": "05 · BEST", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "07 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "บริษัทจดทะเบียนในกรุงเทพฯ · สินค้าเกาหลีของแท้ 100% ส่งด่วนจากกรุงเทพฯ รวมส่งจากเกาหลี ซื้อร่วมกันแบบพรีเพด และฝากซื้อจากเกาหลี — เราส่งของให้คุณแบบนี้", "cc.d.beauty": "ไลน์ K-Beauty ที่จะทยอยเปิดขายหลังจดแจ้งเครื่องสำอางไทย — ลิปทินต์เนื้อเวลเวท/โกลว์ ชุดแผ่นมาส์ก 5 ชิ้น และมาส์กผมสไตล์ซาลอน", "cc.d.living": "ของใช้ประจำวันต้องดีจริง — แผ่นขัดจานใยข้าวโพดและดิสนีย์ น้ำหอมหัวเชื้อห้อง อุปกรณ์ทำเล็บ-ที่รวบผม เคสมายเมโลดี้", "cc.d.stationery": "สมุดคัดบทกวีเกาหลี 19 บท และชุดอัลบั้มโฟโต้การ์ด+ท็อปโหลดเดอร์ — ความเกาหลีบนโต๊ะทำงาน", "cc.d.popular": "ไอเท็มยอดนิยมตอนนี้ — ดิสนีย์ ฟลัฟฟี่ มารี รอบ 2 เฮลโลคิตตี้ มายเมโลดี้ คาร์ดิแกนทรงหลวม และพวงกุญแจ", "cc.d.experience": "เรียนระบำเกาหลีดั้งเดิมกับหันซาโม แดนซ์ คัมปานี — สินค้าประสบการณ์ใหม่ เปิดรับจองล่วงหน้าเท่านั้น", "cc.d.food": "ผงซอสเกาหลี ต็อกบกกี·พุลดัก — จะเริ่มขายตามลำดับหลังจดแจ้งนำเข้าอาหารไทย", "cc.d.groupbuy": "เมื่อมีคนต้องการสินค้าเดียวกันพอ เราจะสั่งรวมมาให้ จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ", "cc.d.request": "พิมพ์แค่ชื่อสินค้าก็รับเรื่อง — เราจะหาให้แล้วแจ้งราคากับกำหนดส่ง", "cc.go": "ดูรายการสินค้า ↓", "cc.go.about": "ดูเกี่ยวกับเรา ↓", "cc.go.groupbuy": "ดูซื้อร่วมกัน ↓", "cc.go.request": "ไปที่ฝากซื้อ →", "cat.sub.about": "บริษัทในกรุงเทพฯ · สินค้าเกาหลีของแท้ 100% — เราส่งของให้คุณแบบนี้", "cat.sub.beauty": "เริ่มขายหลังจดแจ้งเครื่องสำอางไทย — ลิปทินต์ · แผ่นมาส์ก · มาส์กผม", "cat.sub.living": "ของใช้ในชีวิตประจำวัน — ครัว · ห้อง · เล็บ · ที่เก็บของ", "cat.sub.stationery": "สมุดคัดบทกวีเกาหลี · ชุดอัลบั้มโฟโต้การ์ด", "cat.sub.popular": "ไอเท็มที่คนหามากที่สุดตอนนี้ — ตั้งแต่สินค้าใหม่ดิสนีย์·ซานริโอถึงสินค้าขายดี", "cat.sub.experience": "เรียนระบำเกาหลีดั้งเดิมกับหันซาโม แดนซ์ คัมปานี — เปิดรับจองล่วงหน้า", "cat.sub.food": "เริ่มขายหลังจดแจ้งนำเข้าอาหารไทย — ผงซอสเกาหลี", "cat.sub.groupbuy": "เมื่อมีคนต้องการสินค้าเดียวกันพอ เราจะสั่งรวมมาให้ จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ", "cat.sub.request": "พิมพ์แค่ชื่อสินค้าก็รับเรื่อง — เราจะหาให้แล้วแจ้งราคากับกำหนดส่ง", "cat.reqCount": "รับเรื่องตลอด", "reqc.kick": "ฝากซื้อจากเกาหลี", "reqc.title": "พิมพ์แค่ชื่อสินค้า ก็รับเรื่องทันที", "reqc.desc": "ไม่ว่าจะเป็นสินค้าอะไรในเกาหลี ฝากชื่อหรือลิงก์ไว้ได้เลย iamregent จะหาให้แล้วแจ้งราคากับกำหนดส่ง", "reqc.c1": "บอกแค่ชื่อสินค้าก็พอ", "reqc.c2": "หาให้ พร้อมแจ้งราคา·กำหนดส่ง", "reqc.c3": "รับหาทั่วเกาหลี", "reqc.cta": "ไปที่ฝากซื้อ →", "lens.close": "← กลับไปดูสินค้าตามหมวดหมู่ทั้งหมด"});
+Object.assign(STR.ko, {"rs.prev": "이전 슬라이드", "rs.next": "다음 슬라이드", "rs.pause": "자동 넘김 일시정지", "rs.play": "자동 넘김 재생", "rs.dot": "슬라이드 {n} 보기", "rs1.kicker": "한사모 댄스컴퍼니 · 특별 체험 프로그램", "rs1.title": "한국전통춤 배우기", "rs1.sub": "일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다.", "rs1.cta": "사전예약 신청하기 →", "rs1.stamp": "신상 체험 상품", "rs2.kicker": "KOREA TRAVEL · 여행 꿀팁", "rs2.title": "한국 여행 꿀팁", "rs2.sub": "서울 핫플 17곳 · 대중교통 5종 · 인증샷 포즈 · 출발 전 준비물까지 — I am Trip Regent가 알려주는 한국 여행의 모든 것.", "rs2.cta": "궁금하면 클릭! →", "rs2.c1": "핫플 17곳", "rs2.c2": "대중교통 5종", "rs2.c3": "인증샷 포즈", "rs2.c4": "출발 전 준비물", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · 디즈니·산리오", "rs3.title": "디즈니·산리오 신상", "rs3.sub": "플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나는 신상 캐릭터 아이템.", "rs3.cta": "신상 보기 →", "rs4.kicker": "K-BEAUTY · K-LIVING", "rs4.title": "K-뷰티 · 리빙 인기템", "rs4.sub": "립틴트 · 마스크팩 · 살롱 헤어마스크 — 매일 쓰는 인기 아이템.", "rs4.cta": "인기템 보기 →", "rs5.kicker": "PREPAID 공동구매 · 이거 사주세요", "rs5.title": "합포장 공동구매 · 이거 사주세요", "rs5.sub": "가디건 · 포카 바인더 · 디퓨저 선결제 특가 — 찾는 상품, 상품명만 적으면 접수 끝.", "rs5.cta": "요청하기 →", "rs5.cta2": "공동구매 보기 →", "cc.kicker": "CATEGORY", "cc.title": "카테고리", "cc.sub": "카테고리를 누르면 커튼처럼 안내가 펼쳐지고, 아래 제품 리스트로 바로 이동합니다.", "cc.lbl.about": "소개", "cc.lbl.beauty": "뷰티", "cc.lbl.living": "리빙", "cc.lbl.stationery": "문구", "cc.lbl.popular": "캐릭터·패션", "cc.lbl.experience": "체험 프로그램", "cc.lbl.food": "K-푸드", "cc.lbl.groupbuy": "공동구매", "cc.lbl.request": "요청관", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "01 · K-BEAUTY", "cc.k.living": "02 · K-LIVING", "cc.k.stationery": "03 · STATIONERY", "cc.k.popular": "05 · CHARACTERS·FASHION", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "04 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "방콕 법인 직영 · 100% 정품 한국 상품. 방콕 바로배송, 한국 합포장, 선결제 공동구매, 이거 사주세요 요청 구매까지 — 주문부터 배송까지 이렇게 보내드립니다.", "cc.d.beauty": "태국 화장품 신고를 마치고 순서대로 출시되는 K-뷰티 라인업 — 벨벳/글로우 립틴트, 시트 마스크팩 5매 세트, K-살롱 헤어마스크.", "cc.d.living": "매일 쓰는 물건일수록 제대로 — 옥수수·디즈니 수세미, 룸 디퓨저, 네일·헤어 소품, 마이멜로디 약통 케이스.", "cc.d.stationery": "한국 대표 시 19편을 따라 쓰는 시 필사 노트와 포토카드 바인더·탑로더 세트 — 책상 위 K-감성.", "cc.d.popular": "캐릭터·패션 — 디즈니 플러피 마리 2차, 헬로키티, 마이멜로디부터 루즈핏 카디건·키링까지.", "cc.d.experience": "한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 신상 체험 프로그램, 지금은 사전예약만 받습니다.", "cc.d.food": "떡볶이·불닭 K-분말 소스 — 태국 식품 수입 신고를 마치면 순서대로 판매를 시작합니다.", "cc.d.groupbuy": "같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.", "cc.d.request": "찾는 상품, 상품명만 적으면 접수 끝. 저희가 찾아 가격과 일정을 안내드립니다.", "cc.go": "제품 리스트 보기 ↓", "cc.go.about": "소개 보기 ↓", "cc.go.groupbuy": "공동구매 보기 ↓", "cc.go.request": "요청하러 가기 →", "cat.sub.about": "방콕 법인 직영 · 100% 정품 한국 상품 — 주문부터 배송까지 이렇게 보내드립니다.", "cat.sub.beauty": "태국 화장품 신고 후 순차 출시 — 립틴트 · 시트 마스크팩 · 살롱 헤어마스크", "cat.sub.living": "매일 쓰는 생활용품을 깔끔하게 — 주방 · 룸 · 네일 · 수납 아이템", "cat.sub.stationery": "한국 대표 시 필사 노트 · 포토카드 바인더 세트", "cat.sub.popular": "캐릭터·패션 — 디즈니·산리오 신상부터 카디건·키링까지", "cat.sub.experience": "한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 사전예약 접수 중", "cat.sub.food": "태국 식품 수입 신고 후 순차 출시 — K-분말 소스", "cat.sub.groupbuy": "같은 상품을 원하는 사람이 모이면 함께 들여옵니다. 선결제하시면 일반가보다 저렴합니다.", "cat.sub.request": "찾는 상품, 상품명만 적으면 접수 끝 — 저희가 찾아 가격과 일정을 안내드립니다.", "cat.reqCount": "상시 접수", "reqc.kick": "이거 사주세요", "reqc.title": "찾는 상품, 상품명만 적으면 접수 끝", "reqc.desc": "한국에 있는 어떤 상품이든 상품명이나 링크를 남겨 주세요. iamregent가 찾아서 가격과 일정을 안내드립니다.", "reqc.c1": "상품명만 적어도 OK", "reqc.c2": "찾아서 가격·일정 안내", "reqc.c3": "한국 어디든 대행", "reqc.cta": "요청하러 가기 →", "lens.close": "← 카테고리별 전체 상품으로 돌아가기", "rs6.kicker": "HOW WE DELIVER · 구매·배송 안내", "rs6.title": "구매 · 배송 방법 안내", "rs6.sub": "한국에서 방콕까지 — 주문부터 도착까지 이렇게 보내드립니다.", "rs6.cta": "자세히 보기 →", "rs6.st1": "방콕 바로배송", "rs6.st1d": "1~2일 도착", "rs6.st2": "한국 합포장", "rs6.st2d": "주 1회 출고", "rs6.st3": "이거 사주세요", "rs6.st3d": "1일 내 연락", "tbar.kick": "HOW WE SHIP", "tbar.title": "구매·배송 4가지", "tbar.more": "자세히 보기 →", "rail.rankT": "실시간 인기 상품", "rail.more": "전체 보기 →", "sp.kick": "SPECIAL PROGRAM", "sp.title": "특별 프로그램", "sg.title": "구매 · 배송 방법 안내", "sg.lead": "아이엠리젠트(iamregent)에서 사고 보내드리는 방법은 4가지 — 방콕 창고에서 바로 보내거나, 한국에서 모아 합포장합니다. 카드를 누르면 날짜별 과정·결제·안내를 볼 수 있습니다.", "sg.note": "주문서 작성만으로는 결제되지 않습니다. 방콕 도착 후 실물 사진과 금액을 안내드리고, 확인하신 뒤 PromptPay 또는 착불로 결제합니다.", "sg.back": "← 구매·배송 안내"});
+Object.assign(STR.en, {"rs.prev": "Previous slide", "rs.next": "Next slide", "rs.pause": "Pause automatic slides", "rs.play": "Resume automatic slides", "rs.dot": "Show slide {n}", "rs1.kicker": "HANSAMO DANCE COMPANY · SPECIAL EXPERIENCE", "rs1.title": "Learn Korean Traditional Dance", "rs1.sub": "Regular classes are full — pre-orders only for now.", "rs1.cta": "Pre-order a spot →", "rs1.stamp": "New experience", "rs2.kicker": "KOREA TRAVEL · Travel Tips", "rs2.title": "Korea Travel Tips", "rs2.sub": "17 Seoul hotspots · 5 transit guides · photo-spot poses · pre-trip essentials — everything you need for Korea, from I am Trip Regent.", "rs2.cta": "Curious? Click! →", "rs2.c1": "17 hotspots", "rs2.c2": "5 transit guides", "rs2.c3": "Photo poses", "rs2.c4": "Pre-trip essentials", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · Disney & Sanrio", "rs3.title": "Disney & Sanrio New Arrivals", "rs3.sub": "Fluffy Marie 2nd drop · Hello Kitty · My Melody — meet the newest character items first.", "rs3.cta": "See new arrivals →", "rs4.kicker": "K-BEAUTY · K-LIVING", "rs4.title": "K-Beauty & Living Picks", "rs4.sub": "Lip tint · sheet masks · salon hair mask — everyday favourites.", "rs4.cta": "See bestsellers →", "rs5.kicker": "PREPAID GROUP BUY · Buy for Me", "rs5.title": "Korea Bundle Group Buy · Buy for Me", "rs5.sub": "Cardigan · photocard binder · diffuser prepaid deals — just type the product name and we take it from there.", "rs5.cta": "Make a request →", "rs5.cta2": "See group buys →", "cc.kicker": "CATEGORY", "cc.title": "Category", "cc.sub": "Tap a category to unfold its guide like a curtain and jump straight to its product list below.", "cc.lbl.about": "About", "cc.lbl.beauty": "Beauty", "cc.lbl.living": "Living", "cc.lbl.stationery": "Stationery", "cc.lbl.popular": "Characters · Fashion", "cc.lbl.experience": "Experience", "cc.lbl.food": "K-Food", "cc.lbl.groupbuy": "Group Buy", "cc.lbl.request": "Requests", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "01 · K-BEAUTY", "cc.k.living": "02 · K-LIVING", "cc.k.stationery": "03 · STATIONERY", "cc.k.popular": "05 · CHARACTERS·FASHION", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "04 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "A Bangkok-based company · 100% genuine Korean products. Bangkok Express, Korea Bundle, prepaid group buys and Buy-for-Me requests — here is how we deliver.", "cc.d.beauty": "K-Beauty line-up launching in order after Thai cosmetic notification — velvet/glow lip tint, a 5-sheet mask pack set and a K-salon hair mask.", "cc.d.living": "Everyday items done right — corn and Disney scrubbers, room diffuser, nail & hair accessories, My Melody pill case.", "cc.d.stationery": "A poetry copybook with 19 classic Korean poems and a photocard binder + toploader set — K-mood on your desk.", "cc.d.popular": "Characters & fashion — Disney Fluffy Marie 2nd drop, Hello Kitty, My Melody, loose-fit cardigan and keyrings.", "cc.d.experience": "Learn Korean traditional dance with Hansamo Dance Company — a new experience program, currently taking pre-orders only.", "cc.d.food": "Tteokbokki & buldak K-powder sauce — sales begin in order once Thai food import notification is complete.", "cc.d.groupbuy": "When enough people want the same item, we bring it in together. Prepay and pay less than the regular price.", "cc.d.request": "Just type the product name — that is all it takes. We find it and come back with price and timing.", "cc.go": "See the product list ↓", "cc.go.about": "See about ↓", "cc.go.groupbuy": "See group buys ↓", "cc.go.request": "Make a request →", "cat.sub.about": "Bangkok-based company · 100% genuine Korean products — how we ship, explained.", "cat.sub.beauty": "Launching after Thai cosmetic notification — lip tint · sheet mask · salon hair mask", "cat.sub.living": "Everyday living picks — kitchen · room · nail · storage", "cat.sub.stationery": "Korean poetry copybook · photocard binder set", "cat.sub.popular": "Characters & fashion — from Disney & Sanrio arrivals to cardigans and keyrings", "cat.sub.experience": "Learn Korean traditional dance with Hansamo Dance Company — pre-orders open", "cat.sub.food": "Launching after Thai food import notification — K-powder sauce", "cat.sub.groupbuy": "When enough people want the same item, we bring it in together. Prepay and pay less than the regular price.", "cat.sub.request": "Just type the product name — we find it and come back with price and timing.", "cat.reqCount": "Always open", "reqc.kick": "Buy for Me", "reqc.title": "Just type the product name — that is all", "reqc.desc": "Leave the name or a link of anything in Korea. iamregent finds it and tells you the price and schedule.", "reqc.c1": "Product name is enough", "reqc.c2": "We find it — price & timing", "reqc.c3": "Anywhere in Korea", "reqc.cta": "Make a request →", "lens.close": "← Back to all products by category", "rs6.kicker": "HOW WE DELIVER · Shipping guide", "rs6.title": "How Ordering & Delivery Work", "rs6.sub": "From Korea to Bangkok — here is how your order gets to your door.", "rs6.cta": "See details →", "rs6.st1": "Bangkok Express", "rs6.st1d": "1–2 day delivery", "rs6.st2": "Korea Bundle", "rs6.st2d": "Ships once a week", "rs6.st3": "Buy for Me", "rs6.st3d": "Reply within a day", "tbar.kick": "HOW WE SHIP", "tbar.title": "4 ways we ship & sell", "tbar.more": "See details →", "rail.rankT": "Trending now", "rail.more": "View all →", "sp.kick": "SPECIAL PROGRAM", "sp.title": "Special programs", "sg.title": "How ordering & delivery work", "sg.lead": "There are four ways to shop with iamregent — shipped straight from our Bangkok warehouse, or pooled from Korea. Tap a card for the day-by-day steps, payment and notes.", "sg.note": "Creating an order charges nothing. When it lands in Bangkok we send a photo and the amount — pay by PromptPay or cash on delivery after you check.", "sg.back": "← Shipping guide"});
+Object.assign(STR.th, {"rs.prev": "สไลด์ก่อนหน้า", "rs.next": "สไลด์ถัดไป", "rs.pause": "หยุดเลื่อนอัตโนมัติ", "rs.play": "เล่นสไลด์อัตโนมัติต่อ", "rs.dot": "ดูสไลด์ที่ {n}", "rs1.kicker": "หันซาโม แดนซ์ คัมปานี · โปรแกรมประสบการณ์พิเศษ", "rs1.title": "เรียนระบำเกาหลีดั้งเดิม", "rs1.sub": "คลาสปกติเต็มหมดแล้ว — ตอนนี้รับเฉพาะจองล่วงหน้า", "rs1.cta": "จองล่วงหน้า →", "rs1.stamp": "สินค้าประสบการณ์ใหม่", "rs2.kicker": "KOREA TRAVEL · เคล็ดลับเที่ยว", "rs2.title": "เคล็ดลับเที่ยวเกาหลี", "rs2.sub": "17 พิกัดเด่นในโซล · ขนส่งสาธารณะ 5 แบบ · ท่าโพสต์ถ่ายรูป · ของจำเป็นก่อนบิน — ทุกเรื่องเที่ยวเกาหลีจาก I am Trip Regent", "rs2.cta": "อยากรู้? คลิกเลย! →", "rs2.c1": "17 พิกัด", "rs2.c2": "ขนส่ง 5 แบบ", "rs2.c3": "ท่าโพสต์ถ่ายรูป", "rs2.c4": "ของจำเป็นก่อนบิน", "rs2.brand": "I am Trip Regent", "rs3.kicker": "NEW DROP · ดิสนีย์ & ซานริโอ", "rs3.title": "สินค้าใหม่ดิสนีย์ & ซ⁠า⁠น⁠ร⁠ิ⁠โ⁠อ", "rs3.sub": "ฟลัฟฟี่ มารี รอบ 2 · เฮลโลคิตตี้ · มายเมโลดี้ — ไอเท็มคาแรกเตอร์ใหม่ที่ได้เห็นก่อนใคร", "rs3.cta": "ดูสินค้าใหม่ →", "rs4.kicker": "K-BEAUTY · K-LIVING", "rs4.title": "K-Beauty & ไ⁠อ⁠เ⁠ท⁠็⁠ม⁠ไ⁠ล⁠ฟ⁠์⁠ส⁠ไ⁠ต⁠ล⁠์", "rs4.sub": "ลิปทินต์ · แผ่นมาส์ก · มาส์กผมสไตล์ซาลอน — ไอเท็มยอดนิยมที่ใช้ทุกวัน", "rs4.cta": "ดูไอเท็มยอดนิยม →", "rs5.kicker": "PREPAID ซื้อร่วมกัน · ฝากซื้อจากเกาหลี", "rs5.title": "ซื้อร่วมกันรวมส่ง · ฝ⁠า⁠ก⁠ซ⁠ื⁠้⁠อ⁠จ⁠า⁠ก⁠เ⁠ก⁠า⁠ห⁠ล⁠ี", "rs5.sub": "คาร์ดิแกน · อัลบั้มโฟโต้การ์ด · น้ำหอมหัวเชื้อ ราคาพิเศษพรีเพด — พิมพ์ชื่อสินค้าก็รับเรื่องทันที", "rs5.cta": "ฝากซื้อเลย →", "rs5.cta2": "ดูซื้อร่วมกัน →", "cc.kicker": "CATEGORY", "cc.title": "หมวดหมู่", "cc.sub": "แตะหมวดหมู่เพื่อให้แผงแนะนำกางลงเหมือนม่าน แล้วเลื่อนไปยังรายการสินค้าด้านล่างทันที", "cc.lbl.about": "เกี่ยวกับเรา", "cc.lbl.beauty": "บิวตี้", "cc.lbl.living": "ไลฟ์สไตล์", "cc.lbl.stationery": "เครื่องเขียน", "cc.lbl.popular": "คาแรกเตอร์·แฟชั่น", "cc.lbl.experience": "โปรแกรมประสบการณ์", "cc.lbl.food": "K-Food", "cc.lbl.groupbuy": "ซื้อร่วมกัน", "cc.lbl.request": "ฝากซื้อ", "cc.k.about": "01 · ABOUT iamregent", "cc.k.beauty": "01 · K-BEAUTY", "cc.k.living": "02 · K-LIVING", "cc.k.stationery": "03 · STATIONERY", "cc.k.popular": "05 · CHARACTERS·FASHION", "cc.k.experience": "06 · EXPERIENCE", "cc.k.food": "04 · K-FOOD", "cc.k.groupbuy": "08 · GROUP BUY", "cc.k.request": "09 · REQUEST", "cc.d.about": "บริษัทจดทะเบียนในกรุงเทพฯ · สินค้าเกาหลีของแท้ 100% ส่งด่วนจากกรุงเทพฯ รวมส่งจากเกาหลี ซื้อร่วมกันแบบพรีเพด และฝากซื้อจากเกาหลี — เราส่งของให้คุณแบบนี้", "cc.d.beauty": "ไลน์ K-Beauty ที่จะทยอยเปิดขายหลังจดแจ้งเครื่องสำอางไทย — ลิปทินต์เนื้อเวลเวท/โกลว์ ชุดแผ่นมาส์ก 5 ชิ้น และมาส์กผมสไตล์ซาลอน", "cc.d.living": "ของใช้ประจำวันต้องดีจริง — แผ่นขัดจานใยข้าวโพดและดิสนีย์ น้ำหอมหัวเชื้อห้อง อุปกรณ์ทำเล็บ-ที่รวบผม เคสมายเมโลดี้", "cc.d.stationery": "สมุดคัดบทกวีเกาหลี 19 บท และชุดอัลบั้มโฟโต้การ์ด+ท็อปโหลดเดอร์ — ความเกาหลีบนโต๊ะทำงาน", "cc.d.popular": "คาแรกเตอร์และแฟชั่น — ดิสนีย์ ฟลัฟฟี่ มารี รอบ 2 เฮลโลคิตตี้ มายเมโลดี้ คาร์ดิแกนทรงหลวม และพวงกุญแจ", "cc.d.experience": "เรียนระบำเกาหลีดั้งเดิมกับหันซาโม แดนซ์ คัมปานี — สินค้าประสบการณ์ใหม่ เปิดรับจองล่วงหน้าเท่านั้น", "cc.d.food": "ผงซอสเกาหลี ต็อกบกกี·พุลดัก — จะเริ่มขายตามลำดับหลังจดแจ้งนำเข้าอาหารไทย", "cc.d.groupbuy": "เมื่อมีคนต้องการสินค้าเดียวกันพอ เราจะสั่งรวมมาให้ จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ", "cc.d.request": "พิมพ์แค่ชื่อสินค้าก็รับเรื่อง — เราจะหาให้แล้วแจ้งราคากับกำหนดส่ง", "cc.go": "ดูรายการสินค้า ↓", "cc.go.about": "ดูเกี่ยวกับเรา ↓", "cc.go.groupbuy": "ดูซื้อร่วมกัน ↓", "cc.go.request": "ไปที่ฝากซื้อ →", "cat.sub.about": "บริษัทในกรุงเทพฯ · สินค้าเกาหลีของแท้ 100% — เราส่งของให้คุณแบบนี้", "cat.sub.beauty": "เริ่มขายหลังจดแจ้งเครื่องสำอางไทย — ลิปทินต์ · แผ่นมาส์ก · มาส์กผม", "cat.sub.living": "ของใช้ในชีวิตประจำวัน — ครัว · ห้อง · เล็บ · ที่เก็บของ", "cat.sub.stationery": "สมุดคัดบทกวีเกาหลี · ชุดอัลบั้มโฟโต้การ์ด", "cat.sub.popular": "คาแรกเตอร์และแฟชั่น — ตั้งแต่สินค้าใหม่ดิสนีย์·ซานริโอถึงคาร์ดิแกนและพวงกุญแจ", "cat.sub.experience": "เรียนระบำเกาหลีดั้งเดิมกับหันซาโม แดนซ์ คัมปานี — เปิดรับจองล่วงหน้า", "cat.sub.food": "เริ่มขายหลังจดแจ้งนำเข้าอาหารไทย — ผงซอสเกาหลี", "cat.sub.groupbuy": "เมื่อมีคนต้องการสินค้าเดียวกันพอ เราจะสั่งรวมมาให้ จ่ายล่วงหน้าได้ราคาถูกกว่าปกติ", "cat.sub.request": "พิมพ์แค่ชื่อสินค้าก็รับเรื่อง — เราจะหาให้แล้วแจ้งราคากับกำหนดส่ง", "cat.reqCount": "รับเรื่องตลอด", "reqc.kick": "ฝากซื้อจากเกาหลี", "reqc.title": "พิมพ์แค่ชื่อสินค้า ก็รับเรื่องทันที", "reqc.desc": "ไม่ว่าจะเป็นสินค้าอะไรในเกาหลี ฝากชื่อหรือลิงก์ไว้ได้เลย iamregent จะหาให้แล้วแจ้งราคากับกำหนดส่ง", "reqc.c1": "บอกแค่ชื่อสินค้าก็พอ", "reqc.c2": "หาให้ พร้อมแจ้งราคา·กำหนดส่ง", "reqc.c3": "รับหาทั่วเกาหลี", "reqc.cta": "ไปที่ฝากซื้อ →", "lens.close": "← กลับไปดูสินค้าตามหมวดหมู่ทั้งหมด", "rs6.kicker": "HOW WE DELIVER · วิธีสั่งซื้อและจัดส่ง", "rs6.title": "วิธีสั่งซื้อ · การจัดส่ง", "rs6.sub": "จากเกาหลีถึงกรุงเทพฯ — ตั้งแต่สั่งจนถึงมือคุณ เราส่งแบบนี้", "rs6.cta": "ดูรายละเอียด →", "rs6.st1": "ส่งด่วนจากกรุงเทพฯ", "rs6.st1d": "ถึงใน 1–2 วัน", "rs6.st2": "รวมส่งจากเกาหลี", "rs6.st2d": "ออกรอบละ 1 ครั้ง/สัปดาห์", "rs6.st3": "ฝากซื้อจากเกาหลี", "rs6.st3d": "ติดต่อกลับใน 1 วัน", "tbar.kick": "HOW WE SHIP", "tbar.title": "วิธีสั่งซื้อ·จัดส่ง 4 แบบ", "tbar.more": "ดูรายละเอียด →", "rail.rankT": "สินค้ายอดนิยมตอนนี้", "rail.more": "ดูทั้งหมด →", "sp.kick": "SPECIAL PROGRAM", "sp.title": "โปรแกรมพิเศษ", "sg.title": "วิธีสั่งซื้อ · การจัดส่ง", "sg.lead": "มี 4 วิธีช้อปกับ iamregent — ส่งจากคลังกรุงเทพฯ หรือรวมส่งจากเกาหลี แตะการ์ดเพื่อดูขั้นตอนรายวัน การชำระเงิน และหมายเหตุ", "sg.note": "การสร้างคำสั่งซื้อไม่มีการเรียกเก็บเงิน เมื่อของถึงกรุงเทพฯ เราส่งรูปกับยอดให้ตรวจ แล้วจ่ายผ่าน PromptPay หรือเก็บเงินปลายทาง", "sg.back": "← วิธีจัดส่ง"});
 </script>
 <script>
 /* ---------- state ---------- */
@@ -5023,6 +5108,8 @@ function setLang(l, manual) {
   rsRelabel();
   renderGbRules();
   renderServices();
+  renderTrustBar();
+  renderRails();
   renderBrandBenefits();
   renderReqList();
   renderCartBar();
@@ -5116,6 +5203,8 @@ function rsInit() {
   });
 }
 function heroGo(k) {
+  if (k === 'shipguide') { openShipGuide(); return; }
+  if (k === 'rank') { openLens('rank'); return; }
   if (k === 'hansamo') { openHansamoModal(); return; }
   if (k === 'hotspots' || k === 'trip') { goTrip(); return; }
   if (k === 'newdrop') { ccJump('popular'); return; }
@@ -5132,15 +5221,12 @@ function heroKey(e, k) { if (e.key === 'Enter' || e.key === ' ' || e.keyCode ===
 
 /* ② 커튼(아코디언) 카테고리 메뉴 — 기존 네모칸 카테고리 타일을 통합 (중복 제거) */
 var CC_CATS = [
-  { k: 'about',      ico: 'about',      n: 0, target: 'services' },
-  { k: 'beauty',     ico: 'beauty',     n: 3, ids: ['liptint', 'maskpack', 'hairmask'], target: 'cat-beauty' },
-  { k: 'living',     ico: 'living',     n: 5, ids: ['cornscrub', 'melodycase', 'disneyscrub', 'nailclaw', 'diffuser'], target: 'cat-living' },
-  { k: 'stationery', ico: 'stationery', n: 2, ids: ['poetrynote', 'kpop'], target: 'cat-stationery' },
-  { k: 'popular',    ico: 'popular',    n: 5, ids: ['mariekey', 'kittypouch', 'mariebag', 'cardigan', 'keyring'], target: 'cat-popular' },
-  { k: 'experience', ico: 'experience', n: 1, ids: ['hansamo'], target: 'cat-experience' },
-  { k: 'food',       ico: 'food',       n: 1, ids: ['sauce'], target: 'cat-food' },
-  { k: 'groupbuy',   ico: 'groupbuy',   n: 3, ids: ['cardigan', 'kpop', 'diffuser'], target: 'cat-groupbuy' },
-  { k: 'request',    ico: 'request',    n: 0, target: 'cat-request' }
+  { k: 'beauty',      ico: 'beauty',     n: 3, ids: ['liptint', 'maskpack', 'hairmask'], target: 'cat-beauty' },
+  { k: 'living',      ico: 'living',     n: 5, ids: ['cornscrub', 'melodycase', 'disneyscrub', 'nailclaw', 'diffuser'], target: 'cat-living' },
+  { k: 'stationery',  ico: 'stationery', n: 2, ids: ['poetrynote', 'kpop'], target: 'cat-stationery' },
+  { k: 'food',        ico: 'food',       n: 1, ids: ['sauce'], target: 'cat-food' },
+  { k: 'popular',     ico: 'popular',    n: 5, ids: ['mariekey', 'kittypouch', 'mariebag', 'cardigan', 'keyring'], target: 'cat-popular' },
+  { k: 'experience',  ico: 'experience', n: 1, ids: ['hansamo'], target: 'cat-experience' }
 ];
 var CC_ICO = {"about": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"8\" y=\"19\" width=\"32\" height=\"20\" rx=\"5\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\"/><path d=\"M7 19l3.6-8.4h26.8L41 19z\" fill=\"#FDC121\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><rect x=\"19\" y=\"26\" width=\"10\" height=\"13\" rx=\"2.6\" fill=\"#3B6DFC\"/></svg>", "beauty": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M19.5 16.5V10.2c0-1.9 1.5-3.4 3.4-3.4h2.2c1.9 0 3.4 1.5 3.4 3.4v6.3z\" fill=\"#FF6B9E\"/><rect x=\"16.5\" y=\"16.5\" width=\"15\" height=\"8.5\" rx=\"2.4\" fill=\"#3B6DFC\"/><rect x=\"14.5\" y=\"25\" width=\"19\" height=\"5\" rx=\"2.5\" fill=\"#FDC121\"/><rect x=\"17\" y=\"30\" width=\"14\" height=\"12\" rx=\"3.2\" fill=\"#3B6DFC\"/><path d=\"M35.5 9.5l1.3 3 3 1.3-3 1.3-1.3 3-1.3-3-3-1.3 3-1.3z\" fill=\"#FDC121\"/></svg>", "living": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8.5 21h31l-3.4 15.8a4.2 4.2 0 0 1-4.1 3.2H16a4.2 4.2 0 0 1-4.1-3.2z\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><path d=\"M17 21l3.6-9.5M31 21l-3.6-9.5\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M19 29h10M20.5 34h7\" stroke=\"#FDC121\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>", "stationery": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><rect x=\"9\" y=\"8\" width=\"22\" height=\"31\" rx=\"5\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\"/><path d=\"M15 17h10M15 23h10M15 29h6\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linecap=\"round\"/><path d=\"M29.5 31.5l9.2-9.2a2.6 2.6 0 0 1 3.7 3.7l-9.2 9.2-5 1.3z\" fill=\"#FDC121\" stroke=\"#3B6DFC\" stroke-width=\"2.4\" stroke-linejoin=\"round\"/></svg>", "popular": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 7.5l4.9 10.2 11.3 1.5-8.2 7.9 2 11.2L24 32.9 14 38.3l2-11.2-8.2-7.9 11.3-1.5z\" fill=\"#FDC121\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/></svg>", "experience": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M24 37L8.4 21a22 22 0 0 1 31.2 0z\" fill=\"#FFE1A6\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><path d=\"M24 37V17M24 37L15.3 18.6M24 37l8.7-18.4\" stroke=\"#3B6DFC\" stroke-width=\"2.4\" stroke-linecap=\"round\"/><circle cx=\"24\" cy=\"37\" r=\"3.4\" fill=\"#FDC121\" stroke=\"#3B6DFC\" stroke-width=\"2.4\"/></svg>", "food": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M7 23h34a17 17 0 0 1-34 0z\" fill=\"#FFE1A6\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><path d=\"M16 18c0-3.5 2.6-3.5 2.6-7M24 18c0-3.5 2.6-3.5 2.6-7M32 18c0-3.5 2.6-3.5 2.6-7\" stroke=\"#FDC121\" stroke-width=\"3\" stroke-linecap=\"round\"/><path d=\"M15 41h18\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linecap=\"round\"/></svg>", "groupbuy": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M14 10h20l8 10-18 20L6 20z\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><path d=\"M6 20h36M18 10l-2 10 8 20 8-20-2-10\" fill=\"none\" stroke=\"#3B6DFC\" stroke-width=\"2.2\" stroke-linejoin=\"round\"/><path d=\"M24 10l4 10h-8z\" fill=\"#FDC121\"/></svg>", "request": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><path d=\"M8 13a5.5 5.5 0 0 1 5.5-5.5h21A5.5 5.5 0 0 1 40 13v15a5.5 5.5 0 0 1-5.5 5.5H24.5L16 41v-7.5h-2.5A5.5 5.5 0 0 1 8 28z\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\" stroke-linejoin=\"round\"/><path d=\"M24 13.5a5.8 5.8 0 0 1 5.8 5.5c0 3.8-4.6 4.4-5.2 7.2M24.7 30.6v.5\" fill=\"none\" stroke=\"#FDC121\" stroke-width=\"3.4\" stroke-linecap=\"round\"/></svg>", "search": "<svg viewBox=\"0 0 48 48\" aria-hidden=\"true\" focusable=\"false\"><circle cx=\"21\" cy=\"21\" r=\"11\" fill=\"#E4ECFF\" stroke=\"#3B6DFC\" stroke-width=\"2.8\"/><path d=\"M29.5 29.5L39 39\" stroke=\"#3B6DFC\" stroke-width=\"3.2\" stroke-linecap=\"round\"/><path d=\"M17 21h8M21 17v8\" stroke=\"#FDC121\" stroke-width=\"3\" stroke-linecap=\"round\"/></svg>"};
 var ccOpen = null, ccScrollTimer = null;
@@ -5277,6 +5363,7 @@ function renderLens() {
   var sec = el('lensSec'); if (!sec || sec.hidden || !lensKind) return;
   var list = [], title = '', sub = '', kick = 'FILTER';
   if (lensKind === 'deal') { list = DEAL_IDS.map(byId).filter(Boolean); title = t('deal.title'); sub = t('deal.sub'); kick = 'DEAL'; }
+  else if (lensKind === 'rank') { list = PRODUCTS.slice().sort(function (a, b) { return a.rank - b.rank; }); title = t('rail.rankT'); sub = t('rank.sub'); kick = 'BEST'; }
   else if (lensKind === 'bkk') { list = PRODUCTS.filter(function (p) { return p.status === 'ready' && routeKey(p) === 'bkk'; }); title = t('rank.titleBkk'); sub = t('rank.subBkk'); kick = 'BANGKOK EXPRESS'; }
   else if (lensKind === 'kr') { list = PRODUCTS.filter(function (p) { return p.status === 'ready' && routeKey(p) === 'kr'; }); title = t('rank.titleKr'); sub = t('rank.subKr'); kick = 'KOREA BUNDLE'; }
   else if (lensKind === 'soon') { list = PRODUCTS.filter(function (p) { return p.status !== 'ready'; }); title = t('rank.titleNew'); sub = t('rank.subNew'); kick = 'COMING SOON'; }
@@ -5778,7 +5865,7 @@ function navGo(target, silent) {
   if (target === 'hotspots') { goTrip(); return; }
   if (target === 'request') { openRequestModal(); return; }
   if (target === 'groupbuy') { scrollTo2('cat-groupbuy'); return; }
-  if (target === 'rank') { scrollTo2('cat-popular'); return; }
+  if (target === 'rank') { scrollTo2('rankSec'); return; }
   if (target === 'deal' || target === 'bkk' || target === 'kr' || target === 'new' || target === 'soon') {
     openLens(target === 'new' || target === 'soon' ? 'soon' : target);
     return;
@@ -7019,11 +7106,49 @@ function renderServices() {
     '</div>';
   }).join('');
 }
+/* ---------- [2026-12-29 imgfirst] 구매·배송 4가지 바 + 오늘의 특가 / 실시간 인기 레일 ---------- */
+function renderTrustBar() {
+  var box = el('tbar'); if (!box) return;
+  box.innerHTML = SERVICES.map(function (v) {
+    return '<button type="button" class="tb-item" onclick="openService(\'' + v.k + '\')" aria-label="' + esc(pick(v.title)) + '">' +
+      '<span class="tb-ic">' + SVC_ICON[v.ico] + '</span>' +
+      '<span class="tb-tx"><b>' + esc(pick(v.title)) + '</b><i>' + esc(pick(v.detail)) + '</i></span>' +
+      '<span class="tb-go" aria-hidden="true">&#8250;</span></button>';
+  }).join('');
+}
+function renderRails() {
+  var d = el('dealRail');
+  if (d) d.innerHTML = DEAL_IDS.map(function (id) { var p = byId(id); return p ? cardHTML(p, false) : ''; }).join('');
+  var r = el('rankRail');
+  if (r) {
+    var list = PRODUCTS.slice().sort(function (a, b) { return a.rank - b.rank; }).slice(0, 6);
+    r.innerHTML = list.map(function (p) { return cardHTML(p, true); }).join('');
+  }
+}
+function openShipGuide() {
+  var c2 = ['', ' c2', '', ' c4'];
+  var html = '<div class="sheet-head"><div class="sheet-head-l"><strong>' + esc(t('sg.title')) + '</strong></div>' +
+    '<button class="x-btn" type="button" onclick="closeOv(\'svcOv\')" aria-label="close">✕</button></div>' +
+    '<p class="sg-lead">' + esc(t('sg.lead')) + '</p>' +
+    '<div class="sg-grid">' + SERVICES.map(function (v, i) {
+      return '<button type="button" class="sg-card' + c2[i] + '" onclick="openService(\'' + v.k + '\')">' +
+        '<span class="sg-kick">' + esc(pick(v.kicker)) + '</span>' +
+        '<span class="sg-t">' + esc(pick(v.title)) + '</span>' +
+        '<span class="sg-s">' + esc(pick(v.summary)) + '</span>' +
+        '<span class="sg-d">' + esc(pick(v.detail)) + '</span>' +
+        '<span class="sg-ic" aria-hidden="true">&#8250;</span></button>';
+    }).join('') + '</div>' +
+    '<div class="sg-note">' + esc(t('sg.note')) + '</div>';
+  var sheet = el('svcSheet');
+  if (!sheet) return;
+  sheet.innerHTML = html;
+  openOv('svcOv');
+}
 function svcByKey(k) { for (var i = 0; i < SERVICES.length; i++) if (SERVICES[i].k === k) return SERVICES[i]; return null; }
 function openService(k) {
   var v = svcByKey(k);
   if (!v) return;
-  var html = '<div class="sheet-head"><strong>' + esc(pick(v.label)) + '</strong>' +
+  var html = '<div class="sheet-head"><div class="sheet-head-l"><button class="sheet-back" type="button" onclick="openShipGuide()">' + esc(t('sg.back')) + '</button><strong>' + esc(pick(v.label)) + '</strong></div>' +
     '<button class="x-btn" type="button" onclick="closeOv(\'svcOv\')" aria-label="close">✕</button></div>' +
     '<div class="svc-hero ' + v.cls + '">' +
       '<span class="svc-kicker">' + esc(pick(v.kicker)) + '</span>' +
