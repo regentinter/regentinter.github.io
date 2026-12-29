@@ -1229,6 +1229,49 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 html[data-ui-lang="ko"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.promo-tag,.chip-live,.chip-soon,.ev-kicker,.shot-award,.ci-ref,.pp-sell,.pp-ref,.pp-list,.pp-list s,.pp-tba,.range-bar b){font-family:'AmazonLatin','Pretendard Variable','Pretendard','Prompt','Noto Sans Thai',sans-serif}
 html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.promo-tag,.chip-live,.chip-soon,.ev-kicker,.shot-award,.ci-ref,.pp-sell,.pp-ref,.pp-list,.pp-list s,.pp-tba,.range-bar b){font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
 </style>
+<style id="auditfix-1229">
+/* ============================================================================
+   [2026-12-29] master-audit-fix-1229 — 최종감사 <12px 본문 복원 + 제목 위계/형제 크기 통일 (samyang)
+   · 의도적 소형 라벨(.eyebrow, .hero-badge 11.5, .fta-* 푸터 규격) 유지
+   ============================================================================ */
+/* ---- 제목 위계: H1 20 < H2 26 역전 해소 (KO/TH) ---- */
+@media (min-width:641px){
+  html[data-ui-lang="ko"] .hero h1{font-size:clamp(22px,2.4vw,28px);line-height:1.3}
+  html[data-ui-lang="th"] .hero h1{font-size:clamp(22px,2.4vw,28px);line-height:1.34;letter-spacing:-.02em}
+  /* H3 통일: 프로모션 탭 제목(22) · 결제 카드 제목(18) · 제품명(13.5) → 15 */
+  .pf-copy h3{font-size:15px}
+  .pc-title{font-size:15px}
+  .pname{font-size:15px}
+}
+/* ---- <12px 본문/설명 복원 ---- */
+.pdesc{font-size:12.5px}
+.mount{font-size:11.5px}
+.pflag{font-size:11px}
+.pp-tba{font-size:12.5px}
+.pp-ref{font-size:12px}
+.pp-list{font-size:11.5px}
+.pview{font-size:12px}
+.shot-award{font-size:11px}
+.shot-by{font-size:11.5px}
+.shot-meta{font-size:11.5px}
+.shot-note,.form-note,.sum-note,.co-note,.sup-note,.pm-note,.pm-tbanote,.pm-smp-note,.co-tax-note{font-size:12px}
+.field label{font-size:12px}
+.ev-kicker{font-size:12px}
+/* ---- 라벨·배지 최소선(11px 이상) ---- */
+.rank{font-size:11px}
+.promo-tag{font-size:11px}
+.rb-tag{font-size:11px}
+.pc-tag{font-size:11px}
+.ch-cap{font-size:11px}
+.hero-badge{font-size:11.5px}
+.chip-live,.chip-soon{font-size:11px}
+.ev-bcard .ev-bno{font-size:10px}
+.ev-bcard .ev-bmeta{font-size:10.5px}
+.ev-btab{font-size:10.5px}
+.ev-chip{font-size:11px}
+.hero-soon{font-size:11.5px}
+@media (max-width:760px){ .ev-bcard .ev-bt{font-size:12.5px} }
+</style>
 </head>
 <body>
 
@@ -1665,7 +1708,6 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
     </div>
     <div class="fta-biz">
       <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">บริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b><span data-lang="ko">대표이사</span><span data-lang="en">Managing Director</span><span data-lang="th">กรรมการผู้จัดการ</span></b> Gornrawan Khemkaw</span>
       <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
       <span><b><span data-lang="ko">본점 주소</span><span data-lang="en">Head Office</span><span data-lang="th">ที่อยู่สำนักงานใหญ่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>

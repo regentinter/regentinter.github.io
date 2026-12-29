@@ -34,6 +34,28 @@
 .ikm-pill.is-on{ background:var(--ikm-yellow); border-color:var(--ikm-ink); color:var(--ikm-ink); font-weight:800; }
 .ikm-pill.is-on b{ background:var(--ikm-ink); color:var(--ikm-yellow); }
 
+/* ---------------- [2026-12-29] 권역 탭 (1단) — 기본 서울권 · 지도 상단 ---------------- */
+.ikm-regions{ display:flex; flex-wrap:nowrap; gap:6px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 5px; margin:0 -2px 8px; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch; }
+.ikm-regions::-webkit-scrollbar{ display:none; }
+.ikm-region{ flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; height:36px; padding:0 14px; border-radius:999px; border:1.5px solid var(--ikm-line); background:#fff; color:var(--ikm-ink-2); font-family:inherit; font-size:13.5px; font-weight:700; letter-spacing:-.01em; line-height:1; white-space:nowrap; cursor:pointer; -webkit-tap-highlight-color:transparent; transition:background .15s ease, border-color .15s ease, color .15s ease; }
+.ikm-region b{ display:inline-flex; align-items:center; justify-content:center; min-width:20px; height:19px; padding:0 6px; border-radius:999px; background:#F0F2F7; color:var(--ikm-muted); font-size:11px; font-weight:800; line-height:1; }
+.ikm-region:hover{ border-color:#C5CEDF; }
+.ikm-region.is-on,.ikm-region.is-on:hover{ background:#191F28; border-color:#191F28; color:#fff; font-weight:800; box-shadow:0 6px 16px -10px rgba(16,24,40,.55); }
+.ikm-region.is-on b{ background:#fff; color:#191F28; }
+.ikm-region.is-soon{ background:#F8F9FB; color:#7A8599; border-style:dashed; border-color:#C9D2E0; }
+.ikm-region.is-soon:hover{ border-color:#94A3B8; }
+.ikm-soon{ display:inline-flex; align-items:center; height:19px; padding:0 7px; border-radius:999px; background:#EEF3FF; color:#2B52D8; font-size:10.5px; font-weight:800; line-height:1; letter-spacing:-.01em; }
+.ikm-region.is-soon.is-on,.ikm-region.is-soon.is-on:hover{ background:#191F28; color:#fff; border-style:solid; border-color:#191F28; }
+.ikm-region.is-soon.is-on .ikm-soon{ background:rgba(255,255,255,.18); color:#fff; }
+.ikm-region:focus-visible{ outline:2px solid var(--ikm-blue); outline-offset:2px; }
+.ikm[data-lang="th"] .ikm-region{ letter-spacing:0; }
+
+/* 핫플이 아직 없는 권역 — 지도 위 '준비 중' 안내 카드 */
+.ikm-empty{ position:absolute; left:50%; top:50%; transform:translate(-50%,-50%); z-index:5; width:min(calc(100% - 32px), 340px); padding:20px 18px 18px; border-radius:18px; border:1px solid var(--ikm-line); background:rgba(255,255,255,.96); box-shadow:0 14px 34px -18px rgba(16,24,40,.45); text-align:center; pointer-events:none; }
+.ikm-empty-ico{ font-size:28px; line-height:1; margin-bottom:6px; }
+.ikm-empty b{ display:block; font-size:16px; font-weight:800; letter-spacing:-.02em; line-height:1.35; color:var(--ikm-ink); word-break:keep-all; }
+.ikm-empty p{ margin:6px 0 0; font-size:12.5px; font-weight:500; line-height:1.55; color:var(--ikm-muted); word-break:keep-all; }
+
 /* ---------------- layout ---------------- */
 .ikm-body{ display:grid; grid-template-columns:minmax(0,1fr) 340px; gap:16px; align-items:stretch; }
 .ikm-mapcol{ min-width:0; }
@@ -150,6 +172,8 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
   .ikm-mapwrap{ height:66vh; min-height:420px; max-height:620px; border-radius:20px; }
   .ikm-pills{ gap:7px; }
   .ikm-pill{ height:42px; padding:0 15px; font-size:14.5px; }
+  .ikm-regions{ gap:6px; margin-bottom:7px; }
+  .ikm-region{ height:38px; padding:0 14px; font-size:13.5px; }
   .ikm-fblist{ grid-template-columns:1fr; }
   .ikm-fbthumb{ flex-basis:88px; width:88px; height:88px; }
   .ikm-fbcard .ikm-btnrow .ikm-btn{ font-size:12.5px; }

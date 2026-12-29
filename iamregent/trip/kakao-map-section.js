@@ -13,7 +13,7 @@
       imgOverride:{ hansamo:'img/hansamo-card.webp' }, imgBase:'',
       simulateFail:false   // 테스트용: SDK 안 불러오고 폴백 UI 강제
    }
-   API: window.IamregentKakaoMap.getInstance().setLang('en') / .setZone('bts') / .select('yujeong') / .close()
+   API: window.IamregentKakaoMap.getInstance().setLang('en') / .setRegion('seoul') / .setCat('bts') / .select('yujeong') / .close()
    ========================================================================== */
 (function () {
   'use strict';
@@ -23,16 +23,24 @@
   var D = window.IAMREGENT_MAP_DATA;
   if (!D) { if (window.console) console.warn('[ikm] spots-data.js 를 먼저 불러와야 합니다.'); return; }
 
+  /* [2026-12-29] 권역(region) — spots-data.js 의 D.regions · 기본 선택 'seoul'(서울권) */
+  var D_REGIONS = (D.regions && D.regions.length) ? D.regions : [
+    { k: 'all', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } },
+    { k: 'seoul', label: { ko: '서울권', en: 'Seoul', th: 'โซล' } }
+  ];
+  var DEFAULT_REGION = 'seoul';
+
   var STR = {
     ko: {
-      title: '서울 핫플 지도', starsNote: '★ 에디터 추천도',
+      title: '핫플 지도', regionTitle: '{r} 핫플 지도', regionsAria: '권역 선택', starsNote: '★ 에디터 추천도',
+      soon: '준비 중', soonTitle: '{r} 핫플은 준비 중이에요', soonBody: '곧 추가 예정이에요! 그동안 다른 권역의 핫플을 둘러보세요.', soonFilterTitle: '이 카테고리는 아직 준비 중이에요', soonFilterBody: '곧 추가 예정이에요! 다른 카테고리를 골라 보세요.',
       hintT: '지도에서 핫플 핀을 눌러 보세요',
-      hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 길찾기 →</b> 버튼이 여기에 열려요.',
+      hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 · 카카오맵 · 구글맵 · 공유</b> 버튼이 여기에 열려요. 버튼을 누르면 장소 상세 화면이 열려요.',
       route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
       kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '공유 문구를 복사했어요!', copyKrAddr: '한글 주소 복사', driverView: '기사님 화면', krCopied: '✓ 복사됨! 카카오 T·k.ride에 붙여넣기', noAddr: '주소를 확인할 수 없어요', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
-      fbNote: '지도를 불러오지 못했어요. 아래 목록에서 네이버 지도로 바로 길찾기 하세요.',
-      pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
+      fbNote: '지도를 불러오지 못했어요. 아래 목록에서 네이버 지도로 장소를 확인하세요.',
+      pillsAria: '카테고리 필터', sheetAria: '핫플 상세',
       /* [Phase 2] 직접 위치 찍기 · GPS · 도착 */
       hintTip: '빈 곳을 눌러 원하는 위치를 직접 찍을 수도 있어요',
       selTitle: '선택한 위치', selLabel: '선택한 위치', clearPin: '핀 지우기', nowLabel: '현재 위치',
@@ -45,14 +53,15 @@
       selDeleted: '선택한 핀을 지웠어요'
     },
     en: {
-      title: 'Seoul hotspot map', starsNote: '★ Editor’s rating',
+      title: 'Hotspot map', regionTitle: '{r} hotspots', regionsAria: 'Choose a region', starsNote: '★ Editor’s rating',
+      soon: 'Coming soon', soonTitle: '{r} hotspots are coming soon', soonBody: 'Coming soon! In the meantime, explore the other regions.', soonFilterTitle: 'This category is coming soon', soonFilterBody: 'Coming soon! Try another category.',
       hintT: 'Tap a hotspot pin on the map',
-      hintB: 'Photo, rating, address and a <b>Naver Map directions →</b> button open here.',
+      hintB: 'Photo, rating, address and <b>Naver Map · KakaoMap · Google Maps · Share</b> buttons open here. Each button opens the place page.',
       route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Share text copied!', copyKrAddr: 'Copy Korean Address', driverView: 'Driver Screen', krCopied: '✓ Copied! Paste into Kakao T · k.ride', noAddr: 'Address unavailable', aiBadge: 'AI image',
       loading: 'Loading the map…',
-      fbNote: 'Couldn’t load the map. Use the list below for Naver Map directions.',
-      pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
+      fbNote: 'Couldn’t load the map. Use the list below to check the place on Naver Map.',
+      pillsAria: 'Filter hotspots by category', sheetAria: 'Hotspot details',
       hintTip: 'You can also tap an empty spot on the map to drop your own pin',
       selTitle: 'Selected Location', selLabel: 'Selected Location', clearPin: 'Clear pin', nowLabel: 'Current location',
       nearest: 'Closest hotspot', gotoSpot: 'View hotspot', distUnit: '',
@@ -64,14 +73,15 @@
       selDeleted: 'Pin removed'
     },
     th: {
-      title: 'แผนที่ฮอตสปอตโซล', starsNote: '★ คะแนนแนะนำโดยกองบรรณาธิการ',
+      title: 'แผนที่ฮอตสปอต', regionTitle: 'ฮอตสปอต{r}', regionsAria: 'เลือกภูมิภาค', starsNote: '★ คะแนนแนะนำโดยกองบรรณาธิการ',
+      soon: 'เร็ว ๆ นี้', soonTitle: 'ฮอตสปอต{r} กำลังเตรียมการ', soonBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ระหว่างนี้ลองดูสถานที่ยอดนิยมในภูมิภาคอื่นก่อนนะคะ', soonFilterTitle: 'หมวดนี้กำลังเตรียมการ', soonFilterBody: 'กำลังจะเพิ่มเร็ว ๆ นี้! ลองเลือกหมวดอื่นก่อนนะคะ',
       hintT: 'แตะหมุดสถานที่บนแผนที่',
-      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง Naver Map →</b> จะแสดงที่นี่',
+      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>Naver Map · KakaoMap · Google Maps · แชร์</b> จะแสดงที่นี่ กดปุ่มเพื่อเปิดหน้าสถานที่',
       route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกข้อความแชร์แล้ว!', copyKrAddr: 'คัดลอกที่อยู่เกาหลี', driverView: 'ให้คนขับดู', krCopied: '✓ คัดลอกแล้ว! วางใน Kakao T · k.ride', noAddr: 'ไม่พบที่อยู่', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
-      fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง Naver Map',
-      pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
+      fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อตรวจสอบสถานที่บน Naver Map',
+      pillsAria: 'ตัวกรองตามหมวดหมู่', sheetAria: 'รายละเอียดสถานที่',
       hintTip: 'แตะพื้นที่ว่างบนแผนที่เพื่อปักหมุดตำแหน่งที่ต้องการได้เอง',
       selTitle: 'ตำแหน่งที่เลือก', selLabel: 'ตำแหน่งที่เลือก', clearPin: 'ลบหมุด', nowLabel: 'ตำแหน่งปัจจุบัน',
       nearest: 'สถานที่ใกล้ที่สุด', gotoSpot: 'ดูสถานที่นี้', distUnit: '',
@@ -116,7 +126,16 @@
   }
   function normLang(l) { l = String(l || '').toLowerCase().slice(0, 2); return (l === 'en' || l === 'th') ? l : 'ko'; }
   function catOf(k) { for (var i = 0; i < D.cats.length; i++) if (D.cats[i].k === k) return D.cats[i]; return D.cats[D.cats.length - 1]; }
-  function zoneLabel(k, lang) {
+  /* [2026-12-29] 권역에 따라 실제 포함 지역 이름으로 보정 — 서울권의 outskirts 는 도봉·쌍문(2곳), 경기·인천권은 양평(1곳) */
+  var ZONE_LABEL_BY_REGION = {
+    outskirts: {
+      seoul: { ko: '도봉·쌍문', en: 'Dobong·Ssangmun', th: 'โดบง·ซังมุน' },
+      gyeonggi: { ko: '양평', en: 'Yangpyeong', th: 'ยางพยอง' }
+    }
+  };
+  function zoneLabel(k, lang, region) {
+    var ov = ZONE_LABEL_BY_REGION[k] && region && ZONE_LABEL_BY_REGION[k][region];
+    if (ov) return ov[lang] || ov.ko;
     for (var i = 0; i < D.zones.length; i++) if (D.zones[i].k === k) return D.zones[i].label[lang] || D.zones[i].label.ko;
     return k;
   }
@@ -125,6 +144,28 @@
     if (z === 'best') return !!s.best;
     if (z === 'bts') return s.cat === 'bts';
     return s.zone === z;
+  }
+  /* [2026-12-29 #49581] 지도 상단 칩 = 리스트 하단 카테고리 칩과 같은 조건 (region + category) */
+  function inCat(s, c) {
+    if (!c || c === 'all') return true;
+    return s.cat === c;
+  }
+  /* [2026-12-29] 권역 탭 — 실제 위치 기준 (seoul 기본 · gyeonggi · gangwon · busan · jeju · gyeongju-jeonju) */
+  function regionDef(k) {
+    for (var i = 0; i < D_REGIONS.length; i++) if (D_REGIONS[i].k === k) return D_REGIONS[i];
+    return null;
+  }
+  function regionLabel(k, lang) {
+    var r = regionDef(k);
+    return r ? (r.label[lang] || r.label.ko) : k;
+  }
+  function inRegion(s, r) {
+    if (!r || r === 'all') return true;
+    return (s.region || DEFAULT_REGION) === r;
+  }
+  function spotCountInRegion(k) {
+    if (!k || k === 'all') return D.spots.length;
+    return D.spots.filter(function (s) { return inRegion(s, k); }).length;
   }
   function spotsInZone(z) { return D.spots.filter(function (s) { return inZone(s, z); }); }
   function fmtStars(n) {
@@ -194,7 +235,8 @@
     self.root = mount;
     self.lang = normLang(self.opts.lang || (document.documentElement && document.documentElement.lang) || 'ko');
     self.key = self.opts.key || window.IAMREGENT_KAKAO_MAP_KEY || SCRIPT_KEY || '';
-    self.zone = 'all';
+    self.cat = 'all';
+    self.region = (self.opts.region && regionDef(self.opts.region)) ? self.opts.region : DEFAULT_REGION;
     self.selected = null;
     self.ready = false;
     self.fallback = false;
@@ -224,14 +266,76 @@
 
   Widget.prototype._t = function () { return STR[this.lang] || STR.ko; };
 
+  /* [2026-12-29] 권역 탭 (1단 · 지도 최상단) — 전체 / 서울권(기본) / 경기·인천권 / 강원권 / 부산권 / 제주권 / 경주·전주 */
+  Widget.prototype._regionsHtml = function () {
+    var self = this, T = self._t();
+    return D_REGIONS.map(function (r) {
+      var n = spotCountInRegion(r.k);
+      var on = r.k === self.region;
+      var soon = n === 0;
+      return '<button type="button" class="ikm-region' + (on ? ' is-on' : '') + (soon ? ' is-soon' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ikm-region="' + esc(r.k) + '">' +
+        esc(regionLabel(r.k, self.lang)) + (soon ? ' <span class="ikm-soon">' + esc(T.soon) + '</span>' : ' <b>' + n + '</b>') + '</button>';
+    }).join('');
+  };
+
+  Widget.prototype._titleText = function () {
+    var T = this._t();
+    if (this.region === 'all') return T.title;
+    return String(T.regionTitle || '{r}').replace('{r}', regionLabel(this.region, this.lang));
+  };
+
+  /* [2026-12-29 #49581] 카테고리 필터(2단) — 리스트 하단 칩(hspChipDefs)과 같은 순서·같은 이름·같은 개수.
+     전체(✨) + other 제외 · 선택한 권역 안에 0곳인 카테고리는 숨김 */
   Widget.prototype._pillsHtml = function () {
     var self = this;
-    return D.zones.map(function (z) {
-      var n = spotsInZone(z.k).length;
-      var on = z.k === self.zone;
-      return '<button type="button" class="ikm-pill' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ikm-zone="' + esc(z.k) + '">' +
-        esc(zoneLabel(z.k, self.lang)) + ' <b>' + n + '</b></button>';
+    var base = D.spots.filter(function (s) { return inRegion(s, self.region); });
+    var defs = [{ k: 'all', ico: '✨', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } }];
+    D.cats.forEach(function (c) {
+      if (c.k === 'other') return;
+      var n = base.filter(function (s) { return s.cat === c.k; }).length;
+      if (n > 0) defs.push(c);
+    });
+    return defs.map(function (c) {
+      var n = c.k === 'all' ? base.length : base.filter(function (s) { return s.cat === c.k; }).length;
+      var on = c.k === self.cat;
+      return '<button type="button" class="ikm-pill' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ikm-cat="' + esc(c.k) + '">' +
+        (c.ico ? c.ico + ' ' : '') + esc(c.label[self.lang] || c.label.ko) + ' <b>' + n + '</b></button>';
     }).join('');
+  };
+
+  Widget.prototype._visibleSpots = function () {
+    var self = this;
+    return D.spots.filter(function (s) { return inRegion(s, self.region) && inCat(s, self.cat); });
+  };
+
+  Widget.prototype._updateHead = function () {
+    var T = this._t(), self = this;
+    if (self.elTitle) self.elTitle.textContent = self._titleText();
+    if (self.elCount) self.elCount.textContent = String(self._visibleSpots().length);
+    if (self.elRegions) { self.elRegions.setAttribute('aria-label', T.regionsAria); self.elRegions.innerHTML = self._regionsHtml(); }
+    if (self.elPills) {
+      self.elPills.setAttribute('aria-label', T.pillsAria);
+      self.elPills.innerHTML = self._pillsHtml();
+      self.elPills.hidden = spotCountInRegion(self.region) === 0;
+    }
+  };
+
+  Widget.prototype._emptyHtml = function (variant) {
+    var T = this._t(), rl = regionLabel(this.region, this.lang);
+    var regionEmpty = spotCountInRegion(this.region) === 0;
+    var t = regionEmpty ? String(T.soonTitle || '').replace('{r}', rl) : (T.soonFilterTitle || '');
+    var b = regionEmpty ? (T.soonBody || '') : (T.soonFilterBody || '');
+    if (variant === 'side') {
+      return '<div class="ikm-hint ikm-hint--soon"><div class="ikm-hint-ico" aria-hidden="true">🗺️</div><b>' + esc(t) + '</b><p>' + esc(b) + '</p></div>';
+    }
+    return '<div class="ikm-empty-ico" aria-hidden="true">🗺️</div><b>' + esc(t) + '</b><p>' + esc(b) + '</p>';
+  };
+
+  Widget.prototype._showEmpty = function (empty) {
+    if (!this.elEmpty) return;
+    if (!empty) { this.elEmpty.hidden = true; return; }
+    this.elEmpty.innerHTML = this._emptyHtml();
+    this.elEmpty.hidden = false;
   };
 
   Widget.prototype._hintHtml = function () {
@@ -253,9 +357,10 @@
     this.root.innerHTML =
       '<div class="ikm-head">' +
         '<div class="ikm-head-top">' +
-          '<h2 class="ikm-title"><span class="ikm-ico" aria-hidden="true">🗺️</span> <span data-ikm-title>' + esc(T.title) + '</span> <span class="ikm-count" data-ikm-count>' + D.spots.length + '</span></h2>' +
+          '<h2 class="ikm-title"><span class="ikm-ico" aria-hidden="true">🗺️</span> <span data-ikm-title>' + esc(this._titleText()) + '</span> <span class="ikm-count" data-ikm-count>' + spotCountInRegion(this.region) + '</span></h2>' +
           '<span class="ikm-starnote" data-ikm-starnote>' + esc(T.starsNote) + '</span>' +
         '</div>' +
+        '<div class="ikm-regions" role="tablist" aria-label="' + esc(T.regionsAria) + '" data-ikm-regions>' + this._regionsHtml() + '</div>' +
         '<div class="ikm-pills" role="tablist" aria-label="' + esc(T.pillsAria) + '" data-ikm-pills>' + this._pillsHtml() + '</div>' +
       '</div>' +
       '<div class="ikm-body" data-ikm-body>' +
@@ -263,6 +368,7 @@
           '<div class="ikm-mapwrap">' +
             '<div class="ikm-map" data-ikm-map></div>' +
             '<div class="ikm-loading" data-ikm-loading><span class="ikm-spin" aria-hidden="true"></span>' + esc(T.loading) + '</div>' +
+            '<div class="ikm-empty" data-ikm-empty role="status" hidden></div>' +
             '<button type="button" class="ikm-gps" data-ikm-gps aria-label="' + esc(T.gpsBtn) + '"><span data-ikm-gps-lbl>' + esc(T.gpsBtn) + '</span></button>' +
             '<div class="ikm-toast" data-ikm-toast role="status" aria-live="polite" hidden></div>' +
           '</div>' +
@@ -278,10 +384,13 @@
       '</div>';
 
     this.elTitle = this.root.querySelector('[data-ikm-title]');
+    this.elCount = this.root.querySelector('[data-ikm-count]');
+    this.elRegions = this.root.querySelector('[data-ikm-regions]');
     this.elStarNote = this.root.querySelector('[data-ikm-starnote]');
     this.elPills = this.root.querySelector('[data-ikm-pills]');
     this.elBody = this.root.querySelector('[data-ikm-body]');
     this.elMap = this.root.querySelector('[data-ikm-map]');
+    this.elEmpty = this.root.querySelector('[data-ikm-empty]');
     this.elLoading = this.root.querySelector('[data-ikm-loading]');
     this.elSide = this.root.querySelector('[data-ikm-side]');
     this.elFallback = this.root.querySelector('[data-ikm-fallback]');
@@ -296,8 +405,10 @@
       var t = e.target;
       var kkm = t.closest ? t.closest('a[data-kk-map][data-kk-lat]') : null;
       if (kkm && self.root.contains(kkm)) self._refreshTransit(kkm);
-      var pill = t.closest ? t.closest('[data-ikm-zone]') : null;
-      if (pill && self.root.contains(pill)) { self.setZone(pill.getAttribute('data-ikm-zone')); return; }
+      var rg = t.closest ? t.closest('[data-ikm-region]') : null;
+      if (rg && self.root.contains(rg)) { self._userSetRegion(rg.getAttribute('data-ikm-region')); return; }
+      var pill = t.closest ? t.closest('[data-ikm-cat]') : null;
+      if (pill && self.root.contains(pill)) { self._userSetCat(pill.getAttribute('data-ikm-cat')); return; }
       var x = t.closest ? t.closest('[data-ikm-close]') : null;
       if (x) { self.closeSheet(); return; }
       var cp = t.closest ? t.closest('[data-ikm-copy]') : null;
@@ -471,14 +582,23 @@
 
   Widget.prototype.applyZone = function (fit) {
     var self = this;
-    var list = spotsInZone(self.zone);
+    var list = self._visibleSpots();
     self.zoneSpots = list;
+    self._updateHead();
+    self._showEmpty(list.length === 0);
+    if (self.selected && !list.some(function (s) { return s.id === self.selected; })) self.select(null);
+    if (self.elSide && !self.selected && !self.selPin) self.elSide.innerHTML = list.length ? self._hintHtml() : self._emptyHtml('side');
     if (!self.ready || !self.clusterer) return;
     self.clusterer.clear();
-    if (self.selected && !list.some(function (s) { return s.id === self.selected; })) self.select(null);
     var ms = list.map(function (s) { return self.markersById[s.id]; }).filter(Boolean);
     self.clusterer.addMarkers(ms);
-    if (fit) self.fitList(list);
+    if (fit) {
+      if (list.length) self.fitList(list);
+      else {
+        var rdef = regionDef(self.region);
+        if (rdef && rdef.bounds) self.fitBounds(rdef.bounds);
+      }
+    }
   };
 
   Widget.prototype.fitList = function (list) {
@@ -488,17 +608,54 @@
     list.forEach(function (s) { b.extend(new K.maps.LatLng(s.lat, s.lng)); });
     this.map.setBounds(b);
     var lv = this.map.getLevel();
+    var minLv = list.length <= 1 ? 7 : 4;   /* [2026-12-29] 1곳뿐인 권역(강원권 등)은 동네 단위로 */
+    if (lv < minLv) this.map.setLevel(minLv);
+  };
+
+  /* [2026-12-29] 핫플이 아직 없는 권역(부산·제주·경주·전주) — 권역 범위만 보여 주고 "준비 중" 안내 */
+  Widget.prototype.fitBounds = function (arr) {
+    var K = window.kakao;
+    if (!this.map || !arr || !arr.length) return;
+    var b = new K.maps.LatLngBounds();
+    arr.forEach(function (p) { b.extend(new K.maps.LatLng(p[0], p[1])); });
+    this.map.setBounds(b);
+    var lv = this.map.getLevel();
     if (lv < 4) this.map.setLevel(4);
   };
 
-  Widget.prototype.setZone = function (z) {
-    if (!z) return;
-    this.zone = z;
-    this.elPills.innerHTML = this._pillsHtml();
+  /* 카테고리 전환 — 같은 권역 안에서 카테고리만 바꾸고 그 핀들에 맞춰 지도를 좁힌다 */
+  Widget.prototype.setCat = function (c) {
+    if (!c) return;
+    this.cat = c;
     this.closeSheet(true);
     this.select(null);
-    if (this.fallback) { this.renderFallback(); return; }
+    if (this.fallback) { this._updateHead(); this.renderFallback(); this._showEmpty(this._visibleSpots().length === 0); return; }
     this.applyZone(true);
+  };
+
+  /* 권역 전환 — 카테고리 필터는 '전체'로 초기화하고 그 권역 범위에 맞춰 지도를 좁힌다 */
+  Widget.prototype.setRegion = function (r) {
+    if (!r || !regionDef(r)) return;
+    this.region = r;
+    this.cat = 'all';
+    this.closeSheet(true);
+    this.select(null);
+    if (this.fallback) { this._updateHead(); this.renderFallback(); this._showEmpty(this._visibleSpots().length === 0); return; }
+    this.applyZone(true);
+  };
+
+  /* 사용자가 지도 상단 카테고리 칩을 눌렀을 때 — index.html 목록 칩·카드와 동기화(window.tripOnFilterChange) */
+  Widget.prototype._userSetCat = function (c) {
+    if (!c || c === this.cat) return;
+    this.setCat(c);
+    try { if (typeof window.tripOnFilterChange === 'function') window.tripOnFilterChange(c); } catch (e) {}
+  };
+
+  /* 사용자가 지도 상단 권역 탭을 눌렀을 때 — index.html 목록 탭과 동기화(window.tripOnRegionChange) */
+  Widget.prototype._userSetRegion = function (r) {
+    if (!r || r === this.region) return;
+    this.setRegion(r);
+    try { if (typeof window.tripOnRegionChange === 'function') window.tripOnRegionChange(r); } catch (e) {}
   };
 
   Widget.prototype.onPinClick = function (id) {
@@ -770,16 +927,19 @@
     if (u) a.setAttribute('href', u);
   };
 
+  /* [2026-12-29 대표님 #49093] 네이버·카카오 버튼 = 길찾기(1번) 대신 '장소 상세 화면'(3번) 직통
+     · 네이버 지도  https://map.naver.com/p/search/<장소명 + 도로명 주소>
+     · 카카오맵    https://map.kakao.com/link/search/<장소명 + 도로명 주소>
+     · 순서는 네이버 → 카카오 → 구글 → 공유 그대로. data-kk-* 를 붙이지 않아 방향 전환으로 덮어쓰이지 않는다. */
   Widget.prototype.buttonsHtml = function (s) {
     var T = this._t();
-    var gq = encodeURIComponent(s.name.ko + ' ' + (s.addr || ''));
-    var kkName = s.name.ko || '';
-    var kkUrl = this._transitUrl(kkName, s.lat, s.lng) || s.kakaoToUrl;
-    var nvUrl = this._naverUrl(kkName, s.lat, s.lng) || ('https://map.naver.com/p/search/' + encodeURIComponent(kkName));
-    var kattr = ' data-kk-name="' + esc(kkName) + '" data-kk-lat="' + esc(s.lat) + '" data-kk-lng="' + esc(s.lng) + '"';
+    var query = ((s.name.ko || '') + ' ' + (s.addr || '')).replace(/\s+/g, ' ').trim();
+    var gq = encodeURIComponent(query);
+    var nvUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
+    var kkUrl = 'https://map.kakao.com/link/search/' + encodeURIComponent(query);
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '"' + kattr + ' data-kk-map="naver" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '"' + kattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
@@ -966,10 +1126,16 @@
     var self = this, K = window.kakao;
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s || !self.ready || !self.map) return;
-    if (!inZone(s, self.zone)) {
-      self.zone = 'all';
-      if (self.elPills) self.elPills.innerHTML = self._pillsHtml();
+    if (!inRegion(s, self.region)) {
+      self.region = s.region || DEFAULT_REGION;
+      self.cat = 'all';
       self.applyZone(false);
+      try { if (typeof window.tripOnRegionChange === 'function') window.tripOnRegionChange(self.region); } catch (e) {}
+    }
+    if (!inCat(s, self.cat)) {
+      self.cat = 'all';
+      self.applyZone(false);
+      try { if (typeof window.tripOnFilterChange === 'function') window.tripOnFilterChange('all'); } catch (e) {}
     }
     try {
       self.map.setLevel(5);
@@ -1138,7 +1304,7 @@
 
   Widget.prototype.renderFallback = function () {
     var T = this._t();
-    var list = spotsInZone(this.zone);
+    var list = this._visibleSpots();
     if (!this.elFallback) return;
     this.elFallback.innerHTML = '<p class="ikm-fbnote">⚠️ ' + esc(T.fbNote) + '</p>' +
       '<div class="ikm-fblist">' + list.map(function (s) { return this.fallbackCard(s); }, this).join('') + '</div>';
@@ -1149,9 +1315,9 @@
     this.lang = normLang(lang);
     var T = this._t();
     this.root.setAttribute('data-lang', this.lang);
-    if (this.elTitle) this.elTitle.textContent = T.title;
     if (this.elStarNote) this.elStarNote.textContent = T.starsNote;
-    if (this.elPills) { this.elPills.setAttribute('aria-label', T.pillsAria); this.elPills.innerHTML = this._pillsHtml(); }
+    this._updateHead();
+    this._showEmpty(this._visibleSpots().length === 0);
     if (this.elSheet) this.elSheet.setAttribute('aria-label', T.sheetAria);
     var gLbl = this.root.querySelector('[data-ikm-gps-lbl]');
     if (gLbl) gLbl.textContent = T.gpsBtn;
