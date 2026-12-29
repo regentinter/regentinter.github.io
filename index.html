@@ -1614,6 +1614,29 @@ html.xmas-season header{top:36px}
 html[lang="ko"] #business .core-grid > div > div:nth-child(2),
 html[lang="ko"] #business .core-grid > div > div:nth-child(3) { word-break: keep-all; overflow-wrap: break-word; text-wrap: pretty; }
 </style>
+<style id="core-services-font-match-1229-css">
+/* [2026-12-29] 대표 지시 — CORE SERVICES 01~05 제목·본문의 font-size·font-weight·line-height·letter-spacing을
+   BUSINESS AREAS 01~04(.biz-cell h3 / .biz-cell p)와 100% 동일하게 맞춤.
+   기준값(BUSINESS AREAS computed): 제목 18px(≤768px 16.5px)·500·line-height 1.4(태국어 1.55)·letter-spacing normal
+     본문 한국어 13.5px/1.6(≤768px 13.8px/1.72) · 영어 14px/1.6 · 태국어 14px/1.65 · 400 · letter-spacing normal
+   문구·색·카드 패딩·마크업·BUSINESS AREAS는 변경 없음. keep-all(text-wrap:pretty)은 위 블록 그대로 유지. */
+#business .core-grid > div > div:nth-child(2) { line-height: 1.4 !important; font-weight: 500 !important; letter-spacing: normal !important; }
+#business .core-grid > div > div:nth-child(3) { line-height: 1.6 !important; font-weight: 400 !important; letter-spacing: normal !important; }
+html[lang="en"] #business .core-grid > div > div:nth-child(3) { font-size: 14px !important; line-height: 1.6 !important; }
+html[lang="th"] #business .core-grid > div > div:nth-child(2) { line-height: 1.55 !important; }
+html[lang="th"] #business .core-grid > div > div:nth-child(3) { font-size: 14px !important; line-height: 1.65 !important; }
+@media (max-width: 768px) {
+  #business .core-grid > div > div:nth-child(2) { font-size: 16.5px !important; }
+  html[lang="ko"] #business .core-grid > div > div:nth-child(3) { font-size: 13.8px !important; line-height: 1.72 !important; }
+}
+</style>
+<style id="platform-headers-match-1229-css">
+/* [2026-12-29] 대표 지시(#49167) — 04 iamregent · 05 Goeunshop 섹션 헤더 100% 통일, 기준은 05.
+   05 computed: kicker 16px/700/line-height 1.4/letter-spacing 0.08em · h2 32px/600/1.3(≤768px 21px, 이미 동일) · pill 16px/800/line-height 1.6 · sec-head margin-bottom 26px(≤768px 18px), gap 12px(≤768px 10px) — 이미 동일.
+   04 색(네이비·골드)과 문구는 그대로 두고 글자 크기·굵기·줄간격·자간만 05와 같게 맞춤. 부제(.sec-sub)는 위에서 제거. */
+#iamregent-platform .sec-kicker { font-size: 16px; font-weight: 700; line-height: 1.4; letter-spacing: 0.08em; }
+#iamregent-platform .ig-pill { font-size: 16px; font-weight: 800; }
+</style>
 <style id="misswoo-top3-1225-css">
 /* [2026-12-25] 미스우 컬러 자문 TOP 3 반영 — ① 고은이네 CTA·소형 핑크 텍스트 가독성 ② BUSINESS CORE SERVICES 상단 바 2px ③ 히어로 슬라이드 2 기능적 스크림. 색 토큰·문구·마크업 무변경. */
 /* ② BUSINESS CORE SERVICES 5장 — 상단 옐로우 바 4px → 2px (투톤 리듬 유지) */
@@ -2454,28 +2477,28 @@ html[lang="th"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-fam
     <div class="core-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">01 · CONSULTING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">시장 분석 · 진출 전략</span><span data-lang="en">Market Analysis &amp; Entry</span><span data-lang="th">วิเคราะห์ตลาด · กลยุทธ์</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 진출 전략 자문</span><span data-lang="en">Thailand market entry strategy</span><span data-lang="th">ที่ปรึกษากลยุทธ์เจาะตลาดไทย</span></div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">시장 분석 · 진출 전략</span><span data-lang="en">Market Analysis &amp; Entry</span><span data-lang="th">วิเคราะห์ตลาด · กลยุทธ์</span></div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 진출 전략 자문</span><span data-lang="en">Thailand market entry strategy</span><span data-lang="th">ที่ปรึกษากลยุทธ์เจาะตลาดไทย</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">02 · TRADE</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 · 통관 대행</span><span data-lang="en">Import &amp; Customs</span><span data-lang="th">นำเข้า · พิธีการศุลกากร</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–태국 직영 수입 · 통관 실행</span><span data-lang="en">Direct Korea–Thailand import &amp; clearance</span><span data-lang="th">นำเข้าและเดินพิธีการไทย–เกาหลีโดยตรง</span></div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 · 통관 대행</span><span data-lang="en">Import &amp; Customs</span><span data-lang="th">นำเข้า · พิธีการศุลกากร</span></div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–태국 직영 수입 · 통관 실행</span><span data-lang="en">Direct Korea–Thailand import &amp; clearance</span><span data-lang="th">นำเข้าและเดินพิธีการไทย–เกาหลีโดยตรง</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">03 · LICENSING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 인허가 대행</span><span data-lang="en">Thailand Licensing</span><span data-lang="th">ขึ้นทะเบียน · ใบอนุญาตไทย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FDA · 인증 허가 및 품목 신고</span><span data-lang="en">FDA, certifications &amp; product filings</span><span data-lang="th">ดำเนินการ อย. ใบรับรอง และจดแจ้งสินค้า</span></div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 인허가 대행</span><span data-lang="en">Thailand Licensing</span><span data-lang="th">ขึ้นทะเบียน · <span class="ksf-nowrap">ใบอนุญาตไทย</span></span></div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FDA · 인증 허가 및 품목 신고</span><span data-lang="en">FDA, certifications &amp; product filings</span><span data-lang="th">ดำเนินการ อย. ใบรับรอง และจดแจ้งสินค้า</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">온·오프라인 판로 개척</span><span data-lang="en">Omnichannel Distribution</span><span data-lang="th">ขยายช่องทางขาย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">유통처 매칭 · <span class="ksf-nowrap">온·오프라인</span> 판매</span><span data-lang="en">Buyer matching, online &amp; offline sales</span><span data-lang="th">จับคู่ผู้จัดจำหน่าย ขายออนไลน์และออฟไลน์</span></div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">온·오프라인 판로 개척</span><span data-lang="en">Omnichannel Distribution</span><span data-lang="th">ขยายช่องทางขาย</span></div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">유통처 매칭 · <span class="ksf-nowrap">온·오프라인</span> 판매</span><span data-lang="en">Buyer matching, online &amp; offline sales</span><span data-lang="th">จับคู่ผู้จัดจำหน่าย ขายออนไลน์และออฟไลน์</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
         <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">05 · MARKETING</div>
-        <div style="font-size:16.5px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">SNS · 현지 마케팅</span><span data-lang="en">SNS &amp; Local Marketing</span><span data-lang="th">การตลาด · โซเชียลมีเดีย</span></div>
-        <div style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FB·IG·TikTok 운영 · 인플루언서 · CS</span><span data-lang="en">FB·IG·TikTok ops, influencers &amp; CS</span><span data-lang="th">ดูแล FB·IG·TikTok อินฟลูเอนเซอร์ และ CS</span></div>
+        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">SNS · 현지 마케팅</span><span data-lang="en">SNS &amp; Local Marketing</span><span data-lang="th">การตลาด · <span class="ksf-nowrap">โซเชียลมีเดีย</span></span></div>
+        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FB·IG·TikTok 운영 · 인플루언서 · CS</span><span data-lang="en">FB·IG·TikTok ops, influencers &amp; CS</span><span data-lang="th">ดูแล FB·IG·TikTok อินฟลูเอนเซอร์ และ CS</span></div>
       </div>
     </div>
 
@@ -2570,7 +2593,6 @@ html[lang="th"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-fam
       <div>
         <div class="sec-kicker">04 · B2C ONLINE PLATFORM · <span class="brand-lc">iamregent</span></div>
         <h2><span data-lang="ko">아이엠리젠트(iamregent) — 태국 K-라이프스타일 이커머스</span><span data-lang="en">iamregent — K-LIFESTYLE E-COMMERCE</span><span data-lang="th">iamregent (ไอแอมรีเจนท์) — อีคอมเมิร์ซ K-Lifestyle สำหรับคนไทย</span></h2>
-        <p class="sec-sub"><span data-lang="ko">태국 10~30대와 함께 만드는 쌍방향 온라인 쇼핑 플랫폼</span><span data-lang="en">Two-way online shopping platform built with Thai Gen Z &amp; Millennials</span><span data-lang="th">แพลตฟอร์มช้อปปิ้งออนไลน์สองทางที่เติบโตไปพร้อมกับคนไทยวัย 10–30 ปี</span></p>
       </div>
       <span class="ig-pill">regentinter.com/iamregent/</span>
     </div>
