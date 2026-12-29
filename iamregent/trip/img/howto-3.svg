@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <rect width="800" height="500" fill="#EEF3FF"/>
+  <!-- left card: copy -->
+  <rect x="30" y="40" width="330" height="420" rx="26" fill="#FFFFFF" stroke="#E5E8EB" stroke-width="3"/>
+  <rect x="54" y="64" width="282" height="52" rx="14" fill="#F7F8FA"/>
+  <text x="72" y="98" font-size="22" font-weight="700" fill="#191F28">📍 명동교자 본점</text>
+  <text x="72" y="140" font-size="15" fill="#6B7684">도로명 주소 (한국어)</text>
+  <rect x="54" y="152" width="282" height="58" rx="14" fill="#E8F9EF" stroke="#9BE0BE" stroke-width="2"/>
+  <text x="72" y="189" font-size="23" font-weight="700" fill="#0B6E45">서울 중구 퇴계로 129</text>
+  <rect x="54" y="232" width="282" height="62" rx="31" fill="#3B6DFC"/>
+  <text x="195" y="270" font-size="22" font-weight="700" fill="#FFFFFF" text-anchor="middle">📋 한글 주소 복사</text>
+  <text x="195" y="330" font-size="19" fill="#0B6E45" text-anchor="middle">✓ 복사됨!</text>
+  <text x="195" y="400" font-size="15" fill="#8B95A1" text-anchor="middle">복사한 주소를 택시 앱에 그대로 붙여넣기</text>
+  <!-- arrow -->
+  <path d="M372 250 h46" stroke="#3B6DFC" stroke-width="8" stroke-linecap="round"/>
+  <path d="M404 232 l22 18 l-22 18" fill="none" stroke="#3B6DFC" stroke-width="8" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- right card: taxi app -->
+  <rect x="440" y="40" width="330" height="420" rx="26" fill="#FFFFFF" stroke="#E5E8EB" stroke-width="3"/>
+  <text x="466" y="92" font-size="21" font-weight="700" fill="#191F28">🚕 택시 앱 목적지</text>
+  <rect x="462" y="110" width="286" height="58" rx="14" fill="#F7F8FA" stroke="#3B6DFC" stroke-width="2"/>
+  <text x="478" y="146" font-size="21" font-weight="700" fill="#191F28">서울 중구 퇴계로 129</text>
+  <rect x="462" y="186" width="86" height="44" rx="22" fill="#FEE500"/>
+  <text x="505" y="214" font-size="17" font-weight="700" fill="#191919" text-anchor="middle">k.ride</text>
+  <rect x="556" y="186" width="96" height="44" rx="22" fill="#FEE500"/>
+  <text x="604" y="214" font-size="17" font-weight="700" fill="#191919" text-anchor="middle">카카오 T</text>
+  <rect x="660" y="186" width="86" height="44" rx="22" fill="#191919"/>
+  <text x="703" y="214" font-size="17" font-weight="700" fill="#FFFFFF" text-anchor="middle">우버</text>
+  <rect x="462" y="252" width="286" height="72" rx="16" fill="#F5F8FF" stroke="#D7E3FF" stroke-width="2"/>
+  <text x="478" y="282" font-size="18" font-weight="700" fill="#1E3A8A">1순위 k.ride · 카카오 T</text>
+  <text x="478" y="308" font-size="15" fill="#374151">보조 — 우버(Uber Taxi) · 네이버 지도 연동</text>
+  <text x="605" y="400" font-size="15" fill="#8B95A1" text-anchor="middle">목적지 칸에 붙여넣으면 끝!</text>
+</svg>

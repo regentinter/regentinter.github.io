@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <defs>
+    <linearGradient id="sky" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#8FBEFF"/><stop offset="1" stop-color="#DCE9FF"/>
+    </linearGradient>
+    <linearGradient id="hill" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#4F8B57"/><stop offset="1" stop-color="#2F6B3E"/>
+    </linearGradient>
+  </defs>
+  <rect width="800" height="500" fill="#EEF3FF"/>
+  <!-- card -->
+  <rect x="150" y="34" width="500" height="432" rx="28" fill="#FFFFFF" stroke="#E5E8EB" stroke-width="3"/>
+  <!-- photo -->
+  <rect x="172" y="56" width="456" height="214" rx="20" fill="url(#sky)"/>
+  <path d="M172 210 L300 130 L380 190 L470 120 L628 210 L628 270 L172 270 Z" fill="url(#hill)"/>
+  <rect x="330" y="168" width="86" height="54" rx="6" fill="#F4F1E8"/>
+  <path d="M312 170 L373 138 L434 170 Z" fill="#3A4A66"/>
+  <circle cx="600" cy="90" r="20" fill="#FDC121"/>
+  <!-- pin badge -->
+  <circle cx="196" cy="82" r="26" fill="#3B6DFC"/>
+  <path d="M196 68 a12 12 0 0 1 12 12 c0 9-12 20-12 20 s-12-11-12-20 a12 12 0 0 1 12-12z" fill="#FFFFFF"/>
+  <circle cx="196" cy="80" r="4.4" fill="#3B6DFC"/>
+  <!-- title -->
+  <text x="176" y="316" font-size="34" font-weight="700" fill="#191F28">경복궁 한복 체험</text>
+  <text x="176" y="352" font-size="21" fill="#6B7684">종로·경복궁 · ★ 5.0</text>
+  <!-- buttons -->
+  <rect x="176" y="382" width="104" height="56" rx="28" fill="#03C75A"/>
+  <text x="228" y="417" font-size="19" font-weight="700" fill="#FFFFFF" text-anchor="middle">네이버 지도</text>
+  <rect x="290" y="382" width="104" height="56" rx="28" fill="#FEE500"/>
+  <text x="342" y="417" font-size="19" font-weight="700" fill="#191919" text-anchor="middle">카카오맵</text>
+  <rect x="404" y="382" width="96" height="56" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="452" y="417" font-size="19" font-weight="700" fill="#374151" text-anchor="middle">구글맵</text>
+  <rect x="510" y="382" width="96" height="56" rx="28" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="558" y="417" font-size="19" font-weight="700" fill="#374151" text-anchor="middle">공유</text>
+  <!-- step tag -->
+  <rect x="0" y="0" width="800" height="500" fill="none"/>
+</svg>

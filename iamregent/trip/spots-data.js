@@ -4,9 +4,9 @@
    · 날짜: 2026-12-27 */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
- "version": "2026-12-27",
- "source": "work/iamregent-trip-pwa-1227/upload/trip/index.html (HSP_CATS · HSP_SPOTS)",
- "coords": "maps geocode · Kakao Map source · 2026-12-27",
+ "version": "2026-12-29",
+ "source": "work/trip-upgrade-6col-1229 (base 2026-12-27 17곳 + 신규 9곳)",
+ "coords": "maps geocode · Kakao Map source · OSM Nominatim · 2026-12-29",
  "cats": [
   {
    "k": "bts",
@@ -126,6 +126,14 @@
     "ko": "강남·용산",
     "en": "Gangnam·Yongsan",
     "th": "คังนัม·ยงซาน"
+   }
+  },
+  {
+   "k": "etc",
+   "label": {
+    "ko": "그 외 지역",
+    "en": "Other areas",
+    "th": "พื้นที่อื่น ๆ"
    }
   },
   {
@@ -629,7 +637,260 @@
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%20%EC%8B%9C%EC%A6%8C2%29,37.570612,126.988059",
    "addrSource": "trip index.html HSP_SPOTS",
    "coordSource": "maps geocode (Kakao Map) · 서울 종로구 종로 99"
+  },
+  {
+   "id": "starfield",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 5,
+   "ai": true,
+   "best": true,
+   "name": {
+    "ko": "별마당 도서관",
+    "en": "Starfield Library (COEX)",
+    "th": "หอสมุดสตาร์ฟิลด์ (Starfield Library)"
+   },
+   "area": {
+    "ko": "삼성동 · 코엑스몰",
+    "en": "Samseong-dong · COEX Mall",
+    "th": "ซัมซองดง · ห้าง COEX"
+   },
+   "addr": "서울 강남구 영동대로 513 스타필드 코엑스몰 B1",
+   "addrEn": "B1 Starfield COEX Mall, 513 Yeongdong-daero, Gangnam-gu",
+   "lat": 37.51006,
+   "lng": 127.06016,
+   "img": "img/starfield.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C%20513%20%EC%8A%A4%ED%83%80%ED%95%84%EB%93%9C%20%EC%BD%94%EC%97%91%EC%8A%A4%EB%AA%B0%20B1",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80,37.51006,127.06016",
+   "addrSource": "starfield.co.kr 공식 · visitseoul KOP026558 · 2026-12-29",
+   "coordSource": "OSM Nominatim 별마당도서관 way 837196099 (37.51006, 127.06016)"
+  },
+  {
+   "id": "daeseong",
+   "cat": "food",
+   "catColor": "#EA580C",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "대성식당",
+    "en": "Daeseong Sikdang (Nakgopsae)",
+    "th": "แดซองซิกดัง (นักกบแซ)"
+   },
+   "area": {
+    "ko": "종로3가 · 세운상가",
+    "en": "Jongno 3-ga · Sewoon Arcade",
+    "th": "จงโนซัมกา · เซอุนอาร์เคด"
+   },
+   "addr": "서울 종로구 종로26길 14-3",
+   "addrEn": "14-3 Jongno 26-gil, Jongno-gu",
+   "lat": 37.56966,
+   "lng": 126.99471,
+   "img": "img/daeseong.webp",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%8C%80%EC%84%B1%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%A2%85%EB%A1%9C26%EA%B8%B8%2014-3",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%8C%80%EC%84%B1%EC%8B%9D%EB%8B%B9,37.56966,126.99471",
+   "addrSource": "daeseong sikdang place listing (exa.ai 2026-12: 영업중 11:30–21:50, 평점 4.2) · 2026-12-29",
+   "coordSource": "place listing (37.56966, 126.99471)"
+  },
+  {
+   "id": "hyangho-bts",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "강릉 향호해변 BTS 버스정류장",
+    "en": "BTS Bus Stop at Hyangho Beach",
+    "th": "ป้ายรถเมล์ BTS หาดฮยังโฮ"
+   },
+   "area": {
+    "ko": "강릉 · 주문진",
+    "en": "Gangneung · Jumunjin",
+    "th": "คังนึง · จูมุนจิน"
+   },
+   "addr": "강원특별자치도 강릉시 주문진읍 주문북로 222-30",
+   "addrEn": "222-30 Jumunbuk-ro, Jumunjin-eup, Gangneung-si, Gangwon",
+   "lat": 37.91294,
+   "lng": 128.81651,
+   "img": "img/hyangho-bts.webp",
+   "zone": "etc",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EA%B0%95%EB%A6%89%20%ED%96%A5%ED%98%B8%ED%95%B4%EB%B3%80%20BTS%20%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%A3%BC%EB%AC%B8%EC%A7%84%EC%9D%8D%20%EC%A3%BC%EB%AC%B8%EB%B6%81%EB%A1%9C%20222-30",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B0%95%EB%A6%89%20%ED%96%A5%ED%98%B8%ED%95%B4%EB%B3%80%20BTS%20%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5,37.91294,128.81651",
+   "addrSource": "강릉시 무장애관광센터 관광지 상세 (주소·문의 033-640-5420) · K-Traveler 3542992 · 2026-12-29",
+   "coordSource": "Hyangho Beach (37.91294, 128.81651, Hyangho-ri, Jumunjin-eup)"
+  },
+  {
+   "id": "nseoultower",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 5,
+   "ai": true,
+   "best": true,
+   "name": {
+    "ko": "N서울타워",
+    "en": "N Seoul Tower",
+    "th": "N Seoul Tower (หอคอยโซล)"
+   },
+   "area": {
+    "ko": "남산 · 용산",
+    "en": "Namsan · Yongsan",
+    "th": "นัมซาน · ยงซาน"
+   },
+   "addr": "서울 용산구 남산공원길 105",
+   "addrEn": "105 Namsangongwon-gil, Yongsan-gu",
+   "lat": 37.55127,
+   "lng": 126.98828,
+   "img": "img/nseoultower.webp",
+   "zone": "etc",
+   "kakaoUrl": "https://map.kakao.com/link/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%82%A8%EC%82%B0%EA%B3%B5%EC%9B%90%EA%B8%B8%20105",
+   "kakaoToUrl": "https://map.kakao.com/link/to/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C,37.55127,126.98828",
+   "addrSource": "nseoultower.co.kr 이용시간 · visitseoul KOP000036 · 2026-12-29",
+   "coordSource": "OSM Nominatim N서울타워 (37.55127, 126.98828)"
+  },
+  {
+   "id": "seoulsky",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 5,
+   "ai": true,
+   "best": true,
+   "name": {
+    "ko": "서울스카이 (롯데월드타워 117~123층)",
+    "en": "Seoul Sky (Lotte World Tower 117–123F)",
+    "th": "Seoul Sky (ลอตเต้เวิลด์ทาวเวอร์ ชั้น 117–123)"
+   },
+   "area": {
+    "ko": "잠실 · 송파",
+    "en": "Jamsil · Songpa",
+    "th": "ชัมซิล · ซงพา"
+   },
+   "addr": "서울 송파구 올림픽로 300 롯데월드타워 117~123층",
+   "addrEn": "117–123F, Lotte World Tower, 300 Olympic-ro, Songpa-gu",
+   "lat": 37.51254,
+   "lng": 127.10265,
+   "img": "img/seoulsky.webp",
+   "zone": "gangnam",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%28%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5%29%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20300%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%28%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5%29,37.51254,127.10265",
+   "addrSource": "visitseoul KON033216 · lwt.co.kr · 2026-12-29",
+   "coordSource": "OSM Nominatim 서울스카이 (37.51254, 127.10265)"
+  },
+  {
+   "id": "gyeongui-forest",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "경의선숲길 (연트럴파크)",
+    "en": "Gyeongui Line Forest Park (Yeontral Park)",
+    "th": "สวนป่ารถไฟคยองอึย (Yeontral Park)"
+   },
+   "area": {
+    "ko": "연남동 · 마포",
+    "en": "Yeonnam-dong · Mapo",
+    "th": "ยอนนัมดง · มาโพ"
+   },
+   "addr": "서울 마포구 연남동 경의선숲길",
+   "addrEn": "Gyeongui Line Forest Park, Yeonnam-dong, Mapo-gu",
+   "lat": 37.56195,
+   "lng": 126.92283,
+   "img": "img/gyeongui-forest.webp",
+   "zone": "etc",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%28%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%29%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%97%B0%EB%82%A8%EB%8F%99%20%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%28%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%29,37.56195,126.92283",
+   "addrSource": "parks.seoul.go.kr/content.do?key=2604300008 (서울시 푸른도시국) · 2026-12-29",
+   "coordSource": "Gyeongui Line Forest Park (Yeonnam-dong, 37.56195, 126.92283)"
+  },
+  {
+   "id": "tukseom",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "뚝섬한강공원",
+    "en": "Ttukseom Hangang Park",
+    "th": "สวนตุกซอม ริมแม่น้ำฮัน"
+   },
+   "area": {
+    "ko": "광진 · 자양동",
+    "en": "Gwangjin · Jayang-dong",
+    "th": "ควังจิน · จายังดง"
+   },
+   "addr": "서울 광진구 강변북로 139 (뚝섬한강공원)",
+   "addrEn": "139 Gangbyeonbuk-ro, Gwangjin-gu (Ttukseom Hangang Park)",
+   "lat": 37.52983,
+   "lng": 127.06811,
+   "img": "img/tukseom.webp",
+   "zone": "etc",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EA%B0%95%EB%B3%80%EB%B6%81%EB%A1%9C%20139%20%28%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%29",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90,37.52983,127.06811",
+   "addrSource": "한강버스 hgbus.co.kr (뚝섬 선착장) · visitseoul · 2026-12-29",
+   "coordSource": "OSM Nominatim 뚝섬한강공원 (37.52983, 127.06811)"
+  },
+  {
+   "id": "eunseol",
+   "cat": "food",
+   "catColor": "#EA580C",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "은설설렁탕",
+    "en": "Eunsul Seolleongtang",
+    "th": "อึนซอลซอลลองตัง"
+   },
+   "area": {
+    "ko": "북촌 · 삼청동",
+    "en": "Bukchon · Samcheong-dong",
+    "th": "บุกชอน · ซัมชองดง"
+   },
+   "addr": "서울 종로구 북촌로5가길 44-6",
+   "addrEn": "44-6 Bukchon-ro 5ga-gil, Jongno-gu",
+   "lat": 37.58157,
+   "lng": 126.98159,
+   "img": "img/eunseol.webp",
+   "zone": "junggu",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%9D%80%EC%84%A4%EC%84%A4%EB%A0%81%ED%83%95%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%B6%81%EC%B4%8C%EB%A1%9C5%EA%B0%80%EA%B8%B8%2044-6",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%9D%80%EC%84%A4%EC%84%A4%EB%A0%81%ED%83%95,37.58157,126.98159",
+   "addrSource": "행안부 LOCALDATA · 네이버 플레이스(11:00–17:00, 라스트오더 16:00) · 2026-12-29",
+   "coordSource": "place listing (37.58157, 126.98159)"
+  },
+  {
+   "id": "suyeonsanbang",
+   "cat": "other",
+   "catColor": "#64748B",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "수연산방",
+    "en": "Suyeonsanbang",
+    "th": "ซูยอนซันบัง"
+   },
+   "area": {
+    "ko": "성북동",
+    "en": "Seongbuk-dong",
+    "th": "ซองบุกดง"
+   },
+   "addr": "서울 성북구 성북로26길 8",
+   "addrEn": "8 Seongbuk-ro 26-gil, Seongbuk-gu",
+   "lat": 37.59498,
+   "lng": 126.99497,
+   "img": "img/suyeonsanbang.webp",
+   "zone": "etc",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%84%B1%EB%B6%81%EB%A1%9C26%EA%B8%B8%208",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9,37.59498,126.99497",
+   "addrSource": "visitseoul KOP000979 · ktourmap 1664105 (수~금 11:30–17:50 · 토·일 ~19:50 · 월·화 휴무) · 2026-12-29",
+   "coordSource": "OSM Nominatim 수연산방 (37.59498, 126.99497)"
   }
- ]
+ ],
+ "count": 26
 };
 })(window);

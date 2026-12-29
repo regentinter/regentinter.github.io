@@ -1,0 +1,31 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <rect width="800" height="500" fill="#EEF3FF"/>
+  <!-- phone -->
+  <rect x="210" y="24" width="380" height="452" rx="36" fill="#FFFFFF" stroke="#D7DCE5" stroke-width="4"/>
+  <rect x="330" y="38" width="140" height="14" rx="7" fill="#E5E8EB"/>
+  <!-- naver map top bar -->
+  <rect x="228" y="66" width="344" height="58" rx="16" fill="#03C75A"/>
+  <text x="250" y="104" font-size="25" font-weight="700" fill="#FFFFFF">NAVER 지도</text>
+  <rect x="418" y="78" width="140" height="34" rx="17" fill="#FFFFFF"/>
+  <text x="430" y="101" font-size="17" fill="#191F28">경복궁 한복</text>
+  <!-- mode chips -->
+  <rect x="228" y="136" width="106" height="42" rx="21" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="281" y="164" font-size="18" fill="#374151" text-anchor="middle">🚌 버스</text>
+  <rect x="342" y="136" width="112" height="42" rx="21" fill="#E8EEFF" stroke="#3B6DFC" stroke-width="2"/>
+  <text x="398" y="164" font-size="18" font-weight="700" fill="#2547C9" text-anchor="middle">🚇 지하철</text>
+  <rect x="462" y="136" width="110" height="42" rx="21" fill="#FFFFFF" stroke="#CBD5E1" stroke-width="2"/>
+  <text x="517" y="164" font-size="18" fill="#374151" text-anchor="middle">🚶 도보</text>
+  <!-- route -->
+  <circle cx="260" cy="230" r="14" fill="#03C75A"/>
+  <text x="286" y="238" font-size="22" font-weight="700" fill="#191F28">출발 · 현재 위치</text>
+  <line x1="260" y1="248" x2="260" y2="392" stroke="#03C75A" stroke-width="6" stroke-dasharray="10 8"/>
+  <rect x="292" y="274" width="252" height="52" rx="14" fill="#F5F8FF" stroke="#D7E3FF" stroke-width="2"/>
+  <text x="308" y="307" font-size="20" font-weight="700" fill="#1E3A8A">2호선 · 4호선 환승</text>
+  <rect x="292" y="340" width="252" height="56" rx="14" fill="#FFF8E1" stroke="#FDE68A" stroke-width="2"/>
+  <text x="308" y="365" font-size="17" font-weight="700" fill="#7A5A00">🔔 실시간 하차 알림 ON</text>
+  <text x="308" y="387" font-size="14" fill="#7A5A00">내릴 역 2정거장 전에 알려줘요</text>
+  <circle cx="260" cy="410" r="14" fill="#F15F22"/>
+  <text x="286" y="418" font-size="22" font-weight="700" fill="#191F28">도착 · 경복궁</text>
+  <!-- footer -->
+  <rect x="228" y="440" width="344" height="24" rx="12" fill="#F2F4F6"/>
+</svg>

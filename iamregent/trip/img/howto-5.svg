@@ -1,0 +1,19 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 800 500" width="800" height="500" font-family="Noto Sans CJK KR, Apple SD Gothic Neo, Malgun Gothic, sans-serif">
+  <rect width="800" height="500" fill="#EEF3FF"/>
+  <!-- card -->
+  <rect x="90" y="110" width="330" height="206" rx="24" fill="#3B6DFC"/>
+  <rect x="118" y="146" width="52" height="38" rx="8" fill="#FDC121"/>
+  <text x="390" y="298" font-size="30" font-weight="700" fill="#FFFFFF" text-anchor="end">•••• 4821</text>
+  <text x="118" y="292" font-size="21" fill="#DCE7FF">CREDIT CARD</text>
+  <!-- cash -->
+  <rect x="420" y="150" width="290" height="140" rx="16" fill="#E8F9EF" stroke="#0B6E45" stroke-width="4"/>
+  <text x="565" y="235" font-size="40" font-weight="700" fill="#0B6E45" text-anchor="middle">₩ 17,000</text>
+  <!-- check -->
+  <circle cx="565" cy="370" r="44" fill="#0B6E45"/>
+  <path d="M544 370 l14 15 l28 -30" fill="none" stroke="#FFFFFF" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>
+  <!-- labels -->
+  <text x="90" y="370" font-size="26" font-weight="700" fill="#191F28">💳 카드  ·  💵 현금</text>
+  <text x="90" y="408" font-size="19" fill="#4E5968">도착 후 바로 결제 OK</text>
+  <rect x="420" y="430" width="290" height="42" rx="21" fill="#FDC121"/>
+  <text x="565" y="458" font-size="18" font-weight="700" fill="#3A2C00" text-anchor="middle">사전 카드 등록 추천!</text>
+</svg>

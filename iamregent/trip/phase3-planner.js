@@ -9,7 +9,7 @@
               · 빈 점심·저녁 슬롯에는 동선 근처 검증 맛집 자동 추천
               · 올리브영·명동·성수 방문일과 Must-buy 체크리스트 연동
    저장     : 서버비 0원 — localStorage('trip_planner_v3') + #plan= 공유 링크(base64url)
-   원칙     : 직통 전화번호 노출 없음 · 실시간 교통·정확한 요금은 카카오맵 / k.ride 로 연결
+   원칙     : 직통 전화번호 노출 없음 · 실시간 교통·정확한 요금은 네이버 지도 / 카카오맵 / k.ride 로 연결
    ========================================================================== */
 (function (w, d) {
   'use strict';
@@ -56,9 +56,9 @@
       taxiEst: '약 ₩{lo}–{hi} · 문 앞까지', taxiKm: '약 {km}km · 편도 예상',
       verdictBus: '공항버스가 유리해요', verdictTaxi: 'k.ride 택시가 유리해요', verdictArex: 'AREX 직통열차가 유리해요',
       arexLine: 'AREX 직통열차 · 서울역 도보 {m}분 · 편도 ₩13,000 · 43분(무정차)',
-      vsNote: '※ 직선거리 기준 예상치예요. 실시간 교통·정확한 요금·배차는 카카오맵 / k.ride에서 확인하세요.',
+      vsNote: '※ 직선거리 기준 예상치예요. 실시간 교통·정확한 요금·배차는 네이버 지도 / 카카오맵 / k.ride에서 확인하세요.',
       kioskTip: '티켓은 도착층(1F) 무인발권기(키오스크)나 매표소에서 해외카드·현금으로 바로 사세요.',
-      openMap: '카카오맵 →',
+      openMap: '네이버 지도 →',
       straight: '직선 {km}', fromPrev: '이전 곳에서 직선 {km}',
       lunch: '점심', dinner: '저녁', mustEat: '꼭 먹어야 할 곳', autoEat: '동선 근처 추천',
       dayStops: '{n}곳 · 직선 이동 약 {km}', anchor: '앵커',
@@ -67,11 +67,11 @@
       outTip: '호텔에서 짐을 챙겨 추천 정류장(또는 서울역 AREX)으로 이동해요.',
       shopDay: '이 날 쇼핑 추천', shopLink: '올리브영·명동·성수 일정과 연결된 체크리스트예요.',
       preorder: '구경만 하고 온라인 사전 주문 → 호텔 배송!', preorderBtn: 'iamregent 사전 주문 →',
-      customTitle: '직접 입력한 곳 (좌표 없음)', customSearch: '카카오맵에서 찾기 →',
+      customTitle: '직접 입력한 곳 (좌표 없음)', customSearch: '네이버 지도에서 찾기 →',
       noStops: '고른 방문지가 없어 호텔 주변 코스로 제안했어요.',
       mustGo: '꼭 가야 할 곳', wantGo: '방문지', eatLbl: '먹거리',
       airportDay1: '도착', depDay: '귀국',
-      placeSearch: '카카오맵에서 찾기 →'
+      placeSearch: '네이버 지도에서 찾기 →'
     },
     en: {
       title: 'Auto Trip Planner',
@@ -103,9 +103,9 @@
       taxiEst: 'approx. ₩{lo}–{hi} · door to door', taxiKm: 'approx. {km}km · one-way estimate',
       verdictBus: 'Airport bus is better', verdictTaxi: 'k.ride taxi is better', verdictArex: 'AREX Express is better',
       arexLine: 'AREX Express · Seoul Stn {m} min walk · ₩13,000 one way · 43 min non-stop',
-      vsNote: '※ Estimates based on straight-line distance. Check live traffic, exact fares and dispatch in KakaoMap / k.ride.',
+      vsNote: '※ Estimates based on straight-line distance. Check live traffic, exact fares and dispatch in Naver Map / KakaoMap / k.ride.',
       kioskTip: 'Buy your ticket at the arrivals hall (1F) kiosk or ticket booth with an overseas card or cash.',
-      openMap: 'KakaoMap →',
+      openMap: 'Naver Map →',
       straight: 'straight {km}', fromPrev: 'straight {km} from previous stop',
       lunch: 'Lunch', dinner: 'Dinner', mustEat: 'Must-eat', autoEat: 'Nearby recommendation',
       dayStops: '{n} places · about {km} straight-line', anchor: 'Anchor',
@@ -114,11 +114,11 @@
       outTip: 'Take your luggage from the hotel to the recommended stop (or AREX at Seoul Station).',
       shopDay: 'Shopping today', shopLink: 'Checklist linked to your Olive Young · Myeongdong · Seongsu day.',
       preorder: 'Browse here, pre-order online → delivered to your hotel!', preorderBtn: 'Pre-order on iamregent →',
-      customTitle: 'Your own places (no coordinates)', customSearch: 'Find on KakaoMap →',
+      customTitle: 'Your own places (no coordinates)', customSearch: 'Find on Naver Map →',
       noStops: 'No places selected — suggesting a route around your hotel.',
       mustGo: 'Must-go', wantGo: 'Visit', eatLbl: 'Food',
       airportDay1: 'Arrival', depDay: 'Departure',
-      placeSearch: 'Find on KakaoMap →'
+      placeSearch: 'Find on Naver Map →'
     },
     th: {
       title: 'วางแผนเที่ยวอัตโนมัติ 5 อย่าง',
@@ -152,7 +152,7 @@
       arexLine: 'AREX รถไฟด่วน · เดินจากสถานีโซล {m} นาที · เที่ยวละ ₩13,000 · 43 นาทีไม่จอด',
       vsNote: '※ เป็นค่าประมาณจากระยะเส้นตรง การจราจรจริง ค่าโดยสารที่แน่นอน และการเรียกรถ ดูใน KakaoMap / k.ride',
       kioskTip: 'ซื้อตั๋วที่ตู้ขายตั๋วหรือเคาน์เตอร์ชั้น 1 (1F) ด้วยบัตรต่างประเทศหรือเงินสดได้เลย',
-      openMap: 'KakaoMap →',
+      openMap: 'Naver Map →',
       straight: 'เส้นตรง {km}', fromPrev: 'จากจุดก่อนหน้า เส้นตรง {km}',
       lunch: 'มื้อกลางวัน', dinner: 'มื้อเย็น', mustEat: 'ร้านที่ต้องกิน', autoEat: 'แนะนำใกล้เส้นทาง',
       dayStops: '{n} แห่ง · ระยะเส้นตรงรวมประมาณ {km}', anchor: 'จุดหลัก',
@@ -161,11 +161,11 @@
       outTip: 'เก็บกระเป๋าที่โรงแรมแล้วไปป้ายที่แนะนำ (หรือ AREX ที่สถานีโซล)',
       shopDay: 'ช้อปวันนี้', shopLink: 'เช็กลิสต์ที่เชื่อมกับวัน Olive Young · เมียงดง · ซองซู',
       preorder: 'เดินดูอย่างเดียว แล้วพรีออเดอร์ออนไลน์ → ส่งถึงโรงแรม!', preorderBtn: 'พรีออเดอร์ที่ iamregent →',
-      customTitle: 'สถานที่ที่พิมพ์เอง (ไม่มีพิกัด)', customSearch: 'ค้นหาใน KakaoMap →',
+      customTitle: 'สถานที่ที่พิมพ์เอง (ไม่มีพิกัด)', customSearch: 'ค้นหาใน Naver Map →',
       noStops: 'ยังไม่ได้เลือกสถานที่ — จึงเสนอเส้นทางรอบโรงแรมให้ก่อน',
       mustGo: 'ที่ต้องไป', wantGo: 'ที่อยากไป', eatLbl: 'ที่กิน',
       airportDay1: 'ถึงเกาหลี', depDay: 'วันกลับ',
-      placeSearch: 'ค้นหาใน KakaoMap →'
+      placeSearch: 'ค้นหาใน Naver Map →'
     }
   };
 
@@ -267,9 +267,10 @@
     if (m < 1000) return Math.max(10, Math.round(m / 10) * 10) + 'm';
     return (m / 1000).toFixed(1) + 'km';
   }
-  function kakaoSearch(name) { return 'https://map.kakao.com/link/search/' + encodeURIComponent(name); }
-  function kakaoTo(name, lat, lng) { return 'https://map.kakao.com/link/to/' + encodeURIComponent(name) + ',' + lat + ',' + lng; }
-  function kakaoFromTo(fn, flat, flng, tn, tlat, tlng) { return 'https://map.kakao.com/link/from/' + encodeURIComponent(fn) + ',' + flat + ',' + flng + '/to/' + encodeURIComponent(tn) + ',' + tlat + ',' + tlng; }
+  /* [2026-12-29] 네이버 지도 1순위 — 검색은 map.naver.com, 길찾기는 대중교통(/p/directions/.../-/transit) */
+  function kakaoSearch(name) { return 'https://map.naver.com/p/search/' + encodeURIComponent(name); }
+  function kakaoTo(name, lat, lng) { return 'https://map.naver.com/p/directions/126.4505,37.4497,' + encodeURIComponent('인천공항 T1') + '/' + lng + ',' + lat + ',' + encodeURIComponent(name) + '/-/transit'; }
+  function kakaoFromTo(fn, flat, flng, tn, tlat, tlng) { return 'https://map.naver.com/p/directions/' + flng + ',' + flat + ',' + encodeURIComponent(fn) + '/' + tlng + ',' + tlat + ',' + encodeURIComponent(tn) + '/-/transit'; }
 
   function resolveHotel() {
     if (state.hotel === '__pin') {

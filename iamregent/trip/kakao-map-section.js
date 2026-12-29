@@ -27,11 +27,11 @@
     ko: {
       title: '서울 핫플 지도', starsNote: '★ 에디터 추천도',
       hintT: '지도에서 핫플 핀을 눌러 보세요',
-      hintB: '핀을 누르면 사진·별점·주소와 <b>카카오맵 길찾기 →</b> 버튼이 여기에 열려요.',
-      route: '카카오맵 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
-      kakaoMap: '카카오맵', naverMap: '네이버지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', aiBadge: 'AI 이미지',
+      hintB: '핀을 누르면 사진·별점·주소와 <b>네이버 지도 길찾기 →</b> 버튼이 여기에 열려요.',
+      route: '네이버 지도 길찾기 →', book: '예약 · 문의하기 →', close: '닫기',
+      kakaoMap: '카카오맵', naverMap: '네이버 지도', googleMap: '구글맵', copy: '주소 복사', copied: '복사됨', share: '공유하기', shareCopied: '주소를 복사했어요!', aiBadge: 'AI 이미지',
       loading: '지도를 불러오는 중…',
-      fbNote: '지도를 불러오지 못했어요. 아래 목록에서 카카오맵으로 바로 길찾기 하세요.',
+      fbNote: '지도를 불러오지 못했어요. 아래 목록에서 네이버 지도로 바로 길찾기 하세요.',
       pillsAria: '지역별 핫플 필터', sheetAria: '핫플 상세',
       /* [Phase 2] 직접 위치 찍기 · GPS · 도착 */
       hintTip: '빈 곳을 눌러 원하는 위치를 직접 찍을 수도 있어요',
@@ -47,11 +47,11 @@
     en: {
       title: 'Seoul hotspot map', starsNote: '★ Editor’s rating',
       hintT: 'Tap a hotspot pin on the map',
-      hintB: 'Photo, rating, address and a <b>KakaoMap directions →</b> button open here.',
-      route: 'KakaoMap directions →', book: 'Book · Inquire →', close: 'Close',
+      hintB: 'Photo, rating, address and a <b>Naver Map directions →</b> button open here.',
+      route: 'Naver Map directions →', book: 'Book · Inquire →', close: 'Close',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'Copy Address', copied: 'Copied', share: 'Share', shareCopied: 'Address copied!', aiBadge: 'AI image',
       loading: 'Loading the map…',
-      fbNote: 'Couldn’t load the map. Use the list below for KakaoMap directions.',
+      fbNote: 'Couldn’t load the map. Use the list below for Naver Map directions.',
       pillsAria: 'Filter hotspots by area', sheetAria: 'Hotspot details',
       hintTip: 'You can also tap an empty spot on the map to drop your own pin',
       selTitle: 'Selected Location', selLabel: 'Selected Location', clearPin: 'Clear pin', nowLabel: 'Current location',
@@ -66,11 +66,11 @@
     th: {
       title: 'แผนที่ฮอตสปอตโซล', starsNote: '★ คะแนนแนะนำโดยกองบรรณาธิการ',
       hintT: 'แตะหมุดสถานที่บนแผนที่',
-      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง KakaoMap →</b> จะแสดงที่นี่',
-      route: 'เส้นทาง KakaoMap →', book: 'จอง · สอบถาม →', close: 'ปิด',
+      hintB: 'รูป คะแนน ที่อยู่ และปุ่ม <b>เส้นทาง Naver Map →</b> จะแสดงที่นี่',
+      route: 'เส้นทาง Naver Map →', book: 'จอง · สอบถาม →', close: 'ปิด',
       kakaoMap: 'KakaoMap', naverMap: 'Naver Map', googleMap: 'Google Maps', copy: 'คัดลอกที่อยู่', copied: 'คัดลอกแล้ว', share: 'แชร์', shareCopied: 'คัดลอกที่อยู่แล้ว!', aiBadge: 'ภาพ AI',
       loading: 'กำลังโหลดแผนที่…',
-      fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง KakaoMap',
+      fbNote: 'โหลดแผนที่ไม่ได้ — ใช้รายการด้านล่างเพื่อเปิดเส้นทาง Naver Map',
       pillsAria: 'ตัวกรองสถานที่ตามย่าน', sheetAria: 'รายละเอียดสถานที่',
       hintTip: 'แตะพื้นที่ว่างบนแผนที่เพื่อปักหมุดตำแหน่งที่ต้องการได้เอง',
       selTitle: 'ตำแหน่งที่เลือก', selLabel: 'ตำแหน่งที่เลือก', clearPin: 'ลบหมุด', nowLabel: 'ตำแหน่งปัจจุบัน',
@@ -655,8 +655,8 @@
     var nvUrl = this._naverUrl(kkName, s.lat, s.lng) || ('https://map.naver.com/p/search/' + encodeURIComponent(kkName));
     var kattr = ' data-kk-name="' + esc(kkName) + '" data-kk-lat="' + esc(s.lat) + '" data-kk-lng="' + esc(s.lng) + '"';
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '"' + kattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '"' + kattr + ' data-kk-map="naver" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '"' + kattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share="' + esc(s.id) + '" title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
@@ -794,8 +794,8 @@
     var gurl = 'https://www.google.com/maps/search/?api=1&query=' + p.lat + ',' + p.lng;
     var sattr = ' data-kk-name="' + esc(label) + '" data-kk-lat="' + esc(p.lat) + '" data-kk-lng="' + esc(p.lng) + '"';
     var row = '<div class="ikm-btnrow">' +
-      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '"' + sattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-sel-kakao title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-naver" href="' + esc(nurl) + '"' + sattr + ' data-kk-map="naver" target="_blank" rel="noopener" data-ikm-sel-naver title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kurl) + '"' + sattr + ' data-kk-map="kakao" target="_blank" rel="noopener" data-ikm-sel-kakao title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
       '<a class="ikm-btn ikm-btn-google" href="' + esc(gurl) + '" target="_blank" rel="noopener" data-ikm-sel-google title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       '<button type="button" class="ikm-btn ikm-btn-share" data-ikm-share-sel title="' + esc(T.share) + '" aria-label="' + esc(T.share) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_SHARE + '</span></button>' +
       '</div>';
