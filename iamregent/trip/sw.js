@@ -1,5 +1,5 @@
 /* ============================================================
-   iamregent Trip — service worker (2026-12-27)
+   I am Trip Regent — service worker (2026-12-27)
    경로: /iamregent/trip/sw.js · scope: /iamregent/trip/
    원칙
      - network-first: 온라인이면 항상 최신 파일을 받고, 받은 것만 캐시에 갱신
@@ -8,15 +8,15 @@
        절대 가로채지도, 캐시하지도 않는다 → 로그인·인증샷 데이터는 항상 최신
      - 오프라인일 때만 캐시로 폴백
    ============================================================ */
-var TRIP_CACHE = 'iamregent-trip-shell-v6';
+var TRIP_CACHE = 'iamregent-trip-shell-v7';
 var TRIP_SHELL = [
   './',
   './index.html',
   './manifest.json',
-  './icon-192.png?v=3',
-  './icon-512.png?v=3',
-  './icon-maskable-512.png?v=3',
-  './apple-touch-icon.png?v=3',
+  './icon-192.png?v=4',
+  './icon-512.png?v=4',
+  './icon-maskable-512.png?v=4',
+  './apple-touch-icon.png?v=4',
   './phase3-planner.js?v=p3'
 ];
 

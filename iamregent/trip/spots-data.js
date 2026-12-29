@@ -1,4 +1,4 @@
-/* iamregent Trip · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
+/* I am Trip Regent · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
    · 17곳 · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
    · 날짜: 2026-12-27 */

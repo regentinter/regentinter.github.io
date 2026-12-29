@@ -1,5 +1,5 @@
 /* ==========================================================================
-   iamregent Trip · 카카오 클러스터 지도 섹션 (drop-in) — kakao-map-section.js
+   I am Trip Regent · 카카오 클러스터 지도 섹션 (drop-in) — kakao-map-section.js
    --------------------------------------------------------------------------
    필요 파일: spots-data.js (window.IAMREGENT_MAP_DATA) + kakao-map-section.css
    HTML:
