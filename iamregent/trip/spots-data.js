@@ -1,12 +1,12 @@
 /* I am Trip Regent · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
-   · 32곳 · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+   · 35곳 (핫플 32 + 운명전쟁49 권역 3 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
    · region: all / seoul / gyeonggi / gangwon / busan / jeju / gyeongju-jeonju — 기본 선택 'seoul'(서울권)
    · 날짜: 2026-12-29 (권역 region 필드 · regions 정의 추가) */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
- "version": "2026-12-29",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229)",
+ "version": "2026-12-30",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -71,12 +71,22 @@
   },
   {
    "k": "nightlife",
-   "ico": "🪩",
+   "ico": "🎧",
    "color": "#C026D3",
    "label": {
-    "ko": "홍대 클럽",
-    "en": "Hongdae Clubs",
-    "th": "คลับฮงแด"
+    "ko": "Club",
+    "en": "Club",
+    "th": "คลับ (Club)"
+   }
+  },
+  {
+   "k": "fortune",
+   "ico": "🔮",
+   "color": "#4F46E5",
+   "label": {
+    "ko": "운명전쟁49",
+    "en": "Battle of Fates",
+    "th": "ตามรอย Battle of Fates"
    }
   },
   {
@@ -1196,8 +1206,101 @@
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%8D%BC%ED%94%8C,37.5500439,126.9214171",
    "addrSource": "네이버 플레이스·Google Maps (클럽퍼플) · 2026-12-29",
    "coordSource": "Google Maps 클럽퍼플 (37.5500439, 126.9214171)"
+  },
+  {
+   "id": "fortune-sangsu",
+   "cat": "fortune",
+   "catColor": "#4F46E5",
+   "areaOnly": true,
+   "name": {
+    "ko": "운명전쟁49 · 상수역 권역",
+    "en": "Battle of Fates · Sangsu Area",
+    "th": "ตามรอย Battle of Fates · ย่านซังซู"
+   },
+   "area": {
+    "ko": "서울 마포구 상수동 일대",
+    "en": "Sangsu-dong, Mapo-gu, Seoul",
+    "th": "ย่านซังซู-ดง มาพอ โซล"
+   },
+   "desc": {
+    "ko": "《운명전쟁49》 최종 2위 설화가 상수역 인근에서 활동해 방송 이후 화제가 된 권역이에요. 개인 신당은 상세 주소를 공개하지 않으며 사전 예약제로 운영돼요.",
+    "en": "The area around Sangsu Station that drew attention after Seolhwa, runner-up of Destiny War 49, was featured on the show. Individual shrines do not publish their addresses and take visits by reservation only.",
+    "th": "ย่านรอบสถานีซังซูที่ได้รับความสนใจหลังรายการ เพราะซอลฮวา (รองชนะเลิศ Destiny War 49) ประกอบอาชีพอยู่ใกล้สถานีซังซู สำนักส่วนตัวไม่เปิดเผยที่อยู่และให้เข้าชมแบบนัดหมายล่วงหน้าเท่านั้น"
+   },
+   "notice": {
+    "ko": "권역 참고용 · 개인 신당 상세 주소 비공개 · 무단 방문 금지",
+    "en": "Area reference only · private shrine addresses are not published · no unannounced visits",
+    "th": "ใช้เป็นข้อมูลอ้างอิงย่านเท่านั้น · ไม่เปิดเผยที่อยู่สำนักส่วนตัว · ห้ามเข้าชมโดยไม่นัดหมาย"
+   },
+   "lat": 37.54785,
+   "lng": 126.92153,
+   "zone": "hongdae",
+   "region": "seoul",
+   "searchKo": "서울 마포구 상수역"
+  },
+  {
+   "id": "fortune-jongno",
+   "cat": "fortune",
+   "catColor": "#4F46E5",
+   "areaOnly": true,
+   "name": {
+    "ko": "운명전쟁49 · 종로·창신 권역",
+    "en": "Battle of Fates · Jongno–Changsin Area",
+    "th": "ตามรอย Battle of Fates · ย่านจงโน–ชังชิน"
+   },
+   "area": {
+    "ko": "서울 종로구 창신동 일대",
+    "en": "Changsin-dong, Jongno-gu, Seoul",
+    "th": "ย่านชังชิน-ดง จงโน-กู โซล"
+   },
+   "desc": {
+    "ko": "오래된 노상 점집과 전통 철학관, 전통 신당의 흔적이 함께 남아 있는 서울 도심 권역이에요. 종로·청계천은 산책길 점술 문화, 창신·동묘(신당동) 일대는 전통 신당·무속의 흔적이 있는 곳이에요.",
+    "en": "A central Seoul area where old street fortune stalls, traditional philosophy houses and shaman-shrine traces sit together: Jongno·Cheonggyecheon for street fortune culture, and Changsin·Dongmyo (Sindang-dong) for shaman tradition.",
+    "th": "ย่านใจกลางโซลที่มีแผงดูดวงริมทาง บ้านปรัชญาโบราณ และร่องรอยศาลเจ้าหมอผีอยู่ด้วยกัน — จงโน·ชองกเยชอนเป็นวัฒนธรรมดูดวงริมทาง ส่วนชังชิน·ดงมโย (ซินดัง-ดง) มีร่องรอยศาลเจ้าและความเชื่อหมอผี"
+   },
+   "notice": {
+    "ko": "권역 참고용 · 개인 신당 상세 주소 비공개 · 무단 방문 금지",
+    "en": "Area reference only · private shrine addresses are not published · no unannounced visits",
+    "th": "ใช้เป็นข้อมูลอ้างอิงย่านเท่านั้น · ไม่เปิดเผยที่อยู่สำนักส่วนตัว · ห้ามเข้าชมโดยไม่นัดหมาย"
+   },
+   "lat": 37.57933,
+   "lng": 127.01508,
+   "zone": "etc",
+   "region": "seoul",
+   "searchKo": "서울 종로구 창신역"
+  },
+  {
+   "id": "fortune-yongsan",
+   "cat": "fortune",
+   "catColor": "#4F46E5",
+   "areaOnly": true,
+   "name": {
+    "ko": "운명전쟁49 · 삼각지·이태원 권역",
+    "en": "Battle of Fates · Samgakji–Itaewon Area",
+    "th": "ตามรอย Battle of Fates · ย่านซัมกักจี–อีแทวอน"
+   },
+   "area": {
+    "ko": "서울 용산구 삼각지·이태원 일대",
+    "en": "Samgakji·Itaewon, Yongsan-gu, Seoul",
+    "th": "ย่านซัมกักจี·อีแทวอน ยงซาน-กู โซล"
+   },
+   "desc": {
+    "ko": "사주·타로 카페가 여럿 모여 있고 외국인 여행자 응대가 많은 용산구 권역이에요. 방문 전 공개된 공식 안내로 운영 여부를 확인하세요.",
+    "en": "A Yongsan-gu area with several saju and tarot cafés that welcomes many international visitors — check public official notices before visiting.",
+    "th": "ย่านในยงซาน-กูที่มีคาเฟ่ซาจูและไพ่ทาโรต์หลายแห่งและรองรับนักท่องเที่ยวต่างชาติมาก — โปรดตรวจสอบประกาศทางการก่อนไป"
+   },
+   "notice": {
+    "ko": "권역 참고용 · 개인 신당 상세 주소 비공개 · 무단 방문 금지",
+    "en": "Area reference only · private shrine addresses are not published · no unannounced visits",
+    "th": "ใช้เป็นข้อมูลอ้างอิงย่านเท่านั้น · ไม่เปิดเผยที่อยู่สำนักส่วนตัว · ห้ามเข้าชมโดยไม่นัดหมาย"
+   },
+   "lat": 37.53551,
+   "lng": 126.97411,
+   "zone": "etc",
+   "region": "seoul",
+   "searchKo": "서울 용산구 삼각지역"
   }
  ],
- "count": 32
+ "count": 35
 };
 })(window);

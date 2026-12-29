@@ -106,7 +106,7 @@
   // ---------------- action icons (inline SVG · original clean geometry) ----------------
   /* [2026-12-28 steering] 액션 3버튼 — 둥근 사각 앱 아이콘 배지 + 짧은 라벨 (1:1:1 · 클리핑 0) */
   var ICON_KAKAO = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg>';
-  var ICON_NAVER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#FFFFFF"/></svg>';
+  var ICON_NAVER = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#03C75A"/></svg>';  /* [2026-12-30 #50928] 흰 배경 3버튼 통일 → 네이버 그린 N */
   var ICON_GMAP = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="ikm-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#ikm-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg>';
   var ICON_SHARE = '<svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><g fill="currentColor"><circle cx="6.2" cy="12" r="2.85"/><circle cx="17.8" cy="5.5" r="2.85"/><circle cx="17.8" cy="18.5" r="2.85"/></g><path d="M8.9 10.6l6.3-3.6M8.9 13.4l6.3 3.6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg>';
   var ICON_TT_SUB = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true" focusable="false"><rect x="4" y="3" width="16" height="14" rx="3"/><path d="M4 11h16"/><path d="m8 21-2-4"/><path d="m16 21 2-4"/><path d="M8.5 15h.01"/><path d="M15.5 15h.01"/></svg>';
@@ -348,9 +348,9 @@
       return '<li><span class="ikm-dot" style="background:' + c.color + '"></span>' + c.ico + ' ' + esc(c.label[this.lang] || c.label.ko) + '</li>';
     }, this).join('');
     return '<div class="ikm-hint">' +
-      '<div class="ikm-hint-ico" aria-hidden="true">🗺️</div>' +
-      '<b>' + esc(T.hintT) + '</b>' +
-      '<p>' + T.hintB + '</p>' +
+      '<div class="ikm-hint-head"><span class="ikm-hint-ico" aria-hidden="true">🗺️</span>' +
+      '<b>' + esc(T.hintT) + '</b></div>' +
+      '<p class="ikm-hint-lead">' + T.hintB + '</p>' +
       '<ul class="ikm-hint-list">' + legend + '</ul>' +
       '<p class="ikm-hint-tip"><span aria-hidden="true">📌</span> ' + esc(T.hintTip) + '</p>' +
       '</div>';
@@ -613,7 +613,15 @@
     this.map.setBounds(b);
     var lv = this.map.getLevel();
     var minLv = list.length <= 1 ? 7 : 4;   /* [2026-12-29] 1곳뿐인 권역(강원권 등)은 동네 단위로 */
-    if (lv < minLv) this.map.setLevel(minLv);
+    /* [2026-12-30 #50941] 한 동네에 밀집한 카테고리(예: 홍대 클럽 6곳)는 더 가까이 당겨 핀들이 겹치지 않게 */
+    var dense = false;
+    try {
+      var sw = b.getSouthWest(), ne = b.getNorthEast();
+      var span = Math.max(Math.abs(ne.getLat() - sw.getLat()), Math.abs(ne.getLng() - sw.getLng()));
+      if (list.length > 1 && span < 0.004) { minLv = 3; dense = true; }
+    } catch (e) {}
+    if (dense && lv > minLv) this.map.setLevel(minLv);
+    else if (lv < minLv) this.map.setLevel(minLv);
   };
 
   /* [2026-12-29] 핫플이 아직 없는 권역(부산·제주·경주·전주) — 권역 범위만 보여 주고 "준비 중" 안내 */
@@ -963,7 +971,7 @@
      · 순서는 네이버 → 카카오 → 구글 3버튼 (공유 버튼은 2026-12-29 #50101 로 제거). data-kk-* 를 붙이지 않아 방향 전환으로 덮어쓰이지 않는다. */
   Widget.prototype.buttonsHtml = function (s) {
     var T = this._t();
-    var query = ((s.name.ko || '') + ' ' + (s.addr || '')).replace(/\s+/g, ' ').trim();
+    var query = (s.searchKo || ((s.name.ko || '') + ' ' + (s.addr || ''))).replace(/\s+/g, ' ').trim();
     var gq = encodeURIComponent(query);
     var nvUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
     var kkUrl = 'https://map.kakao.com/link/search/' + encodeURIComponent(query);
@@ -979,7 +987,7 @@
       var ext = isTel(s.bookingUrl) ? '' : ' target="_blank" rel="noopener"';
       book = '<a class="ikm-btn ikm-btn-book" href="' + esc(s.bookingUrl) + '"' + ext + ' data-ikm-book="' + esc(s.id) + '">' + esc(label) + '</a>';
     }
-    return '<div class="ikm-actions">' + row + this.subRowHtml(s) + book + '</div>';
+    return '<div class="ikm-actions">' + row + (s.areaOnly ? '' : this.subRowHtml(s) + book) + '</div>';
   };
 
   Widget.prototype.cardHtml = function (s, o) {
@@ -992,6 +1000,25 @@
     var addr = this.lang === 'en' ? (s.addrEn || s.addr) : s.addr;
     var img = this.resolveImg(s);
     var closeBtn = o.closable ? '<button type="button" class="ikm-x" data-ikm-close aria-label="' + esc(T.close) + '">✕</button>' : '';
+    /* [2026-12-30 #50855] 🔮 운명전쟁49 권역 핀 — 사진·별점·상세 주소 없이 권역 안내 + 필수 고지 카드 (예약·판매 버튼 0) */
+    if (s.areaOnly) {
+      var desc = (s.desc && (s.desc[this.lang] || s.desc.ko)) || '';
+      var notice = (s.notice && (s.notice[this.lang] || s.notice.ko)) || '';
+      return '<article class="ikm-card ikm-card--' + (o.variant || 'side') + ' ikm-card--area" data-ikm-card="' + esc(s.id) + '">' +
+        '<div class="ikm-card-media ikm-card-media--area">' +
+          '<div class="ikm-card-tags"><span class="ikm-cat" style="background:' + esc(cat.color) + '">' + cat.ico + ' ' + esc(cat.label[this.lang] || cat.label.ko) + '</span></div>' +
+          '<span class="ikm-area-ico" aria-hidden="true">🔮</span>' + closeBtn +
+        '</div>' +
+        '<div class="ikm-card-body">' +
+          '<h3 class="ikm-name">' + esc(name) + '</h3>' +
+          '<p class="ikm-alt">' + esc(alt) + '</p>' +
+          '<p class="ikm-addr"><span aria-hidden="true">📍</span><span>' + esc(area) + '</span></p>' +
+          (desc ? '<p class="ikm-area-desc">' + esc(desc) + '</p>' : '') +
+          (notice ? '<p class="ikm-area-notice"><span aria-hidden="true">ℹ️</span> ' + esc(notice) + '</p>' : '') +
+          this.buttonsHtml(s) +
+        '</div>' +
+      '</article>';
+    }
     return '<article class="ikm-card ikm-card--' + (o.variant || 'side') + '" data-ikm-card="' + esc(s.id) + '">' +
       '<div class="ikm-card-media">' +
         '<img class="ikm-card-img" src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy">' +
@@ -1317,6 +1344,22 @@
     var alt = this._altNames(s);
     var area = (s.area && (s.area[this.lang] || s.area.ko)) || '';
     var addr = this.lang === 'en' ? (s.addrEn || s.addr) : s.addr;
+    if (s.areaOnly) {
+      var fdesc = (s.desc && (s.desc[this.lang] || s.desc.ko)) || '';
+      var fnotice = (s.notice && (s.notice[this.lang] || s.notice.ko)) || '';
+      return '<article class="ikm-fbcard" data-ikm-fb="' + esc(s.id) + '">' +
+        '<div class="ikm-fbthumb ikm-fbthumb--area"><span aria-hidden="true">🔮</span></div>' +
+        '<div class="ikm-fbmain">' +
+          '<div class="ikm-fbtags"><span class="ikm-cat" style="background:' + esc(cat.color) + '">' + cat.ico + ' ' + esc(cat.label[this.lang] || cat.label.ko) + '</span></div>' +
+          '<h4>' + esc(name) + '</h4>' +
+          '<p class="ikm-alt">' + esc(alt) + '</p>' +
+          '<p class="ikm-addr"><span aria-hidden="true">📍</span><span>' + esc(area) + '</span></p>' +
+          (fdesc ? '<p class="ikm-area-desc">' + esc(fdesc) + '</p>' : '') +
+          (fnotice ? '<p class="ikm-area-notice"><span aria-hidden="true">ℹ️</span> ' + esc(fnotice) + '</p>' : '') +
+          this.buttonsHtml(s) +
+        '</div>' +
+      '</article>';
+    }
     return '<article class="ikm-fbcard" data-ikm-fb="' + esc(s.id) + '">' +
       '<div class="ikm-fbthumb"><img src="' + esc(this.resolveImg(s)) + '" alt="' + esc(name) + '" loading="lazy"></div>' +
       '<div class="ikm-fbmain">' +
