@@ -3239,6 +3239,213 @@ html[lang="en"] .p-now .cur,html[lang="en"] .gb-pre .cur,html[lang="en"] .p-was 
 }
 
 </style>
+<style id="lang-price-1230">
+/* ============================================================================
+   [2026-12-30] iamregent · 언어별 가격표 · 할인표 · 폰트 벤치마킹 (대표님 지시 #51877)
+   · KO : 무신사 스타일 그대로 — 한 글자도 바꾸지 않음
+          (Pretendard · "20% 할인" #F04452 · #111827 판매가 · #9CA3AF 정가 취소선)
+   · TH : Shopee Thailand · EVEANDBOY
+          폰트 Prompt(태국어) + Noto Sans Thai + AmazonLatin(영문) · 판매가 #EE4D2D 굵게
+          "-XX%" 주황빨강 알약 배지 · 정가 #9E9E9E 취소선 · 타이 문자 line-height 1.65
+   · EN : Amazon
+          폰트 Inter · "-XX%" #CC0C39 · #0F1111 굵은 판매가 + 작은 위첨자 통화기호 ฿
+          "List Price: ฿…" #565959 취소선 줄 · tabular numerals
+   적용 범위: 상품 카드(그리드 · 랭킹 · 오늘의 특가 · 출시 예정) · 상세 PDP · 추천 상품
+             · 공동구매 · 공유 미리보기 · 장바구니 · 사전예약/품절 배지
+   ============================================================================ */
+
+/* ================= TH · Shopee Thailand / EVEANDBOY ================= */
+html[lang="th"]{
+  --font-price:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;
+  --th-price:#EE4D2D; --th-price-soft:#FFEFEA; --th-was:#9E9E9E;
+}
+html[lang="th"] body,
+html[lang="th"] button,
+html[lang="th"] input,
+html[lang="th"] select,
+html[lang="th"] textarea{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;line-height:1.65}
+html[lang="th"] body{color:#191F28}
+
+/* TH — 타이 문자 윗점·성조 부호가 잘리지 않도록 가격·배지·제목 전부 line-height 1.65 */
+html[lang="th"] .card .card-name,
+html[lang="th"] .card .card-brand,
+html[lang="th"] .card .card-ship,
+html[lang="th"] .card.card-hansamo .card-name,
+html[lang="th"] .card.card-hansamo .hs-price,
+html[lang="th"] .card.card-hansamo .ms-tag,
+html[lang="th"] .ms-state,
+html[lang="th"] .ms-tag,
+html[lang="th"] .ms-rank,
+html[lang="th"] .ms-tab,
+html[lang="th"] .ms-fbtn,
+html[lang="th"] .rail-t, html[lang="th"] .tbar-t, html[lang="th"] .cat-t, html[lang="th"] .sp-t,
+html[lang="th"] .rail-sub, html[lang="th"] .cat-sub, html[lang="th"] .rail-more, html[lang="th"] .tbar-more,
+html[lang="th"] .cc-title, html[lang="th"] .cc-lbl,
+html[lang="th"] .pd-name, html[lang="th"] .pd-sub, html[lang="th"] .pd-desc, html[lang="th"] .pd-brand,
+html[lang="th"] .sec-t, html[lang="th"] .pdp-sec-h, html[lang="th"] .pd-reco-n, html[lang="th"] .pd-reco-b,
+html[lang="th"] .gb-name, html[lang="th"] .gb-note, html[lang="th"] .gb-tag, html[lang="th"] .gb-meta,
+html[lang="th"] .sh-preview .nm,
+html[lang="th"] .ci-name, html[lang="th"] .sum-line, html[lang="th"] .cartbar-c,
+html[lang="th"] .pdp-soldout, html[lang="th"] .hs-badge, html[lang="th"] .hs-list li, html[lang="th"] .hs-note,
+html[lang="th"] .pdp-total, html[lang="th"] .pdp-total b,
+html[lang="th"] .price-stack, html[lang="th"] .price-stack .p-now, html[lang="th"] .price-stack .p-was, html[lang="th"] .price-stack .p-off,
+html[lang="th"] .pd-price, html[lang="th"] .pd-price .p-now, html[lang="th"] .pd-price .p-was, html[lang="th"] .pd-price .p-off,
+html[lang="th"] .gb-price, html[lang="th"] .gb-price .p-was, html[lang="th"] .gb-price .p-off, html[lang="th"] .gb-pre,
+html[lang="th"] .sh-preview .pr, html[lang="th"] .sh-preview .pr .p-now, html[lang="th"] .sh-preview .pr .p-was, html[lang="th"] .sh-preview .pr .p-off,
+html[lang="th"] .ci-price{
+  font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;
+  line-height:1.65;
+}
+/* h2/h3/h4는 무신사 레이어의 !important line-height(1.26~1.35)보다 우선해야 타이 윗점이 안 잘림 */
+html[lang="th"] h2, html[lang="th"] h3, html[lang="th"] h4{line-height:1.65!important}
+html[lang="th"] .rs-title{line-height:1.32!important}   /* 히어로 제목은 2026-12-29 미스우 감수값 유지 */
+html[lang="th"] .card .card-name{min-height:3.3em}       /* 2줄 × 1.65 */
+html[lang="th"] .card.card-hansamo .card-name{min-height:3.3em}
+
+/* TH — 상품 카드 가격표 : [−20% 알약] ฿79 ~~฿99~~ */
+html[lang="th"] .price-stack .p-off,
+html[lang="th"] .card .price-stack .p-off{
+  display:inline-flex;align-items:center;justify-content:center;order:1;
+  background:#EE4D2D;border:1px solid #EE4D2D;border-radius:4px;color:#FFFFFF;
+  font-size:13px;font-weight:600;line-height:1.65;letter-spacing:0;padding:0 6px;text-decoration:none;
+}
+html[lang="th"] .price-stack .p-now,
+html[lang="th"] .card .price-stack .p-now{
+  order:2;color:#EE4D2D!important;font-weight:800;font-size:17px;line-height:1.65;letter-spacing:0;
+}
+html[lang="th"] .price-stack .p-was,
+html[lang="th"] .card .price-stack .p-was{
+  order:3;color:#9E9E9E!important;font-weight:400;font-size:12px;line-height:1.65;letter-spacing:0;
+  text-decoration:line-through;text-decoration-thickness:1px;
+}
+/* TH — 통화기호 ฿ 는 숫자와 같은 크기·같은 베이스라인 */
+html[lang="th"] .price-stack .p-now .cur,
+html[lang="th"] .card .price-stack .p-now .cur,
+html[lang="th"] .pd-price .p-now .cur,
+html[lang="th"] .gb-pre .cur,
+html[lang="th"] .sh-preview .pr .p-now .cur,
+html[lang="th"] .pd-reco-c .price-stack .p-now .cur{
+  font-size:1em;font-weight:inherit;vertical-align:baseline;position:static;top:auto;margin-right:0;line-height:1.65;letter-spacing:0;
+}
+html[lang="th"] .p-was .cur{color:inherit}
+html[lang="th"] .price-stack .p-was .cur,
+html[lang="th"] .card .price-stack .p-was .cur{color:inherit}
+
+/* TH — 상세(PDP) 가격표 : ฿299  [−25%]  ~~฿399~~ */
+html[lang="th"] .pd-price{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:4px 10px;line-height:1.65}
+html[lang="th"] .pd-price .p-now{order:1;color:#EE4D2D;font-weight:800;font-size:34px;line-height:1.65;letter-spacing:0}
+html[lang="th"] .pd-price .p-off{order:2;display:inline-flex;align-items:center;background:#EE4D2D;border:1px solid #EE4D2D;border-radius:4px;color:#FFFFFF;font-size:14px;font-weight:600;line-height:1.65;letter-spacing:0;padding:0 8px}
+html[lang="th"] .pd-price .p-was{order:3;color:#9E9E9E!important;font-weight:400;font-size:14px;line-height:1.65;letter-spacing:0;text-decoration:line-through;text-decoration-thickness:1px}
+
+/* TH — 공동구매(Prepaid) · 추천 · 공유 미리보기 */
+html[lang="th"] .gb-price{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:3px 6px}
+html[lang="th"] .gb-price .p-off{order:1;background:#EE4D2D;border-radius:4px;color:#FFFFFF;font-size:12px;line-height:1.65;padding:0 5px}
+html[lang="th"] .gb-price .gb-now{order:2}
+html[lang="th"] .gb-price .p-was{order:3;color:#9E9E9E!important;font-weight:400;font-size:12px;line-height:1.65;letter-spacing:0}
+html[lang="th"] .gb-pre{color:#EE4D2D;font-weight:800;font-size:21px;line-height:1.65;letter-spacing:0}
+html[lang="th"] .pd-reco-c .price-stack{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 5px;line-height:1.65}
+html[lang="th"] .pd-reco-c .price-stack .p-off{order:1;font-size:12px;padding:0 5px}
+html[lang="th"] .pd-reco-c .price-stack .p-now{order:2;font-size:16px}
+html[lang="th"] .pd-reco-c .price-stack .p-was{order:3;font-size:12px}
+html[lang="th"] .sh-preview .pr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 5px;line-height:1.65}
+html[lang="th"] .sh-preview .pr .p-off{order:1;background:#EE4D2D;border-radius:3px;color:#FFFFFF;font-size:12px;line-height:1.65;padding:0 4px}
+html[lang="th"] .sh-preview .pr .p-now{order:2;color:#EE4D2D;font-weight:800;font-size:14px;line-height:1.65}
+html[lang="th"] .sh-preview .pr .p-was{order:3;color:#9E9E9E;font-weight:400;font-size:12px;line-height:1.65}
+
+/* TH — 한사모 사전예약(견적 대기) · 품절/예약 배지 */
+html[lang="th"] .card.card-hansamo .hs-price{color:#191F28;font-weight:600;font-size:15px;line-height:1.65;margin-top:4px}
+html[lang="th"] .ms-state{line-height:1.65;letter-spacing:0}
+
+@media (max-width:760px){
+  html[lang="th"] .card .price-stack{gap:2px 5px}
+  html[lang="th"] .card .price-stack .p-off{font-size:12px;padding:0 5px}
+  html[lang="th"] .card .price-stack .p-now{font-size:16px}
+  html[lang="th"] .card .price-stack .p-was{font-size:12px}
+  html[lang="th"] .card.card-hansamo .hs-price{font-size:14px}
+}
+@media (max-width:899px){
+  html[lang="th"] .pdp-info .pd-price .p-now{font-size:30px}
+  html[lang="th"] .pdp-info .pd-price .p-off{font-size:13px;padding:0 7px}
+  html[lang="th"] .pdp-info .pd-price .p-was{font-size:13px}
+}
+
+/* ================= EN · Amazon ================= */
+html[lang="en"]{--amz-red:#CC0C39}
+html[lang="en"] .price-stack,
+html[lang="en"] .pd-price,
+html[lang="en"] .gb-price,
+html[lang="en"] .ci-price,
+html[lang="en"] .sh-preview .pr{font-variant-numeric:tabular-nums;font-feature-settings:"tnum" 1}
+
+/* EN — 상품 카드 가격표 : −25%  ฿79 / List Price: ~~฿99~~ */
+html[lang="en"] .price-stack .p-off,
+html[lang="en"] .card .price-stack .p-off{
+  display:inline;order:1;background:none;border:0;border-radius:0;padding:0;
+  color:#CC0C39;font-weight:500;font-size:14px;line-height:1.35;letter-spacing:0;
+}
+html[lang="en"] .price-stack .p-now,
+html[lang="en"] .card .price-stack .p-now{
+  order:2;color:#0F1111!important;font-weight:700;font-size:18px;line-height:1.35;letter-spacing:-.01em;
+}
+html[lang="en"] .price-stack .p-was,
+html[lang="en"] .card .price-stack .p-was{
+  order:3;flex:0 0 100%;color:#565959!important;font-weight:400;font-size:12px;line-height:1.4;letter-spacing:0;
+  text-decoration:line-through;text-decoration-thickness:1px;
+}
+html[lang="en"] .price-stack .p-was::before,
+html[lang="en"] .card .price-stack .p-was::before{
+  content:"List Price:";display:inline-block;margin-right:4px;text-decoration:none;color:#565959;font-weight:400;
+}
+html[lang="en"] .p-was .cur{color:inherit}
+/* EN — 통화기호 ฿ 는 작은 위첨자(아마존식) — 12px 하한 유지 */
+html[lang="en"] .p-now .cur,
+html[lang="en"] .gb-pre .cur{
+  font-size:12px!important;font-weight:600;vertical-align:top;position:relative;top:.12em;margin-right:1px;line-height:1;letter-spacing:0;
+}
+
+/* EN — 상세(PDP) 가격표 : −25%  ฿299 / List Price: ~~฿399~~ */
+html[lang="en"] .pd-price{flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 8px;line-height:1.25}
+html[lang="en"] .pd-price .p-off{order:1;display:inline;background:none;border:0;border-radius:0;padding:0;color:#CC0C39;font-weight:500;font-size:17px;line-height:1.3;letter-spacing:0}
+html[lang="en"] .pd-price .p-now{order:2;color:#0F1111;font-weight:700;font-size:34px;line-height:1.25;letter-spacing:-.02em}
+html[lang="en"] .pd-price .p-now .cur{font-size:16px!important;font-weight:600;top:.16em}
+html[lang="en"] .pd-price .p-was{order:3;flex:0 0 100%;color:#565959;font-weight:400;font-size:13px;line-height:1.4;letter-spacing:0;text-decoration:line-through;text-decoration-thickness:1px}
+html[lang="en"] .pd-price .p-was::before{content:"List Price:";display:inline-block;margin-right:4px;text-decoration:none;color:#565959;font-weight:400}
+
+/* EN — 공동구매(Prepaid) · 추천 · 공유 미리보기 */
+html[lang="en"] .gb-pre{color:#0F1111;font-weight:700;font-size:22px;line-height:1.3;letter-spacing:-.01em}
+html[lang="en"] .gb-price{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:2px 6px}
+html[lang="en"] .gb-price .p-off{order:1;background:none;border:0;border-radius:0;color:#CC0C39;font-weight:500;font-size:14px;padding:0;line-height:1.35}
+html[lang="en"] .gb-price .gb-now{order:2}
+html[lang="en"] .gb-price .p-was{order:3;flex:0 0 100%;color:#565959!important;font-weight:400;font-size:12px;line-height:1.4}
+html[lang="en"] .gb-price .p-was::before{content:"List Price:";display:inline-block;margin-right:4px;text-decoration:none;color:#565959;font-weight:400}
+html[lang="en"] .pd-reco-c .price-stack{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 5px}
+html[lang="en"] .pd-reco-c .price-stack .p-off{order:1;font-size:12px}
+html[lang="en"] .pd-reco-c .price-stack .p-now{order:2;font-size:16px}
+html[lang="en"] .pd-reco-c .price-stack .p-was{order:3;font-size:12px}
+html[lang="en"] .sh-preview .pr{display:flex;flex-direction:row;flex-wrap:wrap;align-items:baseline;gap:1px 5px}
+html[lang="en"] .sh-preview .pr .p-off{order:1;background:none;border:0;border-radius:0;color:#CC0C39;font-weight:500;font-size:12px;padding:0;line-height:1.35}
+html[lang="en"] .sh-preview .pr .p-now{order:2;color:#0F1111;font-weight:700;font-size:14px;line-height:1.35}
+html[lang="en"] .sh-preview .pr .p-was{order:3;flex:0 0 100%;color:#565959;font-weight:400;font-size:12px;line-height:1.4}
+html[lang="en"] .sh-preview .pr .p-was::before{content:"List Price:";display:inline-block;margin-right:4px;text-decoration:none;color:#565959;font-weight:400}
+
+/* EN — 한사모 사전예약(견적 대기) */
+html[lang="en"] .card.card-hansamo .hs-price{color:#0F1111;font-weight:500;font-size:15px;line-height:1.4;margin-top:4px}
+html[lang="en"] .ms-state{letter-spacing:.01em}
+
+@media (max-width:760px){
+  html[lang="en"] .card .price-stack{gap:1px 5px}
+  html[lang="en"] .card .price-stack .p-off{font-size:13px}
+  html[lang="en"] .card .price-stack .p-now{font-size:16px}
+  html[lang="en"] .card .price-stack .p-was{font-size:12px}
+  html[lang="en"] .card.card-hansamo .hs-price{font-size:14px}
+}
+@media (max-width:899px){
+  html[lang="en"] .pdp-info .pd-price .p-now{font-size:28px}
+  html[lang="en"] .pdp-info .pd-price .p-now .cur{font-size:14px!important}
+  html[lang="en"] .pdp-info .pd-price .p-off{font-size:15px}
+  html[lang="en"] .pdp-info .pd-price .p-was{font-size:12px}
+}
+</style>
 </head>
 <body>
 
@@ -4724,7 +4931,7 @@ var STR = {
     'pdsec.kicker': 'PRODUCT DETAILS', 'pdsec.title': 'Product details', 'pdsec.badges': 'Highlights', 'pdsec.specs': 'Specs & info',
     'pdsec.usage': 'How to use', 'pdsec.caution': 'Before you buy', 'pdsec.brand': 'Brand', 'pdsec.cat': 'Category',
     'pdsec.ship': 'Shipping', 'pdsec.price': 'Price', 'pdsec.was': 'Regular', 'pdsec.seller': 'Seller',
-    'price.off': 'Save {d}%',
+    'price.off': '-{d}%',
     'rev.good': '{pct}% of reviews are 4★ or higher', 'rev.none': 'No reviews yet',
     'rev.all': 'See all reviews', 'rev.write': 'Write a review', 'rev.first': 'Be the first to review',
     'rev.label': 'Product reviews', 'rev.tip': 'Share of reviews rated 4★ or higher',
@@ -5020,7 +5227,7 @@ var STR = {
     'pdsec.kicker': 'รายละเอียดสินค้า', 'pdsec.title': 'รายละเอียดสินค้า', 'pdsec.badges': 'จุดเด่นที่ต้องรู้', 'pdsec.specs': 'ข้อมูลจำเพาะ',
     'pdsec.usage': 'วิธีใช้', 'pdsec.caution': 'ข้อควรระวัง', 'pdsec.brand': 'แบรนด์', 'pdsec.cat': 'หมวดหมู่',
     'pdsec.ship': 'การจัดส่ง', 'pdsec.price': 'ราคา', 'pdsec.was': 'ราคาปกติ', 'pdsec.seller': 'ผู้ขาย',
-    'price.off': 'ประหยัด {d}%',
+    'price.off': '-{d}%',
     'rev.good': 'รีวิว 4 ดาวขึ้นไป {pct}%', 'rev.none': 'ยังไม่มีรีวิว',
     'rev.all': 'ดูรีวิวทั้งหมด', 'rev.write': 'เขียนรีวิว', 'rev.first': 'เป็นคนแรกที่รีวิว',
     'rev.label': 'รีวิวสินค้า', 'rev.tip': 'สัดส่วนรีวิวที่ได้ 4 ดาวขึ้นไป',
