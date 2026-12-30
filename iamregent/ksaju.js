@@ -162,7 +162,7 @@
     var mp = { stem: mStem, branch: mBranch };
 
     var ey = sy, em = sm, ed = sd;
-    if (hour === 23) { var nx = addDays(sy, sm, sd, 1); ey = nx.y; em = nx.m; ed = nx.d; }
+    if (hour === 23) { var nx = addDays(sy, sm, sd, 1); ey = nx.y; em = nx.m; ed = nx.d; }  /* late Rat hour (23:xx, 야자시) = next day's day pillar; 12-shijin UI maps 자시 to hour 0 of the entered date */
     var di = (((jdn(ey, em, ed) + 49) % 60) + 60) % 60;
     var dp = { stem: di % 10, branch: di % 12 };
 
@@ -385,7 +385,8 @@
     return d1 + ' ' + t('mon.' + m1) + ' – ' + d2 + ' ' + t('mon.' + m2);
   }
   function shortDM(m, d) { return lang() === 'ko' ? (p2(m) + '.' + d) : lang() === 'en' ? (m + '/' + d) : (d + ' ' + t('mon.' + m)); }
-  function hourLabel(h) { var b = Math.floor(((h + 1) % 24) / 2); return (h < 10 ? '0' : '') + h + ':00 · ' + t('hbr.' + b); }
+  /* 12 shijin (30-min Korean standard) — labels come from hbr.0..11; option values are the representative hour 0,2,...,22 */
+  function hourLabel(h) { var b = Math.floor(((h + 1) % 24) / 2); return t('hbr.' + b); }
 
   /* ======================================================================
      VIEW RENDERERS
@@ -504,9 +505,13 @@
     for (var d = 1; d <= mx; d++) h += '<option value="' + d + '"' + (String(f.d) === String(d) ? ' selected' : '') + '>' + d + '</option>';
     return h;
   }
+  /* 12 shijin options (자시 23:30~01:29 … 해시 21:30~23:29) + 시간 모름.
+     Option value = representative hour: branch b -> hour 2b (0,2,…,22); computePillars() maps hour h to branch floor(((h+1)%24)/2).
+     자시 maps to hour 0 (00:xx of the entered date → that date's day pillar); births at 23:30~23:59 enter the next day's date (see f.note).
+     The engine's hour===23 (late Rat hour → next day's day pillar) branch is kept intact in computePillars(). */
   function hourOptions(sel) {
     var h = '<option value="">' + esc(t('f.hourUnknown')) + '</option>';
-    for (var x = 0; x < 24; x++) h += '<option value="' + x + '"' + (String(sel) === String(x) ? ' selected' : '') + '>' + esc(hourLabel(x)) + '</option>';
+    for (var b = 0; b < 12; b++) { var v = b * 2; h += '<option value="' + v + '"' + (String(sel) === String(v) ? ' selected' : '') + '>' + esc(t('hbr.' + b)) + '</option>'; }
     return h;
   }
   function vForm() {
