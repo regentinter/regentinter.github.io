@@ -275,7 +275,7 @@
   }
   .lang-btn {
     border: 0; background: #fff; color: var(--navy);
-    padding: 5px 11px; font-size: 11px; font-weight: 800; cursor: pointer;
+    padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
     letter-spacing: 0.04em;
     transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   }
@@ -333,16 +333,16 @@
     .hero-inner { grid-template-columns: 1fr; gap: 22px; }
   }
   .eyebrow {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px;
   }
   h1, .hero-title {
-    font-size: clamp(20px, 4.2vw, 42px);
+    font-size: clamp(20px, 3.5vw, 36px);
     line-height: 1.24; letter-spacing: -0.03em; font-weight: 900;
     margin-bottom: 14px; color: #ffffff;
   }
   .hero-slide[data-slide="2"] .hero-title {
-    font-size: clamp(22px, 4vw, 40px);
+    font-size: clamp(22px, 3.5vw, 36px);
     line-height: 1.28;
   }
   .hero-slide[data-slide="2"] .hero-title .line-gap {
@@ -442,10 +442,10 @@
     border: 1px solid rgba(255,255,255,0.18);
   }
   .hl-title { font-size: 13px; font-weight: 700; line-height: 1.4; }
-  .hl-date { font-size: 11px; color: #94a3b8; margin-top: 4px; }
+  .hl-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
   .hl-links {
     margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
-    display: flex; gap: 16px; flex-wrap: wrap; font-size: 11.5px; font-weight: 700;
+    display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; font-weight: 700;
   }
   .hl-links a { color: #e2e8f0; text-decoration: none; }
   .hl-links a:hover { color: var(--gold-light); }
@@ -489,7 +489,7 @@
   .vpanel-top, .vpanel-content { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
   .vpanel-content .btn-w, .vpanel-content .vpanel-pill { text-shadow: none; }
   .vpanel-num {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.14em; color: #DBB857;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #DBB857;
     margin-bottom: 6px;
   }
   .vpanel-title {
@@ -549,7 +549,7 @@
     gap: 12px; margin-bottom: 26px; flex-wrap: wrap;
   }
   .sec-kicker {
-    font-size: 11px; font-weight: 800; letter-spacing: 0.16em;
+    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--navy);
   }
   /* brand names keep their own casing inside upper-cased labels */
@@ -597,7 +597,7 @@
   .about-tab.active, .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); }
   .about-panel { display: block; scroll-margin-top: 92px; }
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
-  .about-subkicker { font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
+  .about-subkicker { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
 
   /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
@@ -668,7 +668,7 @@
   .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #F27D7D 80% 100%); } /* Goeunshop 5-colour rainbow */
   .bi-logos { margin-top: auto; }
   .bi-palette { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
-  .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 11px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
+  .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
   .bi-color i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
   /* Shared horizontal lines — fallback (no subgrid): flex column + bottom-anchored logo row/palette. */
   @supports (grid-template-rows: subgrid) {
@@ -728,7 +728,7 @@
     background: #fff;
   }
   .biz-num {
-    font-size: 11px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
+    font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
     margin-bottom: 10px;
   }
   .biz-cell h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
@@ -744,7 +744,7 @@
   @media (max-width: 860px) { .biz-cats { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .biz-cats { grid-template-columns: 1fr; } }
   .biz-cat strong {
-    display: block; font-size: 11.5px; font-weight: 900; letter-spacing: 0.1em;
+    display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.1em;
     color: var(--navy); text-transform: uppercase; margin-bottom: 5px;
   }
   .biz-cat span { font-size: 13px; color: var(--muted); line-height: 1.6; }
@@ -754,7 +754,7 @@
   @media (max-width: 860px) { .ig-split { grid-template-columns: 1fr; gap: 26px; } }
   .ig-feature { display: flex; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
   .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
-  .ig-num { font-size: 11px; font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
+  .ig-num { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
   .ig-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
   .ig-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
   .ig-mock { background: #fff; border: 1px solid rgba(15,23,42,0.09); border-radius: 18px; padding: 10px;
@@ -764,7 +764,7 @@
   .ig-dot:first-child { background: #f2c7c2; }
   .ig-dot:nth-child(2) { background: #f4e0b6; }
   .ig-dot:nth-child(3) { background: #cfe3d3; }
-  .ig-mock-url { margin-left: 8px; font-size: 11px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
+  .ig-mock-url { margin-left: 8px; font-size: 12px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
   .ig-mock-link { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
   .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(31, 43, 123,0.5); outline: 2px solid var(--navy); outline-offset: 3px; }
@@ -806,7 +806,7 @@
   @media (min-width: 861px) {
     #iamregent-platform .ig-bottom { align-items: stretch; }
     #iamregent-platform .ig-trust { display: flex; flex-direction: column; justify-content: center; padding: 14px 24px; }
-    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 11px; line-height: 1.3; letter-spacing: 0.08em; margin-bottom: 8px; }
+    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 12px; line-height: 1.3; letter-spacing: 0.08em; margin-bottom: 8px; }
     #iamregent-platform .ig-trust-item { padding-bottom: 10px; margin-bottom: 10px; }
     #iamregent-platform .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; }
     #iamregent-platform .ig-trust-h { font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
@@ -868,7 +868,7 @@
     box-shadow: 0 20px 34px -14px rgba(242,125,125,0.72), 0 5px 12px rgba(242,125,125,0.42), inset 0 1px 0 rgba(255,255,255,0.55);
   }
   #iamregent-platform .ig-pill {
-    font-size: 11px; font-weight: 800; white-space: nowrap;
+    font-size: 12px; font-weight: 800; white-space: nowrap;
     padding: 6px 14px; border-radius: 999px;
     color: #111827;
     background: #FDC121;
@@ -881,7 +881,7 @@
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
   .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(242,125,125,0.45); }
-  .gs-chip .tag { display: inline-block; font-size: 10.5px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
+  .gs-chip .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
   .gs-chip h4 { font-size: 15px; font-weight: 800; color: #232a3a; margin: 0 0 4px; }
   .gs-chip p { font-size: 12.5px; color: #5b6578; line-height: 1.62; margin: 0; }
   .ig-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 22px; border-radius: 999px;
@@ -905,7 +905,7 @@
   .gs-logo-cap { position: absolute; left: 12px; right: 12px; bottom: 8px; margin-top: 0;
     font-size: 12px; line-height: 1.3; color: #64748B; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(59,109,252,0.38), 0 8px 20px -12px rgba(31, 43, 123,0.14); }
-  .gs-pill { font-size: 11px; font-weight: 800; background: #F27D7D; color: #2D1115; padding: 6px 14px; border-radius: 999px; }
+  .gs-pill { font-size: 12px; font-weight: 800; background: #F27D7D; color: #2D1115; padding: 6px 14px; border-radius: 999px; }
 
   /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
   .biz-cell-gs { position: relative; }
@@ -942,7 +942,7 @@
   .doc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .doc-tag {
     border: 1px solid var(--line); background: var(--surface); padding: 4px 12px; border-radius: 999px;
-    font-size: 11px; font-weight: 700; color: var(--navy);
+    font-size: 12px; font-weight: 700; color: var(--navy);
   }
 
   /* News 3-col editorial cards */
@@ -952,7 +952,7 @@
     border: 1px solid var(--line); background: #fff; padding: 20px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   }
-  .news-date { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+  .news-date { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
   .news-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
   .news-desc { font-size: 13px; color: var(--muted); }
 
@@ -972,7 +972,7 @@
     color: var(--gold-light); font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
     line-height: 1.5; margin: 0 0 12px;
   }
-  .foot-hours { font-size: 11.5px; color: #cbd5e1; margin: 0 0 4px; line-height: 1.6; }
+  .foot-hours { font-size: 12px; color: #cbd5e1; margin: 0 0 4px; line-height: 1.6; }
   .foot-mail { display: inline-block; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none; margin: 2px 0 12px; word-break: break-all; }
   .foot-mail:hover { color: var(--gold-light); }
   .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
@@ -981,8 +981,8 @@
   .foot-links li a:hover, .foot-links li button:hover { color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(219, 184, 87, 0.75); }
   .foot-right { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
   .foot-brandline { font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: 0.01em; }
-  .foot-brandline small { display: block; font-size: 10.5px; font-weight: 500; color: #cbd5e1; margin-top: 4px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-  .foot-snspill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(219, 184, 87, 0.55); border-radius: 999px; padding: 8px 14px; font-size: 11.5px; font-weight: 500; color: #ffffff; text-decoration: none; }
+  .foot-brandline small { display: block; font-size: 12px; font-weight: 500; color: #cbd5e1; margin-top: 4px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .foot-snspill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(219, 184, 87, 0.55); border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 500; color: #ffffff; text-decoration: none; }
   .foot-snspill:hover { border-color: var(--gold-light); color: var(--gold-light); }
   .foot-snspill svg { width: 15px; height: 15px; fill: currentColor; display: block; }
   .foot-biz { margin-top: 12px; font-size: 12px; line-height: 1.7; color: #cbd5e1; }
@@ -1005,7 +1005,7 @@
   .sns-icon svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   .copy {
     margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
-    font-size: 11px; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
   .foot-legal { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #cbd5e1; }
   .foot-legal button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(219, 184, 87,0.75); }
@@ -1028,7 +1028,7 @@
 
   /* News Article Modal */
   .news-card { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-  .news-more-hint { font-size: 11px; font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
+  .news-more-hint { font-size: 12px; font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
   .nmodal-backdrop {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(31,43,123,0.72); backdrop-filter: blur(4px);
@@ -1046,7 +1046,7 @@
     display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
     border-bottom: 2px solid var(--gold);
   }
-  .nmodal-date { font-size: 11px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 4px; }
+  .nmodal-date { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 4px; }
   .nmodal-title { font-size: 18px; font-weight: 900; line-height: 1.35; }
   .nmodal-close {
     background: rgba(255,255,255,0.12); color: #fff; border: 0;
@@ -1067,7 +1067,7 @@
   .nm-arrow:hover, .nm-arrow:focus-visible { background: #1f2b7b; color: #DBB857; }
   .nm-arrow.prev { left: 8px; }
   .nm-arrow.next { right: 8px; }
-  .nm-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(31,43,123,0.8); color: #fff; font-size: 11.5px; font-weight: 800; letter-spacing: 0.04em; border-radius: 999px; padding: 4px 9px; }
+  .nm-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(31,43,123,0.8); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; border-radius: 999px; padding: 4px 9px; }
   .nm-dots { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; }
   .nm-dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: rgba(31,43,123,0.3); cursor: pointer; }
   .nm-dot.active { background: #C59B27; box-shadow: 0 0 0 1px rgba(31,43,123,0.6); }
@@ -1165,12 +1165,12 @@
     .brand img { height: 42px; }
     .nav-links { display: none; }
     .lang-switch { margin-left: auto; flex: none; border-color: #cbd5e1; }
-    .lang-btn { padding: 4px 7px; font-size: 10px; letter-spacing: 0; }
+    .lang-btn { padding: 4px 7px; font-size: 12px; letter-spacing: 0; }
     .m-ig {
       display: inline-flex; align-items: center; justify-content: center;
       height: 28px; padding: 0 11px; border-radius: 999px;
       background: #fdc121; border: 1px solid #fdc121; color: #3b6dfc;
-      font-size: 11.5px; font-weight: 900; letter-spacing: -0.01em;
+      font-size: 12px; font-weight: 900; letter-spacing: -0.01em;
       text-decoration: none; white-space: nowrap;
       box-shadow: 0 2px 8px rgba(253,193,33,0.42);
     }
@@ -1218,14 +1218,14 @@
     }
     .m-drawer-links a:active { background: #f5f7fa; }
     .m-drawer-links a .n {
-      font-size: 10.5px; font-weight: 900; letter-spacing: 0.1em; color: var(--navy);
+      font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--navy);
     }
     .m-drawer-note {
       margin: 4px 16px 0; padding: 14px 14px; border-radius: 12px;
       background: #f5f7fa; border: 1px solid var(--line);
     }
     .m-drawer-note-kicker {
-      font-size: 9.5px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
+      font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
       margin-bottom: 6px;
     }
     .m-drawer-note p { font-size: 12px; line-height: 1.6; color: var(--muted); }
@@ -1243,7 +1243,7 @@
     section { padding: 38px 0; }
     section[id], #about-contact-tab, .contact-collab { scroll-margin-top: 72px; }
     .sec-head { margin-bottom: 18px; gap: 10px; }
-    .sec-kicker { font-size: 10px; letter-spacing: 0.12em; }
+    .sec-kicker { font-size: 12px; letter-spacing: 0.12em; }
     h2 { font-size: 21px; line-height: 1.32; }
     .sec-sub { font-size: 13.5px; line-height: 1.65; margin-top: 9px; }
 
@@ -1251,9 +1251,9 @@
     .hero-slider { border-bottom-width: 3px; }
     .hero-slider, .hero-slide.active { min-height: 0; }
     .hero-slide, .hero-slide.active { padding: 40px 0 34px; }
-    .eyebrow { font-size: 9.5px; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 10px; }
+    .eyebrow { font-size: 12px; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 10px; }
     h1, .hero-title { font-size: 25px; line-height: 1.32; margin-bottom: 12px; }
-    .hero-slide[data-slide="2"] .hero-title { font-size: 23px; line-height: 1.42; }
+    .hero-slide[data-slide="2"] .hero-title { font-size: 24px; line-height: 1.42; }
     .hero-slide[data-slide="2"] .hero-title .line-gap { height: 8px; }
     .hero-quote { font-size: 20px; line-height: 1.42; margin-bottom: 12px; }
     .hero-sub { font-size: 13.8px; line-height: 1.72; margin-bottom: 20px; max-width: none; }
@@ -1278,16 +1278,16 @@
     }
     .vpanel-content { display: none; }
     .vpanel-top { text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
-    .vpanel-num { font-size: 9px; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .vpanel-num { font-size: 12px; letter-spacing: 0.1em; margin-bottom: 3px; }
     .vpanel-title, .vpanel.active .vpanel-title {
       font-size: 17px; white-space: normal; letter-spacing: 0.03em; line-height: 1.2;
     }
-    .vpanel-sub { font-size: 11px; margin-top: 4px; line-height: 1.45; }
+    .vpanel-sub { font-size: 12px; margin-top: 4px; line-height: 1.45; }
 
     /* ---------- news ---------- */
     .news-grid { gap: 12px; }
     #news-filters { gap: 5px; }
-    #news-filters .lang-btn { padding: 5px 10px; font-size: 10.5px; }
+    #news-filters .lang-btn { padding: 5px 10px; font-size: 12px; }
     .news-card .news-title { font-size: 14.5px; }
 
     /* ---------- core services / business ---------- */
@@ -1314,26 +1314,26 @@
 
     /* ---------- about ---------- */
     .about-tabs { gap: 16px; margin-bottom: 16px; }
-    .about-tab { font-size: 11.5px; padding: 9px 0; }
+    .about-tab { font-size: 12px; padding: 9px 0; }
     .about-panel + .about-panel { margin-top: 26px; padding-top: 22px; }
-    .about-subkicker { font-size: 10px; margin-bottom: 10px; }
+    .about-subkicker { font-size: 12px; margin-bottom: 10px; }
     .about-panel h3, .about-panel div[style*="font-size:19px"] { font-size: 17.5px !important; line-height: 1.4; }
     .greet-photo { float: none; width: 100%; max-width: 330px; margin: 0 0 18px 0; }
     .doc-split { grid-template-columns: 1fr !important; gap: 16px !important; }
     .doc-split .doc-photo { max-width: 280px; margin: 0 auto; }
     .doc-tags { gap: 6px; margin-top: 12px; }
-    .doc-tag { font-size: 10.5px; padding: 4px 10px; }
+    .doc-tag { font-size: 12px; padding: 4px 10px; }
     .timeline { padding-left: 18px; margin-left: 4px; }
     .tl-item { padding-bottom: 20px; }
     .tl-item::before { left: -25px; width: 11px; height: 11px; }
-    .tl-year { font-size: 11.5px; }
+    .tl-year { font-size: 12px; }
     .tl-title { font-size: 16px; line-height: 1.4; }
     .tl-desc { font-size: 13.5px; line-height: 1.65; }
     .partner-cols { gap: 14px; }
     .p-group { padding: 16px; }
     .p-item { padding: 8px 0; overflow-wrap: break-word; }
     .p-item strong { font-size: 13px; line-height: 1.45; }
-    .p-item span { font-size: 11.5px; line-height: 1.55; }
+    .p-item span { font-size: 12px; line-height: 1.55; }
 
     /* ---------- contact / collaboration ---------- */
     .contact-collab { margin-top: 26px; padding-top: 22px; }
@@ -1356,7 +1356,7 @@
     footer { padding: 40px 0 30px; }
     .foot-grid { gap: 22px; }
     .foot-box p { font-size: 12px; overflow-wrap: break-word; }
-    .copy { font-size: 10px; gap: 4px; }
+    .copy { font-size: 12px; gap: 4px; }
 
     /* ---------- news modal ---------- */
     .nmodal-backdrop { padding: 10px; }
@@ -1367,16 +1367,16 @@
     .nmodal-text { font-size: 14px; line-height: 1.72; }
     .nmodal-gallery { grid-template-columns: 1fr; gap: 10px; }
     .nmodal-foot { padding: 10px 14px; flex-wrap: wrap; }
-    .nmodal-foot .btn-o, .nmodal-foot .btn-w { padding: 9px 14px; font-size: 11.5px; }
+    .nmodal-foot .btn-o, .nmodal-foot .btn-w { padding: 9px 14px; font-size: 12px; }
   }
 
   /* very small phones */
   @media (max-width: 360px) {
-    .m-ig { font-size: 10.5px; padding: 0 9px; }
-    .m-shop .nav-shop-btn { font-size: 11.5px; letter-spacing: 0.04em; }
-    .lang-btn { padding: 4px 5px; font-size: 9.5px; }
+    .m-ig { font-size: 12px; padding: 0 9px; }
+    .m-shop .nav-shop-btn { font-size: 12px; letter-spacing: 0.04em; }
+    .lang-btn { padding: 4px 5px; font-size: 12px; }
     .brand img { height: 34px; }
-    h1, .hero-title { font-size: 22px; }
+    h1, .hero-title { font-size: 24px; }
   }
 
   /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Inter로,
@@ -1521,8 +1521,8 @@
     html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
     .about-tabs { flex-wrap: wrap; overflow-x: visible; gap: 2px 18px; }
     .about-tab { padding: 8px 0; }
-    .sec-kicker, .about-subkicker { font-size: 11px; }
-    .eyebrow { font-size: 10.5px; }
+    .sec-kicker, .about-subkicker { font-size: 12px; }
+    .eyebrow { font-size: 12px; }
   }
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 시작 */
 /* ============================================================
@@ -1780,7 +1780,7 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
   letter-spacing: .01em; line-height: 1; white-space: nowrap;
   transition: color .18s ease;
 }
-.util-sites a .u-arr { font-size: 10.5px; line-height: 1; color: #94A3B8; transition: color .18s ease, transform .18s ease; }
+.util-sites a .u-arr { font-size: 12px; line-height: 1; color: #94A3B8; transition: color .18s ease, transform .18s ease; }
 .util-sites a:hover, .util-sites a:focus-visible { color: #1F2B7B; }
 .util-sites a:hover .u-arr, .util-sites a:focus-visible .u-arr { color: #C59B27; transform: translate(1px, -1px); }
 .util-sites a:focus-visible { outline: 2px solid #C59B27; outline-offset: 3px; border-radius: 4px; }
@@ -1893,8 +1893,8 @@ section[id] { scroll-margin-top: 90px; }
   .util-bar { height: 30px; }
   .util-inner { height: 30px; gap: 10px; }
   .util-sites { gap: 10px; }
-  .util-sites a { font-size: 11px; }
-  .util-sites a .u-arr { font-size: 9.5px; }
+  .util-sites a { font-size: 12px; }
+  .util-sites a .u-arr { font-size: 12px; }
   .lang { gap: 6px; }
   .lang button { width: 22px; height: 22px; }
   .lang button svg { width: 22px; height: 22px; }
@@ -1911,7 +1911,7 @@ section[id] { scroll-margin-top: 90px; }
 @media (max-width: 390px) {
   .util-inner { gap: 8px; }
   .util-sites { gap: 8px; }
-  .util-sites a { font-size: 10px; }
+  .util-sites a { font-size: 12px; }
 }
 </style>
 <style id="regent-font-lock-fta-css">
@@ -1962,7 +1962,7 @@ footer.fta .fta-col{margin:0;padding:0} /* min-width:0 을 주지 않음 — 390
 
 /* 5) 타이포그래피 */
 footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:13px;font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
-footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:11.5px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
 footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
 footer.fta .fta-mail:hover{color:#DBB857}
 footer.fta .fta-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
@@ -1970,7 +1970,7 @@ footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:14.5px;font-we
 footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
 footer.fta .fta-links li a:hover,footer.fta .fta-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75);text-underline-offset:3px}
 footer.fta .fta-links li.fta-pend{font-size:12px;font-weight:500;line-height:1.4;color:#E2E8F0}
-footer.fta .fta-links li.fta-pend small{font-size:10.5px;font-weight:400;color:#94A3B8}
+footer.fta .fta-links li.fta-pend small{font-size:12px;font-weight:400;color:#94A3B8}
 
 /* 6) 패밀리 사이트 드롭다운 */
 footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
@@ -1981,18 +1981,18 @@ footer.fta .fta-select option{background:#FFFFFF;color:#1F2B7B}
 /* 7) 4열 브랜드 · SNS/액션 pill */
 footer.fta .fta-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
 footer.fta .fta-brand{margin:0;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
-footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:10.5px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
-footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:11.5px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
+footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
+footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:12px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
 footer.fta .fta-sns{font-weight:500;transition:border-color .18s ease,color .18s ease}
 footer.fta .fta-sns:hover,footer.fta .fta-sns:focus-visible{border-color:#DBB857;color:#DBB857}
 footer.fta .fta-sns svg{display:block;flex:0 0 auto;width:15px;height:15px}
 footer.fta .fta-act{font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 footer.fta .fta-act:hover,footer.fta .fta-act:focus-visible{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
-footer.fta .fta-note{margin:0;padding:0;font-size:10.5px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:11px;font-weight:400;line-height:1.6;color:#94A3B8}
+footer.fta .fta-note{margin:0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;color:#94A3B8}
 
 /* 8) 하단 바 — 저작권 · 약관 · 법인 */
-footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:11px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
 footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.5;color:#CBD5E1}
 footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
 footer.fta .fta-legallink:hover{color:#DBB857}
@@ -2015,7 +2015,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   footer.fta .fta-in{padding:0 18px}
   footer.fta .fta-logo-row{margin-bottom:20px}
   footer.fta .fta-mail{font-size:13.5px}
-  footer.fta .fta-biz{font-size:11px;line-height:1.75}
+  footer.fta .fta-biz{font-size:12px;line-height:1.75}
 }
 @media (max-width:360px){ footer.fta .fta-logo-img{height:34px} }
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
@@ -2040,7 +2040,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   transform: rotate(45deg) translateY(-2px); transition: transform 0.2s ease;
 }
 .m-drawer-links details.m-drawer-shop:not([open]) summary.m-drawer-shop-btn::after { transform: rotate(-45deg); }
-.m-drawer-links summary.m-drawer-shop-btn .n { font-size: 10.5px; font-weight: 600; letter-spacing: 1.05px; color: var(--navy); }
+.m-drawer-links summary.m-drawer-shop-btn .n { font-size: 12px; font-weight: 600; letter-spacing: 1.05px; color: var(--navy); }
 .m-drawer-links summary.m-drawer-shop-btn:active { background: #f5f7fa; }
 .m-drawer-links .m-drawer-sub { display: flex; flex-direction: column; background: #f8fafc; }
 .m-drawer-links .m-drawer-sub a.m-drawer-subitem {
@@ -2067,7 +2067,7 @@ html[lang] .tl-year{font-size:12.5px}
 html[lang] .p-item strong{font-size:13px}
 html[lang] .p-item span{font-size:13px}
 #about-contact-tab .p-item span{font-size:12.5px}
-#iamregent-platform .ig-trust .ig-kicker2{font-size:11.5px}
+#iamregent-platform .ig-trust .ig-kicker2{font-size:12px}
 @media (max-width:768px){
   html[lang] .p-item strong{font-size:13px}
   html[lang] .p-item span{font-size:12.5px}
@@ -2549,7 +2549,7 @@ html[lang] .p-item span{font-size:13px}
           <span data-lang="th">โครงการพิเศษ: การตลาดร่วม 3-Way เชื่อมโรงพยาบาล แพทย์ และผลิตภัณฑ์</span>
         </h2>
       </div>
-      <span style="font-size:11px;font-weight:800;background:#1f2b7b;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
+      <span style="font-size:12px;font-weight:800;background:#1f2b7b;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
     </div>
 
     <p style="font-size:15px;color:var(--muted);max-width:860px;line-height:1.75;margin-bottom:24px;">
@@ -2784,7 +2784,7 @@ html[lang] .p-item span{font-size:13px}
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px;">
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
+          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">건강과 아름다움을 통해 고객에게 자신감과 행복을 전달합니다.</span>
             <span data-lang="en">Delivering confidence and happiness to clients through health and beauty.</span>
@@ -2792,7 +2792,7 @@ html[lang] .p-item span{font-size:13px}
           </p>
         </div>
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
+          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
           <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">진정한 Wellness를 통해 삶의 생동감을 깨우고, 고객의 내일을 밝은 희망으로 채웁니다.</span>
             <span data-lang="en">Awakening vitality through true wellness and filling tomorrow with bright hope.</span>
@@ -2800,7 +2800,7 @@ html[lang] .p-item span{font-size:13px}
           </p>
         </div>
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:11px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
+          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
           <p style="font-size:15px;color:var(--muted);line-height:1.7;">
             <span data-lang="ko"><strong>리젠트 인터내셔널 (REGENT INTERNATIONAL)</strong><br>한국 법인 설립: 2009. 07. 07<br>태국 법인 설립: 2023. 04. 25</span>
             <span data-lang="en"><strong>REGENT INTERNATIONAL</strong><br>Korea Corporation — Established July 7, 2009<br>Thailand Corporation — Established April 25, 2023</span>
