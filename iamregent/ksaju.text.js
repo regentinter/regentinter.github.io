@@ -3,7 +3,7 @@ window.KS_TEXT={
 ko:{
 "entry.kick":"한국 정통 K-사주 · 오늘의 운세",
 "entry.title":"I am Fate Regent",
-"entry.sub":"생년월일만 넣으면 사주팔자부터 2027 신년운세, 오늘의 타로, 궁합까지 10가지 운세를 무료로 — 입력한 정보는 브라우저 밖으로 나가지 않아요.",
+"entry.sub":"한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요. — 나만의 한국식 운수 보기",
 "entry.tag1":"무료",
 "entry.tag2":"가입 없음",
 "entry.tag3":"30초 완성",
@@ -868,7 +868,7 @@ ko:{
 en:{
 "entry.kick":"Korean K-Saju & Daily Fortune",
 "entry.title":"I am Fate Regent",
-"entry.sub":"Enter your birthday once: 10 free readings — four pillars, the 2027 new-year outlook, today's tarot and compatibility. Your birth info never leaves your browser.",
+"entry.sub":"A traditional Korean fortune-reading method. Discover your fortune from your birth date and time.",
 "entry.tag1":"Free",
 "entry.tag2":"No sign-up",
 "entry.tag3":"Takes 30 sec",
@@ -1733,7 +1733,7 @@ en:{
 th:{
 "entry.kick":"ดูดวงเกาหลี · K-Saju",
 "entry.title":"I am Fate Regent",
-"entry.sub":"กรอกแค่วันเกิดครั้งเดียว ดูได้ 10 หมวด ทั้งซาจู 4 เสา คำทำนายปี 2027 ไพ่ทาโรต์วันนี้ และเช็กเนื้อคู่ — ข้อมูลอยู่ในเบราว์เซอร์ของคุณเท่านั้น",
+"entry.sub":"ศาสตร์ดูดวงแบบดั้งเดิมของเกาหลี เช็กดวงของคุณจากวันเดือนปีและเวลาเกิด — ค้นพบดวงสไตล์เกาหลีของคุณ",
 "entry.tag1":"ฟรี",
 "entry.tag2":"ไม่ต้องสมัคร",
 "entry.tag3":"ใช้เวลา 30 วินาที",
