@@ -2638,6 +2638,85 @@ html[lang="th"] .sh-buynote,html[lang="th"] .exp-disc,html[lang="th"] .pl-note,h
 }
 </style>
 
+<style id="trip-3stage-1231">
+/* ============================================================
+   [2026-12-31] 3단계 여행 모드 바 — 🛫 출발 전 → 🛬 공항 도착 → 📍 여행 중
+   · 1행 슬림 바(46px, 모바일 44px) — 히어로 위에 놓여 MENU 를 거의 밀지 않는다
+   · 단계 선택: 왼쪽 단계 칩(1/3) → 드롭다운 메뉴(3단계)
+   · ②에서 [호텔 도착했어요 →] 를 누르면 바가 접혀 작은 칩(여행 중 · 내 일정 보기)만 남고
+     02 나만의 일정으로 이동 · localStorage tripStage_v1 에 저장
+   · 글자 크기 12px 하한 · TH line-height 1.65 · 브랜드 블루 #3B6DFC
+   ============================================================ */
+.tmb-wrap{ position:relative; z-index:20; margin:0; }
+.tmb-wrap[hidden], .tmb[hidden], .tmb [hidden], .tmb-col[hidden], .tmb-menu[hidden]{ display:none !important; }
+.tmb{ position:relative; display:flex; align-items:center; gap:10px; min-height:46px; padding:6px 8px 6px 7px; border:1px solid #DCE5FA; border-radius:15px; background:#FFFFFF; box-shadow:0 6px 18px -14px rgba(24,52,140,.45); transition:opacity .18s ease, transform .18s ease; }
+.tmb.is-hiding{ opacity:0; transform:translateY(-4px); pointer-events:none; }
+.tmb-step{ flex:0 0 auto; display:inline-flex; align-items:center; gap:5px; height:32px; padding:0 10px 0 11px; border:1px solid #C9D8FF; border-radius:999px; background:#EEF3FF; color:#2547C9; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.65; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, border-color .15s ease; }
+.tmb-step:hover{ background:#E2EAFF; border-color:#AFC4FF; }
+html[lang="ko"] .tmb-step{ font-weight:800; }
+.tmb-n{ font-size:12px; font-weight:700; color:#3B6DFC; font-variant-numeric:tabular-nums; letter-spacing:.01em; line-height:1.65; }
+.tmb-ic{ font-size:13px; line-height:1.65; }
+.tmb-caret{ font-size:12px; line-height:1.65; opacity:.75; }
+.tmb-msg{ flex:1 1 auto; min-width:0; margin:0; font-size:13px; font-weight:600; color:#374151; line-height:1.65; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+html[lang="en"] .tmb-msg, html[lang="th"] .tmb-msg{ font-weight:600; }
+.tmb-acts{ flex:0 0 auto; display:flex; align-items:center; gap:8px; margin-left:auto; }
+.tmb-cta{ display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 13px; border:0; border-radius:999px; background:#3B6DFC; color:#FFFFFF; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.65; white-space:nowrap; cursor:pointer; transition:background-color .15s ease, transform .08s ease; }
+.tmb-cta:hover{ background:#2547C9; }
+.tmb-cta:active{ transform:translateY(1px); }
+html[lang="ko"] .tmb-cta{ font-weight:800; }
+.tmb-hotel{ display:inline-flex; align-items:center; justify-content:center; height:32px; padding:0 12px; border:1px solid #3B6DFC; border-radius:999px; background:#FFFFFF; color:#2547C9; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.65; white-space:nowrap; cursor:pointer; transition:background-color .15s ease; }
+.tmb-hotel:hover{ background:#EEF3FF; }
+html[lang="ko"] .tmb-hotel{ font-weight:800; }
+.tmb-x{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; padding:0; border:0; border-radius:50%; background:transparent; color:#8B95A1; font-family:inherit; font-size:12px; font-weight:700; line-height:1.65; cursor:pointer; }
+.tmb-x:hover{ background:#F1F4F9; color:#4B5563; }
+.tmb-short{ display:none; }
+.tmb-step:focus-visible, .tmb-cta:focus-visible, .tmb-hotel:focus-visible, .tmb-x:focus-visible, .tmb-opt:focus-visible, .tmb-chip:focus-visible, .tmb-chip-x:focus-visible{ outline:2px solid #2547C9; outline-offset:2px; }
+/* 단계 선택 드롭다운 */
+.tmb-menu{ position:absolute; top:calc(100% + 6px); left:0; z-index:80; width:min(330px, calc(100vw - 32px)); padding:6px; border:1px solid #E5E8EB; border-radius:16px; background:#FFFFFF; box-shadow:0 20px 44px -20px rgba(16,24,40,.38); display:flex; flex-direction:column; gap:2px; }
+.tmb-opt{ display:flex; align-items:center; gap:9px; width:100%; padding:8px 9px; border:0; border-radius:11px; background:transparent; color:#191F28; text-align:left; font-family:inherit; cursor:pointer; }
+.tmb-opt:hover{ background:#F5F8FF; }
+.tmb-opt.on{ background:#EEF3FF; }
+.tmb-opt-ic{ flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:28px; height:28px; border-radius:50%; background:#F1F4F9; font-size:14px; line-height:1; }
+.tmb-opt.on .tmb-opt-ic{ background:#FFFFFF; }
+.tmb-opt-tx{ flex:1 1 auto; min-width:0; display:flex; flex-direction:column; gap:1px; }
+.tmb-opt-tx b{ font-size:13px; font-weight:700; line-height:1.45; color:#191F28; letter-spacing:-.01em; }
+html[lang="ko"] .tmb-opt-tx b{ font-weight:800; }
+.tmb-opt.on .tmb-opt-tx b{ color:#2547C9; }
+.tmb-opt-tx small{ font-size:12px; font-weight:500; line-height:1.65; color:#6B7684; }
+html[lang="en"] .tmb-opt-tx small, html[lang="th"] .tmb-opt-tx small{ word-break:normal; overflow-wrap:anywhere; }
+.tmb-opt-chk{ flex:0 0 auto; width:16px; text-align:center; font-size:12px; font-weight:700; line-height:1.65; color:#3B6DFC; opacity:0; }
+.tmb-opt.on .tmb-opt-chk{ opacity:1; }
+/* ③ 여행 중 — 접힌 작은 칩 */
+.tmb-col{ display:flex; }
+.tmb-chip-wrap{ display:inline-flex; align-items:center; height:34px; padding:0 4px 0 0; border:1px solid #DCE5FA; border-radius:999px; background:#FFFFFF; box-shadow:0 4px 12px -10px rgba(24,52,140,.4); }
+.tmb-chip{ display:inline-flex; align-items:center; gap:6px; height:32px; padding:0 6px 0 12px; border:0; border-radius:999px; background:transparent; color:#2547C9; font-family:inherit; font-size:12.5px; font-weight:700; line-height:1.65; white-space:nowrap; cursor:pointer; }
+html[lang="ko"] .tmb-chip{ font-weight:800; }
+.tmb-chip:hover{ color:#1E3FBF; }
+.tmb-chip-ic{ font-size:12.5px; line-height:1.65; }
+.tmb-chip-x{ display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:50%; background:transparent; color:#8B95A1; font-family:inherit; font-size:12px; font-weight:700; line-height:1.65; cursor:pointer; }
+.tmb-chip-x:hover{ background:#F1F4F9; color:#4B5563; }
+/* 태국어 — 행간 1.65+ 고정 */
+html[lang="th"] .tmb-step, html[lang="th"] .tmb-n, html[lang="th"] .tmb-msg, html[lang="th"] .tmb-cta,
+html[lang="th"] .tmb-hotel, html[lang="th"] .tmb-opt-tx b, html[lang="th"] .tmb-opt-tx small,
+html[lang="th"] .tmb-chip{ line-height:1.65; letter-spacing:0; }
+@media (max-width:760px){
+  .tmb-msg{ display:none; }
+}
+@media (max-width:560px){
+  .tmb{ gap:5px; min-height:44px; padding:5px 4px 5px 5px; border-radius:14px; }
+  .tmb-step{ gap:4px; padding:0 7px 0 8px; }
+  .tmb-n{ display:none; }
+  .tmb-full{ display:none; }
+  .tmb-short{ display:inline; }
+  .tmb-acts{ gap:4px; }
+  .tmb-cta, .tmb-hotel{ padding:0 9px; font-size:12px; }
+  .tmb-x{ width:26px; height:26px; }
+  .tmb-menu{ width:min(320px, calc(100vw - 24px)); }
+}
+@media (prefers-reduced-motion: reduce){
+  .tmb, .tmb-cta{ transition:none; }
+}
+</style>
 </head>
 <body>
 
@@ -2677,6 +2756,47 @@ html[lang="th"] .sh-buynote,html[lang="th"] .exp-disc,html[lang="th"] .pl-note,h
 <main id="tripMain">
 <section class="view-home" id="viewHome">
  <div class="twrap">
+  <!-- [2026-12-31] 3단계 여행 모드 바 — ① 🛫 출발 전 → ② 🛬 공항 도착 → ③ 📍 여행 중 · localStorage tripStage_v1 -->
+  <div class="tmb-wrap" id="tripModeWrap" hidden>
+    <div class="tmb" id="tripModeBar" role="region" aria-label="여행 모드" data-i18n-aria="tmb.aria">
+      <button type="button" class="tmb-step" id="tmbStep" aria-haspopup="menu" aria-expanded="false" aria-controls="tmbMenu" onclick="tripStageMenu()">
+        <span class="tmb-n" id="tmbNum">1/3</span>
+        <span class="tmb-ic" id="tmbIc" aria-hidden="true">🛫</span>
+        <span class="tmb-st" id="tmbStageName">출발 전</span>
+        <span class="tmb-caret" aria-hidden="true">▾</span>
+      </button>
+      <p class="tmb-msg" id="tmbMsg">출국 전 체크리스트 5가지를 미리 확인하세요</p>
+      <div class="tmb-acts">
+        <button type="button" class="tmb-cta" id="tmbCta" onclick="tripStageCta()"><span class="tmb-full" id="tmbCtaFull">체크리스트 확인 →</span><span class="tmb-short" id="tmbCtaShort">체크리스트 →</span></button>
+        <button type="button" class="tmb-hotel" id="tmbHotel" onclick="tripStageHotel()" hidden><span class="tmb-full" id="tmbHotelFull">호텔 도착했어요 →</span><span class="tmb-short" id="tmbHotelShort">호텔 도착 →</span></button>
+        <button type="button" class="tmb-x" id="tmbClose" onclick="tripStageClose()" aria-label="여행 모드 바 닫기" data-i18n-aria="tmb.close">✕</button>
+      </div>
+      <div class="tmb-menu" id="tmbMenu" role="menu" aria-label="여행 단계 선택" data-i18n-aria="tmb.menuAria" hidden>
+        <button type="button" class="tmb-opt" role="menuitemradio" aria-checked="false" data-stage="1" onclick="tripStagePick(1)">
+          <span class="tmb-opt-ic" aria-hidden="true">🛫</span>
+          <span class="tmb-opt-tx"><b data-i18n="tmb.s1">출발 전</b><small data-i18n="tmb.s1d">출국 전 체크리스트 5가지</small></span>
+          <span class="tmb-opt-chk" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="tmb-opt" role="menuitemradio" aria-checked="false" data-stage="2" onclick="tripStagePick(2)">
+          <span class="tmb-opt-ic" aria-hidden="true">🛬</span>
+          <span class="tmb-opt-tx"><b data-i18n="tmb.s2">공항 도착</b><small data-i18n="tmb.s2d">공항에서 서울까지 교통 안내</small></span>
+          <span class="tmb-opt-chk" aria-hidden="true">✓</span>
+        </button>
+        <button type="button" class="tmb-opt" role="menuitemradio" aria-checked="false" data-stage="3" onclick="tripStagePick(3)">
+          <span class="tmb-opt-ic" aria-hidden="true">📍</span>
+          <span class="tmb-opt-tx"><b data-i18n="tmb.s3">여행 중</b><small data-i18n="tmb.s3d">호텔 도착 후 · 내 일정 보기</small></span>
+          <span class="tmb-opt-chk" aria-hidden="true">✓</span>
+        </button>
+      </div>
+    </div>
+    <div class="tmb-col" id="tmbCollapsed" hidden>
+      <span class="tmb-chip-wrap">
+        <button type="button" class="tmb-chip" id="tmbChip" onclick="tripStageChipGo()"><span class="tmb-chip-ic" aria-hidden="true">📍</span><span data-i18n="tmb.chip">여행 중 · 내 일정 보기</span></button>
+        <button type="button" class="tmb-chip-x" id="tmbChipX" onclick="tripStageClose()" aria-label="여행 안내 칩 닫기" data-i18n-aria="tmb.chipClose">✕</button>
+      </span>
+    </div>
+  </div>
+
   <div class="home-top" id="homeTop">
     <!-- [2026-12-29] 리젠트 스타일 로컬 시안 ① — 좌우 슬라이드 캐러셀 (중요 알림 · 신규 내용 4장) -->
     <section class="rs-hero" id="rsHero" aria-roledescription="carousel" aria-label="중요 알림 · 신규 소식 슬라이드" data-i18n-aria="rs.car.aria">
@@ -4297,6 +4417,10 @@ Object.assign(TRIP_STR.th, {"kto.bar": "ข้อมูลท่องเที�
 Object.assign(TRIP_STR.ko, {"ia.arrSub": "서울에서는 지하철 + 중앙버스전용차로 덕분에 차 막힘 걱정 없이 어디든 편하게 이동할 수 있어요! 도착하면 ① 택시 → ② 공항버스 → ③ 지하철 → ④ 버스 → ⑤ 공용자전거 순서로 보세요."});
 Object.assign(TRIP_STR.en, {"ia.arrSub": "In Seoul, the subway + median bus-only lanes mean you can get anywhere comfortably without worrying about traffic! On arrival follow ① Taxi → ② Airport bus → ③ Subway → ④ Bus → ⑤ Public bike."});
 Object.assign(TRIP_STR.th, {"ia.arrSub": "ในโซลมีรถไฟใต้ดิน + เลนรถประจำทางเฉพาะกลางถนน จึงไม่ต้องกังวลเรื่องรถติด ไปไหนก็สะดวกมาก! พอถึงสนามบิน ทำตามลำดับ ① แท็กซี่ → ② รถบัสสนามบิน → ③ รถไฟใต้ดิน → ④ รถประจำทาง → ⑤ จักรยานสาธารณะ"});
+
+Object.assign(TRIP_STR.ko, {"tmb.aria": "여행 모드 — 여행 단계별 바로가기", "tmb.menuAria": "여행 단계 선택", "tmb.close": "여행 모드 바 닫기", "tmb.chipClose": "여행 안내 칩 닫기", "tmb.stepAria": "여행 단계 바꾸기", "tmb.s1": "출발 전", "tmb.s1d": "출국 전 체크리스트 5가지", "tmb.s2": "공항 도착", "tmb.s2d": "공항에서 서울까지 교통 안내", "tmb.s3": "여행 중", "tmb.s3d": "호텔 도착 후 · 내 일정 보기", "tmb.m1": "출국 전 체크리스트 5가지를 미리 확인하세요", "tmb.m2": "공항에서 서울까지 — 택시 · 리무진 · AREX 교통 안내", "tmb.c1": "체크리스트 확인 →", "tmb.c1s": "체크리스트 →", "tmb.c2": "공항 → 서울 이동 →", "tmb.c2s": "공항 교통 →", "tmb.hotel": "호텔 도착했어요 →", "tmb.hotelS": "호텔 도착 →", "tmb.chip": "여행 중 · 내 일정 보기"});
+Object.assign(TRIP_STR.en, {"tmb.aria": "Travel mode — quick links by trip stage", "tmb.menuAria": "Choose travel stage", "tmb.close": "Close travel mode bar", "tmb.chipClose": "Close travel chip", "tmb.stepAria": "Change travel stage", "tmb.s1": "Before Trip", "tmb.s1d": "5 pre-trip checklist items", "tmb.s2": "Just Arrived", "tmb.s2d": "Airport → Seoul transit guide", "tmb.s3": "In Seoul", "tmb.s3d": "After hotel check-in · My itinerary", "tmb.m1": "Check these 5 pre-trip essentials before you fly", "tmb.m2": "Airport to Seoul — taxi, limousine bus & AREX guide", "tmb.c1": "Pre-trip checklist →", "tmb.c1s": "Checklist →", "tmb.c2": "Airport → Seoul guide →", "tmb.c2s": "Airport → Seoul", "tmb.hotel": "I'm at the hotel →", "tmb.hotelS": "At hotel →", "tmb.chip": "In Seoul · My itinerary"});
+Object.assign(TRIP_STR.th, {"tmb.aria": "โหมดท่องเที่ยว — ทางลัดตามช่วงการเดินทาง", "tmb.menuAria": "เลือกช่วงการเดินทาง", "tmb.close": "ปิดแถบโหมดท่องเที่ยว", "tmb.chipClose": "ปิดปุ่มทางลัดท่องเที่ยว", "tmb.stepAria": "เปลี่ยนช่วงการเดินทาง", "tmb.s1": "ก่อนเดินทาง", "tmb.s1d": "เช็กลิสต์ก่อนบิน 5 อย่าง", "tmb.s2": "ถึงสนามบิน", "tmb.s2d": "คู่มือขนส่งจากสนามบินเข้าโซล", "tmb.s3": "เที่ยวในโซล", "tmb.s3d": "หลังถึงโรงแรม · ดูแผนของฉัน", "tmb.m1": "เช็กของจำเป็นก่อนบิน 5 อย่างล่วงหน้า", "tmb.m2": "จากสนามบินเข้าโซล — แท็กซี่ รถลีมูซีน AREX", "tmb.c1": "ดูเช็กลิสต์ก่อนบิน →", "tmb.c1s": "เช็กของ →", "tmb.c2": "ดูเส้นทางเข้าโซล →", "tmb.c2s": "สนามบิน → โซล", "tmb.hotel": "ถึงโรงแรมแล้ว →", "tmb.hotelS": "ถึงโรงแรม →", "tmb.chip": "เที่ยวในโซล · ดูแผนของฉัน"});
 
 function tTrip(key) {
   var d = TRIP_STR[lang] || {};
@@ -7183,6 +7307,7 @@ function tripOnLang() {
   document.querySelectorAll('.lang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-lang') === lang); });
   document.querySelectorAll('.ia-inq-link').forEach(function (a) { a.setAttribute('href', '../?lang=' + encodeURIComponent(lang) + '#request'); });
   renderTrip();
+  tripStageApply();
   var ov = el('hotspotPostOv');
   if (ov && ov.classList.contains('open')) { hspSnap(); hspRenderPostModal(); }
   tripRefreshPwa();
@@ -7713,8 +7838,127 @@ function tripHandleHash() {
   }, 80);
 }
 
+/* ============================================================
+   [2026-12-31] 3단계 여행 모드 바 — ① 출발 전 → ② 공항 도착 → ③ 여행 중
+   · 선택한 단계/닫힘 상태를 localStorage 'tripStage_v1' 에 저장
+   · ① CTA → 05 출국 전 체크리스트(#iaChecklist) · ② CTA → 04 공항→서울 교통(#tripHowTo)
+   · ② [호텔 도착했어요 →] / ③ 선택 → 바가 작은 칩으로 접히고 02 나만의 일정(panelPlan)으로 이동
+   ============================================================ */
+var TRIP_STAGE_KEY = 'tripStage_v1';
+var TRIP_STAGE = 1;            /* 1 출발 전 | 2 공항 도착 | 3 여행 중 */
+var TRIP_STAGE_CLOSED = false;
+
+function tripStageLoad() {
+  try {
+    var raw = localStorage.getItem(TRIP_STAGE_KEY);
+    if (!raw) return;
+    var st = null, closed = false;
+    try {
+      var o = JSON.parse(raw);
+      if (o && typeof o === 'object') { st = parseInt(o.stage, 10); closed = !!o.closed; }
+      else if (typeof o === 'number') { st = o; }
+    } catch (e1) {
+      if (raw === 'off' || raw === 'closed' || raw === '0') closed = true;
+      else st = parseInt(raw, 10);
+    }
+    if (st === 1 || st === 2 || st === 3) TRIP_STAGE = st;
+    TRIP_STAGE_CLOSED = !!closed;
+  } catch (e) {}
+}
+function tripStageSave() {
+  try { localStorage.setItem(TRIP_STAGE_KEY, JSON.stringify({ stage: TRIP_STAGE, closed: TRIP_STAGE_CLOSED })); } catch (e) {}
+}
+function tripStageMenuClose() {
+  var menu = el('tmbMenu'), btn = el('tmbStep');
+  if (menu && !menu.hidden) { menu.hidden = true; if (btn) btn.setAttribute('aria-expanded', 'false'); }
+}
+function tripStageMenu() {
+  var menu = el('tmbMenu'), btn = el('tmbStep');
+  if (!menu || !btn) return;
+  var open = menu.hidden;
+  menu.hidden = !open;
+  btn.setAttribute('aria-expanded', open ? 'true' : 'false');
+  if (open) {
+    var first = menu.querySelector('.tmb-opt.on') || menu.querySelector('.tmb-opt');
+    if (first) { try { first.focus({ preventScroll: true }); } catch (e) {} }
+  }
+}
+function tripStageApply() {
+  var wrap = el('tripModeWrap'); if (!wrap) return;
+  var bar = el('tripModeBar'), col = el('tmbCollapsed');
+  tripStageMenuClose();
+  if (bar) bar.classList.remove('is-hiding');
+  if (TRIP_STAGE_CLOSED) { wrap.hidden = true; return; }
+  wrap.hidden = false;
+  wrap.setAttribute('data-stage', String(TRIP_STAGE));
+  var collapsed = (TRIP_STAGE === 3);
+  if (bar) bar.hidden = collapsed;
+  if (col) col.hidden = !collapsed;
+  if (collapsed) return;
+  var nameEl = el('tmbStageName');
+  var stageName = tTrip('tmb.s' + TRIP_STAGE) || '';
+  if (nameEl) nameEl.textContent = stageName;
+  var ic = el('tmbIc'); if (ic) ic.textContent = (TRIP_STAGE === 1 ? '🛫' : '🛬');
+  var num = el('tmbNum'); if (num) num.textContent = TRIP_STAGE + '/3';
+  var msg = el('tmbMsg'); if (msg) msg.textContent = tTrip('tmb.m' + TRIP_STAGE) || '';
+  var cf = el('tmbCtaFull'); if (cf) cf.textContent = tTrip('tmb.c' + TRIP_STAGE) || '';
+  var cs = el('tmbCtaShort'); if (cs) cs.textContent = tTrip('tmb.c' + TRIP_STAGE + 's') || '';
+  var hf = el('tmbHotelFull'); if (hf) hf.textContent = tTrip('tmb.hotel') || '';
+  var hs = el('tmbHotelShort'); if (hs) hs.textContent = tTrip('tmb.hotelS') || '';
+  var hb = el('tmbHotel'); if (hb) hb.hidden = (TRIP_STAGE !== 2);
+  var opts = document.querySelectorAll('.tmb-opt');
+  for (var i = 0; i < opts.length; i++) {
+    var on = opts[i].getAttribute('data-stage') === String(TRIP_STAGE);
+    opts[i].classList.toggle('on', on);
+    opts[i].setAttribute('aria-checked', on ? 'true' : 'false');
+  }
+  var step = el('tmbStep');
+  if (step) step.setAttribute('aria-label', (tTrip('tmb.stepAria') || '') + ' · ' + stageName);
+}
+function tripStageChipGo() { tripSetView('planner'); }
+function tripStageCta() {
+  if (TRIP_STAGE === 3) { tripStageChipGo(); return; }
+  if (TRIP_STAGE === 2) { tripIAJump('arrival', 'tripHowTo'); return; }
+  tripIAJump('pre', 'iaChecklist');
+}
+function tripStagePick(n) {
+  n = parseInt(n, 10);
+  if (n !== 1 && n !== 2 && n !== 3) return;
+  TRIP_STAGE = n; TRIP_STAGE_CLOSED = false;
+  tripStageSave(); tripStageApply();
+  if (n === 3) { tripSetView('planner'); return; }
+  var btn = el('tmbStep');
+  if (btn) { try { btn.focus({ preventScroll: true }); } catch (e) {} }
+}
+function tripStageHotel() {
+  var bar = el('tripModeBar');
+  var finish = function () {
+    TRIP_STAGE = 3; TRIP_STAGE_CLOSED = false;
+    tripStageSave(); tripStageApply();
+    tripSetView('planner');
+  };
+  var reduce = false;
+  try { reduce = !!(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches); } catch (e) {}
+  if (bar && !reduce && bar.animate) {
+    tripStageMenuClose();
+    bar.classList.add('is-hiding');
+    setTimeout(finish, 190);
+  } else finish();
+}
+function tripStageClose() {
+  TRIP_STAGE_CLOSED = true; tripStageSave(); tripStageApply();
+}
+document.addEventListener('click', function (ev) {
+  var bar = el('tripModeBar');
+  if (bar && !bar.hidden && !bar.contains(ev.target)) tripStageMenuClose();
+});
+document.addEventListener('keydown', function (ev) {
+  if (ev.key === 'Escape') tripStageMenuClose();
+});
+
 /* ---------- boot ---------- */
 function tripStart() {
+  tripStageLoad();
   window.addEventListener('regentauth:change', function () { try { hspAuthChanged(); } catch (e) {} });
   TRIP_TAB = 'spots'; TRIP_SUB = 'spots'; TRIP_EXT = 'spots'; TRIP_VIEW = 'home';
   if (!HSP_GUIDE_DEFAULT_DONE) { HSP_GUIDE = HSP_GUIDE_ORDER[0] || 'subway'; HSP_GUIDE_DEFAULT_DONE = true; }
