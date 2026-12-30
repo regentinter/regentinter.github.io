@@ -801,23 +801,9 @@ html[lang="ko"] .tc-list li,html[lang="ko"] .tc-note{word-break:keep-all}
 html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note,html[lang="th"] .tc-note{word-break:normal;overflow-wrap:anywhere}
 @media (max-width:560px){ .trip-creds{padding:12px 12px;font-size:10.5px} .tc-list b{white-space:normal} }
 /* ============================================================
-   [Phase 2 · 2026-12-27] ① 한국 도착 웰컴 배너  ② 인천공항 → 서울 시내 이동 카드
+   [Phase 2 · 2026-12-27] 인천공항 → 서울 시내 이동 카드
    색: iamregent blue #3B6DFC · pastel #E2ECFF · accent #1E40AF · yellow #FDC121
    ============================================================ */
-.trip-welcome{position:relative;display:flex;align-items:center;gap:12px;flex-wrap:wrap;margin:0 0 14px;padding:14px 16px;border:1px solid #BFDBFE;border-radius:16px;background:#E2ECFF;color:#1E40AF}
-.trip-welcome[hidden]{display:none !important}
-.tw-ico{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;width:38px;height:38px;border-radius:50%;background:#FFFFFF;font-size:20px;line-height:1}
-.tw-tx{flex:1 1 240px;min-width:0}
-.tw-msg{margin:0;font-size:14px;font-weight:800;line-height:1.5;color:#1E40AF;letter-spacing:-.01em;word-break:keep-all}
-html[lang="en"] .tw-msg,html[lang="th"] .tw-msg{font-weight:700;word-break:normal;overflow-wrap:anywhere}
-.tw-cta{flex:0 0 auto;display:inline-flex;align-items:center;justify-content:center;gap:5px;height:38px;padding:0 15px;border:0;border-radius:999px;background:#3B6DFC;color:#FFFFFF;font-family:inherit;font-size:13px;font-weight:800;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;transition:background-color .15s ease,transform .08s ease}
-.tw-cta:hover{background:#2547c9}
-.tw-cta:active{transform:translateY(1px)}
-.tw-cta:focus-visible{outline:2px solid #1E40AF;outline-offset:2px}
-.tw-x{position:absolute;top:8px;right:8px;display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;padding:0;border:0;border-radius:50%;background:transparent;color:#1E40AF;font-size:13px;font-weight:700;line-height:1;cursor:pointer}
-.tw-x:hover{background:rgba(30,64,175,.10)}
-@media (max-width:560px){ .trip-welcome{padding:13px 13px 13px 14px;gap:9px} .tw-ico{width:34px;height:34px;font-size:18px} .tw-msg{font-size:13.5px;padding-right:22px} .tw-cta{width:100%;height:40px;font-size:13.5px} }
-
 .trip-airport{--ta-line:#E5E7EB;margin:20px 0 6px;padding:20px 20px 18px;border:1px solid var(--ta-line);border-radius:20px;background:#FFFFFF;scroll-margin-top:76px}
 .ta-head{margin:0 0 12px}
 .ta-kicker{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dark);font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.4}
@@ -2769,13 +2755,6 @@ I am Trip Regent</h2>
     </section>
   </div>
 
-  <!-- [Phase 2] 한국 도착 자동 감지(GPS) 웰컴 배너 — 한국 좌표일 때만 표시 -->
-  <div class="trip-welcome" id="tripWelcome" role="status" aria-live="polite" hidden>
-    <p class="tw-msg" data-i18n="welcome.msg">🇰🇷 한국에 오신 걸 환영합니다! 현재 위치 주변 핫플과 공항 이동 안내를 준비했어요.</p>
-    <button type="button" class="tw-cta" id="tripWelcomeCta" onclick="tripOpenAirport()">✈️ <span data-i18n="welcome.cta">공항 → 서울 이동 보기</span></button>
-    <button type="button" class="tw-x" onclick="tripDismissWelcome()" aria-label="닫기" data-i18n-aria="welcome.close">✕</button>
-  </div>
-
   <!-- ================= [2026-12-29] 커튼 메뉴 — 순백 6칸 사진 호버 아코디언 (01 핫플 소개 → 02 나만의 일정 만들기 → 03 쇼핑·체험 → 04 대중교통 → 05 출국 전 준비물 → 06 긴급·분실물) ================= -->
   <section class="rs-curtain" id="mainTabs" aria-label="I am Trip Regent 카테고리 메뉴" data-i18n-aria="rs.menu.aria">
     <div class="rs-curtain-head">
@@ -3650,8 +3629,6 @@ var TRIP_STR = {
     'legal.ai': 'AI 연출 이미지 · 실제 현장과 다를 수 있습니다.',
     'legal.hansamo': '※ 한사모 한국전통춤 배우기 카드 이미지는 AI 연출 이미지가 아닙니다.',
     'mt.before': '태국에서 · 출국 전', 'mt.after': '한국에서 · 여행 중',
-    'welcome.msg': '🇰🇷 한국에 오신 걸 환영합니다! 현재 위치 주변 핫플과 공항 이동 안내를 준비했어요.',
-    'welcome.cta': '공항 → 서울 이동 보기', 'welcome.close': '웰컴 배너 닫기',
     'sub.spots': '핫플·포토스팟', 'sub.guides': '대중교통 5종', 'sub.community': '고객 인증샷',
     'exp.title': '체험 & 투어 예약',
     'exp.sub': '직접 배우고 즐기는 체험, 가이드와 함께 떠나는 투어 — 두 갈래로 나눠 예약 가능한 것부터 오픈 준비 중인 것까지 한눈에.',
@@ -3705,8 +3682,6 @@ var TRIP_STR = {
     'legal.ai': 'AI-generated concept image · May differ from the actual location.',
     'legal.hansamo': '※ The Hansamo Korean Traditional Dance card image is not AI-generated.',
     'mt.before': 'In Thailand · Pre-Trip', 'mt.after': 'In Korea · Traveling',
-    'welcome.msg': "🇰🇷 Welcome to Korea! We've prepared nearby hotspots and airport-to-Seoul travel guides for you.",
-    'welcome.cta': 'Airport → Seoul guide', 'welcome.close': 'Dismiss welcome banner',
     'sub.spots': 'Hotspots', 'sub.guides': 'Public Transit 5', 'sub.community': 'Visitor Photos',
     'exp.title': 'Experiences & Tours',
     'exp.sub': 'Hands-on experiences and guided tours, split into two clear groups — from what is open for booking to what is coming soon.',
@@ -3760,8 +3735,6 @@ var TRIP_STR = {
     'legal.ai': 'ภาพจำลองโดย AI เพื่อประกอบข้อมูล · อาจแตกต่างจากสถานที่จริง',
     'legal.hansamo': '※ รูปการ์ดเรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม ไม่ใช่ภาพจำลองโดย AI',
     'mt.before': 'ที่ไทย · ก่อนเดินทาง', 'mt.after': 'ที่เกาหลี · ระหว่างเที่ยว',
-    'welcome.msg': '🇰🇷 ยินดีต้อนรับสู่เกาหลี! เราเตรียมสถานที่ยอดนิยมใกล้คุณและคู่มือเดินทางจากสนามบินสู่โซลไว้ให้แล้ว',
-    'welcome.cta': 'ดูวิธีเดินทางจากสนามบิน → โซล', 'welcome.close': 'ปิดแบนเนอร์ต้อนรับ',
     'sub.spots': 'พิกัด·จุดถ่ายรูป', 'sub.guides': 'ขนส่งสาธารณะ 5 แบบ', 'sub.community': 'รีวิว',
     'exp.title': 'กิจกรรม & ทัวร์เกาหลี',
     'exp.sub': 'กิจกรรมลงมือทำเอง และทัวร์ที่มีไกด์พาเที่ยว — แยกเป็นสองหมวดชัดเจน ตั้งแต่ที่เปิดจองแล้วจนถึงที่กำลังเตรียมเปิด',
@@ -7414,10 +7387,9 @@ function tripPlayIntro() {
 }
 function tripLostLine() { openOv('lineHintOv'); }
 
-/* ---------- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 · 한국 도착 웰컴 배너 ---------- */
+/* ---------- [Phase 2] ✈️ 인천공항 → 서울 시내 이동 카드 ---------- */
 var TRIP_ARRIVED = false;          /* GPS 로 한국 좌표 확인됨 */
 var TRIP_MANUAL_BEFORE = false;    /* 사용자가 직접 '출국 전' 탭을 선택함 → 자동 전환 안 함 */
-var TRIP_WELCOME_DISMISSED = false;
 var TRIP_AIRPORT = {
   kicker: 'ARRIVAL · INCHEON → SEOUL',
   title: { ko: '✈️ 인천공항 → 서울 시내', en: '✈️ Incheon Airport → Seoul', th: '✈️ สนามบินอินชอน → ใจกลางโซล' },
@@ -7647,13 +7619,10 @@ function renderAirportCard() {
     ni.addEventListener('keydown', function (e) { if (e.key === 'Enter') { e.preventDefault(); tripTaDestGo(); } });
   }
 }
-function tripShowWelcome() { var b = el('tripWelcome'); if (b) b.hidden = false; }
 function tripToast(msg) { toast(msg); }
-function tripDismissWelcome() { TRIP_WELCOME_DISMISSED = true; var b = el('tripWelcome'); if (b) b.hidden = true; }
-/* 카카오 지도 모듈이 한국 좌표를 확인하면 호출 — 탭 자동 전환 + 웰컴 배너 */
+/* 카카오 지도 모듈이 한국 좌표를 확인하면 호출 — 탭 자동 전환 */
 function tripOnGpsKorea() {
   TRIP_ARRIVED = true;
-  if (!TRIP_WELCOME_DISMISSED) tripShowWelcome();
   if (!TRIP_MANUAL_BEFORE) {
     TRIP_VIEW = 'home';
     tripMainTab('spots', false, true);
@@ -7661,12 +7630,6 @@ function tripOnGpsKorea() {
   }
   /* [IA v1] 지도 모듈이 gpsPos 를 채운 직후(같은 틱 뒤) 목록 카드 4버튼 href 를 '현재 위치' 출발로 다시 그린다 */
   setTimeout(function () { renderCurated(); }, 120);
-}
-function tripOpenAirport() {
-  TRIP_VIEW = 'home'; TRIP_EXT = 'arrival'; TRIP_TAB = 'arrival'; TRIP_MANUAL_BEFORE = true;
-  if (typeof RS_OPEN !== 'undefined') RS_OPEN = 'arrival';
-  syncTabsUI(); renderGuide(); renderAirportCard(); tripSetHash();
-  setTimeout(function () { tripScroll('tripAirportCard'); }, 90);
 }
 
 /* ---------- PWA: 홈 화면에 추가 배너 ---------- */
