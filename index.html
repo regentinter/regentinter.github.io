@@ -756,7 +756,7 @@
   .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
   .ig-num { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
   .ig-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .ig-desc { font-size: 14px; color: var(--muted); line-height: 1.7; }
+  .ig-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
   .ig-mock { background: #fff; border: 1px solid rgba(15,23,42,0.09); border-radius: 18px; padding: 10px;
     box-shadow: 0 30px 64px -34px rgba(31, 43, 123,0.42), 0 8px 20px -12px rgba(31, 43, 123,0.20); }
   .ig-mock-bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 10px; }
@@ -776,7 +776,7 @@
   .ig-modes .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
   .ig-modes .ig-num { padding-top: 0; margin-bottom: 5px; }
   .ig-modes .ig-title { font-size: 15px; margin-bottom: 5px; }
-  .ig-modes .ig-desc { font-size: 13px; line-height: 1.65; }
+  .ig-modes .ig-desc { font-size: 13.5px; line-height: 1.65; }
   @media (max-width: 768px) {
     .ig-modes { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
     .ig-modes .ig-feature { padding: 12px 14px; }
@@ -791,13 +791,13 @@
   @media (max-width: 520px) { .ig-cats { grid-template-columns: 1fr; } }
   .ig-cat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
   .ig-cat strong { display: block; font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .ig-cat span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .ig-cat span { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
   .ig-trust { background: #1f2b7b; color: #fff; border-radius: 14px; padding: 22px 24px; }
   .ig-trust .ig-kicker2 { color: var(--gold-light); margin-bottom: 14px; }
   .ig-trust-item { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16); }
   .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
   .ig-trust-h { font-size: 15.5px; font-weight: 800; line-height: 1.45; margin-bottom: 7px; color: #fff; }
-  .ig-trust p { font-size: 13px; color: #ffffff; line-height: 1.66; margin: 0; }
+  .ig-trust p { font-size: 13.5px; color: #ffffff; line-height: 1.66; margin: 0; }
   /* trust & delivery box (04 iamregent, bottom right): on desktop (861px+) the blue box is
      stretched to the row height so its top/bottom lines align exactly with the left
      4-category block. [2026-12-29 #49408] 소제목 10.5/10px → 11px · 제목 13/12.5px → 15px ·
@@ -810,7 +810,7 @@
     #iamregent-platform .ig-trust-item { padding-bottom: 10px; margin-bottom: 10px; }
     #iamregent-platform .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; }
     #iamregent-platform .ig-trust-h { font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
-    #iamregent-platform .ig-trust p { font-size: 13px; line-height: 1.55; }
+    #iamregent-platform .ig-trust p { font-size: 13.5px; line-height: 1.55; }
   }
   @media (min-width: 861px) and (max-width: 1023px) {
     #iamregent-platform .ig-trust { padding: 14px 18px; }
@@ -883,7 +883,7 @@
   .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(242,125,125,0.45); }
   .gs-chip .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
   .gs-chip h4 { font-size: 15px; font-weight: 800; color: #232a3a; margin: 0 0 4px; }
-  .gs-chip p { font-size: 12.5px; color: #5b6578; line-height: 1.62; margin: 0; }
+  .gs-chip p { font-size: 13.5px; color: #5b6578; line-height: 1.62; margin: 0; }
   .ig-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 22px; border-radius: 999px;
     font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #3B6DFC;
     box-shadow: 0 14px 28px -16px rgba(59,109,252,0.65); cursor: pointer; text-decoration: none; }
@@ -1429,8 +1429,8 @@
   html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .ig-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .gs-chip p,html[lang="th"] .p-item span{line-height:1.65}
 
   /* 글자 크기·줄간격은 언어별 기존 기준 유지 (영문 설명 14px 균일 · 태국어 여유 줄간격) */
-  html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .ig-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .gs-chip p,html[lang="en"] .p-item span{font-size:14px;line-height:1.6}
-  html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .ig-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .gs-chip p,html[lang="th"] .p-item span{font-size:14px}
+  html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .p-item span{font-size:14px;line-height:1.6}
+  html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .p-item span{font-size:14px}
   /* ============================================================
      [상단 메뉴 3개 언어 통일 · 2026-12-18] — KR / EN / TH 어느 언어에서도
      상단 메인 메뉴(NEWS · BUSINESS · SHOP · ABOUT · CONTACT) · SHOP 드롭다운 ·
@@ -2532,7 +2532,7 @@ html[lang] .p-item span{font-size:13px}
       <div class="biz-cell">
         <div class="biz-num">04</div>
         <h3><span data-lang="ko">패션 &amp; 라이프스타일 유통</span><span data-lang="en">Fashion &amp; Lifestyle Distribution</span><span data-lang="th">แฟชั่นและไลฟ์สไตล์เกาหลี</span></h3>
-        <p><span data-lang="ko">한국 패션·라이프스타일 제품 공급과 함께 방한 태국 여행객을 위한 현지 정보·꿀팁을 제공합니다</span><span data-lang="en">Supplying Korean fashion and lifestyle products alongside local travel information and tips for Thai visitors to Korea</span><span data-lang="th">จัดหาสินค้าแฟชั่นและไลฟ์สไตล์เกาหลี พร้อมให้ข้อมูลและเคล็ดลับท้องถิ่นสำหรับนักท่องเที่ยวไทยที่มาเยือนเกาหลี</span></p>
+        <p><span data-lang="ko">한국 패션·라이프스타일 제품 유통, 태국 여행객을 위한 국내 정보·꿀팁 제공.</span><span data-lang="en">Distribution of Korean fashion and lifestyle products, plus local Korea info and tips for Thai travelers.</span><span data-lang="th">จัดจำหน่ายสินค้าแฟชั่นและไลฟ์สไตล์เกาหลี พร้อมข้อมูลและเคล็ดลับเที่ยวเกาหลีสำหรับนักท่องเที่ยวไทย</span></p>
       </div>
     </div>
   </div>
@@ -2609,9 +2609,9 @@ html[lang] .p-item span{font-size:13px}
           <img src="iamregent-h-trim.png?v=4" alt="iamregent">
           <div class="gs-logo-cap">iamregent · ONLINE MALL</div>
         </div>
-        <p style="font-size:16px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
+        <p style="font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
 
-        <p style="font-size:16px;line-height:1.8;color:var(--muted);">
+        <p style="font-size:14.5px;line-height:1.7;color:var(--muted);">
           <span data-lang="ko">아이엠리젠트(iamregent)는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
           <span data-lang="en">iamregent is a two-way online shopping platform that curates high-demand K-Lifestyle products based on local research into Thai Gen Z and Millennial consumers. It operates through three channels: direct sales of curated items, customer-requested purchases including group buys, and brand-run storefronts.</span>
           <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากผลการวิจัยความต้องการของผู้บริโภคไทยกลุ่ม Gen Z และ Millennials โดยดำเนินงาน 3 ช่องทาง ได้แก่ การขายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอลูกค้าพร้อมระบบซื้อร่วมกัน (Group Buy) และการเปิดพื้นที่ให้แบรนด์เกาหลีเข้ามาขายโดยตรง</span>
@@ -2698,7 +2698,7 @@ html[lang] .p-item span{font-size:13px}
           <div class="gs-logo-cap">Goeunshop · WAREHOUSE OUTLET</div>
         </div>
 
-        <p style="font-size:16px;line-height:1.8;color:var(--muted);margin-top:20px;">
+        <p style="font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:20px;">
           <span data-lang="ko">고은이네(Goeunshop)는 방콕 근교 330~400㎡ 규모 한국식 창고형 아웃렛(Korean-Style Warehouse Outlet)입니다. 싸고 많이 파는 창고형 전략으로 의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 어린이 장난감, 한국 길거리 음식까지 한 번에 둘러보는 온 가족 쇼핑 매장입니다. www.goeunshop.com에서는 온라인 쿠폰을 발행해 매장 방문 혜택을 더합니다.</span>
           <span data-lang="en">Goeunshop is a 330–400㎡ Korean-style warehouse outlet in greater Bangkok built on a high-volume, value-pricing strategy: a one-stop destination for apparel (men, women, kids), general goods (bags, shoes, accessories), cosmetics &amp; supplements, children's toys, and <span class="ksf-nowrap">K-Street Food</span> — a whole-family shopping experience under one roof. Online coupons from www.goeunshop.com give customers another reason to visit in person.</span>
           <span data-lang="th">Goeunshop คือเอาท์เล็ตสไตล์โกดังสินค้าเกาหลีขนาด 330–400 ตร.ม. ในเขตปริมณฑลของกรุงเทพฯ ที่ดำเนินกลยุทธ์ราคาประหยัดและขายปริมาณมาก ครบทั้งเสื้อผ้า (ชาย หญิง เด็ก) สินค้าทั่วไป (กระเป๋า รองเท้า เครื่องประดับ) เครื่องสำอางและอาหารเสริมเพื่อสุขภาพ ของเล่นเด็ก และ <span class="ksf-nowrap">K-Street Food</span> ในที่เดียวสำหรับทั้งครอบครัว พร้อมคูปองออนไลน์จาก www.goeunshop.com ที่มอบสิทธิพิเศษเมื่อมาใช้บริการที่ร้าน</span>

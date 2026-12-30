@@ -28,6 +28,12 @@
 
 .ikm-pills{ display:flex; flex-wrap:nowrap; gap:8px; overflow-x:auto; overflow-y:hidden; padding:2px 2px 5px; margin:0 -2px; scrollbar-width:none; -ms-overflow-style:none; -webkit-overflow-scrolling:touch; scroll-snap-type:x proximity; }
 .ikm-pills::-webkit-scrollbar{ display:none; }
+/* [2026-12-30 #51347] PC·태블릿(≥600px): 카테고리 필터 칩을 줄바꿈해 가로 스크롤 없이 전부 노출
+   (🎧 Club · 🔮 운명전쟁49 / Battle of Fates 칩이 오른쪽에서 잘리던 문제 · 모바일 <600px 는 기존 가로 스크롤 유지) */
+@media (min-width:600px){
+  .ikm-pills{ flex-wrap:wrap; overflow:visible; scroll-snap-type:none; padding-bottom:2px; }
+  .ikm-pill{ scroll-snap-align:none; }
+}
 .ikm-pill{ flex:0 0 auto; display:inline-flex; align-items:center; gap:6px; height:40px; padding:0 14px; border-radius:999px; border:1.5px solid var(--ikm-line); background:#fff; color:var(--ikm-ink-2); font-size:14px; font-weight:700; letter-spacing:-.01em; white-space:nowrap; cursor:pointer; scroll-snap-align:start; -webkit-tap-highlight-color:transparent; transition:background .15s ease, border-color .15s ease, color .15s ease; }
 .ikm-pill b{ display:inline-flex; align-items:center; justify-content:center; min-width:22px; height:20px; padding:0 6px; border-radius:999px; background:#F0F2F7; color:var(--ikm-muted); font-size:11.5px; font-weight:800; line-height:1; }
 .ikm-pill:hover{ border-color:#C5CEDF; }

@@ -744,7 +744,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
-<link rel="stylesheet" href="kakao-map-section.css?v=1230">
+<link rel="stylesheet" href="kakao-map-section.css?v=1231">
 <style id="trip-extra-1227">
 /* ============================================================
    [2026-12-27] I am Trip Regent 배포 패키지 추가분
@@ -1696,9 +1696,10 @@ html[lang="ko"] .rs-btn{ font-weight:700; }
 .rs-count{ margin-left:4px; font-family:'Inter',sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.06em; color:rgba(255,255,255,.62); }
 .rs-count b{ color:#fff; font-weight:800; }
 
-/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편) ----------
+/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편 · 2026-12-30 고정 6칸) ----------
    · 전 뷰포트 "세로로 길쭉한(portrait) 사진 카드" — 가로 납작 리스트 없음
-   · PC(≥900px)      : 6칸 순백 사진 호버 아코디언 (마우스 올린 칸만 부드럽게 확장)
+   · PC(≥900px)      : 01~06 고정 6칸(flex:1 1 0, 폭 항상 균등) — 호버는 translateY(-4px) GPU 전용,
+                       클릭/키보드 선택 시 그리드 바로 아래 전체 폭 .rs-detail 패널이 열림 (#51181)
    · 태블릿·폴더블(600~899px): 3열 × 2행 세로 카드(3:4) 그리드
    · 모바일(<600px)  : 2열 × 3행 세로 카드(3:4) 그리드
    · 카드마다 은은한 포인트 색 : 상단 4px 컬러 바 · 번호 배지 · 하단 그라데이션 · 테두리 틴트
@@ -1775,16 +1776,17 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
   .rs-pill{ height:35px; padding:0 14px; font-size:12.3px; }
 }
 
-/* ---------- PC(≥900px): 6칸 세로형 사진 카드 · 호버한 칸만 부드럽게 확장 ---------- */
+/* ---------- PC(≥900px): 01~06 고정 6칸 + 아래 전체 폭 상세 패널 [2026-12-30 #51181] ----------
+   · 6칸은 항상 균등 고정(flex:1 1 0) — flex-grow 전환·아코디언 확장·카드 내부 리플로우 완전 제거(60fps)
+   · 호버 = GPU 전용 transform:translateY(-4px) + 테두리/그림자만 (폭·글자·줄바꿈 변화 0)
+   · 클릭/키보드 선택 = 그리드 바로 아래 전체 폭 .rs-detail 패널이 opacity·translateY 로 스르륵 열림 */
 @media (min-width:900px){
   .rs-deck{ display:flex; align-items:stretch; gap:10px; padding:14px; }
-  .rs-detail{ display:none !important; }
   .rs-item{ flex:1 1 0; min-width:0; aspect-ratio:auto; min-height:440px; display:flex; flex-direction:column; border-radius:18px; background:#FFFFFF; border:1px solid var(--rs-line,#E5E8EB);
-    contain:layout paint;
-    transition:flex-grow .22s ease-out, border-color .18s ease; }
-  .rs-item.is-open{ border-color:var(--rs-line,#E5E8EB); box-shadow:none; }
-  .rs-item.is-hot{ flex-grow:3.3; border-color:var(--rs-accent,#3B6DFC); box-shadow:0 18px 36px -26px rgba(16,24,40,.40); }
-  .rs-item.is-open.is-hot{ border-color:var(--rs-accent,#3B6DFC); }
+    contain:layout paint; will-change:transform;
+    transition:transform .18s cubic-bezier(.2,.7,.2,1), border-color .18s ease, box-shadow .18s ease; }
+  .rs-item:hover{ transform:translateY(-4px); border-color:var(--rs-accent,#3B6DFC); box-shadow:0 18px 34px -24px rgba(16,24,40,.40); }
+  .rs-item.is-open{ border-color:var(--rs-accent,#3B6DFC); box-shadow:0 0 0 2px var(--rs-line,#E5E8EB), 0 14px 26px -20px rgba(16,24,40,.35); }
   .rs-item::before{ left:0; right:0; bottom:auto; top:0; width:auto; height:4px; border-radius:18px 18px 0 0; }
   .rs-ibg{ position:absolute; inset:0; width:100%; height:100%; margin:0; border-radius:0; object-fit:cover; transform:translateZ(0); }
   .rs-item[data-rs-tab="arrival"] .rs-ibg{ object-position:30% 50%; }
@@ -1795,25 +1797,21 @@ html[lang="th"] .rs-pill{ letter-spacing:0; }
   .rs-ico{ order:1; display:inline-flex; flex:0 0 auto; width:36px; height:36px; align-items:center; justify-content:center; border-radius:11px; background:#FFFFFF; border:1px solid #E5E8EB; font-size:17px; line-height:1; }
   .rs-tx{ order:2; flex:0 0 auto; margin-top:auto; width:100%; gap:4px; }
   .rs-t{ font-size:16.5px; line-height:1.3; }
-  .rs-s{ display:none; white-space:normal; overflow:visible; text-overflow:clip; font-size:12px; line-height:1.45; color:#6B7684; }
-  .rs-item.is-hot .rs-s{ display:block; }
-  /* [2026-12-29 #49485] 열린 카드(호버·확장) — 사진 위 제목·부제가 배경에 묻히던 문제 해결:
-     제목·부제(.rs-tx)를 아래 흰 라운드 패널 위에 올리고, 흰 패널은 아래 .rs-body(설명·버튼)와 자연스럽게 이어진다. */
-  .rs-item.is-hot .rs-bar{ padding:14px 12px 0; gap:10px; }
-  .rs-item.is-hot .rs-tx{ margin:auto -12px 0; width:calc(100% + 24px); padding:13px 16px 12px; border-radius:18px 18px 0 0;
-    background:#FFFFFF; border-top:1px solid var(--rs-line,#E5E8EB); box-shadow:0 -12px 26px -20px rgba(16,24,40,.45); }
-  .rs-item.is-hot .rs-t{ font-size:18px; color:#111827; }
-  .rs-item.is-hot .rs-s{ margin-top:2px; font-size:12.5px; line-height:1.45; color:#4B5563; }
+  .rs-s{ display:none; }
   .rs-chev{ display:none; }
   .rs-item.is-current .rs-t::before{ width:6px; height:6px; margin-right:7px; }
-  .rs-body{ position:relative; z-index:2; display:grid; grid-template-rows:0fr; opacity:0; background:#FFFFFF; transition:grid-template-rows .22s ease-out, opacity .18s ease; contain:layout paint; }
-  .rs-body-in{ overflow:hidden; min-height:0; background:#FFFFFF; }
-  .rs-item.is-hot .rs-body{ grid-template-rows:1fr; opacity:1; }
-  .rs-item.is-open:not(.is-hot) .rs-body{ grid-template-rows:0fr; opacity:0; }
-  .rs-body-pad{ padding:0 16px 16px; }
-  .rs-desc{ margin:0 0 10px; max-width:860px; font-size:12.5px; line-height:1.62; color:#4E5968; word-break:keep-all; }
-  html[lang="en"] .rs-desc, html[lang="th"] .rs-desc{ word-break:normal; overflow-wrap:anywhere; }
-  .rs-pill{ height:32px; padding:0 12px; font-size:11.5px; }
+  .rs-body{ display:none; }
+  .rs-detail{ margin:0 14px 14px; }
+  .rs-detail.is-on{ display:block; animation:rsDetailIn .24s cubic-bezier(.2,.7,.2,1) both; }
+  @keyframes rsDetailIn{ from{ opacity:0; transform:translateY(-8px); } to{ opacity:1; transform:none; } }
+  .rs-detail > .rs-body-pad{ padding:15px 16px 16px 17px; }
+  .rs-detail .rs-desc{ font-size:13px; }
+  .rs-pill{ height:32px; padding:0 12px; font-size:12px; }
+  @media (prefers-reduced-motion: reduce){
+    .rs-item{ transition:none; }
+    .rs-item:hover{ transform:none; }
+    .rs-detail.is-on{ animation:none; }
+  }
 }
 
 /* ---------- ③ 한 칸씩 네모칸 카드 그리드 ---------- */
@@ -7512,9 +7510,10 @@ function rsHeroInit() {
   rsResetTimer();
 }
 
-/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편) ----------
-   PC(≥900px): 6칸 사진 호버 아코디언 — 마우스 올린 칸만 확장 · 클릭 = 해당 보드로 전환 + 스크롤
-   태블릿(600~899px)·모바일(<600px): 세로 사진 카드 그리드(3×2 / 2×3) — 클릭 = 그리드 아래 상세 펼침 + 해당 보드 전환 */
+/* ---------- ② 세로형 사진 카드 카테고리 메뉴 (2026-12-29 세로형 개편 · 2026-12-30 고정 6칸) ----------
+   전 뷰포트 공통: 클릭/키보드 선택 = 그리드 아래 전체 폭 .rs-detail 패널 펼침/접힘 + 해당 보드 전환
+   PC(≥900px): 01~06 고정 6칸(flex:1 1 0) · 호버는 CSS transform:translateY(-4px) GPU 전용 (#51181)
+   태블릿(600~899px)·모바일(<600px): 세로 사진 카드 그리드(3×2 / 2×3) */
 var RS_HOT = null;
 var RS_DETAIL_FOR = null;
 var RS_HOT_RAF = 0, RS_HOT_PEND = null;
@@ -7522,29 +7521,18 @@ function rsIsDesktop() {
   try { return window.matchMedia ? window.matchMedia('(min-width: 900px)').matches : window.innerWidth >= 900; }
   catch (e) { return window.innerWidth >= 900; }
 }
-/* [2026-12-29 #50068 성능] 마우스가 6장 카드를 연속으로 스칠 때 mouseenter마다 DOM 갱신이 폭주하지 않도록
-   requestAnimationFrame 1프레임에 한 번만 반영 (연속 이벤트 합침 = 짧은 debounce 효과) */
+/* [2026-12-30 #51181 고정 6칸] PC 호버는 CSS transform:translateY(-4px) 만으로 처리 —
+   JS 상태(is-hot)·DOM 갱신 없음 (폭·높이·글자 리플로우 0, 60fps) */
 function rsCurtainHot(tab) {
-  if (!rsIsDesktop()) return;
-  if (RS_HOT === tab) return;
-  RS_HOT_PEND = tab;
-  if (RS_HOT_RAF) return;
-  RS_HOT_RAF = requestAnimationFrame(function () {
-    RS_HOT_RAF = 0;
-    var t = RS_HOT_PEND; RS_HOT_PEND = null;
-    if (t === null || RS_HOT === t) return;
-    if (!rsIsDesktop()) return;
-    RS_HOT = t;
-    rsSyncCurtain();
-  });
+  return;
 }
 function rsCurtainHotFlush() {
   if (RS_HOT_RAF) { cancelAnimationFrame(RS_HOT_RAF); RS_HOT_RAF = 0; }
   RS_HOT_PEND = null;
 }
-function rsSyncDetail(items, desk) {
+function rsSyncDetail(items) {
   var detail = el('rsDetail'); if (!detail) return;
-  if (desk || !RS_OPEN) {
+  if (!RS_OPEN) {
     detail.classList.remove('is-on'); detail.removeAttribute('data-rs-tab');
     RS_DETAIL_FOR = null;
     return;
@@ -7573,40 +7561,28 @@ function rsSyncCurtain() {
   var items = document.querySelectorAll('.rs-curtain .rs-item');
   if (!items.length) return;
   var cur = (typeof TRIP_EXT !== 'undefined') ? TRIP_EXT : null;
-  var desk = rsIsDesktop();
   items.forEach(function (it) {
     var tab = it.getAttribute('data-rs-tab');
     var open = (RS_OPEN === tab);
-    var hot = desk && (RS_HOT === tab);
     var body = it.querySelector('.rs-body');
     var btn = it.querySelector('.rs-bar');
-    /* [2026-12-29 #50068 성능] 바뀐 값만 DOM에 반영 (classList/attr 무효 쓰기 제거) */
+    /* [2026-12-29 #50068 성능] 바뀐 값만 DOM에 반영 (classList/attr 무효 쓰기 제거)
+       [2026-12-30 #51181] PC도 is-hot 없음 — 카드 내부 .rs-body 는 전 뷰포트 display:none(항상 inert) */
     if (it.classList.contains('is-open') !== open) it.classList.toggle('is-open', open);
-    if (it.classList.contains('is-hot') !== hot) it.classList.toggle('is-hot', hot);
+    if (it.classList.contains('is-hot')) it.classList.remove('is-hot');
     if (it.classList.contains('is-current') !== (cur === tab)) it.classList.toggle('is-current', cur === tab);
     if (btn) { var ae = open ? 'true' : 'false'; if (btn.getAttribute('aria-expanded') !== ae) btn.setAttribute('aria-expanded', ae); }
     if (body) {
-      var show = desk ? (hot || open) : false;
-      var ah = show ? 'false' : 'true';
-      if (body.getAttribute('aria-hidden') !== ah) body.setAttribute('aria-hidden', ah);
-      try { if (body.inert !== !show) body.inert = !show; } catch (e) {}
+      if (body.getAttribute('aria-hidden') !== 'true') body.setAttribute('aria-hidden', 'true');
+      try { if (body.inert !== true) body.inert = true; } catch (e) {}
     }
   });
-  rsSyncDetail(items, desk);
+  rsSyncDetail(items);
 }
 function rsCurtainClick(tab) {
-  if (rsIsDesktop()) {
-    /* PC: 클릭 = 해당 보드로 이동 + 보드 상단까지 스크롤 (호버 확장은 그대로) */
-    RS_OPEN = tab;
-    if (typeof TRIP_EXT !== 'undefined' && TRIP_EXT !== tab) tripMainTab(tab);
-    else rsSyncCurtain();
-    setTimeout(function () {
-      var pid = (typeof IA_PANEL !== 'undefined' && IA_PANEL[tab]) || null;
-      if (pid) tripScroll(pid);
-    }, 70);
-    return;
-  }
-  /* 태블릿·모바일: 클릭 = 그리드 아래 상세 펼침/접힘 토글 + 해당 보드 전환 */
+  /* [2026-12-30 #51181] 전 뷰포트 통일 — 6칸은 폭 고정, 클릭/키보드 선택 시
+     그리드 바로 아래 전체 폭 .rs-detail 패널을 해당 카드 색으로 열고(같은 카드 재클릭 = 닫기)
+     해당 보드로 전환. 폭·높이를 미리 재는 단계가 없어 리플로우 0. */
   if (RS_OPEN === tab) {
     RS_OPEN = null;
     rsSyncCurtain();
@@ -7618,7 +7594,7 @@ function rsCurtainClick(tab) {
   } else {
     rsSyncCurtain();
   }
-  setTimeout(function () { if (!rsIsDesktop() && RS_OPEN === tab) tripScroll('rsDetail'); }, 90);
+  setTimeout(function () { if (RS_OPEN === tab) tripScroll('rsDetail'); }, 90);
 }
 function rsCurtainInit() {
   var deck = el('rsDeck'); if (!deck) return;
