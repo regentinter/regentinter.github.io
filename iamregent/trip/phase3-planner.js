@@ -73,6 +73,10 @@
       straight: '직선 {km}', fromPrev: '이전 곳에서 직선 {km}',
       lunch: '점심', dinner: '저녁', mustEat: '꼭 먹어야 할 곳', autoEat: '동선 근처 추천',
       dayStops: '{n}곳 · 직선 이동 약 {km}', anchor: '앵커',
+      dayTime: '총 약 {t} · {n}곳 (이동 포함)',
+      optionalTitle: '시간 남으면 가볼 곳 (선택 · 추가 후보)',
+      optionalSub: '하루 시간 예산(체류 + 이동)을 넘어서 접어 둔 곳이에요. 하루 일정을 줄이거나 여행 일수를 늘리면 정식 일정에 넣을 수 있어요.',
+      extraMust: '꼭 가야 할 곳', extraEat: '꼭 먹어야 할 곳',
       freeDay: '자유 일정 · 호텔 주변', freeDayD: '남은 방문지가 없어 호텔 주변에서 가볍게 보내는 날로 제안해요. 쇼핑·카페를 자유롭게 넣어 보세요.',
       day1Note: '도착일 — 오후 일정만 가볍게 배치했어요.', lastNote: '귀국일 — 국제선 출발 3시간 전 공항 도착을 권장해요.',
       outTip: '호텔에서 짐을 챙겨 추천 정류장(또는 서울역 AREX)으로 이동해요.',
@@ -131,6 +135,10 @@
       straight: 'straight {km}', fromPrev: 'straight {km} from previous stop',
       lunch: 'Lunch', dinner: 'Dinner', mustEat: 'Must-eat', autoEat: 'Nearby recommendation',
       dayStops: '{n} places · about {km} straight-line', anchor: 'Anchor',
+      dayTime: 'Total ~{t} · {n} stops (incl. transit)',
+      optionalTitle: 'Optional extra stops if time permits',
+      optionalSub: 'These were set aside because they exceed a day\'s time budget (visit + transit). Shorten a day\'s picks or add a day to fit them in.',
+      extraMust: 'Must-go', extraEat: 'Must-eat',
       freeDay: 'Free day · around the hotel', freeDayD: 'No places left to assign — a light day around your hotel. Add shopping or a café freely.',
       day1Note: 'Arrival day — only a light afternoon route.', lastNote: 'Departure day — arrive at the airport 3 hours before your international flight.',
       outTip: 'Take your luggage from the hotel to the recommended stop (or AREX at Seoul Station).',
@@ -189,6 +197,10 @@
       straight: 'เส้นตรง {km}', fromPrev: 'จากจุดก่อนหน้า เส้นตรง {km}',
       lunch: 'มื้อกลางวัน', dinner: 'มื้อเย็น', mustEat: 'ร้านที่ต้องกิน', autoEat: 'แนะนำใกล้เส้นทาง',
       dayStops: '{n} แห่ง · ระยะเส้นตรงรวมประมาณ {km}', anchor: 'จุดหลัก',
+      dayTime: 'รวมประมาณ {t} · {n} แห่ง (รวมเดินทาง)',
+      optionalTitle: 'สถานที่สำรองหากมีเวลา (ตัวเลือก · เพิ่มเติม)',
+      optionalSub: 'สถานที่ที่เกินงบเวลาของแต่ละวัน (เวลาเที่ยว + เดินทาง) จึงพับเก็บไว้ ไว้ — ถ้าจะใส่ในแผนจริง ลดจำนวนสถานที่ต่อวันหรือเพิ่มจำนวนวันได้',
+      extraMust: 'ที่ต้องไป', extraEat: 'ที่ต้องกิน',
       freeDay: 'วันว่าง · รอบโรงแรม', freeDayD: 'ไม่มีสถานที่เหลือให้จัดแล้ว — แนะนำเป็นวันสบายๆ รอบโรงแรม ช้อปปิ้งหรือคาเฟ่ได้ตามใจ',
       day1Note: 'วันถึงเกาหลี — จัดเฉพาะช่วงบ่ายแบบเบาๆ', lastNote: 'วันกลับ — ควรถึงสนามบินก่อนเที่ยวบินระหว่างประเทศออก 3 ชั่วโมง',
       outTip: 'เก็บกระเป๋าที่โรงแรมแล้วไปป้ายที่แนะนำ (หรือ AREX ที่สถานีโซล)',
@@ -250,14 +262,14 @@
   var AREX_STOP = { no: 'AREX', fare: 13000, name: { ko: '서울역 (AREX 직통열차)', en: 'Seoul Station (AREX Express)', th: 'สถานีโซล (AREX ด่วน)' }, lat: 37.5547, lng: 126.9707 };
 
   var EATS = [
-    { id: 'kyoja', name: { ko: '명동교자 본점', en: 'Myeongdong Kyoja (Main)', th: 'มยองดงเกียวจา (สาขาหลัก)' }, area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, lat: 37.561182, lng: 126.986097 },
-    { id: 'yujeong', name: { ko: '유정식당', en: 'Yujeong Restaurant', th: 'ยูจองซิกดัง' }, area: { ko: '논현·학동', en: 'Nonhyeon·Hakdong', th: 'นนฮยอน·ฮักดง' }, lat: 37.518366, lng: 127.028067 },
-    { id: 'mindari', name: { ko: '능동미나리 성수', en: 'Neungdong Minari Seongsu', th: 'นึงดงมินารี ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.542767, lng: 127.05397 },
-    { id: 'gwangjang', name: { ko: '광장시장 먹자골목', en: 'Gwangjang Market Food Alley', th: 'ซอยอาหาร 광จัง มาร์เก็ต' }, area: { ko: '종로·광장시장', en: 'Jongno·Gwangjang', th: 'จงโน·광จัง' }, lat: 37.5700, lng: 126.9996 },
-    { id: 'euljiro', name: { ko: '을지로 노가리골목', en: 'Euljiro Nogari Alley', th: 'ซอยโนการี อึลจีโร' }, area: { ko: '을지로', en: 'Euljiro', th: 'อึลจีโร' }, lat: 37.5662, lng: 126.9908 },
-    { id: 'namdaemun', name: { ko: '남대문시장 칼국수 골목', en: 'Namdaemun Market Kalguksu Alley', th: 'ซอยบะหมี่น้ำ남แดมุน มาร์เก็ต' }, area: { ko: '남대문', en: 'Namdaemun', th: 'นัมแดมุน' }, lat: 37.5590, lng: 126.9775 },
-    { id: 'seongsu_cafe', name: { ko: '성수 연무장길 카페·베이커리', en: 'Seongsu Yeonmujang-gil Café & Bakery', th: 'คาเฟ่·เบเกอรี ยอนมูจังกิล ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.5430, lng: 127.0545 },
-    { id: 'hongdae', name: { ko: '홍대 걷고싶은거리 먹자골목', en: 'Hongdae Food Street', th: 'ซอยอาหารฮงแด' }, area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, lat: 37.5558, lng: 126.9235 }
+    { id: 'kyoja', slot: 'lunch', name: { ko: '명동교자 본점', en: 'Myeongdong Kyoja (Main)', th: 'มยองดงเกียวจา (สาขาหลัก)' }, area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, lat: 37.561182, lng: 126.986097 },
+    { id: 'yujeong', slot: 'both', name: { ko: '유정식당', en: 'Yujeong Restaurant', th: 'ยูจองซิกดัง' }, area: { ko: '논현·학동', en: 'Nonhyeon·Hakdong', th: 'นนฮยอน·ฮักดง' }, lat: 37.518366, lng: 127.028067 },
+    { id: 'mindari', slot: 'both', name: { ko: '능동미나리 성수', en: 'Neungdong Minari Seongsu', th: 'นึงดงมินารี ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.542767, lng: 127.05397 },
+    { id: 'gwangjang', slot: 'both', name: { ko: '광장시장 먹자골목', en: 'Gwangjang Market Food Alley', th: 'ซอยอาหาร 광จัง มาร์เก็ต' }, area: { ko: '종로·광장시장', en: 'Jongno·Gwangjang', th: 'จงโน·광จัง' }, lat: 37.5700, lng: 126.9996 },
+    { id: 'euljiro', slot: 'dinner', name: { ko: '을지로 노가리골목', en: 'Euljiro Nogari Alley', th: 'ซอยโนการี อึลจีโร' }, area: { ko: '을지로', en: 'Euljiro', th: 'อึลจีโร' }, lat: 37.5662, lng: 126.9908 },
+    { id: 'namdaemun', slot: 'lunch', name: { ko: '남대문시장 칼국수 골목', en: 'Namdaemun Market Kalguksu Alley', th: 'ซอยบะหมี่น้ำ남แดมุน มาร์เก็ต' }, area: { ko: '남대문', en: 'Namdaemun', th: 'นัมแดมุน' }, lat: 37.5590, lng: 126.9775 },
+    { id: 'seongsu_cafe', slot: 'lunch', name: { ko: '성수 연무장길 카페·베이커리', en: 'Seongsu Yeonmujang-gil Café & Bakery', th: 'คาเฟ่·เบเกอรี ยอนมูจังกิล ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.5430, lng: 127.0545 },
+    { id: 'hongdae', slot: 'dinner', name: { ko: '홍대 걷고싶은거리 먹자골목', en: 'Hongdae Food Street', th: 'ซอยอาหารฮงแด' }, area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, lat: 37.5558, lng: 126.9235 }
   ];
 
   var MUST_BUY = [
@@ -349,40 +361,50 @@
     return HOTEL_BY_ID[state.hotel] || null;
   }
 
-  // ---------------- custom hotel geocode (Kakao services — 실패해도 조용히 폴백) ----------------
+  // ---------------- custom hotel geocode (Kakao services 지연 로드 — 실패해도 조용히 폴백) ----------------
   function geocodeCustom(qAddr, qName, cb) {
-    var K = w.kakao, Svc = K && K.maps && K.maps.services;
-    if (!Svc || (!qAddr && !qName)) { cb(null); return; }
+    if (!qAddr && !qName) { cb(null); return; }
     var done = false;
     function fin(lat, lng) {
       if (done) return; done = true;
       if (lat !== null && lat !== undefined && lng !== null && lng !== undefined && isFinite(+lat) && isFinite(+lng)) cb({ lat: +lat, lng: +lng });
       else cb(null);
     }
-    function keyword(q) {
-      if (!Svc.Places) { fin(null); return; }
+    setTimeout(function () { fin(null); }, 9000);
+    function run(Svc) {
+      if (done) return;
+      if (!Svc) { fin(null); return; }
+      var placed = false;
+      function keyword(q) {
+        if (!Svc.Places) { fin(null); return; }
+        try {
+          var ps = new Svc.Places();
+          ps.keywordSearch(q, function (r, st) {
+            if (placed) return; placed = true;
+            if (st === Svc.Status.OK && r && r.length) fin(r[0].y, r[0].x); else fin(null);
+          });
+        } catch (e) { if (!placed) { placed = true; fin(null); } }
+      }
       try {
-        var ps = new Svc.Places();
-        ps.keywordSearch(q, function (r, st) {
-          if (st === Svc.Status.OK && r && r.length) fin(r[0].y, r[0].x); else fin(null);
-        });
-      } catch (e) { fin(null); }
+        if (Svc.Geocoder && qAddr) {
+          var gc = new Svc.Geocoder();
+          gc.addressSearch(qAddr, function (res, status) {
+            if (placed) return; placed = true;
+            if (status === Svc.Status.OK && res && res.length) fin(res[0].y, res[0].x); else keyword(qAddr);
+          });
+        } else keyword(qName || qAddr);
+      } catch (e2) { if (!placed) { placed = true; fin(null); } }
     }
-    try {
-      if (Svc.Geocoder && qAddr) {
-        var gc = new Svc.Geocoder();
-        gc.addressSearch(qAddr, function (res, status) {
-          /* 주소를 넣었다면 이름으로 다른 동네를 찾지 않는다 — 주소 검색 실패 시 입력한 주소 문자열만 키워드로 한 번 더 */
-          if (status === Svc.Status.OK && res && res.length) fin(res[0].y, res[0].x); else keyword(qAddr);
-        });
-      } else keyword(qName || qAddr);
-      setTimeout(function () { fin(null); }, 5000);
-    } catch (e2) { fin(null); }
+    var K = w.kakao, Svc0 = K && K.maps && K.maps.services && K.maps.services.Geocoder ? K.maps.services : null;
+    if (Svc0) { run(Svc0); return; }
+    if (w.IamregentTripGeo && w.IamregentTripGeo.load) {
+      w.IamregentTripGeo.load().then(function (Svc) { run(Svc); }).catch(function () { fin(null); });
+    } else { fin(null); }
   }
 
   // ---------------- clustering ----------------
   function nodeFromSpot(s, must) {
-    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko) };
+    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, durMin: +s.durMin || 0, actType: s.actType || '', meal: s.meal || '', kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko) };
   }
 
   function clusterNodes(nodes, hotel, maxClusters) {
@@ -450,6 +472,65 @@
     return centroid(day.stops);
   }
 
+  /* [2026-12-30 #51841 #51860] 현실 시간 예산 helper — 추천 체류시간(durMin) + 이동 추정 */
+  function estTransitMin(m) {
+    if (!isFinite(m)) return 0;
+    var km = m / 1000;
+    if (km <= 1.2) return Math.max(4, Math.round(km * 12));
+    return Math.min(95, Math.round(5 + km * 3.1));
+  }
+  function durOfNode(n) {
+    var d = +n.durMin; if (d > 0) return d;
+    var fb = { bts: 45, cafe: 60, beauty: 45, food: 60, experience: 90, kdrama: 30, nightlife: 120, fortune: 60, other: 45 };
+    return fb[n.cat] || 45;
+  }
+  /* Day 1(도착일): 주간 06–22 → 최대 3~4곳 · 5시간 이내 / 심야 22–06 → 최대 1~2곳 · 2.5시간 이내
+     일반일(Day 2+): 체류+이동 합쳐 하루 7.5시간 이내 · 최대 6곳 */
+  function dayBudget(day, night) {
+    if (day.isFirst) return night ? { budget: 150, maxStops: 2 } : { budget: 300, maxStops: 4 };
+    return { budget: 450, maxStops: 6 };
+  }
+  function fmtDurTotal(m) {
+    m = Math.max(0, Math.round(m || 0));
+    var hh = Math.floor(m / 60), mm = m % 60, Lg = L();
+    if (Lg === 'en') { if (hh <= 0) return mm + ' min'; return hh + ' hr' + (mm ? ' ' + mm + ' min' : ''); }
+    if (Lg === 'th') { if (hh <= 0) return mm + ' นาที'; return hh + ' ชม.' + (mm ? ' ' + mm + ' นาที' : ''); }
+    if (hh <= 0) return mm + '분';
+    return hh + '시간' + (mm ? ' ' + mm + '분' : '');
+  }
+  function fmtSpotDur(m) {
+    m = +m || 0; if (!m) return '';
+    var Lg = L();
+    if (Lg === 'en') { if (m < 60) return '~' + m + ' min'; return '~' + String(Math.round((m / 60) * 10) / 10).replace(/\.0$/, '') + ' hr'; }
+    if (Lg === 'th') { if (m < 60) return '~' + m + ' นาที'; return '~' + String(Math.round((m / 60) * 10) / 10).replace(/\.0$/, '') + ' ชม.'; }
+    if (m < 60) return '약 ' + m + '분';
+    return '약 ' + String(Math.round((m / 60) * 10) / 10).replace(/\.0$/, '') + '시간';
+  }
+  var P_ACT = {
+    photo: { ico: '📸', label: { ko: '포토스팟', en: 'Photo spot', th: 'จุดถ่ายรูป' } },
+    activity: { ico: '🎭', label: { ko: '체험·액티비티', en: 'Activity', th: 'กิจกรรม' } },
+    shopping: { ico: '🛍️', label: { ko: '쇼핑', en: 'Shopping', th: 'ช้อปปิ้ง' } },
+    cafe: { ico: '☕', label: { ko: '카페', en: 'Café', th: 'คาเฟ่' } },
+    food: { ico: '🍽️', label: { ko: '식사', en: 'Meal', th: 'มื้ออาหาร' } },
+    club: { ico: '🎧', label: { ko: '클럽', en: 'Club', th: 'คลับ' } },
+    fortune: { ico: '🔮', label: { ko: '방송 권역', en: 'Broadcast area', th: 'พื้นที่รายการ' } }
+  };
+  var P_MEAL = {
+    lunch: { ico: '🍽️', label: { ko: '점심 추천', en: 'Lunch', th: 'มื้อกลางวัน' } },
+    dinner: { ico: '🌙', label: { ko: '저녁 추천', en: 'Dinner', th: 'มื้อเย็น' } },
+    both: { ico: '🍽️', label: { ko: '점심·저녁 OK', en: 'Lunch · Dinner', th: 'กลางวัน·เย็น' } }
+  };
+  function plMetaHTML(s) {
+    if (!s) return '';
+    var Lg = L(), out = [];
+    if (s.durMin) out.push('<span class="pl-mbadge pl-mbadge-dur" data-pl-dur="' + s.durMin + '">⏱ ' + h(fmtSpotDur(s.durMin)) + '</span>');
+    var a = P_ACT[s.actType];
+    if (a) out.push('<span class="pl-mbadge pl-mbadge-act" data-pl-act="' + h(s.actType) + '">' + a.ico + ' ' + h(a.label[Lg] || a.label.ko) + '</span>');
+    var m = P_MEAL[s.meal];
+    if (m) out.push('<span class="pl-mbadge pl-mbadge-meal" data-pl-mealtype="' + h(s.meal) + '">' + m.ico + ' ' + h(m.label[Lg] || m.label.ko) + '</span>');
+    return out.length ? '<div class="pl-badges">' + out.join('') + '</div>' : '';
+  }
+
   // ---------------- airport bus vs k.ride taxi ----------------
   function airportCompare(hotel, party, night) {
     var bus = null, busD = Infinity;
@@ -482,6 +563,7 @@
     if (!hotel) return null;
     var party = state.party === '4' ? 4 : 2;
     var days = +state.days || 4;
+    var night = state.time === 'night';
     var nodes = [];
     spots.forEach(function (s) {
       if (state.must.indexOf(s.id) !== -1) nodes.push(nodeFromSpot(s, true));
@@ -507,34 +589,114 @@
     }
     var planDays = [];
     for (var dn = 1; dn <= days; dn++) {
-      var cl = (dn <= targetClusters && ordered.length) ? (ordered[dn - 1] || null) : null;
-      var day = { n: dn, stops: [], lunch: null, dinner: null, buys: [], isLast: dn === days, isFirst: dn === 1, emptyDay: !cl };
-      if (cl) {
-        var prevDay = planDays.length ? planDays[planDays.length - 1] : null;
-        var start = (dn === 1 || !prevDay || !prevDay.stops.length) ? hotel : prevDay.stops[prevDay.stops.length - 1];
-        day.stops = orderStops(cl, start);
-      }
-      planDays.push(day);
+      planDays.push({ n: dn, stops: [], lunch: null, dinner: null, lunchCovered: false, dinnerCovered: false, timeMin: 0, buys: [], isLast: dn === days, isFirst: dn === 1, emptyDay: true });
     }
-    // Must-eat → nearest day's lunch/dinner slot; then fill empty slots with nearby verified EATS
-    var usedEat = {};
+    function copyNode(n, prev) {
+      var copy = {}; for (var k in n) if (Object.prototype.hasOwnProperty.call(n, k)) copy[k] = n[k];
+      copy.fromPrevM = distM(prev, n);
+      copy.transitMin = estTransitMin(copy.fromPrevM);
+      copy.durMin = durOfNode(n);
+      return copy;
+    }
+    function mealCap(n) { return n.meal || ''; }
+    function canMealFit(day, mk) {
+      if (!mk) return true;
+      if (mk === 'lunch') return !day.lunchCovered;
+      if (mk === 'dinner') return !day.dinnerCovered;
+      if (mk === 'both') return !(day.lunchCovered && day.dinnerCovered);
+      return true;
+    }
+    function markMeal(day, mk) {
+      if (mk === 'lunch') day.lunchCovered = true;
+      else if (mk === 'dinner') day.dinnerCovered = true;
+      else if (mk === 'both') { if (!day.lunchCovered) day.lunchCovered = true; else day.dinnerCovered = true; }
+    }
+    /* 하루 시간 예산(체류+이동) 안에서만 담는다 — 넘치면 overflow 로 (버리지 않음) */
+    function packDay(day, list) {
+      var cap = dayBudget(day, night);
+      var kept = [], over = [], t = 0, prev = hotel;
+      list.forEach(function (n) {
+        var mk = mealCap(n);
+        if (!canMealFit(day, mk)) { over.push(n); return; }
+        var c = copyNode(n, prev);
+        if (kept.length >= cap.maxStops || t + c.transitMin + c.durMin > cap.budget) { over.push(n); return; }
+        kept.push(c); t += c.transitMin + c.durMin; prev = n; markMeal(day, mk);
+      });
+      day.stops = kept; day.timeMin = t; day.emptyDay = !kept.length;
+      return over;
+    }
+    var overflow = [];
+    for (var di = 0; di < days - 1; di++) {
+      var day = planDays[di];
+      var cl = ordered[di] || [];
+      var orderedNodes = cl.length ? orderStops(cl, hotel) : [];
+      overflow = overflow.concat(packDay(day, orderedNodes));
+    }
+    /* 남은 후보를 다른 날의 남는 시간·빈 식사 슬롯에 배정 (가까운 순) */
+    for (var fi = 0; fi < days - 1 && overflow.length; fi++) {
+      var fday = planDays[fi];
+      var capF = dayBudget(fday, night);
+      var added = true;
+      while (added && overflow.length && fday.stops.length < capF.maxStops) {
+        added = false;
+        var prevF = fday.stops.length ? fday.stops[fday.stops.length - 1] : hotel;
+        var idxs = overflow.map(function (x, i) { return i; }).sort(function (a, b) { return distM(prevF, overflow[a]) - distM(prevF, overflow[b]); });
+        for (var q = 0; q < idxs.length; q++) {
+          var cand = overflow[idxs[q]];
+          var mkF = mealCap(cand);
+          if (!canMealFit(fday, mkF)) continue;
+          var cc = copyNode(cand, prevF);
+          if (fday.timeMin + cc.transitMin + cc.durMin > capF.budget) continue;
+          fday.stops.push(cc); fday.timeMin += cc.transitMin + cc.durMin; markMeal(fday, mkF);
+          overflow.splice(idxs[q], 1); fday.emptyDay = false; added = true; break;
+        }
+      }
+    }
+    /* 식사 슬롯 — 하루 점심 1 · 저녁 1 최대. 이미 그 날 방문지(식당)가 점심/저녁을 맡으면 그 슬롯은 비운다 */
+    var usedEat = {}, extraEats = [];
+    function stopIdsInDay(d) { var m = {}; d.stops.forEach(function (s) { m[s.id] = 1; }); return m; }
+    function eatSlotPrefs(e) {
+      if (e.slot === 'dinner') return ['dinner', 'lunch'];
+      if (e.slot === 'lunch') return ['lunch', 'dinner'];
+      return ['lunch', 'dinner'];
+    }
     var eatMust = EATS.filter(function (e) { return state.eat.indexOf(e.id) !== -1; });
     eatMust.forEach(function (e) {
+      var isStop = planDays.some(function (d) { return d.stops.some(function (s) { return s.id === e.id; }); });
+      if (isStop) { usedEat[e.id] = 1; return; }
       var slotDays = planDays.filter(function (x) { return !(x.isLast && !x.stops.length); });
       slotDays.sort(function (a, b) { return distM(dayCenter(a, hotel), e) - distM(dayCenter(b, hotel), e); });
-      for (var k = 0; k < slotDays.length; k++) {
+      var placed = false;
+      for (var k = 0; k < slotDays.length && !placed; k++) {
         var dd = slotDays[k];
-        if (!dd.lunch) { dd.lunch = { item: e, kind: 'must' }; usedEat[e.id] = 1; break; }
-        if (!dd.dinner) { dd.dinner = { item: e, kind: 'must' }; usedEat[e.id] = 1; break; }
+        if (dd.isFirst && night) continue;
+        var prefs = eatSlotPrefs(e);
+        for (var pi = 0; pi < prefs.length && !placed; pi++) {
+          var slot = prefs[pi];
+          if (slot === 'lunch' && (dd.lunch || dd.lunchCovered)) continue;
+          if (slot === 'dinner' && (dd.dinner || dd.dinnerCovered)) continue;
+          var ids = stopIdsInDay(dd); if (ids[e.id]) continue;
+          dd[slot] = { item: e, kind: 'must' }; usedEat[e.id] = 1; placed = true;
+        }
       }
+      if (!placed) extraEats.push({ item: e, kind: 'must' });
     });
     planDays.forEach(function (day) {
       if (day.isLast && !day.stops.length) return;
+      if (day.isFirst && night) return;   /* 심야 도착일은 자동 식사 슬롯 없음 */
+      if (day.isLast) return;
       var c = dayCenter(day, hotel);
       ['lunch', 'dinner'].forEach(function (slot) {
         if (day[slot]) return;
+        if (slot === 'lunch' && day.lunchCovered) return;
+        if (slot === 'dinner' && day.dinnerCovered) return;
+        var ids = stopIdsInDay(day);
         var pick = null, pd = Infinity;
-        EATS.forEach(function (e) { if (usedEat[e.id]) return; var dm = distM(c, e); if (dm < pd) { pd = dm; pick = e; } });
+        EATS.forEach(function (e) {
+          if (usedEat[e.id] || ids[e.id]) return;
+          if (e.slot && e.slot !== 'both' && e.slot !== slot) return;
+          var dm = distM(c, e); if (dm < pd) { pd = dm; pick = e; }
+        });
         if (!pick) return;
         usedEat[pick.id] = 1;
         day[slot] = { item: pick, kind: 'auto' };
@@ -554,12 +716,14 @@
       });
       day.buys = buys;
     });
-    var eatCount = 0; planDays.forEach(function (x) { if (x.lunch) eatCount++; if (x.dinner) eatCount++; });
+    var eatCount = 0, placedStops = 0;
+    planDays.forEach(function (x) { if (x.lunch) eatCount++; if (x.dinner) eatCount++; placedStops += x.stops.length; });
     return {
-      hotel: hotel, party: party, night: state.time === 'night', days: days,
+      hotel: hotel, party: party, night: night, days: days,
       planDays: planDays, clusters: clusters.map(function (c) { return c.map(function (n) { return n.id; }); }),
-      airport: airportCompare(hotel, party, state.time === 'night'),
-      counts: { stops: nodes.length, eats: eatCount },
+      airport: airportCompare(hotel, party, night),
+      optional: overflow.slice(), extraEats: extraEats.slice(),
+      counts: { stops: placedStops, eats: eatCount, selected: nodes.length, optional: overflow.length + extraEats.length },
       custom: { must: state.cm.slice(), want: state.cw.slice(), eat: state.ce.slice() }
     };
   }
@@ -744,8 +908,10 @@
   function renderDayHTML(day, p) {
     var a = p.airport, hotel = p.hotel;
     var totalM = 0;
-    day.stops.forEach(function (s, i) { if (day.isFirst || i > 0) totalM += s.fromPrevM; });
-    var sub = day.stops.length ? tf(T('dayStops'), { n: day.stops.length, km: fmtKm(totalM) }) : (day.isLast ? T('lastNote') : tf(T('dayStops'), { n: 0, km: '0m' }));
+    day.stops.forEach(function (s) { totalM += (s.fromPrevM || 0); });
+    var sub = day.stops.length
+      ? tf(T('dayTime'), { t: fmtDurTotal(day.timeMin || 0), n: day.stops.length })
+      : (day.isLast ? T('lastNote') : tf(T('dayStops'), { n: 0, km: '0m' }));
     var html = '<article class="pl-day' + (day.isFirst ? ' pl-day-1' : '') + '" data-pl-day="' + day.n + '">' +
       '<div class="pl-day-h"><span class="pl-day-n">' + h(tf(T('dayN'), { n: day.n })) + '</span>' +
       '<div><h4>' + h(dayTitle(day, p)) + '</h4><p>' + h(sub) + '</p></div></div>' +
@@ -770,6 +936,7 @@
       html += '<div class="pl-row2 pl-stop" data-pl-stop="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '">' +
         '<span class="pl-ic" aria-hidden="true">' + (s.cat === 'bts' ? '💜' : (s.cat === 'food' ? '🍽️' : (s.cat === 'beauty' ? '💄' : (s.cat === 'cafe' ? '☕' : (s.cat === 'experience' ? '🎭' : '📍'))))) + '</span>' +
         '<div class="pl-tx"><b>' + h(hl(s.name)) + '</b><small>' + h(hl(s.area)) + ' · ' + h(distTxt) + '</small>' +
+        plMetaHTML(s) +
         (s.must ? '<span class="pl-tag must">' + h(T('anchor')) + '</span>' : '') + '</div>' +
         '<a class="pl-mlink" href="' + h(s.kakaoToUrl) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
       if (i === 0 && day.lunch) { html += mealRow(day, 'lunch', p); lunchDone = true; }
@@ -797,6 +964,31 @@
     return html;
   }
 
+  function plOptionalHTML(p) {
+    var opts = p.optional || [], eats = p.extraEats || [];
+    if (!opts.length && !eats.length) return '';
+    var icoOf = function (c) { return c === 'bts' ? '💜' : (c === 'food' ? '🍽️' : (c === 'beauty' ? '💄' : (c === 'cafe' ? '☕' : (c === 'experience' ? '🎭' : (c === 'nightlife' ? '🎧' : (c === 'fortune' ? '🔮' : '📍')))))); };
+    var rows = opts.map(function (s) {
+      return '<div class="pl-row2 pl-stop pl-opt" data-pl-opt="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '">' +
+        '<span class="pl-ic" aria-hidden="true">' + icoOf(s.cat) + '</span>' +
+        '<div class="pl-tx"><b>' + h(hl(s.name)) + '</b><small>' + h(hl(s.area)) + '</small>' + plMetaHTML(s) +
+        (s.must ? '<span class="pl-tag must">' + h(T('extraMust')) + '</span>' : '') + '</div>' +
+        '<a class="pl-mlink" href="' + h(s.kakaoToUrl || kakaoSearch(s.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
+    }).join('');
+    var erows = eats.map(function (x) {
+      return '<div class="pl-row2 pl-meal pl-opt" data-pl-opt-eat="' + h(x.item.id) + '">' +
+        '<span class="pl-ic" aria-hidden="true">🍽️</span>' +
+        '<div class="pl-tx"><b>' + h(hl(x.item.name)) + '</b><small>' + h(hl(x.item.area)) + '</small>' +
+        '<span class="pl-tag must">' + h(T('extraEat')) + '</span></div>' +
+        '<a class="pl-mlink" href="' + h(kakaoSearch(x.item.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
+    }).join('');
+    var n = opts.length + eats.length;
+    return '<details class="pl-extra" id="plExtra" data-pl-extra="' + n + '">' +
+      '<summary>⏳ <span>' + h(T('optionalTitle')) + '</span> <b class="pl-extra-n">' + n + '</b></summary>' +
+      '<p class="pl-extra-sub">' + h(T('optionalSub')) + '</p>' +
+      '<div class="pl-extra-list">' + rows + erows + '</div></details>';
+  }
+
   function renderResultHTML() {
     if (!plan) {
       return '<div class="pl-empty"><b>' + h(T('previewTitle')) + '</b>' + h(T('previewBody')) + '</div>';
@@ -806,8 +998,10 @@
       '<span>' + h(tf(T('summary'), { d: p.days, s: p.counts.stops, e: p.counts.eats })) + '</span>' +
       (p.hotel && p.hotel.custom && p.hotel.addr ? '<span>📍 ' + h(p.hotel.addr) + '</span>' : '') +
       (p.hotel && p.hotel.approx ? '<span class="pl-approx">' + h(T('customHotelApprox')) + '</span>' : '') +
-      (p.counts.stops === 0 ? '<span>' + h(T('noStops')) + '</span>' : '') + '</div>';
+      (p.counts.stops === 0 ? '<span>' + h(T('noStops')) + '</span>' : '') +
+      ((p.counts && p.counts.optional) ? '<span class="pl-opt-count" data-pl-opt-count="' + p.counts.optional + '">⏳ ' + h(T('optionalTitle')) + ' +' + p.counts.optional + '</span>' : '') + '</div>';
     p.planDays.forEach(function (day) { html += renderDayHTML(day, p); });
+    html += plOptionalHTML(p);
     var cust = [];
     p.custom.must.forEach(function (v) { cust.push({ v: v, k: T('mustGo') }); });
     p.custom.want.forEach(function (v) { cust.push({ v: v, k: T('wantGo') }); });

@@ -1,12 +1,12 @@
-/* I am Trip Regent · 카카오 클러스터 지도 데이터 (자동 생성: build_spots_data.py)
-   · 35곳 (핫플 32 + 운명전쟁49 권역 3 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+/* I am Trip Regent · 네이버 지도 v3 데이터 (자동 생성: build_spots_data.py)
+   · 38곳 (핫플 33 + 운명전쟁49 권역 5 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
    · region: all / seoul / gyeonggi / gangwon / busan / jeju / gyeongju-jeonju — 기본 선택 'seoul'(서울권)
    · 날짜: 2026-12-29 (권역 region 필드 · regions 정의 추가) */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
  "version": "2026-12-30",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739)",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층)",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -290,7 +290,10 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%9C%A0%EC%A0%95%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%8F%84%EC%82%B0%EB%8C%80%EB%A1%9C28%EA%B8%B8%2014",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%9C%A0%EC%A0%95%EC%8B%9D%EB%8B%B9,37.518366,127.028067",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 도산대로28길 14"
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 도산대로28길 14",
+   "durMin": 60,
+   "actType": "food",
+   "meal": "lunch"
   },
   {
    "id": "cafehyuga",
@@ -319,7 +322,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%B9%B4%ED%8E%98%20%ED%9C%B4%EA%B0%80%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%A1%9C119%EA%B8%B8%2016",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%B9%B4%ED%8E%98%20%ED%9C%B4%EA%B0%80,37.510723,127.030842",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현로119길 16"
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현로119길 16",
+   "durMin": 60,
+   "actType": "cafe"
   },
   {
    "id": "hybe",
@@ -348,7 +353,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%95%98%EC%9D%B4%EB%B8%8C%20%28HYBE%29%20%EC%9A%A9%EC%82%B0%20%EC%82%AC%EC%98%A5%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%ED%95%9C%EA%B0%95%EB%8C%80%EB%A1%9C%2042",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%95%98%EC%9D%B4%EB%B8%8C%20%28HYBE%29%20%EC%9A%A9%EC%82%B0%20%EC%82%AC%EC%98%A5,37.524651,126.964281",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 용산구 한강대로 42"
+   "coordSource": "maps geocode (Kakao Map) · 서울 용산구 한강대로 42",
+   "durMin": 20,
+   "actType": "photo"
   },
   {
    "id": "bluehouse",
@@ -377,7 +384,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/Blue%20House%20Nonhyeon%20%28%EB%85%BC%ED%98%84%20%ED%8C%8C%EB%9E%80%EC%A7%91%29%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EB%85%BC%ED%98%84%EB%8F%99%205-19%203%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/Blue%20House%20Nonhyeon%20%28%EB%85%BC%ED%98%84%20%ED%8C%8C%EB%9E%80%EC%A7%91%29,37.517355,127.024501",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현동 5-19 3층"
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 논현동 5-19 3층",
+   "durMin": 60,
+   "actType": "activity"
   },
   {
    "id": "dior",
@@ -405,7 +414,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%94%94%EC%98%AC%20%EC%84%B1%EC%88%98%20%28Dior%20Seongsu%20%2B%20Caf%C3%A9%20Dior%29%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A55%EA%B8%B8%207",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%94%94%EC%98%AC%20%EC%84%B1%EC%88%98%20%28Dior%20Seongsu%20%2B%20Caf%C3%A9%20Dior%29,37.544037,127.05248",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장5길 7"
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장5길 7",
+   "durMin": 90,
+   "actType": "cafe"
   },
   {
    "id": "lvcafe",
@@ -415,9 +426,9 @@
    "ai": true,
    "best": false,
    "name": {
-    "ko": "르 카페 루이 비통 (메종 서울 4층)",
-    "en": "Le Café Louis Vuitton (Maison Seoul 4F)",
-    "th": "Le Café Louis Vuitton (Maison Seoul ชั้น 4)"
+    "ko": "르 카페 루이 비통 (청담 · 메종 서울 4층)",
+    "en": "Le Café Louis Vuitton (Cheongdam · Maison Seoul 4F)",
+    "th": "Le Café Louis Vuitton (ชองดัม · Maison Seoul ชั้น 4)"
    },
    "area": {
     "ko": "청담",
@@ -434,7 +445,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%20%28%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5%29%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%95%95%EA%B5%AC%EC%A0%95%EB%A1%9C%20454%20%EB%A3%A8%EC%9D%B4%EB%B9%84%ED%86%B5%20%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%20%28%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5%29,37.525613,127.046226",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 압구정로 454 루이비통 메종 서울 4층"
+   "coordSource": "maps geocode (Kakao Map) · 서울 강남구 압구정로 454 루이비통 메종 서울 4층",
+   "durMin": 90,
+   "actType": "cafe"
   },
   {
    "id": "lvtheplace",
@@ -444,9 +457,9 @@
    "ai": true,
    "best": false,
    "name": {
-    "ko": "르 카페 루이 비통, LV 더 플레이스 서울",
-    "en": "Le Café Louis Vuitton, LV The Place Seoul",
-    "th": "Le Café Louis Vuitton, LV The Place Seoul"
+    "ko": "르 카페 루이 비통, LV 더 플레이스 서울 (명동 신세계 본점 더 리저브 4층)",
+    "en": "Le Café Louis Vuitton, LV The Place Seoul (Shinsegae Main, Myeongdong 4F)",
+    "th": "Le Café Louis Vuitton, LV The Place Seoul (Shinsegae สาขาหลัก เมียงดง ชั้น 4)"
    },
    "area": {
     "ko": "명동·회현",
@@ -463,7 +476,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%2C%20LV%20%EB%8D%94%20%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%86%8C%EA%B3%B5%EB%A1%9C%2063%20%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90%20%EB%8D%94%20%EB%A6%AC%EC%A0%80%EB%B8%8C%204%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%2C%20LV%20%EB%8D%94%20%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%84%9C%EC%9A%B8,37.560919,126.980979",
    "addrSource": "trip index.html HSP_SPOTS (2026-12-30 #51721)",
-   "coordSource": "Kakao Map place 1133788385 (서울 중구 소공로 63) · Google Maps 37.5609223,126.9811389 일치 · 2026-12-30"
+   "coordSource": "Kakao Map place 1133788385 (서울 중구 소공로 63) · Google Maps 37.5609223,126.9811389 일치 · 2026-12-30",
+   "durMin": 90,
+   "actType": "cafe"
   },
   {
    "id": "oyseongsu",
@@ -492,7 +507,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A57%EA%B8%B8%2013%20%28%ED%8C%A9%ED%86%A0%EB%A6%AC%EC%96%BC%20%EC%84%B1%EC%88%98%29",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81N%20%EC%84%B1%EC%88%98,37.544183,127.054483",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장7길 13 (팩토리얼 성수)"
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장7길 13 (팩토리얼 성수)",
+   "durMin": 45,
+   "actType": "shopping"
   },
   {
    "id": "oymyeongdong",
@@ -520,7 +537,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EB%AA%85%EB%8F%99%EA%B8%B8%2053%201~2%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%AA%85%EB%8F%99%20%ED%83%80%EC%9A%B4,37.564122,126.985157",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 중구 명동길 53 1~2층"
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 명동길 53 1~2층",
+   "durMin": 45,
+   "actType": "shopping"
   },
   {
    "id": "kyoja",
@@ -548,7 +567,10 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%ED%87%B4%EA%B3%84%EB%A1%9C%20129",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%AA%85%EB%8F%99%EA%B5%90%EC%9E%90%20%EB%B3%B8%EC%A0%90,37.561182,126.986097",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 중구 퇴계로 129"
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 퇴계로 129",
+   "durMin": 45,
+   "actType": "food",
+   "meal": "lunch"
   },
   {
    "id": "mindari",
@@ -577,7 +599,10 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%97%B0%EB%AC%B4%EC%9E%A5%EA%B8%B8%2042%201~2%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%8A%A5%EB%8F%99%EB%AF%B8%EB%82%98%EB%A6%AC%20%EC%84%B1%EC%88%98,37.542767,127.05397",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장길 42 1~2층"
+   "coordSource": "maps geocode (Kakao Map) · 서울 성동구 연무장길 42 1~2층",
+   "durMin": 60,
+   "actType": "food",
+   "meal": "both"
   },
   {
    "id": "hansamo",
@@ -616,7 +641,9 @@
     "ko": "iamregent 한사모 사전예약",
     "en": "iamregent Hansamo pre-booking",
     "th": "จองล่วงหน้า ฮันซาโม iamregent"
-   }
+   },
+   "durMin": 90,
+   "actType": "activity"
   },
   {
    "id": "gyeongbok",
@@ -644,7 +671,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EA%B2%BD%EB%B3%B5%EA%B6%81%20%ED%95%9C%EB%B3%B5%20%EC%B2%B4%ED%97%98%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%82%AC%EC%A7%81%EB%A1%9C%20161",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B2%BD%EB%B3%B5%EA%B6%81%20%ED%95%9C%EB%B3%B5%20%EC%B2%B4%ED%97%98,37.575904,126.976842",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 사직로 161"
+   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 사직로 161",
+   "durMin": 120,
+   "actType": "activity"
   },
   {
    "id": "strawberry",
@@ -685,7 +714,9 @@
     "en": "Farm phone booking 031-771-0551",
     "th": "จองทางโทรศัพท์กับฟาร์ม 031-771-0551"
    },
-   "phone": "031-771-0551"
+   "phone": "031-771-0551",
+   "durMin": 120,
+   "actType": "activity"
   },
   {
    "id": "hikr",
@@ -713,7 +744,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%95%98%EC%9D%B4%EC%BB%A4%20%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%20%28HiKR%20Ground%29%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%2040%20%ED%95%9C%EA%B5%AD%EA%B4%80%EA%B4%91%EA%B3%B5%EC%82%AC%201~5%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%95%98%EC%9D%B4%EC%BB%A4%20%EA%B7%B8%EB%9D%BC%EC%9A%B4%EB%93%9C%20%28HiKR%20Ground%29,37.568529,126.981627",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 중구 청계천로 40 한국관광공사 1~5층"
+   "coordSource": "maps geocode (Kakao Map) · 서울 중구 청계천로 40 한국관광공사 1~5층",
+   "durMin": 60,
+   "actType": "activity"
   },
   {
    "id": "baegun",
@@ -742,7 +775,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%B0%B1%EC%9A%B4%EC%8B%9C%EC%9E%A5%20%C2%B7%20%ED%8C%94%EB%8F%84%EA%B1%B4%EC%96%B4%EB%AC%BC%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29%20%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%82%BC%EC%96%91%EB%A1%9C154%EA%B8%B8%2036",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%B0%B1%EC%9A%B4%EC%8B%9C%EC%9E%A5%20%C2%B7%20%ED%8C%94%EB%8F%84%EA%B1%B4%EC%96%B4%EB%AC%BC%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29,37.655566,127.015282",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 삼양로154길 36"
+   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 삼양로154길 36",
+   "durMin": 30,
+   "actType": "photo"
   },
   {
    "id": "cussw",
@@ -771,7 +806,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/CU%20%EC%8C%8D%EB%AC%B8%EC%9A%B0%EC%9D%B4%EC%B2%9C%EC%A0%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29%20%EC%84%9C%EC%9A%B8%20%EB%8F%84%EB%B4%89%EA%B5%AC%20%EC%9A%B0%EC%9D%B4%EC%B2%9C%EB%A1%9C39%EA%B8%B8%2011",
    "kakaoToUrl": "https://map.kakao.com/link/to/CU%20%EC%8C%8D%EB%AC%B8%EC%9A%B0%EC%9D%B4%EC%B2%9C%EC%A0%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%29,37.649775,127.020039",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 우이천로39길 11"
+   "coordSource": "maps geocode (Kakao Map) · 서울 도봉구 우이천로39길 11",
+   "durMin": 20,
+   "actType": "photo"
   },
   {
    "id": "tapgol",
@@ -799,7 +836,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%20%EC%8B%9C%EC%A6%8C2%29%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%A2%85%EB%A1%9C%2099",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%83%91%EA%B3%A8%EA%B3%B5%EC%9B%90%20%28%EC%98%A4%EC%A7%95%EC%96%B4%EA%B2%8C%EC%9E%84%20%EC%8B%9C%EC%A6%8C2%29,37.570612,126.988059",
    "addrSource": "trip index.html HSP_SPOTS",
-   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 종로 99"
+   "coordSource": "maps geocode (Kakao Map) · 서울 종로구 종로 99",
+   "durMin": 30,
+   "actType": "photo"
   },
   {
    "id": "starfield",
@@ -828,7 +867,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80%20%EC%84%9C%EC%9A%B8%20%EA%B0%95%EB%82%A8%EA%B5%AC%20%EC%98%81%EB%8F%99%EB%8C%80%EB%A1%9C%20513%20%EC%8A%A4%ED%83%80%ED%95%84%EB%93%9C%20%EC%BD%94%EC%97%91%EC%8A%A4%EB%AA%B0%20B1",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%B3%84%EB%A7%88%EB%8B%B9%20%EB%8F%84%EC%84%9C%EA%B4%80,37.51006,127.06016",
    "addrSource": "starfield.co.kr 공식 · visitseoul KOP026558 · 2026-12-29",
-   "coordSource": "OSM Nominatim 별마당도서관 way 837196099 (37.51006, 127.06016)"
+   "coordSource": "OSM Nominatim 별마당도서관 way 837196099 (37.51006, 127.06016)",
+   "durMin": 30,
+   "actType": "photo"
   },
   {
    "id": "daeseong",
@@ -857,7 +898,10 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%8C%80%EC%84%B1%EC%8B%9D%EB%8B%B9%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%A2%85%EB%A1%9C26%EA%B8%B8%2014-3",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%8C%80%EC%84%B1%EC%8B%9D%EB%8B%B9,37.56966,126.99471",
    "addrSource": "daeseong sikdang place listing (exa.ai 2026-12: 영업중 11:30–21:50, 평점 4.2) · 2026-12-29",
-   "coordSource": "place listing (37.56966, 126.99471)"
+   "coordSource": "place listing (37.56966, 126.99471)",
+   "durMin": 60,
+   "actType": "food",
+   "meal": "dinner"
   },
   {
    "id": "hyangho-bts",
@@ -886,7 +930,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EA%B0%95%EB%A6%89%20%ED%96%A5%ED%98%B8%ED%95%B4%EB%B3%80%20BTS%20%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EA%B0%95%EB%A6%89%EC%8B%9C%20%EC%A3%BC%EB%AC%B8%EC%A7%84%EC%9D%8D%20%EC%A3%BC%EB%AC%B8%EB%B6%81%EB%A1%9C%20222-30",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B0%95%EB%A6%89%20%ED%96%A5%ED%98%B8%ED%95%B4%EB%B3%80%20BTS%20%EB%B2%84%EC%8A%A4%EC%A0%95%EB%A5%98%EC%9E%A5,37.91294,128.81651",
    "addrSource": "강릉시 무장애관광센터 관광지 상세 (주소·문의 033-640-5420) · K-Traveler 3542992 · 2026-12-29",
-   "coordSource": "Hyangho Beach (37.91294, 128.81651, Hyangho-ri, Jumunjin-eup)"
+   "coordSource": "Hyangho Beach (37.91294, 128.81651, Hyangho-ri, Jumunjin-eup)",
+   "durMin": 20,
+   "actType": "photo"
   },
   {
    "id": "nseoultower",
@@ -915,7 +961,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%82%A8%EC%82%B0%EA%B3%B5%EC%9B%90%EA%B8%B8%20105",
    "kakaoToUrl": "https://map.kakao.com/link/to/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C,37.55127,126.98828",
    "addrSource": "nseoultower.co.kr 이용시간 · visitseoul KOP000036 · 2026-12-29",
-   "coordSource": "OSM Nominatim N서울타워 (37.55127, 126.98828)"
+   "coordSource": "OSM Nominatim N서울타워 (37.55127, 126.98828)",
+   "durMin": 90,
+   "actType": "photo"
   },
   {
    "id": "seoulsky",
@@ -944,7 +992,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%28%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5%29%20%EC%84%9C%EC%9A%B8%20%EC%86%A1%ED%8C%8C%EA%B5%AC%20%EC%98%AC%EB%A6%BC%ED%94%BD%EB%A1%9C%20300%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%84%9C%EC%9A%B8%EC%8A%A4%EC%B9%B4%EC%9D%B4%20%28%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%ED%83%80%EC%9B%8C%20117~123%EC%B8%B5%29,37.51254,127.10265",
    "addrSource": "visitseoul KON033216 · lwt.co.kr · 2026-12-29",
-   "coordSource": "OSM Nominatim 서울스카이 (37.51254, 127.10265)"
+   "coordSource": "OSM Nominatim 서울스카이 (37.51254, 127.10265)",
+   "durMin": 90,
+   "actType": "photo"
   },
   {
    "id": "gyeongui-forest",
@@ -973,7 +1023,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%28%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%29%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%97%B0%EB%82%A8%EB%8F%99%20%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B2%BD%EC%9D%98%EC%84%A0%EC%88%B2%EA%B8%B8%20%28%EC%97%B0%ED%8A%B8%EB%9F%B4%ED%8C%8C%ED%81%AC%29,37.56195,126.92283",
    "addrSource": "parks.seoul.go.kr/content.do?key=2604300008 (서울시 푸른도시국) · 2026-12-29",
-   "coordSource": "Gyeongui Line Forest Park (Yeonnam-dong, 37.56195, 126.92283)"
+   "coordSource": "Gyeongui Line Forest Park (Yeonnam-dong, 37.56195, 126.92283)",
+   "durMin": 40,
+   "actType": "photo"
   },
   {
    "id": "tukseom",
@@ -1002,7 +1054,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EA%B0%95%EB%B3%80%EB%B6%81%EB%A1%9C%20139%20%28%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%29",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90,37.52983,127.06811",
    "addrSource": "한강버스 hgbus.co.kr (뚝섬 선착장) · visitseoul · 2026-12-29",
-   "coordSource": "OSM Nominatim 뚝섬한강공원 (37.52983, 127.06811)"
+   "coordSource": "OSM Nominatim 뚝섬한강공원 (37.52983, 127.06811)",
+   "durMin": 60,
+   "actType": "photo"
   },
   {
    "id": "eunseol",
@@ -1031,7 +1085,10 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%9D%80%EC%84%A4%EC%84%A4%EB%A0%81%ED%83%95%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EB%B6%81%EC%B4%8C%EB%A1%9C5%EA%B0%80%EA%B8%B8%2044-6",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%9D%80%EC%84%A4%EC%84%A4%EB%A0%81%ED%83%95,37.58157,126.98159",
    "addrSource": "행안부 LOCALDATA · 네이버 플레이스(11:00–17:00, 라스트오더 16:00) · 2026-12-29",
-   "coordSource": "place listing (37.58157, 126.98159)"
+   "coordSource": "place listing (37.58157, 126.98159)",
+   "durMin": 50,
+   "actType": "food",
+   "meal": "both"
   },
   {
    "id": "suyeonsanbang",
@@ -1060,7 +1117,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%B6%81%EA%B5%AC%20%EC%84%B1%EB%B6%81%EB%A1%9C26%EA%B8%B8%208",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%88%98%EC%97%B0%EC%82%B0%EB%B0%A9,37.59498,126.99497",
    "addrSource": "visitseoul KOP000979 · ktourmap 1664105 (수~금 11:30–17:50 · 토·일 ~19:50 · 월·화 휴무) · 2026-12-29",
-   "coordSource": "OSM Nominatim 수연산방 (37.59498, 126.99497)"
+   "coordSource": "OSM Nominatim 수연산방 (37.59498, 126.99497)",
+   "durMin": 60,
+   "actType": "cafe"
   },
   {
    "id": "club-nb2",
@@ -1089,7 +1148,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BDnb2%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2072",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BDnb2,37.5508807,126.9233023",
    "addrSource": "네이버 플레이스·Google Maps (클럽nb2) · 2026-12-29",
-   "coordSource": "Google Maps 클럽nb2 (37.5508807, 126.9233023)"
+   "coordSource": "Google Maps 클럽nb2 (37.5508807, 126.9233023)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "club-ocean",
@@ -1118,7 +1179,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%EC%98%A4%EC%85%98%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EB%A1%9C%206",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%EC%98%A4%EC%85%98,37.5509205,126.9225296",
    "addrSource": "네이버 플레이스·Google Maps (클럽오션) · 2026-12-29",
-   "coordSource": "Google Maps 클럽오션 (37.5509205, 126.9225296)"
+   "coordSource": "Google Maps 클럽오션 (37.5509205, 126.9225296)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "club-bermuda",
@@ -1147,7 +1210,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%20%EB%B2%84%EB%AE%A4%EB%8B%A4%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C%2070",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%20%EB%B2%84%EB%AE%A4%EB%8B%A4,37.5505946,126.9232083",
    "addrSource": "네이버 플레이스·Google Maps (홍대클럽 버뮤다) · 2026-12-29",
-   "coordSource": "Google Maps 홍대클럽 버뮤다 (37.5505946, 126.9232083)"
+   "coordSource": "Google Maps 홍대클럽 버뮤다 (37.5505946, 126.9232083)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "club-sabotage",
@@ -1176,7 +1241,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%81%B4%EB%9F%BD%20%EC%82%AC%EB%B3%B4%ED%83%80%EC%A7%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C17%EA%B8%B8%2022",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%81%B4%EB%9F%BD%20%EC%82%AC%EB%B3%B4%ED%83%80%EC%A7%80,37.5502908,126.9217844",
    "addrSource": "네이버 플레이스·Google Maps (홍대 힙합 클럽 사보타지) · 2026-12-29",
-   "coordSource": "Google Maps 홍대 힙합 클럽 사보타지 (37.5502908, 126.9217844)"
+   "coordSource": "Google Maps 홍대 힙합 클럽 사보타지 (37.5502908, 126.9217844)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "sinkhole",
@@ -1205,7 +1272,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%EC%8B%B1%ED%81%AC%ED%99%80%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%9E%94%EB%8B%A4%EB%A6%AC%EB%A1%9C%2010",
    "kakaoToUrl": "https://map.kakao.com/link/to/%EC%8B%B1%ED%81%AC%ED%99%80,37.5508737,126.9219968",
    "addrSource": "네이버 플레이스·Google Maps (싱크홀) · 2026-12-29",
-   "coordSource": "Google Maps 싱크홀 (37.5508737, 126.9219968)"
+   "coordSource": "Google Maps 싱크홀 (37.5508737, 126.9219968)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "club-purple",
@@ -1234,7 +1303,9 @@
    "kakaoUrl": "https://map.kakao.com/link/search/%ED%8D%BC%ED%94%8C%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%99%80%EC%9A%B0%EC%82%B0%EB%A1%9C17%EA%B8%B8%2025",
    "kakaoToUrl": "https://map.kakao.com/link/to/%ED%8D%BC%ED%94%8C,37.5500439,126.9214171",
    "addrSource": "네이버 플레이스·Google Maps (클럽퍼플) · 2026-12-29",
-   "coordSource": "Google Maps 클럽퍼플 (37.5500439, 126.9214171)"
+   "coordSource": "Google Maps 클럽퍼플 (37.5500439, 126.9214171)",
+   "durMin": 120,
+   "actType": "club"
   },
   {
    "id": "fortune-sangsu",
@@ -1265,7 +1336,9 @@
    "lng": 126.92153,
    "zone": "hongdae",
    "region": "seoul",
-   "searchKo": "서울 마포구 상수역"
+   "searchKo": "서울 마포구 상수역",
+   "durMin": 60,
+   "actType": "fortune"
   },
   {
    "id": "fortune-jongno",
@@ -1296,7 +1369,9 @@
    "lng": 127.01508,
    "zone": "etc",
    "region": "seoul",
-   "searchKo": "서울 종로구 창신역"
+   "searchKo": "서울 종로구 창신역",
+   "durMin": 60,
+   "actType": "fortune"
   },
   {
    "id": "fortune-yongsan",
@@ -1327,7 +1402,9 @@
    "lng": 126.97411,
    "zone": "etc",
    "region": "seoul",
-   "searchKo": "서울 용산구 삼각지역"
+   "searchKo": "서울 용산구 삼각지역",
+   "durMin": 60,
+   "actType": "fortune"
   },
   {
    "id": "fortune-cheonan",
@@ -1358,7 +1435,9 @@
    "lng": 127.113912,
    "zone": "etc",
    "region": "chungcheong",
-   "searchKo": "천안시청 충남 천안시 서북구 번영로 156"
+   "searchKo": "천안시청 충남 천안시 서북구 번영로 156",
+   "durMin": 60,
+   "actType": "fortune"
   },
   {
    "id": "fortune-daejeon",
@@ -1389,9 +1468,16 @@
    "lng": 127.384835,
    "zone": "etc",
    "region": "chungcheong",
-   "searchKo": "대전광역시청 대전 서구 둔산로 100"
+   "searchKo": "대전광역시청 대전 서구 둔산로 100",
+   "durMin": 60,
+   "actType": "fortune"
   }
  ],
- "count": 38
+ "count": 38,
+ "metaLegend": {
+  "durMin": "추천 체류 시간(분) — 일정 플래너 하루 시간 예산 계산에 사용",
+  "actType": "photo(📸 포토스팟) · activity(🎭 체험·액티비티) · shopping(🛍️ 쇼핑) · cafe(☕ 카페) · food(🍽️ 식사) · club(🎧 클럽) · fortune(🔮 방송 권역)",
+  "meal": "lunch(점심 추천) · dinner(저녁 추천) · both(점심·저녁 OK) — 식당·시장만"
+ }
 };
 })(window);

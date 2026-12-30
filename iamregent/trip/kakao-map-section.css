@@ -325,3 +325,11 @@ html[lang="th"] .ikm-btnrow .ikm-btn, .ikm[data-lang="th"] .ikm-btnrow .ikm-btn{
 .ikm[data-lang="en"] .ikm-fbcard .ikm-btnrow2 .ikm-btn2, .ikm[data-lang="th"] .ikm-fbcard .ikm-btnrow2 .ikm-btn2{ font-size:11px; padding:0 6px; }
 /* 모바일 시트 안 토스트 — 시트(z-index 1001) 위에 보이게 */
 .ikm-sheet .ikm-toast--sheet{ position:absolute; left:50%; bottom:calc(20px + env(safe-area-inset-bottom)); z-index:6; transform:translateX(-50%); max-width:calc(100% - 28px); }
+
+/* [2026-12-30 #51841] 핫플 카드 메타 배지 — ⏱ 소요시간 · 성격 · 식사 시간대 */
+.ikm-meta{ display:flex; flex-wrap:wrap; gap:5px; margin:6px 0 2px; min-width:0; }
+.ikm-mbadge{ display:inline-flex; align-items:center; gap:3px; font-size:12px !important; font-weight:700; line-height:1.35; padding:3px 8px; border-radius:999px; white-space:nowrap; letter-spacing:-.01em; }
+.ikm-mbadge-dur{ background:#EEF3FF; color:#1D4ED8; border:1px solid #D3DFFF; }
+.ikm-mbadge-act{ background:#F1F5F9; color:#334155; border:1px solid #E2E8F0; }
+.ikm-mbadge-meal{ background:#FFF7E6; color:#9A5B00; border:1px solid #F7DDA8; }
+.ikm-cluster{ font-family:inherit; user-select:none; -webkit-user-select:none; }
