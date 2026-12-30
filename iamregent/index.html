@@ -3446,6 +3446,70 @@ html[lang="en"] .ms-state{letter-spacing:.01em}
   html[lang="en"] .pdp-info .pd-price .p-was{font-size:12px}
 }
 </style>
+
+<style id="v4-bench-1230">
+/* ============================================================================
+   [2026-12-30 v4 benchmark upgrade] REGENT_AUDIT_PROMPT_v4.md
+   ① 구조: KO 무신사 홈/랭킹 + 올리브영형 KEY INFO(상세 탭) · TH Konvy형 정품 신뢰 띠
+   ② 타이포·가격·색: EN Amazon 가격/글꼴(기존 유지) · TH 쇼피·이브앤보이·Konvy 가격(기존 유지)
+   §2 잠금 글꼴/행간: KO Pretendard(+라틴 Inter) · EN Inter · TH Prompt/Noto Sans Thai (lh 1.65+)
+   ========================================================================== */
+
+/* ---- §2 KO: Pretendard + 화면 속 영문은 Inter(AmazonLatin) ---- */
+html[lang="ko"] body,
+html[lang="ko"] body *,
+html[lang="ko"] body *::before,
+html[lang="ko"] body *::after{
+  font-family:'AmazonLatin','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important;
+}
+
+/* ---- §2 TH: 태국어 행간 1.65+ (Quiz/Shopee/Konvy 표준) ---- */
+html[lang="th"] body{line-height:1.65}
+html[lang="th"] body *{line-height:1.65}
+html[lang="th"] .rs-hero .rs-title,html[lang="th"] .rs-hero .rs-kicker,html[lang="th"] .rs-hero .rs-stamp{line-height:1.65 !important}
+html[lang="th"] footer.fta,html[lang="th"] footer.fta *{line-height:1.65 !important}
+
+/* ---- KO 올리브영형 KEY INFO (상세 탭 상단 · 검증된 스펙만) ---- */
+.oy-keyinfo{background:#F7F9FC;border:1px solid #E5EAF2;border-radius:14px;padding:16px 16px 14px;margin:0 0 18px}
+.oy-keyinfo-head{display:flex;align-items:center;gap:8px 10px;flex-wrap:wrap;margin:0 0 10px}
+.oy-keyinfo-tag{display:inline-flex;align-items:center;height:22px;padding:0 9px;border-radius:999px;background:#0F1111;color:#fff;font-size:12px;font-weight:700;letter-spacing:.05em;line-height:1.4}
+.oy-keyinfo h3{margin:0;font-size:16px;font-weight:700;color:#0F1111;line-height:1.45;letter-spacing:-.01em}
+.oy-keyinfo-head p{margin:0;font-size:12px;color:#6B7280;line-height:1.55}
+.oy-keygrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin:0}
+.oy-keygrid > div{display:flex;align-items:baseline;gap:10px;background:#fff;border:1px solid #E5EAF2;border-radius:10px;padding:10px 12px;min-width:0}
+.oy-keygrid dt{flex:0 0 auto;font-size:12.5px;font-weight:600;color:#6B7280;line-height:1.55;white-space:nowrap}
+.oy-keygrid dd{margin:0;font-size:13.5px;font-weight:600;color:#111827;line-height:1.55;min-width:0;overflow-wrap:anywhere}
+.oy-check{display:flex;flex-wrap:wrap;align-items:center;gap:6px;margin-top:10px}
+.oy-check > b{font-size:12px;font-weight:700;letter-spacing:.06em;color:#3B6DFC;margin-right:2px;line-height:1.55}
+.oy-check span{display:inline-flex;align-items:center;gap:4px;background:#fff;border:1px solid #D9E2F2;border-radius:999px;padding:5px 10px;font-size:12px;font-weight:600;color:#1B3A8A;line-height:1.5}
+.oy-check span i{font-style:normal;color:#3B6DFC;font-weight:800}
+@media (max-width:640px){
+  .oy-keyinfo{padding:13px 12px 12px;border-radius:12px;margin-bottom:14px}
+  .oy-keygrid{grid-template-columns:1fr;gap:6px}
+  .oy-keygrid > div{padding:9px 10px}
+  .oy-keyinfo-head p{flex:1 1 100%}
+}
+
+/* ---- TH Konvy형 정품 신뢰 띠 (TH 화면 전용 · 깔끔/여백 위주) ---- */
+.kv-trust{display:none}
+html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
+.kv-trust-list{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:10px}
+.kv-trust-list li{display:flex;align-items:center;gap:10px;background:#fff;border:1px solid #E7EAF0;border-radius:14px;padding:12px 14px;min-width:0}
+.kv-ico{flex:0 0 auto;width:36px;height:36px;border-radius:50%;background:#EAF1FF;color:#3B6DFC;display:flex;align-items:center;justify-content:center}
+.kv-ico svg{width:19px;height:19px;display:block}
+.kv-trust-list li > div{min-width:0}
+.kv-trust-list b{display:block;font-size:13px;font-weight:700;color:#191F28;line-height:1.65}
+.kv-trust-list span:not(.kv-ico){display:block;font-size:12px;font-weight:500;color:#6B7280;line-height:1.65}
+@media (max-width:899px){
+  html[lang="th"] .kv-trust{padding:10px 0 0}
+  .kv-trust-list{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+  .kv-trust-list li{padding:10px 11px;gap:8px;align-items:flex-start}
+  .kv-ico{width:30px;height:30px}
+  .kv-ico svg{width:16px;height:16px}
+  .kv-trust-list b{font-size:12.5px}
+  .kv-trust-list span:not(.kv-ico){font-size:12px}
+}
+</style>
 </head>
 <body>
 
@@ -3654,6 +3718,18 @@ html[lang="en"] .ms-state{letter-spacing:.01em}
         <button class="rs-pause" id="rsPause" type="button" onclick="rsTogglePause()" aria-label="자동 넘김 일시정지" data-i18n-aria="rs.pause">⏸</button>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- [2026-12-30 v4] Konvy-style authentic Korean trust strip (TH screen only) -->
+<section class="kv-trust" id="kvTrust" aria-label="สินค้าแท้จากเกาหลี">
+  <div class="wrap">
+    <ul class="kv-trust-list">
+      <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.4-2.9 8.3-7 9.8-4.1-1.5-7-5.4-7-9.8V6z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/></svg></span><div><b data-i18n="kv.t1">한국 정품</b><span data-i18n="kv.d1">한국 창고에서 직접 검수해 발송</span></div></li>
+      <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 20V9.5l8-5.5 8 5.5V20"/><path d="M9 20v-6h6v6"/><path d="M4 20h16"/></svg></span><div><b data-i18n="kv.t2">방콕 현지 법인</b><span data-i18n="kv.d2">REGENT INTERNATIONAL · 방콕 10310</span></div></li>
+      <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><div><b data-i18n="kv.t3">도착 확인 후 결제</b><span data-i18n="kv.d3">PromptPay QR · 현금 착불</span></div></li>
+      <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3.5v3.6h-3.6"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M5.5 20.5v-3.6h3.6"/></svg></span><div><b data-i18n="kv.t4">정품 아니면 전액 환불</b><span data-i18n="kv.d4">아이엠리젠트가 확인한 정품 정보</span></div></li>
+    </ul>
   </div>
 </section>
 
@@ -4716,7 +4792,13 @@ var STR = {
     'f.famGoeunName': 'Goeunshop 고은이네', 'f.famGoeunRole': '방콕 한국식 창고형 아웃렛',
     'install.qIos': '공유(□↑) → 홈 화면에 추가', 'install.qAnd': '⋮ 메뉴 → 앱 설치',
     'pdsec.complianceT': '🛡️ 구매 전 꼭 확인해 주세요',
-    'pdsec.compliance': '정품 보증 — 아이엠리젠트(iamregent)가 판매하는 모든 상품은 한국 창고에서 직접 확인·검수한 정품입니다. 뷰티·식품은 수령 후 유통기한·전성분·라벨 주의사항을 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있으니 성분을 확인한 뒤 사용해 주세요. 본 제품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.'
+    'pdsec.compliance': '정품 보증 — 아이엠리젠트(iamregent)가 판매하는 모든 상품은 한국 창고에서 직접 확인·검수한 정품입니다. 뷰티·식품은 수령 후 유통기한·전성분·라벨 주의사항을 확인해 주세요. 사용감에는 개인차가 있을 수 있고 알레르기 반응이 나타날 수 있으니 성분을 확인한 뒤 사용해 주세요. 본 제품은 의약품이 아니므로 질병의 진단·치료 목적이 아닙니다.',
+    'oy.keyT': '핵심 정보', 'oy.keySub': '구매 전에 꼭 확인할 핵심만 골라 담았습니다', 'oy.checkT': 'CHECK POINT',
+    'kv.t1': '한국 정품', 'kv.d1': '한국 창고에서 직접 검수해 발송',
+    'kv.t2': '방콕 현지 법인', 'kv.d2': 'REGENT INTERNATIONAL · 방콕 10310',
+    'kv.t3': '도착 확인 후 결제', 'kv.d3': 'PromptPay QR · 현금 착불',
+    'kv.t4': '정품 아니면 전액 환불', 'kv.d4': '아이엠리젠트가 확인한 정품 정보',
+
   },
 
   en: {
@@ -5012,7 +5094,13 @@ var STR = {
     'f.famGoeunName': 'Goeunshop', 'f.famGoeunRole': 'Korean-style warehouse outlet in Bangkok',
     'install.qIos': 'Share (□↑) → Add to Home Screen', 'install.qAnd': '⋮ menu → Install app',
     'pdsec.complianceT': '🛡️ Please check before buying',
-    'pdsec.compliance': 'Genuine guarantee — every item we sell is genuine, checked and packed at our Korea warehouse. For beauty and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur — check the ingredients before use. These products are not medicines and are not intended to diagnose, treat or cure any disease.'
+    'pdsec.compliance': 'Genuine guarantee — every item we sell is genuine, checked and packed at our Korea warehouse. For beauty and food items, please check the expiry date, full ingredient list and label cautions after delivery. Results may vary by person and allergic reactions can occur — check the ingredients before use. These products are not medicines and are not intended to diagnose, treat or cure any disease.',
+    'oy.keyT': 'Key info', 'oy.keySub': 'Just the essentials to check before you buy', 'oy.checkT': 'CHECK POINT',
+    'kv.t1': 'Genuine Korean products', 'kv.d1': 'Checked and packed at our Korea warehouse',
+    'kv.t2': 'Local Bangkok company', 'kv.d2': 'REGENT INTERNATIONAL · Bangkok 10310',
+    'kv.t3': 'Pay after it arrives', 'kv.d3': 'PromptPay QR · cash on delivery',
+    'kv.t4': 'Full refund if not genuine', 'kv.d4': 'Product info checked by iamregent',
+
   },
 
   th: {
@@ -5308,7 +5396,13 @@ var STR = {
     'f.famGoeunName': 'Goeunshop โกอึนช้อป', 'f.famGoeunRole': 'เอาท์เล็ตสไตล์โกดังสินค้าเกาหลีในกรุงเทพฯ',
     'install.qIos': 'แชร์ (□↑) → เพิ่มไปยังหน้าจอโฮม', 'install.qAnd': 'เมนู ⋮ → ติดตั้งแอป',
     'pdsec.complianceT': '🛡️ โปรดตรวจสอบก่อนซื้อ',
-    'pdsec.compliance': 'สินค้าของแท้ 100% – iamregent ตรวจสอบและแพ็กเองโดยตรงจากคลังสินค้าเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนซื้อ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค'
+    'pdsec.compliance': 'สินค้าของแท้ 100% – iamregent ตรวจสอบและแพ็กเองโดยตรงจากคลังสินค้าเกาหลี โปรดตรวจสอบวันหมดอายุ ส่วนผสม และคำเตือนบนฉลากก่อนซื้อ ผลลัพธ์อาจแตกต่างกันในแต่ละบุคคลและอาจเกิดอาการแพ้ได้ ควรตรวจสอบส่วนผสมและทดสอบก่อนใช้ สินค้านี้ไม่ใช่ยา จึงไม่มีผลในการวินิจฉัยหรือรักษาโรค',
+    'oy.keyT': 'ข้อมูลสำคัญ', 'oy.keySub': 'สรุปเฉพาะข้อมูลสำคัญที่ควรรู้ก่อนซื้อ', 'oy.checkT': 'CHECK POINT',
+    'kv.t1': 'สินค้าแท้จากเกาหลี', 'kv.d1': 'คัดและแพ็กจากคลังเกาหลีโดยตรง',
+    'kv.t2': 'บริษัทจดทะเบียนในกรุงเทพฯ', 'kv.d2': 'REGENT INTERNATIONAL · กรุงเทพฯ 10310',
+    'kv.t3': 'จ่ายเมื่อของถึง', 'kv.d3': 'PromptPay QR · เก็บเงินปลายทาง',
+    'kv.t4': 'ไม่ใช่ของแท้ คืนเงินเต็มจำนวน', 'kv.d4': 'ตรวจสอบข้อมูลโดย iamregent',
+
   }
 };
 </script>
@@ -7522,6 +7616,38 @@ function renderPdInfoSection(p) {
     '<div class="pd-compliance"><b>' + esc(t('pdsec.complianceT')) + '</b><p>' + esc(t('pdsec.compliance')) + '</p></div>' +
   '</div>';
 }
+function pdKeyRows(p) {
+  var d = p.detail || {};
+  var out = [];
+  pdPickList(d.specs, []).forEach(function (row) {
+    if (out.length >= 4) return;
+    var k = Array.isArray(row) ? row[0] : (row.k || row.label || '');
+    var v = Array.isArray(row) ? row[1] : (row.v || row.value || '');
+    k = pdText(k); v = pdText(v);
+    if (k && v) out.push([k, v]);
+  });
+  return out;
+}
+var OY_CHECK_SVG = '<svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true" focusable="false"><path d="M3.2 8.4l3 3 6.4-6.8" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+function renderPdKeyInfo(p) {
+  var d = p.detail || {};
+  var rows = pdKeyRows(p);
+  var badges = pdPickList(d.badges, p.points[lang] || p.points.ko || []);
+  if (!rows.length && !badges.length) return '';
+  var h = '<div class="oy-keyinfo" id="pdKeyInfo">' +
+    '<div class="oy-keyinfo-head"><span class="oy-keyinfo-tag">KEY INFO</span><h3>' + esc(t('oy.keyT')) + '</h3><p>' + esc(t('oy.keySub')) + '</p></div>';
+  if (rows.length) {
+    h += '<dl class="oy-keygrid">' + rows.map(function (r) {
+      return '<div><dt>' + esc(r[0]) + '</dt><dd>' + esc(r[1]) + '</dd></div>';
+    }).join('') + '</dl>';
+  }
+  if (badges.length) {
+    h += '<div class="oy-check"><b>' + esc(t('oy.checkT')) + '</b>' + badges.map(function (x) {
+      return '<span><i>' + OY_CHECK_SVG + '</i>' + esc(typeof x === 'string' ? x : pick(x)) + '</span>';
+    }).join('') + '</div>';
+  }
+  return h + '</div>';
+}
 function renderPdDetailSection(p) {
   var d = p.detail || {};
   var badges = pdPickList(d.badges, p.points[lang] || p.points.ko || []);
@@ -7531,14 +7657,12 @@ function renderPdDetailSection(p) {
   if (!Array.isArray(imgs)) imgs = [];
   var h = '<section class="pdp-sec" id="pdDetailSection" aria-label="' + esc(t('tab.detail')) + '">' +
     '<h2 class="pdp-sec-h">' + esc(t('tab.detail')) + '</h2>' +
+    renderPdKeyInfo(p) +
     renderPdInfoSection(p) +
     '<div class="pd-detail-kicker">' + esc(t('pdsec.kicker')) + '</div>' +
     '<p class="pd-desc">' + esc(pick(p.desc)) + '</p>' +
     '<ul class="pd-points">' + (p.points[lang] || p.points.ko).map(function (x) { return '<li>' + esc(x) + '</li>'; }).join('') + '</ul>';
-  if (badges.length) {
-    h += '<div class="pd-detail-sub">' + esc(t('pdsec.badges')) + '</div>' +
-      '<div class="pd-detail-badges">' + badges.map(function (x) { return '<span>✓ ' + esc(typeof x === 'string' ? x : pick(x)) + '</span>'; }).join('') + '</div>';
-  }
+  /* badges are shown once, as CHECK POINT inside .oy-keyinfo (v4) */
   if (usage) h += '<div class="pd-detail-block"><b>' + esc(t('pdsec.usage')) + '</b><p>' + esc(usage) + '</p></div>';
   if (caution) h += '<div class="pd-detail-block"><b>' + esc(t('pdsec.caution')) + '</b><p>' + esc(caution) + '</p></div>';
   if (imgs.length) {

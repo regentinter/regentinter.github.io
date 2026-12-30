@@ -1272,6 +1272,66 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
 .hero-soon{font-size:12px}
 @media (max-width:760px){ .ev-bcard .ev-bt{font-size:12.5px} }
 </style>
+<style id="v4-bench-1230">
+/* ============================================================================
+   [2026-12-30 v4 benchmark upgrade] REGENT_AUDIT_PROMPT_v4.md
+   TH: ZoomCamera (zoomcamera.net) optical-specialty cues —
+       mount filter bar (only mounts that exist in the catalog) ·
+       3-year warranty / genuine Korean lens trust badge hierarchy ·
+       clean spec hierarchy · Thai line-height 1.65+
+   §2 locked fonts: KO Pretendard · EN Inter · TH Prompt / Noto Sans Thai
+   ========================================================================== */
+
+/* ---- §2 TH: 태국어 행간 1.65+ (Shopee TH / EVEANDBOY / Konvy 표준) ---- */
+html[data-ui-lang="th"] body,
+html[data-ui-lang="th"] body *{line-height:1.65 !important}
+
+/* ---- §2 제목 위계: H1 32~36(PC) / 24~26(mobile) · H3 16~18(PC) / 15~16(mobile) ---- */
+.hero h1,
+html[data-ui-lang="th"] .hero h1,
+html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;line-height:1.6 !important}
+@media (min-width:641px){ .pname{font-size:16px !important} }
+@media (max-width:640px){
+  .hero h1,
+  html[data-ui-lang="th"] .hero h1,
+  html[data-ui-lang="ko"] .hero h1{font-size:clamp(24px,6.4vw,26px) !important}
+  .pname{font-size:15px !important}
+}
+
+/* ---- ZoomCamera-style mount filter bar (catalog) ---- */
+.mount-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.mount-bar .mb-lbl{font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--muted);text-transform:uppercase;line-height:1.5;margin-right:2px}
+.mount-bar .mb-chip{display:inline-flex;align-items:center;gap:6px;border:1px solid var(--line);background:#fff;color:var(--ink);border-radius:999px;padding:8px 14px;font-size:13px;font-weight:600;cursor:pointer;line-height:1.3;white-space:nowrap;transition:border-color .15s,background .15s,color .15s}
+.mount-bar .mb-chip i{font-style:normal;font-size:12px;font-weight:600;color:var(--muted);line-height:1.3}
+.mount-bar .mb-chip:hover{border-color:var(--ink)}
+.mount-bar .mb-chip:focus-visible{outline:2px solid var(--navy);outline-offset:2px}
+.mount-bar .mb-chip.on{background:var(--ink);border-color:var(--ink);color:#fff}
+.mount-bar .mb-chip.on i{color:var(--accent)}
+@media (max-width:640px){
+  .mount-bar{gap:6px;margin-bottom:12px}
+  .mount-bar .mb-lbl{flex:1 1 100%;margin:0 0 1px}
+  .mount-bar .mb-chip{padding:7px 12px;font-size:13px}
+}
+
+/* ---- ZoomCamera-style trust badge hierarchy (hero side · 2x2) ---- */
+.xm-trust{list-style:none;margin:0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;width:100%}
+.xm-trust li{display:flex;align-items:flex-start;gap:9px;background:#fff;border:1px solid var(--line);border-radius:12px;padding:10px 12px;min-width:0}
+.xm-trust li.xm-main{background:var(--accent-soft);border-color:var(--accent-line)}
+.xm-trust .xm-ico{flex:0 0 auto;width:30px;height:30px;border-radius:50%;background:var(--surf);border:1px solid var(--line);color:var(--navy);display:flex;align-items:center;justify-content:center}
+.xm-trust li.xm-main .xm-ico{background:var(--accent);border-color:var(--accent-deep);color:var(--navy)}
+.xm-trust .xm-ico svg{width:16px;height:16px;display:block}
+.xm-trust .xm-tx{min-width:0}
+.xm-trust b{display:block;font-size:13px;font-weight:600;color:var(--ink);line-height:1.45}
+.xm-trust .xm-sub{display:block;font-size:12px;font-weight:400;color:var(--muted);line-height:1.5}
+.xm-note{margin:0;display:flex;gap:6px;align-items:flex-start;font-size:12px;color:#475569;line-height:1.55}
+.xm-note svg{flex:0 0 auto;width:13px;height:13px;color:var(--accent-ink);margin-top:2px}
+@media (max-width:640px){
+  .xm-trust{gap:6px}
+  .xm-trust li{padding:9px 10px;gap:7px}
+  .xm-trust .xm-ico{width:26px;height:26px}
+  .xm-trust .xm-ico svg{width:14px;height:14px}
+}
+</style>
 </head>
 <body>
 
@@ -1360,13 +1420,13 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
       </p>
     </div>
     <div class="hero-side">
-      <ul class="hero-trust">
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">ความคมชัดและคุณภาพออปติก — ดูจากภาพถ่ายจริงอย่างเป็นทางการของ Samyang</span><span data-lang="en">Sharpness &amp; optical quality — verified in official Samyang real-shot samples</span><span data-lang="ko">화질·선명함·광학 퀄리티 — 본사 공식 실촬영 샘플로 확인</span></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">รับประกัน 3 ปี</span><span data-lang="en">3-Year Warranty</span><span data-lang="ko">3년 보증</span></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">ลงทะเบียนสินค้าของแท้</span><span data-lang="en">Genuine product registration</span><span data-lang="ko">정품 등록</span></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">จัดส่งตรงจากเกาหลีด้วย DHL · โปรโมชันเปิดตัวระยะจำกัด</span><span data-lang="en">Direct shipping from Korea via DHL · Limited-Time Launch Event</span><span data-lang="ko">한국 DHL 직배송 · 한시적 런칭 이벤트</span></li>
-        <li><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">บริการซ่อมและบริการหลังการขายผ่านสำนักงานใหญ่เกาหลี</span><span data-lang="en">Repair &amp; after-sales service via Korea HQ</span><span data-lang="ko">한국 본사 수리·서비스</span></li>
+      <ul class="xm-trust" aria-label="Samyang Thailand — trust badges">
+        <li class="xm-main"><span class="xm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l7 3v5.2c0 4.4-2.9 8.3-7 9.8-4.1-1.5-7-5.4-7-9.8V6z"/><path d="M8.6 12.2l2.3 2.3 4.5-4.8"/></svg></span><div class="xm-tx"><b><span data-lang="th">รับประกัน 3 ปี</span><span data-lang="en">3-Year Warranty</span><span data-lang="ko">3년 보증</span></b><span class="xm-sub" data-lang="th">ลงทะเบียนสินค้าของแท้</span><span class="xm-sub" data-lang="en">Genuine product registration</span><span class="xm-sub" data-lang="ko">정품 등록</span></div></li>
+        <li><span class="xm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="9.5" r="5.5"/><path d="M8.6 14.2L7.4 21l4.6-2.4L16.6 21l-1.2-6.8"/><path d="M9.8 9.5l1.6 1.6 2.8-3"/></svg></span><div class="xm-tx"><b><span data-lang="th">ของแท้จากเกาหลี</span><span data-lang="en">Genuine Korean lens</span><span data-lang="ko">한국 정품 렌즈</span></b><span class="xm-sub" data-lang="th">คัดสรรเฉพาะเลนส์ Samyang ของแท้</span><span class="xm-sub" data-lang="en">Only genuine Samyang lenses</span><span class="xm-sub" data-lang="ko">삼양 정품 렌즈만 취급</span></div></li>
+        <li><span class="xm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M3 7h10v9H3z"/><path d="M13 10h4.2l3.3 3.3V16H13z"/><circle cx="7" cy="18" r="1.7"/><circle cx="16.8" cy="18" r="1.7"/></svg></span><div class="xm-tx"><b><span data-lang="th">จัดส่งตรงจากเกาหลี</span><span data-lang="en">Direct from Korea</span><span data-lang="ko">한국 직배송</span></b><span class="xm-sub" data-lang="th">ด้วย DHL</span><span class="xm-sub" data-lang="en">via DHL</span><span class="xm-sub" data-lang="ko">DHL 국제배송</span></div></li>
+        <li><span class="xm-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M14.5 6.2a3.6 3.6 0 0 0-4.9 4.9l-6 6V20h2.9l6-6a3.6 3.6 0 0 0 4.9-4.9l-2.1 2.1-2.2-2.2z"/></svg></span><div class="xm-tx"><b><span data-lang="th">บริการซ่อมและหลังการขาย</span><span data-lang="en">Repair &amp; after-sales service</span><span data-lang="ko">수리·서비스 지원</span></b><span class="xm-sub" data-lang="th">ผ่านสำนักงานใหญ่เกาหลี</span><span class="xm-sub" data-lang="en">via Korea HQ</span><span class="xm-sub" data-lang="ko">한국 본사</span></div></li>
       </ul>
+      <p class="xm-note"><svg viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10.5l4 4 8-8.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-lang="th">ความคมชัดและคุณภาพออปติก — ดูจากภาพถ่ายจริงอย่างเป็นทางการของ Samyang</span><span data-lang="en">Sharpness &amp; optical quality — verified in official Samyang real-shot samples</span><span data-lang="ko">화질·선명함·광학 퀄리티 — 본사 공식 실촬영 샘플로 확인</span></p>
       <div class="hero-cta">
         <a class="btn btn-primary" href="#catalog"><span data-lang="th">ดูสินค้าขายดี</span><span data-lang="en">Shop bestsellers</span><span data-lang="ko">베스트셀러 보기</span></a>
         <button type="button" class="hero-link" id="heroEvents"><span data-lang="th">กิจกรรมเปิดตัว 2027 →</span><span data-lang="en">2027 Launch Events →</span><span data-lang="ko">2027 런칭 이벤트 →</span></button>
@@ -1388,6 +1448,8 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
       <span data-lang="th">ราคาขาย 6 รุ่นหลัก · อัปเดต 25 ธ.ค. 2026 (อ้างอิงตลาดไทย) — รุ่นที่ยังไม่กำหนดราคาจะแจ้งภายหลัง</span><span data-lang="en">Selling prices for 6 key models · updated 25 Dec 2026 (Thai market) — other models will be announced later</span><span data-lang="ko">주요 6종 판매가 반영 · 2026년 12월 25일 태국 기준 — 나머지 모델은 추후 공지</span>
       <b>฿9,700 – ฿45,800</b>
     </div>
+    <!-- [2026-12-30 v4] ZoomCamera-style mount filter bar — only real mounts in the catalog -->
+    <div class="mount-bar" id="mountBar" role="group" aria-label="Mount"></div>
     <div class="best-grid" id="bestGrid"></div>
     <div class="search-empty" id="searchEmpty" hidden></div>
     <p class="form-note" style="margin-top:16px">
@@ -2636,6 +2698,39 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
   /* =====================================================================
      PRODUCT GRID
      ===================================================================== */
+  /* [2026-12-30 v4] mount filter — only mounts that really exist in the catalog */
+  var MOUNT_TXT = {
+    th: { label: 'กรองตามเมาท์', all: 'ทั้งหมด' },
+    en: { label: 'Filter by mount', all: 'All' },
+    ko: { label: '마운트별 보기', all: '전체' }
+  };
+  function mountKeysOf(p){
+    var ms = (p && p.mounts) ? p.mounts : (p && p.mount ? [p.mount] : []);
+    if(ms.length > 2) return ['Cinema'];
+    return ms.slice();
+  }
+  function mountCounts(){
+    var counts = {}, order = [];
+    PRODUCTS.forEach(function(p){
+      mountKeysOf(p).forEach(function(k){
+        if(!counts[k]){ counts[k] = 0; order.push(k); }
+        counts[k]++;
+      });
+    });
+    return { counts: counts, order: order };
+  }
+  function renderMountBar(){
+    var bar = $('#mountBar'); if(!bar) return;
+    var cur = (window.__samMountActive || 'all');
+    var mt = MOUNT_TXT[lang] || MOUNT_TXT.en;
+    var mc = mountCounts();
+    var html = '<span class="mb-lbl">' + esc(mt.label) + '</span>';
+    html += '<button type="button" class="mb-chip' + (cur === 'all' ? ' on' : '') + '" data-mount-filter="all" aria-pressed="' + (cur === 'all' ? 'true' : 'false') + '">' + esc(mt.all) + ' <i>' + PRODUCTS.length + '</i></button>';
+    mc.order.forEach(function(k){
+      html += '<button type="button" class="mb-chip' + (cur === k ? ' on' : '') + '" data-mount-filter="' + esc(k) + '" aria-pressed="' + (cur === k ? 'true' : 'false') + '">' + esc(k) + ' <i>' + mc.counts[k] + '</i></button>';
+    });
+    bar.innerHTML = html;
+  }
   function renderProducts(){
     var grid = $('#bestGrid');
     if(!grid) return;
@@ -2652,7 +2747,7 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
       } else {
         priceBlock = '<span class="pp-tba">' + esc(t.priceSoon) + '</span>';
       }
-      return '<article class="pcard' + (p.cat === 'soon' ? ' is-soon' : '') + '" data-id="' + esc(p.id) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ' — ' + t.viewDetails) + '">' +
+      return '<article class="pcard' + (p.cat === 'soon' ? ' is-soon' : '') + '" data-id="' + esc(p.id) + '" data-mounts="' + esc(mountKeysOf(p).join('|')) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ' — ' + t.viewDetails) + '">' +
         '<div class="pimg"><img src="' + esc(p.img[0]) + '" alt="' + esc(p.name) + '" width="900" height="900" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' + flag + '</div>' +
         '<div class="pbody">' +
           '<div class="pmeta"><span class="rank">' + (p.isNew ? esc(t.flagNew) : 'BEST ' + esc(p.rank)) + '</span><span class="mount">' + esc(p.mount) + '</span></div>' +
@@ -2663,6 +2758,7 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
         '</div>' +
       '</article>';
     }).join('');
+    renderMountBar();
   }
 
   /* =====================================================================
@@ -3843,7 +3939,7 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
   <button type="button" class="smp-lb-nav smp-lb-prev" id="smpPrev" aria-label="Previous"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M15 5l-7 7 7 7"/></svg></button>
   <button type="button" class="smp-lb-nav smp-lb-next" id="smpNext" aria-label="Next"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M9 5l7 7-7 7"/></svg></button>
   <figure class="smp-lb-fig">
-    <img id="smpLbImg" src="" alt="">
+    <img id="smpLbImg" alt="">
     <figcaption id="smpLbCap"></figcaption>
   </figure>
 </div>
@@ -3997,6 +4093,21 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
   if(!q || !grid) return;
 
   function lang(){ return document.documentElement.getAttribute('data-ui-lang') || 'th'; }
+  /* [2026-12-30 v4] active mount filter (kept in sync with #mountBar) */
+  var ACTIVE_MOUNT = 'all';
+  window.__setSamMountFilter = function(m){
+    ACTIVE_MOUNT = m || 'all';
+    window.__samMountActive = ACTIVE_MOUNT;
+    var bar = document.getElementById('mountBar');
+    if(bar){
+      Array.prototype.forEach.call(bar.querySelectorAll('[data-mount-filter]'), function(b){
+        var on = b.getAttribute('data-mount-filter') === ACTIVE_MOUNT;
+        b.classList.toggle('on', on);
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    }
+    apply();
+  };
   var TXT = {
     th: { none: 'ไม่พบรุ่นที่ตรงกับ', noneSub: 'ลองค้นหารุ่นอื่น หรือส่งคำขอสั่งซื้อพิเศษให้เราหาให้', cta: 'ส่งคำขอสั่งซื้อพิเศษ', found: 'พบ', items: 'รุ่น' },
     en: { none: 'No lens matches', noneSub: 'Try another keyword, or send us a Special Order request and we will source it for you.', cta: 'Send a Special Order request', found: 'Found', items: 'models' },
@@ -4010,7 +4121,9 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
     var shown = 0;
     cards.forEach(function(c){
       var txt = (c.textContent || '').toLowerCase();
-      var ok = toks.every(function(t){ return txt.indexOf(t) >= 0; });
+      var mk = '|' + (c.getAttribute('data-mounts') || '') + '|';
+      var mok = ACTIVE_MOUNT === 'all' || mk.indexOf('|' + ACTIVE_MOUNT + '|') >= 0;
+      var ok = mok && toks.every(function(t){ return txt.indexOf(t) >= 0; });
       c.hidden = !ok;
       if(ok) shown++;
     });
@@ -4263,6 +4376,19 @@ html[data-ui-lang="th"] :is(.rank,.pflag,.pflag-soon,.hero-soon,.hero-event,.pro
   window.addEventListener('resize', function(){ if(window.innerWidth > 720 && hdr.classList.contains('menu-open')) setOpen(false); });
   var st = document.getElementById('searchToggle');
   if(st) st.addEventListener('click', function(){ setOpen(false); });
+})();
+</script>
+<script>
+/* [2026-12-30 v4] mount filter bar click → search script re-applies filters */
+(function(){
+  var bar = document.getElementById('mountBar');
+  if(!bar) return;
+  bar.addEventListener('click', function(ev){
+    var b = ev.target && ev.target.closest ? ev.target.closest('[data-mount-filter]') : null;
+    if(!b) return;
+    var m = b.getAttribute('data-mount-filter') || 'all';
+    if(window.__setSamMountFilter) window.__setSamMountFilter(m);
+  });
 })();
 </script>
 </body>
