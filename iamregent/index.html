@@ -3510,6 +3510,7 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
   .kv-trust-list span:not(.kv-ico){font-size:12px}
 }
 </style>
+<link rel="stylesheet" href="./ksaju.css?v=20261231">
 </head>
 <body>
 
@@ -3746,6 +3747,26 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
   </div>
 </section>
 
+
+<!-- [2026-12-31] I am Fate Regent — 무료 K-사주 · 오늘의 운세 entry strip (below #ccTiles) -->
+<section class="ks-entry" id="ksEntry" aria-labelledby="ksEntryT">
+  <div class="wrap">
+    <div class="ks-entry-card">
+      <div class="ks-entry-ico" aria-hidden="true">
+        <img class="ks-clover" src="./img/fate-clover.png" alt="" width="46" height="46" decoding="async">
+      </div>
+      <div class="ks-entry-txt">
+        <span class="ks-entry-kick" data-ks="entry.kick">한국 정통 K-사주 · 오늘의 운세</span>
+        <h2 class="ks-entry-title" id="ksEntryT" data-ks="entry.title">I am Fate Regent</h2>
+        <p class="ks-entry-sub" data-ks="entry.sub">생년월일만 넣으면 사주팔자부터 2027 신년운세, 오늘의 타로, 궁합까지 10가지 운세를 무료로 — 입력한 정보는 브라우저 밖으로 나가지 않아요.</p>
+      </div>
+      <div class="ks-entry-side">
+        <div class="ks-entry-tags"><span data-ks="entry.tag1">무료</span><span data-ks="entry.tag2">가입 없음</span><span data-ks="entry.tag3">30초 완성</span></div>
+        <button class="ks-entry-btn" type="button" onclick="KS.open()" data-ks-aria="entry.aria"><span data-ks="entry.cta">운세 보기</span><i aria-hidden="true">→</i></button>
+      </div>
+    </div>
+  </div>
+</section>
 <main id="catMain">
 
   <!-- 커튼 메뉴 펼침 패널 (sticky — 카테고리 안내가 헤더 아래에 고정되어 제품 리스트와 함께 보임) -->
@@ -8851,5 +8872,8 @@ function submitHansamoPreorder(ev){
 })();
 
 </script>
+<script src="./ksaju.data.js?v=20261231"></script>
+<script src="./ksaju.text.js?v=20261231"></script>
+<script src="./ksaju.js?v=20261231"></script>
 </body>
 </html>
