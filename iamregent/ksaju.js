@@ -1,6 +1,6 @@
 /* ==========================================================================
    iamregent · K-Saju & Daily Fortune (무료 K-사주 · 오늘의 운세)
-   LIVE build 2026-12-31 · pure client-side JS · no server calls · no storage of birth data
+   LIVE build 2026-12-31 (v2) · pure client-side JS · no server calls · no storage of birth data
    Engine: KASI 24 solar-term ingress times (KST) + Julian Day (60 cycle) + KARI lunar table
    ========================================================================== */
 (function () {
@@ -27,6 +27,43 @@
   var SAM = [[8, 0, 4], [11, 3, 7], [2, 6, 10], [5, 9, 1]];    /* 三合 groups */
   var HOUR_CHECK_KEY = {};
 
+  /* ---------------- v2: Digital Talisman data (original vector/canvas art) ---------------- */
+  var WISHES = [
+    { k: 'wealth' }, { k: 'all' }, { k: 'pass' }, { k: 'health' }, { k: 'harmony' }, { k: 'ward' }
+  ];
+  var WISH_HANJA = { wealth: '財數大吉符', all: '萬事大吉符', pass: '合格符', health: '無病健康符', harmony: '夫婦和合符', ward: '三災消滅符' };
+  var EL_HANJA = { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' };
+  /* Thai ทักษา 8-day colour rule (traditional): lucky colours (ศรี · เดช · บริวาร · มนตรี) and กาลกิณี colour to avoid */
+  var THAI_TAKSA = {
+    0: { lucky: ['green', 'pink', 'red', 'grey'], avoid: 'blue' },     /* Sunday */
+    1: { lucky: ['purple', 'green', 'yellow', 'blue'], avoid: 'red' },  /* Monday */
+    2: { lucky: ['orange', 'purple', 'pink', 'red'], avoid: 'yellow' }, /* Tuesday */
+    3: { lucky: ['grey', 'orange', 'green', 'yellow'], avoid: 'pink' }, /* Wednesday day */
+    4: { lucky: ['red', 'blue', 'orange', 'green'], avoid: 'purple' },   /* Thursday */
+    5: { lucky: ['pink', 'yellow', 'blue', 'orange'], avoid: 'grey' },  /* Friday */
+    6: { lucky: ['blue', 'grey', 'purple', 'pink'], avoid: 'green' },   /* Saturday */
+    7: { lucky: ['yellow', 'red', 'grey', 'purple'], avoid: 'orange' }  /* Wednesday night = Rahu */
+  };
+  var THAI_DAY_COLORS = {
+    red:    { sw: '#D32F2F', c1: '#3A0F14', c2: '#7A1C28', gold: '#F3D9A4' },
+    yellow: { sw: '#E0A100', c1: '#3A2A05', c2: '#7E5C12', gold: '#F8E6B0' },
+    pink:   { sw: '#E0559B', c1: '#40132E', c2: '#7A2757', gold: '#F6DCE8' },
+    green:  { sw: '#1F8A5B', c1: '#0B2E24', c2: '#14513C', gold: '#D9EBD3' },
+    grey:   { sw: '#6B7280', c1: '#1C2029', c2: '#3A4150', gold: '#E3E6EC' },
+    orange: { sw: '#E07B1A', c1: '#3A1F08', c2: '#7A4310', gold: '#F6DFC0' },
+    blue:   { sw: '#2563EB', c1: '#0B1F45', c2: '#16387A', gold: '#D8E4F7' },
+    purple: { sw: '#6D3FC0', c1: '#241040', c2: '#44207A', gold: '#E4D8F5' }
+  };
+  var BASE_PALETTES = [
+    { id: 'navy', color: 'blue', hex: '#16387A' },
+    { id: 'jade', color: 'green', hex: '#14513C' },
+    { id: 'rose', color: 'pink', hex: '#7A2757' },
+    { id: 'amber', color: 'orange', hex: '#7A4310' },
+    { id: 'indigo', color: 'purple', hex: '#44207A' }
+  ];
+  var CLOVER_SRC = './img/fate-clover-180.png';
+  var cloverImg = null;
+
   /* ---------------- state ---------------- */
   var S = {
     view: 'hub', pending: null, formError: '', compatError: '', toast: '',
@@ -34,7 +71,8 @@
     tarotPick: null, tarotDate: '',
     exOpen: false, exTab: 1,
     partner: emptyForm(), compat: null,
-    qa: { q: '', intent: '', done: false, draft: '' }
+    qa: { q: '', intent: '', done: false, draft: '' },
+    ta: { wish: 'wealth', style: 'classic', showName: false, showDate: false, name: '', pal: '' }
   };
   function emptyForm() { return { cal: 'solar', y: '', m: '', d: '', leap: false, hour: '', gender: '', cat: '', hsub: 'self', st: '', q: '', note: '' }; }
 
@@ -314,7 +352,11 @@
     var s = String(text || '').toLowerCase();
     function has(arr) { for (var i = 0; i < arr.length; i++) if (s.indexOf(arr[i]) !== -1) return true; return false; }
     if (has(['주의', '조심', '제일 위험', '어느 달', '어떤 달', '어느달', 'worst month', 'careful month', 'which month', 'risky month', 'เดือนไหน', 'เดือนระวัง', 'ระวังที่สุด', 'เดือนใด'])) return 'careMonth';
+    /* v2: clear romance words win over the generic friend keyword (e.g. 남자친구 / boyfriend) */
+    if (has(['남자친구', '여자친구', '남친', '여친', '애인', '썸', '연애', '결혼', '짝사랑', '이 사람', '그 사람', '계속 갈', 'boyfriend', 'girlfriend', 'dating', 'marry', 'relationship', 'คบต่อ', 'คนนี้', 'ความรัก', 'เนื้อคู่', 'แฟน'])) return 'love';
     if (has(['동업', '파트너', '합작', 'joint', 'partner', 'cofound', 'หุ้นส่วน', 'ร่วมทุน', 'ร่วมหุ้น'])) return 'partner';
+    /* v2: friend (친구·배신) — placed right after partner, before job/love/family */
+    if (has(['친구', '배신', '뒤통수', '뒷담', '인간관계', '사람 때문', '동료', '의리', '손절', '왕따', 'friend', 'betray', 'backstab', 'gossip', 'toxic', 'colleague', 'trust', 'cutoff', 'drama', 'fake', 'เพื่อน', 'หักหลัง', 'นินทา', 'แทงข้างหลัง', 'คนรอบข้าง', 'ตัดขาด', 'เพื่อนร่วมงาน', 'ไว้ใจ', 'ความสัมพันธ์', 'คนท็อกซิก'])) return 'friend';
     if (has(['이직', '퇴사', '새 출발', '새출발', '취업', '면접', '새로 시작', 'new job', 'change job', 'quit', 'new start', 'interview', 'resign', 'เปลี่ยนงาน', 'ลาออก', 'งานใหม่', 'เริ่มใหม่', 'สมัครงาน'])) return 'job';
     if (has(['이사', 'move house', 'moving', 'relocat', 'ย้าย'])) return 'move';
     if (has(['시험', '자격', '공부', '성적', 'exam', 'study', 'test', 'สอบ', 'เรียน'])) return 'exam';
@@ -386,6 +428,7 @@
       h += '</div></section>';
     });
     h += '</div>';
+    h += '<button class="ks-ta-hub" type="button" onclick="KS.openMenu(\'talisman\')"><span class="ks-ta-hub-ic" aria-hidden="true">🍀</span><span class="ks-ta-hub-tx"><span class="ks-ta-hub-kick">' + esc(t('ta.hubKick')) + '</span><b>' + esc(t('ta.hubT')) + '</b><small>' + esc(t('ta.hubD')) + '</small></span><span class="ks-ta-hub-btn">' + esc(t('ta.hubBtn')) + '</span></button>';
     h += explainer();
     h += '<a class="ks-triplink" href="https://regentinter.com/iamregent/trip/" target="_blank" rel="noopener"><span aria-hidden="true">🗺️</span> ' + esc(t('ex.trip').replace('🗺️ ', '')) + '</a>';
     h += '</div>';
@@ -397,19 +440,39 @@
     h += '<button type="button" class="ks-ex-sum" aria-expanded="' + (S.exOpen ? 'true' : 'false') + '" onclick="KS.toggleEx()"><span>📖 ' + esc(t('ex.title')) + '</span><i class="ks-ex-chev' + (S.exOpen ? ' on' : '') + '" aria-hidden="true">▾</i></button>';
     if (S.exOpen) {
       h += '<div class="ks-exbody">';
-      h += '<div class="ks-extabs" role="tablist"><button type="button" role="tab" class="ks-extab' + (S.exTab === 1 ? ' on' : '') + '" aria-selected="' + (S.exTab === 1 ? 'true' : 'false') + '" onclick="KS.exTab(1)">' + esc(t('ex.tab1')) + '</button><button type="button" role="tab" class="ks-extab' + (S.exTab === 2 ? ' on' : '') + '" aria-selected="' + (S.exTab === 2 ? 'true' : 'false') + '" onclick="KS.exTab(2)">' + esc(t('ex.tab2')) + '</button></div>';
+      h += '<div class="ks-extabs" role="tablist">';
+      [[1, 'ex.tab1'], [2, 'ex.tab2'], [3, 'ex.tab3']].forEach(function (p) {
+        h += '<button type="button" role="tab" class="ks-extab' + (S.exTab === p[0] ? ' on' : '') + '" aria-selected="' + (S.exTab === p[0] ? 'true' : 'false') + '" onclick="KS.exTab(' + p[0] + ')">' + esc(t(p[1])) + '</button>';
+      });
+      h += '</div>';
       if (S.exTab === 1) {
         h += '<p>' + esc(t('ex.lead')) + '</p>';
         [1, 2, 3, 4].forEach(function (n) { h += '<div class="ks-exstep"><span class="n">0' + n + '</span><div><b>' + esc(t('ex.s' + n + 't')) + '</b><span>' + esc(t('ex.s' + n + 'd')) + '</span></div></div>'; });
         h += '<p class="ks-exuse">' + esc(t('ex.use')) + '</p><p class="ks-exclose">' + esc(t('ex.close')) + '</p>';
-      } else {
+      } else if (S.exTab === 2) {
+        /* Official notice (th-en-kr-notice.md): background → sinjeom vs saju → three pillars → disclaimer */
+        h += '<p class="ks-exsub">' + esc(t('ex.noticeBgT')) + '</p>';
         h += '<p>' + esc(t('ex.bg')) + '</p>';
         h += '<div class="ks-exstep"><span class="n">神</span><div><b>' + esc(t('ex.sinT')) + '</b><span>' + esc(t('ex.sinD')) + '</span></div></div>';
         h += '<div class="ks-exstep"><span class="n">✦</span><div><b>' + esc(t('ex.sinHowT')) + '</b><span>' + esc(t('ex.sinHowD')) + '</span></div></div>';
         h += '<div class="ks-exstep"><span class="n">⌘</span><div><b>' + esc(t('ex.sinTypeT')) + '</b><span>' + esc(t('ex.sinTypeD')) + '</span></div></div>';
         h += '<div class="ks-exstep"><span class="n">八</span><div><b>' + esc(t('ex.sajuT')) + '</b><span>' + esc(t('ex.sajuD')) + '</span></div></div>';
+        h += '<div class="ks-extri"><b>' + esc(t('ex.triT')) + '</b><span>' + esc(t('ex.triD')) + '</span></div>';
         h += '<div class="ks-cmp"><b class="ks-cmp-t">' + esc(t('ex.cmpT')) + '</b><div class="ks-cmp-col"><i class="ks-cmp-badge a">' + esc(t('ex.cmpAT')) + '</i><p>' + esc(t('ex.cmpAD')) + '</p></div><div class="ks-cmp-col"><i class="ks-cmp-badge b">' + esc(t('ex.cmpBT')) + '</i><p>' + esc(t('ex.cmpBD')) + '</p></div></div>';
+        h += '<p class="ks-exsub">' + esc(t('ex.warnT')) + '</p>';
         h += '<p class="ks-exclose">' + esc(t('ex.noticeEnd')) + '</p>';
+      } else {
+        /* Theory tab (saju-5step-theory.md) */
+        h += '<p>' + esc(t('ex.tyLead')) + '</p>';
+        h += '<div class="ks-exstep"><span class="n">易</span><div><b>' + esc(t('ex.ty1t')) + '</b><span>' + esc(t('ex.ty1d')) + '</span></div></div>';
+        h += '<div class="ks-exstep"><span class="n">命</span><div><b>' + esc(t('ex.ty2t')) + '</b><span>' + esc(t('ex.ty2d')) + '</span></div></div>';
+        h += '<div class="ks-exquote">' + esc(t('ex.tyKey')) + '</div>';
+        h += '<p class="ks-exsub">' + esc(t('ex.ty3t')) + '</p>';
+        for (var i = 1; i <= 5; i++) {
+          h += '<div class="ks-exstep"><span class="n">0' + i + '</span><div><b>' + esc(t('ex.ts' + i + 't')) + '</b><span>' + esc(t('ex.ts' + i + 'd')) + '</span></div></div>';
+        }
+        h += '<div class="ks-cmp"><b class="ks-cmp-t">' + esc(t('ex.ty4t')) + '</b><div class="ks-cmp-col"><i class="ks-cmp-badge a">' + esc(t('ex.tyUseT')) + '</i><p>' + esc(t('ex.tyUseD')) + '</p></div><div class="ks-cmp-col"><i class="ks-cmp-badge b">' + esc(t('ex.tyCareT')) + '</i><p>' + esc(t('ex.tyCareD')) + '</p></div></div>';
+        h += '<p class="ks-exnote">' + esc(t('ex.tyNote')) + '</p>';
       }
       h += '</div>';
     }
@@ -535,15 +598,16 @@
     return '<div class="ks-donut" style="background:' + bg + '"><span style="position:absolute;inset:7px;border-radius:50%;background:#fff"></span><b style="position:relative">' + score + '</b></div>';
   }
 
-  /* ---------- deep reading (4 parts) ---------- */
+  /* ---------- deep reading (5-step Master Consultation, v2) ---------- */
   function deepReading(P) {
     var f = P.focus || {};
     if (!f.cat) {
       return '<div class="ks-ins-none"><span>' + esc(t('dr.none')) + '</span><button class="ks-ghost" type="button" onclick="KS.openForm()">' + esc(t('dr.change')) + '</button></div>';
     }
     var tw = timing2027(P);
+    var V = qaVars(P);
     var weakN = t('elN.' + ELK[P.weak]), strongN = t('elN.' + ELK[P.strong]);
-    var helper = ELK[genInv(P.dmEl)];
+    var stKey = (f.st && STATES.indexOf(f.st) !== -1) ? f.st : 'stuck';
     var meta = ['<span class="ks-dc on">' + esc(focusLabel(f)) + '</span>'];
     if (f.st) meta.push('<span class="ks-dc">' + esc(t('st2.' + f.st)) + '</span>');
     if (f.q) meta.push('<span class="ks-dc">' + esc(t('q2.' + f.q)) + '</span>');
@@ -553,39 +617,52 @@
     h += '<div class="ks-deep-meta">' + meta.join('') + '</div>';
     if (f.note) h += '<p class="ks-deep-note">' + esc(t('dr.note', { note: f.note })) + '</p>';
 
-    /* ① why */
+    /* ① 기질의 양면성 — dr.face.{strong}.high + dr.face.{weak}.low */
     h += '<div class="ks-part"><h4 class="ks-ph"><i>①</i>' + esc(t('dr.t1')) + '</h4>';
+    h += '<div class="ks-face"><p>' + esc(t('dr.face.' + ELK[P.strong] + '.high', V)) + '</p><p>' + esc(t('dr.face.' + ELK[P.weak] + '.low', V)) + '</p></div>';
     if (f.st) h += '<p>' + esc(t('dr.state.' + f.st)) + '</p>';
-    h += '<p>' + esc(t('dr.why.dm.' + ELK[P.dmEl], { weak: weakN })) + '</p>';
     h += '<div class="ks-pdata">' + esc(t('dr.data', { strong: strongN, n: P.counts[P.strong], weak: weakN, w: P.counts[P.weak] })) + '</div>';
-    if (f.q === 'why') h += '<p class="ks-pq">' + esc(t('dr.qwhy')) + '</p>';
     h += '</div>';
 
-    /* ② timing */
+    /* ② 지금 막힌 이유 — 생활 비유 (dr.meta.{weakEl}) + dr.why.dm */
+    h += '<div class="ks-part"><h4 class="ks-ph"><i>②</i>' + esc(t('dr.t2')) + '</h4>';
+    if (f.q === 'why') h += '<p class="ks-pq">' + esc(t('dr.qwhy')) + '</p>';
+    h += '<p class="ks-metaquote">' + esc(t('dr.meta.' + ELK[P.weak])) + '</p>';
+    h += '<p>' + esc(t('dr.why.dm.' + ELK[P.dmEl], { weak: weakN })) + '</p>';
+    h += '</div>';
+
+    /* ③ 2027 월별 신호 — dr.push.* / dr.stop.* */
     var openChips = tw.open.map(function (m) { return '<span class="ks-mc good">' + esc(lang() === 'ko' ? (m + '월') : t('mon.' + m)) + '</span>'; }).join('');
     var careChips = tw.care.map(function (m) { return '<span class="ks-mc care">' + esc(lang() === 'ko' ? (m + '월') : t('mon.' + m)) + '</span>'; }).join('');
-    h += '<div class="ks-part"><h4 class="ks-ph"><i>②</i>' + esc(t('dr.t2')) + '</h4>';
+    h += '<div class="ks-part"><h4 class="ks-ph"><i>③</i>' + esc(t('dr.t3')) + '</h4>';
     if (f.q === 'when') h += '<p class="ks-pq">' + esc(t('dr.qwhen')) + '</p>';
     h += '<div class="ks-mchiprow"><span class="ks-mcl">' + esc(t('mo.good')) + '</span>' + openChips + '<span class="ks-mcl">' + esc(t('mo.caution')) + '</span>' + careChips + '</div>';
-    h += '<p>' + esc(t('dr.win.best', { months: tw.openStr })) + '</p>';
-    h += '<p>' + esc(t('dr.win.care', { months: tw.careStr })) + '</p>';
     h += '<p class="ks-pfirst">⭐ ' + esc(t('dr.win.first', { m: monShort(tw.firstNum) })) + '</p>';
+    h += '<p class="ks-push">' + esc(t('dr.push.1', V)) + '</p>';
+    h += '<p class="ks-push">' + esc(t('dr.push.2', V)) + '</p>';
+    h += '<p class="ks-stopline">' + esc(t('dr.stop.1', V)) + '</p>';
+    h += '<p class="ks-stopline">' + esc(t('dr.stop.2', V)) + '</p>';
     h += '</div>';
 
-    /* ③ direction & people */
-    h += '<div class="ks-part"><h4 class="ks-ph"><i>③</i>' + esc(t('dr.t3')) + '</h4>';
+    /* ④ 해야 할 1가지 / 절대 피할 1가지 + 방향·사람 */
+    h += '<div class="ks-part"><h4 class="ks-ph"><i>④</i>' + esc(t('dr.t4')) + '</h4>';
     if (f.q === 'how') h += '<p class="ks-pq">' + esc(t('dr.qhow')) + '</p>';
+    h += '<div class="ks-ta2">';
+    h += '<div class="ks-tcard2 do"><b>✅ ' + esc(t('dr.doL')) + '</b><p>' + esc(t('dr.todo.' + f.cat, V)) + '</p></div>';
+    h += '<div class="ks-tcard2 avoid"><b>⛔ ' + esc(t('dr.avoidL')) + '</b><p>' + esc(t('dr.avoid.' + f.cat, V)) + '</p></div>';
+    h += '</div>';
+    h += '<div class="ks-dirbox"><b>' + esc(t('dr.dirT')) + '</b>';
     h += '<p>' + esc(t('dr.dir.ind', { weak: weakN, ind: t('dr.ind.' + ELK[P.weak]) })) + '</p>';
     h += '<p>' + esc(t('dr.dir.zod', { zod: idealZodiac(P) })) + '</p>';
-    h += '<p>' + esc(t('dr.dir.peer', { peer: t('dr.peer.' + helper) })) + '</p>';
-    h += '</div>';
-
-    /* ④ two actions */
-    h += '<div class="ks-part"><h4 class="ks-ph"><i>④</i>' + esc(t('dr.t4')) + '</h4><ol class="ks-ol">';
-    h += '<li>' + esc(t('dr.act.' + f.cat + '.a')) + '</li><li>' + esc(t('dr.act.' + f.cat + '.b')) + '</li></ol>';
+    h += '<p>' + esc(t('dr.dir.peer', { peer: t('dr.peer.' + ELK[genInv(P.dmEl)]) })) + '</p></div>';
     if (f.st) h += '<p class="ks-pcomfort">🫶 ' + esc(t('dr.comfort.' + f.st)) + '</p>';
     if (f.cat === 'health') h += '<p class="ks-premind">' + esc(t('dr.remind.health')) + '</p>';
     if (f.cat === 'money') h += '<p class="ks-premind">' + esc(t('dr.remind.money')) + '</p>';
+    h += '</div>';
+
+    /* ⑤ 힘이 되는 마무리 한 문장 */
+    h += '<div class="ks-part"><h4 class="ks-ph"><i>⑤</i>' + esc(t('dr.t5')) + '</h4>';
+    h += '<blockquote class="ks-closeq">' + esc(t('dr.close.' + stKey, V)) + '</blockquote>';
     h += '</div>';
 
     h += '</section>';
@@ -826,6 +903,304 @@
     return h;
   }
 
+  /* =====================================================================
+     v2 · FREE PERSONALIZED DIGITAL TALISMAN (1080×1920 canvas, $0 server)
+     - 6 traditional Korean wish names · 2 styles · Five-Element balancing
+     - Thai ทักษา 8-day colour rule (excludes กาลกิณี)
+     - no localStorage, no network: all drawn in this browser
+     ===================================================================== */
+  function thaiDayOf(P) {
+    if (!P) return 0;
+    var wd = wdIdx(P.sy, P.sm, P.sd);
+    if (wd === 3 && P.hourKnown && P.hour >= 18) return 7;   /* Wednesday 18:00+ = Rahu */
+    return wd;
+  }
+  function taPalettes(P) {
+    var day = thaiDayOf(P), tk = THAI_TAKSA[day], list = [];
+    function pushColor(id, color, name, lucky) {
+      var c = THAI_DAY_COLORS[color];
+      list.push({ id: id, color: color, hex: c.sw, name: name, c1: c.c1, c2: c.c2, gold: c.gold, lucky: !!lucky });
+    }
+    if (lang() === 'th') {
+      tk.lucky.forEach(function (c) { pushColor('th_' + c, c, t('ta.col.' + c), true); });
+    } else {
+      BASE_PALETTES.forEach(function (p) { if (p.color !== tk.avoid) pushColor(p.id, p.color, t('ta.pal.' + p.id), false); });
+      var lc = tk.lucky[0];
+      if (!list.some(function (x) { return x.color === lc; })) pushColor('th_' + lc, lc, t('ta.col.' + lc), true);
+    }
+    return list;
+  }
+  function taPal(P) {
+    var list = taPalettes(P);
+    for (var i = 0; i < list.length; i++) if (list[i].id === S.ta.pal) return list[i];
+    S.ta.pal = list[0].id; return list[0];
+  }
+  function vTalisman() {
+    var P = S.profile;
+    if (!P) return viewHead('m.talisman.t') + '<p class="ks-sub">' + esc(t('ta.needProfile')) + '</p><button class="ks-primary" type="button" onclick="KS.openForm()">' + esc(t('ta.needBtn')) + '</button>';
+    if (!WISH_HANJA[S.ta.wish]) S.ta.wish = 'wealth';
+    if (S.ta.style !== 'modern') S.ta.style = 'classic';
+    var list = taPalettes(P); taPal(P); vaCheck(P);
+    var wish = S.ta.wish, day = thaiDayOf(P), tk = THAI_TAKSA[day], weakEl = ELK[P.weak];
+    var elName = t('el.' + weakEl);
+    var h = viewHead('m.talisman.t') + psum(P);
+    h += '<p class="ks-sub">' + esc(t('ta.sub')) + '</p>';
+    /* balancing element box */
+    h += '<div class="ks-card ks-ta-el"><span class="ks-kicker">' + esc(t('ta.elBoxT')) + '</span><div class="ks-ta-elrow"><b>' + esc(elName) + '</b><i aria-hidden="true">' + EL_HANJA[weakEl] + '</i></div><p>' + esc(t('ta.elBoxD', { el: elName })) + '</p></div>';
+    /* step 1 — wish */
+    h += '<div class="ks-card"><h3>' + esc(t('ta.step1T')) + '</h3><div class="ks-wishes">';
+    WISHES.forEach(function (w) {
+      h += '<button type="button" class="ks-wish' + (wish === w.k ? ' on' : '') + '" onclick="KS.taWish(\'' + w.k + '\')" aria-pressed="' + (wish === w.k ? 'true' : 'false') + '"><i aria-hidden="true">' + WISH_HANJA[w.k] + '</i><b>' + esc(t('ta.wish.' + w.k + '.name')) + '</b><span>' + esc(t('ta.wish.' + w.k + '.desc')) + '</span></button>';
+    });
+    h += '</div></div>';
+    /* step 2 — style */
+    h += '<div class="ks-card"><h3>' + esc(t('ta.step2T')) + '</h3><div class="ks-styles">';
+    ['classic', 'modern'].forEach(function (s) {
+      h += '<button type="button" class="ks-styl' + (S.ta.style === s ? ' on' : '') + '" onclick="KS.taStyle(\'' + s + '\')" aria-pressed="' + (S.ta.style === s ? 'true' : 'false') + '"><b>' + esc(t('ta.style.' + s + '.t')) + '</b><span>' + esc(t('ta.style.' + s + '.d')) + '</span></button>';
+    });
+    h += '</div>';
+    if (S.ta.style === 'modern') {
+      h += '<div class="ks-ta-palbox"><span class="ks-flabel">' + esc(t('ta.palT')) + '</span><div class="ks-swatches">';
+      list.forEach(function (p) {
+        h += '<button type="button" class="ks-swatchbtn' + (p.id === S.ta.pal ? ' on' : '') + '" onclick="KS.taPal(\'' + p.id + '\')" aria-pressed="' + (p.id === S.ta.pal ? 'true' : 'false') + '"><i style="background:' + p.hex + '" aria-hidden="true"></i><span>' + esc(p.name) + '</span></button>';
+      });
+      h += '</div></div>';
+    }
+    h += '</div>';
+    /* step 3 — personalization (privacy: memory only) */
+    h += '<div class="ks-card"><h3>' + esc(t('ta.step3T')) + '</h3>';
+    h += '<div class="ks-toggles"><button type="button" class="ks-tog' + (S.ta.showName ? ' on' : '') + '" onclick="KS.taToggle(\'showName\')" aria-pressed="' + (S.ta.showName ? 'true' : 'false') + '">' + (S.ta.showName ? '✓ ' : '') + esc(t('ta.showName')) + '</button>'
+      + '<button type="button" class="ks-tog' + (S.ta.showDate ? ' on' : '') + '" onclick="KS.taToggle(\'showDate\')" aria-pressed="' + (S.ta.showDate ? 'true' : 'false') + '">' + (S.ta.showDate ? '✓ ' : '') + esc(t('ta.showDate')) + '</button></div>';
+    if (S.ta.showName) h += '<input id="taName" class="ks-sel ks-ta-namein" type="text" maxlength="20" autocomplete="off" value="' + esc(S.ta.name) + '" placeholder="' + esc(t('ta.namePh')) + '" oninput="KS.taName(this.value)">';
+    h += '<p class="ks-note">🔒 ' + esc(t('ta.nameNote')) + '</p></div>';
+    /* Thai ทักษา 8-day colour box */
+    h += '<div class="ks-card ks-taksa"><h3>' + esc(t('ta.thDayLabel')) + ' · <span>' + esc(t('ta.day.' + day)) + '</span></h3>';
+    h += '<div class="ks-taksa-row"><span class="ks-taksa-l">' + esc(t('ta.thLucky')) + '</span><div class="ks-taksa-chips">';
+    tk.lucky.forEach(function (c) { h += '<span class="ks-ckchip"><i style="background:' + THAI_DAY_COLORS[c].sw + '" aria-hidden="true"></i>' + esc(t('ta.col.' + c)) + '</span>'; });
+    h += '</div></div>';
+    h += '<div class="ks-taksa-row"><span class="ks-taksa-l">' + esc(t('ta.thAvoid')) + '</span><span class="ks-ckchip avoid"><i style="background:' + THAI_DAY_COLORS[tk.avoid].sw + '" aria-hidden="true"></i>' + esc(t('ta.col.' + tk.avoid)) + '</span></div>';
+    if (day === 3 && !P.hourKnown) h += '<p class="ks-note">' + esc(t('ta.thUnknownHour')) + '</p>';
+    h += '<p class="ks-note">' + esc(t('ta.thNote')) + '</p></div>';
+    /* preview canvas */
+    h += '<div class="ks-card ks-ta-prevcard"><h3>' + esc(t('ta.previewT')) + ' <span class="ks-opt">· ' + esc(t('ta.sizeNote')) + '</span></h3><div class="ks-ta-stage"><canvas id="taCanvas" width="1080" height="1920" role="img" aria-label="' + esc(t('ta.wish.' + wish + '.name')) + '"></canvas></div></div>';
+    h += '<button class="ks-primary ks-ta-dl" type="button" onclick="KS.taDownload()">' + esc(t('ta.download')) + '</button>';
+    h += '<p class="ks-ta-cultural">' + esc(t('ta.culturalNote')) + '</p>';
+    return h;
+  }
+  function vaCheck(P) { if (!S.ta.pal) { var l = taPalettes(P); S.ta.pal = l[0].id; } }
+  function taWish(k) { if (WISH_HANJA[k]) { S.ta.wish = k; renderPanel(true); } }
+  function taStyle(s) { if (s === 'classic' || s === 'modern') { S.ta.style = s; renderPanel(true); } }
+  function taPalPick(id) { S.ta.pal = id; renderPanel(true); }
+  function taToggle(k) { if (k === 'showName' || k === 'showDate') { S.ta[k] = !S.ta[k]; renderPanel(true); } }
+  function taName(v) { S.ta.name = String(v || '').slice(0, 20); if (byId('taCanvas')) { try { drawTalisman(); } catch (e) { } } }
+  function taDownload() {
+    var c = byId('taCanvas'); if (!c) return;
+    var fname = 'iamfate-talisman-' + S.ta.wish + '-' + S.ta.style + '.png';
+    function save(url, revoke) {
+      var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
+      if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
+      showToast(t('ta.dlOk'));
+    }
+    try {
+      if (c.toBlob) {
+        c.toBlob(function (blob) {
+          if (blob) save(URL.createObjectURL(blob), true);
+          else { try { save(c.toDataURL('image/png'), false); } catch (e) { showToast(t('ta.dlFail')); } }
+        }, 'image/png');
+      } else save(c.toDataURL('image/png'), false);
+    } catch (e) { showToast(t('ta.dlFail')); }
+  }
+
+  /* ----- canvas art (100% original procedural vector drawings) ----- */
+  var CF_KO = '"Pretendard","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif';
+  var CF_EN = '"AmazonLatin","Inter","Noto Sans CJK KR",Arial,sans-serif';
+  var CF_TH = '"Prompt","Noto Sans Thai","Noto Sans CJK KR",sans-serif';
+  var CF_HJ = '"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","Batang","Noto Serif CJK JP",serif';
+  function cf(l) { return l === 'ko' ? CF_KO : l === 'en' ? CF_EN : CF_TH; }
+  function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function drawTalisman() {
+    var c = byId('taCanvas'); if (!c) return;
+    var P = S.profile; if (!P) return;
+    var ctx = c.getContext('2d'), W = 1080, H = 1920, lc = lang();
+    var wish = WISH_HANJA[S.ta.wish] ? S.ta.wish : 'wealth';
+    var hanja = WISH_HANJA[wish], weakEl = ELK[P.weak];
+    var pal = taPal(P);
+    var rnd = mulberry32(hash('ta|' + wish + '|' + S.ta.style + '|' + P.dayIdx + '|' + S.ta.pal));
+    ctx.clearRect(0, 0, W, H);
+    if (S.ta.style === 'classic') paintClassic(ctx, W, H, rnd, hanja, wish, weakEl, lc);
+    else paintModern(ctx, W, H, rnd, hanja, wish, weakEl, lc, pal);
+    paintFooter(ctx, W, H, S.ta.style === 'classic', lc);
+    if (!cloverImg) {
+      cloverImg = new Image();
+      cloverImg.onload = function () { try { drawTalisman(); } catch (e) { } };
+      cloverImg.onerror = function () { };
+      cloverImg.src = CLOVER_SRC;
+    } else if (cloverImg.complete && cloverImg.naturalWidth > 0) {
+      /* already drawn (loaded flag handled before this call) */
+    }
+  }
+  function paintCloverIfReady(ctx, x, y, s) {
+    if (cloverImg && cloverImg.complete && cloverImg.naturalWidth > 0) { ctx.drawImage(cloverImg, x, y, s, s); return true; }
+    return false;
+  }
+  function paintPersonal(ctx, W, cx, y0, lc, dark) {
+    var P = S.profile; var y = y0;
+    var nm = (S.ta.name || '').trim();
+    if (S.ta.showName && nm) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = dark ? '#F6E3B0' : '#7A1A12';
+      ctx.font = '700 54px ' + cf(lc);
+      ctx.fillText(nm.slice(0, 20), cx, y); y += 74;
+    }
+    if (S.ta.showDate) {
+      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+      ctx.fillStyle = dark ? 'rgba(246,227,176,0.85)' : '#5A3A1E';
+      ctx.font = '500 34px ' + cf(lc);
+      ctx.fillText(fmtDate(P.by, P.bm, P.bd) + ' · ' + t('cal.' + P.cal), cx, y);
+    }
+  }
+  function paintWishTitleLines(ctx, W, cx, lc, dark) {
+    var wish = S.ta.wish, weakEl = ELK[S.profile.weak];
+    var col = dark ? 'rgba(246,227,176,0.92)' : '#7A1A12';
+    var col2 = dark ? 'rgba(246,227,176,0.72)' : '#5A3A1E';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = col; ctx.font = '700 46px ' + cf(lc);
+    ctx.fillText(t('ta.wish.' + wish + '.name'), cx, 1388);
+    ctx.fillStyle = col2; ctx.font = '400 32px ' + cf(lc);
+    ctx.fillText(t('ta.wish.' + wish + '.desc'), cx, 1448);
+    ctx.fillStyle = dark ? 'rgba(246,227,176,0.78)' : '#8A4A20'; ctx.font = '600 30px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.elWord') + ' · ' + t('elShort.' + weakEl) + ' (' + EL_HANJA[weakEl] + ')', cx, 1312);
+  }
+  function paintClassic(ctx, W, H, rnd, hanja, wish, weakEl, lc) {
+    var ink = '#9E1F16', deep = '#7A1A12', cx = W / 2, i;
+    ctx.fillStyle = '#F3E6C8'; ctx.fillRect(0, 0, W, H);
+    for (i = 0; i < 10; i++) {
+      var mx = rnd() * W, my = rnd() * H, mr = 240 + rnd() * 380;
+      var mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
+      mg.addColorStop(0, 'rgba(150,100,40,0.075)'); mg.addColorStop(1, 'rgba(150,100,40,0)');
+      ctx.fillStyle = mg; ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    }
+    ctx.strokeStyle = 'rgba(120,85,35,0.10)'; ctx.lineWidth = 1.5;
+    for (i = 0; i < 950; i++) {
+      var fx = rnd() * W, fy = rnd() * H, fl = 20 + rnd() * 80, fa = rnd() * Math.PI;
+      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl); ctx.stroke();
+    }
+    /* vermilion frame */
+    ctx.strokeStyle = ink; ctx.lineWidth = 16; ctx.strokeRect(46, 46, W - 92, H - 92);
+    ctx.lineWidth = 4; ctx.strokeRect(82, 82, W - 164, H - 164);
+    /* corner ornaments */
+    [[82, 82], [W - 82, 82], [82, H - 82], [W - 82, H - 82]].forEach(function (pt) {
+      ctx.fillStyle = '#F3E6C8'; ctx.beginPath(); ctx.arc(pt[0], pt[1], 17, 0, Math.PI * 2); ctx.fill();
+      ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pt[0], pt[1], 17, 0, Math.PI * 2); ctx.stroke();
+      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(pt[0], pt[1], 7, 0, Math.PI * 2); ctx.fill();
+    });
+    /* top tagline + ornament */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = deep; ctx.font = '600 36px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.tagline'), cx, 162);
+    ctx.strokeStyle = ink; ctx.lineWidth = 4;
+    [0, 1, 2].forEach(function (k) { var dx = cx + (k - 1) * 46; ctx.beginPath(); ctx.moveTo(dx, 206); ctx.lineTo(dx + 12, 218); ctx.lineTo(dx, 230); ctx.lineTo(dx - 12, 218); ctx.closePath(); ctx.stroke(); });
+    /* seal (top-right) */
+    ctx.save(); ctx.translate(W - 172, 214); ctx.rotate(-0.06); ctx.fillStyle = ink; rr(ctx, -54, -54, 108, 108, 12); ctx.fill();
+    ctx.fillStyle = '#F7ECD5'; ctx.font = '700 72px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('吉', 0, 5); ctx.restore();
+    /* element ring sigil */
+    ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, 388, 92, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, 388, 116, 0, Math.PI * 2); ctx.stroke();
+    /* swirl hooks left/right of ring (original abstract strokes) */
+    ctx.lineWidth = 6; ctx.lineCap = 'round';
+    [-1, 1].forEach(function (sgn) {
+      ctx.beginPath(); ctx.arc(cx + sgn * 196, 388, 30, Math.PI * 0.1, Math.PI * 0.95); ctx.stroke();
+      ctx.beginPath(); ctx.arc(cx + sgn * 196, 388, 16, Math.PI * 1.05, Math.PI * 1.9); ctx.stroke();
+    });
+    ctx.fillStyle = ink; ctx.font = '700 92px ' + CF_HJ; ctx.fillText(EL_HANJA[weakEl], cx, 392);
+    /* vertical Hanja wish title */
+    var chars = hanja.split(''), fs, step, start;
+    if (chars.length >= 5) { fs = 132; step = 152; start = 610; }
+    else if (chars.length === 4) { fs = 148; step = 172; start = 650; }
+    else { fs = 172; step = 214; start = 712; }
+    ctx.save(); ctx.shadowColor = 'rgba(158,31,22,0.28)'; ctx.shadowBlur = 7; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3;
+    ctx.fillStyle = ink; ctx.font = '700 ' + fs + 'px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    chars.forEach(function (ch, k) { ctx.fillText(ch, cx, start + k * step); });
+    ctx.restore();
+    paintWishTitleLines(ctx, W, cx, lc, false);
+    paintPersonal(ctx, W, cx, 1548, lc, false);
+  }
+  function paintModern(ctx, W, H, rnd, hanja, wish, weakEl, lc, pal) {
+    var cx = W / 2, i, gold = pal.gold || '#E8C77B';
+    var g = ctx.createLinearGradient(0, 0, W, H);
+    g.addColorStop(0, pal.c1); g.addColorStop(0.52, pal.c2); g.addColorStop(1, pal.c1);
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var rg = ctx.createRadialGradient(cx, 700, 30, cx, 700, 820);
+    rg.addColorStop(0, 'rgba(255,236,190,0.20)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
+    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
+    /* star specks */
+    for (i = 0; i < 190; i++) {
+      var sx = rnd() * W, sy = rnd() * H, sr = 0.8 + rnd() * 2.4;
+      ctx.fillStyle = 'rgba(255,240,205,' + (0.05 + rnd() * 0.30).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
+    }
+    /* faint five-element pentagon emblem */
+    ctx.save(); ctx.translate(cx, 760); ctx.strokeStyle = 'rgba(232,199,123,0.13)'; ctx.lineWidth = 4;
+    var kk, a2, px2, py2;
+    [400, 330].forEach(function (R) {
+      ctx.beginPath();
+      for (kk = 0; kk < 5; kk++) { a2 = -Math.PI / 2 + kk * Math.PI * 2 / 5; px2 = Math.cos(a2) * R; py2 = Math.sin(a2) * R; if (kk === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
+      ctx.closePath(); ctx.stroke();
+    });
+    ctx.beginPath();
+    for (kk = 0; kk < 5; kk++) { a2 = -Math.PI / 2 + kk * 4 * Math.PI / 5; px2 = Math.cos(a2) * 400; py2 = Math.sin(a2) * 400; if (kk === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
+    ctx.closePath(); ctx.stroke();
+    ctx.beginPath(); ctx.arc(0, 0, 300, 0, Math.PI * 2); ctx.stroke();
+    ctx.restore();
+    /* gold frame + corner brackets */
+    ctx.strokeStyle = 'rgba(232,199,123,0.50)'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
+    ctx.strokeStyle = gold; ctx.lineWidth = 9; ctx.lineCap = 'square';
+    [[54, 54, 1, 1], [W - 54, 54, -1, 1], [54, H - 54, 1, -1], [W - 54, H - 54, -1, -1]].forEach(function (c) {
+      ctx.beginPath(); ctx.moveTo(c[0] + c[2] * 96, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * 96); ctx.stroke();
+    });
+    /* tagline */
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.fillStyle = 'rgba(246,227,176,0.86)'; ctx.font = '600 34px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.tagline'), cx, 164);
+    /* medallion with balancing element */
+    ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, 404, 150, 0, Math.PI * 2); ctx.stroke();
+    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, 404, 172, 0, Math.PI * 2); ctx.stroke();
+    ctx.save(); ctx.setLineDash([5, 18]); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, 404, 206, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
+    ctx.save(); ctx.shadowColor = 'rgba(246,227,176,0.55)'; ctx.shadowBlur = 22;
+    ctx.fillStyle = gold; ctx.font = '700 140px ' + CF_HJ; ctx.fillText(EL_HANJA[weakEl], cx, 414); ctx.restore();
+    /* vertical Hanja wish title */
+    var chars = hanja.split(''), fs, step, start;
+    if (chars.length >= 5) { fs = 108; step = 124; start = 706; }
+    else if (chars.length === 4) { fs = 126; step = 148; start = 730; }
+    else { fs = 148; step = 184; start = 764; }
+    ctx.save(); ctx.shadowColor = 'rgba(255,230,170,0.35)'; ctx.shadowBlur = 14;
+    ctx.fillStyle = gold; ctx.font = '700 ' + fs + 'px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    chars.forEach(function (ch, k) { ctx.fillText(ch, cx, start + k * step); });
+    ctx.restore();
+    paintWishTitleLines(ctx, W, cx, lc, true);
+    /* lucky colour line */
+    ctx.fillStyle = 'rgba(246,227,176,0.80)'; ctx.font = '600 30px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.lucky') + ' · ' + pal.name, cx, 1518);
+    paintPersonal(ctx, W, cx, 1582, lc, true);
+  }
+  function paintFooter(ctx, W, H, darkClassic, lc) {
+    var y = 1738, gold = darkClassic ? '#7A1A12' : '#E8C77B';
+    var note = darkClassic ? 'rgba(90,58,30,0.86)' : 'rgba(246,227,176,0.68)';
+    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
+    ctx.strokeStyle = darkClassic ? 'rgba(158,31,22,0.40)' : 'rgba(232,199,123,0.42)'; ctx.lineWidth = 2;
+    ctx.beginPath(); ctx.moveTo(W / 2 - 240, y - 62); ctx.lineTo(W / 2 + 240, y - 62); ctx.stroke();
+    var brand = 'iamFate REGENT';
+    ctx.font = '700 40px ' + CF_EN; var tw = ctx.measureText(brand).width, cs = 78, gp = 16;
+    var total = cs + gp + tw, x0 = (W - total) / 2;
+    if (!paintCloverIfReady(ctx, x0, y - cs / 2 - 2, cs)) {
+      ctx.fillStyle = '#1FA971'; ctx.beginPath(); ctx.arc(x0 + cs / 2, y - 2, cs / 2 - 4, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.textAlign = 'left'; ctx.fillStyle = gold; ctx.font = '700 40px ' + CF_EN;
+    ctx.fillText(brand, x0 + cs + gp, y + 2);
+    ctx.textAlign = 'center'; ctx.fillStyle = note; ctx.font = '400 28px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.note'), W / 2, y + 72);
+  }
+
   /* ---------- body router ---------- */
   function bodyHtml() {
     switch (S.view) {
@@ -840,6 +1215,7 @@
       case 'lucky': return vLucky();
       case 'compat': return vCompat();
       case 'match': return vMatch();
+      case 'talisman': return vTalisman();
       default: return vHub();
     }
   }
@@ -849,6 +1225,7 @@
     var old = byId('ksBody'); var st = old ? old.scrollTop : 0;
     p.innerHTML = panelHead() + '<div class="ks-body" id="ksBody">' + bodyHtml() + '</div>' + panelFoot();
     if (keepScroll) { var nb = byId('ksBody'); if (nb) nb.scrollTop = st; }
+    if (byId('taCanvas')) setTimeout(function () { try { drawTalisman(); } catch (e) { } }, 30);
   }
 
   /* ---------------- static (entry strip) i18n ---------------- */
@@ -1056,7 +1433,9 @@
     copyNums: copyNums, copy: copy,
     pCal: pCal, pLeap: pLeap, pGender: pGender, pSelChange: pSelChange, compatSubmit: compatSubmit, compatReset: compatReset,
     toggleEx: toggleEx, exTab: exTab,
+    taWish: taWish, taStyle: taStyle, taPal: taPalPick, taToggle: taToggle, taName: taName, taDownload: taDownload,
     /* exposed for QA / verification */
+    _talisman: { thaiDayOf: thaiDayOf, taPalettes: taPalettes, WISH_HANJA: WISH_HANJA, THAI_TAKSA: THAI_TAKSA, draw: drawTalisman },
     _engine: {
       computePillars: computePillars, lunarToSolar: lunarToSolar, jdn: jdn, dayIdxOf: dayIdxOf, relOf: relOf,
       ny2027: ny2027, timing2027: timing2027, todayInfo: todayInfo, weekInfo: weekInfo, monthInfo: monthInfo,
