@@ -284,7 +284,7 @@
 
   Widget.prototype._titleText = function () {
     var T = this._t();
-    if (this.region === 'all') return T.title;
+    if (this.region === 'all' || catSpansRegions(this.cat)) return T.title;
     return String(T.regionTitle || '{r}').replace('{r}', regionLabel(this.region, this.lang));
   };
 
@@ -294,22 +294,33 @@
     var self = this;
     var base = D.spots.filter(function (s) { return inRegion(s, self.region); });
     var defs = [{ k: 'all', ico: '✨', label: { ko: '전체', en: 'All', th: 'ทั้งหมด' } }];
+    var pillCount = function (k) {
+      if (k === 'all') return base.length;
+      if (catSpansRegions(k)) return fortuneTotal();
+      return base.filter(function (s) { return s.cat === k; }).length;
+    };
     D.cats.forEach(function (c) {
       if (c.k === 'other') return;
-      var n = base.filter(function (s) { return s.cat === c.k; }).length;
-      if (n > 0) defs.push(c);
+      if (pillCount(c.k) > 0) defs.push(c);
     });
     return defs.map(function (c) {
-      var n = c.k === 'all' ? base.length : base.filter(function (s) { return s.cat === c.k; }).length;
+      var n = pillCount(c.k);
       var on = c.k === self.cat;
       return '<button type="button" class="ikm-pill' + (on ? ' is-on' : '') + '" role="tab" aria-selected="' + (on ? 'true' : 'false') + '" data-ikm-cat="' + esc(c.k) + '">' +
         (c.ico ? c.ico + ' ' : '') + esc(c.label[self.lang] || c.label.ko) + ' <b>' + n + '</b></button>';
     }).join('');
   };
 
+  /* [2026-12-30 #51739] 🔮 운명전쟁49(areaOnly)는 서울 3곳 + 천안(천안시청) + 대전(대전시청) 권역을 함께 보여 준다.
+     fortune 카테고리만 region 필터 예외 — 기본 서울권 화면(cat=all)은 그대로 서울만 본다. */
+  function catSpansRegions(c) { return c === 'fortune'; }
+  function fortuneTotal() { return D.spots.filter(function (s) { return s.cat === 'fortune'; }).length; }
   Widget.prototype._visibleSpots = function () {
     var self = this;
-    return D.spots.filter(function (s) { return inRegion(s, self.region) && inCat(s, self.cat); });
+    return D.spots.filter(function (s) {
+      if (catSpansRegions(self.cat)) return inCat(s, self.cat);
+      return inRegion(s, self.region) && inCat(s, self.cat);
+    });
   };
 
   Widget.prototype._updateHead = function () {
@@ -1184,7 +1195,13 @@
     var self = this, K = window.kakao;
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s || !self.ready || !self.map) return;
-    if (!inRegion(s, self.region)) {
+    if (catSpansRegions(s.cat)) {
+      if (self.cat !== s.cat) {
+        self.cat = s.cat;
+        self.applyZone(false);
+        try { if (typeof window.tripOnFilterChange === 'function') window.tripOnFilterChange(self.cat); } catch (e) {}
+      }
+    } else if (!inRegion(s, self.region)) {
       self.region = s.region || DEFAULT_REGION;
       self.cat = 'all';
       self.applyZone(false);

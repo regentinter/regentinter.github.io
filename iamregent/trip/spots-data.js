@@ -6,7 +6,7 @@
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
  "version": "2026-12-30",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739)",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -435,6 +435,35 @@
    "kakaoToUrl": "https://map.kakao.com/link/to/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%20%28%EB%A9%94%EC%A2%85%20%EC%84%9C%EC%9A%B8%204%EC%B8%B5%29,37.525613,127.046226",
    "addrSource": "trip index.html HSP_SPOTS",
    "coordSource": "maps geocode (Kakao Map) · 서울 강남구 압구정로 454 루이비통 메종 서울 4층"
+  },
+  {
+   "id": "lvtheplace",
+   "cat": "cafe",
+   "catColor": "#A16207",
+   "stars": 4,
+   "ai": true,
+   "best": false,
+   "name": {
+    "ko": "르 카페 루이 비통, LV 더 플레이스 서울",
+    "en": "Le Café Louis Vuitton, LV The Place Seoul",
+    "th": "Le Café Louis Vuitton, LV The Place Seoul"
+   },
+   "area": {
+    "ko": "명동·회현",
+    "en": "Myeongdong·Hoehyeon",
+    "th": "เมียงดง·โฮฮย็อน"
+   },
+   "addr": "서울 중구 소공로 63 신세계백화점 본점 더 리저브 4층",
+   "addrEn": "4F Shinsegae The Reserve, 63 Sogong-ro, Jung-gu",
+   "lat": 37.560919,
+   "lng": 126.980979,
+   "img": "img/lvtheplace.webp",
+   "zone": "junggu",
+   "region": "seoul",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%2C%20LV%20%EB%8D%94%20%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%84%9C%EC%9A%B8%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%86%8C%EA%B3%B5%EB%A1%9C%2063%20%EC%8B%A0%EC%84%B8%EA%B3%84%EB%B0%B1%ED%99%94%EC%A0%90%20%EB%B3%B8%EC%A0%90%20%EB%8D%94%20%EB%A6%AC%EC%A0%80%EB%B8%8C%204%EC%B8%B5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%A5%B4%20%EC%B9%B4%ED%8E%98%20%EB%A3%A8%EC%9D%B4%20%EB%B9%84%ED%86%B5%2C%20LV%20%EB%8D%94%20%ED%94%8C%EB%A0%88%EC%9D%B4%EC%8A%A4%20%EC%84%9C%EC%9A%B8,37.560919,126.980979",
+   "addrSource": "trip index.html HSP_SPOTS (2026-12-30 #51721)",
+   "coordSource": "Kakao Map place 1133788385 (서울 중구 소공로 63) · Google Maps 37.5609223,126.9811389 일치 · 2026-12-30"
   },
   {
    "id": "oyseongsu",
@@ -1299,8 +1328,70 @@
    "zone": "etc",
    "region": "seoul",
    "searchKo": "서울 용산구 삼각지역"
+  },
+  {
+   "id": "fortune-cheonan",
+   "cat": "fortune",
+   "catColor": "#4F46E5",
+   "areaOnly": true,
+   "name": {
+    "ko": "윤대만 · 신록당 — 천안 권역",
+    "en": "Yoon Dae-man · Sinrokdang — Cheonan Area",
+    "th": "ยุน แดมัน · ซินรกดัง — ย่านช็อนอัน"
+   },
+   "area": {
+    "ko": "충남 천안시 동남구 다가동 인근 · 천안시청 위치 표시",
+    "en": "near Daga-dong, Dongnam-gu, Cheonan, Chungnam · pinned at Cheonan City Hall",
+    "th": "ใกล้ตากาดง เขตทงนัม ช็อนอัน · ปักหมุดที่ศาลาว่าการเมืองช็อนอัน"
+   },
+   "desc": {
+    "ko": "《운명전쟁49》 최종 우승자 윤대만의 신당 '신록당'이 있는 충남 천안시 동남구 다가동 인근 권역이에요. 국악인 출신 박수무당으로 서울시무형문화재 제41호 송서율창 이수자이자 경기민요 전수자예요.",
+    "en": "The area near Daga-dong, Dongnam-gu, Cheonan, Chungnam — home to Sinrokdang, the shrine of Yoon Dae-man, final winner of Destiny War 49. He is a paksu-mudang (male shaman) from a traditional Korean music background, a holder of Seoul Intangible Cultural Heritage No. 41 (Songseo Yulchang) and a transmitter of Gyeonggi folk songs.",
+    "th": "ย่านใกล้ตากาดง เขตทงนัม เมืองช็อนอัน จังหวัดชุงนัม ที่ตั้งของสำนักซินรกดังของยุน แดมัน ผู้ชนะเลิศ Destiny War 49 เขาเป็นพักซูมูดัง (หมอผีชาย) อดีตนักดนตรีพื้นเมืองเกาหลี ผู้สืบทอดมรดกวัฒนธรรม Seoul No. 41 (Songseo Yulchang) และผู้สืบทอดเพลงพื้นบ้านคย็องกี"
+   },
+   "notice": {
+    "ko": "신당·개인 주거지 사생활 보호와 무단 방문 방지를 위해 정확한 주소 대신 대표 권역인 천안시청 위치에 표시합니다.",
+    "en": "To protect the privacy of the shrine and private residence and to prevent unannounced visits, this is marked at the representative area, Cheonan City Hall, instead of the exact address.",
+    "th": "เพื่อคุ้มครองความเป็นส่วนตัวของสำนักและที่พักส่วนบุคคล และป้องกันการเข้าชมโดยไม่นัดหมาย จึงแสดงที่ศาลาว่าการเมืองช็อนอันซึ่งเป็นพื้นที่ตัวแทน แทนที่อยู่ที่แน่นอน"
+   },
+   "lat": 36.815068,
+   "lng": 127.113912,
+   "zone": "etc",
+   "region": "chungcheong",
+   "searchKo": "천안시청 충남 천안시 서북구 번영로 156"
+  },
+  {
+   "id": "fortune-daejeon",
+   "cat": "fortune",
+   "catColor": "#4F46E5",
+   "areaOnly": true,
+   "name": {
+    "ko": "지선도령 · 화초당 — 대전 권역",
+    "en": "Jiseon Doryeong · Hwachodang — Daejeon Area",
+    "th": "จีซอนโดยอง · ฮวาโชดัง — ย่านแทจ็อน"
+   },
+   "area": {
+    "ko": "대전 중구 대전역 인근 · 대전시청 위치 표시",
+    "en": "near Daejeon Station, Jung-gu, Daejeon · pinned at Daejeon City Hall",
+    "th": "ใกล้สถานีแทจ็อน เขตจุง แทจ็อน · ปักหมุดที่ศาลาว่าการเมืองแทจ็อน"
+   },
+   "desc": {
+    "ko": "《운명전쟁49》 TOP12 '지선도령'의 신당 '화초당'이 있는 대전 중구 대전역 인근 권역이에요. 방송 당시 18세 '막내 무당'으로, 어린 나이에 작두를 탄 '신동'으로 소개된 화제의 인물이에요.",
+    "en": "The area near Daejeon Station, Jung-gu — home to Hwachodang, the shrine of Jiseon Doryeong, a Top 12 finalist on Destiny War 49. The show's youngest shaman (18 at the time), introduced as a prodigy who took the jakdu blade at an early age.",
+    "th": "ย่านใกล้สถานีแทจ็อน เขตจุง ที่ตั้งของสำนักฮวาโชดังของจีซอนโดยอง (TOP12 ใน Destiny War 49) หมอผีที่อายุน้อยที่สุดในรายการ (18 ปีตอนถ่ายทำ) ถูกแนะนำว่าเป็นอัจฉริยะที่เหยียบคมดาบ (จักดู) ตั้งแต่อายุน้อย"
+   },
+   "notice": {
+    "ko": "신당·개인 주거지 사생활 보호와 무단 방문 방지를 위해 정확한 주소 대신 대표 권역인 대전시청 위치에 표시합니다.",
+    "en": "To protect the privacy of the shrine and private residence and to prevent unannounced visits, this is marked at the representative area, Daejeon City Hall, instead of the exact address.",
+    "th": "เพื่อคุ้มครองความเป็นส่วนตัวของสำนักและที่พักส่วนบุคคล และป้องกันการเข้าชมโดยไม่นัดหมาย จึงแสดงที่ศาลาว่าการเมืองแทจ็อนซึ่งเป็นพื้นที่ตัวแทน แทนที่อยู่ที่แน่นอน"
+   },
+   "lat": 36.350539,
+   "lng": 127.384835,
+   "zone": "etc",
+   "region": "chungcheong",
+   "searchKo": "대전광역시청 대전 서구 둔산로 100"
   }
  ],
- "count": 35
+ "count": 38
 };
 })(window);
