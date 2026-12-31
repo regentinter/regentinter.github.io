@@ -3510,7 +3510,54 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
   .kv-trust-list span:not(.kv-ico){font-size:12px}
 }
 </style>
-<link rel="stylesheet" href="./ksaju.css?v=2">
+<style id="twin-strip-1231-css">
+/* [2026-12-31 #53996 · #54005 · #54118] I am Trip Regent | I am Fate Regent — symmetrical twin strip
+   위치: 메인 히어로 슬라이더 바로 아래(TH 신뢰 스트립 뒤) · CATEGORY(#catMenu) 바로 위. 기존 단일 #ksEntry 는 제거.
+   좌 Trip(공식 핫핑크 #EC4899/#DB2777) · 우 Fate(공식 에메랄드 #10B981) · PC 1fr 1fr 동일 크기 · <768px 1열 스택
+   호버(리젠트식 #54005): 카드 전체 대각선 번쩍 스윕 + 살짝 리프트 + 더 두꺼운 브랜드색 테두리 */
+.tw-sec{background:#fff;padding:20px 0 6px}
+.tw-grid{display:grid;grid-template-columns:1fr 1fr;grid-auto-rows:1fr;gap:16px;align-items:stretch}
+.tw-card{position:relative;display:flex;align-items:center;gap:18px;min-width:0;min-height:132px;padding:20px 22px;border-radius:16px;background:#fff;border:2px solid var(--tw-line);text-decoration:none;color:var(--ink,#111827);overflow:hidden;isolation:isolate;box-shadow:0 12px 26px -24px rgba(17,24,39,.4);transition:transform .22s ease,box-shadow .22s ease,border-color .22s ease}
+.tw-trip{--tw:#EC4899;--tw-deep:#DB2777;--tw-tint:rgba(236,72,153,.10);--tw-line:rgba(236,72,153,.34);--tw-glow:rgba(236,72,153,.42);--tw-sheen:rgba(236,72,153,.34)}
+.tw-fate{--tw:#10B981;--tw-deep:#047857;--tw-tint:rgba(16,185,129,.11);--tw-line:rgba(16,185,129,.36);--tw-glow:rgba(16,185,129,.44);--tw-sheen:rgba(16,185,129,.38)}
+.tw-card::before{content:"";position:absolute;inset:0;z-index:-1;opacity:0;pointer-events:none;background:radial-gradient(120% 170% at 0% 0%,var(--tw-tint) 0%,rgba(255,255,255,0) 64%);transition:opacity .22s ease}
+.tw-shine{position:absolute;inset:0;pointer-events:none;overflow:hidden;border-radius:inherit}
+.tw-shine::after{content:"";position:absolute;top:-45%;bottom:-45%;left:0;width:30%;background:linear-gradient(105deg,rgba(255,255,255,0) 0%,var(--tw-sheen) 36%,rgba(255,255,255,.96) 50%,var(--tw-sheen) 64%,rgba(255,255,255,0) 100%);transform:translateX(-260%) skewX(-18deg);opacity:0}
+.tw-logo{flex:0 0 auto;width:212px;height:96px;display:flex;align-items:center;justify-content:center}
+.tw-logo img{display:block;max-width:100%;max-height:100%;width:auto;height:auto;object-fit:contain;transition:transform .22s ease}
+.tw-copy{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:10px}
+.tw-sub{margin:0;font-size:14px;line-height:1.55;color:#4B5563;font-weight:500;word-break:keep-all}
+html[lang="th"] .tw-sub{word-break:normal;overflow-wrap:anywhere}
+.tw-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;min-height:40px;padding:9px 18px;border-radius:999px;color:#fff;font-size:14px;font-weight:800;line-height:1.3;white-space:nowrap;box-shadow:0 10px 20px -12px var(--tw-glow);transition:transform .18s ease,box-shadow .18s ease}
+.tw-trip .tw-btn{background:linear-gradient(135deg,#EC4899 0%,#DB2777 100%)}
+.tw-fate .tw-btn{background:linear-gradient(135deg,#10B981 0%,#047857 100%)}
+html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
+@media (hover:hover) and (pointer:fine){
+  .tw-card:hover,.tw-card:focus-visible{transform:translateY(-4px);border-color:var(--tw);box-shadow:0 0 0 2.5px var(--tw),0 26px 46px -24px var(--tw-glow)}
+  .tw-card:hover::before,.tw-card:focus-visible::before{opacity:1}
+  .tw-card:hover .tw-shine::after,.tw-card:focus-visible .tw-shine::after{animation:twSheen .8s cubic-bezier(.22,.61,.36,1) 1}
+  .tw-card:hover .tw-logo img,.tw-card:focus-visible .tw-logo img{transform:scale(1.04)}
+  .tw-card:hover .tw-btn,.tw-card:focus-visible .tw-btn{transform:translateX(3px)}
+}
+@keyframes twSheen{0%{transform:translateX(-260%) skewX(-18deg);opacity:0}12%{opacity:1}100%{transform:translateX(560%) skewX(-18deg);opacity:1}}
+@media (max-width:767px){
+  .tw-sec{padding:14px 0 4px}
+  .tw-grid{grid-template-columns:1fr;gap:12px}
+  .tw-card{min-height:0;padding:15px 15px;gap:12px;border-radius:14px}
+  .tw-logo{width:142px;height:68px}
+  .tw-copy{gap:8px}
+  .tw-sub{font-size:13px;line-height:1.55}
+  .tw-btn{min-height:38px;padding:8px 15px;font-size:13.5px}
+}
+@media (max-width:400px){
+  .tw-logo{width:116px;height:60px}
+  .tw-sub{font-size:12.5px}
+}
+@media (prefers-reduced-motion:reduce){
+  .tw-card,.tw-logo img,.tw-btn{transition:none}
+  .tw-card:hover .tw-shine::after,.tw-card:focus-visible .tw-shine::after{animation:none;opacity:0}
+}
+</style>
 </head>
 <body>
 
@@ -3734,6 +3781,30 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
   </div>
 </section>
 
+<!-- [2026-12-31 #53996 · #54005 · #54118] I am Trip Regent | I am Fate Regent — symmetrical twin strip (hero ↓ · CATEGORY ↑) -->
+<section class="tw-sec" id="twinStrip" aria-label="I am Trip Regent · I am Fate Regent">
+  <div class="wrap">
+    <div class="tw-grid">
+      <a class="tw-card tw-trip" href="./trip/" data-i18n-aria="tw.trip.aria" aria-label="I am Trip Regent — 한국 여행 꿀팁">
+        <span class="tw-shine" aria-hidden="true"></span>
+        <span class="tw-logo"><img src="./trip/img/logo-trip-horizontal.png?v=2" alt="I am Trip Regent" width="1941" height="1002" loading="lazy" decoding="async"></span>
+        <span class="tw-copy">
+          <span class="tw-sub" data-i18n="tw.trip.sub">핫플 32곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물</span>
+          <span class="tw-btn"><span data-i18n="tw.trip.cta">여행 팁 보기 →</span></span>
+        </span>
+      </a>
+      <a class="tw-card tw-fate" href="./fate/" data-i18n-aria="tw.fate.aria" aria-label="I am Fate Regent — 한국 전통 운세 풀이">
+        <span class="tw-shine" aria-hidden="true"></span>
+        <span class="tw-logo"><img src="./fate/img/iamfate-regent-logo.png" alt="I am Fate Regent" width="1915" height="1010" loading="lazy" decoding="async"></span>
+        <span class="tw-copy">
+          <span class="tw-sub" data-i18n="tw.fate.sub">한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.</span>
+          <span class="tw-btn"><span data-i18n="tw.fate.cta">운세 보기 →</span></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section class="cc-sec" id="catMenu" aria-labelledby="ccTitle">
   <div class="wrap">
     <div class="cc-head">
@@ -3748,25 +3819,7 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
 </section>
 
 
-<!-- [2026-12-31] I am Fate Regent — 무료 K-사주 · 오늘의 운세 entry strip (below #ccTiles) -->
-<section class="ks-entry" id="ksEntry" aria-labelledby="ksEntryT">
-  <div class="wrap">
-    <div class="ks-entry-card">
-      <div class="ks-entry-ico" aria-hidden="true">
-        <img class="ks-clover" src="./img/fate-clover.png" alt="" width="46" height="46" decoding="async">
-      </div>
-      <div class="ks-entry-txt">
-        <span class="ks-entry-kick" data-ks="entry.kick">한국 정통 K-사주 · 오늘의 운세</span>
-        <h2 class="ks-entry-title" id="ksEntryT" data-ks="entry.title">I am Fate Regent</h2>
-        <p class="ks-entry-sub" data-ks="entry.sub">한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요. — 나만의 한국식 운수 보기</p>
-      </div>
-      <div class="ks-entry-side">
-        <div class="ks-entry-tags"><span data-ks="entry.tag1">무료</span><span data-ks="entry.tag2">가입 없음</span><span data-ks="entry.tag3">30초 완성</span></div>
-        <button class="ks-entry-btn" type="button" onclick="KS.open()" data-ks-aria="entry.aria"><span data-ks="entry.cta">운세 보기</span><i aria-hidden="true">→</i></button>
-      </div>
-    </div>
-  </div>
-</section>
+
 <main id="catMain">
 
   <!-- 커튼 메뉴 펼침 패널 (sticky — 카테고리 안내가 헤더 아래에 고정되어 제품 리스트와 함께 보임) -->
@@ -4131,9 +4184,11 @@ html[lang="th"] .kv-trust{display:block;padding:12px 0 0}
         <h4 class="fta-h" id="famSelH" data-i18n="f.famH">패밀리 사이트</h4>
         <select class="fta-select" id="famSel" aria-labelledby="famSelH" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
           <option value="" data-i18n="f.fam">패밀리 사이트</option>
-          <option value="https://regentinter.com/">Regent International</option>
-          <option value="https://www.goeunshop.com/">Goeunshop</option>
-          <option value="https://www.samyanglensmallth.com/">SAMYANG Lens Thailand</option>
+          <option value="https://regentinter.com/">REGENT</option>
+          <option value="https://regentinter.com/iamregent/trip/">I am Trip Regent</option>
+          <option value="https://regentinter.com/iamregent/fate/">I am Fate Regent</option>
+          <option value="https://www.goeunshop.com/">Goeunshop (고은이네)</option>
+          <option value="https://www.samyanglensmallth.com/">Samyang Lens Thailand (LK삼양)</option>
         </select>
       </div>
       <div class="fta-col fta-right">
@@ -6010,6 +6065,9 @@ Object.assign(STR.th, {"nav.trip": "เคล็ดลับเที่ยว�
 Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 팁과 별점까지. 전체 32곳은 여행 앱(I am Trip Regent)에서.", "tt.cta": "한국 여행 꿀팁 · 앱 설치 ↗", "tt.popLbl": "인기·추천도", "tt.c1": "☕ 럭셔리 카페", "tt.c2": "💄 K-뷰티 핫플", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.1.area": "성수", "tt.1.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.2.name": "올리브영N 성수", "tt.2.area": "성수", "tt.2.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.3.name": "올리브영 명동 타운", "tt.3.area": "명동", "tt.3.pose": "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
 Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 hotspots verified by our editor & Miss Woo — photo spot, pose tips and popularity score. All 32 live in the travel app (I am Trip Regent).", "tt.cta": "Korea Travel Tips · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "☕ Luxury Café", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "Seongsu", "tt.1.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "Seongsu", "tt.2.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.3.name": "Olive Young Myeongdong Town", "tt.3.area": "Myeongdong", "tt.3.pose": "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
 Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่ตรวจสอบโดยบรรณาธิการและมิสอู — จุดถ่ายรูป เคล็ดลับท่าโพสต์ และคะแนนความนิยม ดูทั้งหมด 32 แห่งในแอปท่องเที่ยว (I am Trip Regent).", "tt.cta": "เคล็ดลับเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "☕ คาเฟ่แบรนด์หรู", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "ซองซู", "tt.1.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.3.name": "Olive Young เมียงดง ทาวน์", "tt.3.area": "เมียงดง", "tt.3.pose": "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
+Object.assign(STR.ko, {"tw.trip.sub": "핫플 32곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물", "tw.trip.cta": "여행 팁 보기 →", "tw.trip.aria": "I am Trip Regent — 한국 여행 꿀팁 · 여행 앱 열기", "tw.fate.sub": "한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.", "tw.fate.cta": "운세 보기 →", "tw.fate.aria": "I am Fate Regent — 한국 전통 운세 풀이 · 운세 페이지 열기"});
+Object.assign(STR.en, {"tw.trip.sub": "32 hotspots · 5 transit guides · photos · pre-trip essentials", "tw.trip.cta": "View travel tips →", "tw.trip.aria": "I am Trip Regent — Korea travel tips · open the travel app", "tw.fate.sub": "A traditional Korean fortune-reading method. Discover your fortune from your birth date and time.", "tw.fate.cta": "Open fortune →", "tw.fate.aria": "I am Fate Regent — traditional Korean fortune reading · open the fortune page"});
+Object.assign(STR.th, {"tw.trip.sub": "32 พิกัด · ขนส่งสาธารณะ 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "tw.trip.cta": "ดูเคล็ดลับเที่ยว →", "tw.trip.aria": "I am Trip Regent — เคล็ดลับเที่ยวเกาหลี · เปิดแอปท่องเที่ยว", "tw.fate.sub": "ศาสตร์ดูดวงแบบดั้งเดิมของเกาหลี เช็กดวงของคุณจากวันเดือนปีและเวลาเกิด", "tw.fate.cta": "ดูดวงเลย →", "tw.fate.aria": "I am Fate Regent — ดูดวงแบบเกาหลีดั้งเดิม · เปิดหน้าดูดวง"});
 </script>
 <script>
 /* [2026-12-29] regent-style main (로컬 시안) — i18n additions */
@@ -8872,9 +8930,6 @@ function submitHansamoPreorder(ev){
 })();
 
 </script>
-<script src="./ksaju.data.js?v=2"></script>
-<script src="./ksaju.text.js?v=4"></script>
-<script src="./ksaju.js?v=3"></script>
 <script src="/visit-counter.js?v=1" data-site="iamregent" defer></script>
 </body>
 </html>
