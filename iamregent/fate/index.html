@@ -47,7 +47,7 @@
 <!-- ───────────── top bar : I am Fate Regent (new emerald-clover wordmark) ───────────── -->
 <header class="fhd">
   <div class="fhd-in">
-    <a class="fbrand" id="fBrand" href="#top" onclick="return FatePage.goHub(event)" aria-label="I am Fate Regent — 메뉴 허브">
+    <a class="fbrand" id="fBrand" href="./" onclick="return fateLogoHome(event)" aria-label="I am Fate Regent — 메뉴 허브">
       <img class="fbrand-logo" src="./img/iamfate-regent-logo.png" alt="I am Fate Regent" width="1915" height="1010" decoding="async">
     </a>
     <div class="fhd-r">
@@ -188,5 +188,16 @@
 <script src="./fate-page.js"></script>
 <script src="./ksaju.js"></script>
 <script src="/visit-counter.js?v=1" data-site="fate" defer></script>
+<script>
+/* [2026-12-31 #54617] 헤더 로고 클릭 = 이 사이트 홈 클린 새로고침(해시 제거·맨 위·열린 사주 풀이 화면 닫힘). 우클릭/커맨드·컨트롤 클릭은 그대로. */
+function fateLogoHome(e) {
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return true;
+  try { if (window.KS && typeof window.KS.close === 'function') window.KS.close(); } catch (err) {}
+  try { var ov = document.getElementById('ksajuOv'); if (ov) ov.classList.remove('open'); } catch (err2) {}
+  try { window.scrollTo(0, 0); } catch (err3) {}
+  try { location.href = location.pathname + location.search; } catch (err4) { location.reload(); }
+  return false;
+}
+</script>
 </body>
 </html>

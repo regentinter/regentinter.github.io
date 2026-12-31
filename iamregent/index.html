@@ -162,7 +162,7 @@ input[type="radio"],input[type="checkbox"]{accent-color:#101828}
   display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;gap:20px;
 }
 @media (min-width:1240px){ .hd-in{grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr)} .hd-actions{justify-self:end} } /* [2026-12-26] 로고·액션 칸을 같은 1fr 로 두어 검색창이 화면 정가운데 */
-.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0}
+.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;cursor:pointer;caret-color:transparent;user-select:none;-webkit-user-select:none}
 .logo img{height:64px;width:auto;max-width:none;aspect-ratio:1200/360} /* [2026-12-25] 헤더 로고 단일 규격 — PC 64px · 태블릿(≤1024) 54px · 모바일(≤768) 42px · 초소형(≤360) 34px (기본·시즌 동일) · 기본 로고도 1200×360 통일 캔버스 */
 /* [2026-12-18] 로고 옆 3개국어 배지(.aka): 회색 박스·테두리 제거 → 고은이네처럼 배경 없는 인라인 텍스트(브랜드 블루), 로고 'REGENT' 하단선에 맞춤 */
 .brand-wrap{display:flex;flex-direction:column;align-items:flex-start;gap:6px;min-width:0}
@@ -3583,7 +3583,7 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
 <header class="hd">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="iamregent · I am Regent"><img class="logo-base" src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"><img class="logo-hover" src="img/iamregent-logo-hover.webp?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async"></a>
+      <a class="logo" href="./" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return true;window.scrollTo(0,0);location.href=location.pathname+location.search;return false;" aria-label="iamregent · I am Regent"><img class="logo-base" src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"><img class="logo-hover" src="img/iamregent-logo-hover.webp?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </div>
     <nav class="hd-menu" aria-label="main">

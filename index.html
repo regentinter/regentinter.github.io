@@ -1656,7 +1656,7 @@ html[lang="th"] #business .core-grid > div > div:nth-child(3) { font-size: 14px 
    ③ 언어 전환 탭(KR/EN/TH) 활성 = 골드 배경 + 로열 네이비 글씨 (#news-filters 연도 칩은 기존 네이비 유지)
    ④ #business CORE SERVICES 5장 · BUSINESS AREAS 4장 = hover 시 살짝 떠오름(translateY -4px) + 은은한 섀도우
    로고 골드 이미지 cibi-regent-h-gold.png(1200×360)는 regent-logo.png / regent-logo-white.png와 알파 100% 동일. */
-.brand { position: relative; display: inline-block; line-height: 0; }
+.brand { position: relative; display: inline-block; line-height: 0; cursor: pointer; caret-color: transparent; user-select: none; -webkit-user-select: none; }
 .brand > img { transition: opacity .22s ease; }
 .brand > img[data-role="gold-hover"] { position: absolute; left: 0; top: 0; width: 100%; height: 100%; opacity: 0; pointer-events: none; }
 .foot-logo-wrap { position: relative; display: inline-block; vertical-align: top; line-height: 0; }
@@ -2100,7 +2100,7 @@ html[lang] .p-item span{font-size:13px}
 
 <header>
   <div class="wrap nav">
-    <a class="brand" href="/" onclick="window.scrollTo(0,0);location.reload();return false;" style="cursor:pointer;" title="REGENT INTERNATIONAL">
+    <a class="brand" href="/" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return true;window.scrollTo(0,0);location.href=location.pathname+location.search;return false;" style="cursor:pointer;caret-color:transparent;user-select:none;" title="REGENT INTERNATIONAL">
       <img class="brand-logo" src="regent-logo.png?v=11" alt="REGENT INTERNATIONAL" width="1200" height="360">
       <img class="brand-logo-gold" data-role="gold-hover" src="cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async">
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header .brand > img:not([data-role="gold-hover"])');if(i){i.src='regent-logo-xmas.png?v=5';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>

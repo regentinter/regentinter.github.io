@@ -404,7 +404,7 @@
 
   // ---------------- clustering ----------------
   function nodeFromSpot(s, must) {
-    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, durMin: +s.durMin || 0, actType: s.actType || '', meal: s.meal || '', kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko) };
+    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, durMin: +s.durMin || 0, actType: s.actType || '', meal: s.meal || '', kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko), naverUrl: s.naverUrl || '', googleUrl: s.googleUrl || '' };
   }
 
   function clusterNodes(nodes, hotel, maxClusters) {
@@ -881,7 +881,7 @@
       '<span class="pl-ic" aria-hidden="true">🍽️</span>' +
       '<div class="pl-tx"><b>' + h(label) + ' · ' + h(hl(e.name)) + '</b><small>' + h(hl(e.area)) + '</small>' +
       '<span class="pl-tag ' + (m.kind === 'must' ? 'must' : 'auto') + '">' + h(tag) + '</span></div>' +
-      '<a class="pl-mlink" href="' + h(kakaoSearch(e.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
+      '<a class="pl-mlink" href="' + h(e.naverUrl || kakaoSearch(e.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
   }
   function vsHTML(a, p) {
     var v = a.verdict;
@@ -980,7 +980,7 @@
         '<span class="pl-ic" aria-hidden="true">🍽️</span>' +
         '<div class="pl-tx"><b>' + h(hl(x.item.name)) + '</b><small>' + h(hl(x.item.area)) + '</small>' +
         '<span class="pl-tag must">' + h(T('extraEat')) + '</span></div>' +
-        '<a class="pl-mlink" href="' + h(kakaoSearch(x.item.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
+        '<a class="pl-mlink" href="' + h(x.item.naverUrl || kakaoSearch(x.item.name.ko)) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
     }).join('');
     var n = opts.length + eats.length;
     return '<details class="pl-extra" id="plExtra" data-pl-extra="' + n + '">' +

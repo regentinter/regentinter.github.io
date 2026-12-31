@@ -920,11 +920,12 @@
   /* [2026-12-29 steering] Share 버튼 — 상호명(언어별) + 순수 한글 도로명 주소 + 네이버 지도 직통 링크
      · navigator.share({ title, text }) 우선 — url 파라미터로 홈페이지 루트를 덮어쓰지 않음
      · 미지원/데스크톱: 같은 공유 문구를 클립보드에 복사 + 토스트 */
-  Widget.prototype._shareText = function (name, addr, fallbackQuery) {
+  Widget.prototype._shareText = function (name, addr, fallbackQuery, naverUrl) {
     var nm = name || '';
     var ad = addr || '';
     var q = ad || fallbackQuery || nm;
-    return nm + '\n📍 ' + ad + '\n🗺️ 네이버 지도: https://map.naver.com/p/search/' + encodeURIComponent(q);
+    var nv = naverUrl || ('https://map.naver.com/p/search/' + encodeURIComponent(q));
+    return nm + '\n📍 ' + ad + '\n🗺️ 네이버 지도: ' + nv;
   };
 
   Widget.prototype._shareOrCopy = function (title, text, copyText, btn) {
@@ -950,7 +951,7 @@
     if (!s) return;
     var name = s.name[this.lang] || s.name.ko;
     var addr = s.addr || '';
-    var text = this._shareText(name, addr, s.name.ko);
+    var text = this._shareText(name, addr, s.name.ko, s.naverUrl);
     this._shareOrCopy(name, text, text, btn);
   };
 
@@ -1153,12 +1154,14 @@
     var T = this._t();
     var query = (s.searchKo || ((s.name.ko || '') + ' ' + (s.addr || ''))).replace(/\s+/g, ' ').trim();
     var gq = encodeURIComponent(query);
-    var nvUrl = 'https://map.naver.com/p/search/' + encodeURIComponent(query);
-    var kkUrl = 'https://map.kakao.com/link/search/' + encodeURIComponent(query);
+    /* [2026-12-31 #54576] spots-data.js 의 검증 링크 사용 — 네이버 장소 entry · 카카오 좌표 pin · 구글 좌표 */
+    var nvUrl = s.naverUrl || ('https://map.naver.com/p/search/' + encodeURIComponent(query));
+    var kkUrl = s.kakaoUrl || ('https://map.kakao.com/link/search/' + encodeURIComponent(query));
+    var gUrl = s.googleUrl || ('https://www.google.com/maps/search/?api=1&query=' + gq);
     var row = '<div class="ikm-btnrow">' +
       '<a class="ikm-btn ikm-btn-naver" href="' + esc(nvUrl) + '" target="_blank" rel="noopener" data-ikm-naver="' + esc(s.id) + '" title="' + esc(T.naverMap) + '" aria-label="' + esc(T.naverMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_NAVER + '</span></a>' +
       '<a class="ikm-btn ikm-btn-kakao" href="' + esc(kkUrl) + '" target="_blank" rel="noopener" data-ikm-route="' + esc(s.id) + '" title="' + esc(T.kakaoMap) + '" aria-label="' + esc(T.kakaoMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_KAKAO + '</span></a>' +
-      '<a class="ikm-btn ikm-btn-google" href="https://www.google.com/maps/search/?api=1&query=' + gq + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
+      '<a class="ikm-btn ikm-btn-google" href="' + esc(gUrl) + '" target="_blank" rel="noopener" data-ikm-google="' + esc(s.id) + '" title="' + esc(T.googleMap) + '" aria-label="' + esc(T.googleMap) + '"><span class="ikm-btn-ico" aria-hidden="true">' + ICON_GMAP + '</span></a>' +
       /* [2026-12-29 대표님 #50101] 지도 상세 카드 4번째 [공유하기] 버튼 제거 — 네이버지도·카카오맵·구글맵 3버튼만 (지도 앱 자체 공유로 대체) */
       '</div>';
     var book = '';
@@ -1681,7 +1684,7 @@
   }
 
   window.IamregentKakaoMap = {
-    version: '2026-12-30-naver',
+    version: '2026-12-31-maplinks',
     init: init,
     getInstance: function (root) {
       if (root) { var el = typeof root === 'string' ? document.querySelector(root) : root; if (el && el.__ikmInstance) return el.__ikmInstance; }

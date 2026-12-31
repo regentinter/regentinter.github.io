@@ -99,7 +99,7 @@ input,select,textarea{font-family:inherit}
 .tbar{position:fixed;top:0;left:0;right:0;z-index:70;height:5px;pointer-events:none;background:linear-gradient(90deg,#3B6DFC 0 50%,#FDC121 50% 100%)}
 .thd{position:sticky;top:5px;z-index:60;background:rgba(255,255,255,.96);border-bottom:1px solid var(--line-2);-webkit-backdrop-filter:saturate(1.4) blur(8px);backdrop-filter:saturate(1.4) blur(8px)}
 .thd-in{max-width:var(--max);margin:0 auto;padding:9px 18px;display:flex;align-items:center;gap:10px;min-height:58px}
-.tbrand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:0 1 auto;min-width:0}
+.tbrand{display:inline-flex;align-items:center;gap:9px;text-decoration:none;color:var(--ink);flex:0 1 auto;min-width:0;caret-color:transparent;user-select:none;-webkit-user-select:none;cursor:pointer}
 .tbrand-logo{height:46px;width:auto;max-width:100%;object-fit:contain;flex:0 0 auto;display:block}
 .tbrand-t{display:inline-flex;align-items:baseline;gap:6px;font-size:17.5px;font-weight:800;letter-spacing:-.02em;line-height:1;white-space:nowrap}
 .tbrand-t b{font-weight:800;letter-spacing:-.02em}
@@ -2747,7 +2747,7 @@ html[lang="th"] .ia-entry-h, html[lang="th"] .ia-entry-i b, html[lang="th"] .ia-
 
 <header class="thd">
   <div class="thd-in">
-    <a class="tbrand" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="I am Trip Regent">
+    <a class="tbrand" href="./" onclick="return tripLogoHome(event)" aria-label="I am Trip Regent">
       <img class="tbrand-logo" src="img/logo-trip-horizontal.png?v=t5" alt="I am Trip Regent" width="1940" height="1003">
     </a>
     <div class="sbar" role="search">
@@ -5585,14 +5585,17 @@ function hspCardHTML(s) {
        · 네이버 지도  https://map.naver.com/p/search/<장소명 + 도로명 주소>
        · 카카오맵    https://map.kakao.com/link/search/<장소명 + 도로명 주소>
        · 순서는 네이버 → 카카오 → 구글 → 공유 그대로. data-kk-* 를 붙이지 않아 방향 전환으로 덮어쓰이지 않는다. */
+    var _md = (typeof tripSpotCoord === 'function' ? tripSpotCoord(s.id) : null);
     var query = ((s.name.ko || '') + ' ' + (s.addr || '')).replace(/\s+/g, ' ').trim();
     var q = encodeURIComponent(query);
-    var kurl = 'https://map.kakao.com/link/search/' + q;
-    var nurl = 'https://map.naver.com/p/search/' + q;
+    /* [2026-12-31 #54576] 지도 링크 전수 복구 — spots-data.js 의 검증 링크(네이버 장소 entry · 카카오 좌표 pin · 구글 좌표) 사용 */
+    var kurl = (_md && _md.kakaoUrl) || ('https://map.kakao.com/link/search/' + q);
+    var nurl = (_md && _md.naverUrl) || ('https://map.naver.com/p/search/' + q);
+    var gurl = (_md && _md.googleUrl) || ('https://www.google.com/maps/search/?api=1&query=' + q);
     acts = '<div class="hsp-acts">' +
       '<a class="hsp-act n-map" href="' + esc(nurl) + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.naverMap)) + '" aria-label="' + esc(hl(HSP_UI.naverMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.nmap + '</span></a>' +
       '<a class="hsp-act kk-map" href="' + esc(kurl) + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.kakaoMap)) + '" aria-label="' + esc(hl(HSP_UI.kakaoMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.kmap + '</span></a>' +
-      '<a class="hsp-act g-map" href="https://www.google.com/maps/search/?api=1&query=' + q + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.googleMap)) + '" aria-label="' + esc(hl(HSP_UI.googleMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.gmap + '</span></a>' +
+      '<a class="hsp-act g-map" href="' + esc(gurl) + '" target="_blank" rel="noopener" title="' + esc(hl(HSP_UI.googleMap)) + '" aria-label="' + esc(hl(HSP_UI.googleMap)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.gmap + '</span></a>' +
       '<button type="button" class="hsp-act a-share" onclick="hspShareSpot(' + i + ', this)" title="' + esc(hl(HSP_UI.share)) + '" aria-label="' + esc(hl(HSP_UI.share)) + '"><span class="kk-mico" aria-hidden="true">' + TACT_SVG.share + '</span></button>' +
       '</div>';
   }
@@ -5977,8 +5980,10 @@ function hspShareText(s) {
   if (!s) return '';
   var name = hl(s.name), addr = s.addr || '';
   if (!addr) { var md = tripSpotCoord(s.id); if (md && md.addr) addr = md.addr; }
+  var _md = (typeof tripSpotCoord === 'function' ? tripSpotCoord(s.id) : null);
   var q = addr || (s.name && s.name.ko) || name;
-  return name + '\n📍 ' + addr + '\n🗺️ 네이버 지도: https://map.naver.com/p/search/' + encodeURIComponent(q);
+  var nv = (_md && _md.naverUrl) || ('https://map.naver.com/p/search/' + encodeURIComponent(q));
+  return name + '\n📍 ' + addr + '\n🗺️ 네이버 지도: ' + nv;
 }
 function hspShareCopy(txt, btn) {
   var done = function () {
@@ -6148,28 +6153,28 @@ var HSP_SEASONAL = [
    근거: work/iamregent-tour-partners-1227/TOUR_PARTNERS_AND_COMMISSIONS_2026.md §6 · §2-8
    계약 전 단계 → 가격·예약 링크 없이 상태 배지만 표시 (한사모만 LIVE · ../#hansamo 사전예약 모달) */
 var HSP_EXP = [
-  { k: 'hansamo', ico: '🎭',
+  { k: 'hansamo', ico: '🎭', naverUrl: 'https://map.naver.com/p/entry/place/31498424', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('한사모 댄스컴퍼니'),
     tag: { ko: '전통춤 · 서울', en: 'Traditional dance · Seoul', th: 'ระบำพื้นเมือง · โซล' },
     name: { ko: '한사모 한국전통춤 배우기', en: 'Hansamo — Learn Korean Traditional Dance', th: 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม ฮันซาโม' },
     meta: { ko: '한사모 댄스컴퍼니 · 신사점·종로점', en: 'Hansamo Dance Company · Sinsa & Jongno studios', th: 'ฮันซาโม แดนซ์ คัมปานี · สาขาซินซา · จงโน' },
     desc: { ko: '한복을 입고 한국전통춤을 한 곡 배워 보는 서울의 체험 — 강사의 안내에 맞춰 기본 동작부터 천천히 따라 해요.', en: 'Try a Korean traditional dance in hanbok in Seoul — follow the instructor through the basic moves at a relaxed pace.', th: 'ลองระบำเกาหลีดั้งเดิมในชุดฮันบกที่โซล — ทำตามครูฝึกทีละท่าตั้งแต่ท่าพื้นฐานแบบช้า ๆ' },
     how: { ko: '신사역·종로3가역 주변 — 한사모 댄스컴퍼니 신사점·종로점', en: 'Near Sinsa Stn & Jongno 3-ga Stn — Hansamo Dance Company, Sinsa & Jongno studios', th: 'ใกล้สถานีซินซา · จงโน 3-กา — ฮันซาโม แดนซ์ คัมปานี สาขาซินซา · จงโน' },
     tip: { ko: '예약제로 운영되니 방문 전 시간대를 먼저 확인하고, 한복을 입을 때는 편한 신발을 준비하세요. 신사점·종로점 중 가까운 지점을 고르세요.', en: 'Sessions run by reservation — check the time slot first, and wear comfortable shoes with hanbok. Pick whichever studio is closer: Sinsa or Jongno.', th: 'เปิดแบบต้องจองล่วงหน้า — ตรวจสอบรอบเวลาก่อนไป และใส่รองเท้าที่สบายเมื่อสวมฮันบก เลือกสาขาซินซาหรือจงโนที่ใกล้กว่า' } },
-  { k: 'kpop', ico: '💃',
+  { k: 'kpop', ico: '💃', naverUrl: 'https://map.naver.com/p/entry/place/13466099', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('홍대입구역'),
     tag: { ko: 'K-POP · 서울', en: 'K-POP · Seoul', th: 'K-POP · โซล' },
     name: { ko: 'K-POP 댄스 원데이 클래스', en: 'K-POP Dance One-Day Class', th: 'คลาสเต้น K-POP วันเดียว' },
     meta: { ko: '90분 · 홍대·강남·잠실 스튜디오', en: '90 min · Studios in Hongdae, Gangnam & Jamsil', th: '90 นาที · สตูดิโอ ฮงแด · คังนัม · ชัมซิล' },
     desc: { ko: 'K-POP 안무를 한 곡 통째로 배워 보는 원데이 클래스 — 초보자도 홍대·강남·잠실의 스튜디오에서 참여할 수 있어요.', en: 'Learn one full K-POP choreography in a single session — beginners are welcome at studios in Hongdae, Gangnam and Jamsil.', th: 'เรียนท่าเต้น K-POP จบหนึ่งเพลงในคลาสวันเดียว — มือใหม่ก็เข้าร่วมได้ที่สตูดิโอฮงแด คังนัม และชัมซิล' },
     how: { ko: '홍대입구역 · 강남역 · 잠실역 주변 스튜디오', en: 'Studios around Hongdae Stn · Gangnam Stn · Jamsil Stn', th: 'สตูดิโอรอบสถานีฮงแด · สถานีคังนัม · สถานีชัมซิล' },
     tip: { ko: '90분 원데이 클래스예요 — 홍대·강남·잠실 중 일정에 맞는 스튜디오를 고르고, 시작 시간을 미리 확인하세요.', en: 'A 90-minute one-day class — choose the studio closest to your route (Hongdae, Gangnam or Jamsil) and confirm the start time in advance.', th: 'คลาสวันเดียว 90 นาที — เลือกสตูดิโอฮงแด คังนัม หรือชัมซิลที่ใกล้เส้นทางของคุณ แล้วเช็กเวลาเริ่มล่วงหน้า' } },
-  { k: 'ski', ico: '⛷️',
+  { k: 'ski', ico: '⛷️', naverUrl: 'https://map.naver.com/p/entry/place/11583168', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('지산포레스트리조트'),
     tag: { ko: '겨울 · 수도권', en: 'Winter · Near Seoul', th: 'ฤดูหนาว · ใกล้โซล' },
     name: { ko: '겨울 스키 · 눈썰매 강습', en: 'Winter Ski & Snow Sledding Lesson', th: 'คลาสสกี · เลื่อนหิมะฤดูหนาว' },
     meta: { ko: '12~2월 · 수도권 근교 리조트', en: 'Dec–Feb · Resorts near Seoul', th: 'ธ.ค.–ก.พ. · รีสอร์ตใกล้กรุงโซล' },
     desc: { ko: '지산·비발디·엘리시안 등 수도권 근교 리조트에서 초급 스키 강습과 눈썰매를 즐기는 겨울 코스.', en: 'Beginner ski lessons and sledding at resorts near Seoul such as Jisan, Vivaldi and Elysian.', th: 'เรียนสกีระดับเริ่มต้นและเล่นเลื่อนหิมะที่รีสอร์ตใกล้กรุงโซล เช่น ชีซาน วีวัลดี เอลีเซียน' },
     how: { ko: '지산·비발디·엘리시안 리조트 — 스키장 셔틀버스 이용', en: 'Jisan · Vivaldi · Elysian resorts — ski shuttle buses', th: 'รีสอร์ตชีซาน · วีวัลดี · เอลีเซียน — ใช้รถรับส่งของสกีรีสอร์ต' },
     tip: { ko: '12~2월 겨울 한정이에요 — 방한 장갑·고글을 챙기고, 초급 강습과 셔틀버스 운행 시간을 미리 확인하세요.', en: 'Winter only (Dec–Feb) — bring warm gloves and goggles, and check the beginner lesson and shuttle bus times in advance.', th: 'เฉพาะฤดูหนาว ธ.ค.–ก.พ. — เตรียมถุงมือกันหนาวและแว่นสกี และเช็กเวลาเรียนเริ่มต้นกับรอบรถรับส่งล่วงหน้า' } },
-  { k: 'berry', ico: '🍓',
+  { k: 'berry', ico: '🍓', naverUrl: 'https://map.naver.com/p/entry/place/11846969', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('두물머리애벌레생태학교'),
     tag: { ko: '딸기 · 양평', en: 'Strawberry · Yangpyeong', th: 'สตรอว์เบอร์รี · ยางพยอง' },
     name: { ko: '양평 딸기농장 체험', en: 'Yangpyeong Strawberry Farm Experience', th: 'กิจกรรมฟาร์มสตรอว์เบอร์รียางพยอง' },
     meta: { ko: '12~5월 · 양평 두물머리 일대 · 당일 수확 체험', en: 'Dec–May · Yangpyeong · same-day picking', th: 'ธ.ค.–พ.ค. · ยางพยอง · เก็บสดในวันเดียว' },
@@ -6184,42 +6189,42 @@ var HSP_NA_DRAMA = { ko: '제작사 비제휴 팬 투어', en: 'Fan tour · not 
 
 /* 🚌 투어 — 제휴 확인 중(partner) / 시즌 준비 중(season) · 가격·링크 없음 */
 var HSP_TOURS = [
-  { k: 'bts_seoul', ico: '💜', na: HSP_NA_BTS,
+  { k: 'bts_seoul', ico: '💜', naverUrl: 'https://map.naver.com/p/entry/place/1710180573', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('하이브'), na: HSP_NA_BTS,
     tag: { ko: 'BTS · 서울', en: 'BTS · Seoul', th: 'BTS · โซล' },
     name: { ko: 'BTS 서울 반일·1일 투어', en: 'BTS Seoul Half-Day & Full-Day Tour', th: 'ทัวร์ตามรอย BTS กรุงโซล ครึ่งวัน·1 วัน' },
     meta: { ko: '명동·용산·논현 등 주요 팬 스팟 · 반일·1일', en: 'Myeongdong · Yongsan · Nonhyeon and more · half or full day', th: 'จุดแฟนคลับสำคัญ เมียงดง · ยงซาน · นนฮยอน · ครึ่งวันหรือ 1 วัน' },
     desc: { ko: 'BTS가 머물렀던 서울의 주요 팬 스팟(명동·용산·논현 등)을 도는 반일·1일 코스 — 공식 투어가 아닌 비제휴 팬 코스예요.', en: 'A half-day or full-day course through BTS’s key Seoul fan spots (Myeongdong, Yongsan, Nonhyeon and more) — an unaffiliated fan course, not an official tour.', th: 'เส้นทางครึ่งวันถึง 1 วัน ผ่านจุดแฟนคลับสำคัญในกรุงโซล (เมียงดง · ยงซาน · นนฮยอน ฯลฯ) — เป็นเส้นทางแฟนคลับอิสระ ไม่ใช่ทัวร์ทางการ' },
     how: { ko: '서울 시내 — 지하철 2·4호선으로 명동·용산·논현 이동', en: 'In Seoul — subway Lines 2 & 4 link Myeongdong, Yongsan and Nonhyeon', th: 'ในกรุงโซล — รถไฟสาย 2 และ 4 เชื่อมเมียงดง ยงซาน นนฮยอน' },
     tip: { ko: '비제휴 팬 코스예요 — 지하철 2·4호선으로 명동·용산·논현을 묶으면 반나절이면 충분해요.', en: 'An unaffiliated fan course — linking Myeongdong, Yongsan and Nonhyeon on subway Lines 2 & 4 takes about half a day.', th: 'เส้นทางแฟนคลับอิสระ — รวมเมียงดง ยงซาน นนฮยอน ด้วยรถไฟสาย 2 และ 4 ใช้เวลาราวครึ่งวัน' } },
-  { k: 'gangneung', ico: '🌊', na: HSP_NA_BTS,
+  { k: 'gangneung', ico: '🌊', naverUrl: 'https://map.naver.com/p/entry/place/15698326', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('향호해변'), na: HSP_NA_BTS,
     tag: { ko: '강릉 · 동해', en: 'Gangneung · East Coast', th: 'คังนึง · ชายฝั่งตะวันออก' },
     name: { ko: '강릉 BTS 버스정류장 + 드라마 촬영지', en: 'Gangneung BTS Bus Stop & K-Drama Filming Spots', th: 'ตามรอย BTS เมืองคังนึง + โลเคชันซีรีส์ดัง' },
     meta: { ko: '강릉 주문진 · 동해안 1일', en: 'Jumunjin, Gangneung · East Coast day trip', th: 'จูมุนจิน เมืองคังนึง · ชายฝั่งตะวันออก 1 วัน' },
     desc: { ko: '동해 주문진의 BTS ‘봄날’ 버스정류장과 드라마 ‘도깨비’ 촬영지를 잇는 강릉 1일 코스.', en: 'A Gangneung day course linking the BTS “Spring Day” bus stop in Jumunjin with the “Goblin” drama filming spots on the East Coast.', th: 'เส้นทาง 1 วันในคังนึง เชื่อมป้ายรถเมล์ตามรอย BTS “Spring Day” ที่จูมุนจิน กับโลเคชันซีรีส์ Goblin ริมชายฝั่งตะวันออก' },
     how: { ko: '서울역·청량리역에서 KTX 약 2시간 → 주문진·강릉', en: 'KTX about 2 hours from Seoul Stn / Cheongnyangni Stn → Jumunjin · Gangneung', th: 'นั่ง KTX ประมาณ 2 ชม. จากสถานีโซล · ช็องนยางนี → จูมุนจิน · คังนึง' },
     tip: { ko: 'KTX로 약 2시간 — 주문진 버스정류장과 드라마 촬영지를 잇는 하루 코스이니, 바람과 날씨를 확인하세요.', en: 'About 2 hours by KTX — a day course linking the Jumunjin bus stop and drama filming spots; check the weather and wind first.', th: 'นั่ง KTX ประมาณ 2 ชม. — เส้นทางวันเดียวเชื่อมป้ายรถเมล์จูมุนจินกับโลเคชันซีรีส์ ตรวจสอบอากาศและลมก่อนไป' } },
-  { k: 'winter', ico: '❄️',
+  { k: 'winter', ico: '❄️', naverUrl: 'https://map.naver.com/p/entry/place/13491677', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('어비계곡'),
     tag: { ko: '겨울 · 근교', en: 'Winter · Near Seoul', th: 'ฤดูหนาว · ใกล้โซล' },
     name: { ko: '겨울 눈 · 어비계곡 + 딸기 + 스키', en: 'Winter: Eobi Ice Valley + Strawberry + Ski', th: 'ฤดูหนาว: หุบเขาน้ำแข็งเอโอบี + เก็บสตรอว์เบอร์รี + สกี' },
     meta: { ko: '12~2월 · 가평 어비계곡·엘리시안 등', en: 'Dec–Feb · Gapyeong, Elysian and nearby', th: 'ธ.ค.–ก.พ. · กาพยอง เอโอบี เอลีเซียน ฯลฯ' },
     desc: { ko: '어비 얼음계곡과 딸기따기, 스키(또는 눈썰매)를 하루에 담는 겨울 코스 — 딸기 수확량은 시즌에 따라 달라질 수 있어요.', en: 'A winter day course combining Eobi Ice Valley, strawberry picking and skiing (or sledding) — strawberry harvest may vary by season.', th: 'เส้นทางฤดูหนาว 1 วัน รวมหุบเขาน้ำแข็งเอโอบี กิจกรรมเก็บสตรอว์เบอร์รี และสกี (หรือเลื่อนหิมะ) — ปริมาณสตรอว์เบอร์รีอาจแตกต่างตามฤดูกาล' },
     how: { ko: '가평 어비계곡·엘리시안 — 경춘선 ITX·셔틀버스 이용', en: 'Gapyeong Eobi Valley · Elysian — ITX Gyeongchun line or shuttle bus', th: 'กาพยอง เอโอบีวัลเลย์ · เอลีเซียน — รถไฟ ITX สายคยองชุนหรือรถรับส่ง' },
     tip: { ko: '12~2월 한정이에요 — 어비계곡·엘리시안을 잇는 경춘선 ITX·셔틀버스를 미리 확인하고, 방한 준비를 하세요.', en: 'Dec–Feb only — check the Gyeongchun-line ITX and shuttle bus linking Eobi Valley and Elysian, and dress warmly.', th: 'เฉพาะ ธ.ค.–ก.พ. — เช็กรอบรถไฟ ITX สายคยองชุนและรถรับส่งที่เชื่อมเอโอบีวัลเลย์กับเอลีเซียน และเตรียมเสื้อกันหนาว' } },
-  { k: 'spring', ico: '🌸',
+  { k: 'spring', ico: '🌸', naverUrl: 'https://map.naver.com/p/entry/place/13491740', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('윤중로벚꽃길'),
     tag: { ko: '봄 · 서울/근교', en: 'Spring · Seoul & nearby', th: 'ฤดูใบไม้ผลิ · โซล/ใกล้เคียง' },
     name: { ko: '봄 여의도 · 전국 벚꽃 투어', en: 'Spring: Yeouido & Korea Cherry Blossom Tour', th: 'ฤดูใบไม้ผลิ: ทัวร์ชมซากุระยออีโดและทั่วเกาหลี' },
     meta: { ko: '3~4월 · 여의도 윤중로·근교 벚꽃 명소', en: 'Mar–Apr · Yeouido Yunjung-ro & nearby blossom spots', th: 'มี.ค.–เม.ย. · ถนนยุนจุงโร ยออีโด และจุดชมซากุระใกล้เคียง' },
     desc: { ko: '여의도 윤중로와 근교의 개화 명소를 찾아가는 봄 벚꽃 1일 코스 — 개화 시기에 따라 장소가 바뀌어요.', en: 'A spring cherry blossom day course through Yeouido’s Yunjung-ro and nearby blooming spots — the route follows the bloom season.', th: 'เส้นทางชมซากุระ 1 วัน ตามถนนยุนจุงโรที่ยออีโดและจุดชมซากุระใกล้เคียง — เส้นทางอาจเปลี่ยนตามช่วงที่ดอกบาน' },
     how: { ko: '여의도역·국회의사당역 → 윤중로 도보', en: 'Yeouido Stn · National Assembly Stn → walk to Yunjung-ro', th: 'สถานียออีโด · สถานีรัฐสภา → เดินไปยุนจุงโร' },
     tip: { ko: '3~4월 벚꽃 시즌이에요 — 개화 상황에 따라 장소가 바뀌니, 가기 전에 개화 소식을 확인하세요.', en: 'Cherry blossom season (Mar–Apr) — the route shifts with the bloom, so check blossom updates before you go.', th: 'ฤดูซากุระ มี.ค.–เม.ย. — เส้นทางเปลี่ยนตามช่วงดอกบาน ตรวจสอบข่าวการบานก่อนไป' } },
-  { k: 'autumn', ico: '🍁',
+  { k: 'autumn', ico: '🍁', naverUrl: 'https://map.naver.com/p/entry/place/35708336', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('화담숲'),
     tag: { ko: '가을 · 근교', en: 'Autumn · Near Seoul', th: 'ฤดูใบไม้ร่วง · ใกล้โซล' },
     name: { ko: '가을 단풍 투어 (화담숲 · 남이섬)', en: 'Autumn Foliage Tour (Hwadam Forest · Nami Island)', th: 'ทัวร์ใบไม้เปลี่ยนสี (ป่าฮวาดัม · เกาะนามิ)' },
     meta: { ko: '10~11월 · 화담숲·남이섬', en: 'Oct–Nov · Hwadam Forest · Nami Island', th: 'ต.ค.–พ.ย. · ป่าฮวาดัม · เกาะนามิ' },
     desc: { ko: '화담숲과 남이섬의 단풍을 하루에 보는 가을 코스 — 화담숲은 시즌별 입장 시간이 정해져 있어요.', en: 'An autumn day course covering the foliage of Hwadam Forest and Nami Island — Hwadam Forest uses timed seasonal entry.', th: 'เส้นทางฤดูใบไม้ร่วง 1 วัน ชมใบไม้เปลี่ยนสีที่ป่าฮวาดัมและเกาะนามิ — ป่าฮวาดัมมีรอบเข้าตามช่วงเวลาของฤดูกาล' },
     how: { ko: '경기 광주 화담숲 · 가평 남이섬 — 경기버스·ITX', en: 'Hwadam Forest, Gwangju · Nami Island, Gapyeong — Gyeonggi bus or ITX', th: 'ป่าฮวาดัม กวางจู · เกาะนามิ กาพยอง — รถบัสคยองกีหรือ ITX' },
     tip: { ko: '10~11월 단풍 시즌이에요 — 화담숲은 시간제 입장이라 입장 시간을 먼저 확인하세요.', en: 'Foliage season (Oct–Nov) — Hwadam Forest uses timed entry, so check the entry time in advance.', th: 'ฤดูใบไม้เปลี่ยนสี ต.ค.–พ.ย. — ป่าฮวาดัมเข้าตามรอบเวลา ควรตรวจสอบรอบเข้าก่อน' } },
-  { k: 'kdrama', ico: '🎬', na: HSP_NA_DRAMA,
+  { k: 'kdrama', ico: '🎬', naverUrl: 'https://map.naver.com/p/entry/place/633736955', kakaoUrl: 'https://map.kakao.com/link/search/' + encodeURIComponent('주문진 도깨비 촬영지'), na: HSP_NA_DRAMA,
     tag: { ko: '드라마 · 근교', en: 'K-Drama · Near Seoul', th: 'ซีรีส์ · ใกล้โซล' },
     name: { ko: 'K-드라마 · 근교 인기 데이투어', en: 'K-Drama & Seoul Vicinity Day Tours', th: 'ทัวร์วันเดียวซีรีส์เกาหลี · โลเคชันยอดนิยมใกล้กรุงโซล' },
     meta: { ko: '도깨비 촬영지·DMZ 등 · 서울 출발', en: 'Goblin filming spots · DMZ and more · from Seoul', th: 'โลเคชันซีรีส์ Goblin · DMZ ฯลฯ · ออกจากกรุงโซล' },
@@ -6496,8 +6501,9 @@ function tripExpOpen(k) {
   var x = f.x, D = el('expdBody'); if (!D) return;
   TRIP_EXP_LAST = k;
   var q = encodeURIComponent(x.name.ko || '');
-  var nv = 'https://map.naver.com/p/search/' + q;
-  var kk = 'https://map.kakao.com/link/search/' + q;
+  /* [2026-12-31 #54576] 검증된 대표 장소 링크 우선 (네이버 장소 entry · 카카오 검색) */
+  var nv = x.naverUrl || ('https://map.naver.com/p/search/' + q);
+  var kk = x.kakaoUrl || ('https://map.kakao.com/link/search/' + q);
   D.innerHTML =
     (x.tag ? '<span class="exp-tag info">' + esc(hl(x.tag)) + '</span>' : '') +
     '<h3 class="expd-title" id="expdTitle">' + x.ico + ' ' + esc(hl(x.name)) + '</h3>' +
@@ -6986,18 +6992,18 @@ function tripKtoToggle(force){
 
 /* ---------------- ② 무신사(MUSINSA) 오프라인 스토어 — 무료 쇼핑 정보 ---------------- */
 var MS_STORES = [
-  { ko: '무신사 스토어 성수 @대림창고', en: 'Musinsa Store Seongsu @Daelim Changgo', th: 'มูซินซา สโตร์ ซองซู @แทลิมชังโก', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 성동구 성수이로 74', hours: '11:00–22:00' },
-  { ko: '무신사 스토어 홍대', en: 'Musinsa Store Hongdae', th: 'มูซินซา สโตร์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 마포구 양화로 164', hours: '11:00–23:00' },
-  { ko: '무신사 스탠다드 성수', en: 'Musinsa Standard Seongsu', th: 'มูซินซา สแตนดาร์ด ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 연무장길 83 1F–2F', hours: '11:00–22:00' },
-  { ko: '무신사 스탠다드 홍대', en: 'Musinsa Standard Hongdae', th: 'มูซินซา สแตนดาร์ด ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 마포구 양화로 144 B1–2F', hours: '11:00–23:00' },
-  { ko: '무신사 스탠다드 명동', en: 'Musinsa Standard Myeongdong', th: 'มูซินซา สแตนดาร์ด เมียงดง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 남대문로 90 1F–3F', hours: '11:00–22:00' },
-  { ko: '무신사 스탠다드 명동중앙', en: 'Musinsa Standard Myeongdong Jungang', th: 'มูซินซา สแตนดาร์ด เมียงดงจุงอัง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 명동8길 40 1–4F', hours: '11:00–22:00' },
-  { ko: '무신사 스탠다드 한남', en: 'Musinsa Standard Hannam', th: 'มูซินซา สแตนดาร์ด ฮันนัม', area: { ko: '한남', en: 'Hannam', th: 'ฮันนัม' }, type: { ko: '무신사 자체 브랜드 · 플래그십', en: 'Musinsa label · flagship', th: 'แบรนด์มูซินซา · แฟล็กชิป' }, addr: '서울 용산구 이태원로 255 B1–6F', hours: '11:00–21:00' },
-  { ko: '무신사 스탠다드 강남', en: 'Musinsa Standard Gangnam', th: 'มูซินซา สแตนดาร์ด คังนัม', area: { ko: '강남', en: 'Gangnam', th: 'คังนัม' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 서초구 서초대로77길 54 B2–1F', hours: '11:00–23:00' },
-  { ko: '무신사 스탠다드 서울숲 랜드마크', en: 'Musinsa Standard Seoul Forest Landmark', th: 'มูซินซา สแตนดาร์ด โซลฟอเรสต์', area: { ko: '서울숲', en: 'Seoul Forest', th: 'โซลฟอเรสต์' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 왕십리로 121 1F–3F', hours: '11:00–22:00' },
-  { ko: '무신사 메가스토어 성수', en: 'Musinsa Megastore Seongsu', th: 'มูซินซา เมก้าสโตร์ ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '대형 편집숍', en: 'Megastore', th: 'เมก้าสโตร์' }, addr: '서울 성동구 성수이로 62', hours: '11:00–22:00' },
-  { ko: '무신사 킥스 홍대', en: 'Musinsa Kicks Hongdae', th: 'มูซินซา คิกส์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '슈즈 편집숍', en: 'Sneaker store', th: 'ร้านรองเท้า' }, addr: '서울 마포구 홍익로 29', hours: '11:00–23:00' },
-  { ko: '무신사 뷰티 홍대', en: 'Musinsa Beauty Hongdae', th: 'มูซินซา บิวตี้ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: 'K-뷰티 편집숍', en: 'K-beauty store', th: 'ร้านบิวตี้เกาหลี' }, addr: '서울 마포구 홍익로 18 B1–3F', hours: '10:00–23:00' }
+  { ko: '무신사 스토어 성수 @대림창고', en: 'Musinsa Store Seongsu @Daelim Changgo', th: 'มูซินซา สโตร์ ซองซู @แทลิมชังโก', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 성동구 성수이로 74', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/1107729911', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%84%B1%EC%88%98,37.541485585740105,127.05646070830274', mapName: '무신사 스토어 성수' },
+  { ko: '무신사 스토어 홍대', en: 'Musinsa Store Hongdae', th: 'มูซินซา สโตร์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '패션 편집숍', en: 'Fashion store', th: 'แฟชั่นสโตร์' }, addr: '서울 마포구 양화로 164', hours: '11:00–23:00', naverUrl: 'https://map.naver.com/p/entry/place/1142320511', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%86%A0%EC%96%B4%20%ED%99%8D%EB%8C%80,37.5565393516949,126.924048256281', mapName: '무신사 스토어 홍대' },
+  { ko: '무신사 스탠다드 성수', en: 'Musinsa Standard Seongsu', th: 'มูซินซา สแตนดาร์ด ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 연무장길 83 1F–2F', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/1170573670', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%EC%84%B1%EC%88%98,37.541680943746,127.058635647292', mapName: '무신사 스탠다드 성수' },
+  { ko: '무신사 스탠다드 홍대', en: 'Musinsa Standard Hongdae', th: 'มูซินซา สแตนดาร์ด ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 마포구 양화로 144 B1–2F', hours: '11:00–23:00', naverUrl: 'https://map.naver.com/p/entry/place/1130856933', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%ED%99%8D%EB%8C%80,37.55534355330628,126.92239374636996', mapName: '무신사 스탠다드 홍대' },
+  { ko: '무신사 스탠다드 명동', en: 'Musinsa Standard Myeongdong', th: 'มูซินซา สแตนดาร์ด เมียงดง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 남대문로 90 1F–3F', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/1302812324', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%EB%AA%85%EB%8F%99,37.565092282357504,126.98292333428805', mapName: '무신사 스탠다드 명동' },
+  { ko: '무신사 스탠다드 명동중앙', en: 'Musinsa Standard Myeongdong Jungang', th: 'มูซินซา สแตนดาร์ด เมียงดงจุงอัง', area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 중구 명동8길 40 1–4F', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/2018663224', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%EB%AA%85%EB%8F%99%EC%A4%91%EC%95%99,37.561878675869,126.98473160167', mapName: '무신사 스탠다드 명동중앙' },
+  { ko: '무신사 스탠다드 한남', en: 'Musinsa Standard Hannam', th: 'มูซินซา สแตนดาร์ด ฮันนัม', area: { ko: '한남', en: 'Hannam', th: 'ฮันนัม' }, type: { ko: '무신사 자체 브랜드 · 플래그십', en: 'Musinsa label · flagship', th: 'แบรนด์มูซินซา · แฟล็กชิป' }, addr: '서울 용산구 이태원로 255 B1–6F', hours: '11:00–21:00', naverUrl: 'https://map.naver.com/p/entry/place/1090454513', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%ED%95%9C%EB%82%A8,37.5375527008862,127.000712821747', mapName: '무신사 스탠다드 한남' },
+  { ko: '무신사 스탠다드 강남', en: 'Musinsa Standard Gangnam', th: 'มูซินซา สแตนดาร์ด คังนัม', area: { ko: '강남', en: 'Gangnam', th: 'คังนัม' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 서초구 서초대로77길 54 B2–1F', hours: '11:00–23:00', naverUrl: 'https://map.naver.com/p/entry/place/1136660238', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%EA%B0%95%EB%82%A8,37.502544300787235,127.02493371465708', mapName: '무신사 스탠다드 강남' },
+  { ko: '무신사 스탠다드 서울숲 랜드마크', en: 'Musinsa Standard Seoul Forest Landmark', th: 'มูซินซา สแตนดาร์ด โซลฟอเรสต์', area: { ko: '서울숲', en: 'Seoul Forest', th: 'โซลฟอเรสต์' }, type: { ko: '무신사 자체 브랜드', en: 'Musinsa label', th: 'แบรนด์ของมูซินซา' }, addr: '서울 성동구 왕십리로 121 1F–3F', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/2048311076', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EC%8A%A4%ED%83%A0%EB%8B%A4%EB%93%9C%20%EC%84%9C%EC%9A%B8%EC%88%B2%20%EB%9E%9C%EB%93%9C%EB%A7%88%ED%81%AC,37.5482924948456,127.04409151957', mapName: '무신사 스탠다드 서울숲 랜드마크' },
+  { ko: '무신사 메가스토어 성수', en: 'Musinsa Megastore Seongsu', th: 'มูซินซา เมก้าสโตร์ ซองซู', area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, type: { ko: '대형 편집숍', en: 'Megastore', th: 'เมก้าสโตร์' }, addr: '서울 성동구 성수이로 62', hours: '11:00–22:00', naverUrl: 'https://map.naver.com/p/entry/place/2073901136', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%A9%94%EA%B0%80%EC%8A%A4%ED%86%A0%EC%96%B4%20%EC%84%B1%EC%88%98,37.540362325724,127.055857900421', mapName: '무신사 메가스토어 성수' },
+  { ko: '무신사 킥스 홍대', en: 'Musinsa Kicks Hongdae', th: 'มูซินซา คิกส์ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: '슈즈 편집숍', en: 'Sneaker store', th: 'ร้านรองเท้า' }, addr: '서울 마포구 홍익로 29', hours: '11:00–23:00', naverUrl: 'https://map.naver.com/p/entry/place/2053650377', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%ED%82%A5%EC%8A%A4%20%ED%99%8D%EB%8C%80,37.5546385734843,126.921787874934', mapName: '무신사 킥스 홍대' },
+  { ko: '무신사 뷰티 홍대', en: 'Musinsa Beauty Hongdae', th: 'มูซินซา บิวตี้ ฮงแด', area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, type: { ko: 'K-뷰티 편집숍', en: 'K-beauty store', th: 'ร้านบิวตี้เกาหลี' }, addr: '서울 마포구 홍익로 18 B1–3F', hours: '10:00–23:00', naverUrl: 'https://map.naver.com/p/entry/place/2036289737', kakaoUrl: 'https://map.kakao.com/link/map/%EB%AC%B4%EC%8B%A0%EC%82%AC%20%EB%B7%B0%ED%8B%B0%20%ED%99%8D%EB%8C%80,37.5542204131871,126.923010563891', mapName: '무신사 뷰티 홍대' }
 ];
 var MS_TXT = {
   k: { ko: 'MUSINSA · 무료 쇼핑 정보', en: 'MUSINSA · FREE SHOPPING GUIDE', th: 'MUSINSA · ข้อมูลช้อปปิ้งฟรี' },
@@ -7034,9 +7040,10 @@ function renderMusinsa(){
   var M = MS_TXT;
   var cards = MS_STORES.map(function(st){
     var nm = (lang === 'ko') ? st.ko : (st.en || st.ko);
-    var q = encodeURIComponent(st.ko + ' ' + st.addr);
-    var nurl = 'https://map.naver.com/p/search/' + q;
-    var kurl = 'https://map.kakao.com/link/search/' + encodeURIComponent(st.ko);
+    var q = encodeURIComponent(st.ko);
+    /* [2026-12-31 #54576] 무신사 지점도 검증된 Naver 장소 entry · Kakao 좌표 pin 사용 */
+    var nurl = st.naverUrl || ('https://map.naver.com/p/search/' + q);
+    var kurl = st.kakaoUrl || ('https://map.kakao.com/link/search/' + q);
     var nameHtml = (lang === 'th') ? esc(hl(st.area)) + ' · ' + esc(st.ko) : esc(nm);
     return '<article class="ms-store">' +
       '<div class="ms-store-top"><span class="ms-ico" aria-hidden="true">' + rgI('bag') + '</span><div><h3 class="ms-name">' + nameHtml + '</h3>' +
@@ -7703,6 +7710,13 @@ function tripKakaoTransitUrl(o, d) {
 }
 function tripKakaoSearchUrl(q) { return 'https://map.kakao.com/link/search/' + encodeURIComponent(q); }
 function tripNaverSearchUrl(q) { return 'https://map.naver.com/p/search/' + encodeURIComponent(q); }
+/* [2026-12-31 #54617] 헤더 로고 클릭 = 홈 클린 새로고침(해시 제거·맨 위·열린 화면 닫힘). 우클릭/커맨드·컨트롤 클릭은 그대로 둔다. */
+function tripLogoHome(e) {
+  if (e && (e.metaKey || e.ctrlKey || e.shiftKey || e.altKey || (typeof e.button === 'number' && e.button !== 0))) return true;
+  try { window.scrollTo(0, 0); } catch (err) {}
+  try { location.href = location.pathname + location.search; } catch (err2) { location.reload(); }
+  return false;
+}
 /* [2026-12-28] 큰 네이버 지도·카카오맵 버튼 → 대중교통 길찾기
    · 지도 모듈의 GPS(한국)가 있으면 '현재 위치 → 장소', 없으면 '인천공항 T1 → 장소' (공항버스·목적지 칸과 같은 폴백)
    · 카카오맵 /link/by/traffic/{출발지,lat,lng}/{도착지,lat,lng}  (link/to 는 자동차, link/search 는 검색으로 열림)
@@ -8083,10 +8097,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 </script>
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
-<script src="spots-data.js?v=1233"></script>
+<script src="spots-data.js?v=1234"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
-<script src="kakao-map-section.js?v=1233" data-naver-key="zcf7ytuta2"></script>
-<script src="phase3-planner.js?v=p5"></script>
+<script src="kakao-map-section.js?v=1234" data-naver-key="zcf7ytuta2"></script>
+<script src="phase3-planner.js?v=p6"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
    [2026-12-29] I am Trip Regent — 리젠트 스타일 로컬 시안 스크립트

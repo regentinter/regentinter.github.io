@@ -137,7 +137,7 @@ section[id],div[id]{scroll-margin-top:92px}
 .hd{position:sticky;top:0;z-index:60;background:#fff;border-bottom:1px solid var(--line);box-shadow:0 1px 0 rgba(31,43,123,.02)}
 .hd-in{max-width:var(--maxw);margin:0 auto;padding:0 18px;height:76px;display:grid;grid-template-columns:auto minmax(0,1fr) auto;align-items:center;column-gap:16px}
 .brand-wrap{display:flex;align-items:center;justify-self:start;min-width:0;--logo-h:52px}
-.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;border-radius:4px;transition:transform .22s ease}
+.logo{display:flex;align-items:center;text-decoration:none;flex:0 0 auto;min-width:0;position:relative;border-radius:4px;transition:transform .22s ease;cursor:pointer;caret-color:transparent;user-select:none;-webkit-user-select:none}
 /* [2026-12-27] header logo — user-approved exact original-font slim navy plaque PNG (975×302 · #1F2B7B · SAMYANG #FFFFFF / Lens Thailand #F2C94C warm gold) */
 .logo-img{height:var(--logo-h);width:auto;max-width:none;display:block;aspect-ratio:975/302}
 .logo .logo-img{transition:opacity .22s ease}
@@ -1357,7 +1357,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 <header class="hd" id="siteHeader">
   <div class="hd-in">
     <div class="brand-wrap">
-      <a class="logo" href="./" onclick="window.scrollTo(0,0);location.reload();return false;" aria-label="SAMYANG Lens Thailand — home"><img class="logo-img" src="samyang-logo-plaque.png?v=1" alt="SAMYANG Lens Thailand" width="975" height="302"><img class="logo-img logo-img-hover" src="samyang-logo-plaque-hover.png?v=1" alt="" aria-hidden="true" width="975" height="302" decoding="async"></a>
+      <a class="logo" href="./" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return true;window.scrollTo(0,0);location.href=location.pathname+location.search;return false;" aria-label="SAMYANG Lens Thailand — home"><img class="logo-img" src="samyang-logo-plaque.png?v=1" alt="SAMYANG Lens Thailand" width="975" height="302"><img class="logo-img logo-img-hover" src="samyang-logo-plaque-hover.png?v=1" alt="" aria-hidden="true" width="975" height="302" decoding="async"></a>
     </div>
     <nav class="hd-nav" id="mainNav" aria-label="Main">
       <div class="nav-in">
