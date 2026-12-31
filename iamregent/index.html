@@ -3713,6 +3713,173 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
   .hd-ico svg{width:20px;height:20px}
 }
 </style>
+
+<style id="bright-cards-20270101">
+/* ============================================================================
+   [2027-01-01] iamregent 메인 히어로 카드 6장 — 밝은 화이트 패널 카드 (#56420 참고 이미지)
+   · 위 ~59%: 어둡게 덮지 않은 원본 사진 (하단 스크림·그라데이션 완전 제거, filter:none)
+   · 아래 ~41%: 순백(#FFFFFF) 패널 — 컬러 eyebrow 배지 · #0F172A 제목(700) · #475569 부제(400) · CTA
+   · 6장 전부 같은 높이 · CTA 는 카드 맨 아래 같은 수평선
+   ============================================================================ */
+#rsHero{border-radius:0 !important;background:transparent !important;box-shadow:none !important;overflow:visible !important;isolation:auto}
+#rsTrack{
+  --rsH:540px; --rsPadX:18px; --rsPadT:15px; --rsPadB:15px;
+  --rsTitle:26px; --rsTitleLH:1.22; --rsSub:13.5px; --rsSubLH:1.55; --rsCta:13.5px; --rsCtaPad:9px 15px;
+  --rsGapK:8px; --rsGapS:6px; --rsGapA:11px;
+}
+html[lang="en"] #rsTrack{--rsTitle:23px;--rsSub:13px;--rsSubLH:1.5}
+html[lang="th"] #rsTrack{--rsTitle:22px;--rsSub:13px;--rsSubLH:1.7}
+
+/* ---- 카드 외형 (6장 공통) ---- */
+#rsHero .rs-slide{
+  position:relative;display:flex !important;flex-direction:column;align-items:stretch !important;
+  height:var(--rsH) !important;min-height:0 !important;aspect-ratio:auto !important;
+  margin:0;padding:0;
+  background:#FFFFFF !important;color:#0F172A !important;
+  border:1px solid #E2E8F0 !important;border-radius:18px;
+  overflow:hidden !important;
+  box-shadow:0 1px 2px rgba(15,23,42,.04),0 10px 24px -18px rgba(15,23,42,.26);
+}
+/* 스크림(어두운 그라데이션) 완전 제거 — 사진은 어둡게 덮지 않는다 */
+#rsHero .rs-slide::after,#rsHero .rs-slide::before,#rsHero .rs-s1::after{
+  content:none !important;display:none !important;background:none !important;opacity:0 !important;
+}
+
+/* ---- 사진 영역 (위) ---- */
+#rsHero .rs-bg{position:relative !important;inset:auto !important;display:block;width:100%;flex:1 1 auto;min-height:0;overflow:hidden;background:#EEF2F7;z-index:0;margin:0}
+#rsHero .rs-bg img{
+  display:block;width:100%;height:100%;max-width:none;
+  object-fit:cover;object-position:left center;
+  transform:scale(var(--rsZoom,1));transform-origin:left center;
+  filter:none !important;border:0;
+}
+/* 풀블리드 사진 2장(배송 안내 rs-s6 · 한사모 rs-s1) — 주제 중심으로 커버 */
+#rsHero .rs-s2 .rs-bg img{object-position:left center}
+#rsHero .rs-s6 .rs-bg img{object-position:56% 46%;transform:none}
+#rsHero .rs-s1 .rs-bg img{object-position:36% 50%;transform:none}
+
+/* ---- 흰 패널 (아래) ---- */
+#rsHero .rs-copy{
+  position:relative !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;z-index:2;
+  display:flex;flex-direction:column;align-items:flex-start;
+  width:100%;max-width:none;min-width:0;margin:0;box-sizing:border-box;
+  padding:var(--rsPadT) var(--rsPadX) var(--rsPadB);
+  height:var(--rsPanel, 41%);
+  flex:0 0 auto;
+  background:#FFFFFF;border-top:1px solid #F1F5F9;border-radius:0;
+  color:#0F172A;text-shadow:none;
+}
+
+/* ---- eyebrow 배지 (컬러 틴트 · 12px 이상 · 고대비) ---- */
+#rsHero .rs-kicker{
+  display:inline-flex;align-items:center;gap:4px;align-self:flex-start;
+  margin:0;padding:4px 9px;border-radius:6px;
+  font-size:12px !important;font-weight:700 !important;line-height:1.35 !important;letter-spacing:.01em;
+  white-space:normal;max-width:100%;word-break:keep-all;
+  background:#EDF2FF !important;border:1px solid #D6E2FF !important;color:#1D4ED8 !important;
+  box-shadow:none !important;-webkit-backdrop-filter:none !important;backdrop-filter:none !important;text-shadow:none !important;
+}
+#rsHero .rs-slide.rs-s4 .rs-kicker{background:#FFE7F0 !important;border-color:#FFC9DD !important;color:#9D174D !important}
+#rsHero .rs-slide.rs-s3 .rs-kicker{background:#EFE9FF !important;border-color:#DCCEFF !important;color:#5B21B6 !important}
+#rsHero .rs-slide.rs-s5 .rs-kicker{background:#FFF3D1 !important;border-color:#FFE08A !important;color:#854D0E !important}
+#rsHero .rs-slide.rs-s6 .rs-kicker{background:#E3EEFF !important;border-color:#C7DBFF !important;color:#1D4ED8 !important}
+#rsHero .rs-slide.rs-s2 .rs-kicker{background:#E0F5FF !important;border-color:#B9E4FF !important;color:#0369A1 !important}
+#rsHero .rs-slide.rs-s1 .rs-kicker{background:#FFF6C9 !important;border-color:#FBE38A !important;color:#713F12 !important}
+html[lang="th"] #rsHero .rs-kicker{line-height:1.55 !important;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+
+/* ---- 제목 (#0F172A · 700) ---- */
+#rsHero .rs-title,#rsHero .rs-s1 .rs-title,#rsHero .rs-copy h1.rs-title,#rsHero .rs-copy h2.rs-title{
+  margin:var(--rsGapK) 0 0;padding:0;
+  font-size:var(--rsTitle) !important;line-height:var(--rsTitleLH) !important;font-weight:700 !important;
+  letter-spacing:-.025em;color:#0F172A !important;text-shadow:none !important;
+  word-break:keep-all;overflow-wrap:break-word;max-width:100%;
+}
+html[lang="en"] #rsHero .rs-title{letter-spacing:-.025em}
+html[lang="th"] #rsHero .rs-title{letter-spacing:0;line-height:1.55 !important;word-break:keep-all;overflow-wrap:normal}
+
+/* ---- 부제 (#475569 · 400) ---- */
+#rsHero .rs-sub{
+  display:block !important;
+  margin:var(--rsGapS) 0 0;padding:0;
+  font-size:var(--rsSub);line-height:var(--rsSubLH);font-weight:400 !important;letter-spacing:-.005em;
+  color:#475569 !important;text-shadow:none !important;max-width:none;
+  word-break:keep-all;overflow-wrap:break-word;
+}
+html[lang="th"] #rsHero .rs-sub{line-height:1.7 !important;word-break:normal;overflow-wrap:anywhere;line-break:strict}
+html[lang="en"] #rsHero .rs-sub{word-break:normal;overflow-wrap:break-word}
+
+/* ---- 배지(사진 위 오른쪽): I am Trip Regent · 신상 체험 상품 ---- */
+#rsHero .rs-brand,#rsHero .rs-stamp{
+  position:absolute;top:12px;right:12px;z-index:3;
+  font-size:12px;font-weight:700;line-height:1.3;letter-spacing:.01em;
+  padding:5px 10px;border-radius:8px;box-shadow:0 5px 12px -7px rgba(15,23,42,.5);
+  -webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#rsHero .rs-brand{background:#2563EB;color:#FFFFFF}
+#rsHero .rs-stamp{background:#FDC121;color:#3D2C00}
+
+/* ---- CTA (맨 아래 정렬 · 같은 수평선) ---- */
+#rsHero .rs-acts{display:flex;flex-wrap:wrap;align-items:center;gap:8px;width:100%;margin:auto 0 0;padding-top:var(--rsGapA)}
+#rsHero .rs-cta,#rsHero .rs-cta.s1{
+  display:inline-flex;align-items:center;justify-content:center;gap:5px;
+  margin:0;border:1px solid #2563EB;border-radius:9px;
+  background:#2563EB;color:#FFFFFF;font-family:inherit;
+  font-size:var(--rsCta);font-weight:700;line-height:1.25 !important;letter-spacing:-.01em;
+  padding:var(--rsCtaPad);box-shadow:none;cursor:pointer;white-space:nowrap;
+  transition:background .16s ease,border-color .16s ease,color .16s ease;
+  -webkit-backdrop-filter:none;backdrop-filter:none;text-shadow:none;
+}
+#rsHero .rs-cta:hover,#rsHero .rs-cta.s1:hover{background:#1D4ED8;border-color:#1D4ED8;color:#FFFFFF;transform:none}
+#rsHero .rs-cta.ghost{background:#FFFFFF;color:#0F172A;border:1px solid #CBD5E1}
+#rsHero .rs-cta.ghost:hover{background:#F8FAFF;border-color:#2563EB;color:#1D4ED8}
+#rsHero .rs-cta:focus-visible{outline:2px solid #2563EB;outline-offset:2px}
+
+/* ---- ④ 구매·배송 안내 — 패널 안 3단 요약 스트립 ---- */
+#rsHero .rs-steps{
+  position:static !important;left:auto !important;right:auto !important;top:auto !important;bottom:auto !important;
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2px 6px;
+  width:100%;margin:var(--rsGapS) 0 0;pointer-events:none;
+}
+#rsHero .rs-step{
+  display:flex;flex-direction:column;align-items:flex-start;gap:1px;text-align:left;
+  min-width:0;padding:0 0 0 4px;border:0;border-left:2px solid #BFD5FF;border-radius:0;
+  background:none;box-shadow:none;-webkit-backdrop-filter:none;backdrop-filter:none;
+}
+#rsHero .rs-step-ic{display:none !important}
+#rsHero .rs-step b{font-size:12px;font-weight:700;line-height:1.3;letter-spacing:-.01em;color:#0F172A;white-space:normal;text-shadow:none}
+#rsHero .rs-step i{font-style:normal;font-size:12px;font-weight:400;line-height:1.3;color:#475569;white-space:normal;text-shadow:none}
+html[lang="en"] #rsHero .rs-step b,html[lang="en"] #rsHero .rs-step i{letter-spacing:-.02em}
+html[lang="th"] #rsHero .rs-step b{line-height:1.45}
+html[lang="th"] #rsHero .rs-step i{line-height:1.45}
+#rsHero .rs-steps-m{display:none !important}
+
+/* 화살표 — 도크(아래) 제외한 카드 영역의 정중앙 */
+#rsHero .rs-arrow{top:calc(50% - 18px)}
+
+/* ======================= 반응형 ======================= */
+@media (max-width:760px){
+  #rsTrack{--rsPadX:16px;--rsPadT:14px;--rsPadB:14px;--rsTitle:21px;--rsSub:12.5px;--rsCta:13px;--rsCtaPad:8px 13px;--rsGapK:6px;--rsGapS:4px;--rsGapA:10px;--rsSubLH:1.5}
+  html[lang="en"] #rsTrack{--rsTitle:20px;--rsSub:12.5px;--rsSubLH:1.45}
+  html[lang="th"] #rsTrack{--rsTitle:20px;--rsSub:12.5px;--rsSubLH:1.7}
+  #rsHero .rs-slide{border-radius:16px !important}
+  #rsHero .rs-brand,#rsHero .rs-stamp{top:10px;right:10px;padding:4px 9px;border-radius:7px}
+  /* 모바일 배너(780×1240) — 사진 부분만 보이게 위치 조정 */
+  #rsHero .rs-s4 .rs-bg img{object-position:50% 100%}
+  #rsHero .rs-s3 .rs-bg img{object-position:50% 100%}
+  #rsHero .rs-s5 .rs-bg img{object-position:50% 100%}
+  #rsHero .rs-s2 .rs-bg img{object-position:50% 50%;transform:scale(1.55);transform-origin:50% 50%}
+  #rsHero .rs-s1 .rs-bg img{object-position:56% 32%}
+  #rsHero .rs-s6 .rs-bg img{object-position:50% 20%}
+  /* 모바일: ④ 배송 3단계는 이름만 한 줄(또는 두 줄) 칩 텍스트로 */
+  #rsHero .rs-steps{display:none !important}
+  #rsHero .rs-steps-m{display:flex !important;flex-wrap:wrap;align-items:center;gap:2px 10px;width:100%;margin:var(--rsGapS) 0 0;padding:0}
+  #rsHero .rs-steps-m span{display:inline-flex;align-items:center;gap:3px;background:none;border:0;border-radius:0;padding:0;font-size:12px;font-weight:600;color:#475569;white-space:nowrap;line-height:1.4}
+  #rsHero .rs-steps-m span b{font-weight:700;color:#2563EB;font-size:12px}
+  #rsHero .rs-steps-m span em{font-style:normal}
+  html[lang="th"] #rsHero .rs-steps-m span{line-height:1.5}
+}
+</style>
+
 </head>
 <body>
 
@@ -3864,15 +4031,15 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
               <source media="(max-width:760px)" srcset="img/banners/hero6-ship-m.webp" width="780" height="1240">
               <img src="img/banners/hero6-ship-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
             </picture>
-            <div class="rs-steps" aria-hidden="true">
-              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10v9H2z"/><path d="M12 10h4.6l3.4 3.4V16H12z"/><circle cx="6" cy="18" r="1.7"/><circle cx="16.6" cy="18" r="1.7"/><path d="M6.6 9.4l1.9 2.3H4.7z"/></svg></span><b data-i18n="rs6.st1">방콕 바로배송</b><i data-i18n="rs6.st1d">1~2일 도착</i></div>
-              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.6 10.2l5.2 2.1 2.1 5.2z"/><path d="M8.8 12.3l5.6-5.6"/><path d="M3.5 17.8h7"/><path d="M3.5 20.6h11"/></svg></span><b data-i18n="rs6.st2">한국 합포장</b><i data-i18n="rs6.st2d">주 1회 출고</i></div>
-              <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M20.5 20.5l-4.4-4.4"/><path d="M8.6 11h4.8M11 8.6v4.8"/></svg></span><b data-i18n="rs6.st3">구매요청</b><i data-i18n="rs6.st3d">1일 내 연락</i></div>
-            </div>
             <div class="rs-copy">
               <span class="rs-kicker" data-i18n="rs6.kicker">HOW WE DELIVER · 구매·배송 안내</span>
               <h2 class="rs-title" data-i18n="rs6.title">구매 · 배송 방법 안내</h2>
               <p class="rs-sub" data-i18n="rs6.sub">한국에서 방콕까지 — 주문부터 도착까지 이렇게 보내드립니다.</p>
+              <div class="rs-steps">
+                <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M2 7h10v9H2z"/><path d="M12 10h4.6l3.4 3.4V16H12z"/><circle cx="6" cy="18" r="1.7"/><circle cx="16.6" cy="18" r="1.7"/><path d="M6.6 9.4l1.9 2.3H4.7z"/></svg></span><b data-i18n="rs6.st1">방콕 바로배송</b><i data-i18n="rs6.st1d">1~2일 도착</i></div>
+                <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M20.5 3.5L3.6 10.2l5.2 2.1 2.1 5.2z"/><path d="M8.8 12.3l5.6-5.6"/><path d="M3.5 17.8h7"/><path d="M3.5 20.6h11"/></svg></span><b data-i18n="rs6.st2">한국 합포장</b><i data-i18n="rs6.st2d">주 1회 출고</i></div>
+                <div class="rs-step"><span class="rs-step-ic"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.4"/><path d="M20.5 20.5l-4.4-4.4"/><path d="M8.6 11h4.8M11 8.6v4.8"/></svg></span><b data-i18n="rs6.st3">구매요청</b><i data-i18n="rs6.st3d">1일 내 연락</i></div>
+              </div>
               <div class="rs-steps-m">
                 <span><b>①</b> <em data-i18n="rs6.st1" style="font-style:normal">방콕 바로배송</em></span>
                 <span><b>②</b> <em data-i18n="rs6.st2" style="font-style:normal">한국 합포장</em></span>
@@ -9126,5 +9293,56 @@ function submitHansamoPreorder(ev){
 
 </script>
 <script src="/visit-counter.js?v=1" data-site="iamregent" defer></script>
+
+<script>
+/* [2027-01-01] iamregent 밝은 히어로 카드 — 6장 패널 높이 통일(가장 긴 카드 기준) + 카드 높이 자동(사진 59% · 패널 41%) + 사진 크롭 보정 */
+(function(){
+  var track=document.getElementById('rsTrack');
+  if(!track) return;
+  var RATIO=0.41; /* 패널 비율 → 사진 59% */
+  function list(){ return Array.prototype.slice.call(track.querySelectorAll('.rs-slide')); }
+  function eq(){
+    var L=list(); if(!L.length) return;
+    track.style.removeProperty('--rsPanel');
+    var maxH=0;
+    L.forEach(function(s){
+      var c=s.querySelector('.rs-copy'); if(!c) return;
+      c.style.height='auto'; c.style.minHeight='0';
+      var h=c.getBoundingClientRect().height;
+      if(h>maxH) maxH=h;
+    });
+    L.forEach(function(s){ var c=s.querySelector('.rs-copy'); if(c){ c.style.height=''; c.style.minHeight=''; } });
+    if(maxH>0){
+      maxH=Math.ceil(maxH)+1;
+      var H=Math.round(maxH/RATIO);
+      track.style.setProperty('--rsPanel', maxH+'px');
+      track.style.setProperty('--rsH', H+'px');
+    }
+    L.forEach(function(s){
+      var bg=s.querySelector('.rs-bg'), img=bg&&bg.querySelector('img'); if(!img) return;
+      img.style.transform='';
+      if(window.innerWidth<=760) return;
+      if(s.classList.contains('rs-s1')||s.classList.contains('rs-s6')) return;
+      var W=bg.clientWidth, Hp=bg.clientHeight; if(!W||!Hp) return;
+      var f=(0.378*W)/Hp;                 /* object-fit:cover 로 보이는 2328×880 배너 가로 비율 */
+      var z=f/0.455;                      /* 사진 영역(왼쪽 ~46.8%)까지만 보이도록 */
+      if(z>1.002) img.style.transform='scale('+(Math.round(z*1000)/1000)+')';
+    });
+  }
+  var t=null; function later(){ clearTimeout(t); t=setTimeout(eq,50); }
+  eq();
+  window.addEventListener('load', later);
+  window.addEventListener('resize', later);
+  if(document.fonts&&document.fonts.ready) document.fonts.ready.then(later);
+  try{ new MutationObserver(later).observe(track,{childList:true,subtree:true,characterData:true}); }catch(e){}
+  try{ new MutationObserver(later).observe(document.documentElement,{attributes:true,attributeFilter:['lang']}); }catch(e){}
+  ['setLang','rsGo'].forEach(function(fn){
+    var orig=window[fn]; if(typeof orig!=='function') return;
+    window[fn]=function(){ var r=orig.apply(this,arguments); later(); return r; };
+  });
+  setTimeout(eq,250); setTimeout(eq,1000); setTimeout(eq,2200);
+})();
+</script>
+
 </body>
 </html>
