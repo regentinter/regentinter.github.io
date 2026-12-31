@@ -524,12 +524,12 @@ html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ line-height:1.
 .ks-qbar-hub:hover{ background:#047857; }
 
 /* ---------- 7) floating ↑ back-to-top button (#54761) ---------- */
-.fate-top{ position:fixed; right:20px; bottom:22px; z-index:70; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0; width:60px; height:60px; box-sizing:border-box; overflow:hidden; border:0; border-radius:50%; background:#059669; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s ease, transform .2s ease, visibility .2s ease, background .15s ease; box-shadow:0 14px 28px -12px rgba(4,120,87,.65), 0 2px 6px rgba(4,120,87,.25); padding:0; }
+.fate-top{ position:fixed; right:20px; bottom:22px; z-index:70; display:inline-flex; align-items:center; justify-content:center; gap:6px; height:46px; padding:0 18px 0 15px; border:0; border-radius:999px; background:#059669; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .22s ease, transform .22s ease, visibility .22s ease, background .15s ease; box-shadow:0 14px 28px -12px rgba(4,120,87,.65), 0 2px 6px rgba(4,120,87,.25); }
 .fate-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
 .fate-top:hover{ background:#047857; }
-.fate-top-ar{ font-size:18px; font-weight:800; line-height:1.05; margin-top:2px; }
-.fate-top-tx{ font-size:12px; font-weight:800; line-height:1.2; letter-spacing:-.02em; margin-bottom:3px; white-space:nowrap; }
-@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; width:56px; height:56px; } }
+.fate-top-ar{ font-size:17px; font-weight:800; line-height:1; }
+.fate-top-tx{ font-size:13.5px; font-weight:800; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; }
+@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; height:42px; padding:0 15px 0 12px; } .fate-top-tx{ font-size:12.5px; } }
 
 /* ---------- 8) 7 classic talisman UI (#54872 #54839 #54844 #54862) ---------- */
 .ks-ta-why{ border-color:#A7F3D0; background:linear-gradient(180deg,#F0FDF7 0%, #FFFFFF 90%); }
