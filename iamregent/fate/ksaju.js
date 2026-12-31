@@ -27,43 +27,18 @@
   var SAM = [[8, 0, 4], [11, 3, 7], [2, 6, 10], [5, 9, 1]];    /* 三合 groups */
   var HOUR_CHECK_KEY = {};
 
-  /* ---------------- v2: Digital Talisman data (original vector/canvas art) ---------------- */
-  var WISHES = [
-    { k: 'wealth' }, { k: 'all' }, { k: 'pass' }, { k: 'health' }, { k: 'harmony' }, { k: 'ward' }
+  /* ---------------- v4: 정본 한국 부적 7종 (한국민족문화대백과 · 국립민속박물관) ---------------- */
+  var TALISMANS = [
+    { k: 'jaesu', hanja: '財數大吉符', seal: '財' },
+    { k: 'sonjae', hanja: '損財防止符', seal: '防' },
+    { k: 'samjae', hanja: '三災消滅符', seal: '安' },
+    { k: 'hapgyeok', hanja: '合格符', seal: '合' },
+    { k: 'bubuhwahap', hanja: '夫婦和合符', seal: '和' },
+    { k: 'jilbyeong', hanja: '疾病消滅符', seal: '壽' },
+    { k: 'mansa', hanja: '萬事大吉符', seal: '吉' }
   ];
-  var WISH_HANJA = { wealth: '財數大吉符', all: '萬事大吉符', pass: '合格符', health: '無病健康符', harmony: '夫婦和合符', ward: '三災消滅符' };
+  var TAL_BY = {}; TALISMANS.forEach(function (x) { TAL_BY[x.k] = x; });
   var EL_HANJA = { wood: '木', fire: '火', earth: '土', metal: '金', water: '水' };
-  /* Thai ทักษา 8-day colour rule (traditional): lucky colours (ศรี · เดช · บริวาร · มนตรี) and กาลกิณี colour to avoid */
-  var THAI_TAKSA = {
-    0: { lucky: ['green', 'pink', 'red', 'grey'], avoid: 'blue' },     /* Sunday */
-    1: { lucky: ['purple', 'green', 'yellow', 'blue'], avoid: 'red' },  /* Monday */
-    2: { lucky: ['orange', 'purple', 'pink', 'red'], avoid: 'yellow' }, /* Tuesday */
-    3: { lucky: ['grey', 'orange', 'green', 'yellow'], avoid: 'pink' }, /* Wednesday day */
-    4: { lucky: ['red', 'blue', 'orange', 'green'], avoid: 'purple' },   /* Thursday */
-    5: { lucky: ['pink', 'yellow', 'blue', 'orange'], avoid: 'grey' },  /* Friday */
-    6: { lucky: ['blue', 'grey', 'purple', 'pink'], avoid: 'green' },   /* Saturday */
-    7: { lucky: ['yellow', 'red', 'grey', 'purple'], avoid: 'orange' }  /* Wednesday night = Rahu */
-  };
-  var THAI_DAY_COLORS = {
-    red:    { sw: '#D32F2F', c1: '#3A0F14', c2: '#7A1C28', gold: '#F3D9A4' },
-    yellow: { sw: '#E0A100', c1: '#3A2A05', c2: '#7E5C12', gold: '#F8E6B0' },
-    pink:   { sw: '#E0559B', c1: '#40132E', c2: '#7A2757', gold: '#F6DCE8' },
-    green:  { sw: '#1F8A5B', c1: '#0B2E24', c2: '#14513C', gold: '#D9EBD3' },
-    grey:   { sw: '#6B7280', c1: '#1C2029', c2: '#3A4150', gold: '#E3E6EC' },
-    orange: { sw: '#E07B1A', c1: '#3A1F08', c2: '#7A4310', gold: '#F6DFC0' },
-    blue:   { sw: '#2563EB', c1: '#0B1F45', c2: '#16387A', gold: '#D8E4F7' },
-    purple: { sw: '#6D3FC0', c1: '#241040', c2: '#44207A', gold: '#E4D8F5' }
-  };
-  var BASE_PALETTES = [
-    { id: 'navy', color: 'blue', hex: '#16387A' },
-    { id: 'jade', color: 'green', hex: '#14513C' },
-    { id: 'rose', color: 'pink', hex: '#7A2757' },
-    { id: 'amber', color: 'orange', hex: '#7A4310' },
-    { id: 'indigo', color: 'purple', hex: '#44207A' }
-  ];
-  var CLOVER_SRC = './img/fate-clover-180.png';
-  var cloverImg = null;
-
   /* ---------------- state ---------------- */
   var S = {
     view: 'hub', pending: null, formError: '', compatError: '', toast: '', wstep: 1, formReturn: '',
@@ -72,8 +47,8 @@
     exOpen: false, exTab: 1,
     partner: emptyForm(), compat: null,
     qa: { q: '', intent: '', done: false, draft: '' },
-    ta: { wish: 'wealth', style: 'classic', showName: false, showDate: false, name: '', pal: '' },
-    scenario: ''
+    ta: { wish: '', autoFor: '', from: '', showName: false, showDate: false, name: '' },
+    prevView: '', scenario: ''
   };
   function emptyForm() { return { cal: 'solar', y: '', m: '', d: '', leap: false, hour: '', gender: '', cat: '', hsub: 'self', st: '', q: '', note: '' }; }
 
@@ -378,7 +353,7 @@
       + ['ko', 'en', 'th'].map(function (x) { return '<button type="button" class="' + (x === l ? 'on' : '') + '" onclick="KS.setLang(\'' + x + '\')">' + codes[x] + '</button>'; }).join('')
       + '</div><button class="ks-x" type="button" onclick="KS.close()" aria-label="' + esc(t('p.close')) + '">✕</button></div></header>';
   }
-  function panelFoot() { return '<footer class="ks-foot"><p class="ks-privacy">' + esc(t('p.privacy')) + '</p><p class="ks-disclaimer">' + esc(t('p.disclaimer')) + '</p></footer>'; }
+  function panelFoot() { return ''; /* v4 #54761 — privacy/disclaimer live once, in the navy footer */ }
 
   function focusLabel(f) {
     if (f.cat === 'health') return '🏥 ' + t(f.hsub === 'family' ? 'cf.hfam' : 'cf.hsel');
@@ -575,7 +550,8 @@
   }
   function psum(P) {
     var h = '<div class="ks-psum"><span class="ks-pa">' + esc(fmtDate(P.by, P.bm, P.bd)) + ' (' + esc(t('cal.' + P.cal)) + ')' + (P.hourKnown ? ' · ' + esc(hourLabel(P.hour)) : '') + ' · ' + esc(t('gen.' + P.gender)) + '</span>';
-    h += '<span>' + esc(ganjiStr(P)) + '</span><span>' + esc(t('zod.' + P.yp.branch)) + '</span><span>' + esc(t('st.' + P.dp.stem)) + ' · ' + esc(t('stemTitle.' + P.dp.stem)) + '</span></div>';
+    h += '<span>' + esc(ganjiStr(P)) + '</span><span>' + esc(t('zod.' + P.yp.branch)) + '</span><span>' + esc(t('st.' + P.dp.stem)) + ' · ' + esc(t('stemTitle.' + P.dp.stem)) + '</span>';
+    h += '<button class="ks-psum-edit" type="button" onclick="KS.openForm()">✎ ' + esc(t('psum.edit')) + '</button></div>';
     return h;
   }
   function pillarsHtml(P) {
@@ -778,7 +754,6 @@
     h += finaleHtml(P);
     h += qaBox(P);
     h += talismanCta();
-    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
@@ -800,7 +775,6 @@
     h += finaleHtml(P);
     h += qaBox(P);
     h += talismanCta();
-    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
@@ -820,24 +794,118 @@
     h += finaleHtml(P);
     h += qaBox(P);
     h += talismanCta();
-    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
-  /* ---------- today ---------- */
+  /* ---------- today (v4 full rich · #54772) ---------- */
+  function todayAreas(P, idx) {
+    var se = STEM_EL[idx % 10], be = BRANCH_EL[idx % 12], td = todayBkk();
+    var seed = 'tda' + dateKey(td.y, td.m, td.d) + '|' + P.dayIdx;
+    var W = {
+      wealth: { wealth: 2.6, output: 2.0, resource: 0.0, same: -1.6, pressure: -1.6 },
+      work: { resource: 1.6, output: 1.8, same: 1.2, wealth: 1.2, pressure: -1.4 },
+      love: { output: 1.6, wealth: 0.8, resource: 0.8, same: 0.8, pressure: -1.6 },
+      health: { resource: 2.2, same: 0.4, output: -0.6, wealth: -0.6, pressure: -1.0 }
+    };
+    function ben(area, e) {
+      var rel = relOf(P.dmEl, e), b = W[area][rel];
+      if (e === P.weak) b += (area === 'wealth' ? 0.4 : 1.3);
+      if (e === P.strong) b -= (area === 'wealth' ? 1.1 : 1.6);
+      return b;
+    }
+    var out = {}, ss = sinsalOf(P, idx);
+    ['wealth', 'work', 'love', 'health'].forEach(function (a) {
+      var B = 0.45 * ben(a, se) + 0.55 * ben(a, be);
+      var sc = clamp(Math.round(64 + 8.5 * B + (hash(seed + a) % 5) - 2), 22, 97);
+      if (a === 'love') {
+        if (be === YU[P.dp.branch]) sc = clamp(sc + 8, 22, 97);
+        if (ss.indexOf('dohwa') !== -1 || ss.indexOf('hongyeom') !== -1) sc = clamp(sc + 6, 22, 97);
+        if (be === (P.dp.branch + 6) % 12) sc = clamp(sc - 12, 22, 97);
+      }
+      if (a === 'work' && be === (P.dp.branch + 6) % 12) sc = clamp(sc - 6, 22, 97);
+      out[a] = { score: sc, lvl: sc >= 78 ? 'hi' : sc >= 55 ? 'mid' : 'lo' };
+    });
+    return out;
+  }
+  function todayTimeFlow(P) {
+    var td = todayBkk(), seed = 'tdt' + dateKey(td.y, td.m, td.d) + '|' + P.dayIdx;
+    var groups = [{ k: 'am', br: [3, 4, 5] }, { k: 'pm', br: [6, 7, 8, 9] }, { k: 'ev', br: [10, 11, 0, 1] }];
+    var list = groups.map(function (g) {
+      var sum = 0;
+      g.br.forEach(function (b) {
+        var rel = relOf(P.dmEl, BRANCH_EL[b]);
+        var v = { resource: 1.6, output: 1.2, same: 0.7, wealth: 1.0, pressure: -1.4 }[rel];
+        if (BRANCH_EL[b] === P.weak) v += 1.0;
+        if (BRANCH_EL[b] === P.strong) v -= 0.9;
+        sum += v;
+      });
+      var avg = sum / g.br.length;
+      var sc = clamp(Math.round(63 + 9 * avg + (hash(seed + g.k) % 5) - 2), 25, 96);
+      return { k: g.k, score: sc, lvl: sc >= 76 ? 'hi' : sc >= 55 ? 'mid' : 'lo' };
+    });
+    var best = list[0], care = list[0];
+    list.forEach(function (x) { if (x.score > best.score) best = x; if (x.score < care.score) care = x; });
+    return { list: list, best: best.k, care: care.k };
+  }
+  function todayBarColor(sc) { return sc >= 78 ? '#059669' : sc >= 55 ? '#3B6DFC' : '#F59E0B'; }
   function vToday() {
     var P = S.profile, td = todayInfo(P), dt = td.date, h = viewHead('m.today.t') + psum(P);
     var wdi = wdIdx(dt.y, dt.m, dt.d);
-    h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('td.badge', { y: dt.y, m: monShort(dt.m), d: dt.d, wd: wdName(wdi), ganji: ganjiDay(td.idx) })) + '</span>';
+    var ganji = ganjiDay(td.idx), se = STEM_EL[td.idx % 10];
+    var sibName = t('sib.' + tenGodKey(P.dp.stem, td.idx % 10));
+    var lEl = ELK[td.luckyEl];
+    var areas = todayAreas(P, td.idx), tf = todayTimeFlow(P);
+    var elKey = 'td.elMid';
+    if (se === P.weak) elKey = 'td.elGood'; else if (se === P.strong) elKey = 'td.elBad';
+    var elVars = { el: t('elN.' + ELK[se]) };
+
+    h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('td.badge', { y: dt.y, m: monShort(dt.m), d: dt.d, wd: wdName(wdi), ganji: ganji })) + '</span>';
     h += '<div class="ks-scorebox" style="margin-top:6px">' + donut(td.score) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('td.relTag.' + td.rel)) + ' · ' + td.score + esc(t('scoreUnit')) + '</span><p class="hl" style="margin-top:5px">' + esc(t('td.headline.' + td.rel)) + '</p></div></div>';
-    h += '<p style="margin-top:8px">' + esc(t('td.para.' + td.rel)) + '</p>';
-    h += '<p class="ks-do">👉 ' + esc(t('td.do.' + td.rel)) + '</p>';
-    h += '</div>';
-    h += '<div class="ks-luckyrow">'
-      + '<div class="ks-lkcard"><small>' + esc(t('td.luckyColor')) + '</small><b><i class="ks-swatch el-' + ELK[td.luckyEl] + '"></i>' + esc(t('col.' + ELK[td.luckyEl])) + '</b></div>'
+    h += '<p class="ks-trich" style="margin-top:10px">' + esc(t('td.rich.1', { ganji: ganji, dm: t('st.' + P.dp.stem), sib: sibName })) + '</p>';
+    h += '<p class="ks-trich">' + esc(t('td.para.' + td.rel)) + '</p>';
+    h += '<p class="ks-trich">' + esc(t(elKey, elVars)) + '</p>';
+    h += '<p class="ks-trich">' + esc(t('td.rich.4.' + td.rel)) + '</p>';
+    h += '<p class="ks-do">👉 ' + esc(t('td.do.' + td.rel)) + '</p></div>';
+
+    /* 4 area fortune gauges */
+    h += '<section class="ks-tg"><h3 class="ks-mt-title">' + esc(t('td.gaugeT')) + '</h3><div class="ks-tg-grid">';
+    ['wealth', 'work', 'love', 'health'].forEach(function (a) {
+      var x = areas[a], col = todayBarColor(x.score);
+      h += '<div class="ks-tg-card"><div class="ks-tg-head"><b>' + esc(t('td.area.' + a)) + '</b><em>' + x.score + '<small>' + esc(t('scoreUnit')) + '</small></em></div>'
+        + '<div class="ks-tg-bar"><i style="width:' + x.score + '%;background:' + col + '"></i></div>'
+        + '<p>' + esc(t('td.areaTxt.' + a + '.' + x.lvl)) + '</p></div>';
+    });
+    h += '</div></section>';
+
+    /* 3 time-of-day flow */
+    h += '<section class="ks-tt"><h3 class="ks-mt-title">' + esc(t('td.timeT')) + '</h3><div class="ks-tt-row">';
+    tf.list.forEach(function (x) {
+      var cls = x.k === tf.best ? ' best' : x.k === tf.care ? ' care' : '';
+      var col = todayBarColor(x.score);
+      var noteLvl = x.k === tf.best ? 'hi' : x.k === tf.care ? 'lo' : x.lvl;
+      h += '<div class="ks-tt-cell' + cls + '"><div class="ks-tt-top"><b>' + esc(t('td.time.' + x.k)) + '</b><span>' + esc(t('td.timeRange.' + x.k)) + '</span></div>'
+        + '<div class="ks-tt-score"><em>' + x.score + '</em><span class="ks-tt-bar"><i style="width:' + x.score + '%;background:' + col + '"></i></span></div>'
+        + '<p>' + esc(t('td.timeNote.' + noteLvl)) + '</p></div>';
+    });
+    h += '</div><div class="ks-tt-badges">'
+      + '<span class="ks-tt-badge best">✅ ' + esc(t('td.bestLine', { t: t('td.time.' + tf.best), range: t('td.timeRange.' + tf.best) })) + '</span>'
+      + '<span class="ks-tt-badge care">⚠️ ' + esc(t('td.careLine', { t: t('td.time.' + tf.care), range: t('td.timeRange.' + tf.care) })) + '</span>'
+      + '</div></section>';
+
+    /* do / avoid */
+    h += '<section class="ks-tdo"><div class="ks-tdo-grid">'
+      + '<div class="ks-tdo-card"><b>⭕ ' + esc(t('td.doTitle')) + '</b><p>' + esc(t('td.act.do.' + td.rel)) + '</p></div>'
+      + '<div class="ks-tdo-card avoid"><b>❌ ' + esc(t('td.avoidTitle')) + '</b><p>' + esc(t('td.act.avoid.' + td.rel)) + '</p></div>'
+      + '</div></section>';
+
+    /* lucky colour · number · direction · food */
+    h += '<div class="ks-luckyrow ks-lucky4">'
+      + '<div class="ks-lkcard"><small>' + esc(t('td.luckyColor')) + '</small><b><i class="ks-swatch el-' + lEl + '"></i>' + esc(t('col.' + lEl)) + '</b></div>'
       + '<div class="ks-lkcard"><small>' + esc(t('td.luckyNum')) + '</small><b>' + luckyNumFor(td.luckyEl) + '</b></div>'
+      + '<div class="ks-lkcard"><small>' + esc(t('td.direction')) + '</small><b>' + esc(t('rx.dir.' + lEl)) + '</b></div>'
+      + '<div class="ks-lkcard"><small>' + esc(t('td.food')) + '</small><b>' + esc(t('td.food.' + lEl)) + '</b></div>'
       + '</div>';
-    h += '<div class="ks-kcard"><small>' + esc(t('td.kitem')) + '</small><b>' + esc(t('ki.' + ELK[td.luckyEl])) + '</b><a class="ks-klink" href="' + kitLink(td.luckyEl) + '">' + esc(t('td.kitemLink')) + '</a></div>';
+    h += '<div class="ks-kcard"><small>' + esc(t('td.kitem')) + '</small><b>' + esc(t('ki.' + lEl)) + '</b><a class="ks-klink" href="' + kitLink(td.luckyEl) + '">' + esc(t('td.kitemLink')) + '</a></div>';
     h += '<p class="ks-note">' + esc(t('td.note')) + '</p>';
     return h;
   }
@@ -959,98 +1027,87 @@
   }
 
   /* =====================================================================
-     v2 · FREE PERSONALIZED DIGITAL TALISMAN (1080×1920 canvas, $0 server)
-     - 6 traditional Korean wish names · 2 styles · Five-Element balancing
-     - Thai ทักษา 8-day colour rule (excludes กาลกิณี)
-     - no localStorage, no network: all drawn in this browser
+     v4 · 정본 한국 부적 7종 (1080×1920 canvas, 100% client-side)
+       #54872 #54839 #54844 #54862 #54898 #54900
+     - 7 verified classic types (한국민족문화대백과 · 국립민속박물관)
+     - auto-matched to the current reading menu + calculated saju pillars
+     - flat smooth golden-yellow hanji · cinnabar-red real Hanja · NO logo / NO brand
      ===================================================================== */
-  function thaiDayOf(P) {
-    if (!P) return 0;
-    var wd = wdIdx(P.sy, P.sm, P.sd);
-    if (wd === 3 && P.hourKnown && P.hour >= 18) return 7;   /* Wednesday 18:00+ = Rahu */
-    return wd;
+  function samjae2027(P) {
+    /* 2027 丁未(未)년 — 申子辰생은 삼재(巳午未) · 丑(세운 未와 沖)은 대립 */
+    return [8, 0, 4].indexOf(P.yp.branch) >= 0 || P.dp.branch === 1 || P.yp.branch === 1;
   }
-  function taPalettes(P) {
-    var day = thaiDayOf(P), tk = THAI_TAKSA[day], list = [];
-    function pushColor(id, color, name, lucky) {
-      var c = THAI_DAY_COLORS[color];
-      list.push({ id: id, color: color, hex: c.sw, name: name, c1: c.c1, c2: c.c2, gold: c.gold, lucky: !!lucky });
-    }
-    if (lang() === 'th') {
-      tk.lucky.forEach(function (c) { pushColor('th_' + c, c, t('ta.col.' + c), true); });
-    } else {
-      BASE_PALETTES.forEach(function (p) { if (p.color !== tk.avoid) pushColor(p.id, p.color, t('ta.pal.' + p.id), false); });
-      var lc = tk.lucky[0];
-      if (!list.some(function (x) { return x.color === lc; })) pushColor('th_' + lc, lc, t('ta.col.' + lc), true);
-    }
-    return list;
+  function bigeopStrong(P) {
+    return P.counts[P.dmEl] >= 3 || (P.strScore && P.strScore.lvl === 'strong' && P.counts[P.dmEl] >= 2);
   }
-  function taPal(P) {
-    var list = taPalettes(P);
-    for (var i = 0; i < list.length; i++) if (list[i].id === S.ta.pal) return list[i];
-    S.ta.pal = list[0].id; return list[0];
+  function healthCare2027(P) {
+    try { return ny2027(P).areas.health.score <= 66; } catch (e) { return false; }
+  }
+  function autoTalismanKey(P, from) {
+    if (from === 'wealth') return bigeopStrong(P) ? 'sonjae' : 'jaesu';
+    if (from === 'health') return 'jilbyeong';
+    if (from === 'match' || from === 'soulmate' || from === 'compat') return 'bubuhwahap';
+    if (samjae2027(P)) return 'samjae';
+    if (bigeopStrong(P)) return 'sonjae';
+    if (healthCare2027(P)) return 'jilbyeong';
+    return 'mansa';
+  }
+  function talismanReason(P, key) {
+    var hs = '';
+    try { hs = ny2027(P).areas.health.score; } catch (e) { hs = ''; }
+    return t('ta.rec.' + key, { n: P.counts[P.dmEl], strongEl: t('elN.' + ELK[P.strong]), weakEl: t('elN.' + ELK[P.weak]), zod: t('zod.' + P.yp.branch), dm: t('st.' + P.dp.stem), hscore: hs });
+  }
+  function talismanEnsure(P) {
+    var from = (S.prevView && ['talisman', 'form', 'hub', 'theory', 'qa'].indexOf(S.prevView) < 0) ? S.prevView : '';
+    var token = from + '|' + ganjiStr(P) + '|' + P.by + '-' + P.bm + '-' + P.bd;
+    if (S.ta.autoFor !== token) {
+      S.ta.autoFor = token; S.ta.from = from; S.ta.wish = autoTalismanKey(P, from);
+    }
+    if (!TAL_BY[S.ta.wish]) S.ta.wish = 'mansa';
+    return S.ta.wish;
   }
   function vTalisman() {
     var P = S.profile;
     if (!P) return viewHead('m.talisman.t') + '<p class="ks-sub">' + esc(t('ta.needProfile')) + '</p><button class="ks-primary" type="button" onclick="KS.openForm()">' + esc(t('ta.needBtn')) + '</button>';
-    if (!WISH_HANJA[S.ta.wish]) S.ta.wish = 'wealth';
-    if (S.ta.style !== 'modern') S.ta.style = 'classic';
-    var list = taPalettes(P); taPal(P); vaCheck(P);
-    var wish = S.ta.wish, day = thaiDayOf(P), tk = THAI_TAKSA[day], weakEl = ELK[P.weak];
-    var elName = t('el.' + weakEl);
+    var wish = talismanEnsure(P);
+    var auto = autoTalismanKey(P, S.ta.from || '');
     var h = viewHead('m.talisman.t') + psum(P);
     h += '<p class="ks-sub">' + esc(t('ta.sub')) + '</p>';
-    /* balancing element box */
-    h += '<div class="ks-card ks-ta-el"><span class="ks-kicker">' + esc(t('ta.elBoxT')) + '</span><div class="ks-ta-elrow"><b>' + esc(elName) + '</b><i aria-hidden="true">' + EL_HANJA[weakEl] + '</i></div><p>' + esc(t('ta.elBoxD', { el: elName })) + '</p></div>';
-    /* step 1 — wish */
-    h += '<div class="ks-card"><h3>' + esc(t('ta.step1T')) + '</h3><div class="ks-wishes">';
-    WISHES.forEach(function (w) {
-      h += '<button type="button" class="ks-wish' + (wish === w.k ? ' on' : '') + '" onclick="KS.taWish(\'' + w.k + '\')" aria-pressed="' + (wish === w.k ? 'true' : 'false') + '"><i aria-hidden="true">' + WISH_HANJA[w.k] + '</i><b>' + esc(t('ta.wish.' + w.k + '.name')) + '</b><span>' + esc(t('ta.wish.' + w.k + '.desc')) + '</span></button>';
+    /* why this talisman — auto matched */
+    h += '<div class="ks-card ks-ta-why"><span class="ks-kicker">' + esc(t('ta.whyKick')) + '</span><h3>' + esc(t('ta.whyT')) + '</h3>'
+      + '<p class="ks-ta-why-tx">' + esc(talismanReason(P, wish)) + '</p>'
+      + (wish === auto ? '<span class="ks-ta-autochip">✨ ' + esc(t('ta.autoChip')) + '</span>'
+        : '<span class="ks-ta-autochip">' + esc(t('ta.manualChip', { name: t('ta.name.' + auto) })) + '</span>')
+      + '</div>';
+    /* the 7 verified classic types */
+    h += '<div class="ks-card"><h3>' + esc(t('ta.pickT')) + '</h3><div class="ks-wishes ks-tal7">';
+    TALISMANS.forEach(function (x) {
+      h += '<button type="button" class="ks-wish ks-tal' + (wish === x.k ? ' on' : '') + '" onclick="KS.taWish(\'' + x.k + '\')" aria-pressed="' + (wish === x.k ? 'true' : 'false') + '">'
+        + '<i aria-hidden="true">' + x.hanja + '</i><b>' + esc(t('ta.name.' + x.k)) + '</b><span>' + esc(t('ta.mean.' + x.k)) + '</span><small>📍 ' + esc(t('ta.place.' + x.k)) + '</small></button>';
     });
     h += '</div></div>';
-    /* step 2 — style */
-    h += '<div class="ks-card"><h3>' + esc(t('ta.step2T')) + '</h3><div class="ks-styles">';
-    ['classic', 'modern'].forEach(function (s) {
-      h += '<button type="button" class="ks-styl' + (S.ta.style === s ? ' on' : '') + '" onclick="KS.taStyle(\'' + s + '\')" aria-pressed="' + (S.ta.style === s ? 'true' : 'false') + '"><b>' + esc(t('ta.style.' + s + '.t')) + '</b><span>' + esc(t('ta.style.' + s + '.d')) + '</span></button>';
-    });
-    h += '</div>';
-    if (S.ta.style === 'modern') {
-      h += '<div class="ks-ta-palbox"><span class="ks-flabel">' + esc(t('ta.palT')) + '</span><div class="ks-swatches">';
-      list.forEach(function (p) {
-        h += '<button type="button" class="ks-swatchbtn' + (p.id === S.ta.pal ? ' on' : '') + '" onclick="KS.taPal(\'' + p.id + '\')" aria-pressed="' + (p.id === S.ta.pal ? 'true' : 'false') + '"><i style="background:' + p.hex + '" aria-hidden="true"></i><span>' + esc(p.name) + '</span></button>';
-      });
-      h += '</div></div>';
-    }
-    h += '</div>';
-    /* step 3 — personalization (privacy: memory only) */
+    /* personalisation (optional, memory only) */
     h += '<div class="ks-card"><h3>' + esc(t('ta.step3T')) + '</h3>';
     h += '<div class="ks-toggles"><button type="button" class="ks-tog' + (S.ta.showName ? ' on' : '') + '" onclick="KS.taToggle(\'showName\')" aria-pressed="' + (S.ta.showName ? 'true' : 'false') + '">' + (S.ta.showName ? '✓ ' : '') + esc(t('ta.showName')) + '</button>'
       + '<button type="button" class="ks-tog' + (S.ta.showDate ? ' on' : '') + '" onclick="KS.taToggle(\'showDate\')" aria-pressed="' + (S.ta.showDate ? 'true' : 'false') + '">' + (S.ta.showDate ? '✓ ' : '') + esc(t('ta.showDate')) + '</button></div>';
     if (S.ta.showName) h += '<input id="taName" class="ks-sel ks-ta-namein" type="text" maxlength="20" autocomplete="off" value="' + esc(S.ta.name) + '" placeholder="' + esc(t('ta.namePh')) + '" oninput="KS.taName(this.value)">';
     h += '<p class="ks-note">🔒 ' + esc(t('ta.nameNote')) + '</p></div>';
-    /* Thai ทักษา 8-day colour box */
-    h += '<div class="ks-card ks-taksa"><h3>' + esc(t('ta.thDayLabel')) + ' · <span>' + esc(t('ta.day.' + day)) + '</span></h3>';
-    h += '<div class="ks-taksa-row"><span class="ks-taksa-l">' + esc(t('ta.thLucky')) + '</span><div class="ks-taksa-chips">';
-    tk.lucky.forEach(function (c) { h += '<span class="ks-ckchip"><i style="background:' + THAI_DAY_COLORS[c].sw + '" aria-hidden="true"></i>' + esc(t('ta.col.' + c)) + '</span>'; });
-    h += '</div></div>';
-    h += '<div class="ks-taksa-row"><span class="ks-taksa-l">' + esc(t('ta.thAvoid')) + '</span><span class="ks-ckchip avoid"><i style="background:' + THAI_DAY_COLORS[tk.avoid].sw + '" aria-hidden="true"></i>' + esc(t('ta.col.' + tk.avoid)) + '</span></div>';
-    if (day === 3 && !P.hourKnown) h += '<p class="ks-note">' + esc(t('ta.thUnknownHour')) + '</p>';
-    h += '<p class="ks-note">' + esc(t('ta.thNote')) + '</p></div>';
     /* preview canvas */
-    h += '<div class="ks-card ks-ta-prevcard"><h3>' + esc(t('ta.previewT')) + ' <span class="ks-opt">· ' + esc(t('ta.sizeNote')) + '</span></h3><div class="ks-ta-stage"><canvas id="taCanvas" width="1080" height="1920" role="img" aria-label="' + esc(t('ta.wish.' + wish + '.name')) + '"></canvas></div></div>';
+    h += '<div class="ks-card ks-ta-prevcard"><h3>' + esc(t('ta.previewT')) + ' <span class="ks-opt">· ' + esc(t('ta.sizeNote')) + '</span></h3><div class="ks-ta-stage"><canvas id="taCanvas" width="1080" height="1920" role="img" aria-label="' + esc(t('ta.name.' + wish)) + '"></canvas></div></div>';
     h += '<button class="ks-primary ks-ta-dl" type="button" onclick="KS.taDownload()">' + esc(t('ta.download')) + '</button>';
-    h += '<p class="ks-ta-cultural">' + esc(t('ta.culturalNote')) + '</p>';
+    /* why yellow paper & cinnabar red — cultural note (#54898 #54900) */
+    h += '<div class="ks-card ks-ta-culture"><h3>🎨 ' + esc(t('ta.whyYT')) + '</h3>'
+      + '<div class="ks-ta-culrow"><i class="ks-ta-yellow" aria-hidden="true"></i><div><b>' + esc(t('ta.whyYT1')) + '</b><p>' + esc(t('ta.whyYD1')) + '</p></div></div>'
+      + '<div class="ks-ta-culrow"><i class="ks-ta-red" aria-hidden="true"></i><div><b>' + esc(t('ta.whyYT2')) + '</b><p>' + esc(t('ta.whyYD2')) + '</p></div></div>'
+      + '<p class="ks-note">' + esc(t('ta.whySrc')) + '</p><p class="ks-note">' + esc(t('ta.whyNote')) + '</p></div>';
     return h;
   }
-  function vaCheck(P) { if (!S.ta.pal) { var l = taPalettes(P); S.ta.pal = l[0].id; } }
-  function taWish(k) { if (WISH_HANJA[k]) { S.ta.wish = k; renderPanel(true); } }
-  function taStyle(s) { if (s === 'classic' || s === 'modern') { S.ta.style = s; renderPanel(true); } }
-  function taPalPick(id) { S.ta.pal = id; renderPanel(true); }
+  function taWish(k) { if (TAL_BY[k]) { S.ta.wish = k; renderPanel(true); } }
   function taToggle(k) { if (k === 'showName' || k === 'showDate') { S.ta[k] = !S.ta[k]; renderPanel(true); } }
   function taName(v) { S.ta.name = String(v || '').slice(0, 20); if (byId('taCanvas')) { try { drawTalisman(); } catch (e) { } } }
   function taDownload() {
     var c = byId('taCanvas'); if (!c) return;
-    var fname = 'iamfate-talisman-' + S.ta.wish + '-' + S.ta.style + '.png';
+    var fname = 'iamfate-talisman-' + (S.ta.wish || 'mansa') + '.png';
     function save(url, revoke) {
       var a = document.createElement('a'); a.href = url; a.download = fname; document.body.appendChild(a); a.click(); a.remove();
       if (revoke) setTimeout(function () { URL.revokeObjectURL(url); }, 3000);
@@ -1066,194 +1123,189 @@
     } catch (e) { showToast(t('ta.dlFail')); }
   }
 
-  /* ----- canvas art (100% original procedural vector drawings) ----- */
+  /* ----- canvas art : flat smooth golden-yellow hanji · cinnabar red real Hanja · no logo ----- */
   var CF_KO = '"Pretendard","Noto Sans CJK KR","Noto Sans KR","Malgun Gothic",sans-serif';
   var CF_EN = '"AmazonLatin","Inter","Noto Sans CJK KR",Arial,sans-serif';
   var CF_TH = '"Prompt","Noto Sans Thai","Noto Sans CJK KR",sans-serif';
-  var CF_HJ = '"Noto Serif CJK KR","Noto Serif KR","Nanum Myeongjo","Batang","Noto Serif CJK JP",serif';
+  var CF_HJ = '"Noto Serif KR","Noto Serif CJK KR","Nanum Myeongjo","Batang","Noto Serif CJK JP",serif';
   function cf(l) { return l === 'ko' ? CF_KO : l === 'en' ? CF_EN : CF_TH; }
   function rr(ctx, x, y, w, h, r) { ctx.beginPath(); ctx.moveTo(x + r, y); ctx.lineTo(x + w - r, y); ctx.quadraticCurveTo(x + w, y, x + w, y + r); ctx.lineTo(x + w, y + h - r); ctx.quadraticCurveTo(x + w, y + h, x + w - r, y + h); ctx.lineTo(x + r, y + h); ctx.quadraticCurveTo(x, y + h, x, y + h - r); ctx.lineTo(x, y + r); ctx.quadraticCurveTo(x, y, x + r, y); ctx.closePath(); }
+  function talGraphemes(str) {
+    try {
+      if (window.Intl && Intl.Segmenter) {
+        var seg = new Intl.Segmenter('und', { granularity: 'grapheme' }), out = [], it = seg.segment(str), st = it[Symbol.iterator](), r = st.next();
+        while (!r.done) { out.push(r.value.segment); r = st.next(); }
+        return out;
+      }
+    } catch (e) { }
+    return String(str).split('');
+  }
+  function talWrap(ctx, text, maxW, maxLines) {
+    text = String(text || ''); var lines = [], i;
+    var lc = lang();
+    if (lc !== 'th' && text.indexOf(' ') !== -1) {
+      var words = text.split(/\s+/), cur = '';
+      for (i = 0; i < words.length; i++) {
+        var tst = cur ? (cur + ' ' + words[i]) : words[i];
+        if (ctx.measureText(tst).width <= maxW) { cur = tst; continue; }
+        if (cur) { lines.push(cur); cur = ''; }
+        if (ctx.measureText(words[i]).width <= maxW) cur = words[i];
+        else {
+          var gs = talGraphemes(words[i]), part = '';
+          for (var k = 0; k < gs.length; k++) { if (part && ctx.measureText(part + gs[k]).width > maxW) { lines.push(part); part = ''; } part += gs[k]; }
+          cur = part;
+        }
+      }
+      if (cur) lines.push(cur);
+    } else {
+      var gs2 = talGraphemes(text), part2 = '';
+      for (i = 0; i < gs2.length; i++) { if (part2 && ctx.measureText(part2 + gs2[i]).width > maxW) { lines.push(part2); part2 = ''; } part2 += gs2[i]; }
+      if (part2) lines.push(part2);
+    }
+    if (maxLines && lines.length > maxLines) {
+      lines = lines.slice(0, maxLines);
+      var gl = talGraphemes(lines[maxLines - 1]);
+      while (gl.length > 1 && ctx.measureText(gl.join('') + '…').width > maxW) gl.pop();
+      lines[maxLines - 1] = gl.join('') + '…';
+    }
+    return lines;
+  }
+  function paintHanji(ctx, W, H, rnd) {
+    /* smooth, completely flat, unfolded warm golden-yellow mulberry hanji — zero fold creases */
+    var g = ctx.createLinearGradient(0, 0, 0, H);
+    g.addColorStop(0, '#F5C25C'); g.addColorStop(0.5, '#F2BD54'); g.addColorStop(1, '#F0B94E');
+    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
+    var i;
+    /* soft uneven tone — broad low-contrast washes (no lines, no folds) */
+    for (i = 0; i < 14; i++) {
+      var mx = rnd() * W, my = rnd() * H, mr = 240 + rnd() * 440;
+      var mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
+      var warm = rnd() > 0.5 ? '255,236,170' : '202,142,42';
+      mg.addColorStop(0, 'rgba(' + warm + ',0.10)'); mg.addColorStop(1, 'rgba(' + warm + ',0)');
+      ctx.fillStyle = mg; ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
+    }
+    /* mulberry fibres — short, thin, curved, very low contrast */
+    ctx.save(); ctx.lineCap = 'round';
+    for (i = 0; i < 560; i++) {
+      var fx = rnd() * W, fy = rnd() * H, fl = 14 + rnd() * 50, fa = rnd() * Math.PI * 2, bend = (rnd() - 0.5) * 10;
+      var dark = rnd() > 0.45;
+      ctx.strokeStyle = dark ? 'rgba(168,118,32,' + (0.05 + rnd() * 0.07).toFixed(2) + ')' : 'rgba(255,240,190,' + (0.10 + rnd() * 0.14).toFixed(2) + ')';
+      ctx.lineWidth = 0.8 + rnd() * 1.1;
+      var ex = fx + Math.cos(fa) * fl, ey = fy + Math.sin(fa) * fl;
+      var cxx = (fx + ex) / 2 - Math.sin(fa) * bend, cyy = (fy + ey) / 2 + Math.cos(fa) * bend;
+      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.quadraticCurveTo(cxx, cyy, ex, ey); ctx.stroke();
+    }
+    for (i = 0; i < 240; i++) {
+      ctx.fillStyle = 'rgba(150,100,30,' + (0.04 + rnd() * 0.06).toFixed(2) + ')';
+      ctx.beginPath(); ctx.arc(rnd() * W, rnd() * H, 0.6 + rnd() * 1.3, 0, Math.PI * 2); ctx.fill();
+    }
+    ctx.restore();
+  }
+  function paintTalismanFrame(ctx, W, H) {
+    var ink = '#9E1F16';
+    ctx.strokeStyle = ink; ctx.lineCap = 'square'; ctx.lineJoin = 'miter';
+    ctx.lineWidth = 12; ctx.strokeRect(66, 66, W - 132, H - 132);
+    ctx.lineWidth = 4; ctx.strokeRect(100, 100, W - 200, H - 200);
+    /* 回紋 corner frets at the four corners of the inner frame */
+    function fret(x, y, sx, sy) {
+      ctx.save(); ctx.translate(x, y); ctx.scale(sx, sy);
+      ctx.strokeStyle = ink; ctx.lineWidth = 4;
+      ctx.strokeRect(0, 0, 84, 84);
+      ctx.strokeRect(14, 14, 56, 56);
+      ctx.strokeRect(28, 28, 28, 28);
+      ctx.fillStyle = ink; ctx.fillRect(38, 38, 8, 8);
+      ctx.beginPath(); ctx.moveTo(84, 42); ctx.lineTo(102, 42); ctx.lineTo(102, 0); ctx.stroke();
+      ctx.beginPath(); ctx.moveTo(42, 84); ctx.lineTo(42, 102); ctx.lineTo(0, 102); ctx.stroke();
+      ctx.restore();
+    }
+    fret(100, 100, 1, 1); fret(W - 100, 100, -1, 1); fret(100, H - 100, 1, -1); fret(W - 100, H - 100, -1, -1);
+  }
   function drawTalisman() {
     var c = byId('taCanvas'); if (!c) return;
     var P = S.profile; if (!P) return;
     var ctx = c.getContext('2d'), W = 1080, H = 1920, lc = lang();
-    var wish = WISH_HANJA[S.ta.wish] ? S.ta.wish : 'wealth';
-    var hanja = WISH_HANJA[wish], weakEl = ELK[P.weak];
-    var pal = taPal(P);
-    var rnd = mulberry32(hash('ta|' + wish + '|' + S.ta.style + '|' + P.dayIdx + '|' + S.ta.pal));
+    var key = TAL_BY[S.ta.wish] ? S.ta.wish : 'mansa';
+    var T = TAL_BY[key];
+    var rnd = mulberry32(hash('tal7|' + key + '|' + P.dayIdx));
     ctx.clearRect(0, 0, W, H);
-    if (S.ta.style === 'classic') paintClassic(ctx, W, H, rnd, hanja, wish, weakEl, lc);
-    else paintModern(ctx, W, H, rnd, hanja, wish, weakEl, lc, pal);
-    paintFooter(ctx, W, H, S.ta.style === 'classic', lc);
-    if (!cloverImg) {
-      cloverImg = new Image();
-      cloverImg.onload = function () { try { drawTalisman(); } catch (e) { } };
-      cloverImg.onerror = function () { };
-      cloverImg.src = CLOVER_SRC;
-    } else if (cloverImg.complete && cloverImg.naturalWidth > 0) {
-      /* already drawn (loaded flag handled before this call) */
-    }
+    paintHanji(ctx, W, H, rnd);
+    paintTalismanFrame(ctx, W, H);
+    paintTalismanText(ctx, W, H, T, key, P, lc);
+    /* make sure the Korean serif webfont is ready for the Hanja, then redraw once */
+    try {
+      if (document.fonts && document.fonts.load && !window.__fateSerifTried) {
+        window.__fateSerifTried = true;
+        document.fonts.load('700 100px "Noto Serif KR"', T.hanja + T.seal).then(function () { try { drawTalisman(); } catch (e) { } }, function () { });
+      }
+    } catch (e) { }
   }
-  function paintCloverIfReady(ctx, x, y, s) {
-    if (cloverImg && cloverImg.complete && cloverImg.naturalWidth > 0) { ctx.drawImage(cloverImg, x, y, s, s); return true; }
-    return false;
-  }
-  function paintPersonal(ctx, W, cx, y0, lc, dark) {
-    var P = S.profile; var y = y0;
-    var nm = (S.ta.name || '').trim();
-    if (S.ta.showName && nm) {
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = dark ? '#F6E3B0' : '#7A1A12';
-      ctx.font = '700 54px ' + cf(lc);
-      ctx.fillText(nm.slice(0, 20), cx, y); y += 74;
-    }
-    if (S.ta.showDate) {
-      ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-      ctx.fillStyle = dark ? 'rgba(246,227,176,0.85)' : '#5A3A1E';
-      ctx.font = '500 34px ' + cf(lc);
-      ctx.fillText(fmtDate(P.by, P.bm, P.bd) + ' · ' + t('cal.' + P.cal), cx, y);
-    }
-  }
-  function paintWishTitleLines(ctx, W, cx, lc, dark) {
-    var wish = S.ta.wish, weakEl = ELK[S.profile.weak];
-    var col = dark ? 'rgba(246,227,176,0.92)' : '#7A1A12';
-    var col2 = dark ? 'rgba(246,227,176,0.72)' : '#5A3A1E';
+  function paintTalismanText(ctx, W, H, T, key, P, lc) {
+    var ink = '#991B1B', deep = '#7F1D1D', sub = '#6B2A16', cx = W / 2, maxW = W - 240;
     ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = col; ctx.font = '700 46px ' + cf(lc);
-    ctx.fillText(t('ta.wish.' + wish + '.name'), cx, 1388);
-    ctx.fillStyle = col2; ctx.font = '400 32px ' + cf(lc);
-    ctx.fillText(t('ta.wish.' + wish + '.desc'), cx, 1448);
-    ctx.fillStyle = dark ? 'rgba(246,227,176,0.78)' : '#8A4A20'; ctx.font = '600 30px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.elWord') + ' · ' + t('elShort.' + weakEl) + ' (' + EL_HANJA[weakEl] + ')', cx, 1312);
-  }
-  function paintClassic(ctx, W, H, rnd, hanja, wish, weakEl, lc) {
-    var ink = '#9E1F16', deep = '#7A1A12', cx = W / 2, i;
-    ctx.fillStyle = '#F3E6C8'; ctx.fillRect(0, 0, W, H);
-    for (i = 0; i < 10; i++) {
-      var mx = rnd() * W, my = rnd() * H, mr = 240 + rnd() * 380;
-      var mg = ctx.createRadialGradient(mx, my, 0, mx, my, mr);
-      mg.addColorStop(0, 'rgba(150,100,40,0.075)'); mg.addColorStop(1, 'rgba(150,100,40,0)');
-      ctx.fillStyle = mg; ctx.fillRect(mx - mr, my - mr, mr * 2, mr * 2);
-    }
-    ctx.strokeStyle = 'rgba(120,85,35,0.10)'; ctx.lineWidth = 1.5;
-    for (i = 0; i < 950; i++) {
-      var fx = rnd() * W, fy = rnd() * H, fl = 20 + rnd() * 80, fa = rnd() * Math.PI;
-      ctx.beginPath(); ctx.moveTo(fx, fy); ctx.lineTo(fx + Math.cos(fa) * fl, fy + Math.sin(fa) * fl); ctx.stroke();
-    }
-    /* vermilion frame */
-    ctx.strokeStyle = ink; ctx.lineWidth = 16; ctx.strokeRect(46, 46, W - 92, H - 92);
-    ctx.lineWidth = 4; ctx.strokeRect(82, 82, W - 164, H - 164);
-    /* corner ornaments */
-    [[82, 82], [W - 82, 82], [82, H - 82], [W - 82, H - 82]].forEach(function (pt) {
-      ctx.fillStyle = '#F3E6C8'; ctx.beginPath(); ctx.arc(pt[0], pt[1], 17, 0, Math.PI * 2); ctx.fill();
-      ctx.strokeStyle = ink; ctx.lineWidth = 4; ctx.beginPath(); ctx.arc(pt[0], pt[1], 17, 0, Math.PI * 2); ctx.stroke();
-      ctx.fillStyle = ink; ctx.beginPath(); ctx.arc(pt[0], pt[1], 7, 0, Math.PI * 2); ctx.fill();
-    });
-    /* top tagline + ornament */
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = deep; ctx.font = '600 36px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.tagline'), cx, 162);
+    /* top tagline (plain, no brand) */
+    ctx.fillStyle = deep; ctx.font = '700 42px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.tagline'), cx, 214);
+    /* three small diamonds */
     ctx.strokeStyle = ink; ctx.lineWidth = 4;
-    [0, 1, 2].forEach(function (k) { var dx = cx + (k - 1) * 46; ctx.beginPath(); ctx.moveTo(dx, 206); ctx.lineTo(dx + 12, 218); ctx.lineTo(dx, 230); ctx.lineTo(dx - 12, 218); ctx.closePath(); ctx.stroke(); });
-    /* seal (top-right) */
-    ctx.save(); ctx.translate(W - 172, 214); ctx.rotate(-0.06); ctx.fillStyle = ink; rr(ctx, -54, -54, 108, 108, 12); ctx.fill();
-    ctx.fillStyle = '#F7ECD5'; ctx.font = '700 72px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle'; ctx.fillText('吉', 0, 5); ctx.restore();
-    /* element ring sigil */
-    ctx.strokeStyle = ink; ctx.lineWidth = 8; ctx.beginPath(); ctx.arc(cx, 388, 92, 0, Math.PI * 2); ctx.stroke();
-    ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, 388, 116, 0, Math.PI * 2); ctx.stroke();
-    /* swirl hooks left/right of ring (original abstract strokes) */
-    ctx.lineWidth = 6; ctx.lineCap = 'round';
+    [-1, 0, 1].forEach(function (k) {
+      var dx = cx + k * 56, dy = 272;
+      ctx.beginPath(); ctx.moveTo(dx, dy - 13); ctx.lineTo(dx + 13, dy); ctx.lineTo(dx, dy + 13); ctx.lineTo(dx - 13, dy); ctx.closePath();
+      if (k === 0) { ctx.fillStyle = ink; ctx.fill(); } else ctx.stroke();
+    });
+    /* subtle vermilion seal — top-right, slightly tilted */
+    ctx.save(); ctx.translate(W - 218, 300); ctx.rotate(-0.05); ctx.globalAlpha = 0.9;
+    ctx.fillStyle = ink; rr(ctx, -64, -64, 128, 128, 16); ctx.fill();
+    ctx.globalAlpha = 1; ctx.fillStyle = '#F7E9CB'; ctx.font = '700 86px ' + CF_HJ; ctx.fillText(T.seal, 0, 6);
+    ctx.restore();
+    /* vertical Hanja title — exact classical characters in deep cinnabar red */
+    var chars = T.hanja.split(''), fs, step, mid;
+    if (chars.length >= 5) { fs = 144; step = 150; mid = 820; }
+    else if (chars.length === 4) { fs = 186; step = 190; mid = 820; }
+    else { fs = 226; step = 244; mid = 800; }
+    var start = mid - (chars.length - 1) * step / 2;
+    ctx.save();
+    ctx.fillStyle = ink; ctx.font = '700 ' + fs + 'px ' + CF_HJ;
+    ctx.shadowColor = 'rgba(110,20,10,0.20)'; ctx.shadowBlur = 5; ctx.shadowOffsetY = 3;
+    chars.forEach(function (ch, k) { ctx.fillText(ch, cx, start + k * step); });
+    ctx.restore();
+    /* side ornaments — small cinnabar curls left & right of the column */
     [-1, 1].forEach(function (sgn) {
-      ctx.beginPath(); ctx.arc(cx + sgn * 196, 388, 30, Math.PI * 0.1, Math.PI * 0.95); ctx.stroke();
-      ctx.beginPath(); ctx.arc(cx + sgn * 196, 388, 16, Math.PI * 1.05, Math.PI * 1.9); ctx.stroke();
+      var ox = cx + sgn * 352;
+      ctx.save(); ctx.strokeStyle = 'rgba(153,27,27,0.50)'; ctx.lineWidth = 5; ctx.lineCap = 'round';
+      [0, 1, 2].forEach(function (i2) {
+        var oy = 700 + i2 * 120;
+        ctx.beginPath(); ctx.arc(ox, oy, 15, 0.25 + i2 * 0.4, Math.PI * 1.35 + i2 * 0.4); ctx.stroke();
+        ctx.beginPath(); ctx.arc(ox + sgn * 24, oy + 20, 8, 0, Math.PI * 1.6); ctx.stroke();
+      });
+      ctx.restore();
     });
-    ctx.fillStyle = ink; ctx.font = '700 92px ' + CF_HJ; ctx.fillText(EL_HANJA[weakEl], cx, 392);
-    /* vertical Hanja wish title */
-    var chars = hanja.split(''), fs, step, start;
-    if (chars.length >= 5) { fs = 132; step = 152; start = 610; }
-    else if (chars.length === 4) { fs = 148; step = 172; start = 650; }
-    else { fs = 172; step = 214; start = 712; }
-    ctx.save(); ctx.shadowColor = 'rgba(158,31,22,0.28)'; ctx.shadowBlur = 7; ctx.shadowOffsetX = 2; ctx.shadowOffsetY = 3;
-    ctx.fillStyle = ink; ctx.font = '700 ' + fs + 'px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    chars.forEach(function (ch, k) { ctx.fillText(ch, cx, start + k * step); });
-    ctx.restore();
-    paintWishTitleLines(ctx, W, cx, lc, false);
-    paintPersonal(ctx, W, cx, 1548, lc, false);
-  }
-  function paintModern(ctx, W, H, rnd, hanja, wish, weakEl, lc, pal) {
-    var cx = W / 2, i, gold = pal.gold || '#E8C77B';
-    var g = ctx.createLinearGradient(0, 0, W, H);
-    g.addColorStop(0, pal.c1); g.addColorStop(0.52, pal.c2); g.addColorStop(1, pal.c1);
-    ctx.fillStyle = g; ctx.fillRect(0, 0, W, H);
-    var rg = ctx.createRadialGradient(cx, 700, 30, cx, 700, 820);
-    rg.addColorStop(0, 'rgba(255,236,190,0.20)'); rg.addColorStop(1, 'rgba(0,0,0,0)');
-    ctx.fillStyle = rg; ctx.fillRect(0, 0, W, H);
-    /* star specks */
-    for (i = 0; i < 190; i++) {
-      var sx = rnd() * W, sy = rnd() * H, sr = 0.8 + rnd() * 2.4;
-      ctx.fillStyle = 'rgba(255,240,205,' + (0.05 + rnd() * 0.30).toFixed(2) + ')';
-      ctx.beginPath(); ctx.arc(sx, sy, sr, 0, Math.PI * 2); ctx.fill();
-    }
-    /* faint five-element pentagon emblem */
-    ctx.save(); ctx.translate(cx, 760); ctx.strokeStyle = 'rgba(232,199,123,0.13)'; ctx.lineWidth = 4;
-    var kk, a2, px2, py2;
-    [400, 330].forEach(function (R) {
-      ctx.beginPath();
-      for (kk = 0; kk < 5; kk++) { a2 = -Math.PI / 2 + kk * Math.PI * 2 / 5; px2 = Math.cos(a2) * R; py2 = Math.sin(a2) * R; if (kk === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
-      ctx.closePath(); ctx.stroke();
-    });
-    ctx.beginPath();
-    for (kk = 0; kk < 5; kk++) { a2 = -Math.PI / 2 + kk * 4 * Math.PI / 5; px2 = Math.cos(a2) * 400; py2 = Math.sin(a2) * 400; if (kk === 0) ctx.moveTo(px2, py2); else ctx.lineTo(px2, py2); }
-    ctx.closePath(); ctx.stroke();
-    ctx.beginPath(); ctx.arc(0, 0, 300, 0, Math.PI * 2); ctx.stroke();
-    ctx.restore();
-    /* gold frame + corner brackets */
-    ctx.strokeStyle = 'rgba(232,199,123,0.50)'; ctx.lineWidth = 3; ctx.strokeRect(54, 54, W - 108, H - 108);
-    ctx.strokeStyle = gold; ctx.lineWidth = 9; ctx.lineCap = 'square';
-    [[54, 54, 1, 1], [W - 54, 54, -1, 1], [54, H - 54, 1, -1], [W - 54, H - 54, -1, -1]].forEach(function (c) {
-      ctx.beginPath(); ctx.moveTo(c[0] + c[2] * 96, c[1]); ctx.lineTo(c[0], c[1]); ctx.lineTo(c[0], c[1] + c[3] * 96); ctx.stroke();
-    });
-    /* tagline */
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.fillStyle = 'rgba(246,227,176,0.86)'; ctx.font = '600 34px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.tagline'), cx, 164);
-    /* medallion with balancing element */
-    ctx.strokeStyle = gold; ctx.lineWidth = 5; ctx.beginPath(); ctx.arc(cx, 404, 150, 0, Math.PI * 2); ctx.stroke();
-    ctx.lineWidth = 2; ctx.beginPath(); ctx.arc(cx, 404, 172, 0, Math.PI * 2); ctx.stroke();
-    ctx.save(); ctx.setLineDash([5, 18]); ctx.lineWidth = 3; ctx.beginPath(); ctx.arc(cx, 404, 206, 0, Math.PI * 2); ctx.stroke(); ctx.restore();
-    ctx.save(); ctx.shadowColor = 'rgba(246,227,176,0.55)'; ctx.shadowBlur = 22;
-    ctx.fillStyle = gold; ctx.font = '700 140px ' + CF_HJ; ctx.fillText(EL_HANJA[weakEl], cx, 414); ctx.restore();
-    /* vertical Hanja wish title */
-    var chars = hanja.split(''), fs, step, start;
-    if (chars.length >= 5) { fs = 108; step = 124; start = 706; }
-    else if (chars.length === 4) { fs = 126; step = 148; start = 730; }
-    else { fs = 148; step = 184; start = 764; }
-    ctx.save(); ctx.shadowColor = 'rgba(255,230,170,0.35)'; ctx.shadowBlur = 14;
-    ctx.fillStyle = gold; ctx.font = '700 ' + fs + 'px ' + CF_HJ; ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    chars.forEach(function (ch, k) { ctx.fillText(ch, cx, start + k * step); });
-    ctx.restore();
-    paintWishTitleLines(ctx, W, cx, lc, true);
-    /* lucky colour line */
-    ctx.fillStyle = 'rgba(246,227,176,0.80)'; ctx.font = '600 30px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.lucky') + ' · ' + pal.name, cx, 1518);
-    paintPersonal(ctx, W, cx, 1582, lc, true);
-  }
-  function paintFooter(ctx, W, H, darkClassic, lc) {
-    var y = 1738, gold = darkClassic ? '#7A1A12' : '#E8C77B';
-    var note = darkClassic ? 'rgba(90,58,30,0.86)' : 'rgba(246,227,176,0.68)';
-    ctx.textAlign = 'center'; ctx.textBaseline = 'middle';
-    ctx.strokeStyle = darkClassic ? 'rgba(158,31,22,0.40)' : 'rgba(232,199,123,0.42)'; ctx.lineWidth = 2;
-    ctx.beginPath(); ctx.moveTo(W / 2 - 240, y - 62); ctx.lineTo(W / 2 + 240, y - 62); ctx.stroke();
-    var brand = 'iamFate REGENT';
-    ctx.font = '700 40px ' + CF_EN; var tw = ctx.measureText(brand).width, cs = 78, gp = 16;
-    var total = cs + gp + tw, x0 = (W - total) / 2;
-    if (!paintCloverIfReady(ctx, x0, y - cs / 2 - 2, cs)) {
-      ctx.fillStyle = '#1FA971'; ctx.beginPath(); ctx.arc(x0 + cs / 2, y - 2, cs / 2 - 4, 0, Math.PI * 2); ctx.fill();
-    }
-    ctx.textAlign = 'left'; ctx.fillStyle = gold; ctx.font = '700 40px ' + CF_EN;
-    ctx.fillText(brand, x0 + cs + gp, y + 2);
-    ctx.textAlign = 'center'; ctx.fillStyle = note; ctx.font = '400 28px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.note'), W / 2, y + 72);
+    /* Korean name */
+    ctx.fillStyle = deep; ctx.font = '700 66px ' + cf(lc);
+    ctx.fillText(t('ta.name.' + key), cx, 1300);
+    /* concise meaning */
+    ctx.fillStyle = sub; ctx.font = '500 40px ' + cf(lc);
+    var mLines = talWrap(ctx, t('ta.mean.' + key), maxW, 1);
+    ctx.fillText(mLines[0] || '', cx, 1376);
+    /* divider */
+    ctx.strokeStyle = 'rgba(153,27,27,0.45)'; ctx.lineWidth = 3;
+    ctx.beginPath(); ctx.moveTo(cx - 220, 1418); ctx.lineTo(cx + 220, 1418); ctx.stroke();
+    /* why this talisman now */
+    ctx.fillStyle = deep; ctx.font = '700 34px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.reasonLabel'), cx, 1458);
+    ctx.fillStyle = sub; ctx.font = '500 36px ' + cf(lc);
+    var rLines = talWrap(ctx, talismanReason(P, key), maxW, 2);
+    rLines.forEach(function (ln, i) { ctx.fillText(ln, cx, 1508 + i * 50); });
+    /* traditional placement */
+    var py = 1508 + rLines.length * 50 + 4;
+    ctx.fillStyle = deep; ctx.font = '700 38px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.placeLabel') + ' · ' + t('ta.place.' + key), cx, py);
+    /* optional personal name / birth date */
+    var nm = (S.ta.name || '').trim(), py2 = py;
+    if (S.ta.showName && nm) { py2 += 52; ctx.fillStyle = sub; ctx.font = '600 34px ' + cf(lc); ctx.fillText(nm.slice(0, 20), cx, py2); }
+    if (S.ta.showDate) { py2 += 44; ctx.fillStyle = 'rgba(107,42,22,0.85)'; ctx.font = '500 30px ' + cf(lc); ctx.fillText(fmtDate(P.by, P.bm, P.bd) + ' · ' + t('cal.' + P.cal), cx, py2); }
+    /* tiny cultural footnote — no logo, no brand */
+    ctx.fillStyle = 'rgba(107,42,22,0.72)'; ctx.font = '500 27px ' + cf(lc);
+    ctx.fillText(t('ta.canvas.note'), cx, 1776);
   }
 
   /* ======================================================================
@@ -1285,7 +1337,6 @@
     h += finaleHtml(P);
     h += qaBox(P);
     h += talismanCta();
-    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
   /* 내 운명의 배우자 — match module + fi.love (per Day-Master) + 2027 love flow */
@@ -1321,7 +1372,6 @@
     h += '<p class="ks-sub">' + esc(t('m.qa.d')) + '</p>';
     h += qaBox(P);
     h += talismanCta();
-    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
@@ -1890,10 +1940,24 @@
     }
   }
 
+  /* v4 #54761 — bottom quick-switch bar under every result card */
+  var QUICK_VIEWS = ['today', 'month', 'total', 'newyear', 'wealth', 'health', 'match', 'soulmate', 'compat', 'week', 'tarot', 'lucky', 'talisman'];
+  function isResultView(v) { return QUICK_VIEWS.indexOf(v) >= 0; }
+  function quickBarHtml() {
+    var h = '<section class="ks-qbar" id="ksQbar"><div class="ks-qbar-t">✨ ' + esc(t('qbar.title')) + '</div><div class="ks-qbar-pills">';
+    QUICK_VIEWS.forEach(function (k) {
+      if (k === S.view) return;
+      h += '<button type="button" class="ks-qpill" onclick="KS.openMenu(\'' + k + '\')">' + esc(t('m.' + k + '.t')) + '</button>';
+    });
+    h += '</div><button type="button" class="ks-qbar-hub" onclick="KS.go(\'hub\')">🏠 ' + esc(t('qbar.hub')) + '</button></section>';
+    return h;
+  }
   function renderPanel(keepScroll) {
     var p = byId('ksPanel'); if (!p) return;
     var old = byId('ksBody'); var st = old ? old.scrollTop : 0;
-    p.innerHTML = panelHead() + '<div class="ks-body" id="ksBody">' + bodyHtml() + '</div>' + panelFoot();
+    var bh = bodyHtml();
+    if (isResultView(S.view)) bh += quickBarHtml();
+    p.innerHTML = panelHead() + '<div class="ks-body" id="ksBody">' + bh + '</div>' + panelFoot();
     if (keepScroll) { var nb = byId('ksBody'); if (nb) nb.scrollTop = st; }
     if (byId('taCanvas')) setTimeout(function () { try { drawTalisman(); } catch (e) { } }, 30);
     /* centre the current-age column of the daeun timeline on narrow screens */
@@ -1985,10 +2049,11 @@
   function pageHook(name, arg) { try { if (window.FatePage && typeof FatePage[name] === 'function') FatePage[name](arg); } catch (e) { } }
   function reveal() { var ov = byId('ksajuOv'); if (ov) ov.classList.add('open'); }
   function open() { reveal(); S.view = 'hub'; renderPanel(false); }
-  function close() { var ov = byId('ksajuOv'); if (ov) ov.classList.remove('open'); pageHook('onClose'); }
+  function close() { var ov = byId('ksajuOv'); if (ov) ov.classList.remove('open'); S.view = 'hub'; pageHook('onClose'); }
   function go(view) {
     if (view === 'hub') { close(); return; }
-    S.view = view; S.pending = null; S.formError = ''; reveal(); renderPanel(false);
+    var from = S.view;
+    S.view = view; S.prevView = from; S.pending = null; S.formError = ''; reveal(); renderPanel(false);
     var b = byId('ksBody'); if (b) b.scrollTop = 0;
     pageHook('onView', view);
   }
@@ -2017,6 +2082,8 @@
     if (!byId('ksajuOv')) return;
     S.form.cat = ''; S.form.st = ''; S.form.q = ''; S.form.note = ''; S.form.hsub = 'self'; S.formError = '';
     if (S.profile) prefillFromProfile();
+    /* v4 #54761 — birth info kept for this session → open the reading straight away, no re-typing */
+    if (S.profile && view !== 'form' && view !== 'hub') { S.qa = { q: '', intent: '', done: false, draft: '' }; go(view); return; }
     S.pending = view; S.view = 'form'; S.wstep = 1; S.formError = '';
     applyWizDefaults(view);
     reveal(); renderPanel(false); pageHook('onView', 'form');
@@ -2054,9 +2121,11 @@
     var r = buildProfile(S.form);
     if (r.error) { S.formError = r.error; S.wstep = 1; renderPanel(false); pageHook('onView', 'form'); return; }
     S.profile = r.P; S.formError = '';
+    saveSession();
     S.qa = { q: '', intent: '', done: false, draft: '' };
     S.tarotPick = null; S.tarotDate = ''; S.compat = null; S.compatError = '';
     S.scenario = '';
+    S.prevView = 'form';
     if (S.pending) { var nx = S.pending; S.pending = null; S.view = nx; }
     else if (S.view === 'form' && S.formReturn) { S.view = S.formReturn; S.formReturn = ''; }
     else if (S.view === 'form') S.view = 'hub';
@@ -2124,6 +2193,29 @@
   function setLang(l) { if (typeof window.setLang === 'function') window.setLang(l, true); }
   function onLang() { applyStatic(); if (byId('ksajuOv') && byId('ksajuOv').classList.contains('open')) renderPanel(true); }
 
+  /* v4 #54761 — birth info lives in sessionStorage only (cleared when the tab/browser closes · no localStorage · no server) */
+  var SESSION_KEY = 'ksaju_birth_v1';
+  function saveSession() {
+    try {
+      var f = S.form; if (!f || !f.y || !f.m || !f.d || !f.gender) return;
+      sessionStorage.setItem(SESSION_KEY, JSON.stringify({ cal: f.cal || 'solar', leap: !!f.leap, y: String(f.y), m: String(f.m), d: String(f.d), hour: (f.hour === '' || f.hour === null || f.hour === undefined) ? '' : String(f.hour), gender: f.gender }));
+    } catch (e) { }
+  }
+  function loadSession() {
+    try {
+      var raw = sessionStorage.getItem(SESSION_KEY); if (!raw) return false;
+      var o = JSON.parse(raw); if (!o || !o.y || !o.m || !o.d || !o.gender) return false;
+      var f = emptyForm();
+      f.cal = o.cal === 'lunar' ? 'lunar' : 'solar'; f.leap = !!o.leap;
+      f.y = String(o.y); f.m = String(o.m); f.d = String(o.d);
+      f.hour = (o.hour === '' || o.hour === null || o.hour === undefined) ? '' : String(o.hour);
+      f.gender = o.gender;
+      var r = buildProfile(f); if (r.error) return false;
+      S.profile = r.P; S.form = f;
+      return true;
+    } catch (e) { return false; }
+  }
+
   /* init */
   function init() {
     /* overlay shell (kept light; contents rendered by renderPanel) */
@@ -2133,6 +2225,7 @@
     ov.addEventListener('click', function (e) { if (e.target === ov) close(); });
     var host = byId('fStage') || document.body;
     host.appendChild(ov);
+    loadSession();
     applyStatic();
     var prev = window.setLang;
     if (typeof prev === 'function') {
@@ -2154,15 +2247,15 @@
     pCal: pCal, pLeap: pLeap, pGender: pGender, pSelChange: pSelChange, compatSubmit: compatSubmit, compatReset: compatReset,
     toggleEx: toggleEx, exTab: exTab,
     pickScenario: pickScenario, pickFinSt: pickFinSt, pickFinQ: pickFinQ, clearScenario: clearScenario,
-    taWish: taWish, taStyle: taStyle, taPal: taPalPick, taToggle: taToggle, taName: taName, taDownload: taDownload,
+    taWish: taWish, taToggle: taToggle, taName: taName, taDownload: taDownload,
     /* exposed for QA / verification */
-    _talisman: { thaiDayOf: thaiDayOf, taPalettes: taPalettes, WISH_HANJA: WISH_HANJA, THAI_TAKSA: THAI_TAKSA, draw: drawTalisman },
+    _talisman: { TALISMANS: TALISMANS, TAL_BY: TAL_BY, autoTalismanKey: autoTalismanKey, talismanReason: talismanReason, draw: drawTalisman },
     _engine: {
       computePillars: computePillars, lunarToSolar: lunarToSolar, jdn: jdn, dayIdxOf: dayIdxOf, relOf: relOf,
       ny2027: ny2027, timing2027: timing2027, todayInfo: todayInfo, weekInfo: weekInfo, monthInfo: monthInfo,
       wealthInfo: wealthInfo, compatInfo: compatInfo, tarotDeck: tarotDeck, luckyNums: luckyNums,
       detectIntent: detectIntent, ganjiStr: ganjiStr, todayBkk: todayBkk, hourLabel: hourLabel,
-      monthly2027: monthly2027, daeunInfo: daeunInfo, dailyList: dailyList, goodDaysInfo: goodDaysInfo, strengthInfo: strengthInfo, tenGodKey: tenGodKey, loveScore: loveScore, sinsalOf: sinsalOf, consultCardHtml: consultCardHtml
+      monthly2027: monthly2027, daeunInfo: daeunInfo, dailyList: dailyList, goodDaysInfo: goodDaysInfo, strengthInfo: strengthInfo, tenGodKey: tenGodKey, loveScore: loveScore, sinsalOf: sinsalOf, consultCardHtml: consultCardHtml, todayAreas: todayAreas, todayTimeFlow: todayTimeFlow
     },
     _state: S,
     _render: function () { renderPanel(); }

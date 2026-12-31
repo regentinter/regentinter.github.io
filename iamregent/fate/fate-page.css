@@ -419,3 +419,139 @@ html[lang="th"] .ks-panel *{ line-height:1.7 !important; }
   .ks-hs{ flex-wrap:wrap; }
   .ks-hs em{ margin-left:0; }
 }
+
+/* ==========================================================================
+   v4 UPGRADE (2026-12-31) — #54895 #54898 #54900 #54761 #54772 #54911 #54991
+   soft-mint hub · trip flag switcher · unified webfont lock · today full fortune ·
+   7 classic talisman UI · quick-switch bottom bar · floating ↑ top button
+   ========================================================================== */
+
+/* ---------- 1) hub palette #54991 — soft mint-white gradient (was dark emerald) ---------- */
+.fhero{ background:linear-gradient(180deg,#ECFDF5 0%, #D1FAE5 100%); color:#064E3B; }
+.fhero-t{ color:#064E3B; }
+.fhero-sub{ color:#064E3B; background:#D1FAE5; border:1px solid #059669; box-shadow:none; }
+.fcol-t{ color:#064E3B; }
+.fpill{ border:1.5px solid #A7F3D0; background:#FFFFFF; color:#065F46; box-shadow:0 10px 22px -18px rgba(4,120,87,.35); }
+.fpill:hover{ border-color:#059669; background:#FFFFFF; color:#047857; box-shadow:0 14px 24px -16px rgba(4,120,87,.4); }
+.fpill-hi{ background:#059669; color:#FFFFFF; border-color:#059669; box-shadow:0 14px 26px -16px rgba(4,120,87,.8); }
+.fpill-hi:hover{ background:#047857; border-color:#A7F3D0; color:#FFFFFF; }
+.fpill-gold{ background:linear-gradient(120deg,#FFFBEB 0%, #FEF3C7 100%); color:#78350F; border-color:#FCD34D; }
+.fpill-gold:hover{ border-color:#F59E0B; background:linear-gradient(120deg,#FFFBEB 0%, #FDE9A9 100%); color:#78350F; }
+.fbar-b{ border:1px solid #A7F3D0; background:#FFFFFF; color:#065F46; box-shadow:0 10px 22px -18px rgba(4,120,87,.4); }
+.fbar-b:hover{ background:#FFFFFF; color:#047857; border-color:#059669; }
+.fbar-l{ background:#059669; color:#FFFFFF; border:1px solid #059669; }
+.fbar-l:hover{ background:#047857; }
+.fpills .fpill:focus-visible, .fbar-b:focus-visible{ outline:3px solid #6EE7B7; outline-offset:2px; }
+
+/* ---------- 2) unified 3-round flag language switcher (same as iamregent/trip) ---------- */
+.flang{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:0; overflow:visible; background:transparent; padding:0; }
+.flang button{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:.42; filter:saturate(.75); transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease; line-height:0; }
+.flang button .fl{ display:block; width:24px; height:24px; border-radius:50%; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.16); }
+.flang button .fl svg{ display:block; width:100%; height:100%; }
+.flang button.on{ opacity:1; filter:none; background:transparent; color:inherit; box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #3B6DFC; }
+.flang button:hover{ background:transparent; color:inherit; }
+@media (hover:hover) and (pointer:fine){ .flang button:hover{ opacity:1; filter:none; transform:translateY(-1px); } }
+@media (max-width:760px){ .flang{ gap:6px; } .flang button, .flang button .fl{ width:22px; height:22px; } }
+@media (max-width:380px){ .flang{ gap:4px; } .flang button, .flang button .fl{ width:20px; height:20px; } }
+
+/* ---------- 3) unified webfont lock (#54911) — KO AmazonLatin→Pretendard · EN AmazonLatin→Inter · TH AmazonLatin→Noto Sans Thai→Prompt ---------- */
+html[lang="ko"] body.fate-page, html[lang="ko"] body.fate-page *{ font-family:'AmazonLatin','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important; }
+html[lang="en"] body.fate-page, html[lang="en"] body.fate-page *{ font-family:'AmazonLatin','Inter','Noto Sans Thai',sans-serif !important; }
+html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ font-family:'AmazonLatin','Noto Sans Thai','Prompt',sans-serif !important; }
+/* classical Chinese characters keep a Korean serif face (Noto Serif KR loaded in head) */
+html[lang] body.fate-page .ks-hj,
+html[lang] body.fate-page .ks-hs b,
+html[lang] body.fate-page .ks-wish i,
+html[lang] body.fate-page .ks-ta-elrow i{ font-family:'Noto Serif KR','Noto Serif CJK KR','Nanum Myeongjo','Batang',serif !important; }
+html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ line-height:1.7; }
+
+/* ---------- 4) top pill bar — subtle 생년월일 수정 button ---------- */
+.ks-psum-edit{ display:inline-flex; align-items:center; gap:4px; border:1px solid #A7F3D0; background:#FFFFFF; color:#047857; font-size:12.5px; font-weight:800; border-radius:999px; padding:4px 11px; line-height:1.45; cursor:pointer; white-space:nowrap; }
+.ks-psum-edit:hover{ border-color:#059669; background:#ECFDF5; }
+
+/* ---------- 5) today full fortune (#54772) ---------- */
+.ks-trich{ margin:0 0 8px !important; font-size:14.5px; line-height:1.8; color:#1F2937; }
+.ks-trich b{ font-weight:800; color:#064E3B; }
+.ks-tg, .ks-tt, .ks-tdo{ margin:18px 0 6px; }
+.ks-tg-grid{ display:grid; grid-template-columns:repeat(4, minmax(0,1fr)); gap:10px; }
+.ks-tg-card{ border:1px solid #D1E9DE; border-radius:14px; background:#fff; padding:12px 12px 11px; display:flex; flex-direction:column; gap:6px; min-width:0; }
+.ks-tg-head{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.ks-tg-head b{ font-size:13.5px; font-weight:800; color:#065F46; line-height:1.4; }
+.ks-tg-head em{ font-style:normal; font-size:17px; font-weight:800; color:#111827; line-height:1.2; }
+.ks-tg-head em small{ font-size:12px; font-weight:700; color:#6B7280; margin-left:1px; }
+.ks-tg-bar{ height:9px; border-radius:999px; background:#E8F3EE; overflow:hidden; }
+.ks-tg-bar i{ display:block; height:100%; border-radius:999px; }
+.ks-tg-card p{ margin:0; font-size:12.5px; line-height:1.6; color:#374151; }
+.ks-tt-row{ display:grid; grid-template-columns:repeat(3, minmax(0,1fr)); gap:10px; }
+.ks-tt-cell{ border:1px solid #D1E9DE; border-radius:14px; background:#fff; padding:12px; min-width:0; }
+.ks-tt-cell.best{ border-color:#059669; background:#F0FDF7; box-shadow:inset 0 0 0 1.5px #059669; }
+.ks-tt-cell.care{ border-color:#F59E0B; background:#FFFBEB; }
+.ks-tt-top{ display:flex; align-items:baseline; justify-content:space-between; gap:6px; }
+.ks-tt-top b{ font-size:14.5px; font-weight:800; color:#111827; line-height:1.4; }
+.ks-tt-top span{ font-size:12px; font-weight:700; color:#6B7280; line-height:1.4; white-space:nowrap; }
+.ks-tt-score{ display:flex; align-items:center; gap:8px; margin:6px 0 4px; }
+.ks-tt-score em{ font-style:normal; font-size:16px; font-weight:800; color:#111827; }
+.ks-tt-bar{ flex:1 1 auto; height:8px; border-radius:999px; background:#E8F3EE; overflow:hidden; }
+.ks-tt-bar i{ display:block; height:100%; border-radius:999px; }
+.ks-tt-cell p{ margin:0; font-size:12.5px; line-height:1.6; color:#374151; }
+.ks-tt-badges{ display:flex; flex-wrap:wrap; gap:6px 8px; margin-top:10px; }
+.ks-tt-badge{ display:inline-flex; align-items:center; gap:5px; font-size:13px; font-weight:800; border-radius:999px; padding:6px 12px; line-height:1.45; }
+.ks-tt-badge.best{ background:#ECFDF5; border:1px solid #A7F3D0; color:#065F46; }
+.ks-tt-badge.care{ background:#FFF7ED; border:1px solid #FED7AA; color:#9A3412; }
+.ks-tdo-grid{ display:grid; grid-template-columns:repeat(2, minmax(0,1fr)); gap:10px; }
+.ks-tdo-card{ border-radius:14px; padding:13px 14px; border:1px solid #A7F3D0; background:#F0FDF7; }
+.ks-tdo-card.avoid{ border-color:#FCD34D; background:#FFFBEB; }
+.ks-tdo-card b{ display:block; font-size:14px; font-weight:800; color:#047857; margin-bottom:5px; line-height:1.45; }
+.ks-tdo-card.avoid b{ color:#92400E; }
+.ks-tdo-card p{ margin:0; font-size:14px; line-height:1.65; color:#1F2937; }
+.ks-lucky4{ grid-template-columns:repeat(4, minmax(0,1fr)); }
+@media (max-width:820px){
+  .ks-tg-grid{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .ks-lucky4{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+  .ks-tt-row{ grid-template-columns:1fr; }
+}
+@media (max-width:520px){
+  .ks-tdo-grid{ grid-template-columns:1fr; }
+}
+
+/* ---------- 6) bottom quick-switch bar (#54761) ---------- */
+.ks-qbar{ margin:22px 0 6px; padding:16px 16px 14px; border:1.5px solid #A7F3D0; border-radius:18px; background:linear-gradient(180deg,#F0FDF7 0%, #FFFFFF 70%); }
+.ks-qbar-t{ font-size:14px; font-weight:800; color:#065F46; margin-bottom:10px; line-height:1.45; }
+.ks-qbar-pills{ display:flex; flex-wrap:wrap; gap:7px; }
+.ks-qpill{ border:1.5px solid #CFE8DC; background:#fff; color:#0F3D2E; font-size:13px; font-weight:700; border-radius:999px; padding:8px 13px; line-height:1.4; cursor:pointer; }
+.ks-qpill:hover{ border-color:#10B981; background:#F0FDF7; }
+.ks-qbar-hub{ display:inline-flex; align-items:center; gap:5px; margin-top:12px; border:0; cursor:pointer; background:#059669; color:#fff; font-size:13.5px; font-weight:800; border-radius:12px; padding:10px 18px; line-height:1.4; }
+.ks-qbar-hub:hover{ background:#047857; }
+
+/* ---------- 7) floating ↑ back-to-top button (#54761) ---------- */
+.fate-top{ position:fixed; right:20px; bottom:22px; z-index:70; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:58px; height:58px; border:0; border-radius:50%; background:#059669; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s ease, transform .2s ease, visibility .2s ease, background .15s ease; box-shadow:0 14px 28px -12px rgba(4,120,87,.65), 0 2px 6px rgba(4,120,87,.25); padding:0; }
+.fate-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
+.fate-top:hover{ background:#047857; }
+.fate-top-ar{ font-size:19px; font-weight:800; line-height:1; }
+.fate-top-tx{ font-size:12px; font-weight:800; line-height:1.15; letter-spacing:-.01em; }
+@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; width:54px; height:54px; } }
+
+/* ---------- 8) 7 classic talisman UI (#54872 #54839 #54844 #54862) ---------- */
+.ks-ta-why{ border-color:#A7F3D0; background:linear-gradient(180deg,#F0FDF7 0%, #FFFFFF 90%); }
+.ks-ta-why h3{ margin:8px 0 6px; font-size:19px; font-weight:800; color:#111827; line-height:1.4; }
+.ks-ta-why-tx{ margin:0 0 8px; font-size:14.5px; line-height:1.75; color:#1F2937; }
+.ks-ta-autochip{ display:inline-flex; align-items:center; font-size:12.5px; font-weight:800; color:#065F46; background:#ECFDF5; border:1px solid #A7F3D0; border-radius:999px; padding:4px 11px; line-height:1.45; }
+.ks-tal7{ grid-template-columns:repeat(2, minmax(0,1fr)); }
+.ks-wish.ks-tal small{ font-size:12px; color:#047857; font-weight:700; line-height:1.5; }
+.ks-wish.ks-tal i{ font-size:17px; letter-spacing:.08em; }
+.ks-ta-culture{ border-color:#FDE68A; background:#FFFDF5; }
+.ks-ta-culrow{ display:flex; align-items:flex-start; gap:10px; margin-top:10px; }
+.ks-ta-culrow i{ flex:0 0 auto; width:22px; height:22px; border-radius:6px; margin-top:2px; }
+.ks-ta-culrow i.ks-ta-yellow{ background:#F2BE55; border:1px solid #C9952F; }
+.ks-ta-culrow i.ks-ta-red{ background:#991B1B; border:1px solid #7F1D1D; }
+.ks-ta-culrow b{ display:block; font-size:14px; font-weight:800; color:#111827; line-height:1.5; }
+.ks-ta-culrow p{ margin:2px 0 0; font-size:13.5px; line-height:1.7; color:#374151; }
+.ks-tal7 .ks-wish:last-child{ grid-column:1 / -1; }
+@media (max-width:520px){ .ks-tal7{ grid-template-columns:1fr; } .ks-tal7 .ks-wish:last-child{ grid-column:auto; } }
+
+/* ---------- 9) footer business block — Gornrawan Khemkaw (same format as the other 5 sites) ---------- */
+.ffoot-biz{ margin:12px auto 0; max-width:960px; padding:0; font-size:12.5px; font-weight:400; line-height:1.7; color:#CBD5E1; }
+.ffoot-biz b{ color:#E2E8F0; font-weight:600; margin-right:5px; }
+.ffoot-biz > span{ display:inline-block; margin-right:18px; }
+html[lang="th"] .ffoot-biz{ line-height:1.75; }
+@media (max-width:560px){ .ffoot-biz{ font-size:12px; line-height:1.75; } }

@@ -76,11 +76,24 @@
     }
   };
 
+  /* floating ↑ back-to-top button (#54761) — visible after scrolling > 280px */
+  function initTopBtn() {
+    var b = document.getElementById('fateTop'); if (!b) return;
+    function upd() {
+      var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
+      b.classList.toggle('show', y > 280);
+    }
+    window.addEventListener('scroll', upd, { passive: true });
+    window.addEventListener('resize', upd);
+    upd();
+  }
+
   function boot() {
     var q = '';
     try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { }
     var l = LANGS.indexOf(q) >= 0 ? q : 'ko';
     if (typeof window.setLang === 'function') window.setLang(l, false); else document.documentElement.setAttribute('lang', l);
+    initTopBtn();
   }
   if (document.readyState === 'loading') {
     /* run after ksaju.js init() has mounted #ksajuOv and wrapped window.setLang */
