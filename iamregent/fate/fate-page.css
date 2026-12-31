@@ -34,11 +34,12 @@ body.fate-page img{ max-width:100%; }
 
 /* ───────────────── top bar ───────────────── */
 .fhd{ position:sticky; top:0; z-index:60; background:rgba(255,255,255,.96); border-bottom:1px solid var(--fg-line); -webkit-backdrop-filter:saturate(1.3) blur(8px); backdrop-filter:saturate(1.3) blur(8px); }
-.fhd-in{ max-width:1240px; margin:0 auto; padding:8px 24px; display:flex; align-items:center; justify-content:space-between; gap:12px; min-height:76px; }
+/* [2026-12-31 #55930/#55942/#55947/#55952] 3사이트 헤더 쌍둥이 통일 — iamregent·Trip 과 같은 1200px 컨테이너 · 6px 18px 패딩 · 76px 높이 */
+.fhd-in{ max-width:1200px; margin:0 auto; padding:6px 18px; display:flex; align-items:center; justify-content:space-between; gap:10px; min-height:76px; }
 .fbrand{ display:inline-flex; align-items:center; text-decoration:none; flex:0 0 auto; cursor:pointer; caret-color:transparent; user-select:none; -webkit-user-select:none; -webkit-tap-highlight-color:transparent; }
-.fbrand-logo{ height:58px; width:auto; display:block; transition:transform .22s cubic-bezier(.22,1,.36,1); user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
+.fbrand-logo{ height:59px; width:auto; display:block; transition:transform .22s cubic-bezier(.22,1,.36,1); user-select:none; -webkit-user-select:none; -webkit-user-drag:none; }
 .fbrand:hover .fbrand-logo{ transform:translateY(-2px) scale(1.02); }
-.fhd-r{ display:flex; align-items:center; gap:12px; flex:0 0 auto; }
+.fhd-r{ display:flex; align-items:center; gap:10px; flex:0 0 auto; }
 .fshop{ display:inline-flex; align-items:center; font-size:13.5px; font-weight:500; color:#2547C9; text-decoration:none; border:1px solid rgba(59,109,252,.28); background:#F5F8FF; border-radius:999px; padding:8px 14px; line-height:1.3; white-space:nowrap; }
 .fshop:hover{ background:#E8EFFF; }
 .flang{ display:inline-flex; gap:2px; background:#F0FDF7; border:1px solid var(--fg-line); border-radius:999px; padding:3px; }
@@ -271,7 +272,7 @@ html[lang="th"] footer.fta, html[lang="th"] footer.fta *{ line-height:1.7 !impor
 /* ───────────────── mobile (< 960px) : compact stacked columns + same wizard ───────────────── */
 @media (max-width:959px){
   .fhd-in{ padding:8px 14px; min-height:60px; gap:8px; }
-  .fbrand-logo{ height:44px; }
+  .fbrand-logo{ height:38px; }
   .fhd-r{ gap:8px; }
   .fshop{ font-size:12.5px; padding:7px 11px; }
   .flang button{ padding:5px 9px; }
@@ -543,13 +544,13 @@ html[lang="th"] .ks-panel *{ line-height:1.7 !important; }
 
 /* ---------- 2) unified 3-round flag language switcher (same as iamregent/trip) ---------- */
 .flang{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:0; overflow:visible; background:transparent; padding:0; }
-.flang button{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:.82; filter:none; transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease; line-height:0; }
-.flang button .fl{ display:block; width:26px; height:26px; border-radius:50%; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.16); }
+.flang button{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:.42; filter:saturate(.75); transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease; line-height:0; }
+.flang button .fl{ display:block; width:24px; height:24px; border-radius:50%; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.16); }
 .flang button .fl svg{ display:block; width:100%; height:100%; }
 .flang button.on{ opacity:1; filter:none; background:transparent; color:inherit; box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #059669; }
 .flang button:hover{ background:transparent; color:inherit; }
 @media (hover:hover) and (pointer:fine){ .flang button:hover{ opacity:1; filter:none; transform:translateY(-1px); } }
-@media (max-width:760px){ .flang{ gap:6px; } .flang button, .flang button .fl{ width:24px; height:24px; } }
+@media (max-width:760px){ .flang{ gap:4px; } .flang button, .flang button .fl{ width:20px; height:20px; } }
 @media (max-width:380px){ .flang{ gap:4px; } .flang button, .flang button .fl{ width:20px; height:20px; } }
 
 /* ---------- 3) unified webfont lock (#54911) — KO AmazonLatin→Pretendard · EN AmazonLatin→Inter · TH AmazonLatin→Noto Sans Thai→Prompt ---------- */
@@ -946,34 +947,57 @@ html[lang="en"] #fStage{ --ed-prose-lh:1.65; }
 }
 
 /* ============================================================
-   [2026-12-31] v43 — 타로 3D 슬로우 플립(0.8s) · 큰 결론(20~22px 600) · 푸터 4번째 열 흰 배지
+   [2026-12-31 #55967] v44 — 실제 1909 라이더-웨이트-스미스 22장 일러스트 · 1.1초 3D 플립 · 풍성한 4단 리딩
    ============================================================ */
-.ks-tcard-flip{ display:block !important; padding:0 !important; background:transparent !important; overflow:visible !important; border-radius:16px; box-shadow:0 18px 34px -24px rgba(6,95,70,.55) !important; }
+
+/* ① 카드 — 앞면 일러스트 + 캡션이 들어가도록 2:3.78 비율 */
+.ks-tarot .ks-tcard{ aspect-ratio:2 / 3.78; }
+.ks-tcard-flip{ display:block !important; padding:0 !important; background:transparent !important; overflow:visible !important; border-radius:16px;
+  perspective:1200px; -webkit-perspective:1200px;
+  box-shadow:0 18px 34px -24px rgba(6,95,70,.55) !important;
+  animation:ksTarotLift 1.1s cubic-bezier(.22,.72,.24,1) both; }
 .ks-tcard-flip::before, .ks-tcard-flip::after{ display:none !important; }
-.ks-tcard-flip:hover{ transform:none; }
-.ks-tflip{ position:relative; display:block; width:100%; height:100%; border-radius:16px; transform-style:preserve-3d; -webkit-transform-style:preserve-3d; animation:ksTarotFlip .8s cubic-bezier(.2,.65,.25,1) both; }
+.ks-tcard-flip:hover, .ks-tcard-flip:active, .ks-tcard-flip:focus{ transform:none; }
+@keyframes ksTarotLift{
+  0%{ transform:translateY(0) scale(1); box-shadow:0 18px 34px -24px rgba(6,95,70,.55); }
+  32%{ transform:translateY(-8px) scale(1.04); box-shadow:0 40px 58px -26px rgba(6,95,70,.68); }
+  68%{ transform:translateY(-5px) scale(1.03); box-shadow:0 32px 50px -26px rgba(6,95,70,.58); }
+  100%{ transform:translateY(0) scale(1); box-shadow:0 22px 40px -26px rgba(6,95,70,.52); }
+}
+.ks-tflip{ position:relative; display:block; width:100%; height:100%; border-radius:16px; transform-style:preserve-3d; -webkit-transform-style:preserve-3d;
+  animation:ksTarotFlip 1.1s cubic-bezier(.34,.72,.24,1) both; }
 @keyframes ksTarotFlip{ from{ transform:rotateY(0deg); } to{ transform:rotateY(180deg); } }
 .ks-tf-back, .ks-tf-front{ position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
 .ks-tf-back{ background:linear-gradient(160deg,#065F46 0%,#047857 55%,#064E3B 100%); color:#FFFFFF; }
 .ks-tf-back::before{ content:""; position:absolute; inset:7px; border-radius:11px; border:1.5px solid rgba(253,193,33,.75); pointer-events:none; }
 .ks-tf-back i{ font-style:normal; font-size:30px; line-height:1; color:#FDE68A; }
 .ks-tf-back em{ font-style:normal; font-size:12.5px; font-weight:500; letter-spacing:.02em; line-height:1.4; opacity:.95; }
-.ks-tf-front{ transform:rotateY(180deg); background:linear-gradient(165deg,#FFFEF8 0%,#F0FDF4 100%); border:1.5px solid #10B981; color:#065F46; padding:10px 8px; box-shadow:inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px #A7F3D0; }
-.ks-tcard .ks-tf-front .ks-tnum{ font-family:'Inter',sans-serif; font-size:12px; font-weight:600; letter-spacing:.14em; color:#059669; line-height:1.2; }
-.ks-tsym{ width:52%; max-width:92px; height:auto; aspect-ratio:1/1; color:#059669; flex:0 0 auto; }
-.ks-tf-front.rev .ks-tsym{ transform:rotate(180deg); }
-.ks-tcard .ks-tf-front .ks-tnm{ font-size:13px; font-weight:600; color:#0F172A; line-height:1.3; text-align:center; word-break:keep-all; overflow-wrap:anywhere; opacity:1; }
-html[lang="th"] .ks-tcard .ks-tf-front .ks-tnm{ line-height:1.45; }
-.ks-tf-front .ks-tdir{ font-style:normal; font-size:12px; font-weight:600; line-height:1.5; padding:2px 9px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; }
-.ks-tf-front.rev .ks-tdir{ background:#FFF7ED; border-color:#FED7AA; color:#B45309; }
+
+/* ② 앞면 — 아이보리·에메랄드 헤어라인 프레임 안에 실제 라이더-웨이트 카드 일러스트 + 캡션(로마숫자 · 카드명 · 방향) */
+.ks-tf-front{ transform:rotateY(180deg); justify-content:flex-start; gap:5px; padding:6px 6px 5px;
+  background:linear-gradient(170deg,#FFFEF8 0%,#F3FBF6 100%);
+  border:1.5px solid #10B981; color:#065F46;
+  box-shadow:inset 0 0 0 2.5px #FFFEF8, inset 0 0 0 3.5px rgba(5,150,105,.42); }
+.ks-tart-frame{ position:relative; flex:1 1 auto; min-height:0; width:100%; display:flex; align-items:center; justify-content:center;
+  border-radius:8px; overflow:hidden; background:#FBF7EA;
+  border:1px solid rgba(5,150,105,.45); box-shadow:0 0 0 1.5px #FFFEF8, 0 0 0 2.5px rgba(16,185,129,.30), 0 8px 16px -12px rgba(6,78,59,.45); }
+.ks-tart{ display:block; width:100%; height:100%; object-fit:contain; user-select:none; -webkit-user-select:none; -webkit-user-drag:none; pointer-events:none; }
+.ks-tf-front.rev .ks-tart{ transform:rotate(180deg); }
+.ks-tart-cap{ flex:0 0 auto; display:flex; flex-wrap:wrap; align-items:center; justify-content:center; gap:2px 6px; width:100%; min-width:0; padding:1px 2px 0; }
+.ks-tart-cap .ks-tnum{ font-family:'Inter',sans-serif; font-size:11.5px; font-weight:700; letter-spacing:.1em; color:#059669; line-height:1.2; }
+.ks-tart-cap .ks-tnm{ font-size:13px; font-weight:600; color:#0F172A; line-height:1.25; text-align:center; word-break:keep-all; overflow-wrap:anywhere; opacity:1; }
+html[lang="th"] .ks-tart-cap .ks-tnm{ line-height:1.4; }
+.ks-tart-cap .ks-tdir{ font-style:normal; font-size:11px; font-weight:600; line-height:1.4; padding:1px 8px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; white-space:nowrap; }
+.ks-tf-front.rev .ks-tart-cap .ks-tdir{ background:#FFF7ED; border-color:#FED7AA; color:#B45309; }
 .ks-tcard.is-idle{ opacity:.40; filter:saturate(.55); transform:none !important; }
 .ks-tcard.is-idle:hover{ opacity:.68; transform:none !important; }
 .ks-tcard.is-picked{ cursor:default; }
 
-/* 리딩 — 키커 → 카드명(16~18px 600) → 키워드 알약 → 큰 결론(20~22px 600 #0F172A lh 1.5) → 다시 뽑기 */
+/* ③ 리딩 — 키커 → 카드명(17px·600) → 로마숫자·방향 → 키워드 알약 → 큰 결론(21px·600 #0F172A lh 1.5)
+        → 오늘의 흐름 → 관계·일/학업·돈 → 오늘 실천 1가지 → 다시 뽑기. 카드가 앞면으로 자리 잡은 뒤(1.1s) 열린다 */
 #fStage .ks-tres-live{ display:block; margin-top:20px; }
-#fStage .ks-tres-live .ks-tinfo{ animation:ksTarotReveal .5s cubic-bezier(.2,.65,.25,1) .8s both; }
-@keyframes ksTarotReveal{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+#fStage .ks-tres-live .ks-tinfo{ animation:ksTarotReveal .55s cubic-bezier(.2,.65,.25,1) 1.1s both; }
+@keyframes ksTarotReveal{ from{ opacity:0; transform:translateY(14px); } to{ opacity:1; transform:none; } }
 #fStage .ks-tres .ks-tinfo .ks-tkick{ display:block; margin:0 0 4px; font-size:12.5px; font-weight:600; letter-spacing:.02em; color:#059669; line-height:1.45; }
 #fStage .ks-tres .ks-tinfo h3.ks-tname{ margin:0 0 2px; font-size:17px; font-weight:600; color:#0F172A; letter-spacing:-.01em; line-height:1.35; }
 #fStage .ks-tres .ks-tinfo .ks-tmeta{ display:block; margin:0 0 10px; font-size:12.5px; font-weight:500; color:#64748B; line-height:1.5; }
@@ -981,15 +1005,50 @@ html[lang="th"] .ks-tcard .ks-tf-front .ks-tnm{ line-height:1.45; }
 #fStage .ks-tres .ks-tinfo p.ks-tconcl{ margin:0 0 16px !important; font-size:21px !important; font-weight:600 !important; color:#0F172A !important; line-height:1.5 !important; letter-spacing:-.01em; word-break:keep-all; }
 html[lang="th"] #fStage .ks-tres .ks-tinfo p.ks-tconcl{ line-height:1.7 !important; }
 html[lang="en"] #fStage .ks-tres .ks-tinfo p.ks-tconcl{ letter-spacing:0; }
+
+/* 오늘의 흐름 — 2~3문장 */
+#fStage .ks-tres .ks-tinfo .ks-tflow{ margin:0 0 14px; padding:14px 16px 15px; border-radius:16px; background:#F2FBF6; border:1px solid #C7EFDD; }
+#fStage .ks-tres .ks-tinfo .ks-tflow h4{ display:flex; align-items:center; gap:7px; margin:0 0 6px; font-size:12.5px; font-weight:700; letter-spacing:.02em; color:#047857; line-height:1.4; }
+#fStage .ks-tres .ks-tinfo .ks-tflow h4::before{ content:""; flex:0 0 auto; width:14px; height:2px; border-radius:2px; background:#10B981; }
+#fStage .ks-tres .ks-tinfo .ks-tflow p{ margin:0 !important; font-size:15px !important; font-weight:500; line-height:1.75 !important; color:#1E293B !important; word-break:keep-all; }
+html[lang="th"] #fStage .ks-tres .ks-tinfo .ks-tflow p{ line-height:1.9 !important; }
+
+/* 관계 · 일/학업 · 돈 — 한 줄 요약 3개 */
+#fStage .ks-tres .ks-tinfo .ks-tgrid{ display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:10px; margin:0 0 12px; }
+#fStage .ks-tres .ks-tinfo .ks-titem{ display:flex; flex-direction:column; gap:6px; padding:12px 13px 13px; border-radius:14px; background:#FFFFFF; border:1px solid #E2E8F0; min-width:0; }
+#fStage .ks-tres .ks-tinfo .ks-tlab{ display:inline-flex; align-self:flex-start; align-items:center; min-height:22px; padding:2px 9px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:11.5px; font-weight:700; letter-spacing:.01em; line-height:1.35; white-space:nowrap; }
+#fStage .ks-tres .ks-tinfo .ks-titem p{ margin:0 !important; font-size:14px !important; font-weight:500; line-height:1.62 !important; color:#334155 !important; word-break:keep-all; }
+html[lang="th"] #fStage .ks-tres .ks-tinfo .ks-titem p{ line-height:1.85 !important; }
+html[lang="th"] #fStage .ks-tres .ks-tinfo .ks-tlab{ line-height:1.55; }
+
+/* 오늘 실천 1가지 */
+#fStage .ks-tres .ks-tinfo .ks-tact{ margin:0 0 16px; padding:13px 16px 14px; border-radius:16px; background:#FFFBEB; border:1px solid #FDE68A; }
+#fStage .ks-tres .ks-tinfo .ks-tactk{ display:block; margin:0 0 4px; font-size:12.5px; font-weight:700; color:#B45309; letter-spacing:.02em; line-height:1.4; }
+#fStage .ks-tres .ks-tinfo .ks-tact p{ margin:0 !important; font-size:15px !important; font-weight:600; line-height:1.65 !important; color:#1F2937 !important; word-break:keep-all; }
+html[lang="th"] #fStage .ks-tres .ks-tinfo .ks-tact p{ line-height:1.85 !important; }
+html[lang="en"] #fStage .ks-tres .ks-tinfo .ks-tflow p,
+html[lang="en"] #fStage .ks-tres .ks-tinfo .ks-titem p,
+html[lang="en"] #fStage .ks-tres .ks-tinfo .ks-tact p{ word-break:normal; overflow-wrap:anywhere; }
+
 @media (max-width:640px){
   #fStage .ks-tres .ks-tinfo p.ks-tconcl{ font-size:20px !important; }
   #fStage .ks-tres-live{ margin-top:12px; }
-  .ks-tcard .ks-tf-front .ks-tnm{ font-size:12px; }
+  .ks-tf-front{ padding:4px 4px 3px; gap:3px; }
+  .ks-tart-cap{ gap:1px 4px; }
+  .ks-tart-cap .ks-tnum{ font-size:9.5px; letter-spacing:.05em; }
+  .ks-tart-cap .ks-tnm{ font-size:10.5px; }
+  .ks-tart-cap .ks-tdir{ font-size:9px; padding:1px 6px; }
   .ks-tf-back em{ font-size:12px; }
-  .ks-tf-front{ padding:8px 6px; gap:4px; }
-  .ks-tsym{ width:46%; }
+  #fStage .ks-tres .ks-tinfo .ks-tflow{ padding:12px 13px 13px; }
+  #fStage .ks-tres .ks-tinfo .ks-tflow p{ font-size:14px !important; line-height:1.72 !important; }
+  #fStage .ks-tres .ks-tinfo .ks-tgrid{ grid-template-columns:1fr; gap:8px; }
+  #fStage .ks-tres .ks-tinfo .ks-titem{ flex-direction:row; align-items:flex-start; gap:9px; padding:10px 12px 11px; }
+  #fStage .ks-tres .ks-tinfo .ks-tlab{ flex:0 0 auto; margin-top:1px; }
+  #fStage .ks-tres .ks-tinfo .ks-titem p{ font-size:13.5px !important; }
+  #fStage .ks-tres .ks-tinfo .ks-tact p{ font-size:14px !important; }
 }
 @media (prefers-reduced-motion: reduce){
+  .ks-tcard-flip{ animation:none !important; }
   .ks-tflip{ animation:none !important; transform:rotateY(180deg); }
   #fStage .ks-tres-live .ks-tinfo{ animation:none !important; }
 }

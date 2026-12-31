@@ -24,8 +24,8 @@
 <meta property="og:title" content="I am Trip Regent — 한국 여행 꿀팁">
 <meta property="og:description" content="한국 여행 꿀팁 · Korea Travel Tips · เคล็ดลับเที่ยวเกาหลี">
 <meta property="og:url" content="https://regentinter.com/iamregent/trip/">
-<meta property="og:image" content="https://regentinter.com/iamregent/trip/og-trip-v11.jpg?v=og1231b">
-<meta property="og:image:secure_url" content="https://regentinter.com/iamregent/trip/og-trip-v11.jpg?v=og1231b">
+<meta property="og:image" content="https://regentinter.com/iamregent/trip/og-trip-v12.jpg?v=og1231c">
+<meta property="og:image:secure_url" content="https://regentinter.com/iamregent/trip/og-trip-v12.jpg?v=og1231c">
 <meta property="og:image:type" content="image/jpeg">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
@@ -33,7 +33,7 @@
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I am Trip Regent — 한국 여행 꿀팁">
 <meta name="twitter:description" content="서울·근교 핫플 37곳 · 여행자 인증샷 · 한국 대중교통 가이드 5종 · 출발 전 준비물 4종">
-<meta name="twitter:image" content="https://regentinter.com/iamregent/trip/og-trip-v11.jpg?v=og1231b">
+<meta name="twitter:image" content="https://regentinter.com/iamregent/trip/og-trip-v12.jpg?v=og1231c">
 <link rel="preload" as="image" href="img/menu-01-spots.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/menu-02-plan.webp">
 <link rel="preload" as="image" href="img/menu-03-shop.webp">
@@ -2841,6 +2841,72 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
 /* ⑥ 플래너 휴장·마감 경고 배지 */
 .pl-mbadge-warn{ background:#FFF7ED !important; color:#B45309 !important; border:1px solid #FED7AA !important; white-space:normal !important; text-align:left; }
 </style>
+<style id="bright-hero-1231">
+/* ============================================================
+   [2026-12-31 #55858 승인] 배너 01 — 밝은 낮 서울 스카이 + 흰 스크림 + #0F172A 네이비 글씨 · Trip 블루
+   · PC 2288×600 rs-hero-01-bright-d.webp · 모바일 780×560 rs-hero-01-bright-m.webp
+   · 비활성 다음 슬라이드(scale 1.05) 배경이 오른쪽 끝 27px에 비치던 현상 → #rsHero .rs-slide{overflow:hidden}
+   ============================================================ */
+#rsHero .rs-slide{ overflow:hidden; }
+.rs-bg-01{ background-image:url('img/rs-hero-01-bright-d.webp') !important; background-position:center 44% !important; }
+.rs-slide.rs-s1-bright .rs-scrim{
+  background:
+    linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.82) 48%, rgba(255,255,255,.46) 66%, rgba(255,255,255,.12) 82%, rgba(255,255,255,0) 96%),
+    linear-gradient(0deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 18%) !important;
+}
+.rs-slide.rs-s1-bright .rs-eyebrow{ color:#2563EB !important; }
+.rs-slide.rs-s1-bright .rs-eyebrow::before{ background:#2563EB !important; }
+.rs-slide.rs-s1-bright .rs-h2{ color:#0F172A !important; text-shadow:none !important; }
+.rs-slide.rs-s1-bright .rs-h2 .tb-i,
+.rs-slide.rs-s1-bright .rs-h2 .tb-r{ color:#0F172A !important; }
+.rs-slide.rs-s1-bright .rs-h2 .tb-trip{ color:#3B6DFC !important; }
+.rs-slide.rs-s1-bright .rs-sub{ color:#334155 !important; text-shadow:none !important; }
+.rs-slide.rs-s1-bright .rs-btn-g{ background:rgba(255,255,255,.86) !important; border-color:rgba(15,23,42,.18) !important; color:#0F172A !important; }
+.rs-slide.rs-s1-bright .rs-btn-g:hover{ background:#fff !important; color:#1E3A8A !important; border-color:#fff !important; }
+.rs-hero.light .rs-arrow{ border-color:rgba(15,23,42,.20) !important; background:rgba(255,255,255,.72) !important; color:#0F172A !important; }
+.rs-hero.light .rs-arrow:hover{ border-color:#FDC121 !important; color:#B45309 !important; background:#fff !important; }
+.rs-hero.light .rs-dot::before{ background:rgba(15,23,42,.22) !important; }
+.rs-hero.light .rs-dot.is-on::before{ background:#3B6DFC !important; }
+.rs-hero.light .rs-count{ color:#64748B !important; }
+.rs-hero.light .rs-count b{ color:#0F172A !important; }
+@media (max-width:760px){
+  /* 모바일: 780×560 밝은 서울 이미지를 상단 밴드로(가로 꽉 채움) → 아래로 흰 여백에 글씨 (밝은 낮 · 네이비 글씨 유지) */
+  .rs-slide.rs-s1-bright .rs-bg{ background-image:url('img/rs-hero-01-bright-m.webp') !important; background-size:100% auto !important; background-repeat:no-repeat !important; background-position:top center !important; background-color:#FFFFFF; }
+  .rs-slide.rs-s1-bright .rs-inner{ padding-top:148px !important; }
+  .rs-slide.rs-s1-bright .rs-scrim{
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 19%, rgba(255,255,255,.28) 27%, rgba(255,255,255,.74) 34%, rgba(255,255,255,.95) 41%, #FFFFFF 47%, #FFFFFF 100%) !important;
+  }
+}
+</style>
+<style id="header-twin-1231">
+/* ============================================================
+   [2026-12-31 #55930/#55942/#55947/#55952] 3사이트 헤더 쌍둥이 통일 — iamregent 기준
+   · 컨테이너 max-width 1200px · 좌우 패딩 18px · 높이 76px(+1px 선) = iamregent .hd 와 동일
+   · 로고 높이 58px → 파란 REGENT 글자 실측 19px = iamregent(64px 로고)의 REGENT 19px 와 일치
+   · ← 쇼핑몰 알약 = Fate 와 동일 규격(13.5px·500 · 8px 14px · #F5F8FF · #2547C9 · rgba(59,109,252,.28))
+   · 검색창은 PC(≥1240px)에서 화면 정중앙(1fr · 560px · 1fr 대칭 그리드)
+   ============================================================ */
+.thd-in{ max-width:1200px; padding:6px 18px; min-height:76px; gap:14px; }
+.tbrand{ flex:0 0 auto; }
+.tbrand-logo{ height:60px; }
+.thd-right{ gap:10px; }
+.thd-right .install-pill{ margin-left:0; }
+.shoplink{ font-size:13.5px; font-weight:500; line-height:1.3; padding:8px 14px; border-radius:999px; background:#F5F8FF; border:1px solid rgba(59,109,252,.28); color:#2547C9; }
+.shoplink:hover{ background:#E8EFFF; color:#2547C9; border-color:rgba(59,109,252,.28); }
+@media (min-width:1240px){
+  .thd-in{ display:grid; grid-template-columns:minmax(0,1fr) minmax(0,560px) minmax(0,1fr); column-gap:14px; align-items:center; }
+  .thd-in > .tbrand{ grid-column:1; grid-row:1; justify-self:start; }
+  .thd-in > .sbar{ grid-column:2; grid-row:1; justify-self:center; width:100%; max-width:560px; }
+  .thd-in > .thd-right{ grid-column:3; grid-row:1; justify-self:end; }
+}
+@media (max-width:1000px){ .tbrand-logo{ height:51px; } }
+@media (max-width:760px){
+  .tbrand-logo{ height:38px; }
+  .thd-in{ padding:7px 12px 8px; min-height:0; }
+  .thd-right{ margin-left:auto; }
+  .thd-right .install-pill{ order:0; height:30px; padding:0 9px; font-size:10.5px; }
+}
+</style>
 </head>
 <body>
 
@@ -2856,8 +2922,8 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
       <input class="sbar-in" id="tripSearch" type="search" autocomplete="off" enterkeyhint="search" data-i18n-ph="sb.ph" data-i18n-aria="sb.aria" placeholder="어디로 갈까요? (핫플·꿀팁·교통 검색)" aria-label="핫플·꿀팁·교통 검색">
       <div class="sbar-res" id="tripSearchRes" role="listbox" hidden></div>
     </div>
-    <button type="button" class="install-pill" id="tripInstallPill" onclick="tripInstallTap()"><span data-i18n="pill.install">📲 여행 앱 설치</span></button>
     <div class="thd-right">
+      <button type="button" class="install-pill" id="tripInstallPill" onclick="tripInstallTap()"><span data-i18n="pill.install">📲 여행 앱 설치</span></button>
       <a class="shoplink js-shop-link" href="../?lang=th" data-i18n="hd.shop">← 쇼핑몰</a>
       <div class="lang" role="group" aria-label="Language">
         <button type="button" data-lang="th" onclick="setLang('th',true)" aria-label="ภาษาไทย" title="ภาษาไทย"><span class="fl"><svg viewBox="0 0 24 24" width="24" height="24" aria-hidden="true"><clipPath id="fl-th"><circle cx="12" cy="12" r="12"/></clipPath><g clip-path="url(#fl-th)"><rect width="24" height="24" fill="#A51931"/><rect y="4" width="24" height="16" fill="#F4F5F8"/><rect y="8" width="24" height="8" fill="#2D2A4A"/><circle cx="12" cy="12" r="11.6" fill="none" stroke="rgba(15,23,42,0.10)" stroke-width="0.8"/></g></svg></span></button>
@@ -2925,7 +2991,7 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
     <!-- [2026-12-29] 리젠트 스타일 로컬 시안 ① — 좌우 슬라이드 캐러셀 (중요 알림 · 신규 내용 4장) -->
     <section class="rs-hero" id="rsHero" aria-roledescription="carousel" aria-label="중요 알림 · 신규 소식 슬라이드" data-i18n-aria="rs.car.aria">
       <div class="rs-slides" id="rsSlides">
-        <article class="rs-slide is-active" data-rs-slide="0" role="group" aria-roledescription="slide" aria-label="1 / 4">
+        <article class="rs-slide rs-s1-bright is-active" data-rs-slide="0" role="group" aria-roledescription="slide" aria-label="1 / 4">
           <div class="rs-bg rs-bg-photo rs-bg-01" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
@@ -6403,7 +6469,7 @@ var HSP_SHOP_REC = [
            th: 'จากทางออก 6 สถานีเมียงดงเดินประมาณ 4 นาที — ตรวจตำแหน่งร้านในแผนที่' } },
   { k: 'kpop', ico: '🎤',
     tag: { ko: 'K-POP · SM·YG·HYBE·JYP', en: 'K-POP · SM·YG·HYBE·JYP', th: 'K-POP · SM·YG·HYBE·JYP' },
-    name: { ko: 'K-POP 굿즈 · 공식 스토어', en: 'K-POP Goods · Official Stores', th: 'ของ 굿즈 K-POP · ร้านทางการ' },
+    name: { ko: 'K-POP 굿즈 · 공식 스토어', en: 'K-POP Goods · Official Stores', th: 'สินค้า K-POP · ร้านทางการ' },
     meta: { ko: 'KWANGYA@SEOUL · the SameE · Ktown4u COEX · WITHMUU · 명동 지하상가', en: 'KWANGYA@SEOUL · the SameE · Ktown4u COEX · WITHMUU · Myeongdong mall', th: 'KWANGYA@SEOUL · the SameE · Ktown4u COEX · WITHMUU · ใต้ดินเมียงดง' },
     desc: { ko: 'SM은 성수 KWANGYA@SEOUL(매일 10:30~20:00·무료), YG는 합정 the SameE(10:30~20:00)·명동점이 상설이에요. HYBE는 용산 사옥 1층 기간 한정 팝업(위버스 예약)만, JYP는 서울 매장 없이 FANS SHOP 온라인 판매예요. 여러 기획사 앨범은 Ktown4u COEX(삼성역)·WITHMUU 홍대·명동역 지하상가 앨범숍에서 한 번에 사요.',
             en: 'SM runs KWANGYA@SEOUL in Seongsu (daily 10:30–20:00, free); YG has the SameE in Hapjeong (10:30–20:00) and Myeongdong. HYBE has limited-time pop-ups only, on 1F of its Yongsan HQ (book on Weverse). JYP has no Seoul store — online via FANS SHOP. Albums from many agencies in one stop: Ktown4u COEX (Samseong Stn) · WITHMUU Hongdae (AK PLAZA 2F) · Myeongdong Stn underground mall.',
@@ -8433,6 +8499,8 @@ function rsSyncUI(i) {
     d.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   rsUpdateCount();
+  /* [2026-12-31] 슬라이드 01(밝은 낮 서울)이 활성일 때만 컨트롤을 다크 온 라이트로 — 복제 슬라이드 도착 순간(rsSyncUI에서 idx=0)에도 함께 전환 */
+  var rh = el('rsHero'); if (rh) rh.classList.toggle('light', i === 0);
 }
 function rsGoTrack(targetPos, targetIdx, wrap, user) {
   var tr = rsTrackEl(); if (!tr) return;

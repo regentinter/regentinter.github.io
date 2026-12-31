@@ -967,36 +967,14 @@
   /* ---------- tarot ---------- */
   /* [2026-12-31] 메이저 아르카나 22장 — 정식 카드명 + 미니멀 라인 심볼 + 3D 슬로우 플립(0.8s) + 큰 결론 */
   var TAROT_ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
-  var TAROT_SVG = [
-    '<path d="M14 52c8-16 28-16 36 0"/><path d="M32 12l3.4 9.6L45 25l-9.6 3.4L32 38l-3.4-9.6L19 25l9.6-3.4z"/>',
-    '<path d="M18 48L45 19"/><path d="M41 10l3.6 9.4L54 23l-9.4 3.6L41 36l-3.6-9.4L28 23l9.4-3.6z"/><path d="M14 54h36"/>',
-    '<path d="M40 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z"/><path d="M32 26v18"/><circle cx="32" cy="36" r="2.4" fill="currentColor" stroke="none"/>',
-    '<path d="M12 46l5-24 11 11 4-15 4 15 11-11 5 24z"/><path d="M12 46h40"/><path d="M26 54h12"/>',
-    '<path d="M18 54V24h28v30"/><path d="M10 54h44"/><path d="M24 24V14h16v10"/><path d="M32 32v10"/>',
-    '<circle cx="32" cy="17" r="8"/><path d="M32 25v27"/><path d="M32 40h8M32 48h8"/>',
-    '<path d="M32 52S14 41 14 28a9 9 0 0 1 18-4 9 9 0 0 1 18 4c0 13-18 24-18 24z"/>',
-    '<circle cx="32" cy="34" r="16"/><circle cx="32" cy="34" r="5"/><path d="M32 18v11M32 39v11M16 34h11M37 34h11"/><path d="M20 10h24"/>',
-    '<path d="M14 32c4-9 11-9 18 0s14 9 18 0"/><path d="M14 42c4-9 11-9 18 0s14 9 18 0"/><circle cx="32" cy="32" r="22" opacity=".35"/>',
-    '<path d="M24 16h16l5 10H19z"/><path d="M22 26h20"/><path d="M26 26v24h12V26"/><path d="M32 12v4"/><path d="M32 34v8"/>',
-    '<circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="6"/><path d="M32 13v7M32 44v7M13 32h7M44 32h7M19 19l5 5M40 40l5 5M45 19l-5 5M24 40l-5 5"/>',
-    '<path d="M32 12v38"/><path d="M14 50h36"/><path d="M12 26h40"/><path d="M12 26l-6 11h12z"/><path d="M52 26l-6 11h12z"/>',
-    '<path d="M18 12h28"/><path d="M32 12v14"/><circle cx="32" cy="38" r="8"/><path d="M24 54l8-8 8 8"/>',
-    '<path d="M12 54L44 18"/><path d="M44 18c8 6 10 15 8 23-6-8-14-11-22-11"/>',
-    '<path d="M12 18h16v7a8 8 0 0 1-16 0z"/><path d="M36 40h16v7a8 8 0 0 1-16 0z"/><path d="M28 25c7 0 8 7 8 15"/>',
-    '<path d="M20 24l-7-12 12 5M44 24l7-12-12 5"/><circle cx="32" cy="32" r="12"/><path d="M26 31h.01M38 31h.01"/><path d="M22 54h20"/>',
-    '<path d="M22 56V26h20v30"/><path d="M16 26l6-13h20l6 13"/><path d="M32 33l-4 8h6l-4 8"/>',
-    '<path d="M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z"/>',
-    '<path d="M40 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z"/><path d="M47 19l2.2 5.8L55 27l-5.8 2.2L47 35l-2.2-5.8L39 27l5.8-2.2z"/>',
-    '<circle cx="32" cy="32" r="11"/><path d="M32 9v7M32 48v7M9 32h7M48 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5"/>',
-    '<path d="M13 42l28-17 10 10-28 17z"/><path d="M13 42l-5 9 10-2"/><path d="M47 12l4 4M51 25h4"/>',
-    '<circle cx="32" cy="32" r="18"/><path d="M14 32h36"/><path d="M32 14c8 8 8 28 0 36M32 14c-8 8-8 28 0 36"/>'
-  ];
+  /* [2026-12-31 #55967] 실제 1909 라이더-웨이트-스미스(Rider-Waite-Smith) 메이저 아르카나 22장 공개 도메인 일러스트
+     — tarot/ar00.webp … ar21.webp (360×620, WebP q80). 역방향은 CSS에서 180° 회전. */
+  function tarotArtUrl(n) { return 'tarot/ar' + (n < 10 ? '0' : '') + n + '.webp'; }
   function tarotFrontHtml(n, rev) {
+    var nm = esc(t('tr.name.' + n));
     return '<div class="ks-tf-front' + (rev ? ' rev' : '') + '">' +
-      '<small class="ks-tnum">' + TAROT_ROMAN[n] + '</small>' +
-      '<svg class="ks-tsym" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TAROT_SVG[n] || '') + '</svg>' +
-      '<b class="ks-tnm">' + esc(t('tr.name.' + n)) + '</b>' +
-      '<em class="ks-tdir">' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</em>' +
+      '<div class="ks-tart-frame"><img class="ks-tart" src="' + tarotArtUrl(n) + '" alt="' + nm + '" width="360" height="620" decoding="async" draggable="false"></div>' +
+      '<div class="ks-tart-cap"><small class="ks-tnum">' + TAROT_ROMAN[n] + '</small><b class="ks-tnm">' + nm + '</b><em class="ks-tdir">' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</em></div>' +
       '</div>';
   }
   function ensureTarot(P) {
@@ -1012,7 +990,7 @@
     ['tr.t1', 'tr.t2', 'tr.t3'].forEach(function (k, i) {
       var c = deck[i], on = pick === i;
       if (on) {
-        /* 고른 카드 — 탭하면 0.8초 3D rotateY(180deg) 뒤집혀 앞면(로마숫자·심볼·정식 카드명·방향 배지) 공개 */
+        /* 고른 카드 — 탭하면 1.1초 3D rotateY(180deg) 뒤집혀 앞면(실제 라이더-웨이트 일러스트 + 로마숫자·정식 카드명·방향 배지) 공개 */
         h += '<button type="button" class="ks-tcard ks-tcard-flip is-picked" onclick="KS.pickTarot(' + i + ')" aria-label="' + esc(t(k) + ' · ' + t('tr.name.' + c.card) + ' · ' + t(c.rev ? 'tr.reversed' : 'tr.upright')) + '">' +
           '<div class="ks-tflip">' +
             '<div class="ks-tf-back" aria-hidden="true"><i>✦</i><em>' + esc(t(k)) + '</em></div>' +
@@ -1025,14 +1003,30 @@
     h += '</div>';
     if (pick !== null) {
       var c = deck[pick], rev = c.rev, n = c.card;
-      /* 카드 뒤집힘이 끝나는 0.8초 뒤 리딩이 아래에서 부드럽게 열린다 — 키커 → 카드명 → 키워드 → 큰 결론 → 다시 뽑기 */
+      /* [2026-12-31 #55967] 1.1초 3D 플립이 끝난 뒤(1.1s) 리딩이 부드럽게 열린다 —
+         키커 → 카드명(17px·600) → 로마숫자·방향 → 키워드 알약 → 큰 결론(21px·600) →
+         오늘의 흐름 → 관계·일/학업·돈(학생은 공부·학교/용돈 문구로 자동 교체) → 오늘 실천 1가지 → 다시 뽑기 */
+      var kw = t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n);
+      var concl = t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n);
+      var flow = t(rev ? 'tr.revflow.' + n : 'tr.upflow.' + n);
+      var rel = t(rev ? 'tr.revrel.' + n : 'tr.uprel.' + n);
+      var wrk = t(rev ? 'tr.revwork.' + n : 'tr.upwork.' + n);
+      var mny = t(rev ? 'tr.revmoney.' + n : 'tr.upmoney.' + n);
+      var act = t(rev ? 'tr.revact.' + n : 'tr.upact.' + n);
       h += '<div class="ks-tres ks-tres-live">' +
         '<div class="ks-tinfo ks-treveal">' +
           '<span class="ks-tkick">' + esc(t('tr.picked')) + '</span>' +
           '<h3 class="ks-tname">' + esc(t('tr.name.' + n)) + '</h3>' +
           '<span class="ks-tmeta">' + esc(TAROT_ROMAN[n]) + ' · ' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</span>' +
-          '<span class="kw">' + esc(t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n)) + '</span>' +
-          '<p class="ks-tconcl">' + esc(t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n)) + '</p>' +
+          '<span class="kw">' + esc(kw) + '</span>' +
+          '<p class="ks-tconcl">' + esc(concl) + '</p>' +
+          '<section class="ks-tflow"><h4>' + esc(t('tr.flowT')) + '</h4><p>' + esc(flow) + '</p></section>' +
+          '<div class="ks-tgrid">' +
+            '<div class="ks-titem"><span class="ks-tlab">' + esc(t('tr.relT')) + '</span><p>' + esc(rel) + '</p></div>' +
+            '<div class="ks-titem"><span class="ks-tlab">' + esc(t('tr.workT')) + '</span><p>' + esc(wrk) + '</p></div>' +
+            '<div class="ks-titem"><span class="ks-tlab">' + esc(t('tr.moneyT')) + '</span><p>' + esc(mny) + '</p></div>' +
+          '</div>' +
+          '<section class="ks-tact"><span class="ks-tactk">' + esc(t('tr.actT')) + '</span><p>' + esc(act) + '</p></section>' +
           '<div class="ks-chiprow"><button type="button" class="ks-ghost" onclick="KS.redrawTarot()">↺ ' + esc(t('tr.redraw')) + '</button></div>' +
         '</div></div>';
     }
