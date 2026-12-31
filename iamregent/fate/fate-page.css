@@ -944,3 +944,59 @@ html[lang="en"] #fStage{ --ed-prose-lh:1.65; }
   #fStage .ks-pillars{ margin-top:24px; }
   #fStage .ks-pil{ padding:14px 4px; }
 }
+
+/* ============================================================
+   [2026-12-31] v43 — 타로 3D 슬로우 플립(0.8s) · 큰 결론(20~22px 600) · 푸터 4번째 열 흰 배지
+   ============================================================ */
+.ks-tcard-flip{ display:block !important; padding:0 !important; background:transparent !important; overflow:visible !important; border-radius:16px; box-shadow:0 18px 34px -24px rgba(6,95,70,.55) !important; }
+.ks-tcard-flip::before, .ks-tcard-flip::after{ display:none !important; }
+.ks-tcard-flip:hover{ transform:none; }
+.ks-tflip{ position:relative; display:block; width:100%; height:100%; border-radius:16px; transform-style:preserve-3d; -webkit-transform-style:preserve-3d; animation:ksTarotFlip .8s cubic-bezier(.2,.65,.25,1) both; }
+@keyframes ksTarotFlip{ from{ transform:rotateY(0deg); } to{ transform:rotateY(180deg); } }
+.ks-tf-back, .ks-tf-front{ position:absolute; inset:0; border-radius:16px; display:flex; flex-direction:column; align-items:center; justify-content:center; gap:6px; overflow:hidden; backface-visibility:hidden; -webkit-backface-visibility:hidden; }
+.ks-tf-back{ background:linear-gradient(160deg,#065F46 0%,#047857 55%,#064E3B 100%); color:#FFFFFF; }
+.ks-tf-back::before{ content:""; position:absolute; inset:7px; border-radius:11px; border:1.5px solid rgba(253,193,33,.75); pointer-events:none; }
+.ks-tf-back i{ font-style:normal; font-size:30px; line-height:1; color:#FDE68A; }
+.ks-tf-back em{ font-style:normal; font-size:12.5px; font-weight:500; letter-spacing:.02em; line-height:1.4; opacity:.95; }
+.ks-tf-front{ transform:rotateY(180deg); background:linear-gradient(165deg,#FFFEF8 0%,#F0FDF4 100%); border:1.5px solid #10B981; color:#065F46; padding:10px 8px; box-shadow:inset 0 0 0 3px #FFFFFF, inset 0 0 0 4px #A7F3D0; }
+.ks-tcard .ks-tf-front .ks-tnum{ font-family:'Inter',sans-serif; font-size:12px; font-weight:600; letter-spacing:.14em; color:#059669; line-height:1.2; }
+.ks-tsym{ width:52%; max-width:92px; height:auto; aspect-ratio:1/1; color:#059669; flex:0 0 auto; }
+.ks-tf-front.rev .ks-tsym{ transform:rotate(180deg); }
+.ks-tcard .ks-tf-front .ks-tnm{ font-size:13px; font-weight:600; color:#0F172A; line-height:1.3; text-align:center; word-break:keep-all; overflow-wrap:anywhere; opacity:1; }
+html[lang="th"] .ks-tcard .ks-tf-front .ks-tnm{ line-height:1.45; }
+.ks-tf-front .ks-tdir{ font-style:normal; font-size:12px; font-weight:600; line-height:1.5; padding:2px 9px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; }
+.ks-tf-front.rev .ks-tdir{ background:#FFF7ED; border-color:#FED7AA; color:#B45309; }
+.ks-tcard.is-idle{ opacity:.40; filter:saturate(.55); transform:none !important; }
+.ks-tcard.is-idle:hover{ opacity:.68; transform:none !important; }
+.ks-tcard.is-picked{ cursor:default; }
+
+/* 리딩 — 키커 → 카드명(16~18px 600) → 키워드 알약 → 큰 결론(20~22px 600 #0F172A lh 1.5) → 다시 뽑기 */
+#fStage .ks-tres-live{ display:block; margin-top:20px; }
+#fStage .ks-tres-live .ks-tinfo{ animation:ksTarotReveal .5s cubic-bezier(.2,.65,.25,1) .8s both; }
+@keyframes ksTarotReveal{ from{ opacity:0; transform:translateY(12px); } to{ opacity:1; transform:none; } }
+#fStage .ks-tres .ks-tinfo .ks-tkick{ display:block; margin:0 0 4px; font-size:12.5px; font-weight:600; letter-spacing:.02em; color:#059669; line-height:1.45; }
+#fStage .ks-tres .ks-tinfo h3.ks-tname{ margin:0 0 2px; font-size:17px; font-weight:600; color:#0F172A; letter-spacing:-.01em; line-height:1.35; }
+#fStage .ks-tres .ks-tinfo .ks-tmeta{ display:block; margin:0 0 10px; font-size:12.5px; font-weight:500; color:#64748B; line-height:1.5; }
+#fStage .ks-tres .ks-tinfo .kw{ display:inline-block; margin:0 0 14px; padding:4px 13px; border-radius:999px; background:#ECFDF5; border:1px solid #A7F3D0; color:#047857; font-size:13px; font-weight:500; line-height:1.55; }
+#fStage .ks-tres .ks-tinfo p.ks-tconcl{ margin:0 0 16px !important; font-size:21px !important; font-weight:600 !important; color:#0F172A !important; line-height:1.5 !important; letter-spacing:-.01em; word-break:keep-all; }
+html[lang="th"] #fStage .ks-tres .ks-tinfo p.ks-tconcl{ line-height:1.7 !important; }
+html[lang="en"] #fStage .ks-tres .ks-tinfo p.ks-tconcl{ letter-spacing:0; }
+@media (max-width:640px){
+  #fStage .ks-tres .ks-tinfo p.ks-tconcl{ font-size:20px !important; }
+  #fStage .ks-tres-live{ margin-top:12px; }
+  .ks-tcard .ks-tf-front .ks-tnm{ font-size:12px; }
+  .ks-tf-back em{ font-size:12px; }
+  .ks-tf-front{ padding:8px 6px; gap:4px; }
+  .ks-tsym{ width:46%; }
+}
+@media (prefers-reduced-motion: reduce){
+  .ks-tflip{ animation:none !important; transform:rotateY(180deg); }
+  #fStage .ks-tres-live .ks-tinfo{ animation:none !important; }
+}
+
+/* 푸터 4번째 열 — I am Trip Regent 푸터와 같은 흰 배지(10px 라운드 · #FFFFFF) · Fate = 에메랄드 #10B981 */
+.tbrand-txt{ display:inline-flex; align-items:baseline; }
+.tb-i, .tb-r{ color:#059669; }
+.tb-fate{ color:#10B981; }
+footer.fta .fta-brand{ display:flex; flex-wrap:wrap; align-items:center; gap:8px; }
+footer.fta .fta-brand .tbrand-txt{ display:inline-flex; align-items:baseline; background:#FFFFFF; border-radius:10px; padding:3px 10px 4px; font-weight:700; font-size:14.5px; letter-spacing:-.01em; line-height:1.25; box-shadow:0 4px 12px rgba(0,0,0,.18); }

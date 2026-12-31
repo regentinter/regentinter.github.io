@@ -403,8 +403,18 @@
   }
 
   // ---------------- clustering ----------------
+  /* [2026-12-31] 선택한 장소의 휴장·마감·주의 경고 — 핫플 카드 배지(IA_SPOT_META)를 플래너에도 그대로 표시 */
+  function spotWarnText(id) {
+    var Lg = L(), out = [];
+    try {
+      var M = w.IA_SPOT_META && w.IA_SPOT_META[id];
+      if (M && M.badges) M.badges.forEach(function (b) { if (b && b.tone === 'warn' && b.t) out.push(hl(b.t)); });
+    } catch (e) {}
+    if (id === 'gyeongbok') out.push(Lg === 'en' ? 'Last entry 16:00 (winter)' : (Lg === 'th' ? 'เข้าสุดท้าย 16:00 (ฤดูหนาว)' : '최종입장 16:00 (겨울)'));
+    return out.join(' · ');
+  }
   function nodeFromSpot(s, must) {
-    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, durMin: +s.durMin || 0, actType: s.actType || '', meal: s.meal || '', kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko), naverUrl: s.naverUrl || '', googleUrl: s.googleUrl || '' };
+    return { id: s.id, cat: s.cat, must: !!must, name: s.name, area: s.area, addr: s.addr, lat: s.lat, lng: s.lng, durMin: +s.durMin || 0, actType: s.actType || '', meal: s.meal || '', kakaoToUrl: s.kakaoToUrl || kakaoTo(s.name.ko, s.lat, s.lng), kakaoUrl: s.kakaoUrl || kakaoSearch(s.name.ko), naverUrl: s.naverUrl || '', googleUrl: s.googleUrl || '', warn: spotWarnText(s.id) };
   }
 
   function clusterNodes(nodes, hotel, maxClusters) {
@@ -434,21 +444,18 @@
       clusters[bi] = clusters[bi].concat(clusters[bj]);
       clusters.splice(bj, 1);
     }
-    var changed = true;
-    while (changed && clusters.length < maxClusters) {
-      changed = false;
-      var bigI = -1, bigN = 0;
+    /* [2026-12-31] 날짜 균등 분배 — 4박3일·6곳에서 Day 3 이 통째로 비던 버그 수정.
+       기존: 큰 덩어리(4곳 이상)만 쪼갬 → 6곳이 2덩어리로 남아 3일째가 0곳.
+       수정: 클러스터가 목표 일수(maxClusters)에 닿을 때까지 가장 큰 덩어리를 절반으로 계속 나눈다 (2곳 이상이면 분할). */
+    while (clusters.length < maxClusters) {
+      var bigI = -1, bigN = 1;
       clusters.forEach(function (c, k) { if (c.length > bigN) { bigN = c.length; bigI = k; } });
-      if (bigN >= 4) {
-        var c0 = clusters[bigI], cen = centroid(c0), fi = 0, fd = -1;
-        c0.forEach(function (n, k) { var dm = distM(cen, n); if (dm > fd) { fd = dm; fi = k; } });
-        var seed = c0.splice(fi, 1)[0], newC = [seed], remain = [];
-        c0.forEach(function (n) { if (distM(seed, n) < distM(cen, n)) newC.push(n); else remain.push(n); });
-        clusters[bigI] = remain;
-        clusters.push(newC);
-        clusters = clusters.filter(function (c) { return c.length > 0; });
-        changed = true;
-      }
+      if (bigI < 0) break;
+      var c0 = clusters[bigI], cen = centroid(c0);
+      var srt = c0.slice().sort(function (a, b) { return distM(cen, b) - distM(cen, a); });
+      var half = Math.ceil(srt.length / 2);
+      clusters[bigI] = srt.slice(0, half);
+      clusters.push(srt.slice(half));
     }
     return clusters;
   }
@@ -528,6 +535,7 @@
     if (a) out.push('<span class="pl-mbadge pl-mbadge-act" data-pl-act="' + h(s.actType) + '">' + a.ico + ' ' + h(a.label[Lg] || a.label.ko) + '</span>');
     var m = P_MEAL[s.meal];
     if (m) out.push('<span class="pl-mbadge pl-mbadge-meal" data-pl-mealtype="' + h(s.meal) + '">' + m.ico + ' ' + h(m.label[Lg] || m.label.ko) + '</span>');
+    if (s.warn) out.push('<span class="pl-mbadge pl-mbadge-warn" data-pl-warn="1">⚠️ ' + h(s.warn) + '</span>');
     return out.length ? '<div class="pl-badges">' + out.join('') + '</div>' : '';
   }
 

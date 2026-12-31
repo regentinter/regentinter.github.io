@@ -208,6 +208,14 @@
    }
   },
   {
+   "k": "chungcheong",
+   "label": {
+    "ko": "충청권",
+    "en": "Chungcheong",
+    "th": "ชุงชอง"
+   }
+  },
+  {
    "k": "busan",
    "label": {
     "ko": "부산권",

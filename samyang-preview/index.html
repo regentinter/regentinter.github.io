@@ -610,6 +610,12 @@ html[data-ui-lang="ko"] .foot .ft-hours,html[data-ui-lang="ko"] .foot .ft-links 
 .line-fab{position:fixed;right:22px;bottom:22px;z-index:120;display:inline-flex;align-items:center;gap:8px;background:var(--green);color:#fff;border:0;border-radius:999px;padding:11px 16px 11px 12px;font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:13px;font-weight:600;letter-spacing:.02em;cursor:pointer;box-shadow:0 10px 24px rgba(6,199,85,.30),0 2px 6px rgba(31,43,123,.10);transition:transform .15s,background .15s}
 .line-fab:hover{background:#05B34C;transform:translateY(-1px)}
 .line-fab svg{width:22px;height:22px;flex:0 0 auto}
+/* [2026-12-31] 자동 팝업 대신 우하단 조용한 칩 · 데모 스페셜오더 폼 숨김 */
+.ev-fab{position:fixed;right:22px;bottom:84px;z-index:119;display:inline-flex;align-items:center;gap:7px;background:#FFFFFF;color:#1F2B7B;border:1px solid #D5DDF7;border-radius:999px;padding:8px 14px 8px 11px;font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif;font-size:12px;font-weight:600;line-height:1.4;letter-spacing:.01em;cursor:pointer;box-shadow:0 6px 18px rgba(31,43,123,.14)}
+.ev-fab:hover{border-color:#9DB4F7;background:#F6F9FF}
+.ev-fab-dot{font-size:14px;line-height:1}
+#special, a[href="#special"]{display:none !important}
+@media (max-width:760px){ .ev-fab{right:14px;bottom:74px;font-size:12px;padding:7px 12px 7px 9px} }
 .line-pop{position:fixed;right:22px;bottom:82px;z-index:121;width:min(320px,calc(100vw - 32px));background:#fff;border:1px solid var(--line);border-radius:18px;box-shadow:0 20px 50px rgba(31,43,123,.18);padding:18px 18px 16px;display:none}
 .line-pop.open{display:block}
 .lp-top{display:flex;align-items:center;gap:10px;margin-bottom:8px}
@@ -1926,21 +1932,21 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       specTitle: 'ข้อมูลจำเพาะอย่างเป็นทางการ',
       warrantyTitle: 'ลงทะเบียนสินค้าของแท้ & รับประกัน 3 ปี',
       warrantyBody: 'ลงทะเบียนเลนส์ Samyang ของแท้กับ LK Samyang — ตามนโยบายการรับประกันของ LK Samyang (มีผล 1 สิงหาคม 2026) เลนส์ที่ซื้อจากตัวแทนขายของ LK Samyang ตั้งแต่วันที่ดังกล่าวและลงทะเบียนสินค้าของแท้แล้ว จะได้รับการรับประกันจากผู้ผลิต LK Samyang 3 ปีนับจากวันที่ซื้อ (ทุกประเทศนอกยุโรป รวมประเทศไทย) หลังการซ่อม สินค้ายังคงได้รับความคุ้มครองจนครบกำหนดเดิม · เงื่อนไขเป็นไปตามนโยบายของ LK Samyang',
-      warrantyBtnGlobal: 'การรับประกันบน SAMYANG Global →',
+      warrantyBtnGlobal: 'การรับประกันบน LK Samyang Global Store →',
       warrantyBtnReg: 'หน้าลงทะเบียนสินค้า LK Samyang →',
-      warrantyNote: '※ การลงทะเบียนสินค้าและการรับประกันดำเนินการผ่าน SAMYANG Global (global.samyanglens.com) — เงื่อนไขเป็นไปตามนโยบายของ LK Samyang',
+      warrantyNote: '※ การลงทะเบียนสินค้าและการรับประกันดำเนินการผ่าน LK Samyang Global Store (global.samyanglens.com) — เงื่อนไขเป็นไปตามนโยบายของ LK Samyang',
       badgeWarranty: 'รับประกัน 3 ปี',
       badgeDhl: 'ส่งตรงจากเกาหลี DHL · โปรโมชันเปิดตัวระยะจำกัด',
-      badgeReg: 'ลงทะเบียนของแท้ SAMYANG Global',
+      badgeReg: 'ลงทะเบียนของแท้ LK Samyang Global Store',
       priceRefLabel: 'ราคาตลาดอ้างอิง (ราคาขายจะยืนยันภายหลัง)',
       priceSoon: 'ราคา · รอประกาศ',
-      usdRefLabel: 'SAMYANG Global',
+      usdRefLabel: 'LK Samyang Global Store',
       usdRefLabelUS: 'ราคาอ้างอิงสหรัฐฯ (B&H/Rokinon)',
       usdLine: function(usd, mid, fx){ return 'USD $' + usd + ' · ≈ ฿' + mid + ' (อัตรากลางวันนี้) · FX-protected ฿' + fx + ' · ราคาอ้างอิงก่อนยืนยันราคาขาย'; },
       launchNote: 'คาดว่าจะวางจำหน่าย ก.พ. 2027 · รอประกาศกำหนดการทางการ',
       specTbaNote: 'TBA = LK Samyang จะประกาศอย่างเป็นทางการเมื่อวางจำหน่าย',
       tbaWord: 'รอประกาศ',
-      globalView: 'ดูสินค้านี้บน SAMYANG Global →',
+      globalView: 'ดูสินค้านี้บน LK Samyang Global Store →',
       galleryLabel: 'รูปสินค้า',
       launchEvent: 'โปรโมชันเปิดตัวระยะจำกัด',
       samplesTitle: 'ภาพถ่ายจากเลนส์จริง',
@@ -1970,7 +1976,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       guidePayT: 'ชำระเงิน (PromptPay QR · ค่าธรรมเนียม 0%)',
       guidePayB: 'ชำระผ่าน PromptPay QR โดยตรง (ค่าธรรมเนียมแพลตฟอร์ม 0%) — หลังรับคำสั่งซื้อ เราจะส่งรายละเอียด PromptPay QR / บัญชีนิติบุคคลทาง LINE หรืออีเมล ขั้นตอนนี้ยังไม่มีการเรียกเก็บเงิน',
       guideRegT: 'ลงทะเบียนสินค้าของแท้ & รับประกัน 3 ปี',
-      guideRegB: 'สินค้าที่ซื้อตั้งแต่วันที่ 1 สิงหาคม 2026 และลงทะเบียนของแท้กับ LK Samyang (SAMYANG Global) รับประกัน 3 ปีนับจากวันที่ซื้อ (นอกยุโรป)',
+      guideRegB: 'สินค้าที่ซื้อตั้งแต่วันที่ 1 สิงหาคม 2026 และลงทะเบียนของแท้กับ LK Samyang Global Store รับประกัน 3 ปีนับจากวันที่ซื้อ (นอกยุโรป)',
       guideTaxT: 'ใบกำกับภาษี & การคืนสินค้า',
       guideTaxB: 'ลูกค้าบริษัทขอใบกำกับภาษีได้ตอนสั่งซื้อ — หากสินค้ามีปัญหาจากการขนส่ง แจ้งภายใน 14 วัน เราจะแนะนำขั้นตอนเปลี่ยน/คืนสินค้า',
       guideRegCtaT: 'การลงทะเบียนสินค้าของแท้คือเงื่อนไขของประกัน 3 ปี',
@@ -2072,21 +2078,21 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       specTitle: 'Official Specifications',
       warrantyTitle: 'Genuine Registration & 3-Year Warranty',
       warrantyBody: 'Register your genuine Samyang lens with LK Samyang. Under the LK Samyang warranty policy (effective 1 August 2026), registered lenses bought from an LK Samyang sales partner on or after that date are covered by the LK Samyang manufacturer warranty for 3 years from the date of purchase (all countries outside Europe, including Thailand). After a repair, the product remains covered for the remainder of the original warranty period. Terms follow LK Samyang policy.',
-      warrantyBtnGlobal: 'Warranty on SAMYANG Global →',
+      warrantyBtnGlobal: 'Warranty on LK Samyang Global Store →',
       warrantyBtnReg: 'LK Samyang product registration →',
-      warrantyNote: '※ Product registration and warranty are handled through SAMYANG Global (global.samyanglens.com) — terms follow LK Samyang policy.',
+      warrantyNote: '※ Product registration and warranty are handled through LK Samyang Global Store (global.samyanglens.com) — terms follow LK Samyang policy.',
       badgeWarranty: '3-Year Warranty',
       badgeDhl: 'Korea DHL Direct · Limited-Time Launch Event',
       badgeReg: 'Genuine Product Registration',
       priceRefLabel: 'Reference market price (selling price to be confirmed)',
       priceSoon: 'Price · To be announced',
-      usdRefLabel: 'SAMYANG Global',
+      usdRefLabel: 'LK Samyang Global Store',
       usdRefLabelUS: 'US Ref. (B&H/Rokinon)',
       usdLine: function(usd, mid, fx){ return 'USD $' + usd + ' · ≈ ฿' + mid + ' (today’s mid-market rate) · FX-protected ฿' + fx + ' · indicative, final selling price to be confirmed'; },
       launchNote: 'Expected Feb 2027 · official schedule to be confirmed',
       specTbaNote: 'TBA = to be announced by LK Samyang at launch',
       tbaWord: 'TBA',
-      globalView: 'View this lens on SAMYANG Global →',
+      globalView: 'View this lens on LK Samyang Global Store →',
       galleryLabel: 'Product photos',
       launchEvent: 'Limited-Time Launch Event',
       samplesTitle: 'Real photo samples',
@@ -2116,7 +2122,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       guidePayT: 'Payment (PromptPay QR · 0% fee)',
       guidePayB: 'Pay directly by PromptPay QR (0% platform fee). After your order is received we send PromptPay QR / corporate bank transfer details via LINE or email — nothing is charged at this step.',
       guideRegT: 'Genuine registration & 3-year warranty',
-      guideRegB: 'Products bought on or after 1 August 2026 and registered with LK Samyang (SAMYANG Global) are covered by a 3-year warranty from the purchase date (outside Europe).',
+      guideRegB: 'Products bought on or after 1 August 2026 and registered with LK Samyang Global Store are covered by a 3-year warranty from the purchase date (outside Europe).',
       guideTaxT: 'Tax invoice (ใบกำกับภาษี) & returns',
       guideTaxB: 'Business customers can request a tax invoice (ใบกำกับภาษี) at checkout. Report any shipping damage within 14 days and we will guide you through the exchange or return.',
       guideRegCtaT: 'Genuine registration is the basis of your 3-year warranty',
@@ -2218,21 +2224,21 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       specTitle: '공식 사양표',
       warrantyTitle: '정품 등록 & 3년 보증',
       warrantyBody: '삼양 정품 렌즈를 LK삼양에 등록해 주세요. 2026년 8월 1일 시행된 LK삼양 보증 정책에 따라, 같은 날 이후 LK삼양 판매 파트너를 통해 구매하고 정품 등록한 제품은 LK삼양 제조사 보증으로 구매일로부터 3년간 보증됩니다(유럽 외 모든 국가, 태국 포함). 수리 후에도 남은 보증 기간 동안 보증이 이어집니다. 조건은 LK삼양 정책을 따릅니다.',
-      warrantyBtnGlobal: 'SAMYANG Global 보증 안내 →',
+      warrantyBtnGlobal: 'LK Samyang Global Store 보증 안내 →',
       warrantyBtnReg: 'LK삼양 정품 등록 페이지 →',
-      warrantyNote: '※ 정품 등록과 보증은 SAMYANG Global(global.samyanglens.com)에서 진행하며, 조건은 LK삼양 정책을 따릅니다.',
+      warrantyNote: '※ 정품 등록과 보증은 LK Samyang Global Store(global.samyanglens.com)에서 진행하며, 조건은 LK삼양 정책을 따릅니다.',
       badgeWarranty: '3년 보증',
       badgeDhl: '한국 DHL 직배송 · 한시적 런칭 이벤트',
       badgeReg: '글로벌 정품 등록',
       priceRefLabel: '시장 참고가 (판매가 확정 전)',
       priceSoon: '가격 · 추후 공지',
-      usdRefLabel: 'SAMYANG Global',
+      usdRefLabel: 'LK Samyang Global Store',
       usdRefLabelUS: '미국 참고가 (B&H/Rokinon)',
       usdLine: function(usd, mid, fx){ return 'USD $' + usd + ' · ≈ ฿' + mid + ' (오늘 미드마켓 기준) · FX 보호 ฿' + fx + ' · 참고용, 최종 판매가 확정 전'; },
       launchNote: '2027년 2월 출시 예정 · 공식 일정 확인 중',
       specTbaNote: 'TBA = LK삼양이 출시 시 공식 공지',
       tbaWord: '추후 공개',
-      globalView: 'SAMYANG Global에서 이 렌즈 보기 →',
+      globalView: 'LK Samyang Global Store에서 이 렌즈 보기 →',
       galleryLabel: '제품 사진',
       launchEvent: '한시적 런칭 이벤트',
       samplesTitle: '실제 촬영 샘플',
@@ -2262,7 +2268,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       guidePayT: '결제 (PromptPay QR · 수수료 0%)',
       guidePayB: 'PromptPay QR로 직접 결제합니다(플랫폼 수수료 0%). 주문 접수 후 법인 계좌 / PromptPay QR 안내를 LINE·이메일로 보내드리며, 이 단계에서는 결제되지 않습니다.',
       guideRegT: '정품 등록 & 3년 보증',
-      guideRegB: '2026년 8월 1일 이후 구매하고 LK삼양(SAMYANG Global)에 정품 등록한 제품은 구매일로부터 3년 보증됩니다(유럽 외 국가).',
+      guideRegB: '2026년 8월 1일 이후 구매하고 LK Samyang Global Store에 정품 등록한 제품은 구매일로부터 3년 보증됩니다(유럽 외 국가).',
       guideTaxT: '세금계산서(ใบกำกับภาษี) · 반품 안내',
       guideTaxB: '사업자 고객은 주문 시 세금계산서(ใบกำกับภาษี)를 요청할 수 있습니다. 도착 불량은 14일 이내 신고해 주시면 교환·반품 절차를 안내해 드립니다.',
       guideRegCtaT: '정품 등록이 3년 보증의 기준입니다',
@@ -3370,7 +3376,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   }
 
   /* =====================================================================
-     SPECIAL ORDER (demo)
+     SPECIAL ORDER (hidden 2026-12-31 — demo form off live view)
      ===================================================================== */
   function initSpecial(){
     var form = $('#specialForm');
@@ -3863,11 +3869,11 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       <article class="sup-card" data-sup-card="register">
         <div class="sup-kicker">01 · GENUINE REGISTRATION · 3-YEAR WARRANTY</div>
         <h3><span data-lang="th">ลงทะเบียนสินค้าของแท้ &amp; รับประกัน 3 ปี</span><span data-lang="en">Genuine Registration &amp; 3-Year Warranty</span><span data-lang="ko">정품 등록 &amp; 3년 보증</span></h3>
-        <p><span data-lang="th">ลงทะเบียนเลนส์ Samyang ของแท้กับ LK Samyang (SAMYANG Global) — สินค้าที่ซื้อจาก SAMYANG Global ได้รับการรับประกันจากผู้ผลิต SAMYANG 3 ปีนับจากวันที่ซื้อ (ทุกประเทศนอกยุโรป รวมประเทศไทย) หลังการซ่อม สินค้ายังคงได้รับความคุ้มครองจนครบกำหนดเดิม</span><span data-lang="en">Register your genuine Samyang lens with LK Samyang (SAMYANG Global). Products purchased from SAMYANG Global are covered by the SAMYANG manufacturer warranty for 3 years from the date of purchase (all countries outside Europe, including Thailand). After a repair, the product remains covered for the remainder of the original warranty period.</span><span data-lang="ko">삼양 정품 렌즈를 LK삼양(SAMYANG Global)에 등록해 주세요. SAMYANG Global에서 구매한 제품은 SAMYANG 제조사 보증으로 구매일로부터 3년간 보증됩니다(유럽 외 모든 국가, 태국 포함). 수리 후에도 남은 보증 기간 동안 보증이 이어집니다.</span></p>
-        <p class="sup-small"><span data-lang="th">※ การลงทะเบียนสินค้าและการรับประกันดำเนินการผ่าน SAMYANG Global (global.samyanglens.com) — เงื่อนไขเป็นไปตามนโยบายของ LK Samyang</span><span data-lang="en">※ Product registration and warranty are handled through SAMYANG Global (global.samyanglens.com) — terms follow LK Samyang policy.</span><span data-lang="ko">※ 정품 등록과 보증은 SAMYANG Global(global.samyanglens.com)에서 진행하며, 조건은 LK삼양 정책을 따릅니다.</span></p>
-        <a class="btn btn-primary sup-cta" data-lang="th" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">รับประกัน 3 ปีบน SAMYANG Global (global.samyanglens.com) →</a>
-        <a class="btn btn-primary sup-cta" data-lang="en" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">Warranty on SAMYANG Global (global.samyanglens.com) →</a>
-        <a class="btn btn-primary sup-cta" data-lang="ko" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">SAMYANG Global 정품 보증 안내 (global.samyanglens.com) →</a>
+        <p><span data-lang="th">ลงทะเบียนเลนส์ Samyang ของแท้กับ LK Samyang Global Store — สินค้าที่ซื้อจาก LK Samyang Global Store ได้รับการรับประกันจากผู้ผลิต SAMYANG 3 ปีนับจากวันที่ซื้อ (ทุกประเทศนอกยุโรป รวมประเทศไทย) หลังการซ่อม สินค้ายังคงได้รับความคุ้มครองจนครบกำหนดเดิม</span><span data-lang="en">Register your genuine Samyang lens with LK Samyang Global Store. Products purchased from LK Samyang Global Store are covered by the SAMYANG manufacturer warranty for 3 years from the date of purchase (all countries outside Europe, including Thailand). After a repair, the product remains covered for the remainder of the original warranty period.</span><span data-lang="ko">삼양 정품 렌즈를 LK Samyang Global Store에 등록해 주세요. LK Samyang Global Store에서 구매한 제품은 SAMYANG 제조사 보증으로 구매일로부터 3년간 보증됩니다(유럽 외 모든 국가, 태국 포함). 수리 후에도 남은 보증 기간 동안 보증이 이어집니다.</span></p>
+        <p class="sup-small"><span data-lang="th">※ การลงทะเบียนสินค้าและการรับประกันดำเนินการผ่าน LK Samyang Global Store (global.samyanglens.com) — เงื่อนไขเป็นไปตามนโยบายของ LK Samyang</span><span data-lang="en">※ Product registration and warranty are handled through LK Samyang Global Store (global.samyanglens.com) — terms follow LK Samyang policy.</span><span data-lang="ko">※ 정품 등록과 보증은 LK Samyang Global Store(global.samyanglens.com)에서 진행하며, 조건은 LK삼양 정책을 따릅니다.</span></p>
+        <a class="btn btn-primary sup-cta" data-lang="th" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">รับประกัน 3 ปีบน LK Samyang Global Store (global.samyanglens.com) →</a>
+        <a class="btn btn-primary sup-cta" data-lang="en" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">Warranty on LK Samyang Global Store (global.samyanglens.com) →</a>
+        <a class="btn btn-primary sup-cta" data-lang="ko" href="https://global.samyanglens.com/pages/warranty" target="_blank" rel="noopener">LK Samyang Global Store 정품 보증 안내 (global.samyanglens.com) →</a>
         <a class="btn btn-ghost sup-cta" data-reg-link data-lang="th" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">หน้าลงทะเบียนสินค้า LK Samyang (สำนักงานใหญ่) →</a>
         <a class="btn btn-ghost sup-cta" data-reg-link data-lang="en" href="https://www.lksamyang.com/en/support/register" target="_blank" rel="noopener">LK Samyang HQ Product Registration →</a>
         <a class="btn btn-ghost sup-cta" data-reg-link data-lang="ko" href="https://www.lksamyang.com/ko/support/register" target="_blank" rel="noopener">LK삼양 본사 정품 등록 페이지 →</a>
@@ -4025,10 +4031,10 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   }
   Array.prototype.forEach.call(document.querySelectorAll('[data-ev-close]'), function(el){ el.addEventListener('click', closeEv); });
   document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && modal.classList.contains('open')) closeEv(); });
-  Array.prototype.forEach.call(document.querySelectorAll('#openEvents, #drawerEvents, #heroEvents'), function(b){
+  Array.prototype.forEach.call(document.querySelectorAll('#openEvents, #drawerEvents, #heroEvents, #evFab'), function(b){
     if(b) b.addEventListener('click', function(e){ e.preventDefault(); openEv(); });
   });
-  if(stored() !== todayStr()) setTimeout(openEv, 600);
+  /* [2026-12-31] 첫 진입 600ms 자동 팝업 제거 — 히어로 버튼·우하단 칩(#evFab)으로만 연다 */
 })();
 </script>
 
@@ -4394,5 +4400,12 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 })();
 </script>
 <script src="/visit-counter.js?v=1" data-site="samyang" defer></script>
+<button type="button" class="ev-fab" id="evFab" aria-haspopup="dialog" aria-controls="evModal">
+  <span class="ev-fab-dot" aria-hidden="true">🎉</span>
+  <span class="ev-fab-t"><span data-lang="th">กิจกรรมเปิดตัว 2027 · 8 รายการ</span><span data-lang="en">2027 Launch Events · 8</span><span data-lang="ko">2027 런칭 이벤트 · 8개</span></span>
+</button>
+<script>
+(function(){var f=document.getElementById('evFab'),m=document.getElementById('evModal');if(f&&m)f.addEventListener('click',function(){m.classList.add('open');m.setAttribute('aria-hidden','false');});})();
+</script>
 </body>
 </html>

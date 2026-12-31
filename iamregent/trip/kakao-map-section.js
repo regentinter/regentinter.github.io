@@ -357,7 +357,7 @@
       return base.filter(function (s) { return s.cat === k; }).length;
     };
     D.cats.forEach(function (c) {
-      if (c.k === 'other') return;
+      /* [2026-12-31] '기타(other)' 도 칩으로 노출 — 칩 합계 = 전체 수 */
       if (pillCount(c.k) > 0) defs.push(c);
     });
     return defs.map(function (c) {
@@ -368,9 +368,10 @@
     }).join('');
   };
 
-  /* [2026-12-30 #51739] 🔮 운명전쟁49(areaOnly)는 서울 3곳 + 천안(천안시청) + 대전(대전시청) 권역을 함께 보여 준다.
-     fortune 카테고리만 region 필터 예외 — 기본 서울권 화면(cat=all)은 그대로 서울만 본다. */
-  function catSpansRegions(c) { return c === 'fortune'; }
+  /* [2026-12-31] 권역·칩 개수 100% 합산 일치 — 운명전쟁49 권역(areaOnly)도 권역별로 센다:
+     전체 42 = 서울 38(핫플 35 + 권역 3) + 경기·인천 1 + 강원 1 + 충청 2(천안·대전).
+     '전체' 수 = 칩 합계 (기존엔 fortune 만 권역을 넘나들어 서울 38 vs 칩 합 40 불일치). */
+  function catSpansRegions(c) { return false; }
   function fortuneTotal() { return D.spots.filter(function (s) { return s.cat === 'fortune'; }).length; }
   Widget.prototype._visibleSpots = function () {
     var self = this;

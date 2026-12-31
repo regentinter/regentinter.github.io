@@ -54,13 +54,44 @@
 
   /* ---------------- text helpers ---------------- */
   function lang() { var l = document.documentElement.getAttribute('lang'); return (l === 'ko' || l === 'en' || l === 'th') ? l : 'ko'; }
+  /* [2026-12-31] 한국어 조사 자동 선택 — "임수과"(X) → "임수와"(O) · 받침 유무로 과/와 · 이/가 · 은/는 · 을/를 */
+  function hasBatchim(ch) { var c = String(ch).charCodeAt(0); if (!(c >= 0xAC00 && c <= 0xD7A3)) return null; return ((c - 0xAC00) % 28) !== 0; }
+  function josaWith(word, j) {
+    var b = hasBatchim(String(word).slice(-1)); if (b === null) return j;
+    if (j === '과' || j === '와') return b ? '과' : '와';
+    if (j === '이' || j === '가') return b ? '이' : '가';
+    if (j === '은' || j === '는') return b ? '은' : '는';
+    if (j === '을' || j === '를') return b ? '을' : '를';
+    return j;
+  }
+  function fillVars(s, vars) {
+    s = String(s).replace(/\{(\w+)\}(과|와|이|가|은|는|을|를)/g, function (m, k, j) {
+      return vars[k] !== undefined ? (vars[k] + josaWith(vars[k], j)) : m;
+    });
+    return s.replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+  }
+  /* [2026-12-31] age<20 학생 눈높이 — 만세력 엔진·계산은 그대로 두고 문구만 window.KS_TEEN 으로 교체 */
+  function ageOfProfile(P) {
+    try {
+      var td = todayBkk();
+      var y = P.by || P.sy, m = P.bm || P.sm, d = P.bd || P.sd;
+      var age = td.y - y - ((td.m < m || (td.m === m && td.d < d)) ? 1 : 0);
+      return age < 0 ? 0 : age;
+    } catch (e) { return 99; }
+  }
+  function isTeen() { return !!(S.profile && ageOfProfile(S.profile) < 20); }
   function t(key, vars) {
-    var d = TXT[lang()] || TXT.ko || {};
-    var s = d[key];
+    var l = lang();
+    var d = TXT[l] || TXT.ko || {};
+    var s;
+    if (window.KS_TEEN && window.KS_TEEN[l] && window.KS_TEEN[l][key] !== undefined && S.profile && ageOfProfile(S.profile) < 20) {
+      s = window.KS_TEEN[l][key];
+    }
+    if (s === undefined) s = d[key];
     if (s === undefined) s = (TXT.ko || {})[key];
     if (s === undefined) s = key;
     if (!vars) return s;
-    return String(s).replace(/\{(\w+)\}/g, function (m, k) { return vars[k] !== undefined ? vars[k] : m; });
+    return fillVars(s, vars);
   }
   function esc(s) { return String(s === undefined || s === null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); }
   function byId(id) { return document.getElementById(id); }
@@ -934,6 +965,40 @@
   }
 
   /* ---------- tarot ---------- */
+  /* [2026-12-31] 메이저 아르카나 22장 — 정식 카드명 + 미니멀 라인 심볼 + 3D 슬로우 플립(0.8s) + 큰 결론 */
+  var TAROT_ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
+  var TAROT_SVG = [
+    '<path d="M14 52c8-16 28-16 36 0"/><path d="M32 12l3.4 9.6L45 25l-9.6 3.4L32 38l-3.4-9.6L19 25l9.6-3.4z"/>',
+    '<path d="M18 48L45 19"/><path d="M41 10l3.6 9.4L54 23l-9.4 3.6L41 36l-3.6-9.4L28 23l9.4-3.6z"/><path d="M14 54h36"/>',
+    '<path d="M40 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z"/><path d="M32 26v18"/><circle cx="32" cy="36" r="2.4" fill="currentColor" stroke="none"/>',
+    '<path d="M12 46l5-24 11 11 4-15 4 15 11-11 5 24z"/><path d="M12 46h40"/><path d="M26 54h12"/>',
+    '<path d="M18 54V24h28v30"/><path d="M10 54h44"/><path d="M24 24V14h16v10"/><path d="M32 32v10"/>',
+    '<circle cx="32" cy="17" r="8"/><path d="M32 25v27"/><path d="M32 40h8M32 48h8"/>',
+    '<path d="M32 52S14 41 14 28a9 9 0 0 1 18-4 9 9 0 0 1 18 4c0 13-18 24-18 24z"/>',
+    '<circle cx="32" cy="34" r="16"/><circle cx="32" cy="34" r="5"/><path d="M32 18v11M32 39v11M16 34h11M37 34h11"/><path d="M20 10h24"/>',
+    '<path d="M14 32c4-9 11-9 18 0s14 9 18 0"/><path d="M14 42c4-9 11-9 18 0s14 9 18 0"/><circle cx="32" cy="32" r="22" opacity=".35"/>',
+    '<path d="M24 16h16l5 10H19z"/><path d="M22 26h20"/><path d="M26 26v24h12V26"/><path d="M32 12v4"/><path d="M32 34v8"/>',
+    '<circle cx="32" cy="32" r="19"/><circle cx="32" cy="32" r="6"/><path d="M32 13v7M32 44v7M13 32h7M44 32h7M19 19l5 5M40 40l5 5M45 19l-5 5M24 40l-5 5"/>',
+    '<path d="M32 12v38"/><path d="M14 50h36"/><path d="M12 26h40"/><path d="M12 26l-6 11h12z"/><path d="M52 26l-6 11h12z"/>',
+    '<path d="M18 12h28"/><path d="M32 12v14"/><circle cx="32" cy="38" r="8"/><path d="M24 54l8-8 8 8"/>',
+    '<path d="M12 54L44 18"/><path d="M44 18c8 6 10 15 8 23-6-8-14-11-22-11"/>',
+    '<path d="M12 18h16v7a8 8 0 0 1-16 0z"/><path d="M36 40h16v7a8 8 0 0 1-16 0z"/><path d="M28 25c7 0 8 7 8 15"/>',
+    '<path d="M20 24l-7-12 12 5M44 24l7-12-12 5"/><circle cx="32" cy="32" r="12"/><path d="M26 31h.01M38 31h.01"/><path d="M22 54h20"/>',
+    '<path d="M22 56V26h20v30"/><path d="M16 26l6-13h20l6 13"/><path d="M32 33l-4 8h6l-4 8"/>',
+    '<path d="M32 10l5.6 15.4L53 31l-15.4 5.6L32 52l-5.6-15.4L11 31l15.4-5.6z"/>',
+    '<path d="M40 12a20 20 0 1 0 0 40 16 16 0 1 1 0-40z"/><path d="M47 19l2.2 5.8L55 27l-5.8 2.2L47 35l-2.2-5.8L39 27l5.8-2.2z"/>',
+    '<circle cx="32" cy="32" r="11"/><path d="M32 9v7M32 48v7M9 32h7M48 32h7M15 15l5 5M44 44l5 5M49 15l-5 5M20 44l-5 5"/>',
+    '<path d="M13 42l28-17 10 10-28 17z"/><path d="M13 42l-5 9 10-2"/><path d="M47 12l4 4M51 25h4"/>',
+    '<circle cx="32" cy="32" r="18"/><path d="M14 32h36"/><path d="M32 14c8 8 8 28 0 36M32 14c-8 8-8 28 0 36"/>'
+  ];
+  function tarotFrontHtml(n, rev) {
+    return '<div class="ks-tf-front' + (rev ? ' rev' : '') + '">' +
+      '<small class="ks-tnum">' + TAROT_ROMAN[n] + '</small>' +
+      '<svg class="ks-tsym" viewBox="0 0 64 64" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">' + (TAROT_SVG[n] || '') + '</svg>' +
+      '<b class="ks-tnm">' + esc(t('tr.name.' + n)) + '</b>' +
+      '<em class="ks-tdir">' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</em>' +
+      '</div>';
+  }
   function ensureTarot(P) {
     var td = todayBkk(); var dk = dateKey(td.y, td.m, td.d);
     if (S.tarotDate !== dk) { S.tarotDate = dk; S.tarotDeck = tarotDeck(P, dk, P.dayIdx); S.tarotPick = null; }
@@ -942,19 +1007,34 @@
   function vTarot() {
     var P = S.profile, deck = ensureTarot(P), h = viewHead('m.tarot.t') + psum(P);
     h += '<p class="ks-sub">' + esc(t('tr.sub')) + '</p>';
-    if (S.tarotPick === null) {
-      h += '<div class="ks-tarot">';
-      ['tr.t1', 'tr.t2', 'tr.t3'].forEach(function (k, i) {
-        h += '<button type="button" class="ks-tcard" onclick="KS.pickTarot(' + i + ')" aria-label="' + esc(t(k)) + '"><span aria-hidden="true">✦</span><b>' + esc(t(k)) + '</b></button>';
-      });
-      h += '</div>';
-    } else {
-      var c = deck[S.tarotPick], rev = c.rev, n = c.card;
-      var ROMAN = ['0', 'I', 'II', 'III', 'IV', 'V', 'VI', 'VII', 'VIII', 'IX', 'X', 'XI', 'XII', 'XIII', 'XIV', 'XV', 'XVI', 'XVII', 'XVIII', 'XIX', 'XX', 'XXI'];
-      h += '<div class="ks-tres"><div class="ks-tface' + (rev ? ' rev' : '') + '"><small class="ks-tnum">' + ROMAN[n] + '</small><b aria-hidden="true">' + (rev ? '⤵' : '✨') + '</b><span>' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</span><small class="ks-tslot">' + esc(t('tr.t' + (S.tarotPick + 1))) + '</small></div>'
-        + '<div class="ks-tinfo"><span class="ks-mini y">' + esc(t('tr.picked')) + '</span><h3>' + esc(t('tr.name.' + n)) + '</h3><span class="kw">' + esc(t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n)) + '</span>'
-        + '<p>' + esc(t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n)) + '</p>'
-        + '<div class="ks-chiprow"><button type="button" class="ks-ghost" onclick="KS.redrawTarot()">↺ ' + esc(t('tr.redraw')) + '</button></div></div></div>';
+    var pick = S.tarotPick;
+    h += '<div class="ks-tarot' + (pick === null ? '' : ' ks-tarot-live') + '">';
+    ['tr.t1', 'tr.t2', 'tr.t3'].forEach(function (k, i) {
+      var c = deck[i], on = pick === i;
+      if (on) {
+        /* 고른 카드 — 탭하면 0.8초 3D rotateY(180deg) 뒤집혀 앞면(로마숫자·심볼·정식 카드명·방향 배지) 공개 */
+        h += '<button type="button" class="ks-tcard ks-tcard-flip is-picked" onclick="KS.pickTarot(' + i + ')" aria-label="' + esc(t(k) + ' · ' + t('tr.name.' + c.card) + ' · ' + t(c.rev ? 'tr.reversed' : 'tr.upright')) + '">' +
+          '<div class="ks-tflip">' +
+            '<div class="ks-tf-back" aria-hidden="true"><i>✦</i><em>' + esc(t(k)) + '</em></div>' +
+            tarotFrontHtml(c.card, c.rev) +
+          '</div></button>';
+      } else {
+        h += '<button type="button" class="ks-tcard' + (pick === null ? '' : ' is-idle') + '" onclick="KS.pickTarot(' + i + ')" aria-label="' + esc(t(k)) + '"><span aria-hidden="true">✦</span><b>' + esc(t(k)) + '</b></button>';
+      }
+    });
+    h += '</div>';
+    if (pick !== null) {
+      var c = deck[pick], rev = c.rev, n = c.card;
+      /* 카드 뒤집힘이 끝나는 0.8초 뒤 리딩이 아래에서 부드럽게 열린다 — 키커 → 카드명 → 키워드 → 큰 결론 → 다시 뽑기 */
+      h += '<div class="ks-tres ks-tres-live">' +
+        '<div class="ks-tinfo ks-treveal">' +
+          '<span class="ks-tkick">' + esc(t('tr.picked')) + '</span>' +
+          '<h3 class="ks-tname">' + esc(t('tr.name.' + n)) + '</h3>' +
+          '<span class="ks-tmeta">' + esc(TAROT_ROMAN[n]) + ' · ' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</span>' +
+          '<span class="kw">' + esc(t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n)) + '</span>' +
+          '<p class="ks-tconcl">' + esc(t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n)) + '</p>' +
+          '<div class="ks-chiprow"><button type="button" class="ks-ghost" onclick="KS.redrawTarot()">↺ ' + esc(t('tr.redraw')) + '</button></div>' +
+        '</div></div>';
     }
     h += '<p class="ks-note">' + esc(t('tr.note')) + ' · ' + esc(t('tr.seedNote')) + '</p>';
     return h;
@@ -1413,6 +1493,16 @@
     { g: 'fam', ks: ['fam_worry', 'fam_conflict', 'fam_event'] },
     { g: 'health', ks: ['health_self', 'health_fam'] },
     { g: 'time', ks: ['time_when', 'time_contract', 'time_move'] }
+  ];
+  /* [2026-12-31] age<20 — 학생 고민 8가지만 노출 (문구는 window.KS_TEEN 이 교체) */
+  var SCEN_GROUPS_TEEN = [
+    { g: 'money', ks: ['money_cash'] },
+    { g: 'biz', ks: ['biz_start'] },
+    { g: 'job', ks: ['job_promo', 'job_new'] },
+    { g: 'rel', ks: ['rel_trust'] },
+    { g: 'fam', ks: ['fam_worry'] },
+    { g: 'health', ks: ['health_self'] },
+    { g: 'time', ks: ['time_when'] }
   ];
 
   /* ---------- ten gods (십성) · hidden stems (지장간) ---------- */
@@ -1878,7 +1968,7 @@
     h += '<h3 class="ks-fin-t">' + esc(t('fin.title')) + '</h3><p class="ks-fin-sub">' + esc(t('fin.sub')) + '</p></div>';
     h += '<div class="ks-fin-step"><i>1</i>' + esc(t('fin.s1')) + '</div>';
     h += '<div class="ks-fin-groups">';
-    SCEN_GROUPS.forEach(function (G) {
+    ((isTeen() && window.KS_TEEN) ? SCEN_GROUPS_TEEN : SCEN_GROUPS).forEach(function (G) {
       h += '<div class="ks-fin-g"><span class="ks-fin-gt">' + esc(t('cd.g.' + G.g)) + '</span><div class="ks-fin-chips">';
       G.ks.forEach(function (k) {
         h += '<button type="button" class="ks-fin-chip' + (S.scenario === k ? ' on' : '') + '" data-sc="' + k + '" aria-pressed="' + (S.scenario === k ? 'true' : 'false') + '" onclick="KS.pickScenario(\'' + k + '\')">' + esc(t('sc.' + k)) + '</button>';
