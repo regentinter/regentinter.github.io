@@ -1213,7 +1213,7 @@
     }
     return '<article class="ikm-card ikm-card--' + (o.variant || 'side') + '" data-ikm-card="' + esc(s.id) + '">' +
       '<div class="ikm-card-media">' +
-        '<img class="ikm-card-img" src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy">' +
+        (img ? '<img class="ikm-card-img" src="' + esc(img) + '" alt="' + esc(name) + '" loading="lazy">' : '<div class="ikm-card-img ikm-card-ph" aria-hidden="true" style="background:linear-gradient(135deg,' + esc(cat.color) + '26 0%,#FFFFFF 58%,' + esc(cat.color) + '14 100%)">' + cat.ico + '</div>') +
         '<div class="ikm-card-tags">' +
           '<span class="ikm-cat" style="background:' + esc(cat.color) + '">' + cat.ico + ' ' + esc(cat.label[this.lang] || cat.label.ko) + '</span>' +
           '<span class="ikm-stars" aria-label="' + s.stars + ' / 5"><i aria-hidden="true">' + fmtStars(s.stars) + '</i>' + Number(s.stars).toFixed(1) + '</span>' +
@@ -1570,7 +1570,7 @@
       '</article>';
     }
     return '<article class="ikm-fbcard" data-ikm-fb="' + esc(s.id) + '">' +
-      '<div class="ikm-fbthumb"><img src="' + esc(this.resolveImg(s)) + '" alt="' + esc(name) + '" loading="lazy"></div>' +
+      (this.resolveImg(s) ? '<div class="ikm-fbthumb"><img src="' + esc(this.resolveImg(s)) + '" alt="' + esc(name) + '" loading="lazy"></div>' : '<div class="ikm-fbthumb ikm-fbthumb-ph" aria-hidden="true">' + cat.ico + '</div>') +
       '<div class="ikm-fbmain">' +
         '<div class="ikm-fbtags">' +
           '<span class="ikm-cat" style="background:' + esc(cat.color) + '">' + cat.ico + ' ' + esc(cat.label[this.lang] || cat.label.ko) + '</span>' +

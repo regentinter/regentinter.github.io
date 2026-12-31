@@ -1,12 +1,12 @@
 /* I am Trip Regent · 네이버 지도 v3 데이터 (자동 생성: build_spots_data.py)
-   · 38곳 (핫플 33 + 운명전쟁49 권역 5 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+   · 42곳 (핫플 37 + 운명전쟁49 권역 5 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
    · region: all / seoul / gyeonggi / gangwon / busan / jeju / gyeongju-jeonju — 기본 선택 'seoul'(서울권)
-   · 날짜: 2026-12-29 (권역 region 필드 · regions 정의 추가) */
+   · 날짜: 2026-12-31 (겨울 핫플 4곳 추가 · YTN서울타워 개명) */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
- "version": "2026-12-30",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층)",
+ "version": "2026-12-31",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층) + 2026-12-31 겨울 핫플 4곳(BT21 LOVE HOUSE · 서울광장 스케이트장 · 서울빛초롱축제 · 올리브영 뷰티 맨션 성수) · YTN서울타워 개명",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -942,9 +942,9 @@
    "ai": true,
    "best": true,
    "name": {
-    "ko": "N서울타워",
-    "en": "N Seoul Tower",
-    "th": "N Seoul Tower (หอคอยโซล)"
+    "ko": "YTN서울타워",
+    "en": "YTN Seoul Tower",
+    "th": "YTN Seoul Tower (หอคอยโซล)"
    },
    "area": {
     "ko": "남산 · 용산",
@@ -958,10 +958,10 @@
    "img": "img/nseoultower.webp",
    "zone": "etc",
    "region": "seoul",
-   "kakaoUrl": "https://map.kakao.com/link/search/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%82%A8%EC%82%B0%EA%B3%B5%EC%9B%90%EA%B8%B8%20105",
-   "kakaoToUrl": "https://map.kakao.com/link/to/N%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C,37.55127,126.98828",
-   "addrSource": "nseoultower.co.kr 이용시간 · visitseoul KOP000036 · 2026-12-29",
-   "coordSource": "OSM Nominatim N서울타워 (37.55127, 126.98828)",
+   "kakaoUrl": "https://map.kakao.com/link/search/YTN%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C%20%EC%84%9C%EC%9A%B8%20%EC%9A%A9%EC%82%B0%EA%B5%AC%20%EB%82%A8%EC%82%B0%EA%B3%B5%EC%9B%90%EA%B8%B8%20105",
+   "kakaoToUrl": "https://map.kakao.com/link/to/YTN%EC%84%9C%EC%9A%B8%ED%83%80%EC%9B%8C,37.55127,126.98828",
+   "addrSource": "scheduled-iamregent-hotspot-weekly 2026-12-31 (YTN rename 2027-01-01 · observatory closed Jan–Mar 2027)",
+   "coordSource": "Kakao Map YTN서울타워 37.55127,126.98821 · 기존 핀 유지 (2026-12-29)",
    "durMin": 90,
    "actType": "photo"
   },
@@ -1471,9 +1471,129 @@
    "searchKo": "대전광역시청 대전 서구 둔산로 100",
    "durMin": 60,
    "actType": "fortune"
+  },
+  {
+   "id": "bt21-lovehouse",
+   "cat": "bts",
+   "catColor": "#7C3AED",
+   "stars": 5,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "BT21 10주년 팝업 LOVE HOUSE",
+    "en": "BT21 10th Anniversary Pop-up 'LOVE HOUSE'",
+    "th": "ป๊อปอัป BT21 ครบรอบ 10 ปี LOVE HOUSE"
+   },
+   "area": {
+    "ko": "홍대 · 케이팝스퀘어",
+    "en": "Hongdae · K-Pop Square",
+    "th": "ฮงแด · เคป็อปสแควร์"
+   },
+   "addr": "서울 마포구 양화로 141 L7홍대 케이팝스퀘어",
+   "addrEn": "141 Yanghwa-ro, Mapo-gu (L7 Hongdae, K-Pop Square)",
+   "lat": 37.5556155,
+   "lng": 126.9215951,
+   "zone": "hongdae",
+   "region": "seoul",
+   "kakaoUrl": "https://map.kakao.com/link/search/BT21%2010%EC%A3%BC%EB%85%84%20%ED%8C%9D%EC%97%85%20LOVE%20HOUSE%20%EC%84%9C%EC%9A%B8%20%EB%A7%88%ED%8F%AC%EA%B5%AC%20%EC%96%91%ED%99%94%EB%A1%9C%20141%20L7%ED%99%8D%EB%8C%80%20%EC%BC%80%EC%9D%B4%ED%8C%9D%EC%8A%A4%ED%80%98%EC%96%B4",
+   "kakaoToUrl": "https://map.kakao.com/link/to/BT21%2010%EC%A3%BC%EB%85%84%20%ED%8C%9D%EC%97%85%20LOVE%20HOUSE,37.5556155,126.9215951",
+   "addrSource": "scheduled-iamregent-hotspot-weekly 2026-12-31 · 케이팝스퀘어 홍대 (L7홍대)",
+   "coordSource": "Google Maps geocode 양화로 141 (37.5556155, 126.9215951) · 2026-12-31",
+   "durMin": 45,
+   "actType": "photo"
+  },
+  {
+   "id": "seoul-skate",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "서울광장 스케이트장",
+    "en": "Seoul Plaza Ice Rink (SEOUL ON ICE)",
+    "th": "ลานสเก็ตน้ำแข็งจัตุรัสโซล"
+   },
+   "area": {
+    "ko": "시청 · 서울광장",
+    "en": "City Hall · Seoul Plaza",
+    "th": "ซีติฮอลล์ · จัตุรัสโซล"
+   },
+   "addr": "서울 중구 세종대로 110 서울광장",
+   "addrEn": "Seoul Plaza, 110 Sejong-daero, Jung-gu",
+   "lat": 37.5655675,
+   "lng": 126.978014,
+   "zone": "junggu",
+   "region": "seoul",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%EC%9E%A5%20%EC%84%9C%EC%9A%B8%20%EC%A4%91%EA%B5%AC%20%EC%84%B8%EC%A2%85%EB%8C%80%EB%A1%9C%20110%20%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%84%9C%EC%9A%B8%EA%B4%91%EC%9E%A5%20%EC%8A%A4%EC%BC%80%EC%9D%B4%ED%8A%B8%EC%9E%A5,37.5655675,126.978014",
+   "addrSource": "scheduled-iamregent-hotspot-weekly 2026-12-31 · 서울광장 (시청역 5번 출구)",
+   "coordSource": "Google Maps geocode 서울광장 (37.5655675, 126.978014) · 2026-12-31",
+   "durMin": 60,
+   "actType": "activity"
+  },
+  {
+   "id": "seoul-lantern",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "서울빛초롱축제",
+    "en": "Seoul Lantern Festival",
+    "th": "เทศกาลโคมไฟโซล"
+   },
+   "area": {
+    "ko": "청계천 · 청계광장~삼일교",
+    "en": "Cheonggyecheon · Cheonggye Plaza–Samilgyo",
+    "th": "ชองกเยชอน · Cheonggye Plaza–Samilgyo"
+   },
+   "addr": "서울 종로구 청계천로 1 청계광장",
+   "addrEn": "Cheonggye Plaza, 1 Cheonggyecheon-ro, Jongno-gu",
+   "lat": 37.5690744,
+   "lng": 126.9775921,
+   "zone": "junggu",
+   "region": "seoul",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%84%9C%EC%9A%B8%EB%B9%9B%EC%B4%88%EB%A1%B1%EC%B6%95%EC%A0%9C%20%EC%84%9C%EC%9A%B8%20%EC%A2%85%EB%A1%9C%EA%B5%AC%20%EC%B2%AD%EA%B3%84%EC%B2%9C%EB%A1%9C%201%20%EC%B2%AD%EA%B3%84%EA%B4%91%EC%9E%A5",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%84%9C%EC%9A%B8%EB%B9%9B%EC%B4%88%EB%A1%B1%EC%B6%95%EC%A0%9C,37.5690744,126.9775921",
+   "addrSource": "scheduled-iamregent-hotspot-weekly 2026-12-31 · 청계광장 (청계광장~삼일교 1.2km)",
+   "coordSource": "Google Maps geocode 청계광장 (37.5690744, 126.9775921) · 2026-12-31",
+   "durMin": 60,
+   "actType": "photo"
+  },
+  {
+   "id": "oybeautymansion",
+   "cat": "beauty",
+   "catColor": "#DB2777",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "올리브영 뷰티 맨션 성수",
+    "en": "Olive Young Beauty Mansion Seongsu",
+    "th": "Olive Young Beauty Mansion ซองซู"
+   },
+   "area": {
+    "ko": "성수",
+    "en": "Seongsu",
+    "th": "ซองซู"
+   },
+   "addr": "서울 성동구 성수이로 108 B1~4F",
+   "addrEn": "108 Seongsu-ro, Seongdong-gu (B1–4F)",
+   "lat": 37.5445431345067,
+   "lng": 127.057380376774,
+   "zone": "seongsu",
+   "region": "seoul",
+   "kakaoUrl": "https://map.kakao.com/link/search/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%B7%B0%ED%8B%B0%20%EB%A7%A8%EC%85%98%20%EC%84%B1%EC%88%98%20%EC%84%9C%EC%9A%B8%20%EC%84%B1%EB%8F%99%EA%B5%AC%20%EC%84%B1%EC%88%98%EC%9D%B4%EB%A1%9C%20108%20B1~4F",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%98%AC%EB%A6%AC%EB%B8%8C%EC%98%81%20%EB%B7%B0%ED%8B%B0%20%EB%A7%A8%EC%85%98%20%EC%84%B1%EC%88%98,37.5445431345067,127.057380376774",
+   "addrSource": "scheduled-iamregent-hotspot-weekly 2026-12-31 · 성수이로 108 (성수역 2번 출구 앞)",
+   "coordSource": "Kakao Map geocode 성수이로 108 (37.54454, 127.05738) · 2026-12-31",
+   "durMin": 45,
+   "actType": "shopping"
   }
  ],
- "count": 38,
+ "count": 42,
  "metaLegend": {
   "durMin": "추천 체류 시간(분) — 일정 플래너 하루 시간 예산 계산에 사용",
   "actType": "photo(📸 포토스팟) · activity(🎭 체험·액티비티) · shopping(🛍️ 쇼핑) · cafe(☕ 카페) · food(🍽️ 식사) · club(🎧 클럽) · fortune(🔮 방송 권역)",

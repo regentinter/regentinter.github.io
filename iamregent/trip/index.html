@@ -6,7 +6,7 @@
 <meta name="theme-color" content="#F4F5F7">
 <meta name="color-scheme" content="light">
 <title>I am Trip Regent — 한국 여행 꿀팁</title>
-<meta name="description" content="에디터가 직접 확인한 서울 핫플 38곳, 여행자 인증샷, 한국 대중교통 가이드·출발 전 준비물까지 — I am Trip Regent 한국 여행 전용 웹앱.">
+<meta name="description" content="에디터가 직접 확인한 서울 핫플 42곳, 여행자 인증샷, 한국 대중교통 가이드·출발 전 준비물까지 — I am Trip Regent 한국 여행 전용 웹앱.">
 <meta name="keywords" content="I am Trip Regent, 한국 여행, 서울 핫플, 포토스팟, BTS 성지, 카카오맵, k.ride, 한국 여행 준비물, Korea travel, Seoul hotspots, พิกัดเกาหลี, เที่ยวเกาหลี">
 <meta name="robots" content="index,follow,max-image-preview:large">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -32,7 +32,7 @@
 <meta property="og:image:alt" content="I am Trip Regent · 한국 여행 꿀팁">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:title" content="I am Trip Regent — 한국 여행 꿀팁">
-<meta name="twitter:description" content="서울 핫플 38곳 · 여행자 인증샷 · 한국 대중교통 가이드 5종 · 출발 전 준비물 4종">
+<meta name="twitter:description" content="서울 핫플 42곳 · 여행자 인증샷 · 한국 대중교통 가이드 5종 · 출발 전 준비물 4종">
 <meta name="twitter:image" content="https://regentinter.com/iamregent/trip/og-trip-v5.jpg?v=5">
 <link rel="preload" as="image" href="img/menu-01-spots.webp" fetchpriority="high">
 <link rel="preload" as="image" href="img/menu-02-plan.webp">
@@ -2718,6 +2718,28 @@ html[lang="th"] .tmb-chip{ line-height:1.65; letter-spacing:0; }
   .tmb, .tmb-cta{ transition:none; }
 }
 </style>
+<style id="winter-hotspots-1231">
+/* [2026-12-31] 겨울 시즌 긴급 공지 · 긴 배지 줄바꿈 · 이미지 없는 신규 스팟 지도 카드 */
+.ia-badge.ia-badge-wrap{ height:auto; min-height:22px; padding:4px 9px; white-space:normal; line-height:1.3; text-align:left; align-items:flex-start; }
+html[lang="th"] .ia-badge.ia-badge-wrap{ line-height:1.7; }
+.ia-entry{ background:#FFF7F5; border:1.5px solid #FFD1C4; border-radius:20px; padding:14px 16px 15px; display:flex; flex-direction:column; gap:10px; margin:0 0 12px; }
+.ia-entry-h{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 8px; font-size:15.5px; font-weight:800; color:#B42318; line-height:1.4; letter-spacing:-.01em; word-break:keep-all; }
+.ia-entry-tag{ flex:0 0 auto; white-space:nowrap; font-size:12.5px; font-weight:800; color:#B42318; background:#FFE4DC; border:1px solid #FFC9BC; border-radius:999px; padding:3px 10px; line-height:1.45; }
+html[lang="th"] .ia-entry-tag{ line-height:1.7; }
+html[lang="ko"] .ia-entry-h{ font-weight:700; }
+.ia-entry-h .ia-entry-ico{ flex:0 0 auto; font-size:19px; line-height:1.25; }
+.ia-entry-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; }
+.ia-entry-i{ background:#FFFFFF; border:1px solid #FFE3DA; border-radius:14px; padding:11px 13px; display:flex; flex-direction:column; gap:3px; min-width:0; }
+.ia-entry-i b{ font-size:13.5px; font-weight:800; color:#191F28; line-height:1.45; word-break:keep-all; }
+html[lang="ko"] .ia-entry-i b{ font-weight:700; }
+.ia-entry-i span{ font-size:12.5px; color:#4B5563; line-height:1.55; word-break:keep-all; }
+.ia-entry-note{ margin:0; font-size:12px; color:#8A94A6; line-height:1.5; word-break:keep-all; }
+html[lang="en"] .ia-entry-h, html[lang="en"] .ia-entry-i b, html[lang="en"] .ia-entry-i span, html[lang="en"] .ia-entry-note{ word-break:normal; overflow-wrap:anywhere; }
+html[lang="th"] .ia-entry-h, html[lang="th"] .ia-entry-i b, html[lang="th"] .ia-entry-i span, html[lang="th"] .ia-entry-note{ line-height:1.7 !important; word-break:normal; overflow-wrap:anywhere; }
+@media (max-width:640px){ .ia-entry{ padding:13px 12px 14px; } .ia-entry-grid{ grid-template-columns:1fr; } .ia-entry-h{ font-size:14.5px; } }
+.ikm-card-media .ikm-card-ph{ display:flex; align-items:center; justify-content:center; font-size:60px; line-height:1; }
+.ikm-fbthumb-ph{ display:flex; align-items:center; justify-content:center; font-size:34px; line-height:1; background:linear-gradient(135deg,#E2ECFF 0%,#EDF4FF 55%,#FFF3CF 100%); }
+</style>
 </head>
 <body>
 
@@ -3026,6 +3048,14 @@ I am Trip Regent</h2>
           <span class="znum">STEP 5</span>
           <h2 class="zhead">✈️ <span data-i18n="ia.preH">출국 전 준비물</span></h2>
           <p class="zsub" data-i18n="ia.preSub">지난 10년간 많은 태국 지인들과 파트너사들의 한국 입국을 함께한 리젠트의 경험과 노하우로, 태국 여행객에게 정말 꼭 필요한 것들만 알려드립니다.</p>
+        </div>
+        <div class="ia-entry" id="iaEntryAlert" role="note">
+          <div class="ia-entry-h"><span class="ia-entry-ico" aria-hidden="true">🛂</span><span data-i18n="ia.entryT">한국 입국 전 필수 확인</span><span class="ia-entry-tag" data-i18n="ia.entryTag">e-Arrival Card · K-ETA</span></div>
+          <div class="ia-entry-grid">
+            <div class="ia-entry-i"><b data-i18n="ia.entry1T">e-Arrival Card 온라인 점검 (2026-12-14 ~ 2027-01-06)</b><span data-i18n="ia.entry1D">이 기간에 한국에 도착하면 온라인 전자입국신고를 할 수 없어요. 기내·공항에서 종이 입국신고서를 직접 써야 하니 펜을 꼭 챙기세요!</span></div>
+            <div class="ia-entry-i"><b data-i18n="ia.entry2T">K-ETA — 태국 여권은 신청 대상</b><span data-i18n="ia.entry2D">한시 면제는 2027-12-31까지 연장됐지만 면제 22개국에 태국은 없어요. 온라인 신청 ₩10,000, 승인까지 최대 72시간 — 출발 전에 신청하세요. 17세 이하·65세 이상은 의무 제외.</span></div>
+          </div>
+          <p class="ia-entry-note" data-i18n="ia.entryNote">출처: 한국 법무부 공지(2026-12-18 e-Arrival 점검 · 2026-11-23 K-ETA 연장). 제도는 바뀔 수 있으니 출발 전에 다시 확인하세요.</p>
         </div>
         <div class="ia-chk" id="iaChecklist"></div>
       </div>
@@ -3598,11 +3628,11 @@ html[lang="th"] .ftk .t-th{display:revert}
         <h4 class="fta-h" id="tripFamH" data-i18n="ft.famH">패밀리 사이트</h4>
         <select class="fta-select" id="tripFamSel" aria-labelledby="tripFamH" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
           <option value="" data-i18n="ft.fam">패밀리 사이트</option>
-          <option value="https://regentinter.com/">REGENT</option>
-          <option value="https://regentinter.com/iamregent/">iamregent (아이엠리젠트)</option>
+          <option value="https://regentinter.com/">REGENT International</option>
+          <option value="https://regentinter.com/iamregent/">iamregent</option>
           <option value="https://regentinter.com/iamregent/fate/">I am Fate Regent</option>
-          <option value="https://www.goeunshop.com/">Goeunshop (고은이네)</option>
-          <option value="https://www.samyanglensmallth.com/">Samyang Lens Thailand (LK삼양)</option>
+          <option value="https://www.goeunshop.com/">Goeunshop</option>
+          <option value="https://www.samyanglensmallth.com/">Samyang Lens Thailand</option>
         </select>
       </div>
       <div class="fta-col fta-right">
@@ -3942,6 +3972,13 @@ Object.assign(TRIP_STR.ko, {
   'ia.preH': '출국 전 준비',
   'ia.preSub': '지난 10년간 많은 태국 지인들과 파트너사들의 한국 입국을 함께한 리젠트의 경험과 노하우로, 태국 여행객에게 정말 꼭 필요한 것들만 알려드립니다.',
   'ia.chkT': '출국 전 체크리스트',
+  'ia.entryT': '한국 입국 전 필수 확인',
+  'ia.entryTag': 'e-Arrival Card · K-ETA',
+  'ia.entry1T': 'e-Arrival Card 온라인 점검 (2026-12-14 ~ 2027-01-06)',
+  'ia.entry1D': '이 기간에 한국에 도착하면 온라인 전자입국신고를 할 수 없어요. 기내·공항에서 종이 입국신고서를 직접 써야 하니 펜을 꼭 챙기세요!',
+  'ia.entry2T': 'K-ETA — 태국 여권은 신청 대상',
+  'ia.entry2D': '한시 면제는 2027-12-31까지 연장됐지만 면제 22개국에 태국은 없어요. 온라인 신청 ₩10,000, 승인까지 최대 72시간 — 출발 전에 신청하세요. 17세 이하·65세 이상은 의무 제외.',
+  'ia.entryNote': '출처: 한국 법무부 공지(2026-12-18 e-Arrival 점검 · 2026-11-23 K-ETA 연장). 제도는 바뀔 수 있으니 출발 전에 다시 확인하세요.',
   'ia.essSub': '출발 전에 미리 준비하면 공항에서 바로 편해지는 4가지 — 결제 카드·택시 앱, T-money, 지도 앱, 계절 필수템.',
   'ia.preNext': '도착하면? 인천공항 → 서울 공항 리무진·T-money 보기 →',
   'ia.arrH': '도착 후 공항 · 대중교통',
@@ -4005,6 +4042,13 @@ Object.assign(TRIP_STR.en, {
   'ia.preH': 'Before You Fly',
   'ia.preSub': 'Drawing on Regent’s 10 years of welcoming Thai friends and partners to Korea, we share only what Thai travellers truly need before flying.',
   'ia.chkT': 'Pre-departure checklist',
+  'ia.entryT': 'Before you land',
+  'ia.entryTag': 'e-Arrival Card · K-ETA',
+  'ia.entry1T': 'e-Arrival Card online outage (14 Dec 2026 – 6 Jan 2027)',
+  'ia.entry1D': 'If you arrive in Korea during this period the online e-Arrival Card is unavailable — you must fill in the paper arrival card on board or at the airport. Bring a pen!',
+  'ia.entry2T': 'K-ETA — Thai passport holders must apply',
+  'ia.entry2D': 'The temporary K-ETA exemption was extended to 31 Dec 2027, but Thailand is not among the 22 exempt countries. Apply online (₩10,000) — approval can take up to 72 hours, so apply before you fly. Not required for under 17 or 65 and over.',
+  'ia.entryNote': 'Source: Korea Ministry of Justice notices (e-Arrival maintenance 18 Dec 2026 · K-ETA extension 23 Nov 2026). Rules may change — check again before you fly.',
   'ia.essSub': 'Four things to prepare before you fly — payment card & taxi apps, T-money, map apps, cash & seasonal must-haves.',
   'ia.preNext': 'Landing soon? See Incheon Airport → Seoul buses & T-money →',
   'ia.arrH': 'Airport Arrival & Public Transit',
@@ -4068,6 +4112,13 @@ Object.assign(TRIP_STR.th, {
   'ia.preH': 'เตรียมก่อนบิน',
   'ia.preSub': 'ด้วยประสบการณ์และความเชี่ยวชาญ 10 ปีของ Regent ในการดูแลเพื่อนชาวไทยและพาร์ตเนอร์เข้าสู่เกาหลี เราคัดมาให้เฉพาะสิ่งที่นักท่องเที่ยวไทยจำเป็นจริง ๆ ก่อนออกเดินทาง',
   'ia.chkT': 'เช็กลิสต์ก่อนบิน',
+  'ia.entryT': 'ก่อนลงเครื่องที่เกาหลี',
+  'ia.entryTag': 'e-Arrival Card · K-ETA',
+  'ia.entry1T': 'ระบบ e-Arrival Card ออนไลน์ปิดปรับปรุง (14 ธ.ค. 2026 – 6 ม.ค. 2027)',
+  'ia.entry1D': 'ถ้าเดินทางถึงเกาหลีในช่วงนี้ จะยื่น e-Arrival Card ออนไลน์ไม่ได้ ต้องกรอกบัตรขาเข้าบนกระดาษบนเครื่องหรือที่สนามบิน — เตรียมปากกามาด้วย!',
+  'ia.entry2T': 'K-ETA — ผู้ถือหนังสือเดินทางไทยต้องยื่นขอ',
+  'ia.entry2D': 'การยกเว้นชั่วคราวขยายถึง 31 ธ.ค. 2027 แต่ไทยไม่อยู่ใน 22 ประเทศที่ได้รับการยกเว้น สมัครออนไลน์ ₩10,000 ใช้เวลาอนุมัติได้ถึง 72 ชั่วโมง — ยื่นก่อนเดินทาง ผู้มีอายุต่ำกว่า 17 ปี และ 65 ปีขึ้นไป ไม่บังคับ',
+  'ia.entryNote': 'ที่มา: ประกาศกระทรวงยุติธรรมเกาหลี (ปิดปรับปรุง e-Arrival 18 ธ.ค. 2026 · ต่ออายุ K-ETA 23 พ.ย. 2026) — กติกาอาจเปลี่ยนแปลง ตรวจสอบอีกครั้งก่อนเดินทาง',
   'ia.essSub': '4 อย่างที่เตรียมก่อนบินแล้วสะดวกทันทีที่สนามบิน — บัตร&แอปแท็กซี่, T-money, แอปแผนที่, แลกเงิน&ของตามฤดู',
   'ia.preNext': 'ถึงแล้ว? ดูรถบัสสนามบินอินชอน → โซล และ T-money →',
   'ia.arrH': 'ถึงสนามบิน · ใช้ขนส่งสาธารณะ',
@@ -4221,8 +4272,8 @@ var IA_SPOT_META = {
     badges: [ { t: { ko: '방문 전 확인', en: 'Check ahead', th: 'เช็กก่อนไป' }, tone: 'warn' }, { t: { ko: '수요일 휴무', en: 'Closed Wed', th: 'ปิดวันพุธ' }, tone: 'warn' } ]
   },
   hikr: {
-    sum: { ko: '한국관광공사 K-콘텐츠 체험관 — K-팝 무대', en: 'KTO’s K-content play space — free K-pop stage and media wall', th: 'พื้นที่ K-content ของ KTO — เวที K-pop และผนังสื่อ ฟรี' },
-    badges: [ { t: { ko: '월요일 휴무', en: 'Closed Mon', th: 'ปิดวันจันทร์' }, tone: 'warn' }, { t: { ko: '입장 무료', en: 'Free entry', th: 'เข้าฟรี' }, tone: 'info' } ]
+    sum: { ko: 'K-헤리티지 with 쿠키런 앵콜전 (5F) · NEW WAVE 현대미술전 (4F, 무료)', en: 'K-Heritage with CookieRun encore (5F) · NEW WAVE art show (4F, free)', th: 'K-Heritage with CookieRun รอบอังกอร์ (ชั้น 5) · NEW WAVE นิทรรศการศิลปะ (ชั้น 4 ฟรี)' },
+    badges: [ { t: { ko: '쿠키런 앵콜전 12/29~1/31', en: 'CookieRun encore 29 Dec–31 Jan', th: 'CookieRun อังกอร์ 29 ธ.ค.–31 ม.ค.' }, tone: 'live' }, { t: { ko: '입장 무료', en: 'Free entry', th: 'เข้าฟรี' }, tone: 'info' } ]
   },
   baegun: {
     sum: { ko: '오징어게임 쌍문동 건어물집 실제 촬영지', en: 'The real Ssangmun-dong dried-seafood stall from Squid Game — Solbat Park Stn Exit 1', th: 'ร้านปลาแห้งซังมุนดงใน Squid Game ของจริง — ทางออก 1 สถานีซลบัดพาร์ก' },
@@ -4250,12 +4301,12 @@ var IA_SPOT_META = {
     badges: [ { t: { ko: 'BTS 성지', en: 'BTS spot', th: 'ตามรอย BTS' }, tone: 'bts' }, { t: { ko: '실제 버스 정류장 아님', en: 'Photo zone only', th: 'ไม่ใช่ป้ายรถเมล์จริง' }, tone: 'warn' } ]
   },
   nseoultower: {
-    sum: { ko: '서울 야경 360° — 남산 랜드마크 전망대', en: '360° Seoul night view — Namsan’s landmark observatory', th: 'วิวกลางคืน 360° — จุดชมวิวแลนด์มาร์กนัมซาน' },
-    badges: [ { t: { ko: '야경 명소', en: 'Night view', th: 'วิวกลางคืน' }, tone: 'info' }, { t: { ko: '연중무휴', en: 'Open year-round', th: 'เปิดทุกวัน' }, tone: 'info' } ]
+    sum: { ko: '전망대 휴장 · 스타벅스 더남산점에서 야경', en: 'Observatory closed Jan–Mar 2027 — Starbucks 4–5F open for the view', th: 'หอชมวิวปิด ม.ค.–มี.ค. 2027 — สตาร์บัคส์ชั้น 4–5 ยังเปิด วิวสวย' },
+    badges: [ { t: { ko: '전망대 리뉴얼 휴장 (~2027.03)', en: 'Observatory Closed for Renovation (Jan–Mar 2027)', th: 'หอชมวิวปิดปรับปรุง (ม.ค.–มี.ค. 2027)' }, tone: 'warn', long: true }, { t: { ko: '하단 플라자·스타벅스 정상 영업', en: 'Lower plaza & Starbucks open', th: 'พลาซ่าและสตาร์บัคส์เปิดปกติ' }, tone: 'info' } ]
   },
   seoulsky: {
     sum: { ko: '500m 상공 360° — 118층 유리 바닥 스카이데크', en: '360° at 500m — glass-floor Sky Deck on 118F', th: '360° สูง 500 ม. — Sky Deck พื้นกระจกชั้น 118' },
-    badges: [ { t: { ko: '유리 바닥 스카이데크', en: 'Glass-floor Sky Deck', th: 'พื้นกระจก Sky Deck' }, tone: 'info' } ]
+    badges: [ { t: { ko: '2027-01-01부터 10~21시', en: 'From 1 Jan 2027: 10:00–21:00', th: 'ตั้งแต่ 1 ม.ค. 2027: 10:00–21:00' }, tone: 'warn' }, { t: { ko: '스카이브릿지 겨울 운휴', en: 'Skybridge closed for winter', th: 'Skybridge หยุดฤดูหนาว' }, tone: 'warn' } ]
   },
   'gyeongui-forest': {
     sum: { ko: '철길이 된 산책길 — 연트럴파크 1.2km', en: 'A railway turned walkway — 1.2km Yeontral Park', th: 'ทางรถไฟกลายเป็นทางเดิน — Yeontral Park 1.2 กม.' },
@@ -4296,6 +4347,22 @@ var IA_SPOT_META = {
   'club-purple': {
     sum: { ko: "예약·단체 방문 정보가 있는 홍대 클럽", en: "Hongdae club that lists reservations and group visits", th: "คลับฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม" },
     badges: [ { t: { ko: '방문 전 확인', en: 'Check before visiting', th: 'ตรวจสอบก่อนไป' }, tone: 'warn' } ]
+  },
+  'bt21-lovehouse': {
+    sum: { ko: 'BT21 10주년 팝업 LOVE HOUSE — 무료, 1/12까지', en: 'BT21 10th anniversary pop-up LOVE HOUSE — free, until 12 Jan', th: 'ป๊อปอัป BT21 ครบรอบ 10 ปี LOVE HOUSE — ฟรี ถึง 12 ม.ค. ตามรอย BTS' },
+    badges: [ { t: { ko: 'BTS 성지', en: 'BTS spot', th: 'ตามรอย BTS' }, tone: 'bts' }, { t: { ko: '1/12 종료', en: 'Ends 12 Jan', th: 'สิ้นสุด 12 ม.ค.' }, tone: 'warn' } ]
+  },
+  'seoul-skate': {
+    sum: { ko: '₩1,000 야외 스케이트장 — 2027-02-09까지', en: 'Outdoor ice rink for ₩1,000 — until 9 Feb 2027', th: 'ลานสเก็ตกลางแจ้ง ₩1,000 — ถึง 9 ก.พ. 2027' },
+    badges: [ { t: { ko: '장갑 필수', en: 'Gloves required', th: 'ต้องใส่ถุงมือ' }, tone: 'warn' }, { t: { ko: '대기질로 중단 가능', en: 'May close — air quality', th: 'อาจปิดหากฝุ่นแย่' }, tone: 'warn' } ]
+  },
+  'seoul-lantern': {
+    sum: { ko: '청계천 1.2km 빛 축제 — 무료, 1/31까지', en: '1.2km lantern festival on Cheonggyecheon — free, until 31 Jan', th: 'เทศกาลโคมไฟ 1.2 กม. ที่ชองกเยชอน — ฟรี ถึง 31 ม.ค.' },
+    badges: [ { t: { ko: '18:00–23:00', en: '18:00–23:00', th: '18:00–23:00' }, tone: 'info' }, { t: { ko: '입장 무료', en: 'Free entry', th: 'เข้าฟรี' }, tone: 'info' } ]
+  },
+  'oybeautymansion': {
+    sum: { ko: '성수역 2번 출구 앞 뷰티 체험 매장 — 무료', en: 'Beauty experience store at Seongsu Stn Exit 2 — free', th: 'ร้านบิวตี้แบบสัมผัสได้ หน้าทางออก 2 สถานีซองซู — ฟรี' },
+    badges: [ { t: { ko: '매일 10:00–22:00', en: 'Daily 10:00–22:00', th: 'ทุกวัน 10:00–22:00' }, tone: 'info' }, { t: { ko: '1/1~1/31 코스알엑스 팝업', en: 'COSRX pop-up 1–31 Jan', th: 'ป๊อปอัป COSRX 1–31 ม.ค.' }, tone: 'live' } ]
   }
 };
 
@@ -4453,7 +4520,7 @@ function tripSpotCountPatch() {
   var ns = String(n);
   ['ko', 'en', 'th'].forEach(function (l) {
     var d = TRIP_STR[l]; if (!d) return;
-    for (var k in d) { if (typeof d[k] === 'string' && d[k].indexOf('17') !== -1) d[k] = d[k].replace(re, '$1' + ns); }
+    for (var k in d) { if (k.indexOf('ia.entry') === 0) continue; if (typeof d[k] === 'string' && d[k].indexOf('17') !== -1) d[k] = d[k].replace(re, '$1' + ns); }
     if (typeof TRIP_DESC !== 'undefined' && TRIP_DESC && typeof TRIP_DESC[l] === 'string') TRIP_DESC[l] = TRIP_DESC[l].replace(re, '$1' + ns);
   });
   try {
@@ -4697,7 +4764,7 @@ var HSP_SPOTS = [
     name: { ko: 'Blue House Nonhyeon (논현 파란집)', en: 'Blue House Nonhyeon', th: 'Blue House Nonhyeon' },
     area: { ko: '논현동', en: 'Nonhyeon-dong', th: 'นนฮยอนดง' },
     addr: '서울 강남구 논현동 5-19 3층',
-    hours: { ko: 'Day Visit 1인 $35(주중)·$50(주말) · 약 1시간 · 예약제 (2027-03-31까지 예약 오픈)', en: 'Day Visit $35 weekday / $50 weekend per person · ~1h · booking only (open until 2027-03-31)', th: 'Day Visit $35 (วันธรรมดา) / $50 (สุดสัปดาห์) ต่อคน · ประมาณ 1 ชม. · ต้องจองล่วงหน้า (เปิดจองถึง 31 มี.ค. 2027)' },
+    hours: { ko: 'Day Visit 1인 $35(주중)·$50(주말) · 약 1시간 · 예약제 (2027-06-30까지 예약 오픈)', en: 'Day Visit $35 weekday / $50 weekend per person · ~1h · booking only (booking open until 2027-06-30)', th: 'Day Visit $35 (วันธรรมดา) / $50 (สุดสัปดาห์) ต่อคน · ประมาณ 1 ชม. · ต้องจองล่วงหน้า (เปิดจองถึง 30 มิ.ย. 2027)' },
     tip: { ko: 'BTS 데뷔 전 7명이 살던 첫 숙소 3층! 거실·게임룸·7개 침대 포토존. HYBE·BTS 비제휴 독립 운영 공간입니다.', en: 'The 3F flat where all seven lived before debut — living room, game room and 7-bed photo zone. Independently run, not affiliated with HYBE/BTS.', th: 'ห้องพักแรกชั้น 3 ที่ทั้งเจ็ดคนอยู่ก่อนเดบิวต์ — ห้องนั่งเล่น ห้องเกม และโซนถ่ายรูปเตียงทั้ง 7 ดำเนินการอิสระ ไม่ได้สังกัด HYBE/BTS' },
     en_addr: '3F, 5-19 Nonhyeon-dong, Gangnam-gu' },
 
@@ -4807,7 +4874,7 @@ var HSP_SPOTS = [
     area: { ko: '종각·청계천', en: 'Jonggak·Cheonggyecheon', th: 'จงกัก·ชองกเยชอน' },
     addr: '서울 중구 청계천로 40 한국관광공사 1~5층',
     hours: { ko: '1~4층 화~일 10:00–20:00 (입장 마감 19:40) · 5층 매일 · 월요일 1~4층 휴무 · 입장 무료', en: 'Floors 1–4 Tue–Sun 10:00–20:00 (last entry 19:40) · 5F daily · floors 1–4 closed Mon · free entry', th: 'ชั้น 1–4 อังคาร–อาทิตย์ 10:00–20:00 (เข้าสุดท้าย 19:40) · ชั้น 5 ทุกวัน · ชั้น 1–4 ปิดวันจันทร์ · เข้าฟรี' },
-    tip: { ko: '한국관광공사 K-콘텐츠 체험관! K-팝 무대·미디어월 포토존 무료 — 종각역 5번 출구 220m. K-드라마 전시는 시즌 한정(2026-11 종료)이라 방문 전 공지 확인.', en: 'Korea Tourism Org’s K-content play space — free K-pop stage & media-wall photo zones, 220m from Jonggak Stn Exit 5. K-drama exhibitions are seasonal (Nov 2026 one ended) — check notices.', th: 'พื้นที่สัมผัสประสบการณ์ K-content ของ KTO (องค์การส่งเสริมการท่องเที่ยวเกาหลี) — โซนถ่ายรูปเวที K-pop และผนังสื่อฟรี ห่างจากทางออก 5 สถานีจงกัก 220 ม. นิทรรศการซีรีส์จัดเป็นฤดูกาล (รอบ พ.ย. 2026 จบแล้ว) — เช็กประกาศก่อนไป' },
+    tip: { ko: '한국관광공사 K-콘텐츠 체험관! K-팝 무대·미디어월 포토존 무료 — 종각역 5번 출구 220m. 전시 교체: K-헤리티지 with 쿠키런 앵콜 특별전 12/29~1/31(5층) · NEW WAVE 현대미술전 4층 Part 1 11/27~1/20 · Part 2 1/27~3/30(무료) · 1층 미디어월 쿠키런 영상 12/11~1/31.', en: 'Korea Tourism Org’s K-content play space — free K-pop stage & media-wall photo zones, 220m from Jonggak Stn Exit 5. New exhibitions: K-Heritage with CookieRun encore special exhibition 29 Dec–31 Jan (5F) · NEW WAVE contemporary art 4F Part 1 27 Nov–20 Jan, Part 2 27 Jan–30 Mar (free) · CookieRun video on the 1F media wall 11 Dec–31 Jan.', th: 'พื้นที่สัมผัสประสบการณ์ K-content ของ KTO (องค์การส่งเสริมการท่องเที่ยวเกาหลี) — โซนถ่ายรูปเวที K-pop และผนังสื่อฟรี ห่างจากทางออก 5 สถานีจงกัก 220 ม. นิทรรศการใหม่: K-Heritage with CookieRun รอบพิเศษอังกอร์ 29 ธ.ค.–31 ม.ค. (ชั้น 5) · NEW WAVE ศิลปะร่วมสมัยชั้น 4 Part 1 27 พ.ย.–20 ม.ค. · Part 2 27 ม.ค.–30 มี.ค. (ฟรี) · วิดีโอ CookieRun บนผนังสื่อชั้น 1 11 ธ.ค.–31 ม.ค.' },
     en_addr: '40 Cheonggyecheon-ro, Jung-gu (KTO 1–5F)' },
   { id: 'baegun', cat: 'kdrama', art: 'purple', region: 'seoul',
     pop: 4, img: 'img/baegun.webp', ai: true, pose: { ko: "간판이 보이게 골목 입구에서 정면 미디엄샷, 가게 앞 진열대는 주인 양해 후 옆에서 살짝.", en: "From the alley entrance, take a front medium shot that includes the sign; ask the shopkeeper before shooting the display from the side.", th: "ยืนปากซอยให้เห็นป้ายร้าน ถ่ายระยะกลางจากด้านหน้า ส่วนชั้นวางหน้าร้านขออนุญาตเจ้าของก่อนแล้วถ่ายเฉียงจากด้านข้าง" },
@@ -4870,12 +4937,12 @@ var HSP_SPOTS = [
   { id: 'nseoultower', cat: 'other', art: 'duo', region: 'seoul',
     pop: 5, img: 'img/nseoultower.webp', ai: true,
     metro: { lines: ['BUS'], station: { ko: '남산순환버스 01번 · 충무로역 2번 출구 승차', en: 'Namsan circular bus 01 · board at Chungmuro Stn Exit 2', th: 'รถเมล์สายวนนัมซาน 01 · ขึ้นที่ทางออก 2 สถานีชุงมูโร' } },
-    pose: { ko: "타워 전경이 다 들어오게 아래에서 올려다보는 구도, 남산 숲과 함께 담아 보세요.", en: "Shoot from below with the whole tower in frame, together with the Namsan forest.", th: "ถ่ายจากด้านล่างให้เห็นหอคอยเต็มหลัง พร้อมป่าสนนัมซาน" },
-    name: { ko: 'N서울타워', en: 'N Seoul Tower', th: 'N Seoul Tower (หอคอยโซล)' },
+    pose: { ko: "타워 전경이 다 들어오게 아래에서 올려다보는 구도, 남산 숲과 함께 담아 보세요. 전망대 휴장 중에는 4~5층 스타벅스 더남산서울타워점 창가에서 남산과 서울 야경을 배경으로.", en: "Shoot from below with the whole tower in frame, together with the Namsan forest. While the observatory is closed, shoot from the window seats of Starbucks The Namsan Seoul Tower (4–5F) with Namsan and the Seoul skyline behind you.", th: "ถ่ายจากด้านล่างให้เห็นหอคอยเต็มหลัง พร้อมป่าสนนัมซาน ช่วงที่หอชมวิวปิด ให้ถ่ายจากที่นั่งริมหน้าต่าง Starbucks The Namsan Seoul Tower ชั้น 4–5 โดยมีวิวนัมซานและโซลเป็นฉากหลัง" },
+    name: { ko: 'YTN서울타워', en: 'YTN Seoul Tower', th: 'YTN Seoul Tower (หอคอยโซล)' },
     area: { ko: '남산 · 용산', en: 'Namsan · Yongsan', th: 'นัมซาน · ยงซาน' },
     addr: '서울 용산구 남산공원길 105',
-    hours: { ko: '전망대 평일 10:00–22:30 · 주말·공휴일 10:00–23:00 (마감 30분 전 입장) · 연중무휴', en: 'Observatory Mon–Fri 10:00–22:30 · Sat–Sun & holidays 10:00–23:00 (last entry 30 min before) · open year-round', th: 'จุดชมวิว จ.–ศ. 10:00–22:30 · ส.–อา. และวันหยุด 10:00–23:00 (เข้าสุดท้ายก่อนปิด 30 นาที) · เปิดทุกวัน' },
-    tip: { ko: '서울의 랜드마크 전망대! 남산 위에서 360도로 서울 야경을 볼 수 있어요. 3·4호선 충무로역 2번 출구 또는 3호선 동대입구역 6번 출구에서 남산순환버스 01번 탑승 → 남산서울타워 정류장 하차.', en: 'Seoul’s landmark observatory — a 360° night view from the top of Namsan. Board Namsan circular bus 01 at Chungmuro Stn Exit 2 (Lines 3·4) or Dongguk Univ. Stn Exit 6 (Line 3) and get off at Namsan Seoul Tower.', th: 'จุดชมวิวแลนด์มาร์กของโซล — ดูวิวกลางคืน 360 องศาจากยอดเขานัมซาน ขึ้นรถเมล์สายวน 01 ที่ทางออก 2 สถานีชุงมูโร (สาย 3·4) หรือทางออก 6 สถานีทงกุก และลงป้าย Namsan Seoul Tower' },
+    hours: { ko: '전망대 2027년 1~3월 리뉴얼 휴장 (4월 재개장 예정) · 하단 서울타워플라자·스타벅스 더남산서울타워점(4~5F, 약 300평·200석) 정상 영업 · 남산케이블카 10:00–23:00 · 남산순환버스 06:30–23:00', en: 'Observatory closed for renovation Jan–Mar 2027 (reopening April 2027) · Lower Seoul Tower Plaza & Starbucks The Namsan Seoul Tower (4–5F, ~200 seats) open as usual · Namsan Cable Car 10:00–23:00 · Namsan circular bus 06:30–23:00', th: 'หอชมวิวปิดปรับปรุง ม.ค.–มี.ค. 2027 (คาดว่าเปิด เม.ย. 2027) · ส่วนล่าง Seoul Tower Plaza และ Starbucks The Namsan Seoul Tower (ชั้น 4–5, ~200 ที่นั่ง) เปิดตามปกติ · รถกระเช้านัมซาน 10:00–23:00 · รถเมล์สายวนนัมซาน 06:30–23:00' },
+    tip: { ko: '2027년 1월 1일부터 이름이 YTN서울타워로 바뀌어요. 전망대는 리뉴얼로 2027년 1~3월 휴장(4월 재개장 예정)이지만, 하단 서울타워플라자와 4~5층 스타벅스 더남산서울타워점(약 300평·200석)은 정상 영업 — 큰 창으로 남산과 서울 야경을 볼 수 있어요. 3·4호선 충무로역 2번 출구 또는 3호선 동대입구역 6번 출구에서 남산순환버스 01번 탑승 → 남산서울타워 정류장 하차. 사랑의 자물쇠는 철거되었어요. 야경 대안: 서울스카이 · DDP 라이트쇼.', en: 'From 1 January 2027 the tower is renamed YTN Seoul Tower. The observatory is closed for renovation Jan–Mar 2027 (reopening April 2027), but the lower Seoul Tower Plaza and Starbucks The Namsan Seoul Tower on 4–5F (~300 pyeong · 200 seats) stay open — big windows over Namsan and the Seoul skyline. Board Namsan circular bus 01 at Chungmuro Stn Exit 2 (Lines 3·4) or Dongguk Univ. Stn Exit 6 (Line 3) and get off at Namsan Seoul Tower. The love locks have been removed. Night-view alternatives: Seoul Sky · DDP Light Show.', th: 'ตั้งแต่วันที่ 1 ม.ค. 2027 หอคอยเปลี่ยนชื่อเป็น YTN Seoul Tower หอชมวิวปิดปรับปรุง ม.ค.–มี.ค. 2027 (คาดว่าเปิด เม.ย. 2027) แต่ Seoul Tower Plaza ด้านล่างและ Starbucks The Namsan Seoul Tower ชั้น 4–5 (~200 ที่นั่ง) เปิดตามปกติ — หน้าต่างบานใหญ่ชมนัมซานและวิวกรุงโซลยามค่ำคืน ขึ้นรถเมล์สายวน 01 ที่ทางออก 2 สถานีชุงมูโร (สาย 3·4) หรือทางออก 6 สถานีทงกุก ลงป้าย Namsan Seoul Tower (ตอนนี้ไม่มีกุญแจแห่งความรักแล้ว) ทางเลือกชมวิวกลางคืน: Seoul Sky · DDP Light Show' },
     en_addr: '105 Namsangongwon-gil, Yongsan-gu' },
   { id: 'seoulsky', cat: 'other', art: 'duo', region: 'seoul',
     pop: 5, img: 'img/seoulsky.webp', ai: true,
@@ -4884,7 +4951,7 @@ var HSP_SPOTS = [
     name: { ko: '서울스카이 (롯데월드타워 117~123층)', en: 'Seoul Sky (Lotte World Tower 117–123F)', th: 'Seoul Sky (ลอตเต้เวิลด์ทาวเวอร์ ชั้น 117–123)' },
     area: { ko: '잠실 · 송파', en: 'Jamsil · Songpa', th: 'ชัมซิล · ซงพา' },
     addr: '서울 송파구 올림픽로 300 롯데월드타워 117~123층',
-    hours: { ko: '일~목 10:30–22:00 · 금·토 10:30–23:00 (매표·입장 마감 1시간 전)', en: 'Sun–Thu 10:30–22:00 · Fri–Sat 10:30–23:00 (last ticket 1 h before closing)', th: 'อา.–พฤ. 10:30–22:00 · ศ.–ส. 10:30–23:00 (ปิดขายตั๋วก่อนปิด 1 ชม.)' },
+    hours: { ko: '2027-01-01부터 일~목 10:00–21:00 · 금·토 10:00–22:00 (매표·입장 마감 1시간 전) · 1/1~1/2는 10:00–22:00 · 스카이브릿지 투어 2026-11-30~2027-02-28 겨울 운휴', en: 'From 1 Jan 2027: Sun–Thu 10:00–21:00 · Fri–Sat 10:00–22:00 (last ticket 1 h before closing) · 1–2 Jan 10:00–22:00 · Skybridge tour closed for winter 30 Nov 2026–28 Feb 2027', th: 'ตั้งแต่ 1 ม.ค. 2027: อา.–พฤ. 10:00–21:00 · ศ.–ส. 10:00–22:00 (ปิดขายตั๋วก่อนปิด 1 ชม.) · 1–2 ม.ค. 10:00–22:00 · ทัวร์ Skybridge หยุดฤดูหนาว 30 พ.ย. 2026–28 ก.พ. 2027' },
     tip: { ko: '500m 상공 360도 전망대! 118층 유리 바닥 스카이데크와 120층 스카이테라스가 포토존 — 2호선 잠실역 2번 출구 지하통로로 롯데월드몰과 바로 연결돼요.', en: 'A 360° observatory 500m up — the glass-floor Sky Deck on 118F and Sky Terrace on 120F are the photo spots. Directly linked to Lotte World Mall from Jamsil Stn Exit 2 (Line 2).', th: 'จุดชมวิว 360 องศาสูง 500 ม. — Sky Deck พื้นกระจกชั้น 118 และ Sky Terrace ชั้น 120 คือจุดถ่ายรูป เชื่อมต่อลอตเต้เวิลด์มอลล์จากทางออก 2 สถานีชัมซิล (สาย 2)' },
     en_addr: '117–123F, Lotte World Tower, 300 Olympic-ro, Songpa-gu' },
   { id: 'gyeongui-forest', cat: 'other', art: 'duo', region: 'seoul',
@@ -4988,7 +5055,43 @@ var HSP_SPOTS = [
     addr: '서울 마포구 와우산로17길 25',
     hours: { ko: "22:00~07:00", en: "22:00–07:00", th: "22:00–07:00" },
     tip: { ko: "예약과 단체 방문 정보를 안내하는 홍대 클럽이에요. 친구들과의 밤 외출 계획에 추가해 보세요. 입장료·신분증·드레스코드 등은 방문 전 공식 안내나 현장에서 확인하세요.", en: "Purple is another Hongdae club that lists reservations and group visits among its amenities. Consider it when planning a night out with friends. Check admission fees, ID and dress code on official notices or on site before visiting.", th: "Purple คลับอีกแห่งในย่านฮงแดที่มีข้อมูลการจองและการมาเป็นกลุ่ม ลองเพิ่มไว้ในแผนเที่ยวกลางคืนกับเพื่อน ๆ ค่าเข้า เอกสารยืนยันตัวตน และกฎการแต่งกายโปรดตรวจสอบกับทางคลับหรือที่หน้างานก่อนไป" },
-    en_addr: '25 Wausan-ro 17-gil, Mapo-gu (B1)' }
+    en_addr: '25 Wausan-ro 17-gil, Mapo-gu (B1)' },
+  { id: 'bt21-lovehouse', cat: 'bts', art: 'blue', region: 'seoul',
+    pop: 5, pose: { ko: "포토존에서 캐릭터와 함께 정면 반신샷, 굿즈숍은 진열대 앞에서 굿즈 하나를 들어 보여 주세요.", en: "At the photo zone, face the camera for a half-body shot with the characters; in the goods shop, hold one item up in front of the shelf.", th: "ที่โซนถ่ายรูปหันหน้าเข้ากล้องถ่ายครึ่งตัวคู่กับตัวการ์ตูน ในร้านของที่ระลึกให้ถือสินค้าหนึ่งชิ้นโชว์หน้าร้านชั้นวาง" },
+    metro: { lines: ['2'], station: { ko: '홍대입구역 1번 출구 도보 2분', en: 'Hongik Univ. Stn Exit 1 · 2 min walk', th: 'ทางออก 1 สถานีฮงอิก ยูนิเวอร์ซิตี · เดิน 2 นาที' } },
+    name: { ko: 'BT21 10주년 팝업 LOVE HOUSE', en: "BT21 10th Anniversary Pop-up 'LOVE HOUSE'", th: 'ป๊อปอัป BT21 ครบรอบ 10 ปี LOVE HOUSE' },
+    area: { ko: '홍대 · 케이팝스퀘어', en: 'Hongdae · K-Pop Square', th: 'ฮงแด · เคป็อปสแควร์' },
+    addr: '서울 마포구 양화로 141 L7홍대 케이팝스퀘어',
+    hours: { ko: '2026-12-16~2027-01-12 · 매일 11:00–22:00 · 무료 · 예약 없음', en: '16 Dec 2026–12 Jan 2027 · daily 11:00–22:00 · free · no booking', th: '16 ธ.ค. 2026–12 ม.ค. 2027 · ทุกวัน 11:00–22:00 · ฟรี · ไม่ต้องจอง' },
+    tip: { ko: "BT21 10주년 기념 팝업 〈LOVE HOUSE〉! 케이팝스퀘어 홍대(L7홍대) — 홍대입구역 1번 출구 도보 2분. 라인프렌즈 스퀘어 명동 3층(명동길 43)에서도 만날 수 있어요. 매일 11:00~22:00 무료·예약 없음, 2027-01-12 종료.", en: "BT21 10th anniversary pop-up 〈LOVE HOUSE〉 at K-Pop Square Hongdae (L7 Hongdae) — 2 min on foot from Hongik Univ. Stn Exit 1. Also at LINE FRIENDS Square Myeongdong 3F (43 Myeongdong-gil). Daily 11:00–22:00, free, no booking — ends 12 Jan 2027.", th: "ป๊อปอัป 〈LOVE HOUSE〉ฉลองครบรอบ 10 ปี BT21 ที่เคป็อปสแควร์ ฮงแด (L7 ฮงแด) — จากทางออก 1 สถานีฮงอิก ยูนิเวอร์ซิตี เดิน 2 นาที และที่ LINE FRIENDS Square เมียงดง ชั้น 3 (43 Myeongdong-gil) แฟนคลับห้ามพลาด ตามรอย BTS ทุกวัน 11:00–22:00 ฟรี ไม่ต้องจอง สิ้นสุด 12 ม.ค. 2027" },
+    en_addr: '141 Yanghwa-ro, Mapo-gu (L7 Hongdae, K-Pop Square)' },
+  { id: 'seoul-skate', cat: 'experience', art: 'duo', region: 'seoul',
+    pop: 4, pose: { ko: "스케이트화를 신고 링크 위에서 정면 전신샷, 야간에는 서울광장 조명과 시청사가 배경에 들어오게.", en: "In skates on the rink, take a full-body shot facing the camera; at night, frame the Seoul Plaza lights and City Hall behind you.", th: "ใส่รองเท้าสเก็ตยืนบนลาน ถ่ายเต็มตัวหันหน้าเข้ากล้อง ตอนกลางคืนจัดให้แสงจัตุรัสโซลและศาลาว่าการอยู่ด้านหลัง" },
+    metro: { lines: ['1', '2'], station: { ko: '시청역 5번 출구 바로 앞', en: 'City Hall Stn Exit 5, right outside', th: 'ทางออก 5 สถานีซีติฮอลล์ หน้าทางออกพอดี' } },
+    name: { ko: '서울광장 스케이트장', en: 'Seoul Plaza Ice Rink (SEOUL ON ICE)', th: 'ลานสเก็ตน้ำแข็งจัตุรัสโซล' },
+    area: { ko: '시청 · 서울광장', en: 'City Hall · Seoul Plaza', th: 'ซีติฮอลล์ · จัตุรัสโซล' },
+    addr: '서울 중구 세종대로 110 서울광장',
+    hours: { ko: '2026-12-18~2027-02-09 · 일~목 10:00–21:30 · 금·토 10:00–00:30 · 1회 ₩1,000 (스케이트화·헬멧·무릎대여 포함)', en: '18 Dec 2026–9 Feb 2027 · Sun–Thu 10:00–21:30 · Fri–Sat 10:00–00:30 · ₩1,000 per session (skates, helmet & knee pads included)', th: '18 ธ.ค. 2026–9 ก.พ. 2027 · อา.–พฤ. 10:00–21:30 · ศ.–ส. 10:00–00:30 · ₩1,000 ต่อรอบ (รวมรองเท้าสเก็ต หมวก และสนับเข่า)' },
+    tip: { ko: "서울광장 야외 스케이트장! 1회 ₩1,000에 스케이트화·헬멧·무릎 대여 포함, 회차당 600명(온라인 300·현장 300). 온라인 예약은 매주 월요일 10:00에 다음 주분 오픈(네이버) · 2020년생 이전 출생 · 장갑 필수! 대기질이 나쁘거나 날씨가 궂으면 운영이 중단될 수 있어요.", en: "Seoul Plaza outdoor ice rink — ₩1,000 per session including skates, helmet and knee pads; 600 skaters per session (300 online · 300 on site). Online booking opens every Monday at 10:00 for the next week (Naver) · born in 2020 or earlier · gloves required! Sessions may be cancelled in bad air quality or weather.", th: "ลานสเก็ตน้ำแข็งกลางแจ้งที่จัตุรัสโซล — ₩1,000 ต่อรอบ รวมรองเท้าสเก็ต หมวก และสนับเข่า รอบละ 600 คน (ออนไลน์ 300 · หน้างาน 300) จองออนไลน์เปิดทุกวันจันทร์ 10:00 สำหรับสัปดาห์ถัดไป (Naver) · เกิดปี 2020 หรือก่อนหน้า · ต้องใส่ถุงมือ! อาจหยุดให้บริการชั่วคราวหากค่าฝุ่นหรืออากาศแย่" },
+    en_addr: 'Seoul Plaza, 110 Sejong-daero, Jung-gu' },
+  { id: 'seoul-lantern', cat: 'experience', art: 'duo', region: 'seoul',
+    pop: 4, pose: { ko: "빛 조형물 옆에서 측면 반신샷, 청계천 물길 위 다리에서는 축제 불빛이 길게 이어지게 원근감 구도로.", en: "A side half-body shot beside a lantern sculpture; from a bridge over the stream, use perspective so the lights stretch along the water.", th: "ถ่ายครึ่งตัวด้านข้างข้างโคมไฟ จากสะพานข้ามลำธารให้แสงไฟทอดยาวเป็นแนวตื้นลึก" },
+    metro: { lines: ['5'], station: { ko: '광화문역 5번 출구 · 청계광장 시작', en: 'Gwanghwamun Stn Exit 5 · starts at Cheonggye Plaza', th: 'ทางออก 5 สถานีควังฮวามุน · เริ่มที่ชองกเย 광장' } },
+    name: { ko: '서울빛초롱축제', en: 'Seoul Lantern Festival', th: 'เทศกาลโคมไฟโซล' },
+    area: { ko: '청계천 · 청계광장~삼일교', en: 'Cheonggyecheon · Cheonggye Plaza–Samilgyo', th: 'ชองกเยชอน · Cheonggye Plaza–Samilgyo' },
+    addr: '서울 종로구 청계천로 1 청계광장 (청계광장~삼일교 1.2km)',
+    hours: { ko: '2026-12-11~2027-01-31 · 매일 18:00–23:00 · 무료 · 예약 없음', en: '11 Dec 2026–31 Jan 2027 · daily 18:00–23:00 · free · no booking', th: '11 ธ.ค. 2026–31 ม.ค. 2027 · ทุกวัน 18:00–23:00 · ฟรี · ไม่ต้องจอง' },
+    tip: { ko: "청계천을 따라 1.2km 이어지는 겨울 빛 축제! 청계광장에서 삼일교까지 — 무료·예약 없음, 매일 18:00~23:00. 광화문역 5번 출구에서 청계광장이 바로 시작점이에요.", en: "A 1.2km winter light festival along Cheonggyecheon stream — from Cheonggye Plaza to Samilgyo. Free, no booking, daily 18:00–23:00. Cheonggye Plaza is right by Gwanghwamun Stn Exit 5.", th: "เทศกาลแสงไฟฤดูหนาวยาว 1.2 กม. ริมคลองชองกเยชอน — ตั้งแต่ 청계광장ถึง 삼일교 ฟรี ไม่ต้องจอง ทุกวัน 18:00–23:00 ทางออก 5 สถานีควังฮวามุนคือจุดเริ่มต้น청계광장" },
+    en_addr: 'Cheonggye Plaza, 1 Cheonggyecheon-ro, Jongno-gu (to Samilgyo)' },
+  { id: 'oybeautymansion', cat: 'beauty', art: 'soft', region: 'seoul',
+    pop: 4, pose: { ko: "입구 간판과 매장 전경이 함께 들어오게 밖에서 약간 올려다보는 구도, 포토존에서는 제품 하나를 얼굴 옆에 들고.", en: "From outside, shoot slightly upward so the sign and the storefront fit together; at the photo zone, hold one product beside your face.", th: "ถ่ายจากด้านนอกเงยกล้องขึ้นเล็กน้อยให้ป้ายกับหน้าร้านอยู่ในเฟรม ที่โซนถ่ายรูปให้ถือสินค้าหนึ่งชิ้นข้างใบหน้า" },
+    metro: { lines: ['2'], station: { ko: '성수역 2번 출구 앞', en: 'Seongsu Stn Exit 2, right in front', th: 'หน้าทางออก 2 สถานีซองซู' } },
+    name: { ko: '올리브영 뷰티 맨션 성수', en: 'Olive Young Beauty Mansion Seongsu', th: 'Olive Young Beauty Mansion ซองซู' },
+    area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' },
+    addr: '서울 성동구 성수이로 108 B1~4F',
+    hours: { ko: '매일 10:00–22:00 · 무료 입장 · 2027-01-01~01-31 코스알엑스 × 베이비 가나디 팝업 11:00–19:00 (1층)', en: 'Daily 10:00–22:00 · free entry · 1–31 Jan 2027 COSRX × Baby Ganadi pop-up 11:00–19:00 (1F)', th: 'ทุกวัน 10:00–22:00 · เข้าฟรี · ป๊อปอัป COSRX × Baby Ganadi 1–31 ม.ค. 2027 11:00–19:00 (ชั้น 1)' },
+    tip: { ko: "성수역 2번 출구 앞에 새로 문을 연 올리브영 뷰티 체험형 매장(지하 1층~4층)! 스킨케어·메이크업을 직접 체험하고 포토존에서 사진도 남길 수 있어요. 2027-01-01~01-31에는 1층에서 코스알엑스 × 베이비 가나디 팝업(11:00–19:00)이 열려요.", en: "Olive Young’s new beauty experience store (B1–4F) right in front of Seongsu Stn Exit 2 — try skincare and makeup, and take photos at the photo zones. 1–31 Jan 2027: COSRX × Baby Ganadi pop-up on 1F (11:00–19:00).", th: "ร้านบิวตี้แบบสัมผัสได้แห่งใหม่ของ Olive Young (ชั้น B1–4F) หน้าทางออก 2 สถานีซองซู — ลองสกินแคร์และเมคอัพ แล้วถ่ายรูปที่โซนถ่ายรูป 1–31 ม.ค. 2027 มีป๊อปอัป COSRX × Baby Ganadi ที่ชั้น 1 (11:00–19:00)" },
+    en_addr: '108 Seongsu-ro, Seongdong-gu (B1–4F)' }
 ];
 
 /* ==== hotspots-guides.js ==== */
@@ -5449,7 +5552,7 @@ function hspBadgesHTML(s) {
   var m = IA_SPOT_META[s.id];
   if (!m || !m.badges || !m.badges.length) return '';
   return '<div class="ia-badges">' + m.badges.slice(0, 2).map(function (b) {
-    return '<span class="ia-badge ia-badge-' + (b.tone || 'info') + '">' + esc(hl(b.t)) + '</span>';
+    return '<span class="ia-badge ia-badge-' + (b.tone || 'info') + (b.long ? ' ia-badge-wrap' : '') + '">' + esc(hl(b.t)) + '</span>';
   }).join('') + '</div>';
 }
 function hspSumHTML(s) {
@@ -7980,9 +8083,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 </script>
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
-<script src="spots-data.js?v=1232"></script>
+<script src="spots-data.js?v=1233"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
-<script src="kakao-map-section.js?v=1232" data-naver-key="zcf7ytuta2"></script>
+<script src="kakao-map-section.js?v=1233" data-naver-key="zcf7ytuta2"></script>
 <script src="phase3-planner.js?v=p5"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
