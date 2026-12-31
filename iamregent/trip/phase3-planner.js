@@ -421,11 +421,13 @@
     if (!nodes.length) return [];
     var clusters = [];
     nodes.filter(function (n) { return n.must; }).forEach(function (n) { clusters.push([n]); });
+    var seed = null;
     if (!clusters.length) {
-      var nearest = nodes.slice().sort(function (a, b) { return distM(hotel, a) - distM(hotel, b); })[0];
-      clusters.push([nearest]);
+      seed = nodes.slice().sort(function (a, b) { return distM(hotel, a) - distM(hotel, b); })[0];
+      clusters.push([seed]);
     }
-    var rest = nodes.filter(function (n) { return !n.must; });
+    /* [2026-12-31] seed 로 뽑힌 가장 가까운 곳이 rest 에도 들어가 같은 장소가 두 번 배치되던 중복 수정 */
+    var rest = nodes.filter(function (n) { return !n.must && n !== seed; });
     rest.forEach(function (n) {
       var best = -1, bd = Infinity;
       clusters.forEach(function (c, i) {
@@ -456,6 +458,17 @@
       var half = Math.ceil(srt.length / 2);
       clusters[bigI] = srt.slice(0, half);
       clusters.push(srt.slice(half));
+    }
+    /* [2026-12-31] 크기 균형 — 가장 큰 덩어리와 가장 작은 덩어리의 차이가 2 이상이면, 큰 쪽에서 작은 쪽 중심에 가장 가까운 곳 하나를 옮긴다 (6곳·3일 → 2/2/2) */
+    var guard = 0;
+    while (clusters.length > 1 && guard++ < 20) {
+      var maxI = 0, minI = 0;
+      clusters.forEach(function (c, k) { if (c.length > clusters[maxI].length) maxI = k; if (c.length < clusters[minI].length) minI = k; });
+      if (clusters[maxI].length - clusters[minI].length < 2) break;
+      var tgt = centroid(clusters[minI]);
+      var pick = 0, pd = Infinity;
+      clusters[maxI].forEach(function (n, k) { var dd = distM(tgt, n); if (dd < pd) { pd = dd; pick = k; } });
+      clusters[minI].push(clusters[maxI].splice(pick, 1)[0]);
     }
     return clusters;
   }
