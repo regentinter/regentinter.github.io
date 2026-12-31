@@ -1444,7 +1444,20 @@
   function monthList(arr) { return arr.map(function (m) { return monthLbl(m); }).join(lang() === 'th' ? ' · ' : ', '); }
 
   /* ---------- color score badges (#54247) ---------- */
-  var MT_COLOR = { '90': '#1D6FC2', '80': '#0F9D9A', '70': '#0EA5E9', '60': '#16A34A', '50': '#857D12', '40': '#EA580C', '30': '#DC2626', 'worst': '#BE123C', 'cg': '#BE123C', 'cb': '#BE123C' };
+  /* (#55159) refined soft-pastel score badges: tint bg + thin crisp border + readable 600 text (was heavy solid rainbow) */
+  var MT_COLOR = {
+    '90': { bg: '#EFF6FF', bd: '#BFDBFE', fg: '#1D4ED8' },
+    '80': { bg: '#ECFDF5', bd: '#A7F3D0', fg: '#047857' },
+    '70': { bg: '#F0F9FF', bd: '#BAE6FD', fg: '#0369A1' },
+    '60': { bg: '#F0FDF4', bd: '#BBF7D0', fg: '#15803D' },
+    '50': { bg: '#FEFCE8', bd: '#FDE68A', fg: '#854D0E' },
+    '40': { bg: '#FFF7ED', bd: '#FED7AA', fg: '#C2410C' },
+    '30': { bg: '#FEF2F2', bd: '#FECACA', fg: '#B91C1C' },
+    'worst': { bg: '#FFF1F2', bd: '#FECDD3', fg: '#9F1239' },
+    'cg': { bg: '#FFF1F2', bd: '#FECDD3', fg: '#9F1239' },
+    'cb': { bg: '#FFF1F2', bd: '#FECDD3', fg: '#9F1239' }
+  };
+  function mtPillStyle(pill) { var c = MT_COLOR[pill] || MT_COLOR['60']; return 'background:' + c.bg + ';color:' + c.fg + ';border-color:' + c.bd; }
   function mtPillText(pill) {
     if (pill === 'cg') return t('mt.pill.cg');
     if (pill === 'cb') return t('mt.pill.cb');
@@ -1489,10 +1502,10 @@
   /* ---------- monthly table HTML (#54247) ---------- */
   function legendHtml() {
     var h = '<div class="ks-mt-box"><div class="ks-mt-legend">';
-    ['90', '80', '70', '60', '50', '40', '30'].forEach(function (b) { h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR[b] + '">' + b + '</b>' + esc(t('mt.lg.' + b)) + '</span>'; });
-    h += '<span class="ks-mt-lg brk"><b style="background:' + MT_COLOR.worst + '">' + esc(t('mt.pill.worst')) + '</b>' + esc(t('mt.lg.worst')) + '</span>';
-    h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR.cg + '">' + esc(t('mt.pill.cg')) + '</b>' + esc(t('mt.lg.cg')) + '</span>';
-    h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR.cb + '">' + esc(t('mt.pill.cb')) + '</b>' + esc(t('mt.lg.cb')) + '</span>';
+    ['90', '80', '70', '60', '50', '40', '30'].forEach(function (b) { h += '<span class="ks-mt-lg"><b style="' + mtPillStyle(b) + '">' + b + '</b>' + esc(t('mt.lg.' + b)) + '</span>'; });
+    h += '<span class="ks-mt-lg brk"><b style="' + mtPillStyle('worst') + '">' + esc(t('mt.pill.worst')) + '</b>' + esc(t('mt.lg.worst')) + '</span>';
+    h += '<span class="ks-mt-lg"><b style="' + mtPillStyle('cg') + '">' + esc(t('mt.pill.cg')) + '</b>' + esc(t('mt.lg.cg')) + '</span>';
+    h += '<span class="ks-mt-lg"><b style="' + mtPillStyle('cb') + '">' + esc(t('mt.pill.cb')) + '</b>' + esc(t('mt.lg.cb')) + '</span>';
     return h + '</div></div>';
   }
   function mtPillarLabel(r) {
@@ -1519,12 +1532,11 @@
     h += '<div class="ks-mt-table" role="table">';
     h += '<div class="ks-mt-row head" role="row"><span class="ks-mt-m" role="columnheader">' + esc(t('mt.th.m')) + '</span><span class="ks-mt-f" role="columnheader">' + esc(t('mt.th.f')) + '</span><span class="ks-mt-s" role="columnheader">' + esc(t('mt.th.s')) + '</span></div>';
     mo.rows.forEach(function (r) {
-      var col = MT_COLOR[r.pill];
       var isNow = (cur.y === 2027 && cur.m === r.m);
       h += '<div class="ks-mt-row' + (isNow ? ' now' : '') + '" role="row">';
-      h += '<span class="ks-mt-m" role="cell"><b style="color:' + col + '">' + esc(monthLbl(r.m)) + '</b>' + (isNow ? '<i class="ks-mt-now">' + esc(t('mt.now')) + '</i>' : '') + '</span>';
+      h += '<span class="ks-mt-m" role="cell"><b>' + esc(monthLbl(r.m)) + '</b>' + (isNow ? '<i class="ks-mt-now">' + esc(t('mt.now')) + '</i>' : '') + '</span>';
       h += '<span class="ks-mt-f" role="cell">' + esc(mtRowText(P, area, r)) + '</span>';
-      h += '<span class="ks-mt-s" role="cell"><b class="ks-mt-pill" style="background:' + col + '">' + esc(mtPillText(r.pill)) + '</b></span>';
+      h += '<span class="ks-mt-s" role="cell"><b class="ks-mt-pill" style="' + mtPillStyle(r.pill) + '">' + esc(mtPillText(r.pill)) + '</b></span>';
       h += '</div>';
     });
     h += '</div>';
@@ -1714,13 +1726,12 @@
     h += '<div class="ks-dt" role="table">';
     h += '<div class="ks-dt-row head" role="row"><span role="columnheader">' + esc(t('dd.th.d')) + '</span><span role="columnheader">' + esc(t('dd.th.s')) + '</span><span role="columnheader">' + esc(t('dd.th.f')) + '</span><span role="columnheader">' + esc(t('dd.th.sc')) + '</span></div>';
     rows.forEach(function (r) {
-      var col = MT_COLOR[r.pill];
       var isNow = (td.y === y && td.m === m && td.d === r.d);
       h += '<div class="ks-dt-row' + (isNow ? ' now' : '') + '" role="row">';
-      h += '<span class="ks-dt-d" role="cell"><b style="color:' + col + '">' + esc(dayLabel(r, m)) + '</b></span>';
+      h += '<span class="ks-dt-d" role="cell"><b>' + esc(dayLabel(r, m)) + '</b></span>';
       h += '<span class="ks-dt-s" role="cell">' + esc(r.sinsal.length ? r.sinsal.map(function (k) { return t('ss.' + k); }).join(' · ') : '—') + '</span>';
       h += '<span class="ks-dt-f" role="cell">' + esc(t('td.para.' + r.rel)) + ' ' + esc(t('dd.x.' + r.relB)) + '</span>';
-      h += '<span class="ks-dt-sc" role="cell"><b class="ks-mt-pill" style="background:' + col + '">' + esc(mtPillText(r.pill)) + '</b></span>';
+      h += '<span class="ks-dt-sc" role="cell"><b class="ks-mt-pill" style="' + mtPillStyle(r.pill) + '">' + esc(mtPillText(r.pill)) + '</b></span>';
       h += '</div>';
     });
     h += '</div>';
@@ -1777,7 +1788,7 @@
   }
   function goodDaysHtml(P, y, m) {
     var g = goodDaysInfo(P, y, m), td = todayBkk();
-    function chips(arr) { if (!arr.length) return '<span class="ks-gd-none">' + esc(t('gd.none')) + '</span>'; return arr.map(function (r) { var col = MT_COLOR[r.pill]; return '<span class="ks-gd-chip" style="border-color:' + col + ';color:' + col + '">' + esc(dayChip(r, m)) + '</span>'; }).join(''); }
+    function chips(arr) { if (!arr.length) return '<span class="ks-gd-none">' + esc(t('gd.none')) + '</span>'; return arr.map(function (r) { var c = MT_COLOR[r.pill] || MT_COLOR['60']; return '<span class="ks-gd-chip" style="background:' + c.bg + ';border-color:' + c.bd + ';color:' + c.fg + '">' + esc(dayChip(r, m)) + '</span>'; }).join(''); }
     var h = '<section class="ks-gd" id="ksGd">';
     h += '<h3 class="ks-mt-title">' + esc(t('gd.title', { m: monthLbl(m) })) + '</h3>';
     h += '<div class="ks-gd-grid">';

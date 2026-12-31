@@ -1640,7 +1640,7 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 /* ---------- ① 히어로 슬라이드 캐러셀 ---------- */
 .rs-hero{ position:relative; margin-top:12px; border-radius:26px; overflow:hidden; background:#1B3AB4; box-shadow:0 22px 46px -30px rgba(24,52,140,.6); }
 /* [2026-12-31 #55060] 끊김 없는 왼쪽(앞으로) 무한 슬라이드 트랙 — 04 다음은 복제 01로 계속 왼쪽 진행 → transitionend에서 실제 01로 무음 스냅 (뒤로 되감기 0) */
-.rs-slides{ position:relative; display:flex; align-items:stretch; transition:transform .62s cubic-bezier(.22,.61,.36,1); will-change:transform; touch-action:pan-y; }
+.rs-slides{ position:relative; display:flex; align-items:stretch; transition:transform .45s cubic-bezier(.22,.61,.36,1); will-change:transform; touch-action:pan-y; }
 .rs-slides.rs-noanim{ transition:none !important; }
 .rs-slide{ position:relative; flex:0 0 100%; width:100%; min-width:100%; opacity:1; visibility:visible; transition:none; display:flex; min-height:300px; }
 .rs-slide.is-active{ position:relative; opacity:1; visibility:visible; min-height:300px; }
@@ -8125,7 +8125,7 @@ var RS_INDEX = 0;
 var RS_TIMER = null;
 var RS_PAUSED = false;
 var RS_MO = null;
-var RS_ANIM_MS = 620;
+var RS_ANIM_MS = 450;
 var RS_SNAP = null;
 var RS_SNAP_T = null;
 var RS_CLONED = false;

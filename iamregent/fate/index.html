@@ -38,9 +38,9 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700;800&family=Noto+Sans+Thai:wght@400;500;700&family=Inter:wght@400;500;600;700;800&family=Noto+Serif+KR:wght@700&display=swap">
-<link rel="stylesheet" href="./ksaju.css">
-<link rel="stylesheet" href="./fate-page.css">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Prompt:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&family=Inter:wght@400;500;600;700&family=Noto+Serif+KR:wght@400;700&display=swap">
+<link rel="stylesheet" href="./ksaju.css?v=41">
+<link rel="stylesheet" href="./fate-page.css?v=41">
 </head>
 <body class="fate-page">
 
@@ -164,21 +164,58 @@
 
 </main>
 
-<!-- ───────────── footer : A-plan navy #1F2B7B · gold #C59B27 (family footer spec · visit-counter host) ───────────── -->
-<footer class="ffoot fta" role="contentinfo">
-  <div class="ffoot-in fta-in">
-    <p class="ffoot-priv" data-ks="p.privacy">🔒 입력한 생년월일은 이 브라우저 안에서만 계산되며, 어디에도 저장·전송되지 않아요.</p>
-    <p class="ffoot-disc" data-ks="p.disclaimer">문화·재미로 보는 참고용이며, 의학·투자·법률 조언이 아닙니다.</p>
-    <nav class="ffoot-fam" aria-label="Family Sites">
-      <a href="https://regentinter.com/" target="_blank" rel="noopener">REGENT International</a>
-      <a href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent</a>
-      <a href="https://regentinter.com/iamregent/trip/" target="_blank" rel="noopener">I am Trip Regent</a>
-      <span class="ffoot-cur" aria-current="page">I am Fate Regent</span>
-      <a href="https://www.goeunshop.com/" target="_blank" rel="noopener">Goeunshop</a>
-      <a href="https://www.samyanglensmallth.com/" target="_blank" rel="noopener">Samyang Lens Thailand</a>
-    </nav>
-    <p class="ffoot-brand" data-ks="p.foot">I am Fate Regent · iamregent · REGENT International</p>
-    <div class="ffoot-biz">
+<!-- ───────────── footer : shared A-SPEC LOCK v2 (footer.fta · #1F2B7B + #C59B27 3px top gold · same as the other 5 sites · visit-counter host) ───────────── -->
+<footer class="fta" role="contentinfo">
+  <div class="fta-in">
+    <div class="fta-logo-row">
+      <a class="fta-logo" href="https://regentinter.com/" target="_blank" rel="noopener" aria-label="REGENT INTERNATIONAL — regentinter.com">
+        <img class="fta-logo-img fta-logo-base" src="https://regentinter.com/regent-logo-white.png?v=10" alt="REGENT INTERNATIONAL" width="1200" height="360" loading="lazy" decoding="async">
+        <img class="fta-logo-img fta-logo-gold" src="https://regentinter.com/cibi-regent-h-gold.png?v=1" alt="" aria-hidden="true" width="1200" height="360" loading="lazy" decoding="async">
+      </a>
+    </div>
+    <div class="fta-grid">
+      <div class="fta-col">
+        <h4 class="fta-h" data-fh="ft.cs">고객센터</h4>
+        <p class="fta-hours" data-fh="ft.hours">평일 09:00 – 18:00 (방콕 시간)</p>
+        <a class="fta-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
+        <ul class="fta-links">
+          <li><button type="button" onclick="FatePage.start('theory')" data-fh="h.theory">K-Saju 101 · 5단계 원리</button></li>
+          <li><button type="button" onclick="FatePage.start('qa')" data-fh="h.qa">딱 1가지씩만! 1:1 질문</button></li>
+        </ul>
+      </div>
+      <div class="fta-col">
+        <h4 class="fta-h" data-fh="ft.quick">바로가기</h4>
+        <ul class="fta-links">
+          <li><button type="button" onclick="FatePage.start('health')" data-fh="h.health">2027 건강운</button></li>
+          <li><button type="button" onclick="FatePage.start('today')" data-fh="h.today">오늘의 운세</button></li>
+          <li><button type="button" onclick="FatePage.start('month')" data-fh="h.month">월간 종합운세</button></li>
+          <li><button type="button" onclick="FatePage.start('talisman')" data-fh="h.talisman">무료 맞춤 부적</button></li>
+        </ul>
+      </div>
+      <div class="fta-col">
+        <h4 class="fta-h" id="fateFamH" data-fh="ft.famH">패밀리 사이트</h4>
+        <select class="fta-select" id="fateFamSel" aria-labelledby="fateFamH" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
+          <option value="" data-fh="ft.fam">패밀리 사이트</option>
+          <option value="https://regentinter.com/">REGENT International</option>
+          <option value="https://regentinter.com/iamregent/">iamregent</option>
+          <option value="https://regentinter.com/iamregent/trip/">I am Trip Regent</option>
+          <option value="https://www.goeunshop.com/">Goeunshop</option>
+          <option value="https://www.samyanglensmallth.com/">Samyang Lens Thailand</option>
+        </select>
+      </div>
+      <div class="fta-col fta-right">
+        <div class="fta-brand">I am Fate Regent<small class="fta-tag" data-fh="ft.tag">한국 전통 사주풀이</small></div>
+        <a class="fta-pill fta-sns" href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent ↗</a>
+        <a class="fta-pill fta-sns" href="https://regentinter.com/iamregent/trip/" target="_blank" rel="noopener">I am Trip Regent ↗</a>
+      </div>
+    </div>
+    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span></div>
+    <div class="fta-legal">
+      <span data-ks="p.privacy">🔒 입력한 생년월일은 이 브라우저 안에서만 계산되며, 어디에도 저장·전송되지 않아요.</span>
+      <span class="fta-sep" aria-hidden="true">·</span>
+      <span data-ks="p.disclaimer">문화·재미로 보는 참고용이며, 의학·투자·법률 조언이 아닙니다.</span>
+    </div>
+    <div class="fta-biz">
       <span><b data-fh="biz.name">상호</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
       <span><b data-fh="biz.ceo">대표이사</b> Gornrawan Khemkaw</span>
       <span><b data-fh="biz.reg">사업자등록번호</b> 0105566099580</span>
@@ -186,6 +223,7 @@
       <span><b data-fh="biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <br>
       <span><b data-fh="biz.email">이메일</b> info@regentinter.com</span>
+      <span><b data-fh="biz.web">웹사이트</b> regentinter.com/iamregent/fate</span>
     </div>
   </div>
 </footer>
@@ -197,9 +235,9 @@
 <script src="./ksaju.text.js"></script>
 <script src="./fate-hub.text.js"></script>
 <script src="./fate-consult.text.js"></script>
-<script src="./fate-v4.text.js"></script>
+<script src="./fate-v4.text.js?v=2"></script>
 <script src="./fate-page.js"></script>
-<script src="./ksaju.js"></script>
+<script src="./ksaju.js?v=41"></script>
 <script src="/visit-counter.js?v=1" data-site="fate" defer></script>
 <script>
 /* [2026-12-31 #54617] 헤더 로고 클릭 = 이 사이트 홈 클린 새로고침(해시 제거·맨 위·열린 사주 풀이 화면 닫힘). 우클릭/커맨드·컨트롤 클릭은 그대로. */
