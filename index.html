@@ -1437,6 +1437,14 @@
   html[lang="th"] h3,html[lang="th"] h4{line-height:1.55}
   html[lang="th"] .sec-sub{line-height:1.7}
   html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .ig-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .gs-chip p,html[lang="th"] .p-item span{line-height:1.65}
+  /* [2026-12-31 v5 R-01 🔴] 태국어 본문·뉴스 제목·라벨 행간 1.65 이상 (body 1.6→1.7 · news-title 1.4→1.7) */
+  html[lang="th"] body{line-height:1.7}
+  html[lang="th"] h2,html[lang="th"] h3,html[lang="th"] h4{line-height:1.7}
+  html[lang="th"] .news-title,html[lang="th"] .news-date,html[lang="th"] .news-more-hint,html[lang="th"] .news-card a{line-height:1.7}
+  html[lang="th"] .m-drawer-subitem{line-height:1.7 !important}
+  html[lang="th"] .m-drawer p{line-height:1.7}
+  html[lang="th"] #iamregent-platform .ig-cta,html[lang="th"] #goeunshop-platform .ig-cta.gs-cta,html[lang="th"] .ig-cta span{line-height:1.7}
+  html[lang="th"] .vc-visits{line-height:1.7 !important}
 
   /* 글자 크기·줄간격은 언어별 기존 기준 유지 (영문 설명 14px 균일 · 태국어 여유 줄간격) */
   html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .p-item span{font-size:14px;line-height:1.6}
@@ -2084,6 +2092,26 @@ html[lang] .p-item span{font-size:13px}
   html[lang] .tl-year{font-size:12.5px}
 }
 </style>
+<style id="v5-th-lh-1231">
+/* [2026-12-31 v5 R-01 🔴] 태국어 줄간격 1.65 이상 전수 보정 — 블록(26/29) + 인라인 span 잔여까지 (KO/EN 무영향, html[lang="th"] 한정) */
+html[lang="th"] .hero-slide h1,html[lang="th"] .hero-slide h1 span,html[lang="th"] .hero-slide .hero-title,html[lang="th"] .hero-slide .hero-title span{line-height:1.7 !important}
+html[lang="th"] #business .core-grid > div > div:nth-child(2),html[lang="th"] #business .core-grid > div > div:nth-child(2) span{line-height:1.7 !important}
+html[lang="th"] .ig-cat span{line-height:1.7 !important}
+html[lang="th"] .ig-kicker2{line-height:1.7 !important}
+html[lang="th"] .ig-trust-h,html[lang="th"] .ig-trust-h span{line-height:1.7 !important}
+html[lang="th"] .ig-trust p{line-height:1.7 !important}
+html[lang="th"] .ab-slogan,html[lang="th"] .ab-slogan span{line-height:1.7 !important}
+html[lang="th"] .cc-toggle-label,html[lang="th"] .cc-toggle-label span{line-height:1.7 !important}
+html[lang="th"] footer.fta .fta-h,html[lang="th"] footer.fta .fta-h span{line-height:1.7 !important}
+html[lang="th"] footer.fta .fta-hours{line-height:1.7 !important}
+html[lang="th"] footer.fta .fta-links a,html[lang="th"] footer.fta .fta-links a span{line-height:1.7 !important}
+html[lang="th"] footer.fta .fta-tag,html[lang="th"] footer.fta .fta-tag span{line-height:1.7 !important}
+html[lang="th"] footer.fta .fta-legallink{line-height:1.7 !important}
+html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-sub span{line-height:1.7 !important}
+html[lang="th"] .step-grid > div > div:nth-child(2),html[lang="th"] .step-grid > div > div:nth-child(2) span{line-height:1.7 !important}
+html[lang="th"] .tl-title,html[lang="th"] .tl-title span{line-height:1.7 !important}
+html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7 !important}
+</style>
 </head>
 <body class="lang-ko">
 
@@ -2366,7 +2394,7 @@ html[lang] .p-item span{font-size:13px}
         <div class="vpanel-sub"><span data-lang="ko">회사 소개</span><span data-lang="en">Company Overview</span><span data-lang="th">เกี่ยวกับบริษัท</span></div>
       </div>
       <div class="vpanel-content">
-        <p class="vpanel-desc"><span data-lang="ko">리젠트만의 철학을 담은 Regent Style, 대표 인사말 및 태국 의료자문 Dr. Pop, 2009년부터 이어온 연혁(History), 공식 CI와 한–태 파트너사를 소개합니다.</span><span data-lang="en">Discover Regent Style, the CEO’s message and Dr. Pop, our history since 2009, our official CI, and our Korea–Thailand partners.</span><span data-lang="th">ทำความรู้จัก Regent Style สารจากผู้บริหารและ Dr. Pop ประวัติการดำเนินงานตั้งแต่ปี 2009 เอกลักษณ์องค์กร (CI) และพันธมิตรทางธุรกิจ</span></p>
+        <p class="vpanel-desc"><span data-lang="ko">리젠트만의 철학을 담은 Regent Style, 대표 인사말 및 태국 의료자문 Dr. Pop, 2009년부터 이어온 연혁, 공식 CI와 한–태 파트너사를 소개합니다.</span><span data-lang="en">Discover Regent Style, the CEO’s message and Dr. Pop, our history since 2009, our official CI, and our Korea–Thailand partners.</span><span data-lang="th">ทำความรู้จัก Regent Style สารจากผู้บริหารและ Dr. Pop ประวัติการดำเนินงานตั้งแต่ปี 2009 เอกลักษณ์องค์กร และพันธมิตรทางธุรกิจ</span></p>
         <div class="vpanel-pills">
           <a class="vpanel-pill" href="#about" onclick="event.stopPropagation();jumpAbout('style',0)">REGENT STYLE</a>
           <a class="vpanel-pill" href="#about" onclick="event.stopPropagation();jumpAbout('greeting',1)">GREETING</a>
@@ -2624,7 +2652,7 @@ html[lang] .p-item span{font-size:13px}
         <p style="font-size:14.5px;line-height:1.7;color:var(--muted);">
           <span data-lang="ko">아이엠리젠트(iamregent)는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
           <span data-lang="en">iamregent is a two-way online shopping platform that curates high-demand K-Lifestyle products based on local research into Thai Gen Z and Millennial consumers. It operates through three channels: direct sales of curated items, customer-requested purchases including group buys, and brand-run storefronts.</span>
-          <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากผลการวิจัยความต้องการของผู้บริโภคไทยกลุ่ม Gen Z และ Millennials โดยดำเนินงาน 3 ช่องทาง ได้แก่ การขายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอลูกค้าพร้อมระบบซื้อร่วมกัน (Group Buy) และการเปิดพื้นที่ให้แบรนด์เกาหลีเข้ามาขายโดยตรง</span>
+          <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากผลการวิจัยความต้องการของผู้บริโภคไทยกลุ่ม Gen Z และ Millennials โดยดำเนินงาน 3 ช่องทาง ได้แก่ การขายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอลูกค้าพร้อมระบบซื้อร่วมกัน และการเปิดพื้นที่ให้แบรนด์เกาหลีเข้ามาขายโดยตรง</span>
         </p>
       </div>
 
@@ -2882,7 +2910,7 @@ html[lang] .p-item span{font-size:13px}
         <div class="doc-split" style="grid-template-columns:220px 1fr;gap:24px;">
           <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok" style="border-radius:14px;border:1px solid #e2e8f0;">
           <div>
-            <h3 style="font-size:18px;font-weight:900;margin-bottom:4px;color:var(--navy);">Dr. Kasadith Prapayasatok (Dr. Pop · นพ. กษิดิศ ประภายสาธก)</h3>
+            <h3 style="font-size:18px;font-weight:900;margin-bottom:4px;color:var(--navy);"><span data-lang="ko">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="th">Dr. Kasadith Prapayasatok (Dr. Pop · นพ. กษิดิศ ประภายสาธก)</span></h3>
             <p style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:700;">Medical Director · Dermatologist, Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
             <p style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="ko">방콕 현지 피부과 전문의 Dr. Pop(닥터 팝)은 에스테틱 및 항노화 의학 분야에서 저명한 전문의로서, “Inside Out &amp; Outside In” 통합의학 철학을 바탕으로 30년 이상 안면 리모델링과 18년 이상 항노화 임상을 이끌어 왔습니다. 리젠트 인터내셔널의 태국 의료기기·의약품·코스메슈티컬 임상 자문과 ASLS 등 태국 의료진 네트워크 학술 교류를 총괄합니다.</p>
             <p style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="en">A distinguished dermatologist and anti-aging specialist in Bangkok with over 30 years in facial aesthetic remodeling and 18+ years in integrative anti-aging medicine (“Inside Out &amp; Outside In”). Dr. Pop leads clinical advisory in Korean medical devices, pharmaceuticals, and cosmeceuticals, as well as academic exchange with Thai physician networks including ASLS.</p>
@@ -2973,7 +3001,7 @@ html[lang] .p-item span{font-size:13px}
           </div>
           <div class="tl-item">
             <div class="tl-year">2019.03 ~</div>
-            <div class="tl-title"><span data-lang="ko">외국인 환자 유치 사업 진출</span><span data-lang="en">Entered Inbound Medical Tourism Business</span><span data-lang="th">เข้าสู่ธุรกิจประสานงานผู้ป่วยต่างชาติ (Medical Tourism)</span></div>
+            <div class="tl-title"><span data-lang="ko">외국인 환자 유치 사업 진출</span><span data-lang="en">Entered Inbound Medical Tourism Business</span><span data-lang="th">เข้าสู่ธุรกิจประสานงานผู้ป่วยต่างชาติ</span></div>
             <p class="tl-desc"><span data-lang="ko">태국 고객 대상 한국 성형외과·피부과 외국인 환자 유치 사업 전개</span><span data-lang="en">Launched inbound medical tourism connecting Thai patients with Korean plastic surgery and dermatology clinics.</span><span data-lang="th">ดำเนินธุรกิจส่งต่อผู้รับบริการชาวไทยสู่คลินิกศัลยกรรมและผิวหนังในเกาหลี</span></p>
           </div>
           <div class="tl-item">
@@ -3039,9 +3067,9 @@ html[lang] .p-item span{font-size:13px}
         </div>
         <div class="bi-card bi-card-ig">
           <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / iamregent · 아이엠리젠트</span><span data-lang="en">BI / iamregent</span><span data-lang="th">BI / iamregent · ไอแอมรีเจนท์</span></h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">아이엠리젠트(iamregent)의 브랜드 이미지로서 리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지(BI)입니다.</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">아이엠리젠트(iamregent)의 브랜드 이미지로서 리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지입니다.</p>
           <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle (BI) ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
+          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
           <div class="bi-logos bi-logos-ig">
             <img src="cibi-iamregent-v.png?v=4" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
             <img src="cibi-iamregent-h.png?v=4" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">

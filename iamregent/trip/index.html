@@ -1639,9 +1639,13 @@ html[lang="en"] .ia-mw-tips li, html[lang="th"] .ia-mw-tips li, html[lang="en"] 
 
 /* ---------- ① 히어로 슬라이드 캐러셀 ---------- */
 .rs-hero{ position:relative; margin-top:12px; border-radius:26px; overflow:hidden; background:#1B3AB4; box-shadow:0 22px 46px -30px rgba(24,52,140,.6); }
-.rs-slides{ position:relative; }
-.rs-slide{ position:absolute; inset:0; opacity:0; visibility:hidden; transition:opacity .35s ease, visibility .35s ease; display:flex; }
+/* [2026-12-31 #55060] 끊김 없는 왼쪽(앞으로) 무한 슬라이드 트랙 — 04 다음은 복제 01로 계속 왼쪽 진행 → transitionend에서 실제 01로 무음 스냅 (뒤로 되감기 0) */
+.rs-slides{ position:relative; display:flex; align-items:stretch; transition:transform .62s cubic-bezier(.22,.61,.36,1); will-change:transform; touch-action:pan-y; }
+.rs-slides.rs-noanim{ transition:none !important; }
+.rs-slide{ position:relative; flex:0 0 100%; width:100%; min-width:100%; opacity:1; visibility:visible; transition:none; display:flex; min-height:300px; }
 .rs-slide.is-active{ position:relative; opacity:1; visibility:visible; min-height:300px; }
+.rs-slide.rs-clone{ pointer-events:none; }
+.rs-slide.is-active .rs-bg, .rs-slide.rs-clone .rs-bg{ transform:scale(1); }
 .rs-bg{ position:absolute; inset:0; background-size:cover; background-position:center; transform:scale(1.05); transition:transform 3.4s ease; }
 .rs-slide.is-active .rs-bg{ transform:scale(1); }
 .rs-scrim{ position:absolute; inset:0; background:linear-gradient(0deg, rgba(6,14,50,.25) 0%, rgba(6,14,50,0) 14%), linear-gradient(90deg, rgba(8,18,60,.88) 0%, rgba(8,18,60,.72) 28%, rgba(8,18,60,.28) 56%, rgba(8,18,60,0) 78%); }
@@ -1916,8 +1920,8 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
 @media (max-width:760px){
   .view-home .twrap{ padding-top:6px; }
   .rs-hero{ border-radius:20px; margin-top:8px; }
-  .rs-slide.is-active{ min-height:240px; }
-  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:310px; }
+  .rs-slide{ min-height:240px; }
+  html[lang="en"] .rs-slide, html[lang="th"] .rs-slide{ min-height:310px; }
   .rs-inner{ padding:10px 16px 40px; max-width:none; }
   .rs-eyebrow{ font-size:10px; margin-bottom:5px; }
   .rs-h2{ font-size:20px; margin-bottom:6px; line-height:1.22; }
@@ -1944,7 +1948,7 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .view-home .mpanel{ padding-top:12px; }
 }
 @media (max-width:380px){
-  .rs-slide.is-active{ min-height:248px; }
+  .rs-slide{ min-height:248px; }
   .rs-inner{ padding-left:14px; padding-right:14px; }
   .rs-actions{ gap:5px; }
   .rs-btn{ height:32px; padding:0 11px; font-size:11px; }
@@ -1953,8 +1957,8 @@ footer.fta .fta-right .fta-pill + .fta-pill{ margin-top:0; }
   .rs-ctrl{ left:14px; }
 }
 @media (max-width:340px){
-  .rs-slide.is-active{ min-height:286px; }
-  html[lang="en"] .rs-slide.is-active, html[lang="th"] .rs-slide.is-active{ min-height:346px; }
+  .rs-slide{ min-height:286px; }
+  html[lang="en"] .rs-slide, html[lang="th"] .rs-slide{ min-height:346px; }
 }
 @media (max-width:560px){
   .view-home #pbEss .hsp-essgrid{ grid-template-columns:1fr; }
@@ -4658,7 +4662,7 @@ var HSP_CATS = [
   { k: 'food', ico: '🍽️', label: { ko: '한국 맛집', en: 'Korean Food', th: 'ร้านอร่อยเกาหลี' } },
   { k: 'experience', ico: '🎭', label: { ko: '체험', en: 'Experiences', th: 'กิจกรรม' } },
   { k: 'kdrama', ico: '🎬', label: { ko: 'K-촬영지', en: 'K-Film Spots', th: 'จุดถ่ายทำ' } },
-  { k: 'nightlife', ico: '🎧', label: { ko: "Club", en: "Club", th: "คลับ (Club)" } },
+  { k: 'nightlife', ico: '🎧', label: { ko: "Club", en: "Club", th: "คลับ" } },
   { k: 'other', ico: '📍', label: { ko: '기타', en: 'Other', th: 'อื่น ๆ' } }
 ];
 function hspCat(k) { for (var i = 0; i < HSP_CATS.length; i++) if (HSP_CATS[i].k === k) return HSP_CATS[i]; return HSP_CATS[HSP_CATS.length - 1]; }
@@ -5563,6 +5567,14 @@ function hspSumHTML(s) {
 /* ---------- [IA v1] 핫플 카드 3줄 규칙 ----------
    1줄: 핵심 요약 + 주의 뱃지(최대 2) · 2줄: 운영시간·주소(라스트오더/예약 포함) · 3줄: 4버튼(1:1:1:1) + 일정 담기
    포즈 가이드·다녀왔어요는 <details> 접기 · AI 참고 이미지는 사진 하단 작은 캡션 */
+/* [2026-12-31 v5 R-04 🔴] EN/TH 카드·공유·검색은 영문 도로명 주소(en_addr → 지도 데이터 addrEn)로 렌더, 없을 때만 한글 주소 폴백 */
+function hspAddrText(s) {
+  if (!s) return '';
+  if (lang === 'ko') return s.addr || '';
+  var en = s.en_addr || '';
+  if (!en && typeof tripSpotCoord === 'function') { var md = tripSpotCoord(s.id); if (md && md.addrEn) en = md.addrEn; }
+  return en || s.addr || '';
+}
 function hspCardHTML(s) {
   var i = HSP_SPOTS.indexOf(s);
   var cat = hspCat(s.cat);
@@ -5576,7 +5588,7 @@ function hspCardHTML(s) {
       '<span class="hsp-cat-tag">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span><span class="hsp-area-big">' + esc(hl(s.area)) + '</span></div>';
   }
   var aiCap = s.ai ? hspAiCapHTML() : '';
-  var addrLine = s.addr ? '<div class="hsp-addrline"><span aria-hidden="true">📍</span><span>' + esc(s.addr) + '</span></div>' : '';
+  var addrLine = s.addr ? '<div class="hsp-addrline"><span aria-hidden="true">📍</span><span>' + esc(hspAddrText(s)) + '</span></div>' : '';
   var acts;
   if (s.cta === 'hansamo') {
     acts = '<div class="hsp-acts"><a class="hsp-map hsp-map-y" href="../#hansamo">🎭 ' + esc(hl(HSP_UI.hansamoCta)) + '</a></div>';
@@ -5954,7 +5966,7 @@ function hspLegacyCopy(txt) {
 }
 function hspCopyAddr(i, btn) {
   var s = HSP_SPOTS[i]; if (!s || !s.addr) return;
-  var txt = s.addr;
+  var txt = hspAddrText(s) || s.addr;
   var done = function () {
     toast(hl(HSP_UI.copied));
     if (!btn || !btn.classList) return;
@@ -5978,8 +5990,8 @@ function hspCopyAddr(i, btn) {
    · 미지원/데스크톱: 같은 공유 문구를 클립보드에 복사 + 토스트 */
 function hspShareText(s) {
   if (!s) return '';
-  var name = hl(s.name), addr = s.addr || '';
-  if (!addr) { var md = tripSpotCoord(s.id); if (md && md.addr) addr = md.addr; }
+  var name = hl(s.name), addr = hspAddrText(s);
+  if (!addr) { var md = tripSpotCoord(s.id); if (md) addr = (lang === 'ko' ? md.addr : (md.addrEn || md.addr)) || ''; }
   var _md = (typeof tripSpotCoord === 'function' ? tripSpotCoord(s.id) : null);
   var q = addr || (s.name && s.name.ko) || name;
   var nv = (_md && _md.naverUrl) || ('https://map.naver.com/p/search/' + encodeURIComponent(q));
@@ -7502,7 +7514,7 @@ function tripSearchFind(q) {
   if (D && D.spots) {
     D.spots.forEach(function (s) {
       var hay = [s.name.ko, s.name.en, s.name.th, s.area && s.area.ko, s.area && s.area.en, s.area && s.area.th, s.addr, s.addrEn].filter(Boolean).join(' ').toLowerCase().replace(/\s+/g, '');
-      if (hay.indexOf(q) !== -1) out.push({ type: 'spot', id: s.id, ico: (s.cat === 'bts' ? '💜' : '📍'), title: hl(s.name), sub: hl(s.area) + ' · ' + s.addr });
+      if (hay.indexOf(q) !== -1) out.push({ type: 'spot', id: s.id, ico: (s.cat === 'bts' ? '💜' : '📍'), title: hl(s.name), sub: hl(s.area) + ' · ' + hspAddrText(s) });
     });
   }
   if (typeof HSP_GUIDES !== 'undefined' && HSP_GUIDES) {
@@ -8097,9 +8109,9 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 </script>
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
-<script src="spots-data.js?v=1235"></script>
+<script src="spots-data.js?v=1236"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
-<script src="kakao-map-section.js?v=1235" data-naver-key="zcf7ytuta2"></script>
+<script src="kakao-map-section.js?v=1236" data-naver-key="zcf7ytuta2"></script>
 <script src="phase3-planner.js?v=p6"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
@@ -8113,44 +8125,120 @@ var RS_INDEX = 0;
 var RS_TIMER = null;
 var RS_PAUSED = false;
 var RS_MO = null;
+var RS_ANIM_MS = 620;
+var RS_SNAP = null;
+var RS_SNAP_T = null;
+var RS_CLONED = false;
 
-function rsSlides() { return Array.prototype.slice.call(document.querySelectorAll('#rsHero .rs-slide')); }
+function rsTrackEl() { return document.getElementById('rsSlides'); }
+function rsAllSlides() { return Array.prototype.slice.call(document.querySelectorAll('#rsHero .rs-slide')); }
+function rsSlides() { return Array.prototype.slice.call(document.querySelectorAll('#rsHero .rs-slide:not(.rs-clone)')); }
+function rsTrackPos(i) { return i + 1; }   /* 트랙 맨 앞(0) = 마지막 슬라이드 복제 · 실제 01은 트랙 1 */
 
 function rsUpdateCount() {
   var sl = rsSlides(), cnt = el('rsCount');
   if (cnt) cnt.innerHTML = '<b>' + (RS_INDEX + 1 < 10 ? '0' : '') + (RS_INDEX + 1) + '</b> / ' + (sl.length < 10 ? '0' : '') + sl.length;
 }
-function rsGo(i, user) {
-  var sl = rsSlides(); if (!sl.length) return;
-  var n = ((i % sl.length) + sl.length) % sl.length;
-  RS_INDEX = n;
+function rsTrackX(pos, animate) {
+  var tr = rsTrackEl(); if (!tr) return;
+  if (!animate) tr.classList.add('rs-noanim');
+  tr.style.transform = 'translate3d(' + (-pos * 100) + '%,0,0)';
+  if (!animate) { void tr.offsetWidth; tr.classList.remove('rs-noanim'); }
+}
+function rsFlushSnap() {
+  /* wrap(복제 슬라이드) 도착 후 transitionend(또는 안전 타이머)에서 실제 슬라이드로 무음 스냅 */
+  if (RS_SNAP === null) return;
+  var fin = RS_SNAP; RS_SNAP = null;
+  if (RS_SNAP_T) { clearTimeout(RS_SNAP_T); RS_SNAP_T = null; }
+  rsTrackX(fin, false);
+}
+function rsOnEnd(e) {
+  if (e && e.propertyName && e.propertyName !== 'transform') return;
+  if (RS_SNAP !== null) rsFlushSnap();
+}
+function rsSyncUI(i) {
+  var sl = rsSlides();
   sl.forEach(function (s, k) {
-    var on = k === n;
+    var on = k === i;
     s.classList.toggle('is-active', on);
     s.setAttribute('aria-hidden', on ? 'false' : 'true');
   });
+  rsAllSlides().forEach(function (s) { if (s.classList.contains('rs-clone')) s.setAttribute('aria-hidden', 'true'); });
   document.querySelectorAll('#rsHero .rs-dot').forEach(function (d, k) {
-    var on = k === n;
+    var on = k === i;
     d.classList.toggle('is-on', on);
     d.setAttribute('aria-selected', on ? 'true' : 'false');
   });
   rsUpdateCount();
+}
+function rsGoTrack(targetPos, targetIdx, wrap, user) {
+  var tr = rsTrackEl(); if (!tr) return;
+  rsFlushSnap();
+  RS_INDEX = targetIdx;
+  rsSyncUI(targetIdx);
+  if (wrap) {
+    RS_SNAP = rsTrackPos(targetIdx);
+    if (RS_SNAP_T) clearTimeout(RS_SNAP_T);
+    RS_SNAP_T = setTimeout(rsFlushSnap, RS_ANIM_MS + 500);
+  }
+  rsTrackX(targetPos, true);
   if (user) rsResetTimer();
 }
-function rsNext(user) { rsGo(RS_INDEX + 1, user); }
-function rsPrev(user) { rsGo(RS_INDEX - 1, user); }
+function rsGo(i, user) {
+  var sl = rsSlides(); if (!sl.length) return;
+  var n = ((i % sl.length) + sl.length) % sl.length;
+  if (n === RS_INDEX) { rsFlushSnap(); rsSyncUI(n); rsTrackX(rsTrackPos(n), false); if (user) rsResetTimer(); return; }
+  var diff = n - RS_INDEX;
+  if (diff === 1 || (RS_INDEX === sl.length - 1 && n === 0)) { rsStep(1, user); return; }
+  if (diff === -1 || (RS_INDEX === 0 && n === sl.length - 1)) { rsStep(-1, user); return; }
+  rsGoTrack(rsTrackPos(n), n, false, user);
+}
+function rsStep(dir, user) {
+  var sl = rsSlides(); if (!sl.length) return;
+  var cur = RS_INDEX, n = (cur + dir + sl.length) % sl.length;
+  if (dir > 0) {
+    if (cur === sl.length - 1) rsGoTrack(sl.length + 1, n, true, user);   /* 04 → 복제 01 → 실제 01 (계속 왼쪽) */
+    else rsGoTrack(rsTrackPos(n), n, false, user);
+  } else {
+    if (cur === 0) rsGoTrack(0, n, true, user);                            /* 01 → 복제 04 → 실제 04 (계속 오른쪽) */
+    else rsGoTrack(rsTrackPos(n), n, false, user);
+  }
+}
+function rsNext(user) { rsStep(1, user); }
+function rsPrev(user) { rsStep(-1, user); }
 function rsResetTimer() {
   clearInterval(RS_TIMER);
   RS_TIMER = null;
   try { if (window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch (e) {}
   RS_TIMER = setInterval(function () {
     if (RS_PAUSED || document.hidden) return;
-    rsGo(RS_INDEX + 1, false);
+    rsStep(1, false);
   }, 3500);
 }
 function rsHeroInit() {
   var hero = el('rsHero'); if (!hero) return;
+  var tr = rsTrackEl(); if (!tr) return;
   if (!rsSlides().length) return;
+  if (!RS_CLONED) {
+    var reals = rsSlides();
+    if (reals.length > 1) {
+      var cLast = reals[reals.length - 1].cloneNode(true);
+      var cFirst = reals[0].cloneNode(true);
+      [cLast, cFirst].forEach(function (c) {
+        c.classList.add('rs-clone');
+        c.classList.remove('is-active');
+        c.setAttribute('aria-hidden', 'true');
+        c.removeAttribute('data-rs-slide');
+        c.querySelectorAll('[id]').forEach(function (n) { n.removeAttribute('id'); });
+        c.querySelectorAll('a,button,input,select,textarea,video,summary').forEach(function (n) { n.setAttribute('tabindex', '-1'); });
+        if ('inert' in c) c.inert = true;
+      });
+      tr.insertBefore(cLast, reals[0]);
+      tr.appendChild(cFirst);
+      tr.addEventListener('transitionend', rsOnEnd);
+    }
+    RS_CLONED = true;
+  }
   try {
     var dlab = tTrip('rs.dot');
     document.querySelectorAll('#rsHero .rs-dot').forEach(function (d, k) {

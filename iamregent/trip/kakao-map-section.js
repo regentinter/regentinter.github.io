@@ -950,7 +950,7 @@
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s) return;
     var name = s.name[this.lang] || s.name.ko;
-    var addr = s.addr || '';
+    var addr = (this.lang === 'ko' ? s.addr : (s.addrEn || s.addr)) || '';
     var text = this._shareText(name, addr, s.name.ko, s.naverUrl);
     this._shareOrCopy(name, text, text, btn);
   };
@@ -966,7 +966,7 @@
   Widget.prototype._copyAddr = function (id, btn) {
     var s = D.spots.filter(function (x) { return x.id === id; })[0];
     if (!s || !s.addr) return;
-    this._copyText(s.addr, btn);
+    this._copyText((this.lang === 'ko' ? s.addr : (s.addrEn || s.addr)) || s.addr, btn);
   };
 
   /* [2026-12-29] 지도 상세 카드/시트 보조 2버튼 — 한글 주소 복사 · 기사님 화면
@@ -1191,7 +1191,7 @@
     var name = s.name[this.lang] || s.name.ko;
     var alt = this._altNames(s);
     var area = (s.area && (s.area[this.lang] || s.area.ko)) || '';
-    var addr = this.lang === 'en' ? (s.addrEn || s.addr) : s.addr;
+    var addr = this.lang === 'ko' ? s.addr : (s.addrEn || s.addr);
     var img = this.resolveImg(s);
     var closeBtn = o.closable ? '<button type="button" class="ikm-x" data-ikm-close aria-label="' + esc(T.close) + '">✕</button>' : '';
     /* [2026-12-30 #50855] 🔮 운명전쟁49 권역 핀 — 사진·별점·상세 주소 없이 권역 안내 + 필수 고지 카드 (예약·판매 버튼 0) */
@@ -1554,7 +1554,7 @@
     var name = s.name[this.lang] || s.name.ko;
     var alt = this._altNames(s);
     var area = (s.area && (s.area[this.lang] || s.area.ko)) || '';
-    var addr = this.lang === 'en' ? (s.addrEn || s.addr) : s.addr;
+    var addr = this.lang === 'ko' ? s.addr : (s.addrEn || s.addr);
     if (s.areaOnly) {
       var fdesc = (s.desc && (s.desc[this.lang] || s.desc.ko)) || '';
       var fnotice = (s.notice && (s.notice[this.lang] || s.notice.ko)) || '';

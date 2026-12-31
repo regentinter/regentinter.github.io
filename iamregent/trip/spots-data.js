@@ -76,7 +76,7 @@
    "label": {
     "ko": "Club",
     "en": "Club",
-    "th": "คลับ (Club)"
+    "th": "คลับ"
    }
   },
   {
