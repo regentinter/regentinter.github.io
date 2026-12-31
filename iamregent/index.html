@@ -3622,6 +3622,97 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
 @media (max-width:560px){ .logo img, .logo img.is-xmas-logo{ height:54px; } }
 @media (max-width:385px){ .logo img, .logo img.is-xmas-logo{ height:46px; } }
 </style>
+<style id="hdr-pills-tablet-20270101">
+/* ============================================================
+   [2027-01-01 #56238/#56250/#56255] iamregent 헤더 —
+   ① 🔍 왼쪽 Trip(✈)·Fate(🍀) 아이콘 알약 2개 (아이콘만)
+   ② 태블릿·폴더블(≤1199) 헤더 = '한 줄 sticky(로고 | 액션)' + '메뉴 줄(비고정)'
+      → 2줄 sticky 헤더가 상단 유틸바를 덮거나 메뉴 줄이 잘리던 문제 제거
+   ============================================================ */
+
+/* ---------- ① 헤더 Trip · Fate 아이콘 알약 (전 구간 공통 · 아이콘만) ---------- */
+.hd-pills{display:inline-flex;align-items:center;gap:5px;flex:0 0 auto;margin-right:4px}
+.hd-pill{
+  display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;
+  width:38px;height:34px;border-radius:999px;text-decoration:none;cursor:pointer;
+  transition:transform .16s ease,box-shadow .16s ease,background .16s ease,border-color .16s ease;
+  -webkit-tap-highlight-color:transparent;
+}
+.hd-pill img{display:block;width:22px;height:22px;object-fit:contain;pointer-events:none;border:0}
+.hd-pill-trip{background:#F5F8FF;border:1px solid #3B6DFC;box-shadow:0 1px 2px rgba(59,109,252,.10)}
+.hd-pill-fate{background:#ECFDF5;border:1px solid #059669;box-shadow:0 1px 2px rgba(5,150,105,.10)}
+@media (hover:hover) and (pointer:fine){
+  .hd-pill-trip:hover{background:#E4EEFF;border-color:#3B6DFC;transform:translateY(-1px);box-shadow:0 7px 12px -6px rgba(59,109,252,.55)}
+  .hd-pill-fate:hover{background:#D3F9E5;border-color:#059669;transform:translateY(-1px);box-shadow:0 7px 12px -6px rgba(5,150,105,.5)}
+}
+.hd-pill:active{transform:translateY(0) scale(.95)}
+.hd-pill:focus-visible{outline:2px solid #2547C9;outline-offset:2px}
+.hd-pill-fate:focus-visible{outline-color:#047857}
+
+/* ---------- ② 데스크톱(≥1200) : 기존 한 줄 헤더 그대로 — 메뉴 줄은 sticky 헤더 안 정중앙(최대 626px, EN/TH 는 안에서 가로 스크롤) ---------- */
+@media (min-width:1200px){
+  .hd-menubar{position:absolute;left:calc(50% + 38px);top:0;height:100%;transform:translateX(-50%);display:flex;align-items:center;justify-content:center;max-width:626px;pointer-events:none;z-index:1} /* +38px = (로고 293px − 액션 217px)/2 · 626px = 가운데 가용 폭 — EN/TH 는 원래처럼 메뉴 안에서 가로 스크롤 */
+  .hd-menu{pointer-events:auto}
+  .hd-in .brand-wrap{grid-column:1;grid-row:1}
+  .hd-in .hd-actions{grid-column:3;grid-row:1}
+}
+
+/* ---------- ③ 태블릿·폴더블(≤1199) : 헤더 = 한 줄 sticky(로고 | 알약·검색·장바구니·마이) + 메뉴 줄은 일반 흐름 ---------- */
+@media (max-width:1199px){
+  .hd{display:contents}
+  .hd-in{
+    position:sticky;top:6px;z-index:40;
+    max-width:none;margin:0;
+    display:grid;grid-template-columns:auto minmax(0,1fr) auto;grid-template-areas:none;
+    align-items:center;column-gap:10px;row-gap:0;
+    padding:7px 14px;min-height:0;
+    background:#fff;border-bottom:1px solid var(--line-2);box-shadow:0 1px 0 rgba(16,24,40,.02);
+  }
+  .hd-in .brand-wrap{grid-area:auto;grid-column:1;grid-row:1}
+  .hd-in .hd-actions{grid-area:auto;grid-column:3;grid-row:1;justify-self:end}
+  .hd-menubar{display:block;background:#fff;border-bottom:1px solid var(--line)}
+  .hd-menu{
+    grid-area:auto;margin:0;width:100%;max-width:100%;
+    justify-content:flex-start;flex-wrap:nowrap;
+    padding:2px 14px 3px;overflow-x:auto;overflow-y:hidden;
+  }
+  html.xmas-season .hd-in{top:42px}
+  #cat-experience{scroll-margin-top:112px}
+}
+@media (max-width:1000px){
+  #cat-experience{scroll-margin-top:100px}
+}
+@media (max-width:768px){
+  #cat-experience{scroll-margin-top:94px}
+}
+
+/* ---------- ④ 좁은 모바일 : 헤더 한 줄에 로고 + 알약2 + 🔍🛒👤 가 겹침·넘침 없이 ---------- */
+@media (max-width:560px){
+  .hd-in{padding:6px 14px;column-gap:6px}
+  .hd-pills{gap:4px;margin-right:2px}
+  .hd-pill{width:32px;height:32px}
+  .hd-pill img{width:20px;height:20px}
+  .hd-ico{width:38px;height:38px}
+  .hd-ico svg{width:22px;height:22px}
+}
+@media (max-width:420px){
+  .logo img,.logo img.is-xmas-logo{height:48px}
+  .hd-in{padding:6px 12px;column-gap:4px}
+  .hd-pills{gap:3px;margin-right:1px}
+  .hd-pill{width:31px;height:31px}
+  .hd-pill img{width:19px;height:19px}
+  .hd-ico{width:36px;height:36px}
+  .hd-ico svg{width:21px;height:21px}
+}
+@media (max-width:380px){
+  .logo img,.logo img.is-xmas-logo{height:44px}
+  .hd-in{padding:6px 10px}
+  .hd-pill{width:29px;height:29px}
+  .hd-pill img{width:18px;height:18px}
+  .hd-ico{width:34px;height:34px}
+  .hd-ico svg{width:20px;height:20px}
+}
+</style>
 </head>
 <body>
 
@@ -3650,16 +3741,11 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
       <a class="logo" href="./" onclick="if(event.metaKey||event.ctrlKey||event.shiftKey||event.altKey||event.button!==0)return true;window.scrollTo(0,0);location.href=location.pathname+location.search;return false;" aria-label="iamregent · I am Regent"><img class="logo-base" src="img/iamregent-logo.png?v=5" alt="iamregent" width="1200" height="360"><img class="logo-hover" src="img/iamregent-logo-hover.webp?v=1" alt="" aria-hidden="true" width="1200" height="360" decoding="async"></a>
       <script>(function(){try{var f=new Intl.DateTimeFormat('en-US',{timeZone:'Asia/Seoul',month:'numeric',day:'numeric'}).formatToParts(new Date());var m=Number(f.find(function(p){return p.type==='month'}).value),d=Number(f.find(function(p){return p.type==='day'}).value);if(m===12&&d>=1&&d<=25){document.documentElement.classList.add('xmas-season');var g=document.createElement('div');g.className='xmas-garland-bar';g.setAttribute('aria-hidden','true');document.body.insertBefore(g,document.body.firstChild);var i=document.querySelector('header.hd .logo img');if(i){i.src='img/iamregent-logo-xmas.png?v=4';i.classList.add('is-xmas-logo');i.removeAttribute('width');i.removeAttribute('height');}}}catch(e){}})();</script>
     </div>
-    <nav class="hd-menu" aria-label="main">
-      <button class="nav-item" type="button" onclick="navGo('rank')" data-i18n="nav.rank">랭킹</button>
-      <button class="nav-item hot" type="button" onclick="navGo('deal')" data-i18n="nav.deal">오늘의 특가</button>
-      <button class="nav-item" type="button" onclick="navGo('bkk')" data-i18n="nav.bkk">방콕 바로배송</button>
-      <button class="nav-item" type="button" onclick="navGo('kr')" data-i18n="nav.kr">한국 합포장</button>
-      <button class="nav-item" type="button" onclick="navGo('groupbuy')"><span data-i18n="nav.group">공동구매</span><span class="pill" data-i18n="nav.groupPill">Prepaid</span></button>
-      <button class="nav-item" type="button" onclick="navGo('request')"><span data-i18n="nav.req">구매요청</span></button>
-      <button class="nav-item" type="button" onclick="navGo('new')" data-i18n="nav.new">신상·출시 예정</button>
-    </nav>
     <div class="hd-actions">
+      <span class="hd-pills" role="group" aria-label="Regent services">
+        <a class="hd-pill hd-pill-trip" href="./trip/" title="I am Trip Regent" aria-label="I am Trip Regent"><img src="./trip/favicon-64.png" alt="" width="22" height="22" decoding="async"></a>
+        <a class="hd-pill hd-pill-fate" href="./fate/" title="I am Fate Regent" aria-label="I am Fate Regent"><img src="./fate/img/favicon-64.png" alt="" width="22" height="22" decoding="async"></a>
+      </span>
       <button class="hd-ico hd-search" type="button" onclick="toggleSearch()" aria-expanded="false" aria-controls="searchPanel" aria-label="검색" data-i18n-aria="search.label" title="검색">
         <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.7-3.7"/></svg>
       </button>
@@ -3672,17 +3758,28 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
         <span class="sr" data-rcrm-trigger-label>로그인 / 가입</span>
       </button>
     </div>
-  </div>
-  <div class="search-panel" id="searchPanel">
-    <div class="search-panel-in">
-      <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
-      <input id="q" type="search" autocomplete="off" data-i18n-ph="search.ph" placeholder="상품·카테고리 검색" aria-label="search">
-      <button class="search-clear" id="qClear" type="button" onclick="clearSearch()" aria-label="clear">✕</button>
-      <button type="submit" aria-label="search">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
-      </button>
-    </form>
+    <div class="search-panel" id="searchPanel">
+      <div class="search-panel-in">
+        <form class="search" id="searchForm" onsubmit="return doSearch(event)" role="search">
+        <input id="q" type="search" autocomplete="off" data-i18n-ph="search.ph" placeholder="상품·카테고리 검색" aria-label="search">
+        <button class="search-clear" id="qClear" type="button" onclick="clearSearch()" aria-label="clear">✕</button>
+        <button type="submit" aria-label="search">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg>
+        </button>
+      </form>
+      </div>
     </div>
+  </div>
+  <div class="hd-menubar">
+    <nav class="hd-menu" aria-label="main">
+        <button class="nav-item" type="button" onclick="navGo('rank')" data-i18n="nav.rank">랭킹</button>
+        <button class="nav-item hot" type="button" onclick="navGo('deal')" data-i18n="nav.deal">오늘의 특가</button>
+        <button class="nav-item" type="button" onclick="navGo('bkk')" data-i18n="nav.bkk">방콕 바로배송</button>
+        <button class="nav-item" type="button" onclick="navGo('kr')" data-i18n="nav.kr">한국 합포장</button>
+        <button class="nav-item" type="button" onclick="navGo('groupbuy')"><span data-i18n="nav.group">공동구매</span><span class="pill" data-i18n="nav.groupPill">Prepaid</span></button>
+        <button class="nav-item" type="button" onclick="navGo('request')"><span data-i18n="nav.req">구매요청</span></button>
+        <button class="nav-item" type="button" onclick="navGo('new')" data-i18n="nav.new">신상·출시 예정</button>
+    </nav>
   </div>
 </header>
 
@@ -6550,7 +6647,7 @@ function ccClose() {
 function ccScrollTo(k) {
   var c = ccCat(k); if (!c) return;
   var sec = el(c.target); if (!sec) return;
-  var hd = document.querySelector('.hd'), hh = (hd ? hd.offsetHeight : 80) + 12;
+  var hh = hdStickyH() + 12;
   var cur = el('ccCurtain'), ch = (cur && cur.classList.contains('open')) ? cur.getBoundingClientRect().height : 0;
   var y = sec.getBoundingClientRect().top + window.pageYOffset - hh - ch;
   window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
@@ -7147,12 +7244,13 @@ function navGo(target, silent) {
   }
   scrollTo2('catMenu');
 }
+/* [2027-01-01] 고정 헤더 높이 — 태블릿(≤1199)은 header.hd 가 display:contents 라 안쪽 .hd-in 이 실제 sticky 막대 */
+function hdStickyH(){var h=document.querySelector('header.hd');var n=h?h.offsetHeight:0;if(!n){var e=document.querySelector('header.hd .hd-in');n=e?e.offsetHeight:0;}return n;}
 function scrollTo2(id) {
   var n = el(id);
   if (!n) return;
   /* [2026-12-26] 2단(.nav)은 스크롤 아웃되므로 오프셋은 고정 높이 = 상단 바(6 / 시즌 42·32) + 1단 .hd 높이 + 14 */
-  var hd = document.querySelector('.hd');
-  var headH = hd ? hd.offsetHeight : 93;
+  var headH = hdStickyH() || 93;
   var topBar = document.documentElement.classList.contains('xmas-season') ? (window.matchMedia('(max-width:720px)').matches ? 32 : 42) : 6;
   var off = topBar + headH + 14;
   var y = n.getBoundingClientRect().top + window.pageYOffset - off;
@@ -8930,8 +9028,7 @@ function submitHansamoPreorder(ev){
   }
   function scrollToEl(node, extra) {
     if (!node) return;
-    var hd = document.querySelector('.hd');
-    var off = node.getBoundingClientRect().top + window.pageYOffset - ((hd ? hd.offsetHeight : 80) + 8) - (extra || 0);
+    var off = node.getBoundingClientRect().top + window.pageYOffset - (hdStickyH() + 8) - (extra || 0);
     window.scrollTo({ top: Math.max(0, off), behavior: 'smooth' });
   }
   window.msTab = function (k) {
