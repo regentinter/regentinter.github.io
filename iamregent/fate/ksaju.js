@@ -48,7 +48,7 @@
     partner: emptyForm(), compat: null,
     qa: { q: '', intent: '', done: false, draft: '' },
     ta: { wish: '', autoFor: '', from: '', showName: false, showDate: false, name: '' },
-    prevView: '', scenario: ''
+    prevView: '', scenario: '', concern: 'all'
   };
   function emptyForm() { return { cal: 'solar', y: '', m: '', d: '', leap: false, hour: '', gender: '', cat: '', hsub: 'self', st: '', q: '', note: '' }; }
 
@@ -469,6 +469,163 @@
   function toggleEx() { S.exOpen = !S.exOpen; renderPanel(true); }
   function exTab(n) { S.exTab = n; renderPanel(true); }
 
+  /* ============================================================
+     [2027-01-01 #56003 #56008 #56013] 고민 우선 선택(선택형) + 먼저 보는 핵심 풀이 SPOTLIGHT
+     · 생년월일 입력 폼 바로 아래 1줄 칩(기본값 전체 보기) — 아무것도 안 고르면 기존과 완전히 동일
+     · 세션 저장소(sessionStorage)에 생년월일과 함께 기억
+     · 만 20세 미만은 별도 칩(학업·시험 / 진로·미래 / 용돈 / 친구·관계 / 가족 / 건강)만 노출
+     · 선택한 고민은 오늘의 운세 · 2027 신토정비결 · 월별 운세 · 평생 사주 맨 위에 스포트라이트로 승격
+       (계산 엔진·사주·만세력·대운·일진은 전혀 바꾸지 않고, 이미 계산된 값만 먼저 보여줌)
+     ============================================================ */
+  var CONCERN_ADULT = ['all', 'money', 'biz', 'work', 'social', 'family', 'health', 'timing'];
+  var CONCERN_TEEN = ['all', 'study', 'future', 'pocket', 'friend', 'family', 'health'];
+  var CONCERN_SPEC = {
+    money: { areas: ['wealth'], mArea: 'wealth' },
+    biz: { areas: ['wealth', 'work'], mArea: 'wealth' },
+    work: { areas: ['work'], mArea: 'total' },
+    social: { areas: ['love'], mArea: 'total' },
+    family: { areas: ['love'], mArea: 'total' },
+    health: { areas: ['health'], mArea: 'health' },
+    timing: { areas: [], mArea: 'total' },
+    study: { areas: ['work'], mArea: 'total' },
+    future: { areas: ['work'], mArea: 'total' },
+    pocket: { areas: ['wealth'], mArea: 'wealth' },
+    friend: { areas: ['love'], mArea: 'total' }
+  };
+  var CONCERN_INIT_TEEN = { study: 1, future: 1, pocket: 1, friend: 1 };
+  var CONCERN_KEY = 'ksaju_concern_v1';
+  function formAgeYears() {
+    var f = S.form || {};
+    if (!f.y || !f.m || !f.d) return null;
+    var y = +f.y, m = +f.m, d = +f.d, sy = y, sm = m, sd = d;
+    if (f.cal === 'lunar') { var ls = lunarToSolar(y, m, d, f.leap); if (ls && !ls.err) { sy = ls.y; sm = ls.m; sd = ls.d; } else return null; }
+    if (!(sd >= 1 && sd <= daysInYM(sy, sm))) return null;
+    var td = todayBkk();
+    var age = td.y - sy - ((td.m < sm || (td.m === sm && td.d < sd)) ? 1 : 0);
+    return age < 0 ? null : age;
+  }
+  function concernTeenMode() {
+    var a = formAgeYears();
+    if (a !== null) return a < 20;
+    return isTeen();
+  }
+  function saveConcern() { try { sessionStorage.setItem(CONCERN_KEY, S.concern || 'all'); } catch (e) { } }
+  function loadConcern() {
+    try {
+      var v = sessionStorage.getItem(CONCERN_KEY);
+      if (v && (CONCERN_ADULT.indexOf(v) !== -1 || CONCERN_TEEN.indexOf(v) !== -1)) S.concern = v;
+    } catch (e) { }
+  }
+  function validateConcern() {
+    if (!S.profile) return;
+    var ok = (ageOfProfile(S.profile) < 20) ? CONCERN_TEEN : CONCERN_ADULT;
+    if (ok.indexOf(S.concern) === -1) { S.concern = 'all'; saveConcern(); }
+  }
+  function pickConcern(k) {
+    var list = concernTeenMode() ? CONCERN_TEEN : CONCERN_ADULT;
+    if (list.indexOf(k) === -1) k = 'all';
+    S.concern = k;
+    saveConcern();
+    renderPanel(true);
+  }
+  function concernPickHtml() {
+    var teen = concernTeenMode();
+    var list = teen ? CONCERN_TEEN : CONCERN_ADULT;
+    var pre = teen ? 'csp.t.' : 'csp.c.';
+    var h = '<div class="csp-pick" id="cspPick"><span class="csp-pick-l" id="cspPickL">' + esc(t('csp.label')) + '</span><div class="csp-chips" role="group" aria-labelledby="cspPickL">';
+    list.forEach(function (k) {
+      var on = (S.concern === k);
+      h += '<button type="button" class="csp-chip' + (on ? ' on' : '') + '" data-csp="' + k + '" aria-pressed="' + (on ? 'true' : 'false') + '" onclick="KS.pickConcern(\'' + k + '\')">' + esc(t(pre + k)) + '</button>';
+    });
+    h += '</div><p class="csp-pick-h">' + esc(t('csp.hint')) + '</p></div>';
+    return h;
+  }
+  function cspBand(score) { return score >= 78 ? 'hi' : score >= 62 ? 'mid' : 'lo'; }
+  function cspScoreRow(label, score, text, color) {
+    return '<div class="ks-sp-row"><div class="ks-sp-rowh"><b>' + esc(label) + '</b><em>' + score + '<small>' + esc(t('scoreUnit')) + '</small></em></div>'
+      + '<div class="ks-sp-bar"><i style="width:' + clamp(score, 0, 100) + '%;background:' + color + '"></i></div>'
+      + (text ? '<p>' + esc(text) + '</p>' : '') + '</div>';
+  }
+  function cspMonths(label, arr) {
+    if (!arr || !arr.length) return '';
+    return '<div class="ks-sp-months"><span class="ks-sp-ml">' + esc(label) + '</span>'
+      + arr.map(function (m) { return '<span class="ks-sp-mc">' + esc(t('mon.' + m)) + '</span>'; }).join('') + '</div>';
+  }
+  function cspDayChips(label, arr, dt) {
+    if (!arr || !arr.length) return '';
+    return '<div class="ks-sp-months ks-sp-days"><span class="ks-sp-ml">' + esc(label) + '</span>'
+      + arr.map(function (x) { return '<span class="ks-sp-dc">' + esc(t('mo.dayItem', { m: dt.m, d: x.d, wd: wdName(x.wd), ganji: ganjiDay(x.idx) })) + '</span>'; }).join('') + '</div>';
+  }
+  function concernSpot(P, view) {
+    var ck = S.concern || 'all';
+    if (ck === 'all') return '';
+    var teen = ageOfProfile(P) < 20;
+    var okList = teen ? CONCERN_TEEN : CONCERN_ADULT;
+    if (okList.indexOf(ck) === -1) return '';
+    var spec = CONCERN_SPEC[ck] || { areas: [], mArea: 'total' };
+    var label = t((teen ? 'csp.t.' : 'csp.c.') + ck);
+    var h = '<section class="ks-sp" id="ksSpot" data-ks-spot="' + esc(ck) + '" data-ks-spot-view="' + esc(view) + '">';
+    h += '<div class="ks-sp-head"><span class="ks-sp-kick">SPOTLIGHT</span><h3 class="ks-sp-t">' + esc(t('csp.kick', { c: label })) + '</h3>'
+      + '<button type="button" class="ks-sp-change" onclick="KS.openForm()">' + esc(t('csp.change')) + '</button></div>';
+
+    if (view === 'today') {
+      var td = todayInfo(P), areas = todayAreas(P, td.idx), tf = todayTimeFlow(P);
+      if (ck === 'timing' && !teen) {
+        h += '<div class="ks-sp-times">'
+          + '<div class="ks-sp-time best"><span>' + esc(t('csp.best')) + '</span><b>' + esc(t('td.time.' + tf.best)) + ' <small>' + esc(t('td.timeRange.' + tf.best)) + '</small></b><p>' + esc(t('td.timeNote.hi')) + '</p></div>'
+          + '<div class="ks-sp-time care"><span>' + esc(t('csp.caution')) + '</span><b>' + esc(t('td.time.' + tf.care)) + ' <small>' + esc(t('td.timeRange.' + tf.care)) + '</small></b><p>' + esc(t('td.timeNote.lo')) + '</p></div>'
+          + '</div>';
+      } else {
+        spec.areas.forEach(function (a) {
+          var o = areas[a];
+          var lbl = teen ? t('csp.a.' + a) : t('td.area.' + a);
+          var tx = teen ? t('csp.lvl.' + o.lvl) : t('td.areaTxt.' + a + '.' + o.lvl);
+          h += cspScoreRow(lbl, o.score, tx, todayBarColor(o.score));
+        });
+      }
+    } else if (view === 'newyear' || view === 'total') {
+      var ny = ny2027(P);
+      if (view === 'total') {
+        var dn = daeunInfo(P), curD = dn.list[dn.cur], drel = relOf(P.dmEl, BRANCH_EL[curD.branch]);
+        var dgp = STEMS[curD.stem] + BRANCHS[curD.branch];
+        if (teen) h += '<p class="ks-sp-lead">' + esc(t('csp.dnTeen', { age: dn.age, gp: dgp })) + '</p>';
+        else h += '<p class="ks-sp-lead">' + esc(t('nw.dn.' + drel, { age: dn.age, dgp: dgp, dsib: t('sib.' + tenGodKey(P.dp.stem, curD.stem)) })) + '</p>';
+        if (!teen) h += '<p class="ks-sp-note">' + esc(t('dr.data', { strong: t('elN.' + ELK[P.strong]), n: P.counts[P.strong], weak: t('elN.' + ELK[P.weak]), w: P.counts[P.weak] })) + '</p>';
+        if (!teen && (ck === 'money' || ck === 'biz')) {
+          var w = wealthInfo(P);
+          h += '<div class="ks-sp-w"><span class="ks-sp-wk">' + esc(t('w.title')) + ' · ' + esc(t('w.badge', { score: w.score })) + '</span><b>' + esc(t('w.lvl.' + w.lvl)) + '</b><p>' + esc(t('w.para.' + ELK[P.dmEl])) + '</p>'
+            + '<ul class="ks-sp-tips"><li>' + esc(t('w.tip1.' + ELK[P.dmEl])) + '</li><li>' + esc(t('w.tip2.' + ELK[P.dmEl])) + '</li></ul></div>';
+        }
+      }
+      spec.areas.forEach(function (a) {
+        var o = ny.areas[a];
+        var lbl = teen ? t('csp.a.' + a) : t('ny.a.' + a);
+        var tx = teen ? t('csp.lvl.' + cspBand(o.score)) : t('ny.rel.' + a + '.' + o.rel);
+        h += cspScoreRow(lbl, o.score, tx, o.score >= 78 ? '#059669' : o.score >= 62 ? '#3B6DFC' : '#F59E0B');
+      });
+      var mo = monthly2027(P, spec.mArea);
+      h += cspMonths(t('csp.good'), mo.open) + cspMonths(t('csp.care'), mo.care);
+      if (ck === 'timing' && !teen) h += '<p class="ks-sp-first">⭐ ' + esc(t('dr.win.first', { m: monShort(mo.open[0]) })) + '</p>';
+    } else if (view === 'month') {
+      var mi = monthInfo(P), tdm = todayBkk();
+      h += '<p class="ks-sp-lead">' + esc(t('mo.badge', { y: mi.y, m: (lang() === 'ko' ? mi.m : monthLbl(mi.m)), ganji: ganjiWord(mi.mp.stem, mi.mp.branch) })) + ' · ' + esc(t('mo.scoreT')) + ' ' + mi.score + esc(t('scoreUnit')) + '<br>' + esc(t('mo.para.' + mi.rel)) + '</p>';
+      if (spec.areas.length) {
+        var mo2 = monthly2027(P, spec.mArea), row = null;
+        if (tdm.y === 2027) mo2.rows.forEach(function (r) { if (r.m === tdm.m) row = r; });
+        if (row) {
+          h += '<div class="ks-sp-mrow"><b class="ks-sp-pill" style="' + mtPillStyle(row.pill) + '">' + esc(mtPillText(row.pill)) + '</b><span>' + esc(t('mon.' + row.m)) + ' · ' + esc(teen ? t('csp.a.' + spec.areas[0]) : t('ny.a.' + spec.areas[0])) + '</span></div>';
+          h += '<p class="ks-sp-mtext">' + esc(mtRowText(P, spec.mArea, row)) + '</p>';
+        }
+      }
+      if (mi.good && mi.good.length) h += cspDayChips(t('csp.daysGood'), mi.good, tdm);
+      if (mi.care && mi.care.length) h += cspDayChips(t('csp.daysCare'), mi.care, tdm);
+    }
+
+    h += '<div class="ks-sp-foot"><span class="ks-sp-actl">' + esc(t('csp.actLbl')) + '</span><p class="ks-sp-act">✅ ' + esc(t((CONCERN_INIT_TEEN[ck] ? 'csp.at.' : 'csp.act.') + ck)) + '</p><p class="ks-sp-cont">' + esc(t('csp.cont')) + '</p></div>';
+    h += '</section>';
+    return h;
+  }
+
   /* ---------- form ---------- */
   function yearOptions(sel) {
     var h = '<option value="">' + esc(t('f.selectY')) + '</option>';
@@ -570,6 +727,7 @@
     h += '</div>';
     if (S.formError) h += '<p class="ks-err">' + esc(S.formError) + '</p>';
     h += wizStep1();
+    h += concernPickHtml();
     h += '<div class="ks-wiznav"><button class="ks-btn-go" type="button" onclick="KS.submitForm()">' + esc(t('w.submit')) + '</button></div>';
     h += '</div>';
     return h;
@@ -732,6 +890,7 @@
   function vTotal() {
     var P = S.profile, ny = ny2027(P), td0 = todayBkk();
     var h = viewHead('m.total.t') + psum(P);
+    h += concernSpot(P, 'total');
     h += pillarsMatrixHtml(P);
     h += daeunHtml(P);
     h += narrativeHtml(P, 'life');
@@ -766,6 +925,7 @@
   /* ---------- newyear ---------- */
   function vNewyear() {
     var P = S.profile, ny = ny2027(P), tdy = todayBkk(), h = viewHead('m.newyear.t') + psum(P);
+    h += concernSpot(P, 'newyear');
     h += '<div class="ks-card ks-nytop"><span class="ks-kicker">2027 · 丁未</span><h3 style="font-size:18px">' + esc(t('ny.badge')) + '</h3>'
       + '<div class="ks-scorebox" style="margin-top:10px">' + donut(ny.total) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('ny.scoreT')) + ' ' + ny.total + esc(t('scoreUnit')) + '</span><p class="hl" style="margin-top:5px">' + esc(ny.head) + '</p></div></div>'
       + '<p style="margin-top:10px">' + esc(ny.para) + '</p>'
@@ -791,9 +951,10 @@
   /* ---------- month ---------- */
   function vMonth() {
     var P = S.profile, mi = monthInfo(P), tdm = todayBkk(), h = viewHead('m.month.t') + psum(P);
+    h += concernSpot(P, 'month');
     var g = ganjiWord(mi.mp.stem, mi.mp.branch);
     var mLabel = monthLbl(mi.m);
-    h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('mo.badge', { y: mi.y, m: mLabel, ganji: g })) + '</span>';
+    h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('mo.badge', { y: mi.y, m: (lang() === 'ko' ? mi.m : mLabel), ganji: g })) + '</span>'; /* [2027-01-01] ko '1월월' 중복 수정 */
     h += '<div class="ks-scorebox" style="margin-top:4px">' + donut(mi.score) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('mo.scoreT')) + ' ' + mi.score + esc(t('scoreUnit')) + '</span><p style="margin-top:6px">' + esc(t('mo.para.' + mi.rel)) + '</p></div></div></div>';
     h += pillarsMatrixHtml(P);
     h += daeunHtml(P);
@@ -881,6 +1042,7 @@
   function todayBarColor(sc) { return sc >= 78 ? '#059669' : sc >= 55 ? '#3B6DFC' : '#F59E0B'; }
   function vToday() {
     var P = S.profile, td = todayInfo(P), dt = td.date, h = viewHead('m.today.t') + psum(P);
+    h += concernSpot(P, 'today');
     var wdi = wdIdx(dt.y, dt.m, dt.d);
     var ganji = ganjiDay(td.idx), se = STEM_EL[td.idx % 10];
     var sibName = t('sib.' + tenGodKey(P.dp.stem, td.idx % 10));
@@ -2223,6 +2385,7 @@
     if (r.error) { S.formError = r.error; S.wstep = 1; renderPanel(false); pageHook('onView', 'form'); return; }
     S.profile = r.P; S.formError = '';
     saveSession();
+    validateConcern();
     S.qa = { q: '', intent: '', done: false, draft: '' };
     S.tarotPick = null; S.tarotDate = ''; S.compat = null; S.compatError = '';
     S.scenario = '';
@@ -2327,6 +2490,8 @@
     var host = byId('fStage') || document.body;
     host.appendChild(ov);
     loadSession();
+    loadConcern();
+    validateConcern();
     applyStatic();
     var prev = window.setLang;
     if (typeof prev === 'function') {
@@ -2342,6 +2507,7 @@
     begin: begin, wNext: wNext, wPrev: wPrev,
     pickCal: pickCal, toggleLeap: toggleLeap, pickGender: pickGender, onSelChange: onSelChange,
     pickCat: pickCat, pickHsub: pickHsub, pickSt: pickSt, pickQ: pickQ, noteInput: noteInput, submitForm: submitForm,
+    pickConcern: pickConcern,
     pickTarot: pickTarot, redrawTarot: redrawTarot,
     qaDraft: qaDraft, qaAsk: qaAsk, qaSend: qaSend, qaReset: qaReset,
     copyNums: copyNums, copy: copy,

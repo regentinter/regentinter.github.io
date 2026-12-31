@@ -45,7 +45,10 @@
   function stageEl() { return document.getElementById('fStage'); }
   function scrollToStage() {
     var st = stageEl(); if (!st) return;
-    var y = st.getBoundingClientRect().top + window.pageYOffset - 76;
+    /* [2027-01-01] 헤더가 95px로 커져 고정 76px 대신 실제 헤더 높이를 사용 */
+    var hd = document.querySelector('header.fhd');
+    var off = (hd ? hd.getBoundingClientRect().height : 94) + 2;
+    var y = st.getBoundingClientRect().top + window.pageYOffset - off;
     window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' });
   }
   function scrollToHub() { window.scrollTo({ top: 0, behavior: 'smooth' }); }

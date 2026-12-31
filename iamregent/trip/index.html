@@ -58,7 +58,7 @@
    no #E11D74 · no synthetic 900 bold on EN/TH
    ============================================================ */
 *,*::before,*::after{box-sizing:border-box}
-html{-webkit-text-size-adjust:100%;scroll-padding-top:70px}
+html{-webkit-text-size-adjust:100%;scroll-padding-top:90px}
 html,body{max-width:100%}
 :root{
   --blue:#3B6DFC; --blue-dark:#2547c9; --blue-soft:#eef2ff; --blue-line:rgba(59,109,252,.22);
@@ -813,7 +813,7 @@ html[lang="en"] .tc-list li,html[lang="th"] .tc-list li,html[lang="en"] .tc-note
    [Phase 2 · 2026-12-27] 인천공항 → 서울 시내 이동 카드
    색: iamregent blue #3B6DFC · pastel #E2ECFF · accent #1E40AF · yellow #FDC121
    ============================================================ */
-.trip-airport{--ta-line:#E5E7EB;margin:20px 0 6px;padding:20px 20px 18px;border:1px solid var(--ta-line);border-radius:20px;background:#FFFFFF;scroll-margin-top:76px}
+.trip-airport{--ta-line:#E5E7EB;margin:20px 0 6px;padding:20px 20px 18px;border:1px solid var(--ta-line);border-radius:20px;background:#FFFFFF;scroll-margin-top:96px}
 .ta-head{margin:0 0 12px}
 .ta-kicker{display:inline-block;margin-bottom:6px;padding:3px 9px;border-radius:999px;background:var(--blue-soft);border:1px solid var(--blue-line);color:var(--blue-dark);font-size:10px;font-weight:800;letter-spacing:.1em;line-height:1.4}
 .ta-title{margin:0 0 5px;font-size:20px;font-weight:800;letter-spacing:-.02em;line-height:1.3;color:var(--ink)}
@@ -1749,7 +1749,7 @@ html[lang="th"] .rs-s{ line-height:1.62; }
 .rs-item.is-open{ border-color:var(--rs-accent,#3B6DFC); box-shadow:0 0 0 2px var(--rs-line,#E5E8EB), 0 14px 26px -20px rgba(16,24,40,.35); }
 
 /* 펼친 카드의 설명 + 바로가기 알약 — 그리드 아래 전체 폭 상세 패널 (모바일·태블릿) */
-.rs-detail{ display:none; margin:0 12px 12px; border:1px solid var(--rs-line,#E5E8EB); border-radius:16px; background:#FFFFFF; overflow:hidden; scroll-margin-top:86px; }
+.rs-detail{ display:none; margin:0 12px 12px; border:1px solid var(--rs-line,#E5E8EB); border-radius:16px; background:#FFFFFF; overflow:hidden; scroll-margin-top:106px; }
 .rs-detail.is-on{ display:block; }
 .rs-detail > .rs-body-pad{ padding:14px 14px 14px 15px; border-left:4px solid var(--rs-accent,#3B6DFC); }
 .rs-dhead{ display:flex; align-items:center; gap:7px; margin:0 0 9px; min-width:0; }
@@ -2843,26 +2843,29 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
 </style>
 <style id="bright-hero-1231">
 /* ============================================================
-   [2026-12-31 #55858 승인] 배너 01 — 밝은 낮 서울 스카이 + 흰 스크림 + #0F172A 네이비 글씨 · Trip 블루
-   · PC 2288×600 rs-hero-01-bright-d.webp · 모바일 780×560 rs-hero-01-bright-m.webp
-   · 비활성 다음 슬라이드(scale 1.05) 배경이 오른쪽 끝 27px에 비치던 현상 → #rsHero .rs-slide{overflow:hidden}
+   [2026-12-31 #55858 승인 → 2027-01-01 #56138] 배너 01~04 전 슬라이드 — 밝은 낮 화이트 스크림으로 통일
+   · 흰 스크림(.97→.94→.82→.46→.12→0) + #0F172A 헤드라인 + #3B6DFC 강조 + #2563EB 눈썹 + #334155 본문
+   · 배너 01: PC 2288×600 rs-hero-01-bright-d.webp · 모바일 780×560 rs-hero-01-bright-m.webp
+   · 배너 02~04: 기존 사진 위에 같은 흰 스크림 · 모바일은 상단 사진 밴드 + 아래 흰 종이 (01과 동일 구조)
+   · .rs-hero 는 항상 light (자동 슬라이드 중 다크↔라이트 번쩍임 없음)
+   · 비활성 다음 슬라이드(scale 1.05) 배경이 오른쪽 끝에 비치던 현상 → #rsHero .rs-slide{overflow:hidden}
    ============================================================ */
 #rsHero .rs-slide{ overflow:hidden; }
 .rs-bg-01{ background-image:url('img/rs-hero-01-bright-d.webp') !important; background-position:center 44% !important; }
-.rs-slide.rs-s1-bright .rs-scrim{
+.rs-slide.rs-bright .rs-scrim{
   background:
     linear-gradient(90deg, rgba(255,255,255,.97) 0%, rgba(255,255,255,.94) 30%, rgba(255,255,255,.82) 48%, rgba(255,255,255,.46) 66%, rgba(255,255,255,.12) 82%, rgba(255,255,255,0) 96%),
     linear-gradient(0deg, rgba(255,255,255,.30) 0%, rgba(255,255,255,0) 18%) !important;
 }
-.rs-slide.rs-s1-bright .rs-eyebrow{ color:#2563EB !important; }
-.rs-slide.rs-s1-bright .rs-eyebrow::before{ background:#2563EB !important; }
-.rs-slide.rs-s1-bright .rs-h2{ color:#0F172A !important; text-shadow:none !important; }
-.rs-slide.rs-s1-bright .rs-h2 .tb-i,
-.rs-slide.rs-s1-bright .rs-h2 .tb-r{ color:#0F172A !important; }
-.rs-slide.rs-s1-bright .rs-h2 .tb-trip{ color:#3B6DFC !important; }
-.rs-slide.rs-s1-bright .rs-sub{ color:#334155 !important; text-shadow:none !important; }
-.rs-slide.rs-s1-bright .rs-btn-g{ background:rgba(255,255,255,.86) !important; border-color:rgba(15,23,42,.18) !important; color:#0F172A !important; }
-.rs-slide.rs-s1-bright .rs-btn-g:hover{ background:#fff !important; color:#1E3A8A !important; border-color:#fff !important; }
+.rs-slide.rs-bright .rs-eyebrow{ color:#2563EB !important; }
+.rs-slide.rs-bright .rs-eyebrow::before{ background:#2563EB !important; }
+.rs-slide.rs-bright .rs-h2{ color:#0F172A !important; text-shadow:none !important; }
+.rs-slide.rs-bright .rs-h2 .tb-i,
+.rs-slide.rs-bright .rs-h2 .tb-r{ color:#0F172A !important; }
+.rs-slide.rs-bright .rs-h2 .tb-trip{ color:#3B6DFC !important; }
+.rs-slide.rs-bright .rs-sub{ color:#334155 !important; text-shadow:none !important; }
+.rs-slide.rs-bright .rs-btn-g{ background:rgba(255,255,255,.86) !important; border-color:rgba(15,23,42,.18) !important; color:#0F172A !important; }
+.rs-slide.rs-bright .rs-btn-g:hover{ background:#fff !important; color:#1E3A8A !important; border-color:#fff !important; }
 .rs-hero.light .rs-arrow{ border-color:rgba(15,23,42,.20) !important; background:rgba(255,255,255,.72) !important; color:#0F172A !important; }
 .rs-hero.light .rs-arrow:hover{ border-color:#FDC121 !important; color:#B45309 !important; background:#fff !important; }
 .rs-hero.light .rs-dot::before{ background:rgba(15,23,42,.22) !important; }
@@ -2870,11 +2873,12 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
 .rs-hero.light .rs-count{ color:#64748B !important; }
 .rs-hero.light .rs-count b{ color:#0F172A !important; }
 @media (max-width:760px){
-  /* 모바일: 780×560 밝은 서울 이미지를 상단 밴드로(가로 꽉 채움) → 아래로 흰 여백에 글씨 (밝은 낮 · 네이비 글씨 유지) */
-  .rs-slide.rs-s1-bright .rs-bg{ background-image:url('img/rs-hero-01-bright-m.webp') !important; background-size:100% auto !important; background-repeat:no-repeat !important; background-position:top center !important; background-color:#FFFFFF; }
-  .rs-slide.rs-s1-bright .rs-inner{ padding-top:148px !important; }
-  .rs-slide.rs-s1-bright .rs-scrim{
-    background: linear-gradient(180deg, rgba(255,255,255,0) 0%, rgba(255,255,255,0) 19%, rgba(255,255,255,.28) 27%, rgba(255,255,255,.74) 34%, rgba(255,255,255,.95) 41%, #FFFFFF 47%, #FFFFFF 100%) !important;
+  /* 모바일: 사진을 상단 밴드로(가로 꽉 채움) → 아래로 흰 여백에 글씨 (01~04 모두 같은 밝은 낮 구조) */
+  .rs-slide.rs-bright .rs-bg{ background-size:100% auto !important; background-repeat:no-repeat !important; background-position:top center !important; background-color:#FFFFFF; }
+  .rs-slide.rs-s1-bright .rs-bg{ background-image:url('img/rs-hero-01-bright-m.webp') !important; }
+  .rs-slide.rs-bright .rs-inner{ padding-top:calc(40vw + 10px) !important; }
+  .rs-slide.rs-bright .rs-scrim{
+    background: linear-gradient(180deg, rgba(255,255,255,0) 0vw, rgba(255,255,255,0) 17vw, rgba(255,255,255,.30) 25vw, rgba(255,255,255,.80) 33vw, rgba(255,255,255,.97) 38vw, #FFFFFF 40vw, #FFFFFF 100%) !important;
   }
 }
 </style>
@@ -2886,9 +2890,9 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
    · ← 쇼핑몰 알약 = Fate 와 동일 규격(13.5px·500 · 8px 14px · #F5F8FF · #2547C9 · rgba(59,109,252,.28))
    · 검색창은 PC(≥1240px)에서 화면 정중앙(1fr · 560px · 1fr 대칭 그리드)
    ============================================================ */
-.thd-in{ max-width:1200px; padding:6px 18px; min-height:76px; gap:14px; }
+.thd-in{ max-width:1200px; padding:6px 18px; min-height:94px; gap:14px; } /* [2027-01-01 #56161] 로고 80px 확대 — 헤더 94px(+1px 선) */
 .tbrand{ flex:0 0 auto; }
-.tbrand-logo{ height:60px; }
+.tbrand-logo{ height:80px; } /* [2027-01-01 #56161] 60→80px · REGENT 잉크 326/1003 = 26px (iamregent 26px와 동일) */
 .thd-right{ gap:10px; }
 .thd-right .install-pill{ margin-left:0; }
 .shoplink{ font-size:13.5px; font-weight:500; line-height:1.3; padding:8px 14px; border-radius:999px; background:#F5F8FF; border:1px solid rgba(59,109,252,.28); color:#2547C9; }
@@ -2899,14 +2903,37 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
   .thd-in > .sbar{ grid-column:2; grid-row:1; justify-self:center; width:100%; max-width:560px; }
   .thd-in > .thd-right{ grid-column:3; grid-row:1; justify-self:end; }
 }
-@media (max-width:1000px){ .tbrand-logo{ height:51px; } }
+@media (max-width:1000px){ .tbrand-logo{ height:64px; } }
 @media (max-width:760px){
-  .tbrand-logo{ height:38px; }
+  .tbrand-logo{ height:46px; }
   .thd-in{ padding:7px 12px 8px; min-height:0; }
   .thd-right{ margin-left:auto; }
   .thd-right .install-pill{ order:0; height:30px; padding:0 9px; font-size:10.5px; }
   .shoplink{ display:inline-flex; font-size:12.5px; padding:7px 11px; }
 }
+@media (max-width:380px){
+  .tbrand-logo{ height:40px; }
+  .thd-in{ padding:7px 10px 8px; gap:5px; }
+}
+  .thd-right .install-pill{ order:0; height:30px; padding:0 9px; font-size:10.5px; }
+  .shoplink{ display:inline-flex; font-size:12.5px; padding:7px 11px; }
+}
+</style>
+<style id="planner-timeline-20270101">
+/* ============================================================
+   [2027-01-01 #56086 #56091] 일정 타임라인 — 시간 칩(10:00 – 11:20 · 체류) + 이동 추정 연결선(🚇 약 N분 (예상) / 또는 🚕 약 N분 · N.Nkm)
+   ============================================================ */
+.pl-time{ display:flex; flex-wrap:wrap; align-items:baseline; gap:2px 8px; margin:0 0 1px; }
+.pl-time b{ font-family:'Inter','Pretendard',sans-serif; font-size:12.5px; font-weight:700; color:#1D4ED8; letter-spacing:.01em; line-height:1.4; }
+.pl-time small{ font-size:12px !important; color:#4B5563; line-height:1.45 !important; }
+.pl-tmove{ display:flex; flex-wrap:wrap; align-items:center; gap:4px 8px; padding:1px 4px 1px 20px; }
+.pl-tmove-lbl{ font-size:12px; color:#6B7684; line-height:1.45; }
+.pl-tmove-pill{ display:inline-flex; align-items:center; gap:4px; padding:3px 10px; border-radius:999px; background:#EEF3FF; border:1px solid #D3DFFF; color:#1D4ED8; font-size:12px; line-height:1.45; white-space:nowrap; }
+.pl-tmove-pill b{ font-weight:700; }
+.pl-tmove-pill small{ font-size:12px !important; color:#3B5BDB; font-weight:400; line-height:1.45 !important; }
+.pl-tmove-alt{ font-size:12px; color:#6B7684; line-height:1.45; }
+html[lang="th"] .pl-time b, html[lang="th"] .pl-time small, html[lang="th"] .pl-tmove, html[lang="th"] .pl-tmove-lbl, html[lang="th"] .pl-tmove-pill, html[lang="th"] .pl-tmove-alt{ line-height:1.7 !important; }
+@media (max-width:560px){ .pl-tmove{ padding-left:6px; } }
 </style>
 </head>
 <body>
@@ -2992,7 +3019,7 @@ html[lang="th"] .ia-ft-i p{ line-height:1.7; }
     <!-- [2026-12-29] 리젠트 스타일 로컬 시안 ① — 좌우 슬라이드 캐러셀 (중요 알림 · 신규 내용 4장) -->
     <section class="rs-hero" id="rsHero" aria-roledescription="carousel" aria-label="중요 알림 · 신규 소식 슬라이드" data-i18n-aria="rs.car.aria">
       <div class="rs-slides" id="rsSlides">
-        <article class="rs-slide rs-s1-bright is-active" data-rs-slide="0" role="group" aria-roledescription="slide" aria-label="1 / 4">
+        <article class="rs-slide rs-s1-bright rs-bright is-active" data-rs-slide="0" role="group" aria-roledescription="slide" aria-label="1 / 4">
           <div class="rs-bg rs-bg-photo rs-bg-01" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
@@ -3007,7 +3034,7 @@ I am Trip Regent</h2>
             </div>
           </div>
         </article>
-        <article class="rs-slide" data-rs-slide="1" role="group" aria-roledescription="slide" aria-label="2 / 4" aria-hidden="true">
+        <article class="rs-slide rs-bright" data-rs-slide="1" role="group" aria-roledescription="slide" aria-label="2 / 4" aria-hidden="true">
           <div class="rs-bg rs-bg-photo rs-bg-02" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
@@ -3021,7 +3048,7 @@ I am Trip Regent</h2>
             </div>
           </div>
         </article>
-        <article class="rs-slide" data-rs-slide="2" role="group" aria-roledescription="slide" aria-label="3 / 4" aria-hidden="true">
+        <article class="rs-slide rs-bright" data-rs-slide="2" role="group" aria-roledescription="slide" aria-label="3 / 4" aria-hidden="true">
           <div class="rs-bg rs-bg-photo rs-bg-03" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
@@ -3035,7 +3062,7 @@ I am Trip Regent</h2>
             </div>
           </div>
         </article>
-        <article class="rs-slide" data-rs-slide="3" role="group" aria-roledescription="slide" aria-label="4 / 4" aria-hidden="true">
+        <article class="rs-slide rs-bright" data-rs-slide="3" role="group" aria-roledescription="slide" aria-label="4 / 4" aria-hidden="true">
           <div class="rs-bg rs-bg-photo rs-bg-04" aria-hidden="true"></div>
           <div class="rs-scrim" aria-hidden="true"></div>
           <div class="rs-inner">
@@ -8442,7 +8469,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script src="spots-data.js?v=1237"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
 <script src="kakao-map-section.js?v=1237" data-naver-key="zcf7ytuta2"></script>
-<script src="phase3-planner.js?v=p8"></script>
+<script src="phase3-planner.js?v=p9"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
    [2026-12-29] I am Trip Regent — 리젠트 스타일 로컬 시안 스크립트
@@ -8501,7 +8528,7 @@ function rsSyncUI(i) {
   });
   rsUpdateCount();
   /* [2026-12-31] 슬라이드 01(밝은 낮 서울)이 활성일 때만 컨트롤을 다크 온 라이트로 — 복제 슬라이드 도착 순간(rsSyncUI에서 idx=0)에도 함께 전환 */
-  var rh = el('rsHero'); if (rh) rh.classList.toggle('light', i === 0);
+  var rh = el('rsHero'); if (rh) rh.classList.add('light');   /* [2027-01-01 #56138] 01~04 모두 밝은 낮 스크림 → 항상 다크 온 라이트 */
 }
 function rsGoTrack(targetPos, targetIdx, wrap, user) {
   var tr = rsTrackEl(); if (!tr) return;

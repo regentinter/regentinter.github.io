@@ -3559,6 +3559,38 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
   .tw-card,.tw-logo img,.tw-btn{transition:none}
   .tw-card:hover .tw-shine::after,.tw-card:focus-visible .tw-shine::after{animation:none;opacity:0}
 }
+
+/* [2027-01-01 #56086 #56091] REGENT SERVICES — 쇼핑 아래 서비스 밴드 (여행 · 운세 · 체험 3칸) */
+.svc-sec{background:#fff;padding:34px 0 30px;margin-top:10px;border-top:1px solid var(--line)}
+#cat-experience{scroll-margin-top:110px} /* [2027-01-01] 헤더 95px — 체험 카드 앵커 이동 시 제목이 헤더에 가리지 않게 */
+@media (max-width:1199px){ #cat-experience{scroll-margin-top:146px} }
+@media (max-width:1000px){ #cat-experience{scroll-margin-top:128px} }
+.svc-head{margin:0 0 16px}
+.svc-kick{display:block;font-size:12px;font-weight:700;letter-spacing:.08em;color:#3B6DFC;line-height:1.3}
+.svc-title{margin:3px 0 0;font-size:24px;font-weight:800;letter-spacing:-.025em;color:#111827;line-height:1.25}
+html[lang="ko"] .svc-title{font-weight:700}
+.svc-sub{margin:6px 0 0;font-size:13px;color:#4B5563;line-height:1.55;word-break:keep-all}
+html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wrap:anywhere}
+@media (max-width:760px){ .svc-title{font-size:20px} .svc-sec{padding:26px 0 22px} }
+.tw-card.tw-exp{--tw:#F59E0B;--tw-deep:#B45309;--tw-tint:rgba(253,193,33,.13);--tw-line:rgba(245,158,11,.44);--tw-glow:rgba(245,158,11,.40);--tw-sheen:rgba(253,193,33,.42)}
+.tw-exp .tw-btn{background:linear-gradient(135deg,#FDC121 0%,#F5A300 100%);color:#3D2C00}
+.tw-exp-mark{display:inline-flex;align-items:center;justify-content:center;width:92px;height:92px;border-radius:24px;background:#FFF8E1;border:2px solid rgba(245,158,11,.35)}
+.tw-exp-mark svg{display:block;width:60px;height:60px}
+@media (min-width:1101px){
+  .tw-grid3{grid-template-columns:repeat(3, minmax(0,1fr))}
+  .tw-grid3 .tw-card{flex-direction:column; align-items:flex-start; gap:12px; min-height:0; padding:20px 20px 20px}
+  .tw-grid3 .tw-logo{width:100%; height:86px; justify-content:flex-start}
+  .tw-grid3 .tw-logo img{max-height:86px; max-width:196px; margin:0}
+  .tw-grid3 .tw-copy{gap:10px}
+  .tw-grid3 .tw-sub{font-size:13.5px; line-height:1.6}
+  .tw-grid3 .tw-btn{min-height:38px; padding:9px 16px; font-size:13.5px; white-space:normal; text-align:center}
+}
+@media (max-width:1100px){
+  .tw-grid3{grid-template-columns:1fr}
+  .tw-grid3 .tw-logo{width:150px; height:68px}
+  .tw-exp-mark{width:64px; height:64px; border-radius:18px}
+  .tw-exp-mark svg{width:42px; height:42px}
+}
 </style>
 <style id="bright-hero-1231">
 /* ============================================================
@@ -3572,6 +3604,23 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
   background: linear-gradient(180deg, rgba(10,16,38,0) 32%, rgba(10,16,38,.12) 48%, rgba(10,16,38,.44) 64%, rgba(10,16,38,.72) 82%, rgba(10,16,38,.84) 100%) !important;
 }
 .rs-slide:not(.rs-s1):not(.rs-s5) .rs-kicker{ background: rgba(15,23,42,.36) !important; border-color: rgba(255,255,255,.28) !important; color: #FFFFFF !important; }
+</style>
+<style id="hdr-biglogo-20270101">
+/* ============================================================
+   [2027-01-01 #56161/#56172] 3사이트 헤더 로고 확대 — iamregent 기준 'REGENT' 글자 실측 26px
+   · 데스크톱 로고 88px (1200×360 캔버스 · REGENT 잉크 106/360 = 26px) · 헤더 94px(+1px 선)
+   · Trip(80px · 326/1003) · Fate(80px · 328/1010) 와 같은 픽셀 높이(±1px) — 세 헤더 모두 크게, 잘림 없음
+   ============================================================ */
+.hd-in{ padding:3px 18px; min-height:94px; }
+.logo img, .logo img.is-xmas-logo{ height:88px; }
+@media (max-width:1199px){
+  .hd-in{ padding:8px 14px 0; min-height:0; }
+  .logo img, .logo img.is-xmas-logo{ height:76px; }
+}
+@media (max-width:1000px){ .logo img, .logo img.is-xmas-logo{ height:62px; } }
+@media (max-width:768px){ .logo img, .logo img.is-xmas-logo{ height:56px; } }
+@media (max-width:560px){ .logo img, .logo img.is-xmas-logo{ height:54px; } }
+@media (max-width:385px){ .logo img, .logo img.is-xmas-logo{ height:46px; } }
 </style>
 </head>
 <body>
@@ -3662,56 +3711,7 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
       <div class="rs-view" id="rsView">
         <div class="rs-track" id="rsTrack">
 
-          <!-- ① 특별 체험 · 한국전통춤 배우기 -->
-          <article class="rs-slide rs-s1" data-k="hansamo" aria-label="한국전통춤 배우기">
-            <picture class="rs-bg" aria-hidden="true">
-              <source media="(max-width:760px)" srcset="img/banners/hero1-hansamo-m.webp" width="780" height="1240">
-              <img src="img/banners/hero1-hansamo-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
-            </picture>
-            <div class="rs-copy">
-              <span class="rs-kicker" data-i18n="rs1.kicker">한사모 댄스컴퍼니 · 특별 체험 프로그램</span>
-              <h1 class="rs-title" data-i18n="rs1.title">한국전통춤 배우기</h1>
-              <p class="rs-sub" data-i18n="rs1.sub">일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다.</p>
-              <div class="rs-acts">
-                <button type="button" class="rs-cta s1" onclick="heroGo('hansamo')"><span data-i18n="rs1.cta">사전예약 신청하기 →</span></button>
-              </div>
-            </div>
-            <span class="rs-stamp" data-i18n="rs1.stamp">신상 체험 상품</span>
-          </article>
-
-          <!-- ② 한국 여행 꿀팁 · I am Trip Regent -->
-          <article class="rs-slide rs-s2" data-k="trip" aria-label="한국 여행 꿀팁">
-            <picture class="rs-bg" aria-hidden="true">
-              <source media="(max-width:760px)" srcset="img/banners/hero2-trip-m.webp?v=1231" width="780" height="1240">
-              <img src="img/banners/hero2-trip-d.webp?v=1231" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
-            </picture>
-            <span class="rs-brand" data-i18n="rs2.brand">I am Trip Regent</span>
-            <div class="rs-copy">
-              <span class="rs-kicker" data-i18n="rs2.kicker">KOREA TRAVEL · 여행 꿀팁</span>
-              <h2 class="rs-title" data-i18n="rs2.title">한국 여행 꿀팁</h2>
-              <div class="rs-acts">
-                <button type="button" class="rs-cta" onclick="heroGo('hotspots')"><span data-i18n="rs2.cta">궁금하면 클릭! →</span></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ③ 신상 콜라보 · 디즈니·산리오 신상 -->
-          <article class="rs-slide rs-s3" data-k="newdrop" aria-label="디즈니·산리오 신상">
-            <picture class="rs-bg" aria-hidden="true">
-              <source media="(max-width:760px)" srcset="img/banners/hero3-newdrop-m.webp" width="780" height="1240">
-              <img src="img/banners/hero3-newdrop-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
-            </picture>
-            <div class="rs-copy">
-              <span class="rs-kicker" data-i18n="rs3.kicker">NEW DROP · 디즈니·산리오</span>
-              <h2 class="rs-title" data-i18n="rs3.title">디즈니·산리오 신상</h2>
-              <p class="rs-sub" data-i18n="rs3.sub">플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나는 신상 캐릭터 아이템.</p>
-              <div class="rs-acts">
-                <button type="button" class="rs-cta" onclick="heroGo('newdrop')"><span data-i18n="rs3.cta">신상 보기 →</span></button>
-              </div>
-            </div>
-          </article>
-
-          <!-- ④ 베스트 · K-뷰티 · 리빙 인기템 -->
+          <!-- ① K-뷰티 · 리빙 인기템 (상품) -->
           <article class="rs-slide rs-s4" data-k="beauty" aria-label="K-뷰티 · 리빙 인기템">
             <picture class="rs-bg" aria-hidden="true">
               <source media="(max-width:760px)" srcset="img/banners/hero4-beauty-m.webp" width="780" height="1240">
@@ -3727,7 +3727,23 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
             </div>
           </article>
 
-          <!-- ⑤ 커스텀 · 합포장 공동구매 · 구매요청 -->
+          <!-- ② 디즈니·산리오 신상 (상품) -->
+          <article class="rs-slide rs-s3" data-k="newdrop" aria-label="디즈니·산리오 신상">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero3-newdrop-m.webp" width="780" height="1240">
+              <img src="img/banners/hero3-newdrop-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
+            <div class="rs-copy">
+              <span class="rs-kicker" data-i18n="rs3.kicker">NEW DROP · 디즈니·산리오</span>
+              <h2 class="rs-title" data-i18n="rs3.title">디즈니·산리오 신상</h2>
+              <p class="rs-sub" data-i18n="rs3.sub">플러피 마리 2차 · 헬로키티 · 마이멜로디 — 지금 가장 먼저 만나는 신상 캐릭터 아이템.</p>
+              <div class="rs-acts">
+                <button type="button" class="rs-cta" onclick="heroGo('newdrop')"><span data-i18n="rs3.cta">신상 보기 →</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ③ 합포장 공동구매 · 구매요청 (상품) -->
           <article class="rs-slide rs-s5" data-k="groupbuy" aria-label="합포장 공동구매 · 구매요청">
             <picture class="rs-bg" aria-hidden="true">
               <source media="(max-width:760px)" srcset="img/banners/hero5-groupbuy-m.webp" width="780" height="1240">
@@ -3744,7 +3760,7 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
             </div>
           </article>
 
-          <!-- ⑥ 구매 · 배송 방법 안내 -->
+          <!-- ④ 구매 · 배송 방법 안내 -->
           <article class="rs-slide rs-s6" data-k="shipguide" aria-label="구매 · 배송 방법 안내">
             <picture class="rs-bg" aria-hidden="true">
               <source media="(max-width:760px)" srcset="img/banners/hero6-ship-m.webp" width="780" height="1240">
@@ -3770,6 +3786,39 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
             </div>
           </article>
 
+          <!-- ⑤ 한국 여행 꿀팁 · I am Trip Regent -->
+          <article class="rs-slide rs-s2" data-k="trip" aria-label="한국 여행 꿀팁">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero2-trip-m.webp?v=1231" width="780" height="1240">
+              <img src="img/banners/hero2-trip-d.webp?v=1231" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
+            <span class="rs-brand" data-i18n="rs2.brand">I am Trip Regent</span>
+            <div class="rs-copy">
+              <span class="rs-kicker" data-i18n="rs2.kicker">KOREA TRAVEL · 여행 꿀팁</span>
+              <h2 class="rs-title" data-i18n="rs2.title">한국 여행 꿀팁</h2>
+              <div class="rs-acts">
+                <button type="button" class="rs-cta" onclick="heroGo('hotspots')"><span data-i18n="rs2.cta">궁금하면 클릭! →</span></button>
+              </div>
+            </div>
+          </article>
+
+          <!-- ⑥ 특별 체험 · 한국전통춤 배우기 -->
+          <article class="rs-slide rs-s1" data-k="hansamo" aria-label="한국전통춤 배우기">
+            <picture class="rs-bg" aria-hidden="true">
+              <source media="(max-width:760px)" srcset="img/banners/hero1-hansamo-m.webp" width="780" height="1240">
+              <img src="img/banners/hero1-hansamo-d.webp" alt="" width="2328" height="880" decoding="async" fetchpriority="high">
+            </picture>
+            <div class="rs-copy">
+              <span class="rs-kicker" data-i18n="rs1.kicker">한사모 댄스컴퍼니 · 특별 체험 프로그램</span>
+              <h1 class="rs-title" data-i18n="rs1.title">한국전통춤 배우기</h1>
+              <p class="rs-sub" data-i18n="rs1.sub">일반 클래스는 모두 마감 — 지금은 사전예약만 받습니다.</p>
+              <div class="rs-acts">
+                <button type="button" class="rs-cta s1" onclick="heroGo('hansamo')"><span data-i18n="rs1.cta">사전예약 신청하기 →</span></button>
+              </div>
+            </div>
+            <span class="rs-stamp" data-i18n="rs1.stamp">신상 체험 상품</span>
+          </article>
+
         </div>
       </div>
       <button class="rs-arrow prev" type="button" onclick="rsMove(-1)" aria-label="이전 슬라이드" data-i18n-aria="rs.prev"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M14.5 5.5L8 12l6.5 6.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></svg></button>
@@ -3792,30 +3841,6 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
       <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5.5" width="18" height="13" rx="2.5"/><path d="M3 10h18"/><path d="M7 15h4"/></svg></span><div><b data-i18n="kv.t3">도착 확인 후 결제</b><span data-i18n="kv.d3">PromptPay QR · 현금 착불</span></div></li>
       <li><span class="kv-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M4 12a8 8 0 0 1 14-5.3"/><path d="M18.5 3.5v3.6h-3.6"/><path d="M20 12a8 8 0 0 1-14 5.3"/><path d="M5.5 20.5v-3.6h3.6"/></svg></span><div><b data-i18n="kv.t4">정품 아니면 전액 환불</b><span data-i18n="kv.d4">아이엠리젠트가 확인한 정품 정보</span></div></li>
     </ul>
-  </div>
-</section>
-
-<!-- [2026-12-31 #53996 · #54005 · #54118] I am Trip Regent | I am Fate Regent — symmetrical twin strip (hero ↓ · CATEGORY ↑) -->
-<section class="tw-sec" id="twinStrip" aria-label="I am Trip Regent · I am Fate Regent">
-  <div class="wrap">
-    <div class="tw-grid">
-      <a class="tw-card tw-trip" href="./trip/" data-i18n-aria="tw.trip.aria" aria-label="I am Trip Regent — 한국 여행 꿀팁">
-        <span class="tw-shine" aria-hidden="true"></span>
-        <span class="tw-logo"><img src="./trip/img/logo-trip-horizontal.png?v=t5" alt="I am Trip Regent" width="1940" height="1003" loading="lazy" decoding="async"></span>
-        <span class="tw-copy">
-          <span class="tw-sub" data-i18n="tw.trip.sub">핫플 42곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물</span>
-          <span class="tw-btn"><span data-i18n="tw.trip.cta">여행 팁 보기 →</span></span>
-        </span>
-      </a>
-      <a class="tw-card tw-fate" href="./fate/" data-i18n-aria="tw.fate.aria" aria-label="I am Fate Regent — 한국 전통 운세 풀이">
-        <span class="tw-shine" aria-hidden="true"></span>
-        <span class="tw-logo"><img src="./fate/img/iamfate-regent-logo.png" alt="I am Fate Regent" width="1915" height="1010" loading="lazy" decoding="async"></span>
-        <span class="tw-copy">
-          <span class="tw-sub" data-i18n="tw.fate.sub">한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.</span>
-          <span class="tw-btn"><span data-i18n="tw.fate.cta">운세 보기 →</span></span>
-        </span>
-      </a>
-    </div>
   </div>
 </section>
 
@@ -4162,6 +4187,43 @@ html[lang="th"] .tw-card,html[lang="th"] .tw-card *{line-height:1.7}
       </div>
     </div>
   </section>
+<!-- [2027-01-01 #56086 #56091] REGENT SERVICES · 여행 · 운세 · 체험 — 쇼핑(상품) 아래로 이동 (첫 화면은 상품 먼저) -->
+<section class="tw-sec svc-sec" id="twinStrip" aria-labelledby="svcTitle">
+  <div class="wrap">
+    <div class="svc-head">
+      <span class="svc-kick" data-i18n="tw.kick">REGENT SERVICES</span>
+      <h2 class="svc-title" id="svcTitle" data-i18n="tw.title">여행 · 운세 · 체험</h2>
+      <p class="svc-sub" data-i18n="tw.sub">쇼핑 밖에서 리젠트가 함께하는 세 가지 — 한국 여행 가이드, 전통 운세, 한국문화 체험.</p>
+    </div>
+    <div class="tw-grid tw-grid3">
+      <a class="tw-card tw-trip" href="./trip/" data-i18n-aria="tw.trip.aria" aria-label="I am Trip Regent — 한국 여행 꿀팁">
+        <span class="tw-shine" aria-hidden="true"></span>
+        <span class="tw-logo"><img src="./trip/img/logo-trip-horizontal.png?v=t5" alt="I am Trip Regent" width="1940" height="1003" loading="lazy" decoding="async"></span>
+        <span class="tw-copy">
+          <span class="tw-sub" data-i18n="tw.trip.sub">핫플 42곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물</span>
+          <span class="tw-btn"><span data-i18n="tw.trip.cta">여행 팁 보기 →</span></span>
+        </span>
+      </a>
+      <a class="tw-card tw-fate" href="./fate/" data-i18n-aria="tw.fate.aria" aria-label="I am Fate Regent — 한국 전통 운세 풀이">
+        <span class="tw-shine" aria-hidden="true"></span>
+        <span class="tw-logo"><img src="./fate/img/iamfate-regent-logo.png" alt="I am Fate Regent" width="1915" height="1010" loading="lazy" decoding="async"></span>
+        <span class="tw-copy">
+          <span class="tw-sub" data-i18n="tw.fate.sub">한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.</span>
+          <span class="tw-btn"><span data-i18n="tw.fate.cta">운세 보기 →</span></span>
+        </span>
+      </a>
+      <a class="tw-card tw-exp" href="#cat-experience" data-i18n-aria="tw.exp.aria" aria-label="체험 프로그램 — 한국전통춤 배우기 · 체험 섹션으로 이동">
+        <span class="tw-shine" aria-hidden="true"></span>
+        <span class="tw-logo"><span class="tw-exp-mark" aria-hidden="true"><svg viewBox="0 0 48 48" aria-hidden="true" focusable="false"><path d="M24 37L8.4 21a22 22 0 0 1 31.2 0z" fill="#FFE1A6" stroke="#3B6DFC" stroke-width="2.8" stroke-linejoin="round"/><path d="M24 37V17M24 37L15.3 18.6M24 37l8.7-18.4" stroke="#3B6DFC" stroke-width="2.4" stroke-linecap="round"/><circle cx="24" cy="37" r="3.4" fill="#FDC121" stroke="#3B6DFC" stroke-width="2.4"/></svg></span></span>
+        <span class="tw-copy">
+          <span class="tw-sub" data-i18n="tw.exp.sub">한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 사전예약 접수 중</span>
+          <span class="tw-btn"><span data-i18n="tw.exp.cta">체험 프로그램 보기 →</span></span>
+        </span>
+      </a>
+    </div>
+  </div>
+</section>
+
 </main>
 
 <footer class="fta" role="contentinfo">
@@ -6080,9 +6142,9 @@ Object.assign(STR.th, {"nav.trip": "เคล็ดลับเที่ยว�
 Object.assign(STR.ko, {"tt.kicker": "K-HOTSPOTS · 미리보기", "tt.title": "📍 인기 핫플 미리보기", "tt.sub": "에디터·미스우가 검증한 핫플 TOP 4 — 포토 스팟·포즈 팁과 별점까지. 전체 42곳은 여행 앱(I am Trip Regent)에서.", "tt.cta": "한국 여행 꿀팁 · 앱 설치 ↗", "tt.popLbl": "인기·추천도", "tt.c1": "☕ 럭셔리 카페", "tt.c2": "💄 K-뷰티 핫플", "tt.c3": "💄 K-뷰티 핫플", "tt.c4": "🎭 체험", "tt.1.name": "디올 성수 (Dior Seongsu + Café Dior)", "tt.1.area": "성수", "tt.1.pose": "정문 유리 아치 정면 중앙에서 1~2걸음 뒤, 커피 컵/쇼핑백 들고 측면 시선.", "tt.2.name": "올리브영N 성수", "tt.2.area": "성수", "tt.2.pose": "외벽 N 사인 앞 45° 각도, 추천템 하나 들고 얼굴 옆 인증.", "tt.3.name": "올리브영 명동 타운", "tt.3.area": "명동", "tt.3.pose": "입구 간판이 위로 들어오게 한 발 앞으로 나와 살짝 올려다보는 구도, 쇼핑백은 몸 옆에 자연스럽게.", "tt.4.name": "경복궁 한복 체험", "tt.4.area": "종로·경복궁", "tt.4.pose": "근정전 회랑 기둥 사이 원근감 구도, 치맛자락 살짝 들어 돌며 뒷모습/측면."});
 Object.assign(STR.en, {"tt.kicker": "K-HOTSPOTS · PREVIEW", "tt.title": "📍 Popular Hotspots Preview", "tt.sub": "Top 4 hotspots verified by our editor & Miss Woo — photo spot, pose tips and popularity score. All 42 live in the travel app (I am Trip Regent).", "tt.cta": "Korea Travel Tips · Install the app ↗", "tt.popLbl": "Popularity", "tt.c1": "☕ Luxury Café", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 Experiences", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "Seongsu", "tt.1.pose": "Stand 1–2 steps back at the centre of the glass arch entrance, holding a coffee cup or shopping bag, looking to the side.", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "Seongsu", "tt.2.pose": "At the N sign on the outer wall, turn 45° and hold one of your picks next to your face.", "tt.3.name": "Olive Young Myeongdong Town", "tt.3.area": "Myeongdong", "tt.3.pose": "Step forward so the corner sign fits at the top of the frame and shoot slightly from below; hold your shopping bag naturally at your side.", "tt.4.name": "Gyeongbokgung Hanbok Experience", "tt.4.area": "Jongno·Gyeongbokgung", "tt.4.pose": "Use the corridor pillars at Geunjeongjeon for a perspective shot — lift the hem slightly while turning for a back or side view."});
 Object.assign(STR.th, {"tt.kicker": "พิกัดเกาหลี · พรีวิว", "tt.title": "📍 พิกัดยอดฮิต พรีวิว", "tt.sub": "4 พิกัดเด่นที่ตรวจสอบโดยบรรณาธิการและมิสอู — จุดถ่ายรูป เคล็ดลับท่าโพสต์ และคะแนนความนิยม ดูทั้งหมด 42 แห่งในแอปท่องเที่ยว (I am Trip Regent).", "tt.cta": "เคล็ดลับเที่ยวเกาหลี · ติดตั้งแอป ↗", "tt.popLbl": "ความนิยม", "tt.c1": "☕ คาเฟ่แบรนด์หรู", "tt.c2": "💄 K-Beauty", "tt.c3": "💄 K-Beauty", "tt.c4": "🎭 กิจกรรม", "tt.1.name": "Dior Seongsu + Café Dior", "tt.1.area": "ซองซู", "tt.1.pose": "ยืนห่างจากซุ้มกระจกหน้าประตู 1–2 ก้าว ตรงกลาง ถือแก้วกาแฟหรือถุงช้อปปิ้งแล้วมองไปด้านข้าง", "tt.2.name": "Olive Young N Seongsu", "tt.2.area": "ซองซู", "tt.2.pose": "ยืนหน้าป้าย N ที่ผนังด้านนอก หันทำมุม 45° ถือไอเทมที่ชอบหนึ่งชิ้นแนบข้างใบหน้า", "tt.3.name": "Olive Young เมียงดง ทาวน์", "tt.3.area": "เมียงดง", "tt.3.pose": "ก้าวมาข้างหน้าหนึ่งก้าวให้ป้ายหน้าร้านอยู่ด้านบนของเฟรม ถ่ายมุมเงยเล็กน้อย ถือถุงช้อปปิ้งไว้ข้างตัวแบบเป็นธรรมชาติ", "tt.4.name": "ชุดฮันบกที่พระราชวังคยองบกกุง", "tt.4.area": "จงโน·คยองบกกุง", "tt.4.pose": "ใช้แนวเสาระเบียงพระที่นั่งคึนจองจอนสร้างความลึก ถ้าจะถ่ายด้านหลังหรือด้านข้างให้ยกชายกระโปรงขึ้นเล็กน้อยแล้วหมุนตัว"});
-Object.assign(STR.ko, {"tw.trip.sub": "핫플 42곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물", "tw.trip.cta": "여행 팁 보기 →", "tw.trip.aria": "I am Trip Regent — 한국 여행 꿀팁 · 여행 앱 열기", "tw.fate.sub": "한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.", "tw.fate.cta": "운세 보기 →", "tw.fate.aria": "I am Fate Regent — 한국 전통 운세 풀이 · 운세 페이지 열기"});
-Object.assign(STR.en, {"tw.trip.sub": "42 hotspots · 5 transit guides · photos · pre-trip essentials", "tw.trip.cta": "View travel tips →", "tw.trip.aria": "I am Trip Regent — Korea travel tips · open the travel app", "tw.fate.sub": "A traditional Korean fortune-reading method. Discover your fortune from your birth date and time.", "tw.fate.cta": "Open fortune →", "tw.fate.aria": "I am Fate Regent — traditional Korean fortune reading · open the fortune page"});
-Object.assign(STR.th, {"tw.trip.sub": "42 พิกัด · ขนส่งสาธารณะ 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "tw.trip.cta": "ดูเคล็ดลับเที่ยว →", "tw.trip.aria": "I am Trip Regent — เคล็ดลับเที่ยวเกาหลี · เปิดแอปท่องเที่ยว", "tw.fate.sub": "ศาสตร์ดูดวงแบบดั้งเดิมของเกาหลี เช็กดวงของคุณจากวันเดือนปีและเวลาเกิด", "tw.fate.cta": "ดูดวงเลย →", "tw.fate.aria": "I am Fate Regent — ดูดวงแบบเกาหลีดั้งเดิม · เปิดหน้าดูดวง"});
+Object.assign(STR.ko, {"tw.trip.sub": "핫플 42곳 · 대중교통 5종 · 인증샷 · 출발 전 준비물", "tw.trip.cta": "여행 팁 보기 →", "tw.trip.aria": "I am Trip Regent — 한국 여행 꿀팁 · 여행 앱 열기", "tw.fate.sub": "한국 전통 운세 풀이 방식. 태어난 날짜와 시간으로 나의 운세를 확인해 보세요.", "tw.fate.cta": "운세 보기 →", "tw.fate.aria": "I am Fate Regent — 한국 전통 운세 풀이 · 운세 페이지 열기", "tw.kick": "REGENT SERVICES", "tw.title": "여행 · 운세 · 체험", "tw.sub": "쇼핑 밖에서 리젠트가 함께하는 세 가지 — 한국 여행 가이드, 전통 운세, 한국문화 체험.", "tw.exp.sub": "한사모 댄스컴퍼니와 함께하는 한국전통춤 배우기 — 사전예약 접수 중", "tw.exp.cta": "체험 프로그램 보기 →", "tw.exp.aria": "체험 프로그램 — 한국전통춤 배우기 · 체험 섹션으로 이동"});
+Object.assign(STR.en, {"tw.trip.sub": "42 hotspots · 5 transit guides · photos · pre-trip essentials", "tw.trip.cta": "View travel tips →", "tw.trip.aria": "I am Trip Regent — Korea travel tips · open the travel app", "tw.fate.sub": "A traditional Korean fortune-reading method. Discover your fortune from your birth date and time.", "tw.fate.cta": "Open fortune →", "tw.fate.aria": "I am Fate Regent — traditional Korean fortune reading · open the fortune page", "tw.kick": "REGENT SERVICES", "tw.title": "Travel · Fortune · Experience", "tw.sub": "Three things Regent does beyond shopping — Korea travel guides, traditional fortune reading and Korean culture experiences.", "tw.exp.sub": "Learn traditional Korean dance with Hansamo Dance Company — pre-registration open", "tw.exp.cta": "View experiences →", "tw.exp.aria": "Experiences — traditional Korean dance class · jump to the experience section"});
+Object.assign(STR.th, {"tw.trip.sub": "42 พิกัด · ขนส่งสาธารณะ 5 แบบ · รีวิว · ของจำเป็นก่อนบิน", "tw.trip.cta": "ดูเคล็ดลับเที่ยว →", "tw.trip.aria": "I am Trip Regent — เคล็ดลับเที่ยวเกาหลี · เปิดแอปท่องเที่ยว", "tw.fate.sub": "ศาสตร์ดูดวงแบบดั้งเดิมของเกาหลี เช็กดวงของคุณจากวันเดือนปีและเวลาเกิด", "tw.fate.cta": "ดูดวงเลย →", "tw.fate.aria": "I am Fate Regent — ดูดวงแบบเกาหลีดั้งเดิม · เปิดหน้าดูดวง", "tw.kick": "REGENT SERVICES", "tw.title": "เที่ยว · ดวง · ประสบการณ์", "tw.sub": "สามบริการของรีเจนท์นอกเหนือจากการช้อปปิ้ง — คู่มือเที่ยวเกาหลี ดูดวงแบบดั้งเดิม และประสบการณ์วัฒนธรรมเกาหลี", "tw.exp.sub": "เรียนรำเกาหลีดั้งเดิมกับคณะฮันซาโม่ — เปิดจองล่วงหน้าแล้ว", "tw.exp.cta": "ดูโปรแกรมประสบการณ์ →", "tw.exp.aria": "โปรแกรมประสบการณ์ — เรียนรำเกาหลีดั้งเดิม · ไปยังส่วนประสบการณ์"});
 </script>
 <script>
 /* [2026-12-29] regent-style main (로컬 시안) — i18n additions */

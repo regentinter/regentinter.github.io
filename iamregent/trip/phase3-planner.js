@@ -87,6 +87,11 @@
       mustGo: '꼭 가야 할 곳', wantGo: '방문지', eatLbl: '먹거리',
       airportDay1: '도착', depDay: '귀국',
       placeSearch: '네이버 지도에서 찾기 →'
+,
+      tlStay: '체류 {t}', tlEst: '(예상)', tlT: '약 {n}분', tlWalkT: '도보 약 {n}분',
+      tlOrTaxi: '또는 🚕 약 {n}분 · {km}km', tlFromHotel: '숙소에서', tlFromPrev: '이전 곳에서',
+      tlStartHint: '{hm} 출발 기준', tlSubway: '지하철·버스', tlTaxi: '택시',
+      tlNote: '※ 이동 시간은 직선거리에 서울 도심 평균 이동 속도와 환승·대기 여유를 더해 계산한 예상치예요. 실시간 교통·배차·운행 시간표가 아니에요.'
     },
     en: {
       title: 'Auto Trip Planner',
@@ -149,6 +154,11 @@
       mustGo: 'Must-go', wantGo: 'Visit', eatLbl: 'Food',
       airportDay1: 'Arrival', depDay: 'Departure',
       placeSearch: 'Find on Naver Map →'
+,
+      tlStay: 'stay {t}', tlEst: '(est.)', tlT: '~{n} min', tlWalkT: '~{n} min walk',
+      tlOrTaxi: 'or 🚕 ~{n} min · {km}km', tlFromHotel: 'From your hotel', tlFromPrev: 'From previous stop',
+      tlStartHint: 'from {hm}', tlSubway: 'Subway · bus', tlTaxi: 'Taxi',
+      tlNote: '※ Travel times are estimates from straight-line distance using average Seoul urban speeds plus transfer and wait buffer — not live traffic, dispatch or timetables.'
     },
     th: {
       title: 'วางแผนเที่ยวอัตโนมัติ 5 อย่าง',
@@ -210,7 +220,11 @@
       noStops: 'ยังไม่ได้เลือกสถานที่ — จึงเสนอเส้นทางรอบโรงแรมให้ก่อน',
       mustGo: 'ที่ต้องไป', wantGo: 'ที่อยากไป', eatLbl: 'ที่กิน',
       airportDay1: 'ถึงเกาหลี', depDay: 'วันกลับ',
-      placeSearch: 'ค้นหาใน Naver Map →'
+      placeSearch: 'ค้นหาใน Naver Map →',
+      tlStay: 'อยู่ {t}', tlEst: '(โดยประมาณ)', tlT: 'ประมาณ {n} นาที', tlWalkT: 'เดินประมาณ {n} นาที',
+      tlOrTaxi: 'หรือ 🚕 ประมาณ {n} นาที · {km} กม.', tlFromHotel: 'จากโรงแรม', tlFromPrev: 'จากจุดก่อนหน้า',
+      tlStartHint: 'เริ่ม {hm}', tlSubway: 'รถไฟ · รถบัส', tlTaxi: 'แท็กซี่',
+      tlNote: '※ เวลาเดินทางเป็นค่าประมาณจากระยะเส้นตรง คิดด้วยความเร็วเฉลี่ยในเมืองโซลและเวลาเดิน·รอเพิ่ม — ไม่ใช่การจราจรหรือตารางเดินรถจริง'
     }
   };
 
@@ -517,6 +531,41 @@
     if (Lg === 'th') { if (hh <= 0) return mm + ' นาที'; return hh + ' ชม.' + (mm ? ' ' + mm + ' นาที' : ''); }
     if (hh <= 0) return mm + '분';
     return hh + '시간' + (mm ? ' ' + mm + '분' : '');
+  }
+  /* ============================================================
+     [2027-01-01 #56086 #56091] 일정 타임라인 + 이동 시간(분) — 서울 도심 휴리스틱
+     · 좌표 기반 직선거리(haversine, distM) → 도로 우회 계수 1.28배
+     · 대중교통: 도보+대기 15분 + 도로거리/26km/h · 택시: 도로거리/17km/h + 호출 3분 · 도보(≤800m): 도로거리/4.5km/h
+     · 전부 "예상" 라벨 — 실시간 교통·배차·시간표 아님 (기존 일자 배분·예산 계산은 그대로 유지)
+     ============================================================ */
+  function tlPad2(n) { return (n < 10 ? '0' : '') + n; }
+  function fmtHM(min) { min = ((Math.round(min) % 1440) + 1440) % 1440; return tlPad2(Math.floor(min / 60)) + ':' + tlPad2(min % 60); }
+  function tlRoadKm(m) { return Math.max(0, +m || 0) / 1000 * 1.28; }
+  function tlWalkMin(m) { return Math.max(2, Math.round(tlRoadKm(m) * 1000 / 75)); }
+  function tlTaxiMin(m) { return Math.max(4, Math.round(tlRoadKm(m) / 17 * 60 + 3)); }
+  function tlTransitMin(m) { return Math.max(8, Math.round(15 + tlRoadKm(m) / 26 * 60)); }
+  function tlHeuristics(m) {
+    m = Math.max(0, +m || 0);
+    return { m: m, km: (Math.round(m / 100) / 10).toFixed(1), walk: tlWalkMin(m), taxi: tlTaxiMin(m), transit: tlTransitMin(m) };
+  }
+  /* Day 1(도착일) 14:00 시작 · 심야 도착 20:30 시작 · 나머지 날 10:00 시작 (예상) */
+  function dayStartMin(day, night) { if (day && day.isFirst) return night ? 1230 : 840; return 600; }
+  function tlTimes(day, night) {
+    var t = dayStartMin(day, night), start = t, rows = [];
+    (day.stops || []).forEach(function (s) {
+      var tr = (s.fromPrevM <= 800) ? tlWalkMin(s.fromPrevM) : tlTransitMin(s.fromPrevM), a = t + tr, d = (+s.durMin > 0 ? +s.durMin : durOfNode(s)), e = a + d;
+      rows.push({ a: a, e: e, tr: tr, d: d }); t = e;
+    });
+    return { start: start, end: t, total: t - start, rows: rows };
+  }
+  function tlMoveHTML(m, isFirstStop) {
+    var hv = tlHeuristics(m), walk = hv.m <= 800;
+    var main = walk ? ('🚶 ' + tf(T('tlWalkT'), { n: hv.walk })) : ('🚇 ' + tf(T('tlT'), { n: hv.transit }));
+    var alt = hv.m > 500 ? tf(T('tlOrTaxi'), { n: hv.taxi, km: hv.km }) : '';
+    return '<div class="pl-tmove" data-pl-move="1" data-pl-m="' + Math.round(hv.m) + '" data-pl-transit="' + hv.transit + '" data-pl-taxi="' + hv.taxi + '" data-pl-walk="' + hv.walk + '">' +
+      '<span class="pl-tmove-lbl">' + h(isFirstStop ? T('tlFromHotel') : T('tlFromPrev')) + '</span>' +
+      '<span class="pl-tmove-pill"><b>' + h(main) + '</b><small>' + h(T('tlEst')) + '</small></span>' +
+      (alt ? '<span class="pl-tmove-alt">' + h(alt) + '</span>' : '') + '</div>';
   }
   function fmtSpotDur(m) {
     m = +m || 0; if (!m) return '';
@@ -930,8 +979,9 @@
     var a = p.airport, hotel = p.hotel;
     var totalM = 0;
     day.stops.forEach(function (s) { totalM += (s.fromPrevM || 0); });
+    var tl = tlTimes(day, p.night);
     var sub = day.stops.length
-      ? tf(T('dayTime'), { t: fmtDurTotal(day.timeMin || 0), n: day.stops.length })
+      ? tf(T('dayTime'), { t: fmtDurTotal(tl.total), n: day.stops.length }) + ' · ' + tf(T('tlStartHint'), { hm: fmtHM(tl.start) })
       : (day.isLast ? T('lastNote') : tf(T('dayStops'), { n: 0, km: '0m' }));
     var html = '<article class="pl-day' + (day.isFirst ? ' pl-day-1' : '') + '" data-pl-day="' + day.n + '">' +
       '<div class="pl-day-h"><span class="pl-day-n">' + h(tf(T('dayN'), { n: day.n })) + '</span>' +
@@ -954,9 +1004,13 @@
     var lunchDone = false, dinnerDone = false;
     day.stops.forEach(function (s, i) {
       var distTxt = (i === 0 && day.isFirst) ? tf(T('straight'), { km: fmtKm(s.fromPrevM) }) : tf(T('fromPrev'), { km: fmtKm(s.fromPrevM) });
-      html += '<div class="pl-row2 pl-stop" data-pl-stop="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '">' +
+      var trow = tl.rows[i] || { a: tl.start, e: tl.start, d: s.durMin || 0 };
+      /* [2027-01-01 #56086 #56091] 이전 장소 → 이곳 이동 추정 연결선 (🚇 약 N분 (예상) / 또는 🚕 약 N분 · N.Nkm) */
+      html += tlMoveHTML(s.fromPrevM, i === 0);
+      html += '<div class="pl-row2 pl-stop" data-pl-stop="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '" data-pl-t0="' + trow.a + '" data-pl-t1="' + trow.e + '" data-pl-dur="' + trow.d + '">' +
         '<span class="pl-ic" aria-hidden="true">' + (s.cat === 'bts' ? '💜' : (s.cat === 'food' ? '🍽️' : (s.cat === 'beauty' ? '💄' : (s.cat === 'cafe' ? '☕' : (s.cat === 'experience' ? '🎭' : '📍'))))) + '</span>' +
-        '<div class="pl-tx"><b>' + h(hl(s.name)) + '</b><small>' + h(hl(s.area)) + ' · ' + h(distTxt) + '</small>' +
+        '<div class="pl-tx"><span class="pl-time" data-pl-time="1"><b>' + fmtHM(trow.a) + ' – ' + fmtHM(trow.e) + '</b><small>' + h(tf(T('tlStay'), { t: fmtDurTotal(trow.d) })) + '</small></span>' +
+        '<b>' + h(hl(s.name)) + '</b><small>' + h(hl(s.area)) + ' · ' + h(distTxt) + '</small>' +
         plMetaHTML(s) +
         (s.must ? '<span class="pl-tag must">' + h(T('anchor')) + '</span>' : '') + '</div>' +
         '<a class="pl-mlink" href="' + h(s.kakaoToUrl) + '" target="_blank" rel="noopener">' + h(T('openMap')) + '</a></div>';
@@ -1032,6 +1086,7 @@
         cust.map(function (c) { return '<div class="pl-buychips"><span class="pl-buychip">' + h(c.k) + ' · ' + h(c.v) + '</span><a class="pl-mlink" href="' + h(kakaoSearch(c.v)) + '" target="_blank" rel="noopener">' + h(T('placeSearch')) + '</a></div>'; }).join('') + '</div>';
     }
     html += '<p class="pl-note">' + h(T('approxNote')) + '</p>';
+    html += '<p class="pl-note pl-note-tl" data-pl-tlnote="1">' + h(T('tlNote')) + '</p>';
     return html;
   }
 
