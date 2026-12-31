@@ -412,3 +412,10 @@ html[lang="th"] .ffoot-fam{ line-height:1.9; }
   .ks-lc-cell .ks-heart{ width:18px; height:18px; }
 }
 html[lang="th"] .ks-panel *{ line-height:1.7 !important; }
+@media (max-width:640px){
+  .ks-sib{ white-space:normal; word-break:break-word; font-size:12px; padding:2px 4px; line-height:1.45; }
+  .ks-mx-top{ flex-wrap:wrap; row-gap:1px; }
+  .ks-mx-cell{ overflow:hidden; }
+  .ks-hs{ flex-wrap:wrap; }
+  .ks-hs em{ margin-left:0; }
+}

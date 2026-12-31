@@ -1896,6 +1896,11 @@
     p.innerHTML = panelHead() + '<div class="ks-body" id="ksBody">' + bodyHtml() + '</div>' + panelFoot();
     if (keepScroll) { var nb = byId('ksBody'); if (nb) nb.scrollTop = st; }
     if (byId('taCanvas')) setTimeout(function () { try { drawTalisman(); } catch (e) { } }, 30);
+    /* centre the current-age column of the daeun timeline on narrow screens */
+    try {
+      var dnc = p.querySelector('.ks-dn-c.now'), dns = p.querySelector('.ks-dn-scroll');
+      if (dnc && dns && dns.scrollWidth > dns.clientWidth) { var r1 = dnc.getBoundingClientRect(), r0 = dns.getBoundingClientRect(); dns.scrollLeft += (r1.left + r1.width / 2) - (r0.left + r0.width / 2); }
+    } catch (e) { }
   }
 
   /* ---------------- static (entry strip) i18n ---------------- */
