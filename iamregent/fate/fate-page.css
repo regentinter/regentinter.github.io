@@ -445,13 +445,13 @@ html[lang="th"] .ks-panel *{ line-height:1.7 !important; }
 
 /* ---------- 2) unified 3-round flag language switcher (same as iamregent/trip) ---------- */
 .flang{ display:inline-flex; align-items:center; gap:8px; border:0; border-radius:0; overflow:visible; background:transparent; padding:0; }
-.flang button{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:24px; height:24px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:.42; filter:saturate(.75); transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease; line-height:0; }
-.flang button .fl{ display:block; width:24px; height:24px; border-radius:50%; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.16); }
+.flang button{ position:relative; flex:0 0 auto; display:inline-flex; align-items:center; justify-content:center; width:26px; height:26px; padding:0; border:0; border-radius:50%; background:transparent; cursor:pointer; opacity:.82; filter:none; transition:opacity .16s ease,filter .16s ease,transform .16s ease,box-shadow .16s ease; line-height:0; }
+.flang button .fl{ display:block; width:26px; height:26px; border-radius:50%; overflow:hidden; box-shadow:0 1px 2px rgba(16,24,40,.16); }
 .flang button .fl svg{ display:block; width:100%; height:100%; }
-.flang button.on{ opacity:1; filter:none; background:transparent; color:inherit; box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #3B6DFC; }
+.flang button.on{ opacity:1; filter:none; background:transparent; color:inherit; box-shadow:0 0 0 2px #FFFFFF,0 0 0 3.5px #059669; }
 .flang button:hover{ background:transparent; color:inherit; }
 @media (hover:hover) and (pointer:fine){ .flang button:hover{ opacity:1; filter:none; transform:translateY(-1px); } }
-@media (max-width:760px){ .flang{ gap:6px; } .flang button, .flang button .fl{ width:22px; height:22px; } }
+@media (max-width:760px){ .flang{ gap:6px; } .flang button, .flang button .fl{ width:24px; height:24px; } }
 @media (max-width:380px){ .flang{ gap:4px; } .flang button, .flang button .fl{ width:20px; height:20px; } }
 
 /* ---------- 3) unified webfont lock (#54911) — KO AmazonLatin→Pretendard · EN AmazonLatin→Inter · TH AmazonLatin→Noto Sans Thai→Prompt ---------- */
@@ -524,12 +524,12 @@ html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ line-height:1.
 .ks-qbar-hub:hover{ background:#047857; }
 
 /* ---------- 7) floating ↑ back-to-top button (#54761) ---------- */
-.fate-top{ position:fixed; right:20px; bottom:22px; z-index:70; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:1px; width:58px; height:58px; border:0; border-radius:50%; background:#059669; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s ease, transform .2s ease, visibility .2s ease, background .15s ease; box-shadow:0 14px 28px -12px rgba(4,120,87,.65), 0 2px 6px rgba(4,120,87,.25); padding:0; }
+.fate-top{ position:fixed; right:20px; bottom:22px; z-index:70; display:inline-flex; flex-direction:column; align-items:center; justify-content:center; gap:0; width:60px; height:60px; box-sizing:border-box; overflow:hidden; border:0; border-radius:50%; background:#059669; color:#fff; cursor:pointer; opacity:0; visibility:hidden; transform:translateY(10px); transition:opacity .2s ease, transform .2s ease, visibility .2s ease, background .15s ease; box-shadow:0 14px 28px -12px rgba(4,120,87,.65), 0 2px 6px rgba(4,120,87,.25); padding:0; }
 .fate-top.show{ opacity:1; visibility:visible; transform:translateY(0); }
 .fate-top:hover{ background:#047857; }
-.fate-top-ar{ font-size:19px; font-weight:800; line-height:1; }
-.fate-top-tx{ font-size:12px; font-weight:800; line-height:1.15; letter-spacing:-.01em; }
-@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; width:54px; height:54px; } }
+.fate-top-ar{ font-size:18px; font-weight:800; line-height:1.05; margin-top:2px; }
+.fate-top-tx{ font-size:12px; font-weight:800; line-height:1.2; letter-spacing:-.02em; margin-bottom:3px; white-space:nowrap; }
+@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; width:56px; height:56px; } }
 
 /* ---------- 8) 7 classic talisman UI (#54872 #54839 #54844 #54862) ---------- */
 .ks-ta-why{ border-color:#A7F3D0; background:linear-gradient(180deg,#F0FDF7 0%, #FFFFFF 90%); }

@@ -1942,12 +1942,16 @@
 
   /* v4 #54761 — bottom quick-switch bar under every result card */
   var QUICK_VIEWS = ['today', 'month', 'total', 'newyear', 'wealth', 'health', 'match', 'soulmate', 'compat', 'week', 'tarot', 'lucky', 'talisman'];
+  /* hub-side label keys, so the pills read exactly like the hub menu (4대 통일성) */
+  var QUICK_LABEL = { today: 'h.today', month: 'h.month', total: 'h.life', newyear: 'h.newyear', wealth: 'h.wealth', health: 'h.health', match: 'h.match', soulmate: 'h.soulmate', compat: 'h.compat', week: 'h.week', tarot: 'h.tarot', lucky: 'h.lucky', talisman: 'h.talisman' };
   function isResultView(v) { return QUICK_VIEWS.indexOf(v) >= 0; }
   function quickBarHtml() {
     var h = '<section class="ks-qbar" id="ksQbar"><div class="ks-qbar-t">✨ ' + esc(t('qbar.title')) + '</div><div class="ks-qbar-pills">';
     QUICK_VIEWS.forEach(function (k) {
       if (k === S.view) return;
-      h += '<button type="button" class="ks-qpill" onclick="KS.openMenu(\'' + k + '\')">' + esc(t('m.' + k + '.t')) + '</button>';
+      var lab = QUICK_LABEL[k] ? t(QUICK_LABEL[k]) : t('m.' + k + '.t');
+      if (lab === (QUICK_LABEL[k] || '')) lab = t('m.' + k + '.t');
+      h += '<button type="button" class="ks-qpill" onclick="KS.openMenu(\'' + k + '\')">' + esc(lab) + '</button>';
     });
     h += '</div><button type="button" class="ks-qbar-hub" onclick="KS.go(\'hub\')">🏠 ' + esc(t('qbar.hub')) + '</button></section>';
     return h;
