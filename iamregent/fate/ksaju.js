@@ -1501,12 +1501,14 @@
 
   /* ---------- monthly table HTML (#54247) ---------- */
   function legendHtml() {
-    var h = '<div class="ks-mt-box"><div class="ks-mt-legend">';
+    /* #55397 — editorial legend: 2 clean centered rows (7 score bands / 3 special bands) inside a light hairline box */
+    var h = '<div class="ks-mt-box"><div class="ks-mt-legend"><div class="ks-mt-legend-row">';
     ['90', '80', '70', '60', '50', '40', '30'].forEach(function (b) { h += '<span class="ks-mt-lg"><b style="' + mtPillStyle(b) + '">' + b + '</b>' + esc(t('mt.lg.' + b)) + '</span>'; });
+    h += '</div><div class="ks-mt-legend-row">';
     h += '<span class="ks-mt-lg brk"><b style="' + mtPillStyle('worst') + '">' + esc(t('mt.pill.worst')) + '</b>' + esc(t('mt.lg.worst')) + '</span>';
     h += '<span class="ks-mt-lg"><b style="' + mtPillStyle('cg') + '">' + esc(t('mt.pill.cg')) + '</b>' + esc(t('mt.lg.cg')) + '</span>';
     h += '<span class="ks-mt-lg"><b style="' + mtPillStyle('cb') + '">' + esc(t('mt.pill.cb')) + '</b>' + esc(t('mt.lg.cb')) + '</span>';
-    return h + '</div></div>';
+    return h + '</div></div></div>';
   }
   function mtPillarLabel(r) {
     if (lang() === 'ko') return r.m + '월(' + r.ganji + '월)';

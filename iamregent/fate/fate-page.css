@@ -648,3 +648,299 @@ html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ line-height:1.
 @media (max-width:520px){ .ks-tal7{ grid-template-columns:1fr; } .ks-tal7 .ks-wish:last-child{ grid-column:auto; } }
 
 /* ---------- 9) footer business block → moved into the shared footer A-SPEC above (footer.fta .fta-biz) ---------- */
+
+
+/* ==========================================================================
+   CLEAN EDITORIAL PROSE PASS — 2026-12-31 (#55385 · #55397)
+   Pure white paper · generous whitespace · plain dark left-aligned headings ·
+   calm 400 Regular prose · crisp hairline tables with pastel score pills (kept).
+   Replaces the boxed-card reading layout inside #fStage only (hub / wizard /
+   chatbox / talisman canvas / navy footer untouched).
+   ========================================================================== */
+#fStage{
+  --ed-ink:#0F172A; --ed-prose:#334155; --ed-sub:#64748B; --ed-faint:#94A3B8;
+  --ed-rule:#334155; --ed-head:#CBD5E1; --ed-row:#E2E8F0; --ed-hair:#F1F5F9;
+  --ed-prose-size:15px; --ed-prose-lh:1.75;
+}
+html[lang="en"] #fStage{ --ed-prose-lh:1.65; }
+
+/* 1 · pure white reading canvas (no rounded box, no border, no shadow, no gradient) */
+.fstage{ background:#FFFFFF; padding:32px 20px 76px; }
+#fStage .ov.ks-ov .ks-panel{ max-width:900px; border:0; border-radius:0; background:#FFFFFF; box-shadow:none; overflow:visible; }
+#fStage .ov.ks-ov .ks-body{ padding:6px 8px 10px; background:#FFFFFF; }
+
+/* 2 · crisp dark left-aligned headings */
+#fStage .ks-h2{ margin:0 0 10px; font-size:26px; font-weight:700; color:var(--ed-ink); letter-spacing:-.02em; line-height:1.35; }
+#fStage .ks-wiz .ks-h2{ font-size:24px; }
+#fStage .ks-mt-title{ margin:0 0 16px; font-size:19px; font-weight:700; color:var(--ed-ink); letter-spacing:-.02em; line-height:1.45; }
+#fStage .ks-card h3, #fStage .ks-tinfo h3{ margin:0 0 10px; font-size:19px; font-weight:700; color:var(--ed-ink); letter-spacing:-.02em; line-height:1.45; }
+#fStage .ks-sub{ margin:0 0 22px; font-size:15px; color:var(--ed-prose); line-height:1.7; font-weight:400; }
+
+/* 3 · generous section breathing room (48~56px PC · 36px mobile) */
+#fStage .ks-mx, #fStage .ks-dn, #fStage .ks-nw, #fStage .ks-mt, #fStage .ks-lc,
+#fStage .ks-gd, #fStage .ks-rx, #fStage .ks-tg, #fStage .ks-tt, #fStage .ks-tdo{ margin:56px 0 0; }
+#fStage .ks-fin{ margin:56px 0 0; }
+#fStage .ks-qa{ margin:32px 0 0; }
+#fStage .ks-tacta{ margin:22px 0 0; }
+
+/* 4 · metadata + quiet captions (pill chrome removed) */
+#fStage .ks-psum{ gap:4px 16px; margin:0 0 26px; }
+#fStage .ks-psum span{ background:transparent; border:0; border-radius:0; padding:0; font-size:13px; font-weight:400; color:var(--ed-sub); line-height:1.6; }
+#fStage .ks-psum .ks-pa{ background:transparent; border:0; color:var(--ed-prose); font-weight:500; }
+#fStage .ks-psum .ks-psum-edit{ border:1px solid var(--ed-row); background:#FFFFFF; color:var(--ed-prose); padding:4px 11px; font-size:12.5px; font-weight:500; border-radius:999px; line-height:1.45; }
+#fStage .ks-psum .ks-psum-edit:hover{ border-color:#94A3B8; background:#FFFFFF; }
+#fStage .ks-kicker, #fStage .ks-kicker.y{ display:inline-flex; background:transparent; color:var(--ed-sub); border-radius:0; padding:0; font-size:12.5px; font-weight:500; letter-spacing:.05em; line-height:1.5; margin:0 0 8px; }
+#fStage .ks-mini, #fStage .ks-mini.y{ background:transparent; border:0; border-radius:0; padding:0; color:var(--ed-sub); font-size:13px; font-weight:500; line-height:1.6; }
+#fStage .ks-chiprow{ gap:4px 16px; margin:10px 0 0; }
+#fStage .ks-note{ margin:14px 0 0; font-size:12.5px; color:var(--ed-faint); line-height:1.65; font-weight:400; }
+
+/* 5 · reading cards → plain prose blocks on white */
+#fStage .ks-card{ background:transparent; border:0; border-radius:0; box-shadow:none; padding:0; margin:0 0 12px; }
+#fStage .ks-card + .ks-card{ margin-top:44px; }
+#fStage .ks-ta-dl + .ks-card, #fStage .ks-primary + .ks-card{ margin-top:44px; }
+#fStage .ks-pillars + .ks-card{ margin-top:44px; }
+#fStage .ks-card p:not([class]), #fStage .ks-sbmain p:not([class]){ margin:0; font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); font-weight:400; }
+#fStage .ks-card p:not([class]) + p:not([class]){ margin-top:14px; }
+#fStage .ks-card p.ks-mut{ font-size:14px; color:var(--ed-sub); }
+#fStage .ks-sbmain .hl{ font-size:19px; font-weight:600; color:var(--ed-ink); margin:0 0 6px; line-height:1.45; letter-spacing:-.01em; }
+#fStage .ks-scorebox{ gap:18px; }
+#fStage .ks-do{ margin:18px 0 0 !important; padding:16px 0 0; border-top:1px solid var(--ed-hair); background:transparent; border-radius:0; font-size:15px !important; font-weight:500; color:var(--ed-ink) !important; line-height:1.7 !important; }
+
+/* 6 · long narrative (총론 6 blocks) — book-like flow */
+#fStage .ks-nw-dn{ margin:0 0 28px; padding:0; background:transparent; border:0; border-radius:0; font-size:var(--ed-prose-size); font-weight:400; color:var(--ed-prose); line-height:var(--ed-prose-lh); }
+#fStage .ks-nw-block{ border:0; padding:0; margin:0 0 28px; }
+#fStage .ks-nw-block:last-of-type{ margin-bottom:0; }
+#fStage .ks-nw-block h4{ margin:0 0 8px; font-size:17px; font-weight:600; color:var(--ed-ink); line-height:1.5; letter-spacing:-.01em; }
+#fStage .ks-nw-block p{ margin:0; font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); font-weight:400; }
+
+/* 7 · editorial score tables — crisp dark top rule, plain centered header row,
+       airy cells, hairline row dividers, no zebra / no side box borders.
+       (pastel pills stay: inline styles from mtPillStyle()) */
+#fStage .ks-mt-box{ border:1px solid var(--ed-row); border-radius:4px; background:#FFFFFF; padding:18px 14px; margin:0 0 24px; }
+#fStage .ks-mt-legend{ display:flex; flex-direction:column; align-items:center; gap:10px; }
+#fStage .ks-mt-legend-row{ display:flex; flex-wrap:wrap; justify-content:center; align-items:center; gap:8px 16px; }
+#fStage .ks-mt-lg{ color:var(--ed-prose); font-size:13px; font-weight:400; line-height:1.5; }
+#fStage .ks-mt-table{ border:0; border-top:1.5px solid var(--ed-rule); border-radius:0; background:#fff; overflow:hidden; }
+#fStage .ks-mt-row{ border-bottom:1px solid var(--ed-row); }
+#fStage .ks-mt-row.head{ background:transparent; border-bottom:1px solid var(--ed-head); font-size:14px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-mt-row.head>span{ padding:15px 10px; text-align:center; border-right:0; font-weight:600; color:var(--ed-ink); letter-spacing:.01em; }
+#fStage .ks-mt-m{ padding:24px 8px; border-right:1px solid var(--ed-hair); }
+#fStage .ks-mt-m b{ font-size:15px; font-weight:500; color:#1E293B; }
+#fStage .ks-mt-f{ padding:24px 22px; border-right:1px solid var(--ed-hair); font-size:15px; line-height:1.7; color:var(--ed-prose); font-weight:400; }
+#fStage .ks-mt-s{ padding:24px 8px; }
+#fStage .ks-mt-row.now{ background:transparent; }
+
+/* daily table — same editorial top rule + header row */
+#fStage .ks-dt{ border:0; border-top:1.5px solid var(--ed-rule); border-radius:0; background:#fff; overflow:hidden; }
+#fStage .ks-dt-row{ border-bottom:1px solid var(--ed-row); }
+#fStage .ks-dt-row.head{ background:transparent; border-bottom:1px solid var(--ed-head); font-size:14px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-dt-row.head>span{ padding:15px 6px; text-align:center; border-right:0; font-weight:600; color:var(--ed-ink); letter-spacing:.01em; }
+#fStage .ks-dt-d{ padding:22px 6px; border-right:1px solid var(--ed-hair); font-size:14px; font-weight:500; color:#1E293B; }
+#fStage .ks-dt-d b{ font-weight:500; color:#1E293B; }
+#fStage .ks-dt-s{ padding:22px 6px; border-right:1px solid var(--ed-hair); font-size:12.5px; font-weight:400; color:var(--ed-sub); }
+#fStage .ks-dt-f{ padding:22px 18px; border-right:1px solid var(--ed-hair); font-size:15px; line-height:1.7; color:var(--ed-prose); font-weight:400; }
+#fStage .ks-dt-sc{ padding:22px 6px; }
+#fStage .ks-dt-row.now{ background:transparent; }
+
+/* four pillars matrix (명식표) */
+#fStage .ks-mx-grid{ border:0; border-top:1.5px solid var(--ed-rule); border-radius:0; overflow:hidden; background:#fff; }
+#fStage .ks-mx-row{ border-bottom:1px solid var(--ed-row); }
+#fStage .ks-mx-row.head{ background:transparent; font-weight:600; border-bottom:1px solid var(--ed-head); }
+#fStage .ks-mx-row.head .ks-mx-colh{ padding:14px 4px; text-align:center; font-size:13.5px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-mx-l{ background:transparent; border-right:1px solid var(--ed-hair); font-size:12.5px; font-weight:500; color:var(--ed-sub); }
+#fStage .ks-mx-cell{ padding:12px 10px; border-right:1px solid var(--ed-hair); }
+#fStage .ks-mx-cell.empty{ color:var(--ed-faint); }
+#fStage .ks-mx-top .ks-yy{ color:var(--ed-sub); }
+#fStage .ks-mx-top small{ color:var(--ed-sub); }
+#fStage .ks-sib{ background:transparent !important; border:0 !important; border-radius:0; padding:0; color:var(--ed-sub); font-size:12.5px; font-weight:500; }
+#fStage .ks-sib.me{ background:transparent !important; border:0 !important; color:#047857; font-weight:600; }
+#fStage .ks-mx-row.hidrow .ks-mx-cell.hid{ padding:12px 8px; }
+#fStage .ks-mx-sum{ gap:0; margin-top:16px; padding-top:14px; border-top:1px solid var(--ed-row); }
+#fStage .ks-mx-el{ background:transparent; border:0; border-radius:0; padding:6px 4px; }
+#fStage .ks-mx-el small{ color:var(--ed-sub); }
+#fStage .ks-mx-str{ background:transparent; border:0; border-radius:0; padding:6px 6px; }
+#fStage .ks-mx-str b{ color:#047857; }
+#fStage .ks-mx-str small{ color:var(--ed-prose); }
+
+/* 10-year daeun timeline */
+#fStage .ks-dn-lead{ margin:0 0 14px; font-size:14.5px; color:var(--ed-prose); line-height:1.7; font-weight:400; }
+#fStage .ks-dn-scroll{ border:0; border-top:1.5px solid var(--ed-rule); border-radius:0; background:#fff; }
+#fStage .ks-dn-row.head{ background:transparent; border-bottom:1px solid var(--ed-head); font-size:12.5px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-dn-l{ background:transparent; border-right:1px solid var(--ed-hair); font-size:12.5px; font-weight:500; color:var(--ed-sub); }
+#fStage .ks-dn-c{ padding:12px 2px; border-right:1px solid var(--ed-hair); }
+#fStage .ks-dn-row.head .ks-dn-c{ padding:12px 2px; }
+#fStage .ks-dn-c.now{ background:transparent; box-shadow:none; }
+#fStage .ks-dn-row.head .ks-dn-c.now{ background:transparent; box-shadow:none; }
+
+/* love calendar */
+#fStage .ks-lc-box{ border:0; border-top:1.5px solid var(--ed-rule); border-radius:0; background:#fff; overflow:hidden; }
+#fStage .ks-lc-legend{ border-bottom:1px solid var(--ed-row); padding:14px 8px; }
+#fStage .ks-lc-lg{ color:var(--ed-prose); font-size:13px; }
+#fStage .ks-lc-wd{ background:transparent; border-bottom:1px solid var(--ed-head); border-right:1px solid var(--ed-hair); padding:12px 2px; font-weight:500; color:var(--ed-prose); }
+#fStage .ks-lc-cell{ border-bottom:1px solid var(--ed-row); border-right:1px solid var(--ed-hair); }
+#fStage .ks-lc-cell.empty{ background:transparent; }
+#fStage .ks-lc-cell.today{ background:#F0FDF7; }
+
+/* 8 · 길일 · 처방전 — airy editorial lists, no tinted boxes */
+#fStage .ks-gd-grid{ gap:22px 36px; }
+#fStage .ks-gd-card{ border:0; border-radius:0; padding:0; background:transparent; }
+#fStage .ks-gd-card b{ font-size:15px; font-weight:600; color:var(--ed-ink); margin-bottom:8px; line-height:1.5; }
+#fStage .ks-gd-card.avoid{ background:transparent; border-color:transparent; }
+#fStage .ks-gd-card.avoid b{ color:#9F1239; }
+#fStage .ks-gd-none{ font-size:13px; color:var(--ed-faint); }
+#fStage .ks-rx-grid{ gap:22px 32px; }
+#fStage .ks-rx-card, #fStage .ks-rx-card.wide{ border:0; border-radius:0; padding:0; background:transparent; }
+#fStage .ks-rx-card b, #fStage .ks-rx-card.wide b{ font-size:12.5px; font-weight:600; color:var(--ed-sub); letter-spacing:.02em; margin-bottom:4px; line-height:1.5; }
+#fStage .ks-rx-card p{ font-size:15px; line-height:1.7; color:var(--ed-prose); font-weight:400; }
+
+/* 9 · 오늘의 운세 (4-domain gauges · time flow · do/avoid · lucky) */
+#fStage .ks-tg-grid{ gap:24px 32px; }
+#fStage .ks-tg-card{ border:0; border-radius:0; background:transparent; padding:0; gap:8px; }
+#fStage .ks-tg-head b{ font-size:15px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-tg-head em{ font-size:20px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-tg-bar{ height:6px; background:var(--ed-hair); }
+#fStage .ks-tg-card p{ font-size:14px; line-height:1.65; color:var(--ed-prose); }
+#fStage .ks-tt-row{ gap:24px 32px; }
+#fStage .ks-tt-cell, #fStage .ks-tt-cell.best, #fStage .ks-tt-cell.care{ border:0; border-radius:0; background:transparent; padding:0; box-shadow:none; }
+#fStage .ks-tt-top b{ font-size:15.5px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-tt-top span{ color:var(--ed-sub); }
+#fStage .ks-tt-score em{ font-size:20px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-tt-bar{ height:6px; background:var(--ed-hair); }
+#fStage .ks-tt-cell p{ font-size:14px; line-height:1.65; color:var(--ed-prose); }
+#fStage .ks-tt-cell.best .ks-tt-top b{ color:#047857; }
+#fStage .ks-tt-cell.care .ks-tt-top b{ color:#9A3412; }
+#fStage .ks-tdo-grid{ gap:24px 32px; }
+#fStage .ks-tdo-card, #fStage .ks-tdo-card.avoid{ border:0; border-radius:0; background:transparent; padding:0; }
+#fStage .ks-tdo-card b, #fStage .ks-tdo-card.avoid b{ font-size:16px; font-weight:600; color:var(--ed-ink); margin-bottom:6px; }
+#fStage .ks-tdo-card p{ font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); }
+#fStage .ks-luckyrow{ gap:20px 32px; margin:40px 0 20px; }
+#fStage .ks-lkcard{ background:transparent; border:0; border-radius:0; padding:0; }
+#fStage .ks-lkcard small{ color:var(--ed-faint); margin-bottom:2px; }
+#fStage .ks-lkcard b{ font-size:17px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-kcard{ background:transparent; border:0; border-radius:0; padding:0; gap:4px 12px; margin:0 0 10px; }
+#fStage .ks-kcard small{ color:var(--ed-faint); }
+#fStage .ks-kcard b{ font-size:15px; font-weight:500; color:var(--ed-ink); }
+#fStage .ks-klink{ background:transparent; padding:0; color:var(--ed-sub); font-weight:500; text-decoration:underline; text-decoration-color:var(--ed-row); text-underline-offset:3px; }
+
+/* 10 · 신토정비결 4-domain · 주간 · 평생사주 · 궁합 · 인연 */
+#fStage .ks-areas{ gap:24px 36px; margin:34px 0 0; }
+#fStage .ks-area{ background:transparent; border:0; border-radius:0; padding:0; }
+#fStage .ks-area-h b{ font-size:16px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-area-h i{ background:transparent; border-radius:0; padding:0; font-size:14px; font-weight:500; color:var(--ed-sub); }
+#fStage .ks-area-bar{ height:6px; background:var(--ed-hair); margin-bottom:8px; }
+#fStage .ks-area p{ font-size:14.5px; line-height:1.7; color:var(--ed-prose); }
+#fStage .ks-dayrow{ border-top:1px solid var(--ed-row); padding:12px 0; }
+#fStage .ks-dayrow.today{ background:transparent; border-radius:0; padding:12px 0; border-top-color:var(--ed-row); }
+#fStage .ks-dayrow.today .ks-dd{ color:#047857; font-weight:600; }
+#fStage .ks-dbar{ height:6px; background:var(--ed-hair); }
+#fStage .ks-vs{ gap:14px; margin:24px 0 0; }
+#fStage .ks-vsc{ background:transparent; border:0; border-radius:0; padding:0; }
+#fStage .ks-vsc small{ background:transparent; border-radius:0; padding:0; color:var(--ed-sub); font-size:12.5px; }
+#fStage .ks-vsc b{ font-size:18px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-vsc span{ color:var(--ed-sub); }
+#fStage .ks-vsmid{ color:var(--ed-faint); }
+#fStage .ks-band{ background:transparent; border:0; border-radius:0; padding:0; color:var(--ed-sub); font-weight:500; }
+#fStage .ks-twocol{ gap:0 40px; }
+#fStage .ks-pillars{ gap:0; margin:34px 0 0; border-top:1px solid var(--ed-row); border-bottom:1px solid var(--ed-row); }
+#fStage .ks-pil{ background:transparent; border:0; border-radius:0; padding:18px 6px; }
+#fStage .ks-pil.me{ background:transparent; border:0; box-shadow:none; }
+#fStage .ks-pil-t, #fStage .ks-pil.me .ks-pil-t{ background:transparent; border-radius:0; padding:0; color:var(--ed-sub); font-size:12.5px; font-weight:500; }
+#fStage .ks-pil.me .ks-pil-t{ color:#047857; font-weight:600; }
+#fStage .ks-pil-n{ color:var(--ed-prose); }
+#fStage .ks-elem{ gap:12px; }
+#fStage .ks-ename{ font-size:13.5px; font-weight:500; color:var(--ed-ink); }
+#fStage .ks-ebar{ height:6px; background:var(--ed-hair); }
+#fStage .ks-eval{ color:var(--ed-sub); }
+#fStage .ks-etags{ gap:6px 18px; margin-top:16px; }
+#fStage .ks-etag, #fStage .ks-etag.strong, #fStage .ks-etag.weak{ background:transparent; border-radius:0; padding:0; font-size:13px; font-weight:500; }
+#fStage .ks-etag.strong{ color:#0B6B49; }
+#fStage .ks-etag.weak{ color:#6F4E00; }
+#fStage .ks-eadv{ margin:14px 0 0; font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); }
+
+/* 11 · 고민 맞춤 철학원 풀이 (deep) + 상담 답변 카드 (cs) — same plain prose language */
+#fStage .ks-deep{ background:#fff; border:0; border-radius:0; box-shadow:none; padding:0; margin:0 0 12px; overflow:visible; }
+#fStage .ks-deep::before{ display:none; }
+#fStage .ks-deep-kick{ background:transparent; border-radius:0; padding:0; color:var(--ed-sub); font-size:12.5px; font-weight:500; }
+#fStage .ks-deep-tt h3{ font-size:22px; font-weight:700; color:var(--ed-ink); }
+#fStage .ks-deep-tt p{ font-size:14px; color:var(--ed-sub); line-height:1.65; }
+#fStage .ks-deep-note{ background:transparent; border-radius:0; padding:0; font-size:14px; color:var(--ed-sub); line-height:1.7; }
+#fStage .ks-dc{ background:transparent; border:0; border-radius:0; padding:0; color:var(--ed-sub); font-weight:500; font-size:13px; }
+#fStage .ks-dc.on{ background:transparent; color:var(--ed-ink); font-weight:600; }
+#fStage .ks-part{ border-top:0; padding:0; margin:44px 0 0; }
+#fStage .ks-ph{ gap:6px; margin:0 0 10px; font-size:18px; font-weight:700; color:var(--ed-ink); letter-spacing:-.01em; }
+#fStage .ks-ph i{ width:auto; height:auto; border-radius:0; background:transparent; color:var(--ed-faint); font-size:16px; font-weight:600; display:inline; }
+#fStage .ks-part p{ margin:0 0 12px; font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); font-weight:400; }
+#fStage .ks-face{ background:transparent; border:0; border-radius:0; padding:0; margin:0 0 12px; }
+#fStage .ks-face p{ margin:0 0 14px !important; font-size:var(--ed-prose-size) !important; line-height:var(--ed-prose-lh) !important; color:var(--ed-prose) !important; }
+#fStage .ks-pdata{ display:block; background:transparent; border:0; border-radius:0; padding:0; color:var(--ed-sub); font-size:13px; font-weight:400; line-height:1.7; }
+#fStage .ks-pq{ background:transparent; border-radius:0; padding:0; color:var(--ed-sub) !important; font-size:14px !important; font-weight:500; }
+#fStage .ks-pfirst{ color:var(--ed-ink) !important; font-weight:600; }
+#fStage .ks-metaquote{ background:transparent; border-left:0; border-radius:0; padding:0; }
+#fStage .ks-stopline{ background:transparent; border-radius:0; padding:0; }
+#fStage .ks-ta2{ gap:24px 32px; margin:4px 0 18px; }
+#fStage .ks-tcard2{ border:0; border-radius:0; padding:0; background:transparent; }
+#fStage .ks-tcard2.do, #fStage .ks-tcard2.avoid{ background:transparent; border-color:transparent; }
+#fStage .ks-tcard2 b{ font-size:15px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-tcard2.do b, #fStage .ks-tcard2.avoid b{ color:var(--ed-ink); }
+#fStage .ks-tcard2 p{ font-size:var(--ed-prose-size) !important; line-height:var(--ed-prose-lh) !important; color:var(--ed-prose) !important; }
+#fStage .ks-dirbox{ background:transparent; border:0; border-radius:0; padding:0; margin:0 0 10px; }
+#fStage .ks-dirbox b{ color:var(--ed-ink); font-size:14px; font-weight:600; }
+#fStage .ks-dirbox p{ font-size:var(--ed-prose-size) !important; line-height:var(--ed-prose-lh) !important; color:var(--ed-prose); }
+#fStage .ks-pcomfort{ background:transparent; border-radius:0; padding:0; font-size:15px !important; color:var(--ed-prose); }
+#fStage .ks-closeq{ background:transparent; border:0; border-radius:0; padding:0; font-size:17px; font-weight:500; color:var(--ed-ink); line-height:1.75; }
+#fStage .ks-closeq::before{ display:none; }
+#fStage .ks-cs{ background:#fff; border:0; border-radius:0; box-shadow:none; padding:0; margin-top:20px; }
+#fStage .ks-cs-head{ margin-bottom:12px; }
+#fStage .ks-cs-kick{ background:transparent; border:0; border-radius:0; padding:0; color:var(--ed-sub); font-weight:500; }
+#fStage .ks-cs-scen{ font-size:18px; font-weight:600; color:var(--ed-ink); line-height:1.5; }
+#fStage .ks-cs-dl{ color:var(--ed-faint); }
+#fStage .ks-cs-data span:not(.ks-cs-dl){ background:transparent; border:0; border-radius:0; padding:0; font-size:13px; font-weight:400; color:var(--ed-sub); }
+#fStage .ks-cs-year{ font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); }
+#fStage .ks-cs-part{ border-top:1px solid var(--ed-hair); padding:22px 0 0; margin:22px 0 0; }
+#fStage .ks-cs-h{ gap:8px; margin:0 0 8px; font-size:17px; font-weight:600; color:var(--ed-ink); }
+#fStage .ks-cs-h i{ width:auto; height:auto; border-radius:0; background:transparent; color:var(--ed-faint); font-size:15px; font-weight:600; display:inline; }
+#fStage .ks-cs-p{ font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); }
+#fStage .ks-cs-dirs li{ font-size:15px; line-height:1.7; color:var(--ed-prose); }
+#fStage .ks-cs-dirs li b{ color:var(--ed-ink); font-weight:600; }
+#fStage .ks-cs-ta2{ gap:24px 32px; }
+#fStage .ks-cs-card, #fStage .ks-cs-card.avoid{ border:0; border-radius:0; background:transparent; padding:0; }
+#fStage .ks-cs-card b, #fStage .ks-cs-card.avoid b{ font-size:15px; font-weight:600; color:var(--ed-ink); margin-bottom:6px; }
+#fStage .ks-cs-card p{ font-size:var(--ed-prose-size); line-height:var(--ed-prose-lh); color:var(--ed-prose); }
+#fStage .ks-cs-close{ margin:28px 0 0; padding:0; border-left:0; background:transparent; border-radius:0; font-size:16px; line-height:1.75; color:var(--ed-ink); font-weight:500; }
+
+/* 12 · responsive — 36px section rhythm on phones, airy 16px cells */
+@media (max-width:959px){
+  .fstage{ padding:14px 8px 48px; }
+  #fStage .ov.ks-ov .ks-body{ padding:4px 6px 8px; }
+  #fStage .ks-h2{ font-size:22px; }
+  #fStage .ks-wiz .ks-h2{ font-size:21px; }
+}
+@media (max-width:640px){
+  #fStage .ks-mx, #fStage .ks-dn, #fStage .ks-nw, #fStage .ks-mt, #fStage .ks-lc,
+  #fStage .ks-gd, #fStage .ks-rx, #fStage .ks-tg, #fStage .ks-tt, #fStage .ks-tdo, #fStage .ks-fin{ margin:38px 0 0; }
+  #fStage .ks-qa{ margin:24px 0 0; }
+  #fStage .ks-mt-title{ margin-bottom:12px; font-size:18px; }
+  #fStage .ks-card h3, #fStage .ks-tinfo h3{ font-size:18px; }
+  #fStage .ks-sbmain .hl{ font-size:17px; }
+  #fStage .ks-scorebox{ gap:12px; }
+  #fStage .ks-nw-block{ margin-bottom:22px; }
+  #fStage .ks-nw-block h4{ font-size:16px; }
+  #fStage .ks-mt-box{ padding:14px 10px; margin-bottom:18px; }
+  #fStage .ks-mt-lg{ font-size:12.5px; gap:5px; }
+  #fStage .ks-mt-legend-row{ gap:7px 12px; }
+  #fStage .ks-mt-m{ justify-content:flex-start; border-right:0; padding:14px 2px 2px; }
+  #fStage .ks-mt-s{ justify-content:flex-end; padding:12px 2px 2px; }
+  #fStage .ks-mt-f{ border-right:0; padding:4px 2px 16px; }
+  #fStage .ks-dt-d{ justify-content:flex-start; border-right:0; padding:14px 2px 2px; }
+  #fStage .ks-dt-sc{ justify-content:flex-end; padding:12px 2px 2px; }
+  #fStage .ks-dt-s{ justify-content:flex-start; border-right:0; padding:2px 2px 0; }
+  #fStage .ks-dt-f{ border-right:0; padding:4px 2px 16px; }
+  #fStage .ks-mx-row.hidrow .ks-mx-cell.hid{ padding:8px 5px; }
+  #fStage .ks-mx-cell{ padding:8px 5px; }
+  #fStage .ks-mx-row.head .ks-mx-colh{ padding:10px 2px; }
+  #fStage .ks-mx-l{ padding:8px 2px; }
+  #fStage .ks-gd-grid{ gap:18px 20px; }
+  #fStage .ks-rx-grid{ gap:18px 18px; }
+  #fStage .ks-pillars{ margin-top:24px; }
+  #fStage .ks-pil{ padding:14px 4px; }
+}
