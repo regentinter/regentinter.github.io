@@ -72,7 +72,8 @@
     exOpen: false, exTab: 1,
     partner: emptyForm(), compat: null,
     qa: { q: '', intent: '', done: false, draft: '' },
-    ta: { wish: 'wealth', style: 'classic', showName: false, showDate: false, name: '', pal: '' }
+    ta: { wish: 'wealth', style: 'classic', showName: false, showDate: false, name: '', pal: '' },
+    scenario: ''
   };
   function emptyForm() { return { cal: 'solar', y: '', m: '', d: '', leap: false, hour: '', gender: '', cat: '', hsub: 'self', st: '', q: '', note: '' }; }
 
@@ -276,27 +277,6 @@
     var p = computePillars(2027, m, 15, 12, 'male', 'solar', null);
     return p.mp.branch;
   }
-  function timing2027(P) {
-    var list = [];
-    for (var m = 1; m <= 12; m++) {
-      var b = monthBranch2027(m);
-      var rel = relOf(P.dmEl, BRANCH_EL[b]);
-      var sc = { resource: 2, output: 2, same: 1, wealth: 1, pressure: -2 }[rel];
-      list.push({ m: m, rel: rel, sc: sc });
-    }
-    var open = list.filter(function (x) { return x.sc >= 2; }).map(function (x) { return x.m; });
-    var care = list.filter(function (x) { return x.sc <= -2; }).map(function (x) { return x.m; });
-    if (!open.length) { var mx = list.slice().sort(function (a, b) { return b.sc - a.sc; })[0]; open = [mx.m]; }
-    if (!care.length) { var mn = list.slice().sort(function (a, b) { return a.sc - b.sc; })[0]; care = [mn.m]; }
-    function fmt(arr) { return arr.map(function (m) { return lang() === 'ko' ? (m + '월') : t('mon.' + m); }).join(lang() === 'th' ? ' · ' : ', '); }
-    return {
-      list: list, open: open, care: care,
-      openStr: fmt(open), careStr: fmt(care),
-      firstStr: lang() === 'ko' ? (open[0] + '월') : t('mon.' + open[0]),
-      firstNum: open[0]
-    };
-  }
-
   function idealZodiac(P) {
     var b = P.yp.branch; var arr = [YU[b]];
     for (var g = 0; g < SAM.length; g++) if (SAM[g].indexOf(b) !== -1) { SAM[g].forEach(function (x) { if (x !== b && arr.indexOf(x) < 0) arr.push(x); }); }
@@ -526,18 +506,12 @@
     return h;
   }
   function wizStepsBar() {
-    var st = S.wstep || 1, names = [t('w.s1'), t('w.s2'), t('w.s3')], h = '';
-    h += '<div class="ks-wizbar"><div class="ks-wizprog"><i style="width:' + (st === 1 ? 33 : st === 2 ? 66 : 100) + '%"></i></div><div class="ks-wizsteps">';
-    for (var i = 1; i <= 3; i++) {
-      h += '<span class="ks-wstep' + (i === st ? ' on' : i < st ? ' done' : '') + '"><i>' + (i < st ? '✓' : i) + '</i>' + esc(names[i - 1]) + '</span>';
-    }
-    h += '<b class="ks-wcount">' + st + ' / 3</b></div></div>';
-    return h;
+    return '';
   }
   function wizStep1() {
     var f = S.form, h = '';
     h += '<h2 class="ks-h2">' + esc(t('f.title')) + '</h2><p class="ks-sub">' + esc(t('f.sub')) + '</p>';
-    if (S.pending) h += '<div class="ks-pending">🎯 ' + esc(t('f.pending', { menu: t('m.' + S.pending + '.t') })) + '</div>';
+    if (S.pending) h += '<div class="ks-pending">🎯 ' + esc(pendingLabel()) + '</div>';
     h += '<div class="ks-wcard">';
     h += '<div class="ks-field"><span class="ks-flabel"><i class="ks-step">1</i>' + esc(t('f.cal')) + '</span><div class="ks-seg">'
       + '<button type="button" class="' + (f.cal === 'solar' ? 'on' : '') + '" onclick="KS.pickCal(\'solar\')">' + esc(t('f.solar')) + '</button>'
@@ -579,20 +553,18 @@
     h += '</div>';
     return h;
   }
+  function pendingLabel() {
+    if (S.pending === 'consult' && SCEN_BY[S.scenario]) return t('cs.kick') + ' · ' + t('sc.' + S.scenario);
+    return t('f.pending', { menu: t('m.' + S.pending + '.t') });
+  }
   function vForm() {
-    var step = S.wstep || 1;
-    var h = '<div class="ks-wiz ks-wiz-s' + step + '">';
+    var h = '<div class="ks-wiz ks-wiz-s1">';
     h += '<div class="ks-wizhead"><button class="ks-back" type="button" onclick="KS.go(\'hub\')">← ' + esc(t('p.back')) + '</button>';
-    if (S.pending) h += '<span class="ks-wiztarget">🎯 ' + esc(t('m.' + S.pending + '.t')) + '</span>';
+    if (S.pending) h += '<span class="ks-wiztarget">🎯 ' + esc(pendingLabel()) + '</span>';
     h += '</div>';
-    h += wizStepsBar();
     if (S.formError) h += '<p class="ks-err">' + esc(S.formError) + '</p>';
-    h += step === 1 ? wizStep1() : step === 2 ? wizStep2() : wizStep3();
-    h += '<div class="ks-wiznav">';
-    if (step > 1) h += '<button class="ks-btn-line" type="button" onclick="KS.wPrev()">' + esc(t('w.prev')) + '</button>';
-    if (step < 3) h += '<button class="ks-btn-go" type="button" onclick="KS.wNext()">' + esc(t('w.next')) + '</button>';
-    else h += '<button class="ks-btn-go" type="button" onclick="KS.submitForm()">' + esc(t('w.submit')) + '</button>';
-    h += '</div>';
+    h += wizStep1();
+    h += '<div class="ks-wiznav"><button class="ks-btn-go" type="button" onclick="KS.submitForm()">' + esc(t('w.submit')) + '</button></div>';
     h += '</div>';
     return h;
   }
@@ -751,10 +723,11 @@
 
   /* ---------- total view ---------- */
   function vTotal() {
-    var P = S.profile, ny = ny2027(P), td = todayInfo(P);
+    var P = S.profile, ny = ny2027(P), td0 = todayBkk();
     var h = viewHead('m.total.t') + psum(P);
-    h += deepReading(P);
-    if (P.focus && P.focus.cat) h += qaBox(P);
+    h += pillarsMatrixHtml(P);
+    h += daeunHtml(P);
+    h += narrativeHtml(P, 'life');
     h += pillarsHtml(P);
     h += elemHtml(P);
     h += personaHtml(P);
@@ -765,9 +738,16 @@
       + '<button class="ks-linkbtn" type="button" onclick="KS.openMenu(\'newyear\')">' + esc(t('total.more')) + '</button></div>';
 
     /* mini today */
+    var td = todayInfo(P);
     h += '<div class="ks-card ks-mini-card"><div class="ks-mc-h"><span class="ks-kicker y">TODAY</span><h3>' + esc(t('total.todayMiniT')) + '</h3></div>'
       + '<div class="ks-scorebox">' + donut(td.score) + '<div class="ks-sbmain"><p class="hl">' + esc(t('td.headline.' + td.rel)) + '</p><p class="ks-mut">' + esc(t('td.luckyColor')) + ' · <i class="ks-ela el-' + ELK[td.luckyEl] + '"></i>' + esc(t('col.' + ELK[td.luckyEl])) + '</p></div></div>'
       + '<button class="ks-linkbtn" type="button" onclick="KS.openMenu(\'today\')">' + esc(t('total.more')) + '</button></div>';
+    h += loveCalendarHtml(P, td0.y, td0.m);
+    h += dailyTableHtml(P, td0.y, td0.m);
+    h += goodDaysHtml(P, td0.y, td0.m);
+    h += remedyHtml(P, td0.y, td0.m);
+    h += finaleHtml(P);
+    h += qaBox(P);
     h += talismanCta();
     h += '<p class="ks-note">' + esc(t('total.note')) + '</p>';
     return h;
@@ -778,7 +758,7 @@
 
   /* ---------- newyear ---------- */
   function vNewyear() {
-    var P = S.profile, ny = ny2027(P), h = viewHead('m.newyear.t') + psum(P);
+    var P = S.profile, ny = ny2027(P), tdy = todayBkk(), h = viewHead('m.newyear.t') + psum(P);
     h += '<div class="ks-card ks-nytop"><span class="ks-kicker">2027 · 丁未</span><h3 style="font-size:18px">' + esc(t('ny.badge')) + '</h3>'
       + '<div class="ks-scorebox" style="margin-top:10px">' + donut(ny.total) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('ny.scoreT')) + ' ' + ny.total + esc(t('scoreUnit')) + '</span><p class="hl" style="margin-top:5px">' + esc(ny.head) + '</p></div></div>'
       + '<p style="margin-top:10px">' + esc(ny.para) + '</p>'
@@ -789,34 +769,58 @@
       h += '<div class="ks-area"><div class="ks-area-h"><b>' + esc(t('ny.a.' + a)) + '</b><i>' + o.score + esc(t('scoreUnit')) + '</i></div><div class="ks-area-bar"><i style="width:' + o.score + '%"></i></div><p>' + esc(t('ny.rel.' + a + '.' + o.rel)) + '</p></div>';
     });
     h += '</div>';
+    h += pillarsMatrixHtml(P);
+    h += daeunHtml(P);
+    h += narrativeHtml(P, 'year');
+    h += monthlyTableHtml(P, 'total', { title: 'mt.title.total' });
+    h += goodDaysHtml(P, tdy.y, tdy.m);
+    h += remedyHtml(P, tdy.y, tdy.m);
+    h += finaleHtml(P);
+    h += qaBox(P);
+    h += talismanCta();
     h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
   /* ---------- month ---------- */
   function vMonth() {
-    var P = S.profile, mi = monthInfo(P), h = viewHead('m.month.t') + psum(P);
+    var P = S.profile, mi = monthInfo(P), tdm = todayBkk(), h = viewHead('m.month.t') + psum(P);
     var g = ganjiWord(mi.mp.stem, mi.mp.branch);
-    var mLabel = lang() === 'ko' ? mi.m : (lang() === 'en' ? t('mon.' + mi.m) : t('mon.' + mi.m));
+    var mLabel = monthLbl(mi.m);
     h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('mo.badge', { y: mi.y, m: mLabel, ganji: g })) + '</span>';
     h += '<div class="ks-scorebox" style="margin-top:4px">' + donut(mi.score) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('mo.scoreT')) + ' ' + mi.score + esc(t('scoreUnit')) + '</span><p style="margin-top:6px">' + esc(t('mo.para.' + mi.rel)) + '</p></div></div></div>';
-    h += '<div class="ks-card"><h3>' + esc(t('mo.good')) + ' <span class="ks-opt">· ' + esc(t('mo.goodSub')) + '</span></h3><div class="ks-daylist">';
-    if (mi.good.length) mi.good.forEach(function (o) { h += '<span class="ks-daypill good">' + esc(t('mo.dayItem', { m: monShort(mi.m), d: o.d, wd: wdName(o.wd), ganji: ganjiDay(o.idx) })) + '</span>'; });
-    else h += '<span class="ks-mut">' + esc(t('mo.none')) + '</span>';
-    h += '</div><h3 style="margin-top:14px">' + esc(t('mo.caution')) + ' <span class="ks-opt">· ' + esc(t('mo.cautionSub')) + '</span></h3><div class="ks-daylist">';
-    if (mi.care.length) mi.care.forEach(function (o) { h += '<span class="ks-daypill care">' + esc(t('mo.dayItem', { m: monShort(mi.m), d: o.d, wd: wdName(o.wd), ganji: ganjiDay(o.idx) })) + '</span>'; });
-    else h += '<span class="ks-mut">' + esc(t('mo.none')) + '</span>';
-    h += '</div><p class="ks-note">' + esc(t('mo.note')) + '</p></div>';
+    h += pillarsMatrixHtml(P);
+    h += daeunHtml(P);
+    h += narrativeHtml(P, 'month');
+    h += loveCalendarHtml(P, tdm.y, tdm.m);
+    h += dailyTableHtml(P, tdm.y, tdm.m);
+    h += goodDaysHtml(P, tdm.y, tdm.m);
+    h += remedyHtml(P, tdm.y, tdm.m);
+    h += monthlyTableHtml(P, 'total', { title: 'mt.title.month' });
+    h += finaleHtml(P);
+    h += qaBox(P);
+    h += talismanCta();
+    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
   /* ---------- wealth ---------- */
   function vWealth() {
-    var P = S.profile, w = wealthInfo(P), h = viewHead('m.wealth.t') + psum(P);
+    var P = S.profile, w = wealthInfo(P), tdw = todayBkk(), h = viewHead('m.wealth.t') + psum(P);
     h += '<div class="ks-card"><span class="ks-kicker y">' + esc(t('w.badge', { score: w.score })) + '</span>';
     h += '<div class="ks-scorebox" style="margin-top:4px">' + donut(w.score) + '<div class="ks-sbmain"><p class="hl">' + esc(t('w.lvl.' + w.lvl)) + '</p><p class="ks-mut">' + esc(t('w.count', { n: w.n })) + '</p></div></div>';
     h += '<p style="margin-top:10px">' + esc(t('w.para.' + ELK[P.dmEl])) + '</p></div>';
     h += '<div class="ks-card"><h3>' + esc(t('w.tipT')) + '</h3><ol class="ks-ol"><li>' + esc(t('w.tip1.' + ELK[P.dmEl])) + '</li><li>' + esc(t('w.tip2.' + ELK[P.dmEl])) + '</li></ol><p class="ks-note">' + esc(t('w.note')) + '</p></div>';
+    h += pillarsMatrixHtml(P);
+    h += daeunHtml(P);
+    h += narrativeHtml(P, 'wealth');
+    h += monthlyTableHtml(P, 'wealth', { title: 'mt.title.wealth' });
+    h += goodDaysHtml(P, tdw.y, tdw.m);
+    h += remedyHtml(P, tdw.y, tdw.m);
+    h += finaleHtml(P);
+    h += qaBox(P);
+    h += talismanCta();
+    h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
 
@@ -947,6 +951,8 @@
     h += '<div class="ks-card"><div class="ks-chiprow" style="margin:0 0 10px"><span class="ks-mini">' + esc(t('mt.idealElemT')) + ' · ' + esc(t('el.' + ELK[helperEl])) + '</span><span class="ks-mini y">' + esc(t('mt.idealZodiacT')) + ' · ' + esc(idealZodiac(P)) + '</span></div>';
     h += '<h3>' + esc(t('mt.traitT')) + '</h3><div class="ks-chiprow" style="margin-bottom:10px">' + t('mt.kw.' + e).split('|').map(function (k) { return '<span class="ks-mini">' + esc(k) + '</span>'; }).join('') + '</div>';
     h += '<p>' + esc(t('mt.para.' + e)) + '</p></div>';
+    var tdm = todayBkk();
+    h += loveCalendarHtml(P, tdm.y, tdm.m);
     h += '<div class="ks-card"><h3>' + esc(t('mt.tipT')) + '</h3><p>' + esc(t('mt.tip.' + e)) + '</p><p class="ks-note">' + esc(t('mt.zodiacNote')) + '</p></div>';
     h += '<p class="ks-note">' + esc(t('mt.note')) + '</p>';
     return h;
@@ -1261,19 +1267,23 @@
   }
   /* 2027 건강운 — ny2027().areas.health + fi.mind (per Day-Master) + 5-step deep reading (health focus) + 1:1 Q&A */
   function vHealth() {
-    var P = S.profile, ny = ny2027(P), hs = ny.areas.health, f = P.focus || {};
-    var PX = {}, k; for (k in P) PX[k] = P[k];
-    PX.focus = { cat: 'health', hsub: f.hsub === 'family' ? 'family' : 'self', st: f.st || '', q: f.q || '', note: f.note || '' };
+    var P = S.profile, ny = ny2027(P), hs = ny.areas.health, tdh = todayBkk();
     var el = ELK[P.dmEl];
-    var h = viewHead('m.health.t') + psum(PX);
+    var h = viewHead('m.health.t') + psum(P);
     h += '<div class="ks-card"><span class="ks-kicker">' + esc(t('health.kick')) + '</span>';
     h += '<div class="ks-scorebox" style="margin-top:6px">' + donut(hs.score) + '<div class="ks-sbmain"><span class="ks-mini">' + esc(t('health.scoreT')) + ' ' + hs.score + esc(t('scoreUnit')) + '</span><p class="hl" style="margin-top:5px">' + esc(t('ny.head.' + el)) + '</p></div></div>';
     h += '<p style="margin-top:10px">' + esc(t('ny.rel.health.' + hs.rel)) + '</p>';
     h += '<p style="margin-top:8px">' + esc(t('fi.mind.dm.' + el)) + '</p>';
     h += '<p class="ks-do">👉 ' + esc(t('fi.mind.do')) + '</p>';
     h += '</div>';
-    h += deepReading(PX);
-    h += qaBox(PX);
+    h += pillarsMatrixHtml(P);
+    h += daeunHtml(P);
+    h += narrativeHtml(P, 'health');
+    h += monthlyTableHtml(P, 'health', { title: 'mt.title.health' });
+    h += goodDaysHtml(P, tdh.y, tdh.m);
+    h += remedyHtml(P, tdh.y, tdh.m);
+    h += finaleHtml(P);
+    h += qaBox(P);
     h += talismanCta();
     h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
@@ -1290,6 +1300,8 @@
     h += '<p class="ks-do">👉 ' + esc(t('fi.love.do')) + '</p></div>';
     h += '<div class="ks-card"><span class="ks-kicker y">2027 · ' + esc(t('ny.a.love')) + '</span>';
     h += '<div class="ks-scorebox" style="margin-top:4px">' + donut(lv.score) + '<div class="ks-sbmain"><span class="ks-mini y">' + esc(t('ny.a.love')) + ' ' + lv.score + esc(t('scoreUnit')) + '</span><p style="margin-top:6px">' + esc(t('ny.rel.love.' + lv.rel)) + '</p></div></div></div>';
+    var tdm = todayBkk();
+    h += loveCalendarHtml(P, tdm.y, tdm.m);
     h += '<div class="ks-card"><h3>' + esc(t('mt.tipT')) + '</h3><p>' + esc(t('mt.tip.' + e)) + '</p><p class="ks-note">' + esc(t('mt.zodiacNote')) + '</p></div>';
     h += '<p class="ks-note">' + esc(t('mt.note')) + '</p>';
     return h;
@@ -1312,6 +1324,548 @@
     h += '<p class="ks-note">' + esc(t('p.disclaimer')) + '</p>';
     return h;
   }
+
+  /* ======================================================================
+     v3 REPORT ENGINE (2026-12-31)
+       #54343 sharp scenario consult · #54247 monthly score table
+       #54377 four-pillars matrix · daeun · long narrative · daily table
+       #54388 love calendar · #54399 auspicious days · #54402 prescription
+       #54414 report-first flow → finale consult at the bottom
+     ====================================================================== */
+  var SCEN = [
+    { k: 'money_cash', cat: 'money', q: 'why', hsub: 'self', area: 'wealth' },
+    { k: 'money_big', cat: 'money', q: 'when', hsub: 'self', area: 'wealth' },
+    { k: 'money_debt', cat: 'money', q: 'how', hsub: 'self', area: 'wealth' },
+    { k: 'biz_start', cat: 'biz', q: 'when', hsub: 'self', area: 'wealth' },
+    { k: 'biz_partner', cat: 'biz', q: 'how', hsub: 'self', area: 'wealth' },
+    { k: 'biz_sales', cat: 'biz', q: 'why', hsub: 'self', area: 'wealth' },
+    { k: 'job_move', cat: 'timing', q: 'when', hsub: 'self', area: 'total' },
+    { k: 'job_promo', cat: 'timing', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'job_new', cat: 'timing', q: 'why', hsub: 'self', area: 'total' },
+    { k: 'rel_trust', cat: 'social', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'rel_distance', cat: 'social', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'rel_benefactor', cat: 'social', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'fam_worry', cat: 'family', q: 'why', hsub: 'self', area: 'total' },
+    { k: 'fam_conflict', cat: 'family', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'fam_event', cat: 'family', q: 'when', hsub: 'self', area: 'total' },
+    { k: 'health_self', cat: 'health', q: 'why', hsub: 'self', area: 'health' },
+    { k: 'health_fam', cat: 'health', q: 'why', hsub: 'family', area: 'health' },
+    { k: 'time_when', cat: 'timing', q: 'when', hsub: 'self', area: 'total' },
+    { k: 'time_contract', cat: 'timing', q: 'how', hsub: 'self', area: 'total' },
+    { k: 'time_move', cat: 'timing', q: 'when', hsub: 'self', area: 'total' }
+  ];
+  var SCEN_BY = {}; SCEN.forEach(function (s) { SCEN_BY[s.k] = s; });
+  var SCEN_GROUPS = [
+    { g: 'money', ks: ['money_cash', 'money_big', 'money_debt'] },
+    { g: 'biz', ks: ['biz_start', 'biz_partner', 'biz_sales'] },
+    { g: 'job', ks: ['job_move', 'job_promo', 'job_new'] },
+    { g: 'rel', ks: ['rel_trust', 'rel_distance', 'rel_benefactor'] },
+    { g: 'fam', ks: ['fam_worry', 'fam_conflict', 'fam_event'] },
+    { g: 'health', ks: ['health_self', 'health_fam'] },
+    { g: 'time', ks: ['time_when', 'time_contract', 'time_move'] }
+  ];
+
+  /* ---------- ten gods (십성) · hidden stems (지장간) ---------- */
+  var HIDDEN_STEMS = [[8, 9], [9, 7, 5], [4, 2, 0], [0, 1], [1, 9, 4], [4, 6, 2], [2, 5, 3], [3, 1, 5], [4, 8, 6], [6, 7], [7, 3, 4], [4, 0, 8]];
+  var BRANCH_MAIN = [9, 5, 0, 1, 4, 2, 3, 5, 6, 7, 4, 8];
+  var SIB_KEY = { same: ['bj', 'gj'], output: ['ss', 'sg'], wealth: ['pj', 'jz'], pressure: ['pg', 'jg'], resource: ['pn', 'jn'] };
+  function tenGodKey(dmStem, otherStem) {
+    var rel = relOf(STEM_EL[dmStem], STEM_EL[otherStem]);
+    var samePol = (dmStem % 2) === (otherStem % 2);
+    return SIB_KEY[rel][samePol ? 0 : 1];
+  }
+  function isYangStem(s) { return s % 2 === 0; }
+  function isYangBranch(b) { return isYangStem(BRANCH_MAIN[b]); }
+
+  function strengthInfo(P) {
+    var w = [0, 0, 0, 0, 0], i;
+    var st = [P.yp.stem, P.mp.stem, P.dp.stem, P.hp ? P.hp.stem : -1];
+    for (i = 0; i < 4; i++) { if (st[i] >= 0) w[STEM_EL[st[i]]] += (i === 2 ? 1.3 : 0.8); }
+    var br = [P.yp.branch, P.mp.branch, P.dp.branch, P.hp ? P.hp.branch : -1];
+    for (i = 0; i < 4; i++) { if (br[i] >= 0) { var we = 1.0; if (i === 1) we = 1.5; else if (i === 2) we = 1.2; w[BRANCH_EL[br[i]]] += we; } }
+    var sup = [P.dmEl, genInv(P.dmEl)], a = 0, b = 0;
+    for (i = 0; i < 5; i++) { if (sup.indexOf(i) >= 0) a += w[i]; else b += w[i]; }
+    var pct = Math.round(a / (a + b) * 100);
+    var lvl = pct >= 58 ? 'strong' : pct <= 42 ? 'weak' : 'mid';
+    return { a: pct, b: 100 - pct, lvl: lvl, pct: pct };
+  }
+
+  function monthLbl(m) { return lang() === 'ko' ? (m + '월') : t('mon.' + m); }
+  function monthList(arr) { return arr.map(function (m) { return monthLbl(m); }).join(lang() === 'th' ? ' · ' : ', '); }
+
+  /* ---------- color score badges (#54247) ---------- */
+  var MT_COLOR = { '90': '#1D6FC2', '80': '#0F9D9A', '70': '#0EA5E9', '60': '#16A34A', '50': '#857D12', '40': '#EA580C', '30': '#DC2626', 'worst': '#BE123C', 'cg': '#BE123C', 'cb': '#BE123C' };
+  function mtPillText(pill) {
+    if (pill === 'cg') return t('mt.pill.cg');
+    if (pill === 'cb') return t('mt.pill.cb');
+    if (pill === 'worst') return t('mt.pill.worst');
+    return String(pill);
+  }
+  function mtBandOf(raw) { return raw >= 85 ? 90 : raw >= 75 ? 80 : raw >= 65 ? 70 : raw >= 55 ? 60 : raw >= 45 ? 50 : raw >= 35 ? 40 : raw >= 25 ? 30 : 0; }
+  function mtBandKey(band) { return band >= 80 ? 'hi' : band >= 60 ? 'mid' : 'lo'; }
+
+  /* ---------- 2027 monthly scoring (#54247) ---------- */
+  function areaBenefit(P, area, e) {
+    var rel = relOf(P.dmEl, e), b;
+    if (area === 'health') b = { resource: 2.0, same: 0.4, output: -0.8, wealth: -0.5, pressure: -0.8 }[rel];
+    else if (area === 'wealth') b = { wealth: 2.6, output: 2.0, resource: 0.0, same: -1.6, pressure: -1.6 }[rel];
+    else b = { resource: 2.0, output: 1.6, same: 1.0, wealth: 1.0, pressure: -2.4 }[rel];
+    if (e === P.weak) b += (area === 'wealth' ? 0.4 : 1.4);
+    if (e === P.strong) b -= (area === 'wealth' ? 1.2 : 1.8);
+    return b;
+  }
+  function monthly2027(P, area) {
+    var rows = [], yearBranch = 7 /* 未 */;
+    for (var m = 1; m <= 12; m++) {
+      var p = computePillars(2027, m, 15, 12, 'male', 'solar', null);
+      var se = STEM_EL[p.mp.stem], be = BRANCH_EL[p.mp.branch];
+      var B = 0.45 * areaBenefit(P, area, se) + 0.55 * areaBenefit(P, area, be);
+      var raw = clamp(B >= 0 ? 64 + 8 * B : 64 + 13 * B, 10, 96);
+      var band = mtBandOf(raw);
+      var cy = p.mp.branch === (yearBranch + 6) % 12;
+      var cd = p.mp.branch === (P.dp.branch + 6) % 12;
+      var clash = cy || cd;
+      var pill = clash ? (raw >= 60 ? 'cg' : 'cb') : (band === 0 ? 'worst' : String(band));
+      rows.push({ m: m, stem: p.mp.stem, branch: p.mp.branch, ganji: STEMS[p.mp.stem] + BRANCHS[p.mp.branch], se: se, be: be, relS: relOf(P.dmEl, se), relB: relOf(P.dmEl, be), raw: raw, band: band, clashY: cy, clashD: cd, clash: clash, pill: pill });
+    }
+    function topN(n, dir) { return rows.slice().sort(function (a, b) { return dir * (a.raw - b.raw) || a.m - b.m; }).slice(0, n).sort(function (a, b) { return a.m - b.m; }).map(function (r) { return r.m; }); }
+    var open = rows.filter(function (r) { return r.band >= 80; }).map(function (r) { return r.m; });
+    var care = rows.filter(function (r) { return r.band <= 50; }).map(function (r) { return r.m; });
+    if (!open.length) open = topN(2, -1);
+    if (!care.length) care = topN(2, 1);
+    return { area: area, rows: rows, open: open, care: care, best2: topN(2, -1), care2: topN(2, 1) };
+  }
+
+  /* ---------- monthly table HTML (#54247) ---------- */
+  function legendHtml() {
+    var h = '<div class="ks-mt-box"><div class="ks-mt-legend">';
+    ['90', '80', '70', '60', '50', '40', '30'].forEach(function (b) { h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR[b] + '">' + b + '</b>' + esc(t('mt.lg.' + b)) + '</span>'; });
+    h += '<span class="ks-mt-lg brk"><b style="background:' + MT_COLOR.worst + '">' + esc(t('mt.pill.worst')) + '</b>' + esc(t('mt.lg.worst')) + '</span>';
+    h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR.cg + '">' + esc(t('mt.pill.cg')) + '</b>' + esc(t('mt.lg.cg')) + '</span>';
+    h += '<span class="ks-mt-lg"><b style="background:' + MT_COLOR.cb + '">' + esc(t('mt.pill.cb')) + '</b>' + esc(t('mt.lg.cb')) + '</span>';
+    return h + '</div></div>';
+  }
+  function mtPillarLabel(r) {
+    if (lang() === 'ko') return r.m + '월(' + r.ganji + '월)';
+    if (lang() === 'en') return t('monF.' + r.m) + ' (' + r.ganji + ')';
+    return t('monF.' + r.m) + ' (ธาตุ' + t('elN.' + ELK[r.se]) + '–' + t('elN.' + ELK[r.be]) + ')';
+  }
+  function mtRowText(P, area, r) {
+    var vars = { mp: mtPillarLabel(r), dm: t('st.' + P.dp.stem), strongEl: t('elN.' + ELK[P.strong]), weakEl: t('elN.' + ELK[P.weak]), sEl: t('elN.' + ELK[r.se]), mEl: t('elN.' + ELK[r.be]) };
+    var a = t('mt.why.' + area + '.' + r.relB, vars);
+    var note = '';
+    if (r.clashY) note = ' ' + t('mt.clashY', { ybr: t('br.7'), mb: t('br.' + r.branch) });
+    else if (r.clashD) note = ' ' + t('mt.clashD', { db: t('br.' + P.dp.branch), mb: t('br.' + r.branch) });
+    var bk = r.clash ? (r.pill === 'cg' ? 'mid' : 'lo') : mtBandKey(r.band);
+    return a + note + ' ' + t('mt.do.' + area + '.' + bk, vars);
+  }
+  function monthlyTableHtml(P, area, opt) {
+    opt = opt || {};
+    var mo = monthly2027(P, area);
+    var cur = todayBkk();
+    var h = '<section class="ks-mt" id="ksMt">';
+    h += '<h3 class="ks-mt-title">' + esc(t(opt.title || ('mt.title.' + area))) + '</h3>';
+    h += legendHtml();
+    h += '<div class="ks-mt-table" role="table">';
+    h += '<div class="ks-mt-row head" role="row"><span class="ks-mt-m" role="columnheader">' + esc(t('mt.th.m')) + '</span><span class="ks-mt-f" role="columnheader">' + esc(t('mt.th.f')) + '</span><span class="ks-mt-s" role="columnheader">' + esc(t('mt.th.s')) + '</span></div>';
+    mo.rows.forEach(function (r) {
+      var col = MT_COLOR[r.pill];
+      var isNow = (cur.y === 2027 && cur.m === r.m);
+      h += '<div class="ks-mt-row' + (isNow ? ' now' : '') + '" role="row">';
+      h += '<span class="ks-mt-m" role="cell"><b style="color:' + col + '">' + esc(monthLbl(r.m)) + '</b>' + (isNow ? '<i class="ks-mt-now">' + esc(t('mt.now')) + '</i>' : '') + '</span>';
+      h += '<span class="ks-mt-f" role="cell">' + esc(mtRowText(P, area, r)) + '</span>';
+      h += '<span class="ks-mt-s" role="cell"><b class="ks-mt-pill" style="background:' + col + '">' + esc(mtPillText(r.pill)) + '</b></span>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<p class="ks-note">' + esc(t('mt.note')) + '</p>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- timing2027 uses the same computed total score ---------- */
+  function timing2027(P) {
+    var mo = monthly2027(P, 'total');
+    var list = mo.rows.map(function (r) { return { m: r.m, rel: r.relB, sc: r.band >= 80 ? 2 : r.band <= 50 ? -2 : r.band >= 70 ? 1 : 0 }; });
+    return {
+      list: list, open: mo.open, care: mo.care, openStr: monthList(mo.open), careStr: monthList(mo.care),
+      firstStr: lang() === 'ko' ? (mo.open[0] + '월') : t('mon.' + mo.open[0]), firstNum: mo.open[0], rows: mo.rows
+    };
+  }
+
+  /* ---------- four pillars matrix (#54377) ---------- */
+  function pillarsMatrixHtml(P) {
+    var dm = P.dp.stem;
+    var cols = [{ key: 'mx.year', p: P.yp }, { key: 'mx.month', p: P.mp }, { key: 'mx.day', p: P.dp, me: true }, { key: 'mx.hour', p: P.hp }];
+    var h = '<section class="ks-mx" id="ksMx">';
+    h += '<h3 class="ks-mt-title">' + esc(t('mx.title')) + '</h3>';
+    h += '<div class="ks-mx-grid" role="table">';
+    h += '<div class="ks-mx-row head" role="row"><span class="ks-mx-l"></span>';
+    cols.forEach(function (c) { h += '<span class="ks-mx-colh" role="columnheader">' + esc(t(c.key)) + '</span>'; });
+    h += '</div>';
+    h += '<div class="ks-mx-row" role="row"><span class="ks-mx-l">' + esc(t('mx.hStem')) + '</span>';
+    cols.forEach(function (c) {
+      if (!c.p) { h += '<span class="ks-mx-cell empty">' + esc(t('mx.ell')) + '</span>'; return; }
+      var st = c.p.stem;
+      var tg = c.me ? t('mx.dm') : t('sib.' + tenGodKey(dm, st));
+      h += '<span class="ks-mx-cell"><span class="ks-mx-top"><i class="ks-yy">' + esc(t(isYangStem(st) ? 'mx.yang' : 'mx.yin')) + '</i><b class="ks-hj">' + STEMS[st] + '</b><small>' + esc(t('elShort.' + ELK[STEM_EL[st]])) + '</small></span><em class="ks-sib' + (c.me ? ' me' : '') + '">' + esc(tg) + '</em></span>';
+    });
+    h += '</div>';
+    h += '<div class="ks-mx-row" role="row"><span class="ks-mx-l">' + esc(t('mx.hBranch')) + '</span>';
+    cols.forEach(function (c) {
+      if (!c.p) { h += '<span class="ks-mx-cell empty">' + esc(t('mx.ell')) + '</span>'; return; }
+      var br = c.p.branch;
+      h += '<span class="ks-mx-cell"><span class="ks-mx-top"><i class="ks-yy">' + esc(t(isYangBranch(br) ? 'mx.yang' : 'mx.yin')) + '</i><b class="ks-hj">' + BRANCHS[br] + '</b><small>' + esc(t('elShort.' + ELK[BRANCH_EL[br]])) + '</small></span><em class="ks-sib">' + esc(t('sib.' + tenGodKey(dm, BRANCH_MAIN[br]))) + '</em></span>';
+    });
+    h += '</div>';
+    h += '<div class="ks-mx-row hidrow" role="row"><span class="ks-mx-l">' + esc(t('mx.hHidden')) + '</span>';
+    cols.forEach(function (c) {
+      if (!c.p) { h += '<span class="ks-mx-cell empty">' + esc(t('mx.ell')) + '</span>'; return; }
+      var hs = HIDDEN_STEMS[c.p.branch], x = '<span class="ks-mx-cell hid">';
+      hs.forEach(function (si) {
+        x += '<span class="ks-hs"><b>' + STEMS[si] + '</b><small>' + esc(t('elShort.' + ELK[STEM_EL[si]])) + '</small><i>' + esc(t(isYangStem(si) ? 'mx.yang' : 'mx.yin')) + '</i><em>' + esc(t('sib.' + tenGodKey(dm, si))) + '</em></span>';
+      });
+      h += x + '</span>';
+    });
+    h += '</div></div>';
+    var tot = P.nchars;
+    h += '<div class="ks-mx-sum">';
+    for (var i = 0; i < 5; i++) {
+      var pct = Math.round(P.counts[i] / tot * 100);
+      h += '<span class="ks-mx-el"><i class="ks-ela el-' + ELK[i] + '"></i><b>' + esc(t('elShort.' + ELK[i])) + '</b><small>' + P.counts[i] + ' · ' + pct + '%</small></span>';
+    }
+    var stg = P.strScore;
+    h += '<span class="ks-mx-str"><b>' + esc(t('mx.strengthT')) + '</b><em>' + esc(t('mx.' + stg.lvl)) + '</em><small>' + esc(t('mx.strFmt', { a: stg.a, b: stg.b })) + '</small></span>';
+    h += '</div>';
+    h += '<p class="ks-note">' + esc(t('mx.note')) + '</p></section>';
+    return h;
+  }
+
+  /* ---------- 10-year daeun timeline (#54377) ---------- */
+  function daeunInfo(P) {
+    var yangYear = (P.yp.stem % 2) === 0;
+    var male = P.gender !== 'female';
+    var fwd = (yangYear && male) || (!yangYear && !male);
+    var hour = (P.hourKnown && P.hour !== null && P.hour !== undefined) ? P.hour : 12;
+    var bms = Date.UTC(P.sy, P.sm - 1, P.sd, hour, 0);
+    var arr = [], i, k, yy;
+    for (yy = P.sy - 1; yy <= P.sy + 1; yy++) { for (k = 0; k < 12; k++) { var tt = termMs(yy, k); if (tt !== null) arr.push(tt); } }
+    arr.sort(function (a, b) { return a - b; });
+    var prev = null, next = null;
+    for (i = 0; i < arr.length; i++) { if (arr[i] <= bms) prev = arr[i]; else { next = arr[i]; break; } }
+    var diffMs = fwd ? (next - bms) : (bms - prev);
+    var days = diffMs / 86400000;
+    var startAge = Math.max(1, Math.round(days / 3));
+    var mIdx = 0; for (i = 0; i < 60; i++) { if (i % 10 === P.mp.stem && i % 12 === P.mp.branch) { mIdx = i; break; } }
+    var list = [];
+    for (i = 0; i < 10; i++) { var idx = ((mIdx + (fwd ? i + 1 : -(i + 1))) % 60 + 60) % 60; list.push({ i: i, from: startAge + 10 * i, stem: idx % 10, branch: idx % 12 }); }
+    var td = todayBkk();
+    var age = td.y - P.by - ((td.m < P.bm || (td.m === P.bm && td.d < P.bd)) ? 1 : 0);
+    if (age < 0) age = 0;
+    var cur = 0; for (i = 0; i < 10; i++) { if (age >= list[i].from) cur = i; }
+    return { fwd: fwd, startAge: startAge, list: list, age: age, cur: cur };
+  }
+  function daeunHtml(P) {
+    var dn = daeunInfo(P);
+    var h = '<section class="ks-dn" id="ksDn">';
+    h += '<h3 class="ks-mt-title">' + esc(t('dn.title')) + '</h3>';
+    h += '<p class="ks-dn-lead">' + esc(t('dn.lead', { age: dn.startAge })) + '</p>';
+    h += '<div class="ks-dn-scroll"><div class="ks-dn-tbl" role="table">';
+    h += '<div class="ks-dn-row head" role="row"><span class="ks-dn-l">' + esc(t('dn.age')) + '</span>';
+    dn.list.forEach(function (c) { h += '<span class="ks-dn-c' + (c.i === dn.cur ? ' now' : '') + '">' + esc(t('dn.col', { a: c.from, b: c.from + 9 })) + '</span>'; });
+    h += '</div><div class="ks-dn-row" role="row"><span class="ks-dn-l">' + esc(t('dn.ganji')) + '</span>';
+    dn.list.forEach(function (c) {
+      var sel = c.i === dn.cur;
+      h += '<span class="ks-dn-c' + (sel ? ' now' : '') + '"><b>' + STEMS[c.stem] + '</b><small>' + esc(t('elShort.' + ELK[STEM_EL[c.stem]])) + '</small><b>' + BRANCHS[c.branch] + '</b><small>' + esc(t('elShort.' + ELK[BRANCH_EL[c.branch]])) + '</small>' + (sel ? '<i>' + esc(t('dn.now')) + '</i>' : '') + '</span>';
+    });
+    h += '</div></div></div>';
+    h += '<p class="ks-note">' + esc(t('dn.note')) + '</p></section>';
+    return h;
+  }
+
+  /* ---------- long narrative (총론) ---------- */
+  function narrativeHtml(P, kind) {
+    var td = todayBkk();
+    var dn = daeunInfo(P), curD = dn.list[dn.cur];
+    var drel = relOf(P.dmEl, BRANCH_EL[curD.branch]);
+    var per = { rel: drel, gp: STEMS[curD.stem] + BRANCHS[curD.branch], stem: curD.stem };
+    if (kind === 'month') {
+      var mi = monthInfo(P);
+      per.rel = mi.rel; per.gp = ganjiWord(mi.mp.stem, mi.mp.branch) + (lang() === 'ko' ? '월' : ''); per.stem = mi.mp.stem;
+    } else if (kind !== 'life') {
+      per.stem = 3; per.gp = '丁未'; per.rel = relOf(P.dmEl, BRANCH_EL[7]);
+    }
+    var vars = {
+      dm: t('st.' + P.dp.stem), strongEl: t('elN.' + ELK[P.strong]), weakEl: t('elN.' + ELK[P.weak]),
+      gp: per.gp, sibMain: t('sib.' + tenGodKey(P.dp.stem, per.stem)), month: monthLbl(td.m), year: '2027',
+      age: dn.age, dgp: STEMS[curD.stem] + BRANCHS[curD.branch], dsib: t('sib.' + tenGodKey(P.dp.stem, curD.stem))
+    };
+    var tk = kind === 'month' ? 'nw.monthT' : kind === 'life' ? 'nw.lifeT' : kind === 'wealth' ? 'nw.wealthT' : kind === 'health' ? 'nw.healthT' : 'nw.yearT';
+    var h = '<section class="ks-nw" id="ksNw">';
+    h += '<h3 class="ks-mt-title">' + esc(t(tk, { m: monthLbl(td.m) })) + '</h3>';
+    h += '<p class="ks-nw-dn">' + esc(t('nw.dn.' + drel, vars)) + '</p>';
+    for (var i = 1; i <= 6; i++) {
+      h += '<div class="ks-nw-block"><h4>' + esc(t('nw.h' + i)) + '</h4>';
+      h += '<p>' + esc(t('nw.p' + i + '.' + ELK[P.dmEl], vars)) + ' ' + esc(t('nw.t' + i + '.' + per.rel, vars)) + '</p></div>';
+    }
+    h += '<p class="ks-note">' + esc(t('nw.note')) + '</p></section>';
+    return h;
+  }
+
+  /* ---------- daily table (일자별 운세) · sinsal · love calendar ---------- */
+  function sinsalOf(P, idx) {
+    var b = idx % 12, st = P.dp.stem, res = [];
+    var base = P.dp.branch, gi = -1, g;
+    for (g = 0; g < SAM.length; g++) if (SAM[g].indexOf(base) !== -1) gi = g;
+    if (gi < 0) gi = 0;
+    var DOHWA = [9, 0, 3, 6], YEOKMA = [2, 5, 8, 11], HWAGAE = [4, 7, 10, 1];
+    var CE = [[1, 7], [0, 8], [11, 9], [11, 9], [1, 7], [0, 8], [1, 7], [6, 2], [5, 3], [5, 3]];
+    var MC = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
+    var YI = [3, 2, 6, 5, 6, 5, 9, 8, 0, 11];
+    var HY = [6, 6, 2, 7, 4, 4, 10, 9, 0, 8];
+    if (CE[st].indexOf(b) !== -1) res.push('ceoneul');
+    if (MC[st] === b) res.push('munchang');
+    if (DOHWA[gi] === b) res.push('dohwa');
+    if (YEOKMA[gi] === b) res.push('yeokma');
+    if (HWAGAE[gi] === b) res.push('hwagae');
+    if (HY[st] === b) res.push('hongyeom');
+    if (YI[st] === b) res.push('yangin');
+    return res.slice(0, 2);
+  }
+  function dailyList(P, y, m) {
+    var days = daysInYM(y, m), out = [];
+    for (var d = 1; d <= days; d++) {
+      var idx = dayIdxOf(y, m, d);
+      var r = scoreDay(P, idx, 'dd' + dateKey(y, m, d));
+      var raw = r.score, band = mtBandOf(raw);
+      var dbr = idx % 12, dst = idx % 10;
+      var chung = dbr === (P.dp.branch + 6) % 12;
+      var pill = chung ? (raw >= 62 ? 'cg' : 'cb') : (band === 0 ? 'worst' : String(band));
+      out.push({ d: d, idx: idx, wd: wdIdx(y, m, d), raw: raw, band: band, pill: pill, rel: relOf(P.dmEl, STEM_EL[dst]), relB: relOf(P.dmEl, BRANCH_EL[dbr]), dbr: dbr, sinsal: sinsalOf(P, idx), chung: chung });
+    }
+    return out;
+  }
+  function dayLabel(r, m) {
+    var w = t('wds.' + r.wd);
+    if (lang() === 'ko') return r.d + '일(' + w + ')';
+    if (lang() === 'en') return t('mon.' + m).slice(0, 3) + ' ' + r.d + ' (' + w + ')';
+    return r.d + ' ' + t('mon.' + m) + ' (' + w + ')';
+  }
+  function dayChip(r, m) {
+    if (lang() === 'ko') return r.d + '일(' + t('wds.' + r.wd) + ')';
+    if (lang() === 'en') return t('mon.' + m).slice(0, 3) + ' ' + r.d;
+    return r.d + ' ' + t('mon.' + m);
+  }
+  function dailyTableHtml(P, y, m) {
+    var rows = dailyList(P, y, m), td = todayBkk();
+    var h = '<section class="ks-mt" id="ksDaily">';
+    h += '<h3 class="ks-mt-title">' + esc(t('dd.title', { m: monthLbl(m) })) + '</h3>';
+    h += legendHtml();
+    h += '<div class="ks-dt" role="table">';
+    h += '<div class="ks-dt-row head" role="row"><span role="columnheader">' + esc(t('dd.th.d')) + '</span><span role="columnheader">' + esc(t('dd.th.s')) + '</span><span role="columnheader">' + esc(t('dd.th.f')) + '</span><span role="columnheader">' + esc(t('dd.th.sc')) + '</span></div>';
+    rows.forEach(function (r) {
+      var col = MT_COLOR[r.pill];
+      var isNow = (td.y === y && td.m === m && td.d === r.d);
+      h += '<div class="ks-dt-row' + (isNow ? ' now' : '') + '" role="row">';
+      h += '<span class="ks-dt-d" role="cell"><b style="color:' + col + '">' + esc(dayLabel(r, m)) + '</b></span>';
+      h += '<span class="ks-dt-s" role="cell">' + esc(r.sinsal.length ? r.sinsal.map(function (k) { return t('ss.' + k); }).join(' · ') : '—') + '</span>';
+      h += '<span class="ks-dt-f" role="cell">' + esc(t('td.para.' + r.rel)) + ' ' + esc(t('dd.x.' + r.relB)) + '</span>';
+      h += '<span class="ks-dt-sc" role="cell"><b class="ks-mt-pill" style="background:' + col + '">' + esc(mtPillText(r.pill)) + '</b></span>';
+      h += '</div>';
+    });
+    h += '</div>';
+    h += '<p class="ks-note">' + esc(t('dd.note')) + '</p></section>';
+    return h;
+  }
+  function heartSvg(good) {
+    if (good) return '<svg class="ks-heart good" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.6 15.3 3.6 8.9A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 8.4 2.9c0 6.4-8.4 11.4-8.4 11.4z"/><path class="smile" d="M8.7 11.7c.9 1.2 2 1.8 3.3 1.8s2.4-.6 3.3-1.8"/></svg>';
+    return '<svg class="ks-heart bad" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 20.3S3.6 15.3 3.6 8.9A4.9 4.9 0 0 1 12 6a4.9 4.9 0 0 1 8.4 2.9c0 6.4-8.4 11.4-8.4 11.4z"/><path class="crack" d="M12 6.3l-1.9 4.1 3.3 2.4-2.7 3.7 1.7 2.6"/></svg>';
+  }
+  function loveScore(P, idx) {
+    var st = idx % 10, br = idx % 12;
+    var r1 = relOf(P.dmEl, STEM_EL[st]), r2 = relOf(P.dmEl, BRANCH_EL[br]);
+    var base = { output: 78, wealth: 68, resource: 58, same: 50, pressure: 36 };
+    var s = base[r1] * 0.55 + base[r2] * 0.45;
+    s += (hash('lv' + P.dayIdx + '|' + idx) % 7) - 3;
+    var ss = sinsalOf(P, idx);
+    if (ss.indexOf('dohwa') !== -1 || ss.indexOf('hongyeom') !== -1) s += 6;
+    if (ss.indexOf('ceoneul') !== -1) s += 4;
+    if (br === (P.dp.branch + 6) % 12) s -= 14;
+    if (br === YU[P.dp.branch]) s += 6;
+    return clamp(Math.round(s), 30, 95);
+  }
+  function loveCalendarHtml(P, y, m) {
+    var days = daysInYM(y, m), first = wdIdx(y, m, 1), td = todayBkk();
+    var h = '<section class="ks-lc" id="ksLove">';
+    h += '<h3 class="ks-mt-title">' + esc(t('lc.title', { m: monthLbl(m) })) + '</h3>';
+    h += '<div class="ks-lc-box">';
+    h += '<div class="ks-lc-legend"><span class="ks-lc-lg">' + heartSvg(true) + esc(t('lc.good')) + '</span><span class="ks-lc-lg">' + heartSvg(false) + esc(t('lc.bad')) + '</span></div>';
+    h += '<div class="ks-lc-grid">';
+    ['lc.sun', 'lc.mon', 'lc.tue', 'lc.wed', 'lc.thu', 'lc.fri', 'lc.sat'].forEach(function (k, i) { h += '<span class="ks-lc-wd' + (i === 0 ? ' sun' : i === 6 ? ' sat' : '') + '">' + esc(t(k)) + '</span>'; });
+    for (var i = 0; i < first; i++) h += '<span class="ks-lc-cell empty"></span>';
+    for (var d = 1; d <= days; d++) {
+      var wd = wdIdx(y, m, d), idx = dayIdxOf(y, m, d), sc = loveScore(P, idx);
+      var heart = sc >= 70 ? heartSvg(true) : sc <= 40 ? heartSvg(false) : '';
+      h += '<span class="ks-lc-cell' + (wd === 0 ? ' sun' : wd === 6 ? ' sat' : '') + ((td.y === y && td.m === m && td.d === d) ? ' today' : '') + '">' + heart + '<b>' + d + '</b></span>';
+    }
+    h += '</div></div>';
+    h += '<p class="ks-note">' + esc(t('lc.note')) + '</p></section>';
+    return h;
+  }
+
+  /* ---------- auspicious days (#54399) + prescription (#54402) ---------- */
+  function goodDaysInfo(P, y, m) {
+    var rows = dailyList(P, y, m);
+    function pick(fn, n, asc) { return rows.filter(fn).sort(function (a, b) { return (asc ? a.raw - b.raw : b.raw - a.raw) || a.d - b.d; }).slice(0, n); }
+    var move = pick(function (r) { return (r.rel === 'output' || r.sinsal.indexOf('yeokma') !== -1) && r.pill !== 'cb' && r.raw >= 58; }, 2, false);
+    var doc = pick(function (r) { return r.rel === 'resource' || r.sinsal.indexOf('munchang') !== -1 || r.sinsal.indexOf('ceoneul') !== -1; }, 2, false);
+    var money = pick(function (r) { return r.pill !== 'cb' && (r.rel === 'wealth' || (r.rel === 'output' && r.relB === 'wealth')); }, 2, false);
+    var meet = pick(function (r) { return r.sinsal.indexOf('dohwa') !== -1 || r.sinsal.indexOf('hongyeom') !== -1 || r.dbr === YU[P.dp.branch]; }, 2, false);
+    var ben = pick(function (r) { return r.sinsal.indexOf('ceoneul') !== -1 || r.dbr === YU[P.dp.branch] || r.dbr === P.dp.branch; }, 2, false);
+    var avoid = pick(function (r) { return r.pill === 'cb' || r.raw <= 50; }, 3, true);
+    return { move: move, doc: doc, money: money, meet: meet, ben: ben, avoid: avoid };
+  }
+  function goodDaysHtml(P, y, m) {
+    var g = goodDaysInfo(P, y, m), td = todayBkk();
+    function chips(arr) { if (!arr.length) return '<span class="ks-gd-none">' + esc(t('gd.none')) + '</span>'; return arr.map(function (r) { var col = MT_COLOR[r.pill]; return '<span class="ks-gd-chip" style="border-color:' + col + ';color:' + col + '">' + esc(dayChip(r, m)) + '</span>'; }).join(''); }
+    var h = '<section class="ks-gd" id="ksGd">';
+    h += '<h3 class="ks-mt-title">' + esc(t('gd.title', { m: monthLbl(m) })) + '</h3>';
+    h += '<div class="ks-gd-grid">';
+    [['gd.moveT', g.move, 'move'], ['gd.docT', g.doc, 'doc'], ['gd.moneyT', g.money, 'money'], ['gd.meetT', g.meet, 'meet'], ['gd.benT', g.ben, 'ben'], ['gd.avoidT', g.avoid, 'avoid']].forEach(function (x) {
+      h += '<div class="ks-gd-card ' + x[2] + '"><b>' + esc(t(x[0])) + '</b><div class="ks-gd-chips">' + chips(x[1]) + '</div></div>';
+    });
+    h += '</div>';
+    h += '<p class="ks-note">' + esc(t('gd.basis', { dm: t('st.' + P.dp.stem) })) + '</p></section>';
+    return h;
+  }
+  function remedyHtml(P, y, m) {
+    var g = goodDaysInfo(P, y, m);
+    var wEl = ELK[P.weak];
+    var car = g.avoid.slice(0, 2);
+    var h = '<section class="ks-rx" id="ksRx">';
+    h += '<h3 class="ks-mt-title">' + esc(t('rx.title', { weakEl: t('elN.' + wEl) })) + '</h3>';
+    h += '<div class="ks-rx-grid">';
+    h += '<div class="ks-rx-card wide"><b>' + esc(t('rx.careT')) + '</b><p>' + (car.length ? car.map(function (r) { return esc(dayChip(r, m)); }).join(' · ') : esc(t('gd.none'))) + '</p></div>';
+    h += '<div class="ks-rx-card"><b>' + esc(t('rx.itemT')) + '</b><p>' + esc(t('rx.item.' + wEl)) + '</p></div>';
+    h += '<div class="ks-rx-card"><b>' + esc(t('td.luckyColor')) + '</b><p><i class="ks-swatch el-' + wEl + '"></i>' + esc(t('col.' + wEl)) + '</p></div>';
+    h += '<div class="ks-rx-card"><b>' + esc(t('td.luckyNum')) + '</b><p>' + luckyNumFor(P.weak) + '</p></div>';
+    h += '<div class="ks-rx-card"><b>' + esc(t('rx.dirT')) + '</b><p>' + esc(t('rx.dir.' + wEl)) + '</p></div>';
+    h += '<div class="ks-rx-card"><b>' + esc(t('rx.initT')) + '</b><p>' + esc(t('rx.init.' + wEl)) + '</p></div>';
+    h += '</div>';
+    h += '<p class="ks-note">' + esc(t('rx.note', { weakEl: t('elN.' + wEl) })) + '</p></section>';
+    return h;
+  }
+
+  /* ---------- sharp scenario consult card (#54343) ---------- */
+  function consultCardHtml(P, sc) {
+    var tw = timing2027(P), V = qaVars(P);
+    var dmStem = P.dp.stem;
+    var relS = relOf(P.dmEl, STEM_EL[3]), relB = relOf(P.dmEl, BRANCH_EL[7]);
+    var yrel = t('rels.' + relS) + '·' + t('rels.' + relB);
+    var ySi = t('rels.' + relS) + (lang() === 'ko' ? '·' : '-') + t('rels.' + relB);
+    var stKey = (P.focus && P.focus.st && STATES.indexOf(P.focus.st) !== -1) ? P.focus.st : 'stuck';
+    var vars = {
+      dm: t('st.' + dmStem), strongEl: V.strongEl, weakEl: V.weakEl, n: P.counts[P.strong], w: P.counts[P.weak],
+      ya: t('elN.fire'), yb: t('elN.earth'), relA: t('rels.' + relS), relB: t('rels.' + relB), yrel: yrel, ySi: ySi,
+      zod: V.zod, peer: V.peer, ind: V.ind, bestMonths: V.bestMonths, careMonths: V.careMonths, firstBest: V.firstBest,
+      openMonths: tw.openStr, careMonths2: tw.careStr
+    };
+    var zone = (sc.area === 'wealth') ? 'wealth' : sc.area === 'health' ? 'health' : 'total';
+    var h = '<section class="ks-cs" id="ksConsult">';
+    h += '<div class="ks-cs-head"><span class="ks-cs-kick">🔮 ' + esc(t('cs.kick')) + '</span><span class="ks-cs-scen">' + esc(t('cd.g.' + sc.k.split('_')[0])) + ' › ' + esc(t('sc.' + sc.k)) + '</span></div>';
+    h += '<div class="ks-cs-data"><span class="ks-cs-dl">' + esc(t('cs.dataT')) + '</span>';
+    h += '<span>' + esc(t('cs.d1', vars)) + '</span><span>' + esc(t('cs.d2', vars)) + '</span><span>' + esc(t('cs.d3', vars)) + '</span><span>' + esc(t('cs.d4', vars)) + '</span></div>';
+    h += '<p class="ks-cs-year">' + esc(t('cs.year', vars)) + '</p>';
+
+    h += '<div class="ks-cs-part"><h4 class="ks-cs-h"><i>1</i>' + esc(t('cs.causeT')) + '</h4>';
+    h += '<p class="ks-cs-p">' + esc(t('cs.why.' + sc.k, vars)) + '</p></div>';
+
+    var openChips = tw.open.map(function (m) { return '<span class="ks-mchip good">' + esc(monthLbl(m)) + '</span>'; }).join('');
+    var careChips = tw.care.map(function (m) { return '<span class="ks-mchip care">' + esc(monthLbl(m)) + '</span>'; }).join('');
+    h += '<div class="ks-cs-part"><h4 class="ks-cs-h"><i>2</i>' + esc(t('cs.whenT')) + '</h4>';
+    h += '<div class="ks-cs-months"><span class="l">' + esc(t('cs.openL')) + '</span>' + openChips + '<span class="l">' + esc(t('cs.careL')) + '</span>' + careChips + '</div>';
+    h += '<p class="ks-cs-p">' + esc(t('cs.when.' + zone, vars)) + '</p></div>';
+
+    h += '<div class="ks-cs-part"><h4 class="ks-cs-h"><i>3</i>' + esc(t('cs.whoT')) + '</h4>';
+    h += '<ul class="ks-cs-dirs"><li><b>' + esc(t('cs.dirIndL')) + '</b> ' + esc(t('dr.dir.ind', { weak: V.weakEl, ind: V.ind })) + '</li>';
+    h += '<li><b>' + esc(t('cs.dirZodL')) + '</b> ' + esc(t('dr.dir.zod', { zod: V.zod })) + '</li>';
+    h += '<li><b>' + esc(t('cs.dirPeerL')) + '</b> ' + esc(t('dr.dir.peer', { peer: V.peer })) + '</li></ul>';
+    h += '<p class="ks-cs-p" style="margin-top:6px">' + esc(t('cs.dir.' + sc.k, vars)) + '</p></div>';
+
+    h += '<div class="ks-cs-part"><h4 class="ks-cs-h"><i>4</i>' + esc(t('dr.t4')) + '</h4>';
+    h += '<div class="ks-cs-ta2"><div class="ks-cs-card do"><b>✅ ' + esc(t('cs.doTitle')) + '</b><p>' + esc(t('cs.do.' + sc.k, vars)) + '</p></div>';
+    h += '<div class="ks-cs-card avoid"><b>⛔ ' + esc(t('cs.avoidTitle')) + '</b><p>' + esc(t('cs.avoid.' + sc.k, vars)) + '</p></div></div>';
+    if (sc.cat === 'health') h += '<p class="ks-premind">' + esc(t('dr.remind.health')) + '</p>';
+    if (sc.cat === 'money') h += '<p class="ks-premind">' + esc(t('dr.remind.money')) + '</p>';
+    h += '</div>';
+
+    h += '<blockquote class="ks-cs-close">' + esc(t('dr.close.' + stKey, V)) + '</blockquote>';
+    h += '<div class="ks-cs-actions"><button type="button" class="ks-ghost" onclick="KS.openMenu(\'' + (zone === 'wealth' ? 'wealth' : zone === 'health' ? 'health' : 'total') + '\')">' + esc(t('cs.more')) + '</button>';
+    h += '<button type="button" class="ks-ghost" onclick="KS.clearScenario()">' + esc(t('cs.again')) + '</button></div>';
+    h += '</section>';
+    return h;
+  }
+
+  /* ---------- finale consult block at the bottom (#54414) ---------- */
+  function finaleHtml(P) {
+    var sc = S.scenario && SCEN_BY[S.scenario] ? SCEN_BY[S.scenario] : null;
+    var f = P.focus || {};
+    var h = '<section class="ks-fin" id="ksFin">';
+    h += '<div class="ks-fin-head"><span class="ks-fin-kick">🎯 ' + esc(t('cs.scenT')) + '</span>';
+    h += '<h3 class="ks-fin-t">' + esc(t('fin.title')) + '</h3><p class="ks-fin-sub">' + esc(t('fin.sub')) + '</p></div>';
+    h += '<div class="ks-fin-step"><i>1</i>' + esc(t('fin.s1')) + '</div>';
+    h += '<div class="ks-fin-groups">';
+    SCEN_GROUPS.forEach(function (G) {
+      h += '<div class="ks-fin-g"><span class="ks-fin-gt">' + esc(t('cd.g.' + G.g)) + '</span><div class="ks-fin-chips">';
+      G.ks.forEach(function (k) {
+        h += '<button type="button" class="ks-fin-chip' + (S.scenario === k ? ' on' : '') + '" data-sc="' + k + '" aria-pressed="' + (S.scenario === k ? 'true' : 'false') + '" onclick="KS.pickScenario(\'' + k + '\')">' + esc(t('sc.' + k)) + '</button>';
+      });
+      h += '</div></div>';
+    });
+    h += '</div>';
+    h += '<div class="ks-fin-step"><i>2</i>' + esc(t('fin.s2')) + '<span class="ks-opt">' + esc(t('fin.opt')) + '</span></div><div class="ks-fin-chips wide">';
+    STATES.forEach(function (x) { h += '<button type="button" class="ks-fin-chip small' + (f.st === x ? ' on' : '') + '" data-st="' + x + '" aria-pressed="' + (f.st === x ? 'true' : 'false') + '" onclick="KS.pickFinSt(\'' + x + '\')">' + esc(t('st2.' + x)) + '</button>'; });
+    h += '</div>';
+    h += '<div class="ks-fin-step"><i>3</i>' + esc(t('fin.s3')) + '<span class="ks-opt">' + esc(t('fin.opt')) + '</span></div><div class="ks-fin-chips wide">';
+    QS.forEach(function (x) { h += '<button type="button" class="ks-fin-chip small' + (f.q === x ? ' on' : '') + '" data-q="' + x + '" aria-pressed="' + (f.q === x ? 'true' : 'false') + '" onclick="KS.pickFinQ(\'' + x + '\')">' + esc(t('q2.' + x)) + '</button>'; });
+    h += '</div>';
+    h += '<div class="ks-cs-out" id="ksCsOut">' + (sc ? consultCardHtml(P, sc) : '<p class="ks-fin-hint">' + esc(t('fin.hint')) + '</p>') + '</div>';
+    h += '</section>';
+    return h;
+  }
+  function pickScenario(key) {
+    var sc = SCEN_BY[key]; if (!sc || !S.profile) return;
+    S.scenario = key;
+    S.profile.focus = { cat: sc.cat, hsub: sc.hsub || 'self', st: S.profile.focus.st || '', q: sc.q, note: S.profile.focus.note || '' };
+    var out = byId('ksCsOut');
+    if (out) out.innerHTML = consultCardHtml(S.profile, sc);
+    document.querySelectorAll('.ks-fin-chip[data-sc]').forEach(function (b) { var on = b.getAttribute('data-sc') === key; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    document.querySelectorAll('.ks-fin-chip[data-q]').forEach(function (b) { var on = b.getAttribute('data-q') === sc.q; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    if (out) { try { var y = out.getBoundingClientRect().top + window.pageYOffset - 84; window.scrollTo({ top: Math.max(0, y), behavior: 'smooth' }); } catch (e) { } }
+  }
+  function refreshConsult() {
+    var sc = S.scenario && SCEN_BY[S.scenario] ? SCEN_BY[S.scenario] : null; var out = byId('ksCsOut');
+    if (sc && out) out.innerHTML = consultCardHtml(S.profile, sc);
+  }
+  function pickFinSt(k) {
+    if (!S.profile) return;
+    S.profile.focus.st = (S.profile.focus.st === k) ? '' : k;
+    document.querySelectorAll('.ks-fin-chip[data-st]').forEach(function (b) { var on = b.getAttribute('data-st') === S.profile.focus.st; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    refreshConsult();
+  }
+  function pickFinQ(k) {
+    if (!S.profile) return;
+    S.profile.focus.q = (S.profile.focus.q === k) ? '' : k;
+    document.querySelectorAll('.ks-fin-chip[data-q]').forEach(function (b) { var on = b.getAttribute('data-q') === S.profile.focus.q; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    refreshConsult();
+  }
+  function clearScenario() {
+    S.scenario = '';
+    if (S.profile) S.profile.focus.q = '';
+    document.querySelectorAll('.ks-fin-chip[data-sc],.ks-fin-chip[data-q]').forEach(function (b) { b.classList.toggle('on', false); b.setAttribute('aria-pressed', 'false'); });
+    var out = byId('ksCsOut'); if (out) out.innerHTML = '<p class="ks-fin-hint">' + esc(t('fin.hint')) + '</p>';
+  }
+
 
   /* ---------- body router ---------- */
   function bodyHtml() {
@@ -1419,6 +1973,7 @@
     });
     if (P.error) return { error: t('f.errDate') };
     P.by = y; P.bm = m; P.bd = d; /* show the birth date the user entered (lunar chosen stays lunar) */
+    P.strScore = strengthInfo(P);
     return { P: P };
   }
 
@@ -1433,6 +1988,7 @@
     pageHook('onView', view);
   }
   function openMenu(k) {
+    S.scenario = '';
     if (!S.profile) { S.pending = k; S.view = 'form'; S.wstep = 1; S.formError = ''; applyWizDefaults(k); reveal(); renderPanel(false); pageHook('onView', 'form'); return; }
     S.qa = { q: '', intent: '', done: false, draft: '' };
     go(k);
@@ -1490,13 +2046,12 @@
 
   function submitForm() {
     readSelects();
-    if (!S.form.cat) { S.formError = t('w.errCat'); S.wstep = 2; renderPanel(false); pageHook('onView', 'form'); return; }
-    if (!S.form.q) { S.formError = t('w.errQ'); S.wstep = 3; renderPanel(true); return; }
     var r = buildProfile(S.form);
     if (r.error) { S.formError = r.error; S.wstep = 1; renderPanel(false); pageHook('onView', 'form'); return; }
     S.profile = r.P; S.formError = '';
     S.qa = { q: '', intent: '', done: false, draft: '' };
     S.tarotPick = null; S.tarotDate = ''; S.compat = null; S.compatError = '';
+    S.scenario = '';
     if (S.pending) { var nx = S.pending; S.pending = null; S.view = nx; }
     else if (S.view === 'form' && S.formReturn) { S.view = S.formReturn; S.formReturn = ''; }
     else if (S.view === 'form') S.view = 'hub';
@@ -1593,6 +2148,7 @@
     copyNums: copyNums, copy: copy,
     pCal: pCal, pLeap: pLeap, pGender: pGender, pSelChange: pSelChange, compatSubmit: compatSubmit, compatReset: compatReset,
     toggleEx: toggleEx, exTab: exTab,
+    pickScenario: pickScenario, pickFinSt: pickFinSt, pickFinQ: pickFinQ, clearScenario: clearScenario,
     taWish: taWish, taStyle: taStyle, taPal: taPalPick, taToggle: taToggle, taName: taName, taDownload: taDownload,
     /* exposed for QA / verification */
     _talisman: { thaiDayOf: thaiDayOf, taPalettes: taPalettes, WISH_HANJA: WISH_HANJA, THAI_TAKSA: THAI_TAKSA, draw: drawTalisman },
@@ -1600,7 +2156,8 @@
       computePillars: computePillars, lunarToSolar: lunarToSolar, jdn: jdn, dayIdxOf: dayIdxOf, relOf: relOf,
       ny2027: ny2027, timing2027: timing2027, todayInfo: todayInfo, weekInfo: weekInfo, monthInfo: monthInfo,
       wealthInfo: wealthInfo, compatInfo: compatInfo, tarotDeck: tarotDeck, luckyNums: luckyNums,
-      detectIntent: detectIntent, ganjiStr: ganjiStr, todayBkk: todayBkk, hourLabel: hourLabel
+      detectIntent: detectIntent, ganjiStr: ganjiStr, todayBkk: todayBkk, hourLabel: hourLabel,
+      monthly2027: monthly2027, daeunInfo: daeunInfo, dailyList: dailyList, goodDaysInfo: goodDaysInfo, strengthInfo: strengthInfo, tenGodKey: tenGodKey, loveScore: loveScore, sinsalOf: sinsalOf, consultCardHtml: consultCardHtml
     },
     _state: S,
     _render: function () { renderPanel(); }
