@@ -369,12 +369,22 @@
     background: #ffffff; color: var(--navy); font-size: 12px; font-weight: 800;
     letter-spacing: 0.05em; padding: 11px 24px; border: 1px solid var(--line);
     cursor: pointer;
+    transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
   }
+  /* [2026-12-31 #54497] 보조 버튼 .btn-o 호버 통일 — 흰색 채움 + 네이비 글씨 + 살짝 들림(-2px) + 부드러운 그림자
+     밝은 바탕 위 .btn-o(뉴스 더보기·아카이브·모달 문의하기·이전/다음)는 흰 바탕과 구분되도록 네이비 1px 테두리를 세워 같은 느낌을 준다.
+     주 버튼 .btn-w(골드↔네이비 반전)는 건드리지 않는다. */
+  .btn-o:hover, .btn-o:focus-visible {
+    background: #FFFFFF; color: #1F2B7B; border-color: #1F2B7B;
+    transform: translateY(-2px);
+    box-shadow: 0 10px 20px -12px rgba(31, 43, 123, 0.45), 0 2px 6px rgba(15, 23, 42, 0.10);
+  }
+  .btn-o:focus-visible { outline: 2px solid #DBB857; outline-offset: 3px; }
   .hero-slider .btn-o {
     background: rgba(255,255,255,0.08); color: #ffffff; border-color: rgba(219, 184, 87,0.7);
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease, text-shadow 0.2s ease;
   }
-  /* [2026-12-26] 히어로 보조 버튼 .btn-o 호버 1안 — 대표 확정(추천안)
+  /* [2026-12-26 · 2026-12-31 #54497 재확정] 히어로 보조 버튼 .btn-o 호버 1안 — 대표 확정(추천안)
      평소 반투명 유리(흰 8%·흰 글씨) → 호버·키보드 포커스 시 흰색 채움 #FFFFFF + 로열 네이비 글씨 #1F2B7B + 살짝 들림(translateY -2px) + 부드러운 그림자.
      주 버튼 .btn-w(골드 #C59B27 ↔ 네이비 #1F2B7B 반전)와 겹치지 않게 흰색↔네이비로 구분.
      사진 위 흰 글씨용 text-shadow(319행)는 호버 시 제거하고, 키보드 포커스에는 골드 포커스 링을 보여 준다. */
