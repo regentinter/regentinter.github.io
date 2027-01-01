@@ -2568,6 +2568,8 @@
     if (S.view === 'compat' && S.compat) L.push(t('share.compat', { score: S.compat.R.score, band: t('cp.band.' + S.compat.R.band) }));
     if (S.view === 'lucky') { var dt = todayBkk(); var ln = luckyNums(P, dateKey(dt.y, dt.m, dt.d), dayIdxOf(dt.y, dt.m, dt.d)); L.push(t('share.lucky', { nums: ln.nums.join(', ') })); }
     L.push(t('share.foot'));
+    /* [2027-01-01] 공유 텍스트에 Fate 공유 URL 포함 (&ref=share) */
+    L.push('https://regentinter.com/iamregent/fate/?lang=' + encodeURIComponent(lang()) + '&ref=share');
     return L.join('\n');
   }
   function copyText(text, okMsg) {
