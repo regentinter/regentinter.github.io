@@ -2076,6 +2076,7 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
   window.__openNotify=function(p){
     curName = p ? p.name : '';
     if(prodName) prodName.textContent = curName;
+    var prodBox = m.querySelector('.nt-prod'); if(prodBox) prodBox.style.display = curName ? '' : 'none';
     if(mail) mail.setAttribute('href', mailHref(curName));
     form.classList.remove('is-off'); done.classList.remove('on'); err.classList.remove('on'); err.textContent='';
     m.classList.add('open'); m.setAttribute('aria-hidden','false');
@@ -4282,7 +4283,7 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
     $$('[data-open-notify]').forEach(function(b){
       b.addEventListener('click', function(ev){
         ev.preventDefault();
-        if(window.__openNotify) window.__openNotify({ name: (T[lang] && T[lang].allModelsName) || '' });
+        if(window.__openNotify) window.__openNotify({ name: (P0T[lang] && P0T[lang].allModelsName) || '' });
       });
     });
     document.addEventListener('click', function(ev){
@@ -4290,7 +4291,7 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
       if(!fa) return;
       ev.preventDefault();
       if(fa.hasAttribute('data-faq-notify')){
-        if(window.__openNotify) window.__openNotify({ name: (T[lang] && T[lang].allModelsName) || '' });
+        if(window.__openNotify) window.__openNotify({ name: (P0T[lang] && P0T[lang].allModelsName) || '' });
       } else if(fa.hasAttribute('data-faq-sony')){
         var pm0 = $('#pModal');
         if(pm0 && pm0.classList.contains('open')) closeModal();
