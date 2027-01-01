@@ -3591,6 +3591,15 @@ html[lang="en"] .svc-sub, html[lang="th"] .svc-sub{word-break:normal;overflow-wr
   .tw-exp-mark{width:64px; height:64px; border-radius:18px}
   .tw-exp-mark svg{width:42px; height:42px}
 }
+
+/* [2027-01-01 #56908] REGENT SERVICES 3 CTA 알약 — 세 카드 모두 같은 위치(카드 하단 한 줄 정렬) · 같은 크기(KO/EN/TH 210×44) */
+#twinStrip .tw-btn{display:inline-flex;align-items:center;justify-content:center;flex:0 0 auto;width:100%;max-width:210px;min-height:44px;padding:0 18px;white-space:nowrap;text-align:center;margin-top:auto}
+@media (min-width:1101px){
+  #twinStrip .tw-grid3 .tw-card{display:flex; flex-direction:column; height:100%}
+  #twinStrip .tw-grid3 .tw-copy{flex:1 1 auto; align-self:stretch}
+}
+@media (max-width:767px){ #twinStrip .tw-btn{font-size:12.5px; padding:0 8px} }
+@media (max-width:380px){ #twinStrip .tw-btn{font-size:11px; padding:0 6px} }
 </style>
 <style id="bright-hero-1231">
 /* ============================================================
