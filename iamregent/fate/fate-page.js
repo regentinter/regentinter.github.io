@@ -39,7 +39,10 @@
     var md = document.querySelector('meta[name="description"]'); if (md) md.setAttribute('content', DESC[l] || DESC.ko);
     document.querySelectorAll('.flang button').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-fl') === l); });
     applyHub();
-    if (manual) { try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.toString()); } catch (e) { } }
+    if (manual) {
+      try { var u = new URL(location.href); u.searchParams.set('lang', l); history.replaceState(null, '', u.toString()); } catch (e) { }
+      try { localStorage.setItem('iam_lang', l); } catch (e2) { }
+    }
   };
 
   function stageEl() { return document.getElementById('fStage'); }
@@ -94,7 +97,18 @@
   function boot() {
     var q = '';
     try { q = new URLSearchParams(location.search).get('lang') || ''; } catch (e) { }
-    var l = LANGS.indexOf(q) >= 0 ? q : 'ko';
+    q = String(q).toLowerCase().slice(0, 2);
+    var l = LANGS.indexOf(q) >= 0 ? q : '';
+    /* [2027-01-01] ?lang= 이 없으면 Shop(iam_lang)·Trip(trip_lang)에서 고른 언어를 이어받는다 — TH→KO 되돌림 방지 */
+    if (!l) {
+      try {
+        var s = localStorage.getItem('iam_lang') || localStorage.getItem('trip_lang') || '';
+        s = String(s).toLowerCase().slice(0, 2);
+        if (LANGS.indexOf(s) >= 0) l = s;
+      } catch (e1) { }
+    }
+    if (!l) l = 'ko';
+    if (LANGS.indexOf(q) >= 0) { try { localStorage.setItem('iam_lang', q); } catch (e2) { } }
     if (typeof window.setLang === 'function') window.setLang(l, false); else document.documentElement.setAttribute('lang', l);
     initTopBtn();
   }

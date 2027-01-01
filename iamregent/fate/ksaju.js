@@ -554,7 +554,7 @@
   function cspDayChips(label, arr, dt) {
     if (!arr || !arr.length) return '';
     return '<div class="ks-sp-months ks-sp-days"><span class="ks-sp-ml">' + esc(label) + '</span>'
-      + arr.map(function (x) { return '<span class="ks-sp-dc">' + esc(t('mo.dayItem', { m: dt.m, d: x.d, wd: wdName(x.wd), ganji: ganjiDay(x.idx) })) + '</span>'; }).join('') + '</div>';
+      + arr.map(function (x) { return '<span class="ks-sp-dc">' + esc(t('mo.dayItem', { m: (lang() === 'th' ? monthLbl(dt.m) : dt.m), d: x.d, wd: wdName(x.wd), ganji: ganjiDay(x.idx) })) + '</span>'; }).join('') + '</div>';
   }
   function concernSpot(P, view) {
     var ck = S.concern || 'all';
@@ -718,12 +718,13 @@
   }
   function pendingLabel() {
     if (S.pending === 'consult' && SCEN_BY[S.scenario]) return t('cs.kick') + ' · ' + t('sc.' + S.scenario);
-    return t('f.pending', { menu: t('m.' + S.pending + '.t') });
+    var mn = t('m.' + S.pending + '.t');
+    /* [2027-01-01] KO 조사 선택 — 「월간 종합운세」를 / 「오늘의 타로」를 · 받침에 따라 을/를 */
+    return t('f.pending', { menu: mn, josa: josaWith(String(mn).slice(-1), '을') });
   }
   function vForm() {
     var h = '<div class="ks-wiz ks-wiz-s1">';
     h += '<div class="ks-wizhead"><button class="ks-back" type="button" onclick="KS.go(\'hub\')">← ' + esc(t('p.back')) + '</button>';
-    if (S.pending) h += '<span class="ks-wiztarget">🎯 ' + esc(pendingLabel()) + '</span>';
     h += '</div>';
     if (S.formError) h += '<p class="ks-err">' + esc(S.formError) + '</p>';
     h += wizStep1();
@@ -1178,6 +1179,9 @@
       var kw = t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n);
       var concl = t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n);
       var flow = t(rev ? 'tr.revflow.' + n : 'tr.upflow.' + n);
+      /* [2027-01-01] 21px 결론과 본문 '오늘의 흐름' 첫 문장이 같은 말을 반복하지 않게 중복 접두 제거 */
+      if (flow && concl && flow.indexOf(concl) === 0) flow = flow.slice(concl.length).replace(/^[\s.,;:!?·—–-]+/, '');
+      if (flow === concl) flow = '';
       var rel = t(rev ? 'tr.revrel.' + n : 'tr.uprel.' + n);
       var wrk = t(rev ? 'tr.revwork.' + n : 'tr.upwork.' + n);
       var mny = t(rev ? 'tr.revmoney.' + n : 'tr.upmoney.' + n);
@@ -1189,7 +1193,7 @@
           '<span class="ks-tmeta">' + esc(TAROT_ROMAN[n]) + ' · ' + esc(t(rev ? 'tr.reversed' : 'tr.upright')) + '</span>' +
           '<span class="kw">' + esc(kw) + '</span>' +
           '<p class="ks-tconcl">' + esc(concl) + '</p>' +
-          '<section class="ks-tflow"><h4>' + esc(t('tr.flowT')) + '</h4><p>' + esc(flow) + '</p></section>' +
+          (flow ? '<section class="ks-tflow"><h4>' + esc(t('tr.flowT')) + '</h4><p>' + esc(flow) + '</p></section>' : '') +
           '<div class="ks-tgrid">' +
             '<div class="ks-titem"><span class="ks-tlab">' + esc(t('tr.relT')) + '</span><p>' + esc(rel) + '</p></div>' +
             '<div class="ks-titem"><span class="ks-tlab">' + esc(t('tr.workT')) + '</span><p>' + esc(wrk) + '</p></div>' +
@@ -1383,11 +1387,20 @@
     } catch (e) { }
     return String(str).split('');
   }
-  function talWrap(ctx, text, maxW, maxLines) {
+  function talSegTh(text) {
+    try {
+      if (window.Intl && Intl.Segmenter) {
+        var seg = new Intl.Segmenter('th', { granularity: 'word' }), out = [], it = seg.segment(String(text || '')), st = it[Symbol.iterator](), r = st.next();
+        while (!r.done) { out.push(r.value.segment); r = st.next(); }
+        return out;
+      }
+    } catch (e) { }
+    return talGraphemes(text);
+  }
+  function talWrapAll(ctx, text, maxW, lc, noBal) {
     text = String(text || ''); var lines = [], i;
-    var lc = lang();
     if (lc !== 'th' && text.indexOf(' ') !== -1) {
-      var words = text.split(/\s+/), cur = '';
+      var words = text.split(/\s+/).filter(function (w) { return w !== ''; }), cur = '';
       for (i = 0; i < words.length; i++) {
         var tst = cur ? (cur + ' ' + words[i]) : words[i];
         if (ctx.measureText(tst).width <= maxW) { cur = tst; continue; }
@@ -1401,10 +1414,38 @@
       }
       if (cur) lines.push(cur);
     } else {
-      var gs2 = talGraphemes(text), part2 = '';
-      for (i = 0; i < gs2.length; i++) { if (part2 && ctx.measureText(part2 + gs2[i]).width > maxW) { lines.push(part2); part2 = ''; } part2 += gs2[i]; }
-      if (part2) lines.push(part2);
+      /* 태국어는 Intl.Segmenter 단어 경계로 줄바꿈 — 단어가 통째로 넘칠 때만 글자 단위로 나눈다 */
+      var units = (lc === 'th') ? talSegTh(text) : talGraphemes(text), cur2 = '';
+      for (i = 0; i < units.length; i++) {
+        var u = units[i];
+        if (!cur2 && /^\s+$/.test(u)) continue;
+        if (ctx.measureText(cur2 + u).width <= maxW) { cur2 += u; continue; }
+        if (cur2) { lines.push(cur2.replace(/\s+$/, '')); cur2 = ''; }
+        if (/^\s+$/.test(u)) continue;
+        var u2 = u.replace(/^\s+/, '');
+        if (ctx.measureText(u2).width <= maxW) cur2 = u2;
+        else {
+          var gs2 = talGraphemes(u2), part2 = '';
+          for (var k2 = 0; k2 < gs2.length; k2++) { if (part2 && ctx.measureText(part2 + gs2[k2]).width > maxW) { lines.push(part2); part2 = ''; } part2 += gs2[k2]; }
+          cur2 = part2;
+        }
+      }
+      if (cur2) lines.push(cur2.replace(/\s+$/, ''));
     }
+    /* 마지막 줄에 한두 글자만 남는 고아 줄 방지 — 줄 수를 유지한 채 살짝 좁혀 균형 있게 */
+    if (!noBal && lines.length > 1 && maxW > 300) {
+      var lastW = ctx.measureText(lines[lines.length - 1]).width;
+      if (lastW < maxW * 0.30) {
+        for (var shr = 0.94; shr >= 0.82; shr -= 0.03) {
+          var t2 = talWrapAll(ctx, text, maxW * shr, lc, true);
+          if (t2.length === lines.length && ctx.measureText(t2[t2.length - 1]).width >= maxW * 0.32) return t2;
+        }
+      }
+    }
+    return lines;
+  }
+  function talWrap(ctx, text, maxW, maxLines) {
+    var lines = talWrapAll(ctx, text, maxW, lang());
     if (maxLines && lines.length > maxLines) {
       lines = lines.slice(0, maxLines);
       var gl = talGraphemes(lines[maxLines - 1]);
@@ -1412,6 +1453,18 @@
       lines[maxLines - 1] = gl.join('') + '…';
     }
     return lines;
+  }
+  /* [2027-01-01] 정본 부적 캔버스 — 말줄임(…) 없이 maxLines 안에 들어오도록 폰트 크기를 자동 축소 */
+  function talFit(ctx, text, maxW, maxLines, sizes, weight, fam, lc) {
+    var i, lines;
+    for (i = 0; i < sizes.length; i++) {
+      ctx.font = weight + ' ' + sizes[i] + 'px ' + fam;
+      lines = talWrapAll(ctx, text, maxW, lc);
+      if (lines.length <= maxLines) return { fs: sizes[i], lines: lines, fit: true };
+    }
+    var fs = sizes[sizes.length - 1];
+    ctx.font = weight + ' ' + fs + 'px ' + fam;
+    return { fs: fs, lines: talWrapAll(ctx, text, maxW, lc), fit: false };
   }
   function paintHanji(ctx, W, H, rnd) {
     /* smooth, completely flat, unfolded warm golden-yellow mulberry hanji — zero fold creases */
@@ -1522,30 +1575,41 @@
       });
       ctx.restore();
     });
-    /* Korean name */
-    ctx.fillStyle = deep; ctx.font = '700 66px ' + cf(lc);
-    ctx.fillText(t('ta.name.' + key), cx, 1300);
-    /* concise meaning */
-    ctx.fillStyle = sub; ctx.font = '500 40px ' + cf(lc);
-    var mLines = talWrap(ctx, t('ta.mean.' + key), maxW, 1);
-    ctx.fillText(mLines[0] || '', cx, 1376);
+    /* Korean name — auto-fit so long Thai/English names never clip the frame */
+    var F = cf(lc);
+    var nFit = talFit(ctx, t('ta.name.' + key), 860, 1, [66, 60, 54, 48, 42], '700', F, lc);
+    ctx.fillStyle = deep; ctx.font = '700 ' + nFit.fs + 'px ' + F;
+    ctx.fillText(nFit.lines[0] || '', cx, 1250);
+    /* concise meaning — up to 2 lines, auto-fit, zero ellipsis */
+    var mTxt = t('ta.mean.' + key);
+    var mFit = talFit(ctx, mTxt, maxW, 1, [40, 38, 36, 34, 32], '500', F, lc);
+    if (!mFit.fit) mFit = talFit(ctx, mTxt, maxW, 2, [40, 38, 36, 34, 32, 30, 28, 26, 24], '500', F, lc);
+    ctx.fillStyle = sub; ctx.font = '500 ' + mFit.fs + 'px ' + F;
+    var mStart = 1312;
+    mFit.lines.forEach(function (ln, i) { ctx.fillText(ln, cx, mStart + i * 48); });
+    var mLast = mStart + (mFit.lines.length - 1) * 48;
     /* divider */
+    var divY = mLast + 34;
     ctx.strokeStyle = 'rgba(153,27,27,0.45)'; ctx.lineWidth = 3;
-    ctx.beginPath(); ctx.moveTo(cx - 220, 1418); ctx.lineTo(cx + 220, 1418); ctx.stroke();
-    /* why this talisman now */
-    ctx.fillStyle = deep; ctx.font = '700 34px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.reasonLabel'), cx, 1458);
-    ctx.fillStyle = sub; ctx.font = '500 36px ' + cf(lc);
-    var rLines = talWrap(ctx, talismanReason(P, key), maxW, 2);
-    rLines.forEach(function (ln, i) { ctx.fillText(ln, cx, 1508 + i * 50); });
+    ctx.beginPath(); ctx.moveTo(cx - 220, divY); ctx.lineTo(cx + 220, divY); ctx.stroke();
+    /* why this talisman now — up to 3 lines, auto-fit, zero ellipsis */
+    var labY = divY + 40;
+    ctx.fillStyle = deep; ctx.font = '700 34px ' + F;
+    ctx.fillText(t('ta.canvas.reasonLabel'), cx, labY);
+    var rFit = talFit(ctx, talismanReason(P, key), maxW, 3, [36, 34, 32, 30, 28, 26, 24, 22], '500', F, lc);
+    ctx.fillStyle = sub; ctx.font = '500 ' + rFit.fs + 'px ' + F;
+    var rStart = labY + 44, rLH = 44;
+    rFit.lines.forEach(function (ln, i) { ctx.fillText(ln, cx, rStart + i * rLH); });
+    var rLast = rStart + (rFit.lines.length - 1) * rLH;
     /* traditional placement */
-    var py = 1508 + rLines.length * 50 + 4;
-    ctx.fillStyle = deep; ctx.font = '700 38px ' + cf(lc);
-    ctx.fillText(t('ta.canvas.placeLabel') + ' · ' + t('ta.place.' + key), cx, py);
+    var py = rLast + 48;
+    var pFit = talFit(ctx, t('ta.canvas.placeLabel') + ' · ' + t('ta.place.' + key), maxW, 1, [38, 34, 30, 26], '700', F, lc);
+    ctx.fillStyle = deep; ctx.font = '700 ' + pFit.fs + 'px ' + F;
+    ctx.fillText(pFit.lines[0] || '', cx, py);
     /* optional personal name / birth date */
     var nm = (S.ta.name || '').trim(), py2 = py;
-    if (S.ta.showName && nm) { py2 += 52; ctx.fillStyle = sub; ctx.font = '600 34px ' + cf(lc); ctx.fillText(nm.slice(0, 20), cx, py2); }
-    if (S.ta.showDate) { py2 += 44; ctx.fillStyle = 'rgba(107,42,22,0.85)'; ctx.font = '500 30px ' + cf(lc); ctx.fillText(fmtDate(P.by, P.bm, P.bd) + ' · ' + t('cal.' + P.cal), cx, py2); }
+    if (S.ta.showName && nm) { py2 += 50; ctx.fillStyle = sub; ctx.font = '600 34px ' + F; ctx.fillText(nm.slice(0, 20), cx, py2); }
+    if (S.ta.showDate) { py2 += 42; ctx.fillStyle = 'rgba(107,42,22,0.85)'; ctx.font = '500 30px ' + F; ctx.fillText(fmtDate(P.by, P.bm, P.bd) + ' · ' + t('cal.' + P.cal), cx, py2); }
     /* tiny cultural footnote — no logo, no brand */
     ctx.fillStyle = 'rgba(107,42,22,0.72)'; ctx.font = '500 27px ' + cf(lc);
     ctx.fillText(t('ta.canvas.note'), cx, 1776);
@@ -1986,7 +2050,9 @@
       h += '<div class="ks-dt-row' + (isNow ? ' now' : '') + '" role="row">';
       h += '<span class="ks-dt-d" role="cell"><b>' + esc(dayLabel(r, m)) + '</b></span>';
       h += '<span class="ks-dt-s" role="cell">' + esc(r.sinsal.length ? r.sinsal.map(function (k) { return t('ss.' + k); }).join(' · ') : '—') + '</span>';
-      h += '<span class="ks-dt-f" role="cell">' + esc(t('td.para.' + r.rel)) + ' ' + esc(t('dd.x.' + r.relB)) + '</span>';
+      var dtxt = t('td.para.' + r.rel);
+      if (r.relB !== r.rel) { var dextra = t('dd.x.' + r.relB); if (dextra && dtxt.indexOf(dextra) === -1) dtxt += ' ' + dextra; }
+      h += '<span class="ks-dt-f" role="cell">' + esc(dtxt) + '</span>';
       h += '<span class="ks-dt-sc" role="cell"><b class="ks-mt-pill" style="' + mtPillStyle(r.pill) + '">' + esc(mtPillText(r.pill)) + '</b></span>';
       h += '</div>';
     });

@@ -279,9 +279,9 @@
     { id: 'kyoja', slot: 'lunch', name: { ko: '명동교자 본점', en: 'Myeongdong Kyoja (Main)', th: 'มยองดงเกียวจา (สาขาหลัก)' }, area: { ko: '명동', en: 'Myeongdong', th: 'เมียงดง' }, lat: 37.561182, lng: 126.986097 },
     { id: 'yujeong', slot: 'both', name: { ko: '유정식당', en: 'Yujeong Restaurant', th: 'ยูจองซิกดัง' }, area: { ko: '논현·학동', en: 'Nonhyeon·Hakdong', th: 'นนฮยอน·ฮักดง' }, lat: 37.518366, lng: 127.028067 },
     { id: 'mindari', slot: 'both', name: { ko: '능동미나리 성수', en: 'Neungdong Minari Seongsu', th: 'นึงดงมินารี ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.542767, lng: 127.05397 },
-    { id: 'gwangjang', slot: 'both', name: { ko: '광장시장 먹자골목', en: 'Gwangjang Market Food Alley', th: 'ซอยอาหาร 광จัง มาร์เก็ต' }, area: { ko: '종로·광장시장', en: 'Jongno·Gwangjang', th: 'จงโน·광จัง' }, lat: 37.5700, lng: 126.9996 },
+    { id: 'gwangjang', slot: 'both', name: { ko: '광장시장 먹자골목', en: 'Gwangjang Market Food Alley', th: 'ซอยอาหาร ควังจัง มาร์เก็ต' }, area: { ko: '종로·광장시장', en: 'Jongno·Gwangjang', th: 'จงโน·ควังจัง' }, lat: 37.5700, lng: 126.9996 },
     { id: 'euljiro', slot: 'dinner', name: { ko: '을지로 노가리골목', en: 'Euljiro Nogari Alley', th: 'ซอยโนการี อึลจีโร' }, area: { ko: '을지로', en: 'Euljiro', th: 'อึลจีโร' }, lat: 37.5662, lng: 126.9908 },
-    { id: 'namdaemun', slot: 'lunch', name: { ko: '남대문시장 칼국수 골목', en: 'Namdaemun Market Kalguksu Alley', th: 'ซอยบะหมี่น้ำ남แดมุน มาร์เก็ต' }, area: { ko: '남대문', en: 'Namdaemun', th: 'นัมแดมุน' }, lat: 37.5590, lng: 126.9775 },
+    { id: 'namdaemun', slot: 'lunch', name: { ko: '남대문시장 칼국수 골목', en: 'Namdaemun Market Kalguksu Alley', th: 'ซอยบะหมี่น้ำนัมแดมุน มาร์เก็ต' }, area: { ko: '남대문', en: 'Namdaemun', th: 'นัมแดมุน' }, lat: 37.5590, lng: 126.9775 },
     { id: 'seongsu_cafe', slot: 'lunch', name: { ko: '성수 연무장길 카페·베이커리', en: 'Seongsu Yeonmujang-gil Café & Bakery', th: 'คาเฟ่·เบเกอรี ยอนมูจังกิล ซองซู' }, area: { ko: '성수', en: 'Seongsu', th: 'ซองซู' }, lat: 37.5430, lng: 127.0545 },
     { id: 'hongdae', slot: 'dinner', name: { ko: '홍대 걷고싶은거리 먹자골목', en: 'Hongdae Food Street', th: 'ซอยอาหารฮงแด' }, area: { ko: '홍대', en: 'Hongdae', th: 'ฮงแด' }, lat: 37.5558, lng: 126.9235 }
   ];
