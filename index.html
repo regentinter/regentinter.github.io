@@ -615,12 +615,14 @@
      white padding from CSS only: --cibi-pad (6.5% of the size base = 4.68px at 1440, 3.2px at 390) with
      box-sizing: content-box, so every mark carries an identical outer margin and sits dead-centre in its cell
      (no left/right skew). Optical (perceived) sizing: the base unit is --cibi-logo-h (clamp 30–72px; 72px at
-     1440, 49.3px at 390). The three vertical (세로형) logos share ONE multiplier 1.06× → identical visible height
-     76.3px at 1440 (52.3px at 390): Regent 998×1380 → 55.2×76.3px, iamregent 422×354 → 91.0×76.3px,
-     Goeunshop 500×387 → 98.6×76.3px. The three horizontal (가로형) logos use per-brand ratios tuned to the same
+     1440, 49.3px at 390). The iamregent / Goeunshop vertical (세로형) logos share multiplier 1.06× → identical visible
+     height 76.3px at 1440 (52.3px at 390): iamregent 422×354 → 91.0×76.3px, Goeunshop 500×387 → 98.6×76.3px.
+     The Regent vertical IN THE CI CARD ONLY was enlarged on 2027-01-01 (user request): 1.06 → 1.36 (×1.283)
+     → Regent 998×1380 → 70.8×97.9px at 1440 (48.5×67.1px at 390). Nothing else in the card changed. The three horizontal (가로형) logos use per-brand ratios tuned to the same
      visible area class (11.49k / 11.47k / 11.50k px² at 1440 → widths 212.9–227.9px = ±3.5%, heights
      50.4–54.0px = ±3.4% around 220×52): Regent 0.70 (227.9×50.4px), iamregent 0.72 (221.3×51.8px), Goeunshop
-     0.75 (212.9×54.0px). All six stay inside their half-row (row height 120px desktop). FINAL brand logos: Regent A master
+     0.75 (212.9×54.0px). All six stay inside their half-row (row height 120px desktop; the enlarged Regent vertical
+     is 97.9px + 2×4.68px padding = 107.3px ≤ 120px). FINAL brand logos: Regent A master
      (2026-12-25) cibi-regent-h 2406×532, cibi-regent-v 998×1380; cibi-iamregent-h 1110×260, cibi-iamregent-v 422×354,
      cibi-goeunshop-h 1025×260, cibi-goeunshop-v 500×387.
      Both logos in a pair are vertically centered (align-items:center), so the 세로형·가로형 pair reads as an
@@ -637,8 +639,8 @@
   #about-ci {
     --cibi-logo-h: clamp(30px, calc((100vw - 126px) / 5.35), 72px); /* optical size base: 72px at 1440, 49.3px at 390 */
     --cibi-pad: calc(var(--cibi-logo-h) * 0.065); /* SAME white padding on all 4 sides of all 6 logos — 1440 → 4.68px, 390 → 3.2px */
-    --cibi-v-ci: 1.06; /* 세로형 3종 공통 배율 → 동일한 보이는 높이 76.3px at 1440 (52.3px at 390) */
-    --cibi-v-ig: 1.06;
+    --cibi-v-ci: 1.36; /* 2027-01-01: Regent 세로형만 1.06 → 1.36 (×1.283) 확대 → 97.9px at 1440 (67.1px at 390) */
+    --cibi-v-ig: 1.06; /* iamregent·Goeunshop 세로형 공통 1.06 → 76.3px at 1440 (52.3px at 390) — 그대로 */
     --cibi-v-gs: 1.06;
     --cibi-h-ratio: 0.75; /* 가로형 logo height = base × ratio (per-brand overrides below: one area class, 220×52 ±3.4%) */
     --cibi-div-h: calc(var(--cibi-logo-h) * 0.7); /* centre vertical divider height ≈ 70% of logo-h (1440 → 50.4px, 390 → 34.5px) */
@@ -663,7 +665,7 @@
   .ci-logos img, .bi-logos img { display: block; box-sizing: content-box; padding: var(--cibi-pad); height: var(--cibi-logo-h); width: auto; max-width: calc(100% - 2 * var(--cibi-pad)); object-fit: contain; justify-self: center; background: #fff; }
   .ci-logos img:first-child, .bi-logos img:first-child { grid-column: 1; }
   .ci-logos img:last-child, .bi-logos img:last-child { grid-column: 3; }
-  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 998×1380 → 55.2×76.3px at 1440 */
+  .ci-logos img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ci)); } /* Regent 세로형 998×1380 → 70.8×97.9px at 1440 (was 55.2×76.3px) */
   .bi-logos-ig img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-ig)); } /* iamregent 세로형 422×354 → 91.0×76.3px */
   .bi-logos-gs img:first-child { height: calc(var(--cibi-logo-h) * var(--cibi-v-gs)); } /* Goeunshop 세로형 500×387 → 98.6×76.3px */
   .ci-logos img:last-child, .bi-logos img:last-child { height: calc(var(--cibi-logo-h) * var(--cibi-h-ratio)); }
@@ -3415,21 +3417,21 @@ html .vc-visits{font-size:var(--ts5) !important}
         <a class="fta-pill fta-sns" href="https://www.facebook.com/Regentinternationalth" target="_blank" rel="noopener" aria-label="Facebook — @Regentinternationalth"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1V11H8v3h2.4v8h3.1z"/></svg>@Regentinternationalth</a>
       </div>
     </div>
-    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span><span>SEONGNAM · BANGKOK</span></div>
+    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span><span><span data-lang="ko">성남 · 방콕</span><span data-lang="en">SEONGNAM · BANGKOK</span><span data-lang="th">ซองนัม · กรุงเทพฯ</span></span></div>
     <div class="fta-legal">
       <button class="fta-legallink" type="button" onclick="openLegalModal('terms')"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Use</span><span data-lang="th">ข้อกำหนดการใช้งาน</span></button>
       <span class="fta-sep" aria-hidden="true">·</span>
       <button class="fta-legallink" type="button" onclick="openLegalModal('privacy')"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span><span data-lang="th">นโยบายความเป็นส่วนตัว</span></button>
     </div>
     <div class="fta-biz">
-      <span><b>Company</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b>Managing Director (Thailand entity)</b> Gornrawan Khemkaw</span>
-      <span><b>Registration No.</b> 0105566099580</span>
+      <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">ชื่อบริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
+      <span><b><span data-lang="ko">대표이사 (태국 법인)</span><span data-lang="en">Managing Director (Thailand entity)</span><span data-lang="th">กรรมการผู้จัดการ (นิติบุคคลไทย)</span></b> Gornrawan Khemkaw</span>
+      <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
-      <span><b>Address</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
+      <span><b><span data-lang="ko">주소</span><span data-lang="en">Address</span><span data-lang="th">ที่อยู่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <br>
-      <span><b>Korea Office</b> #3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span>
-      <span><b>Email</b> info@regentinter.com</span>
+      <span><b><span data-lang="ko">한국 오피스</span><span data-lang="en">Korea Office</span><span data-lang="th">สำนักงานเกาหลี</span></b> #3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span>
+      <span><b><span data-lang="ko">이메일</span><span data-lang="en">Email</span><span data-lang="th">อีเมล</span></b> info@regentinter.com</span>
     </div>
   </div>
 </footer>
