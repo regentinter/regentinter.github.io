@@ -128,7 +128,7 @@
     display: flex; gap: 26px; align-items: center;
   }
   .nav-links a {
-    text-decoration: none; color: var(--ink); font-size: 15px;
+    text-decoration: none; color: var(--ink); font-size:var(--ts4);
     font-weight: 800; letter-spacing: 0.08em; text-transform: uppercase;
     transition: color 0.18s ease, transform 0.18s ease;
   }
@@ -154,7 +154,7 @@
     position: relative; display: inline-flex; align-items: center; justify-content: center;
     width: 156px; height: 36px; padding: 0 10px;
     color: #3b6dfc; text-transform: none; letter-spacing: 0.02em; white-space: nowrap;
-    font-size: 15px; font-weight: 800; line-height: 1;
+    font-size:var(--ts4); font-weight: 800; line-height: 1;
     background: #fdc121; border: 1.5px solid #fdc121; border-radius: 999px;
     box-shadow: 0 2px 8px rgba(253,193,33,0.42);
     transition: background-color 0.22s ease, color 0.22s ease, border-color 0.22s ease, box-shadow 0.22s ease;
@@ -174,14 +174,14 @@
   .nav-links a.nav-iamregent:focus-visible .nav-ig-text { opacity: 0; }
   .nav-links a.nav-iamregent:hover .nav-ig-logo,
   .nav-links a.nav-iamregent:focus-visible .nav-ig-logo { opacity: 1; }
-  @media (max-width: 1080px) { .nav-links a.nav-iamregent { width: 148px; font-size: 14.5px; } }
+  @media (max-width: 1080px) { .nav-links a.nav-iamregent { width: 148px; font-size:var(--ts4); } }
 
   /* ---------- Shop dropdown — same look as the other nav items ---------- */
   .nav-shop { position: relative; display: inline-flex; align-items: center; }
   .nav-shop-btn {
     display: inline-flex; align-items: center; gap: 5px;
     margin: 0; padding: 0; background: none; border: 0; border-radius: 0;
-    color: var(--ink); font-family: inherit; font-size: 15px; font-weight: 800;
+    color: var(--ink); font-family: inherit; font-size:var(--ts4); font-weight: 800;
     letter-spacing: 0.08em; text-transform: uppercase; line-height: normal;
     white-space: nowrap; cursor: pointer;
     transition: color 0.18s ease, transform 0.18s ease;
@@ -221,7 +221,7 @@
   .nav-shop-item, .nav-links .nav-shop-item {
     display: flex; align-items: center;
     height: 42px; padding: 0 15px; border-radius: 8px; text-decoration: none;
-    color: var(--navy); font-size: 13px; font-weight: 800; letter-spacing: 0.07em;
+    color: var(--navy); font-size:var(--ts4); font-weight: 800; letter-spacing: 0.07em;
     text-transform: uppercase; white-space: nowrap; cursor: pointer;
     transition: color 0.18s ease, transform 0.18s ease;
   }
@@ -246,7 +246,7 @@
 
   /* mobile: plain text version */
   .m-shop .nav-shop-btn {
-    font-size: 13px; font-weight: 800; letter-spacing: 0.06em; padding: 6px 2px;
+    font-size:var(--ts4); font-weight: 800; letter-spacing: 0.06em; padding: 6px 2px;
   }
   .m-shop .nav-shop-menu { transform: translateY(6px); }
   .m-shop.open .nav-shop-menu { transform: translateY(0); }
@@ -275,7 +275,7 @@
   }
   .lang-btn {
     border: 0; background: #fff; color: var(--navy);
-    padding: 5px 11px; font-size: 12px; font-weight: 800; cursor: pointer;
+    padding: 5px 11px; font-size:var(--ts4); font-weight: 800; cursor: pointer;
     letter-spacing: 0.04em;
     transition: background-color 0.18s ease, color 0.18s ease, box-shadow 0.18s ease;
   }
@@ -333,16 +333,16 @@
     .hero-inner { grid-template-columns: 1fr; gap: 22px; }
   }
   .eyebrow {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
+    font-size:var(--ts5); font-weight: 800; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--gold-light); margin-bottom: 14px;
   }
   h1, .hero-title {
-    font-size: clamp(20px, 3.5vw, 36px);
+    font-size:var(--ts1);
     line-height: 1.24; letter-spacing: -0.03em; font-weight: 900;
     margin-bottom: 14px; color: #ffffff;
   }
   .hero-slide[data-slide="2"] .hero-title {
-    font-size: clamp(22px, 3.5vw, 36px);
+    font-size:var(--ts1);
     line-height: 1.28;
   }
   .hero-slide[data-slide="2"] .hero-title .line-gap {
@@ -350,23 +350,23 @@
   }
   .hero-quote {
     font-family: "Bodoni Moda", Georgia, serif;
-    font-size: clamp(22px, 3.3vw, 34px);
+    font-size:var(--ts2);
     font-style: italic; line-height: 1.32; color: #DBB857;
     margin-bottom: 16px;
   }
   .hero-sub {
-    font-size: 16.5px; color: #e2e8f0; max-width: 600px; margin-bottom: 24px; line-height: 1.65;
+    font-size:var(--ts4); color: #e2e8f0; max-width: 600px; margin-bottom: 24px; line-height: 1.65;
   }
   .hero-actions { display: flex; flex-wrap: wrap; gap: 10px; }
   .btn-w {
     display: inline-block; text-decoration: none; border-radius: 999px;
-    background: var(--accent); color: var(--navy); font-size: 12px; font-weight: 800;
+    background: var(--accent); color: var(--navy); font-size:var(--ts4); font-weight: 800;
     letter-spacing: 0.05em; padding: 11px 24px; border: 1px solid var(--accent);
     cursor: pointer;
   }
   .btn-o {
     display: inline-block; text-decoration: none; border-radius: 999px;
-    background: #ffffff; color: var(--navy); font-size: 12px; font-weight: 800;
+    background: #ffffff; color: var(--navy); font-size:var(--ts4); font-weight: 800;
     letter-spacing: 0.05em; padding: 11px 24px; border: 1px solid var(--line);
     cursor: pointer;
     transition: background-color 0.2s ease, color 0.2s ease, border-color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
@@ -420,7 +420,7 @@
   .hero-arrow {
     width: 34px; height: 34px; border-radius: 50%;
     border: 1px solid rgba(255,255,255,0.35); background: rgba(31,43,123,0.45);
-    color: #fff; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
+    color: #fff; font-size:var(--ts4); cursor: pointer; display: inline-flex; align-items: center; justify-content: center;
   }
   .hero-arrow:hover { border-color: var(--gold-light); color: var(--gold-light); }
   .hero-dots { display: flex; gap: 8px; align-items: center; }
@@ -440,7 +440,7 @@
     color: #fff;
   }
   .hl-head {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.06em; color: var(--gold-light);
+    font-size:var(--ts5); font-weight: 800; letter-spacing: 0.06em; color: var(--gold-light);
     margin-bottom: 12px; display: flex; justify-content: space-between; align-items: center;
   }
   .hl-body {
@@ -451,11 +451,11 @@
     width: 92px; height: 64px; object-fit: cover; border-radius: 8px;
     border: 1px solid rgba(255,255,255,0.18);
   }
-  .hl-title { font-size: 13px; font-weight: 700; line-height: 1.4; }
-  .hl-date { font-size: 12px; color: #94a3b8; margin-top: 4px; }
+  .hl-title { font-size:var(--ts5); font-weight: 700; line-height: 1.4; }
+  .hl-date { font-size:var(--ts5); color: #94a3b8; margin-top: 4px; }
   .hl-links {
     margin-top: 14px; padding-top: 12px; border-top: 1px solid rgba(255,255,255,0.12);
-    display: flex; gap: 16px; flex-wrap: wrap; font-size: 12px; font-weight: 700;
+    display: flex; gap: 16px; flex-wrap: wrap; font-size:var(--ts5); font-weight: 700;
   }
   .hl-links a { color: #e2e8f0; text-decoration: none; }
   .hl-links a:hover { color: var(--gold-light); }
@@ -499,15 +499,15 @@
   .vpanel-top, .vpanel-content { position: relative; z-index: 2; text-shadow: 0 2px 10px rgba(0,0,0,0.45); }
   .vpanel-content .btn-w, .vpanel-content .vpanel-pill { text-shadow: none; }
   .vpanel-num {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.14em; color: #DBB857;
+    font-size:var(--ts5); font-weight: 800; letter-spacing: 0.14em; color: #DBB857;
     margin-bottom: 6px;
   }
   .vpanel-title {
-    font-size: clamp(22px, 2.1vw, 26px); font-weight: 900; letter-spacing: 0.04em; color: #ffffff;
+    font-size:var(--ts2); font-weight: 900; letter-spacing: 0.04em; color: #ffffff;
     white-space: nowrap;
   }
   .vpanel-sub {
-    font-size: 15.5px; font-weight: 600; color: #e2e8f0; margin-top: 6px; opacity: 1;
+    font-size:var(--ts4); font-weight: 600; color: #e2e8f0; margin-top: 6px; opacity: 1;
   }
   .vpanel-content {
     opacity: 0; transform: translateY(14px); pointer-events: none;
@@ -518,7 +518,7 @@
     opacity: 1; transform: translateY(0); pointer-events: auto;
   }
   .vpanel-desc {
-    font-size: 16.5px; font-weight: 500; color: #ffffff; line-height: 1.7; margin-bottom: 18px;
+    font-size:var(--ts4); font-weight: 500; color: #ffffff; line-height: 1.7; margin-bottom: 18px;
   }
   .vpanel-pills {
     display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 20px;
@@ -526,7 +526,7 @@
   .vpanel-pill {
     border: 1px solid rgba(31,43,123,0.28); background: rgba(255,255,255,0.88);
     color: #1f2b7b; border-radius: 999px; padding: 7px 15px;
-    font-size: 12px; font-weight: 700; text-decoration: none; cursor: pointer;
+    font-size:var(--ts5); font-weight: 700; text-decoration: none; cursor: pointer;
     transition: all 0.2s ease;
   }
   .vpanel-pill:hover { background: #1f2b7b; color: #fff; border-color: #1f2b7b; }
@@ -546,9 +546,9 @@
     width: 12px; height: 12px; border-radius: 50%;
     background: var(--gold); border: 2px solid var(--navy);
   }
-  .tl-year { font-size: 12px; font-weight: 900; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 4px; }
-  .tl-title { font-size: 18px; font-weight: 800; color: var(--navy); margin-bottom: 4px; }
-  .tl-desc { font-size: 15px; color: var(--muted); line-height: 1.6; }
+  .tl-year { font-size:var(--ts5); font-weight: 900; letter-spacing: 0.08em; color: var(--navy); margin-bottom: 4px; }
+  .tl-title { font-size:var(--ts3); font-weight: 800; color: var(--navy); margin-bottom: 4px; }
+  .tl-desc { font-size:var(--ts4); color: var(--muted); line-height: 1.6; }
 
   /* Sections */
   section { padding: 58px 0; border-bottom: 1px solid var(--line); }
@@ -559,19 +559,19 @@
     gap: 12px; margin-bottom: 26px; flex-wrap: wrap;
   }
   .sec-kicker {
-    font-size: 12px; font-weight: 800; letter-spacing: 0.16em;
+    font-size:var(--ts5); font-weight: 800; letter-spacing: 0.16em;
     text-transform: uppercase; color: var(--navy);
   }
   /* brand names keep their own casing inside upper-cased labels */
   .brand-lc { text-transform: none; }
   section.dark .sec-kicker { color: var(--navy); }
   h2 {
-    font-size: clamp(22px, 3.2vw, 32px);
+    font-size:var(--ts2);
     font-weight: 900; letter-spacing: -0.025em; color: var(--navy);
   }
   .sec-sub {
     margin: 12px 0 0;
-    font-size: clamp(14.5px, 1.55vw, 17px);
+    font-size:var(--ts4);
     font-weight: 700; line-height: 1.75; letter-spacing: -0.01em;
     color: var(--muted); max-width: 860px;
   }
@@ -587,7 +587,7 @@
   }
   .about-tab {
     border: 0; background: transparent; color: var(--muted);
-    padding: 10px 0; font-size: 13px; font-weight: 800; letter-spacing: 0.04em;
+    padding: 10px 0; font-size:var(--ts4); font-weight: 800; letter-spacing: 0.04em;
     cursor: pointer; border-bottom: 2px solid transparent; white-space: nowrap;
   }
   .about-tab {
@@ -607,7 +607,7 @@
   .about-tab.active, .about-tab.active:hover, .about-tab.active:focus-visible { color: var(--navy); }
   .about-panel { display: block; scroll-margin-top: 92px; }
   .about-panel + .about-panel { margin-top: 40px; padding-top: 34px; border-top: 1px solid var(--line); }
-  .about-subkicker { font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
+  .about-subkicker { font-size:var(--ts5); font-weight: 900; letter-spacing: 0.14em; color: var(--navy); margin-bottom: 12px; text-transform: uppercase; }
 
   /* 05 · CI & BI — three .bi-card cards in a 2×2 grid: CI Regent (top-left) · [top-right left empty] ·
      BI ① iamregent (bottom-left) · BI ② Goeunshop (bottom-right). At ≤1023px they stack CI → BI ① → BI ②.
@@ -678,7 +678,7 @@
   .bi-card-gs::before { background: linear-gradient(90deg, #F27D7D 0 20%, #F7DF67 20% 40%, #7FC6EE 40% 60%, #A382BD 60% 80%, #F27D7D 80% 100%); } /* Goeunshop 5-colour rainbow */
   .bi-logos { margin-top: auto; }
   .bi-palette { display: flex; flex-wrap: wrap; gap: 6px 12px; margin-top: 14px; padding-top: 12px; border-top: 1px solid #f0f0f0; }
-  .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size: 12px; font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
+  .bi-color { display: inline-flex; align-items: center; gap: 5px; font-size:var(--ts5); font-weight: 700; letter-spacing: 0.01em; color: var(--muted); }
   .bi-color i { display: inline-block; width: 14px; height: 14px; border-radius: 50%; border: 1px solid rgba(0,0,0,0.08); }
   /* Shared horizontal lines — fallback (no subgrid): flex column + bottom-anchored logo row/palette. */
   @supports (grid-template-rows: subgrid) {
@@ -715,13 +715,13 @@
   @media (max-width: 720px) { .partner-cols { grid-template-columns: 1fr; } }
   .p-group { border: 1px solid var(--line); background: #fff; padding: 20px; }
   .p-group h4 {
-    font-size: 12px; font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
+    font-size:var(--ts5); font-weight: 900; letter-spacing: 0.08em; text-transform: uppercase;
     padding-bottom: 10px; border-bottom: 1px solid var(--line); margin-bottom: 12px;
   }
-  .p-item { padding: 7px 0; font-size: 13px; border-bottom: 1px solid #f0f0f0; }
+  .p-item { padding: 7px 0; font-size:var(--ts5); border-bottom: 1px solid #f0f0f0; }
   .p-item:last-child { border-bottom: 0; }
-  .p-item strong { display: block; font-size: 13.5px; }
-  .p-item span { font-size: 12px; color: var(--muted); }
+  .p-item strong { display: block; font-size:var(--ts5); }
+  .p-item span { font-size:var(--ts5); color: var(--muted); }
 
   /* Business 4-pillar hairline grid */
   .biz-grid {
@@ -738,15 +738,15 @@
     background: #fff;
   }
   .biz-num {
-    font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
+    font-size:var(--ts5); font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
     margin-bottom: 10px;
   }
-  .biz-cell h3 { font-size: 18px; font-weight: 800; margin-bottom: 8px; }
-  .biz-cell p { font-size: 13.5px; color: var(--muted); }
+  .biz-cell h3 { font-size:var(--ts3); font-weight: 800; margin-bottom: 8px; }
+  .biz-cell p { font-size:var(--ts4); color: var(--muted); }
   .biz-cell-wide { grid-column: 1 / -1; }
   @media (max-width: 720px) { .biz-cell-wide { grid-column: auto; } }
-  .biz-cell-wide h3 { font-size: 20px; }
-  @media (max-width: 720px) { .biz-cell-wide h3 { font-size: 18px; } }
+  .biz-cell-wide h3 { font-size:var(--ts3); }
+  @media (max-width: 720px) { .biz-cell-wide h3 { font-size:var(--ts3); } }
   .biz-cats {
     display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px 20px;
     margin-top: 18px; padding-top: 18px; border-top: 1px solid #eef2f7;
@@ -754,19 +754,19 @@
   @media (max-width: 860px) { .biz-cats { grid-template-columns: repeat(2, 1fr); } }
   @media (max-width: 520px) { .biz-cats { grid-template-columns: 1fr; } }
   .biz-cat strong {
-    display: block; font-size: 12px; font-weight: 900; letter-spacing: 0.1em;
+    display: block; font-size:var(--ts5); font-weight: 900; letter-spacing: 0.1em;
     color: var(--navy); text-transform: uppercase; margin-bottom: 5px;
   }
-  .biz-cat span { font-size: 13px; color: var(--muted); line-height: 1.6; }
+  .biz-cat span { font-size:var(--ts5); color: var(--muted); line-height: 1.6; }
 
   /* iamregent showcase */
   .ig-split { display: grid; grid-template-columns: 0.92fr 1.08fr; gap: 38px; align-items: center; }
   @media (max-width: 860px) { .ig-split { grid-template-columns: 1fr; gap: 26px; } }
   .ig-feature { display: flex; gap: 16px; padding: 15px 0; border-top: 1px solid var(--line); }
   .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
-  .ig-num { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
-  .ig-title { font-size: 16px; font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .ig-desc { font-size: 13.5px; color: var(--muted); line-height: 1.7; }
+  .ig-num { font-size:var(--ts5); font-weight: 900; letter-spacing: 0.12em; color: var(--navy); flex: 0 0 auto; padding-top: 4px; }
+  .ig-title { font-size:var(--ts3); font-weight: 800; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .ig-desc { font-size:var(--ts4); color: var(--muted); line-height: 1.7; }
   .ig-mock { background: #fff; border: 1px solid rgba(15,23,42,0.09); border-radius: 18px; padding: 10px;
     box-shadow: 0 30px 64px -34px rgba(31, 43, 123,0.42), 0 8px 20px -12px rgba(31, 43, 123,0.20); }
   .ig-mock-bar { display: flex; align-items: center; gap: 6px; padding: 2px 6px 10px; }
@@ -774,40 +774,40 @@
   .ig-dot:first-child { background: #f2c7c2; }
   .ig-dot:nth-child(2) { background: #f4e0b6; }
   .ig-dot:nth-child(3) { background: #cfe3d3; }
-  .ig-mock-url { margin-left: 8px; font-size: 12px; font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
+  .ig-mock-url { margin-left: 8px; font-size:var(--ts5); font-weight: 700; color: #64748B; letter-spacing: 0.02em; }
   .ig-mock img { display: block; width: 100%; height: auto; border-radius: 11px; }
   .ig-mock-link { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
   .ig-mock-link:focus-visible { transform: translateY(-2px); box-shadow: 0 34px 70px -34px rgba(31, 43, 123,0.5); outline: 2px solid var(--navy); outline-offset: 3px; }
-  .ig-cap { margin-top: 10px; font-size: 12px; color: #64748B; text-align: right; }
+  .ig-cap { margin-top: 10px; font-size:var(--ts5); color: #64748B; text-align: right; }
   /* iamregent (04): storefront mock at the top of the right column; 01/02/03 sales methods as one full-width 3-column row beneath */
   #iamregent-platform .ig-split { align-items: start; }
   .ig-modes { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 12px; margin-top: 22px; align-items: stretch; }
   .ig-modes .ig-feature { display: block; background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 16px 18px; }
   .ig-modes .ig-feature:last-of-type { border-bottom: 1px solid var(--line); }
   .ig-modes .ig-num { padding-top: 0; margin-bottom: 5px; }
-  .ig-modes .ig-title { font-size: 15px; margin-bottom: 5px; }
-  .ig-modes .ig-desc { font-size: 13.5px; line-height: 1.65; }
+  .ig-modes .ig-title { font-size:var(--ts3); margin-bottom: 5px; }
+  .ig-modes .ig-desc { font-size:var(--ts4); line-height: 1.65; }
   @media (max-width: 768px) {
     .ig-modes { grid-template-columns: 1fr; gap: 8px; margin-top: 18px; }
     .ig-modes .ig-feature { padding: 12px 14px; }
   }
 
   /* iamregent: 3 sales areas · 4 categories · trust & delivery */
-  .ig-kicker2 { font-size: 12px; font-weight: 900; letter-spacing: 0.12em; color: #3B6DFC; margin-bottom: 12px; }
+  .ig-kicker2 { font-size:var(--ts5); font-weight: 900; letter-spacing: 0.12em; color: #3B6DFC; margin-bottom: 12px; }
   .ig-bottom { display: grid; grid-template-columns: 1.02fr 0.98fr; gap: 26px; margin-top: 36px;
     padding-top: 26px; border-top: 1px solid var(--line); align-items: start; }
   @media (max-width: 860px) { .ig-bottom { grid-template-columns: 1fr; gap: 22px; margin-top: 26px; padding-top: 20px; } }
   .ig-cats { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 520px) { .ig-cats { grid-template-columns: 1fr; } }
   .ig-cat { background: #fff; border: 1px solid var(--line); border-radius: 12px; padding: 13px 15px; }
-  .ig-cat strong { display: block; font-size: 13px; font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
-  .ig-cat span { font-size: 13.5px; color: var(--muted); line-height: 1.55; }
+  .ig-cat strong { display: block; font-size:var(--ts5); font-weight: 900; color: var(--navy); margin-bottom: 4px; letter-spacing: -0.01em; }
+  .ig-cat span { font-size:var(--ts5); color: var(--muted); line-height: 1.55; }
   .ig-trust { background: #1f2b7b; color: #fff; border-radius: 14px; padding: 22px 24px; }
   .ig-trust .ig-kicker2 { color: var(--gold-light); margin-bottom: 14px; }
   .ig-trust-item { padding-bottom: 16px; margin-bottom: 16px; border-bottom: 1px solid rgba(255,255,255,0.16); }
   .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; border-bottom: 0; }
-  .ig-trust-h { font-size: 15.5px; font-weight: 800; line-height: 1.45; margin-bottom: 7px; color: #fff; }
-  .ig-trust p { font-size: 13.5px; color: #ffffff; line-height: 1.66; margin: 0; }
+  .ig-trust-h { font-size:var(--ts3); font-weight: 800; line-height: 1.45; margin-bottom: 7px; color: #fff; }
+  .ig-trust p { font-size:var(--ts4); color: #ffffff; line-height: 1.66; margin: 0; }
   /* trust & delivery box (04 iamregent, bottom right): on desktop (861px+) the blue box is
      stretched to the row height so its top/bottom lines align exactly with the left
      4-category block. [2026-12-29 #49408] 소제목 10.5/10px → 11px · 제목 13/12.5px → 15px ·
@@ -816,11 +816,11 @@
   @media (min-width: 861px) {
     #iamregent-platform .ig-bottom { align-items: stretch; }
     #iamregent-platform .ig-trust { display: flex; flex-direction: column; justify-content: center; padding: 14px 24px; }
-    #iamregent-platform .ig-trust .ig-kicker2 { font-size: 12px; line-height: 1.3; letter-spacing: 0.08em; margin-bottom: 8px; }
+    #iamregent-platform .ig-trust .ig-kicker2 { font-size:var(--ts5); line-height: 1.3; letter-spacing: 0.08em; margin-bottom: 8px; }
     #iamregent-platform .ig-trust-item { padding-bottom: 10px; margin-bottom: 10px; }
     #iamregent-platform .ig-trust-item:last-child { padding-bottom: 0; margin-bottom: 0; }
-    #iamregent-platform .ig-trust-h { font-size: 15px; line-height: 1.4; margin-bottom: 4px; }
-    #iamregent-platform .ig-trust p { font-size: 13.5px; line-height: 1.55; }
+    #iamregent-platform .ig-trust-h { font-size:var(--ts3); line-height: 1.4; margin-bottom: 4px; }
+    #iamregent-platform .ig-trust p { font-size:var(--ts4); line-height: 1.55; }
   }
   @media (min-width: 861px) and (max-width: 1023px) {
     #iamregent-platform .ig-trust { padding: 14px 18px; }
@@ -831,10 +831,10 @@
   .biz-sell { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 16px; }
   @media (max-width: 860px) { .biz-sell { grid-template-columns: 1fr; gap: 8px; } }
   .biz-sell-item { background: rgba(59,109,252,0.06); border-left: 3px solid #3B6DFC; border-radius: 8px; padding: 12px 14px; }
-  .biz-sell-item b { display: block; font-size: 13.5px; font-weight: 800; color: #3B6DFC; margin-bottom: 3px; }
-  .biz-sell-item span { font-size: 12.5px; color: var(--muted); line-height: 1.55; }
+  .biz-sell-item b { display: block; font-size:var(--ts4); font-weight: 800; color: #3B6DFC; margin-bottom: 3px; }
+  .biz-sell-item span { font-size:var(--ts5); color: var(--muted); line-height: 1.55; }
   .biz-trust { margin-top: 14px; padding: 13px 16px; background: #3B6DFC; color: #ffffff; border-radius: 10px;
-    font-size: 12.5px; line-height: 1.7; }
+    font-size:var(--ts5); line-height: 1.7; }
   .biz-trust b { color: #fdc121; font-weight: 800; }
 
   /* iamregent brand colors (yellow · blue) inside its own showcase */
@@ -847,7 +847,7 @@
     height: 52px;
     padding: 0 28px;
     justify-content: center;
-    font-size: 16px !important;
+    font-size:var(--ts4) !important;
     font-weight: 700 !important;
     line-height: 1;
     transition: transform .18s ease, box-shadow .18s ease, filter .18s ease;
@@ -878,7 +878,7 @@
     box-shadow: 0 20px 34px -14px rgba(242,125,125,0.72), 0 5px 12px rgba(242,125,125,0.42), inset 0 1px 0 rgba(255,255,255,0.55);
   }
   #iamregent-platform .ig-pill {
-    font-size: 12px; font-weight: 800; white-space: nowrap;
+    font-size:var(--ts5); font-weight: 800; white-space: nowrap;
     padding: 6px 14px; border-radius: 999px;
     color: #111827;
     background: #FDC121;
@@ -891,11 +891,11 @@
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
   @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
   .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(242,125,125,0.45); }
-  .gs-chip .tag { display: inline-block; font-size: 12px; font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
-  .gs-chip h4 { font-size: 15px; font-weight: 800; color: #232a3a; margin: 0 0 4px; }
-  .gs-chip p { font-size: 13.5px; color: #5b6578; line-height: 1.62; margin: 0; }
+  .gs-chip .tag { display: inline-block; font-size:var(--ts5); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
+  .gs-chip h4 { font-size:var(--ts3); font-weight: 800; color: #232a3a; margin: 0 0 4px; }
+  .gs-chip p { font-size:var(--ts4); color: #5b6578; line-height: 1.62; margin: 0; }
   .ig-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 22px; border-radius: 999px;
-    font-size: 13.5px; font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #3B6DFC;
+    font-size:var(--ts4); font-weight: 800; letter-spacing: 0.02em; color: #fff; background: #3B6DFC;
     box-shadow: 0 14px 28px -16px rgba(59,109,252,0.65); cursor: pointer; text-decoration: none; }
   .ig-cta:hover { filter: brightness(1.06); }
   .gs-cta { background: #F27D7D; color: #2D1115; box-shadow: 0 14px 28px -16px rgba(242,125,125,0.65); }
@@ -913,9 +913,9 @@
   /* [LOGO CAP → CARD BOTTOM · 2026-12-19] 로고 아래 설명 단어를 카드 맨 아래로 내림 (카드 높이·패딩 유지, 로고는 그 위 영역 중앙) */
   .gs-logo-card::after { content: ''; display: block; height: 16px; flex: 0 0 auto; }
   .gs-logo-cap { position: absolute; left: 12px; right: 12px; bottom: 8px; margin-top: 0;
-    font-size: 12px; line-height: 1.3; color: #64748B; text-align: center; }
+    font-size:var(--ts5); line-height: 1.3; color: #64748B; text-align: center; }
   .ig-logo-card { box-shadow: 0 30px 64px -34px rgba(59,109,252,0.38), 0 8px 20px -12px rgba(31, 43, 123,0.14); }
-  .gs-pill { font-size: 12px; font-weight: 800; background: #F27D7D; color: #2D1115; padding: 6px 14px; border-radius: 999px; }
+  .gs-pill { font-size:var(--ts5); font-weight: 800; background: #F27D7D; color: #2D1115; padding: 6px 14px; border-radius: 999px; }
 
   /* BUSINESS 06 · Goeunshop (rainbow line · magenta accents) */
   .biz-cell-gs { position: relative; }
@@ -952,7 +952,7 @@
   .doc-tags { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 16px; }
   .doc-tag {
     border: 1px solid var(--line); background: var(--surface); padding: 4px 12px; border-radius: 999px;
-    font-size: 12px; font-weight: 700; color: var(--navy);
+    font-size:var(--ts5); font-weight: 700; color: var(--navy);
   }
 
   /* News 3-col editorial cards */
@@ -962,9 +962,9 @@
     border: 1px solid var(--line); background: #fff; padding: 20px;
     display: flex; flex-direction: column; justify-content: space-between; gap: 12px;
   }
-  .news-date { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
-  .news-title { font-size: 15px; font-weight: 800; line-height: 1.4; }
-  .news-desc { font-size: 13px; color: var(--muted); }
+  .news-date { font-size:var(--ts5); font-weight: 800; letter-spacing: 0.08em; color: var(--muted); }
+  .news-title { font-size:var(--ts3); font-weight: 800; line-height: 1.4; }
+  .news-desc { font-size:var(--ts4); color: var(--muted); }
 
   /* Footer */
   footer {
@@ -979,29 +979,29 @@
     .foot-brandline small { display: none; }
   }
   .foot-box h4 {
-    color: var(--gold-light); font-size: 13px; font-weight: 600; letter-spacing: 0.02em;
+    color: var(--gold-light); font-size:var(--ts5); font-weight: 600; letter-spacing: 0.02em;
     line-height: 1.5; margin: 0 0 12px;
   }
-  .foot-hours { font-size: 12px; color: #cbd5e1; margin: 0 0 4px; line-height: 1.6; }
-  .foot-mail { display: inline-block; font-size: 15px; font-weight: 600; color: #ffffff; text-decoration: none; margin: 2px 0 12px; word-break: break-all; }
+  .foot-hours { font-size:var(--ts5); color: #cbd5e1; margin: 0 0 4px; line-height: 1.6; }
+  .foot-mail { display: inline-block; font-size:var(--ts4); font-weight: 600; color: #ffffff; text-decoration: none; margin: 2px 0 12px; word-break: break-all; }
   .foot-mail:hover { color: var(--gold-light); }
   .foot-links { list-style: none; margin: 0; padding: 0; display: grid; gap: 8px; }
   .foot-links li { min-width: 0; }
-  .foot-links li a, .foot-links li button { background: none; border: 0; padding: 0; color: #e2e8f0; font-size: 12px; font-weight: 500; font-family: inherit; text-decoration: none; cursor: pointer; text-align: left; line-height: 1.4; }
+  .foot-links li a, .foot-links li button { background: none; border: 0; padding: 0; color: #e2e8f0; font-size:var(--ts5); font-weight: 500; font-family: inherit; text-decoration: none; cursor: pointer; text-align: left; line-height: 1.4; }
   .foot-links li a:hover, .foot-links li button:hover { color: var(--gold-light); text-decoration: underline; text-decoration-color: rgba(219, 184, 87, 0.75); }
   .foot-right { display: flex; flex-direction: column; gap: 9px; align-items: flex-start; }
-  .foot-brandline { font-size: 15px; font-weight: 600; color: #ffffff; letter-spacing: 0.01em; }
-  .foot-brandline small { display: block; font-size: 12px; font-weight: 500; color: #cbd5e1; margin-top: 4px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
-  .foot-snspill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(219, 184, 87, 0.55); border-radius: 999px; padding: 8px 14px; font-size: 12px; font-weight: 500; color: #ffffff; text-decoration: none; }
+  .foot-brandline { font-size:var(--ts4); font-weight: 600; color: #ffffff; letter-spacing: 0.01em; }
+  .foot-brandline small { display: block; font-size:var(--ts5); font-weight: 500; color: #cbd5e1; margin-top: 4px; line-height: 1.6; word-break: keep-all; overflow-wrap: anywhere; }
+  .foot-snspill { display: inline-flex; align-items: center; gap: 7px; border: 1px solid rgba(219, 184, 87, 0.55); border-radius: 999px; padding: 8px 14px; font-size:var(--ts5); font-weight: 500; color: #ffffff; text-decoration: none; }
   .foot-snspill:hover { border-color: var(--gold-light); color: var(--gold-light); }
   .foot-snspill svg { width: 15px; height: 15px; fill: currentColor; display: block; }
-  .foot-biz { margin-top: 12px; font-size: 12px; line-height: 1.7; color: #cbd5e1; }
+  .foot-biz { margin-top: 12px; font-size:var(--ts5); line-height: 1.7; color: #cbd5e1; }
   .foot-biz b { color: #e2e8f0; font-weight: 600; margin-right: 5px; }
   .foot-biz span { display: inline-block; margin-right: 18px; }
-  .foot-box p { font-size: 13px; color: #cbd5e1; line-height: 1.7; }
+  .foot-box p { font-size:var(--ts5); color: #cbd5e1; line-height: 1.7; }
   .sns-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 16px; align-items: center; }
   /* [2026-12-26 #38307] 패밀리 사이트 드롭다운 — 4개 사이트 100% 공통 규격: #1F2B7B 바탕 · 흰 글씨 · 우측 흰 ∨ 화살표 · 호버/포커스 #C59B27 테두리 · 펼친 option 흰 바탕 + #1F2B7B 글씨 */
-  .foot-fam-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; max-width: 260px; min-width: 210px; background-color: #1F2B7B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.32); border-radius: 8px; padding: 10px 36px 10px 14px; font: inherit; font-size: 13px; line-height: 1.4; font-weight: 500; cursor: pointer; }
+  .foot-fam-select { -webkit-appearance: none; -moz-appearance: none; appearance: none; display: block; width: 100%; max-width: 260px; min-width: 210px; background-color: #1F2B7B; background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E"); background-repeat: no-repeat; background-position: right 14px center; background-size: 12px 8px; color: #FFFFFF; border: 1px solid rgba(255,255,255,0.32); border-radius: 8px; padding: 10px 36px 10px 14px; font: inherit; font-size:var(--ts5); line-height: 1.4; font-weight: 500; cursor: pointer; }
   .foot-fam-select:hover, .foot-fam-select:focus { border-color: #C59B27; outline: none; }
   .foot-fam-select option { background: #FFFFFF; color: #1F2B7B; }
   .sns-icon {
@@ -1015,9 +1015,9 @@
   .sns-icon svg { width: 18px; height: 18px; fill: currentColor; display: block; }
   .copy {
     margin-top: 32px; padding-top: 20px; border-top: 1px solid rgba(255,255,255,0.14);
-    font-size: 12px; color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
+    font-size:var(--ts5); color: #94a3b8; display: flex; justify-content: space-between; flex-wrap: wrap; gap: 8px;
   }
-  .foot-legal { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size: 12px; color: #cbd5e1; }
+  .foot-legal { margin-top: 12px; display: flex; align-items: center; flex-wrap: wrap; gap: 8px; font-size:var(--ts5); color: #cbd5e1; }
   .foot-legal button { background: none; border: 0; padding: 0; color: #e2e8f0; font: inherit; font-weight: 700; cursor: pointer; text-decoration: underline; text-underline-offset: 3px; text-decoration-color: rgba(219, 184, 87,0.75); }
   .foot-legal button:hover { color: var(--gold-light); }
   .foot-legal-sep { color: #64748b; }
@@ -1026,7 +1026,7 @@
   @media (max-width: 1024px) { .foot-logo-img { height: 54px; } }
   @media (max-width: 768px) { .foot-logo-img { height: 42px; } }
   @media (max-width: 360px) { .foot-logo-img { height: 34px; } }
-  .rc-privacy { font-size: 12.5px; color: var(--muted); line-height: 1.65; margin-top: 10px; }
+  .rc-privacy { font-size:var(--ts5); color: var(--muted); line-height: 1.65; margin-top: 10px; }
   .rc-privacy button { background: none; border: 0; padding: 0; color: var(--navy); font: inherit; font-weight: 700; text-decoration: underline; cursor: pointer; }
   [data-lang] { display: none; }
   body.lang-ko [data-lang="ko"],
@@ -1038,7 +1038,7 @@
 
   /* News Article Modal */
   .news-card { cursor: pointer; transition: transform .22s ease, box-shadow .22s ease, border-color .22s ease; }
-  .news-more-hint { font-size: 12px; font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
+  .news-more-hint { font-size:var(--ts5); font-weight: 800; color: var(--navy); margin-top: 8px; display: inline-block; }
   .nmodal-backdrop {
     position: fixed; inset: 0; z-index: 100;
     background: rgba(31,43,123,0.72); backdrop-filter: blur(4px);
@@ -1056,16 +1056,16 @@
     display: flex; justify-content: space-between; align-items: flex-start; gap: 14px;
     border-bottom: 2px solid var(--gold);
   }
-  .nmodal-date { font-size: 12px; font-weight: 800; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 4px; }
-  .nmodal-title { font-size: 18px; font-weight: 900; line-height: 1.35; }
+  .nmodal-date { font-size:var(--ts5); font-weight: 800; letter-spacing: 0.08em; color: var(--gold-light); margin-bottom: 4px; }
+  .nmodal-title { font-size:var(--ts3); font-weight: 900; line-height: 1.35; }
   .nmodal-close {
     background: rgba(255,255,255,0.12); color: #fff; border: 0;
-    width: 34px; height: 34px; border-radius: 50%; font-size: 20px;
+    width: 34px; height: 34px; border-radius: 50%; font-size:var(--ts3);
     cursor: pointer; flex-shrink: 0; line-height: 1;
   }
   .nmodal-close:hover { background: var(--gold-light); color: #1f2b7b; }
   .nmodal-body { padding: 22px; overflow-y: auto; }
-  .nmodal-text { font-size: 14.5px; line-height: 1.75; color: #1e293b; white-space: pre-line; margin-bottom: 20px; }
+  .nmodal-text { font-size:var(--ts4); line-height: 1.75; color: #1e293b; white-space: pre-line; margin-bottom: 20px; }
   .nmodal-gallery { display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: 12px; align-items: start; }
   .nmodal-gallery img { width: 100%; height: auto; border-radius: 10px; border: 1px solid var(--line); display: block; object-fit: contain; background: #f5f7fa; }
   /* [2026-12-25] 뉴스 모달 — 사진 슬라이드(좌우 화살표) + 사진 아래 본문 바로 표시 */
@@ -1073,16 +1073,16 @@
   .nm-track { display: flex; transition: transform 0.3s ease; will-change: transform; }
   .nm-slide { flex: 0 0 100%; width: 100%; display: flex; align-items: center; justify-content: center; background: #f5f7fa; }
   .nm-slide img { display: block; max-width: 100%; max-height: min(54vh, 460px); width: auto; height: auto; object-fit: contain; margin: 0 auto; }
-  .nm-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(31,43,123,0.72); color: #fff; font-size: 28px; line-height: 0.9; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; padding: 0 0 4px; }
+  .nm-arrow { position: absolute; top: 50%; transform: translateY(-50%); width: 42px; height: 42px; border-radius: 50%; border: 0; background: rgba(31,43,123,0.72); color: #fff; font-size:var(--ts2); line-height: 0.9; cursor: pointer; display: flex; align-items: center; justify-content: center; z-index: 2; padding: 0 0 4px; }
   .nm-arrow:hover, .nm-arrow:focus-visible { background: #1f2b7b; color: #DBB857; }
   .nm-arrow.prev { left: 8px; }
   .nm-arrow.next { right: 8px; }
-  .nm-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(31,43,123,0.8); color: #fff; font-size: 12px; font-weight: 800; letter-spacing: 0.04em; border-radius: 999px; padding: 4px 9px; }
+  .nm-counter { position: absolute; right: 10px; bottom: 10px; background: rgba(31,43,123,0.8); color: #fff; font-size:var(--ts5); font-weight: 800; letter-spacing: 0.04em; border-radius: 999px; padding: 4px 9px; }
   .nm-dots { position: absolute; left: 50%; bottom: 12px; transform: translateX(-50%); display: flex; gap: 6px; }
   .nm-dot { width: 7px; height: 7px; border-radius: 50%; border: 0; padding: 0; background: rgba(31,43,123,0.3); cursor: pointer; }
   .nm-dot.active { background: #C59B27; box-shadow: 0 0 0 1px rgba(31,43,123,0.6); }
   .nm-carousel.single .nm-counter, .nm-carousel.single .nm-dots { display: none; }
-  @media (max-width: 768px) { .nm-slide img { max-height: 34vh; } .nm-arrow { width: 36px; height: 36px; font-size: 24px; } }
+  @media (max-width: 768px) { .nm-slide img { max-height: 34vh; } .nm-arrow { width: 36px; height: 36px; font-size:var(--ts2); } }
   .nmodal-foot {
     padding: 12px 22px; border-top: 1px solid var(--line); background: var(--surface);
     display: flex; justify-content: space-between; align-items: center; gap: 10px;
@@ -1107,7 +1107,7 @@
     background: #ffffff; border-color: var(--navy); color: var(--navy);
     box-shadow: 0 6px 18px rgba(31, 43, 123,0.16);
   }
-  .cc-toggle-label { font-size: 14.5px; font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: var(--navy); }
+  .cc-toggle-label { font-size:var(--ts4); font-weight: 900; letter-spacing: 0.06em; text-transform: uppercase; line-height: 1.45; color: var(--navy); }
   .cc-toggle:hover .cc-toggle-label, .cc-toggle:focus-visible .cc-toggle-label { color: var(--navy); }
   .cc-chevron {
     flex: none; width: 28px; height: 28px; display: inline-flex; align-items: center; justify-content: center;
@@ -1119,7 +1119,7 @@
   .contact-collab.open .cc-chevron { transform: rotate(180deg); }
   .cc-body { display: none; padding-top: 26px; }
   .contact-collab.open .cc-body { display: block; }
-  .contact-collab .cc-title { font-size: 21px; font-weight: 900; color: var(--navy); line-height: 1.35; margin: 0 0 20px; }
+  .contact-collab .cc-title { font-size:var(--ts2); font-weight: 900; color: var(--navy); line-height: 1.35; margin: 0 0 20px; }
   .contact-collab .rc-tabs { margin-top: 6px; }
   .contact-collab .rc-tab.active { background: var(--navy); color: #fff; border-color: var(--navy); }
   .contact-collab .rc-panel { box-shadow: 0 6px 20px rgba(31, 43, 123,0.06); }
@@ -1128,13 +1128,13 @@
   body.lang-ko #rc-recruit { display: none !important; }
   .rc-close-btn {
     padding: 8px 14px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1f2b7b; font-size: 13px; font-weight: 800; cursor: pointer;
+    background: #fff; color: #1f2b7b; font-size:var(--ts4); font-weight: 800; cursor: pointer;
   }
   .rc-close-btn:hover { background: #eef2f7; }
   .rc-tabs { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 24px; }
   .rc-tab {
     padding: 10px 20px; border-radius: 999px; border: 1.5px solid #cbd5e1;
-    background: #fff; color: #1f2b7b; font-size: 14px; font-weight: 800; cursor: pointer;
+    background: #fff; color: #1f2b7b; font-size:var(--ts4); font-weight: 800; cursor: pointer;
     transition: all 0.2s ease;
   }
   .rc-tab.active { background: #1f2b7b; color: #fff; border-color: #1f2b7b; }
@@ -1144,16 +1144,16 @@
   .rc-field { display: flex; flex-direction: column; gap: 6px; }
   .rc-field.full { grid-column: 1 / -1; }
   .rc-field[hidden] { display: none; }
-  .rc-hint { font-size: 12.5px; font-weight: 400; color: var(--muted); line-height: 1.5; }
-  .rc-field label { font-size: 13.5px; font-weight: 700; color: #1f2b7b; }
+  .rc-hint { font-size:var(--ts5); font-weight: 400; color: var(--muted); line-height: 1.5; }
+  .rc-field label { font-size:var(--ts5); font-weight: 700; color: #1f2b7b; }
   .rc-field input, .rc-field select, .rc-field textarea {
     width: 100%; padding: 11px 13px; border: 1px solid #cbd5e1; border-radius: 10px;
-    font-size: 14.5px; font-family: inherit; color: #0f172a; background: #f8fafc;
+    font-size:var(--ts4); font-family: inherit; color: #0f172a; background: #f8fafc;
   }
   .rc-field textarea { min-height: 96px; resize: vertical; }
   .rc-submit {
     margin-top: 20px; padding: 13px 28px; border-radius: 10px; border: 0;
-    background: #1f2b7b; color: #fff; font-size: 15px; font-weight: 800; cursor: pointer;
+    background: #1f2b7b; color: #fff; font-size:var(--ts4); font-weight: 800; cursor: pointer;
   }
   .rc-submit:hover, .rc-submit:focus-visible { background: #C59B27; color: #1f2b7b; }
   @media (max-width: 720px) { .rc-grid { grid-template-columns: 1fr; } }
@@ -1175,12 +1175,12 @@
     .brand img { height: 42px; }
     .nav-links { display: none; }
     .lang-switch { margin-left: auto; flex: none; border-color: #cbd5e1; }
-    .lang-btn { padding: 4px 7px; font-size: 12px; letter-spacing: 0; }
+    .lang-btn { padding: 4px 7px; font-size:var(--ts4); letter-spacing: 0; }
     .m-ig {
       display: inline-flex; align-items: center; justify-content: center;
       height: 28px; padding: 0 11px; border-radius: 999px;
       background: #fdc121; border: 1px solid #fdc121; color: #3b6dfc;
-      font-size: 12px; font-weight: 900; letter-spacing: -0.01em;
+      font-size:var(--ts5); font-weight: 900; letter-spacing: -0.01em;
       text-decoration: none; white-space: nowrap;
       box-shadow: 0 2px 8px rgba(253,193,33,0.42);
     }
@@ -1217,58 +1217,58 @@
     .m-drawer-head img { height: 32px; width: auto; display: block; aspect-ratio: 1200 / 360; }
     .m-drawer-close {
       width: 32px; height: 32px; border-radius: 50%; border: 1px solid var(--line);
-      background: #fff; color: var(--navy); font-size: 20px; line-height: 1; cursor: pointer;
+      background: #fff; color: var(--navy); font-size:var(--ts3); line-height: 1; cursor: pointer;
     }
     .m-drawer-links { display: flex; flex-direction: column; padding: 6px 0 0; }
     .m-drawer-links a {
       display: flex; align-items: baseline; gap: 12px;
       padding: 16px 20px; text-decoration: none; color: var(--navy);
-      font-size: 17px; font-weight: 900; letter-spacing: 0.08em;
+      font-size:var(--ts3); font-weight: 900; letter-spacing: 0.08em;
       border-bottom: 1px solid #e2e8f0;
     }
     .m-drawer-links a:active { background: #f5f7fa; }
     .m-drawer-links a .n {
-      font-size: 12px; font-weight: 900; letter-spacing: 0.1em; color: var(--navy);
+      font-size:var(--ts5); font-weight: 900; letter-spacing: 0.1em; color: var(--navy);
     }
     .m-drawer-note {
       margin: 4px 16px 0; padding: 14px 14px; border-radius: 12px;
       background: #f5f7fa; border: 1px solid var(--line);
     }
     .m-drawer-note-kicker {
-      font-size: 12px; font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
+      font-size:var(--ts5); font-weight: 900; letter-spacing: 0.14em; color: var(--navy);
       margin-bottom: 6px;
     }
-    .m-drawer-note p { font-size: 12px; line-height: 1.6; color: var(--muted); }
+    .m-drawer-note p { font-size:var(--ts5); line-height: 1.6; color: var(--muted); }
     .m-drawer-foot { margin-top: auto; padding: 18px 20px 24px; display: flex; flex-direction: column; gap: 12px; }
     .m-drawer-ig {
       display: flex; align-items: center; justify-content: center; min-height: 42px; height: auto;
       padding: 6px 12px; line-height: 1.3; text-align: center;
       border-radius: 999px; background: #fdc121; color: #3b6dfc;
-      font-size: 14px; font-weight: 900; text-decoration: none;
+      font-size:var(--ts5); font-weight: 900; text-decoration: none;
       box-shadow: 0 3px 12px rgba(253,193,33,0.42);
     }
-    .m-drawer-mail { font-size: 12.5px; color: var(--muted); text-align: center; letter-spacing: 0.02em; }
+    .m-drawer-mail { font-size:var(--ts5); color: var(--muted); text-align: center; letter-spacing: 0.02em; }
 
     /* ---------- section rhythm ---------- */
     section { padding: 38px 0; }
     section[id], #about-contact-tab, .contact-collab { scroll-margin-top: 72px; }
     .sec-head { margin-bottom: 18px; gap: 10px; }
-    .sec-kicker { font-size: 12px; letter-spacing: 0.12em; }
-    h2 { font-size: 21px; line-height: 1.32; }
-    .sec-sub { font-size: 13.5px; line-height: 1.65; margin-top: 9px; }
+    .sec-kicker { font-size:var(--ts5); letter-spacing: 0.12em; }
+    h2 { font-size:var(--ts2); line-height: 1.32; }
+    .sec-sub { font-size:var(--ts4); line-height: 1.65; margin-top: 9px; }
 
     /* ---------- hero ---------- */
     .hero-slider { border-bottom-width: 3px; }
     .hero-slider, .hero-slide.active { min-height: 0; }
     .hero-slide, .hero-slide.active { padding: 40px 0 34px; }
-    .eyebrow { font-size: 12px; letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 10px; }
-    h1, .hero-title { font-size: 25px; line-height: 1.32; margin-bottom: 12px; }
-    .hero-slide[data-slide="2"] .hero-title { font-size: 24px; line-height: 1.42; }
+    .eyebrow { font-size:var(--ts5); letter-spacing: 0.1em; line-height: 1.6; margin-bottom: 10px; }
+    h1, .hero-title { font-size:var(--ts1); line-height: 1.32; margin-bottom: 12px; }
+    .hero-slide[data-slide="2"] .hero-title { font-size:var(--ts1); line-height: 1.42; }
     .hero-slide[data-slide="2"] .hero-title .line-gap { height: 8px; }
-    .hero-quote { font-size: 20px; line-height: 1.42; margin-bottom: 12px; }
-    .hero-sub { font-size: 13.8px; line-height: 1.72; margin-bottom: 20px; max-width: none; }
+    .hero-quote { font-size:var(--ts2); line-height: 1.42; margin-bottom: 12px; }
+    .hero-sub { font-size:var(--ts4); line-height: 1.72; margin-bottom: 20px; max-width: none; }
     .hero-actions { gap: 8px; }
-    .hero-actions .btn-w, .hero-actions .btn-o { padding: 10px 17px; font-size: 12px; }
+    .hero-actions .btn-w, .hero-actions .btn-o { padding: 10px 17px; font-size:var(--ts4); }
     .hero-controls { margin-top: 22px; gap: 12px; }
     .hero-arrow { width: 32px; height: 32px; }
 
@@ -1288,105 +1288,105 @@
     }
     .vpanel-content { display: none; }
     .vpanel-top { text-shadow: 0 2px 8px rgba(0,0,0,0.55); }
-    .vpanel-num { font-size: 12px; letter-spacing: 0.1em; margin-bottom: 3px; }
+    .vpanel-num { font-size:var(--ts5); letter-spacing: 0.1em; margin-bottom: 3px; }
     .vpanel-title, .vpanel.active .vpanel-title {
-      font-size: 17px; white-space: normal; letter-spacing: 0.03em; line-height: 1.2;
+      font-size:var(--ts3); white-space: normal; letter-spacing: 0.03em; line-height: 1.2;
     }
-    .vpanel-sub { font-size: 12px; margin-top: 4px; line-height: 1.45; }
+    .vpanel-sub { font-size:var(--ts4); margin-top: 4px; line-height: 1.45; }
 
     /* ---------- news ---------- */
     .news-grid { gap: 12px; }
     #news-filters { gap: 5px; }
-    #news-filters .lang-btn { padding: 5px 10px; font-size: 12px; }
-    .news-card .news-title { font-size: 14.5px; }
+    #news-filters .lang-btn { padding: 5px 10px; font-size:var(--ts4); }
+    .news-card .news-title { font-size:var(--ts3); }
 
     /* ---------- core services / business ---------- */
     .core-grid { grid-template-columns: 1fr !important; gap: 10px !important; margin-bottom: 28px !important; }
     .biz-grid { border-top-width: 1px; }
     .biz-cell { padding: 18px 16px; }
-    .biz-cell h3 { font-size: 16.5px; line-height: 1.35; }
-    .biz-cell p { font-size: 13.8px; line-height: 1.72; }
+    .biz-cell h3 { font-size:var(--ts3); line-height: 1.35; }
+    .biz-cell p { font-size:var(--ts4); line-height: 1.72; }
     .biz-cats { grid-template-columns: 1fr 1fr; gap: 12px 14px; }
-    .biz-cat span { font-size: 12.5px; }
+    .biz-cat span { font-size:var(--ts5); }
 
     /* ---------- 3-way ---------- */
     .step-grid { gap: 12px; }
     .step-grid > div { padding: 18px 18px !important; border-radius: 12px !important; }
-    .step-grid > div > div:nth-child(2) { font-size: 16.5px !important; line-height: 1.35; }
+    .step-grid > div > div:nth-child(2) { font-size:var(--ts3) !important; line-height: 1.35; }
 
     /* ---------- iamregent showcase ---------- */
     .ig-split { gap: 20px; }
     .ig-mock { padding: 8px; border-radius: 14px; }
     .ig-mock-bar { padding: 2px 4px 8px; }
     .ig-feature { padding: 13px 0; gap: 12px; }
-    .ig-title { font-size: 15.5px; }
-    .ig-desc { font-size: 13.5px; line-height: 1.65; }
+    .ig-title { font-size:var(--ts3); }
+    .ig-desc { font-size:var(--ts4); line-height: 1.65; }
 
     /* ---------- about ---------- */
     .about-tabs { gap: 16px; margin-bottom: 16px; }
-    .about-tab { font-size: 12px; padding: 9px 0; }
+    .about-tab { font-size:var(--ts4); padding: 9px 0; }
     .about-panel + .about-panel { margin-top: 26px; padding-top: 22px; }
-    .about-subkicker { font-size: 12px; margin-bottom: 10px; }
-    .about-panel h3, .about-panel div[style*="font-size:19px"] { font-size: 17.5px !important; line-height: 1.4; }
+    .about-subkicker { font-size:var(--ts5); margin-bottom: 10px; }
+    .about-panel h3, .about-panel div[style*="font-size:19px"] { font-size:var(--ts3) !important; line-height: 1.4; }
     .greet-photo { float: none; width: 100%; max-width: 330px; margin: 0 0 18px 0; }
     .doc-split { grid-template-columns: 1fr !important; gap: 16px !important; }
     .doc-split .doc-photo { max-width: 280px; margin: 0 auto; }
     .doc-tags { gap: 6px; margin-top: 12px; }
-    .doc-tag { font-size: 12px; padding: 4px 10px; }
+    .doc-tag { font-size:var(--ts5); padding: 4px 10px; }
     .timeline { padding-left: 18px; margin-left: 4px; }
     .tl-item { padding-bottom: 20px; }
     .tl-item::before { left: -25px; width: 11px; height: 11px; }
-    .tl-year { font-size: 12px; }
-    .tl-title { font-size: 16px; line-height: 1.4; }
-    .tl-desc { font-size: 13.5px; line-height: 1.65; }
+    .tl-year { font-size:var(--ts5); }
+    .tl-title { font-size:var(--ts3); line-height: 1.4; }
+    .tl-desc { font-size:var(--ts4); line-height: 1.65; }
     .partner-cols { gap: 14px; }
     .p-group { padding: 16px; }
     .p-item { padding: 8px 0; overflow-wrap: break-word; }
-    .p-item strong { font-size: 13px; line-height: 1.45; }
-    .p-item span { font-size: 12px; line-height: 1.55; }
+    .p-item strong { font-size:var(--ts5); line-height: 1.45; }
+    .p-item span { font-size:var(--ts5); line-height: 1.55; }
 
     /* ---------- contact / collaboration ---------- */
     .contact-collab { margin-top: 26px; padding-top: 22px; }
     .cc-toggle { padding: 14px 14px; gap: 10px; border-radius: 10px; }
-    .cc-toggle-label { font-size: 12.5px; letter-spacing: 0.02em; line-height: 1.5; }
+    .cc-toggle-label { font-size:var(--ts4); letter-spacing: 0.02em; line-height: 1.5; }
     .cc-chevron { width: 26px; height: 26px; }
     .cc-body { padding-top: 18px; }
-    .contact-collab .cc-title { font-size: 17px; margin-bottom: 14px; }
+    .contact-collab .cc-title { font-size:var(--ts3); margin-bottom: 14px; }
     .rc-tabs { gap: 8px; margin-bottom: 16px; }
-    .rc-tab { font-size: 12.5px; padding: 9px 14px; }
+    .rc-tab { font-size:var(--ts4); padding: 9px 14px; }
     .rc-panel { padding: 16px; border-radius: 14px; }
     .rc-grid { gap: 12px; }
     .rc-field input, .rc-field select, .rc-field textarea {
-      font-size: 16px; padding: 11px 12px; border-radius: 9px;
+      font-size:var(--ts3); padding: 11px 12px; border-radius: 9px;
     }
     .rc-field textarea { min-height: 90px; }
-    .rc-submit { width: 100%; padding: 14px 18px; font-size: 14.5px; }
+    .rc-submit { width: 100%; padding: 14px 18px; font-size:var(--ts4); }
 
     /* ---------- footer ---------- */
     footer { padding: 40px 0 30px; }
     .foot-grid { gap: 22px; }
-    .foot-box p { font-size: 12px; overflow-wrap: break-word; }
-    .copy { font-size: 12px; gap: 4px; }
+    .foot-box p { font-size:var(--ts5); overflow-wrap: break-word; }
+    .copy { font-size:var(--ts5); gap: 4px; }
 
     /* ---------- news modal ---------- */
     .nmodal-backdrop { padding: 10px; }
     .nmodal { max-height: 92vh; border-radius: 13px; }
     .nmodal-head { padding: 14px 16px; }
-    .nmodal-title { font-size: 15.5px; }
+    .nmodal-title { font-size:var(--ts3); }
     .nmodal-body { padding: 16px; }
-    .nmodal-text { font-size: 14px; line-height: 1.72; }
+    .nmodal-text { font-size:var(--ts4); line-height: 1.72; }
     .nmodal-gallery { grid-template-columns: 1fr; gap: 10px; }
     .nmodal-foot { padding: 10px 14px; flex-wrap: wrap; }
-    .nmodal-foot .btn-o, .nmodal-foot .btn-w { padding: 9px 14px; font-size: 12px; }
+    .nmodal-foot .btn-o, .nmodal-foot .btn-w { padding: 9px 14px; font-size:var(--ts4); }
   }
 
   /* very small phones */
   @media (max-width: 360px) {
-    .m-ig { font-size: 12px; padding: 0 9px; }
-    .m-shop .nav-shop-btn { font-size: 12px; letter-spacing: 0.04em; }
-    .lang-btn { padding: 4px 5px; font-size: 12px; }
+    .m-ig { font-size:var(--ts5); padding: 0 9px; }
+    .m-shop .nav-shop-btn { font-size:var(--ts4); letter-spacing: 0.04em; }
+    .lang-btn { padding: 4px 5px; font-size:var(--ts4); }
     .brand img { height: 34px; }
-    h1, .hero-title { font-size: 24px; }
+    h1, .hero-title { font-size:var(--ts1); }
   }
 
   /* [한·태 화면 속 영문 = 아마존 폰트 · 2026-12-18] 영문 알파벳(A-Z, a-z)만 Inter로,
@@ -1413,7 +1413,7 @@
 
   /* ---------- 3개 언어 공통 타이포그래피 (영문 Amazon 스타일 그대로) ---------- */
   html[lang]{--ink:#1f2b7b;--muted:#526071}
-  html[lang] body{font-size:15px;line-height:1.6;letter-spacing:0;font-weight:400;color:#1f2b7b}
+  html[lang] body{font-size:var(--ts4);line-height:1.6;letter-spacing:0;font-weight:400;color:#1f2b7b}
   html[lang] h1,html[lang] .hero-title{font-weight:600;letter-spacing:-.01em;line-height:1.25}
   html[lang] h2{font-weight:600;letter-spacing:-.01em;line-height:1.3}
   html[lang] h3,html[lang] h4{font-weight:500;letter-spacing:0;line-height:1.4}
@@ -1447,8 +1447,8 @@
   html[lang="th"] .vc-visits{line-height:1.7 !important}
 
   /* 글자 크기·줄간격은 언어별 기존 기준 유지 (영문 설명 14px 균일 · 태국어 여유 줄간격) */
-  html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .p-item span{font-size:14px;line-height:1.6}
-  html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .p-item span{font-size:14px}
+  html[lang="en"] .news-desc,html[lang="en"] .tl-desc,html[lang="en"] .biz-cell p,html[lang="en"] .biz-cat span,html[lang="en"] .biz-sell-item span,html[lang="en"] .p-item span{font-size:var(--ts4);line-height:1.6}
+  html[lang="th"] .news-desc,html[lang="th"] .tl-desc,html[lang="th"] .biz-cell p,html[lang="th"] .biz-cat span,html[lang="th"] .biz-sell-item span,html[lang="th"] .p-item span{font-size:var(--ts4)}
   /* ============================================================
      [상단 메뉴 3개 언어 통일 · 2026-12-18] — KR / EN / TH 어느 언어에서도
      상단 메인 메뉴(NEWS · BUSINESS · SHOP · ABOUT · CONTACT) · SHOP 드롭다운 ·
@@ -1458,7 +1458,7 @@
   html body .nav-links > a,
   html body .nav-links .nav-shop-btn {
     font-family: 'Inter', 'Noto Sans', Arial, sans-serif !important;
-    font-size: 15px !important;
+    font-size:var(--ts4) !important;
     font-weight: 600 !important;
     letter-spacing: 0.04em !important;
     line-height: 1.6 !important;
@@ -1500,7 +1500,7 @@
   }
   html body .nav-shop-menu .nav-shop-item {
     font-family: 'Inter', 'Noto Sans', Arial, sans-serif !important;
-    font-size: 13px !important;
+    font-size:var(--ts4) !important;
     font-weight: 600 !important;
     letter-spacing: 0.04em !important;
     line-height: 1.6 !important;
@@ -1539,8 +1539,8 @@
     html[lang="ko"] body { word-break: keep-all; overflow-wrap: break-word; }
     .about-tabs { flex-wrap: wrap; overflow-x: visible; gap: 2px 18px; }
     .about-tab { padding: 8px 0; }
-    .sec-kicker, .about-subkicker { font-size: 12px; }
-    .eyebrow { font-size: 12px; }
+    .sec-kicker, .about-subkicker { font-size:var(--ts5); }
+    .eyebrow { font-size:var(--ts5); }
   }
 /* [KR-UNIFY-2026-12-18] 한국어 화면 통일 시작 */
 /* ============================================================
@@ -1639,12 +1639,12 @@ html[lang="ko"] #business .core-grid > div > div:nth-child(3) { word-break: keep
    문구·색·카드 패딩·마크업·BUSINESS AREAS는 변경 없음. keep-all(text-wrap:pretty)은 위 블록 그대로 유지. */
 #business .core-grid > div > div:nth-child(2) { line-height: 1.4 !important; font-weight: 500 !important; letter-spacing: normal !important; }
 #business .core-grid > div > div:nth-child(3) { line-height: 1.6 !important; font-weight: 400 !important; letter-spacing: normal !important; }
-html[lang="en"] #business .core-grid > div > div:nth-child(3) { font-size: 14px !important; line-height: 1.6 !important; }
+html[lang="en"] #business .core-grid > div > div:nth-child(3) { font-size:var(--ts4) !important; line-height: 1.6 !important; }
 html[lang="th"] #business .core-grid > div > div:nth-child(2) { line-height: 1.55 !important; }
-html[lang="th"] #business .core-grid > div > div:nth-child(3) { font-size: 14px !important; line-height: 1.65 !important; }
+html[lang="th"] #business .core-grid > div > div:nth-child(3) { font-size:var(--ts4) !important; line-height: 1.65 !important; }
 @media (max-width: 768px) {
-  #business .core-grid > div > div:nth-child(2) { font-size: 16.5px !important; }
-  html[lang="ko"] #business .core-grid > div > div:nth-child(3) { font-size: 13.8px !important; line-height: 1.72 !important; }
+  #business .core-grid > div > div:nth-child(2) { font-size:var(--ts3) !important; }
+  html[lang="ko"] #business .core-grid > div > div:nth-child(3) { font-size:var(--ts4) !important; line-height: 1.72 !important; }
 }
 </style>
 <style id="misswoo-top3-1225-css">
@@ -1794,11 +1794,11 @@ html.xmas-season .brand:focus-visible > img:not([data-role="gold-hover"]) { opac
 .util-sites { display: flex; align-items: center; gap: 16px; }
 .util-sites a {
   display: inline-flex; align-items: center; gap: 3px;
-  color: #526071; text-decoration: none; font-size: 12.5px; font-weight: 600;
+  color: #526071; text-decoration: none; font-size:var(--ts5); font-weight: 600;
   letter-spacing: .01em; line-height: 1; white-space: nowrap;
   transition: color .18s ease;
 }
-.util-sites a .u-arr { font-size: 12px; line-height: 1; color: #94A3B8; transition: color .18s ease, transform .18s ease; }
+.util-sites a .u-arr { font-size:var(--ts5); line-height: 1; color: #94A3B8; transition: color .18s ease, transform .18s ease; }
 .util-sites a:hover, .util-sites a:focus-visible { color: #1F2B7B; }
 .util-sites a:hover .u-arr, .util-sites a:focus-visible .u-arr { color: #C59B27; transform: translate(1px, -1px); }
 .util-sites a:focus-visible { outline: 2px solid #C59B27; outline-offset: 3px; border-radius: 4px; }
@@ -1856,14 +1856,14 @@ section[id] { scroll-margin-top: 90px; }
 .site-search-form > svg { flex: none; width: 20px; height: 20px; color: #1F2B7B; }
 .site-search-input {
   flex: 1 1 auto; min-width: 0; height: 100%; border: 0; outline: 0;
-  background: transparent; font: inherit; font-size: 16px; font-weight: 500; color: #1F2B7B;
+  background: transparent; font: inherit; font-size:var(--ts4); font-weight: 500; color: #1F2B7B;
 }
 .site-search-input::placeholder { color: #94A3B8; font-weight: 400; }
 .site-search-input::-webkit-search-cancel-button { display: none; }
 .site-search-close {
   flex: none; display: inline-flex; align-items: center; justify-content: center;
   width: 32px; height: 32px; border: 0; border-radius: 50%; background: transparent;
-  color: #526071; font-size: 20px; line-height: 1; cursor: pointer;
+  color: #526071; font-size:var(--ts3); line-height: 1; cursor: pointer;
   transition: background-color .15s ease, color .15s ease;
 }
 .site-search-close:hover, .site-search-close:focus-visible { background: #F1F5F9; color: #1F2B7B; }
@@ -1872,17 +1872,17 @@ section[id] { scroll-margin-top: 90px; }
 .ss-item {
   display: flex; align-items: baseline; gap: 10px; width: 100%;
   padding: 9px 10px; border: 0; border-radius: 8px; background: transparent;
-  text-align: left; font: inherit; font-size: 14px; font-weight: 500; color: #1F2B7B; cursor: pointer;
+  text-align: left; font: inherit; font-size:var(--ts4); font-weight: 500; color: #1F2B7B; cursor: pointer;
 }
 .ss-item:hover, .ss-item:focus-visible { background: #F8FAFC; color: #C59B27; }
-.ss-date { flex: none; font-size: 12px; font-weight: 600; color: #94A3B8; letter-spacing: .02em; }
+.ss-date { flex: none; font-size:var(--ts5); font-weight: 600; color: #94A3B8; letter-spacing: .02em; }
 .ss-title { flex: 1 1 auto; }
 .ss-arrow { flex: none; color: #C59B27; }
-.ss-hint { padding: 8px 10px; font-size: 13.5px; color: #526071; }
+.ss-hint { padding: 8px 10px; font-size:var(--ts5); color: #526071; }
 .ss-all {
   display: inline-flex; align-items: center; gap: 6px; margin: 6px 10px 0;
   padding: 7px 12px; border: 1px solid #C59B27; border-radius: 999px; background: #fff;
-  color: #1F2B7B; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer;
+  color: #1F2B7B; font: inherit; font-size:var(--ts5); font-weight: 600; cursor: pointer;
   transition: background-color .15s ease, color .15s ease;
 }
 .ss-all:hover, .ss-all:focus-visible { background: #C59B27; color: #1F2B7B; }
@@ -1891,11 +1891,11 @@ section[id] { scroll-margin-top: 90px; }
 #news-search-note {
   display: none; align-items: center; flex-wrap: wrap; gap: 8px 12px;
   margin: 0 0 14px; padding: 9px 12px; border: 1px solid #E2E8F0; border-left: 4px solid #C59B27;
-  border-radius: 8px; background: #F8FAFC; font-size: 13px; color: #1F2B7B;
+  border-radius: 8px; background: #F8FAFC; font-size:var(--ts5); color: #1F2B7B;
 }
 #news-search-note.show { display: flex; }
 #news-search-note b { font-weight: 700; }
-#news-search-note button { border: 0; background: transparent; color: #526071; font: inherit; font-size: 12.5px; font-weight: 600; cursor: pointer; text-decoration: underline; }
+#news-search-note button { border: 0; background: transparent; color: #526071; font: inherit; font-size:var(--ts5); font-weight: 600; cursor: pointer; text-decoration: underline; }
 #news-search-note button:hover { color: #C59B27; }
 
 /* ---------- 로고 호버 리프트 (대표 지시 #38083) — 기존 골드 반전은 그대로 ---------- */
@@ -1911,8 +1911,8 @@ section[id] { scroll-margin-top: 90px; }
   .util-bar { height: 30px; }
   .util-inner { height: 30px; gap: 10px; }
   .util-sites { gap: 10px; }
-  .util-sites a { font-size: 12px; }
-  .util-sites a .u-arr { font-size: 12px; }
+  .util-sites a { font-size:var(--ts5); }
+  .util-sites a .u-arr { font-size:var(--ts5); }
   .lang { gap: 6px; }
   .lang button { width: 22px; height: 22px; }
   .lang button svg { width: 22px; height: 22px; }
@@ -1929,7 +1929,7 @@ section[id] { scroll-margin-top: 90px; }
 @media (max-width: 390px) {
   .util-inner { gap: 8px; }
   .util-sites { gap: 8px; }
-  .util-sites a { font-size: 12px; }
+  .util-sites a { font-size:var(--ts5); }
 }
 </style>
 <style id="regent-font-lock-fta-css">
@@ -1956,7 +1956,7 @@ html[lang="en"] footer.fta,html[lang="en"] footer.fta *{font-family:'AmazonLatin
 html[lang="th"] footer.fta,html[lang="th"] footer.fta *{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important}
 
 /* 2) 바깥 틀 — #1F2B7B · 상단 골드 3px · 52px 0 38px · 14.5px / 1.5 */
-footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:14.5px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
+footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
 footer.fta .fta-in{display:block;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 18px}
 
 /* 3) 로고 — 흰색 REGENT 64px(54/42/34) · 골드 크로스페이드 + 위로 2px */
@@ -1979,43 +1979,43 @@ footer.fta .fta-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr
 footer.fta .fta-col{margin:0;padding:0} /* min-width:0 을 주지 않음 — 390px 에서 패밀리 사이트 select(min-width:210px) 가 1열 트랙을 210px 로 잡아 기존 4개 사이트와 같은 210 / 128 컬럼이 된다 */
 
 /* 5) 타이포그래피 */
-footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:13px;font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
-footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
-footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
+footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:var(--ts5);font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
+footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
 footer.fta .fta-mail:hover{color:#DBB857}
 footer.fta .fta-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:14.5px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
-footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
+footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
+footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
 footer.fta .fta-links li a:hover,footer.fta .fta-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75);text-underline-offset:3px}
-footer.fta .fta-links li.fta-pend{font-size:12px;font-weight:500;line-height:1.4;color:#E2E8F0}
-footer.fta .fta-links li.fta-pend small{font-size:12px;font-weight:400;color:#94A3B8}
+footer.fta .fta-links li.fta-pend{font-size:var(--ts5);font-weight:500;line-height:1.4;color:#E2E8F0}
+footer.fta .fta-links li.fta-pend small{font-size:var(--ts5);font-weight:400;color:#94A3B8}
 
 /* 6) 패밀리 사이트 드롭다운 */
-footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
+footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
 footer.fta .fta-select:hover,footer.fta .fta-select:focus{border-color:#C59B27;outline:none}
 footer.fta .fta-select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
 footer.fta .fta-select option{background:#FFFFFF;color:#1F2B7B}
 
 /* 7) 4열 브랜드 · SNS/액션 pill */
 footer.fta .fta-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-footer.fta .fta-brand{margin:0;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
-footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
-footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:12px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
+footer.fta .fta-brand{margin:0;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
+footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
+footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:var(--ts5);line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
 footer.fta .fta-sns{font-weight:500;transition:border-color .18s ease,color .18s ease}
 footer.fta .fta-sns:hover,footer.fta .fta-sns:focus-visible{border-color:#DBB857;color:#DBB857}
 footer.fta .fta-sns svg{display:block;flex:0 0 auto;width:15px;height:15px}
 footer.fta .fta-act{font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 footer.fta .fta-act:hover,footer.fta .fta-act:focus-visible{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
-footer.fta .fta-note{margin:0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;color:#94A3B8}
+footer.fta .fta-note{margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;color:#94A3B8}
 
 /* 8) 하단 바 — 저작권 · 약관 · 법인 */
-footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.5;color:#CBD5E1}
-footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
+footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;color:#CBD5E1}
+footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
 footer.fta .fta-legallink:hover{color:#DBB857}
-footer.fta .fta-sep{color:#64748B;font-size:12px;font-weight:400;line-height:1.5}
-footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-sep{color:#64748B;font-size:var(--ts5);font-weight:400;line-height:1.5}
+footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
 footer.fta .fta-biz b{color:#E2E8F0;font-weight:600 !important;margin-right:5px}
 footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
@@ -2032,8 +2032,8 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   footer.fta{padding:36px 0 28px}
   footer.fta .fta-in{padding:0 18px}
   footer.fta .fta-logo-row{margin-bottom:20px}
-  footer.fta .fta-mail{font-size:13.5px}
-  footer.fta .fta-biz{font-size:12px;line-height:1.75}
+  footer.fta .fta-mail{font-size:var(--ts4)}
+  footer.fta .fta-biz{font-size:var(--ts5);line-height:1.75}
 }
 @media (max-width:360px){ footer.fta .fta-logo-img{height:34px} }
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
@@ -2048,7 +2048,7 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   display: flex; align-items: baseline; gap: 12px; width: 100%; margin: 0;
   padding: 16px 20px; border: 0; border-bottom: 1px solid #e2e8f0; background: #fff;
   color: var(--navy); font-family: 'AmazonLatin','Inter','Noto Sans',Arial,Helvetica,sans-serif;
-  font-size: 17px; font-weight: 600; letter-spacing: 0.04em; line-height: 1.6;
+  font-size:var(--ts3); font-weight: 600; letter-spacing: 0.04em; line-height: 1.6;
   text-align: left; cursor: pointer; list-style: none; -webkit-tap-highlight-color: transparent;
 }
 .m-drawer-links summary.m-drawer-shop-btn::-webkit-details-marker { display: none; }
@@ -2058,13 +2058,13 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   transform: rotate(45deg) translateY(-2px); transition: transform 0.2s ease;
 }
 .m-drawer-links details.m-drawer-shop:not([open]) summary.m-drawer-shop-btn::after { transform: rotate(-45deg); }
-.m-drawer-links summary.m-drawer-shop-btn .n { font-size: 12px; font-weight: 600; letter-spacing: 1.05px; color: var(--navy); }
+.m-drawer-links summary.m-drawer-shop-btn .n { font-size:var(--ts5); font-weight: 600; letter-spacing: 1.05px; color: var(--navy); }
 .m-drawer-links summary.m-drawer-shop-btn:active { background: #f5f7fa; }
 .m-drawer-links .m-drawer-sub { display: flex; flex-direction: column; background: #f8fafc; }
 .m-drawer-links .m-drawer-sub a.m-drawer-subitem {
   display: flex; align-items: center; gap: 6px;
   padding: 12px 20px 12px 44px; border-bottom: 1px solid #e2e8f0; background: transparent;
-  font-size: 13.5px; font-weight: 600 !important; letter-spacing: 0.04em !important; line-height: 1.5 !important;
+  font-size:var(--ts4); font-weight: 600 !important; letter-spacing: 0.04em !important; line-height: 1.5 !important;
   color: var(--navy) !important; text-decoration: none;
 }
 .m-drawer-links .m-drawer-sub a.m-drawer-subitem .sub-k { font-weight: 700; letter-spacing: 0.08em; }
@@ -2080,16 +2080,16 @@ html[lang="th"] body .m-drawer-links .m-drawer-sub a.m-drawer-subitem { font-fam
    [2026-12-29] master-audit-fix-1229 — 최종감사 <12px 본문 복원 + 형제 크기 통일 (regent)
    · 의도적 소형 라벨(.sec-kicker, eyebrow, pill, 푸터 규격) 유지
    ============================================================================ */
-html[lang] .about-subkicker{font-size:12px}
-html[lang] .tl-year{font-size:12.5px}
-html[lang] .p-item strong{font-size:13px}
-html[lang] .p-item span{font-size:13px}
-#about-contact-tab .p-item span{font-size:12.5px}
-#iamregent-platform .ig-trust .ig-kicker2{font-size:12px}
+html[lang] .about-subkicker{font-size:var(--ts5)}
+html[lang] .tl-year{font-size:var(--ts5)}
+html[lang] .p-item strong{font-size:var(--ts5)}
+html[lang] .p-item span{font-size:var(--ts5)}
+#about-contact-tab .p-item span{font-size:var(--ts5)}
+#iamregent-platform .ig-trust .ig-kicker2{font-size:var(--ts5)}
 @media (max-width:768px){
-  html[lang] .p-item strong{font-size:13px}
-  html[lang] .p-item span{font-size:12.5px}
-  html[lang] .tl-year{font-size:12.5px}
+  html[lang] .p-item strong{font-size:var(--ts5)}
+  html[lang] .p-item span{font-size:var(--ts5)}
+  html[lang] .tl-year{font-size:var(--ts5)}
 }
 </style>
 <style id="v5-th-lh-1231">
@@ -2111,10 +2111,18 @@ html[lang="th"] .vpanel-sub,html[lang="th"] .vpanel-sub span{line-height:1.7 !im
 html[lang="th"] .step-grid > div > div:nth-child(2),html[lang="th"] .step-grid > div > div:nth-child(2) span{line-height:1.7 !important}
 html[lang="th"] .tl-title,html[lang="th"] .tl-title span{line-height:1.7 !important}
 html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7 !important}
-.rc-consent-lbl{ display:flex; align-items:flex-start; gap:9px; font-size:12.5px; line-height:1.65; color:#334155; cursor:pointer; }
+.rc-consent-lbl{ display:flex; align-items:flex-start; gap:9px; font-size:var(--ts5); line-height:1.65; color:#334155; cursor:pointer; }
 .rc-consent-lbl input{ flex:0 0 auto; width:18px; height:18px; margin:2px 0 0; accent-color:var(--navy,#1F2B7B); cursor:pointer; }
-.rc-consent-link{ background:none; border:0; padding:0; font:inherit; font-size:12.5px; font-weight:700; color:var(--navy,#1F2B7B); text-decoration:underline; cursor:pointer; }
+.rc-consent-link{ background:none; border:0; padding:0; font:inherit; font-size:var(--ts5); font-weight:700; color:var(--navy,#1F2B7B); text-decoration:underline; cursor:pointer; }
 .rc-consent .rc-hint{ display:block; margin-top:4px; }
+</style>
+<style id="type-scale-5tier-0101">
+/* [2027-01-01] 리젠트 홈페이지 폰트 크기 5단 안정화 — PC 32·24·18·15.5·14 / 모바일 26·20·16·15·14 (최소 14px) */
+html{--ts1:32px;--ts2:24px;--ts3:18px;--ts4:15.5px;--ts5:14px}
+@media (max-width:768px){html{--ts1:26px;--ts2:20px;--ts3:16px;--ts4:15px;--ts5:14px}}
+@media (max-width:768px){.site-search-input{font-size:var(--ts3)}}
+@media (max-width:768px){#news-filters .lang-btn{padding:5px 9px}}
+html .vc-visits{font-size:var(--ts5) !important}
 </style>
 </head>
 <body class="lang-ko">
@@ -2452,8 +2460,8 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
       <a class="btn-o" href="news/" style="text-decoration:none;display:inline-flex;align-items:center;"><span data-lang="ko">뉴스 아카이브</span><span data-lang="en">News archive</span><span data-lang="th">คลังข่าวสาร</span> <span style="margin-left:6px;">→</span></a>
     </div>
     <details class="news-all-links" style="margin-top:24px;border-top:1px solid var(--line);padding-top:16px;">
-      <summary style="cursor:pointer;font-size:14px;font-weight:800;color:var(--navy);letter-spacing:0.02em;"><span data-lang="ko">뉴스 전체 목록 (49건 · 개별 페이지)</span><span data-lang="en">All news list (49 · individual pages)</span><span data-lang="th">รายการข่าวทั้งหมด (49 รายการ · หน้าแยก)</span></summary>
-      <ul style="list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px;font-size:13.5px;line-height:1.7;">
+      <summary style="cursor:pointer;font-size:var(--ts4);font-weight:800;color:var(--navy);letter-spacing:0.02em;"><span data-lang="ko">뉴스 전체 목록 (49건 · 개별 페이지)</span><span data-lang="en">All news list (49 · individual pages)</span><span data-lang="th">รายการข่าวทั้งหมด (49 รายการ · หน้าแยก)</span></summary>
+      <ul style="list-style:none;margin:14px 0 0;padding:0;display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:6px 22px;font-size:var(--ts4);line-height:1.7;">
         <li><a href="news/20261225.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2026-12-25</b> · <span data-lang="ko">리젠트 인터내셔널, 한사모 댄스컴퍼니와 K-컬처 문화교류 협력 추진</span><span data-lang="en">Regent International Promotes K-Culture Cultural Exchange Cooperation with Hansamo Dance Company</span><span data-lang="th">Regent International ผลักดันความร่วมมือแลกเปลี่ยนวัฒนธรรม K-Culture กับ Hansamo Dance Company</span></a></li>
         <li><a href="news/26820.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2025-06-25</b> · <span data-lang="ko">Cosmoprof CBE ASEAN 2025 방콕 참가</span><span data-lang="en">Cosmoprof CBE ASEAN 2025 Bangkok</span><span data-lang="th">Cosmoprof CBE ASEAN 2025 กรุงเทพฯ</span></a></li>
         <li><a href="news/26819.html" style="color:var(--muted);text-decoration:none;"><b style="color:var(--navy);font-weight:800;">2025-02-24</b> · <span data-lang="ko">리젠트 x MODERN Pilates International</span><span data-lang="en">Regent x MODERN Pilates International</span><span data-lang="th">Regent International x MODERN Pilates International</span></a></li>
@@ -2517,40 +2525,40 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
       </div>
     </div>
 
-    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
+    <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
       <span data-lang="ko">CORE SERVICES · 주요 업무</span>
       <span data-lang="en">CORE SERVICES</span>
       <span data-lang="th">บริการหลัก</span>
     </div>
     <div class="core-grid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:10px;margin-bottom:34px;">
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">01 · CONSULTING</div>
-        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">시장 분석 · 진출 전략</span><span data-lang="en">Market Analysis &amp; Entry</span><span data-lang="th">วิเคราะห์ตลาด · กลยุทธ์</span></div>
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 진출 전략 자문</span><span data-lang="en">Thailand market entry strategy</span><span data-lang="th">ที่ปรึกษากลยุทธ์เจาะตลาดไทย</span></div>
+        <div style="font-size:var(--ts5);font-weight:900;color:var(--navy);letter-spacing:0.08em;">01 · CONSULTING</div>
+        <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">시장 분석 · 진출 전략</span><span data-lang="en">Market Analysis &amp; Entry</span><span data-lang="th">วิเคราะห์ตลาด · กลยุทธ์</span></div>
+        <div style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">태국 시장 진출 전략 자문</span><span data-lang="en">Thailand market entry strategy</span><span data-lang="th">ที่ปรึกษากลยุทธ์เจาะตลาดไทย</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">02 · TRADE</div>
-        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 · 통관 대행</span><span data-lang="en">Import &amp; Customs</span><span data-lang="th">นำเข้า · พิธีการศุลกากร</span></div>
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–태국 직영 수입 · 통관 실행</span><span data-lang="en">Direct Korea–Thailand import &amp; clearance</span><span data-lang="th">นำเข้าและเดินพิธีการไทย–เกาหลีโดยตรง</span></div>
+        <div style="font-size:var(--ts5);font-weight:900;color:var(--navy);letter-spacing:0.08em;">02 · TRADE</div>
+        <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">수출입 · 통관 대행</span><span data-lang="en">Import &amp; Customs</span><span data-lang="th">นำเข้า · พิธีการศุลกากร</span></div>
+        <div style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">한국–태국 직영 수입 · 통관 실행</span><span data-lang="en">Direct Korea–Thailand import &amp; clearance</span><span data-lang="th">นำเข้าและเดินพิธีการไทย–เกาหลีโดยตรง</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">03 · LICENSING</div>
-        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 인허가 대행</span><span data-lang="en">Thailand Licensing</span><span data-lang="th">ขึ้นทะเบียน · <span class="ksf-nowrap">ใบอนุญาตไทย</span></span></div>
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FDA · 인증 허가 및 품목 신고</span><span data-lang="en">FDA, certifications &amp; product filings</span><span data-lang="th">ดำเนินการ อย. ใบรับรอง และจดแจ้งสินค้า</span></div>
+        <div style="font-size:var(--ts5);font-weight:900;color:var(--navy);letter-spacing:0.08em;">03 · LICENSING</div>
+        <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">태국 인허가 대행</span><span data-lang="en">Thailand Licensing</span><span data-lang="th">ขึ้นทะเบียน · <span class="ksf-nowrap">ใบอนุญาตไทย</span></span></div>
+        <div style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FDA · 인증 허가 및 품목 신고</span><span data-lang="en">FDA, certifications &amp; product filings</span><span data-lang="th">ดำเนินการ อย. ใบรับรอง และจดแจ้งสินค้า</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
-        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">온·오프라인 판로 개척</span><span data-lang="en">Omnichannel Distribution</span><span data-lang="th">ขยายช่องทางขาย</span></div>
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">유통처 매칭 · <span class="ksf-nowrap">온·오프라인</span> 판매</span><span data-lang="en">Buyer matching, online &amp; offline sales</span><span data-lang="th">จับคู่ผู้จัดจำหน่าย ขายออนไลน์และออฟไลน์</span></div>
+        <div style="font-size:var(--ts5);font-weight:900;color:var(--navy);letter-spacing:0.08em;">04 · DISTRIBUTION</div>
+        <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">온·오프라인 판로 개척</span><span data-lang="en">Omnichannel Distribution</span><span data-lang="th">ขยายช่องทางขาย</span></div>
+        <div style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">유통처 매칭 · <span class="ksf-nowrap">온·오프라인</span> 판매</span><span data-lang="en">Buyer matching, online &amp; offline sales</span><span data-lang="th">จับคู่ผู้จัดจำหน่าย ขายออนไลน์และออฟไลน์</span></div>
       </div>
       <div style="background:#fff;border:1px solid var(--line);padding:16px 18px;">
-        <div style="font-size:12.5px;font-weight:900;color:var(--navy);letter-spacing:0.08em;">05 · MARKETING</div>
-        <div style="font-size:18px;font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">SNS · 현지 마케팅</span><span data-lang="en">SNS &amp; Local Marketing</span><span data-lang="th">การตลาด · <span class="ksf-nowrap">โซเชียลมีเดีย</span></span></div>
-        <div style="font-size:13.5px;color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FB·IG·TikTok 운영 · CS · 인플루언서 협업</span><span data-lang="en">FB·IG·TikTok ops, CS &amp; influencer partnerships</span><span data-lang="th">ดูแล FB·IG·TikTok CS และร่วมงานอินฟลูเอนเซอร์</span></div>
+        <div style="font-size:var(--ts5);font-weight:900;color:var(--navy);letter-spacing:0.08em;">05 · MARKETING</div>
+        <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin:6px 0;"><span data-lang="ko">SNS · 현지 마케팅</span><span data-lang="en">SNS &amp; Local Marketing</span><span data-lang="th">การตลาด · <span class="ksf-nowrap">โซเชียลมีเดีย</span></span></div>
+        <div style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.6;"><span data-lang="ko">FB·IG·TikTok 운영 · CS · 인플루언서 협업</span><span data-lang="en">FB·IG·TikTok ops, CS &amp; influencer partnerships</span><span data-lang="th">ดูแล FB·IG·TikTok CS และร่วมงานอินฟลูเอนเซอร์</span></div>
       </div>
     </div>
 
-    <div style="font-size:14px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
+    <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;">
       <span data-lang="ko">BUSINESS AREAS · 사업 영역</span>
       <span data-lang="en">BUSINESS AREAS · 4 CORE SECTORS</span>
       <span data-lang="th">4 กลุ่มธุรกิจหลัก</span>
@@ -2591,10 +2599,10 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           <span data-lang="th">โครงการพิเศษ: การตลาดร่วม 3-Way เชื่อมโรงพยาบาล แพทย์ และผลิตภัณฑ์</span>
         </h2>
       </div>
-      <span style="font-size:12px;font-weight:800;background:#1f2b7b;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
+      <span style="font-size:var(--ts5);font-weight:800;background:#1f2b7b;color:var(--gold-light);padding:6px 14px;border-radius:999px;">PROVEN SUCCESS CASE</span>
     </div>
 
-    <p style="font-size:15px;color:var(--muted);max-width:860px;line-height:1.75;margin-bottom:24px;">
+    <p style="font-size:var(--ts4);color:var(--muted);max-width:860px;line-height:1.75;margin-bottom:24px;">
       <span data-lang="ko">한국 성형외과·피부과 의사가 직접 개발한 스킨케어 제품(화장품·스킨부스터 등)을 중심으로, 태국 현지에서 <strong>병원 · 의사 · 제품을 하나로 잇는 3-Way 공동 마케팅</strong>을 전개합니다. 이미 태국 시장에서 성공 사례를 만들어 온 검증된 모델로, 제품 매출 증대와 외국인 환자 유치를 동시에 이끌어 냅니다.</span>
       <span data-lang="en">Built around skincare products (cosmetics, skin boosters, and clinical formulas) developed directly by Korean plastic surgeons and dermatologists, this signature model delivers 3-Way Joint Marketing uniting hospital, physician, and product in Thailand—driving both product sales and inbound medical tourism.</span>
       <span data-lang="th">โครงการเฉพาะที่มุ่งเน้นผลิตภัณฑ์สกินแคร์ (เวชสำอาง สกินบูสเตอร์ ฯลฯ) ซึ่งพัฒนาโดยศัลยแพทย์และแพทย์ผิวหนังชาวเกาหลี ร่วมขับเคลื่อนการตลาดร่วม 3-Way ที่ผสานโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันในประเทศไทย พร้อมส่งเสริมทั้งยอดขายผลิตภัณฑ์และการท่องเที่ยวเชิงการแพทย์</span>
@@ -2602,28 +2610,28 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
 
     <div class="step-grid">
       <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 01 · BRAND &amp; CLINIC ALIGNMENT</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">자체 브랜드 + 병원·원장님 스토리텔링</span><span data-lang="en">Proprietary Brand + Hospital &amp; Physician Storytelling</span><span data-lang="th">แบรนด์ของเรา + การเล่าเรื่องของโรงพยาบาลและแพทย์</span></div>
-        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">“한국 원장님이 직접 개발하고 실제 병원에서 시술·사용하는 브랜드”라는 신뢰 구조를 태국어로 정교하게 현지화합니다.</span><span data-lang="en">Localizing into Thai the high-trust story of a brand developed by Korean physicians and used in their own practice.</span><span data-lang="th">ถ่ายทอดเรื่องราวความน่าเชื่อถือของแบรนด์ที่แพทย์เกาหลีพัฒนาขึ้นและใช้จริงในโรงพยาบาลให้ผู้บริโภคไทยเข้าใจ</span></p>
+        <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 01 · BRAND &amp; CLINIC ALIGNMENT</div>
+        <div style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">자체 브랜드 + 병원·원장님 스토리텔링</span><span data-lang="en">Proprietary Brand + Hospital &amp; Physician Storytelling</span><span data-lang="th">แบรนด์ของเรา + การเล่าเรื่องของโรงพยาบาลและแพทย์</span></div>
+        <p style="font-size:var(--ts4);color:#526071;line-height:1.7;"><span data-lang="ko">“한국 원장님이 직접 개발하고 실제 병원에서 시술·사용하는 브랜드”라는 신뢰 구조를 태국어로 정교하게 현지화합니다.</span><span data-lang="en">Localizing into Thai the high-trust story of a brand developed by Korean physicians and used in their own practice.</span><span data-lang="th">ถ่ายทอดเรื่องราวความน่าเชื่อถือของแบรนด์ที่แพทย์เกาหลีพัฒนาขึ้นและใช้จริงในโรงพยาบาลให้ผู้บริโภคไทยเข้าใจ</span></p>
       </div>
       <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 02 · FDA &amp; CONTENT PRODUCTION</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">태국 FDA 인허가 · 통합 홍보 콘텐츠 제작</span><span data-lang="en">Thai FDA Registration &amp; Integrated Content Production</span><span data-lang="th">การขึ้นทะเบียน อย. ไทย · สื่อโปรโมตแบบครบวงจร</span></div>
-        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">제품의 태국 FDA 인허가 및 수입자 지정과 함께, SNS 홍보에 활용할 병원·의사의 이미지와 제품을 하나로 녹여낸 통합 홍보 콘텐츠를 제작합니다.</span><span data-lang="en">Completing Thai FDA registration and importer designation alongside unified SNS promotional materials that seamlessly combine the hospital, physician, and product.</span><span data-lang="th">จดแจ้ง อย. ไทย ควบคู่กับการผลิตสื่อโปรโมตบนโซเชียลมีเดียที่ผสานภาพลักษณ์ของโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันอย่างลงตัว</span></p>
+        <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 02 · FDA &amp; CONTENT PRODUCTION</div>
+        <div style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">태국 FDA 인허가 · 통합 홍보 콘텐츠 제작</span><span data-lang="en">Thai FDA Registration &amp; Integrated Content Production</span><span data-lang="th">การขึ้นทะเบียน อย. ไทย · สื่อโปรโมตแบบครบวงจร</span></div>
+        <p style="font-size:var(--ts4);color:#526071;line-height:1.7;"><span data-lang="ko">제품의 태국 FDA 인허가 및 수입자 지정과 함께, SNS 홍보에 활용할 병원·의사의 이미지와 제품을 하나로 녹여낸 통합 홍보 콘텐츠를 제작합니다.</span><span data-lang="en">Completing Thai FDA registration and importer designation alongside unified SNS promotional materials that seamlessly combine the hospital, physician, and product.</span><span data-lang="th">จดแจ้ง อย. ไทย ควบคู่กับการผลิตสื่อโปรโมตบนโซเชียลมีเดียที่ผสานภาพลักษณ์ของโรงพยาบาล แพทย์ และผลิตภัณฑ์เข้าด้วยกันอย่างลงตัว</span></p>
       </div>
       <div class="sp-step" style="background:#fff;border:1px solid #e2e8f0;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; KEY DOCTOR</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">공동 SNS 확산 · 태국 Key Doctor 세미나</span><span data-lang="en">Joint SNS Expansion &amp; Thai Key Doctor Seminars</span><span data-lang="th">ขยายผลบน SNS ร่วมกัน · สัมมนา Key Doctor ในไทย</span></div>
-        <p style="font-size:15px;color:#526071;line-height:1.7;"><span data-lang="ko">태국 의사 리뷰·학술 세미나·MOU 및 Facebook·Instagram·TikTok 마케팅으로 제품과 원장님·병원 인지도를 함께 끌어올립니다.</span><span data-lang="en">Building awareness for the product, the physician, and the hospital through Thai physician reviews, academic seminars, MOUs, and Facebook·Instagram·TikTok marketing.</span><span data-lang="th">สร้างการรับรู้ร่วมกันทั้งผลิตภัณฑ์ แพทย์ และโรงพยาบาล ผ่านรีวิวจากแพทย์ไทย งานสัมมนาวิชาการ พิธีลงนาม MOU และการตลาดบน Facebook·Instagram·TikTok</span></p>
+        <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.08em;color:#1f2b7b;margin-bottom:8px;">STEP 03 · 3-WAY SNS &amp; KEY DOCTOR</div>
+        <div style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;color:#1f2b7b;"><span data-lang="ko">공동 SNS 확산 · 태국 Key Doctor 세미나</span><span data-lang="en">Joint SNS Expansion &amp; Thai Key Doctor Seminars</span><span data-lang="th">ขยายผลบน SNS ร่วมกัน · สัมมนา Key Doctor ในไทย</span></div>
+        <p style="font-size:var(--ts4);color:#526071;line-height:1.7;"><span data-lang="ko">태국 의사 리뷰·학술 세미나·MOU 및 Facebook·Instagram·TikTok 마케팅으로 제품과 원장님·병원 인지도를 함께 끌어올립니다.</span><span data-lang="en">Building awareness for the product, the physician, and the hospital through Thai physician reviews, academic seminars, MOUs, and Facebook·Instagram·TikTok marketing.</span><span data-lang="th">สร้างการรับรู้ร่วมกันทั้งผลิตภัณฑ์ แพทย์ และโรงพยาบาล ผ่านรีวิวจากแพทย์ไทย งานสัมมนาวิชาการ พิธีลงนาม MOU และการตลาดบน Facebook·Instagram·TikTok</span></p>
       </div>
       <div class="sp-step sp-dark" style="background:#1f2b7b;color:#fff;border-radius:14px;padding:24px 26px;">
-        <div style="font-size:12.5px;font-weight:900;letter-spacing:0.08em;color:#DBB857;margin-bottom:8px;">STEP 04 · PROVEN DUAL OUTCOME</div>
-        <div style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">브랜드 인지도 향상 &gt; 외국인 환자 유치 달성 &gt; 매출 확대</span><span data-lang="en">Brand Awareness &gt; International Patient Attraction &gt; Revenue Growth</span><span data-lang="th">สร้างการรับรู้แบรนด์ &gt; ดึงดูดผู้ป่วยต่างชาติ &gt; ยอดขายเติบโต</span></div>
-        <p style="font-size:15px;color:#cbd5e1;line-height:1.7;"><span data-lang="ko">태국 클리닉·리테일 납품 매출 증대와 함께, 원장님 진료를 찾아 한국을 찾는 태국 환자 유치를 동시에 실현합니다.</span><span data-lang="en">Growing product sales through Thai clinics and retail channels while bringing Thai patients to your clinic in Korea.</span><span data-lang="th">ขยายยอดขายผลิตภัณฑ์ในคลินิกและช่องทางค้าปลีกในไทย ควบคู่กับการส่งต่อลูกค้าชาวไทยเข้ารับการรักษากับแพทย์เจ้าของแบรนด์ที่เกาหลี</span></p>
+        <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.08em;color:#DBB857;margin-bottom:8px;">STEP 04 · PROVEN DUAL OUTCOME</div>
+        <div style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;"><span data-lang="ko">브랜드 인지도 향상 &gt; 외국인 환자 유치 달성 &gt; 매출 확대</span><span data-lang="en">Brand Awareness &gt; International Patient Attraction &gt; Revenue Growth</span><span data-lang="th">สร้างการรับรู้แบรนด์ &gt; ดึงดูดผู้ป่วยต่างชาติ &gt; ยอดขายเติบโต</span></div>
+        <p style="font-size:var(--ts4);color:#cbd5e1;line-height:1.7;"><span data-lang="ko">태국 클리닉·리테일 납품 매출 증대와 함께, 원장님 진료를 찾아 한국을 찾는 태국 환자 유치를 동시에 실현합니다.</span><span data-lang="en">Growing product sales through Thai clinics and retail channels while bringing Thai patients to your clinic in Korea.</span><span data-lang="th">ขยายยอดขายผลิตภัณฑ์ในคลินิกและช่องทางค้าปลีกในไทย ควบคู่กับการส่งต่อลูกค้าชาวไทยเข้ารับการรักษากับแพทย์เจ้าของแบรนด์ที่เกาหลี</span></p>
       </div>
     </div>
 
-    <div class="sp-flow" style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:13px;font-weight:800;color:#0f172a;">
+    <div class="sp-flow" style="margin-top:16px;padding:14px 18px;background:#fff;border:1px solid #e2e8f0;border-radius:12px;display:flex;flex-wrap:wrap;align-items:center;justify-content:center;gap:10px;font-size:var(--ts5);font-weight:800;color:#0f172a;">
       <span style="background:#f5f7fa;color:#1f2b7b;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🏥 자체 브랜드 보유 병원 · 원장님</span><span data-lang="en">🏥 Brand-Owning Hospital &amp; Doctor</span><span data-lang="th">🏥 โรงพยาบาลและแพทย์เจ้าของแบรนด์</span></span>
       <span style="color:#1f2b7b;">+</span>
       <span style="background:#f5f7fa;color:#1f2b7b;padding:5px 12px;border-radius:8px;"><span data-lang="ko">🧴 자체 의료기기 · 화장품</span><span data-lang="en">🧴 Proprietary Device / Cosmeceuticals</span><span data-lang="th">🧴 เครื่องมือแพทย์ / เวชสำอางของคลินิก</span></span>
@@ -2651,9 +2659,9 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           <img src="iamregent-h-trim.png?v=4" alt="iamregent">
           <div class="gs-logo-cap">iamregent · ONLINE MALL</div>
         </div>
-        <p style="font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
+        <p style="font-size:var(--ts4);font-weight:800;color:var(--navy);line-height:1.75;border-left:3px solid #fdc121;padding-left:13px;margin:0 0 16px;"><span data-lang="ko">태국 내 유통 채널과 물류를 그대로 이어받아, 이제는 소비자에게 직접 다가갑니다.</span><span data-lang="en">Building directly on our distribution channels and logistics in Thailand, we now reach consumers directly.</span><span data-lang="th">ต่อยอดช่องทางการจัดจำหน่ายและโลจิสติกส์ในไทย เพื่อเข้าถึงผู้บริโภคโดยตรง</span></p>
 
-        <p style="font-size:14.5px;line-height:1.7;color:var(--muted);">
+        <p style="font-size:var(--ts4);line-height:1.7;color:var(--muted);">
           <span data-lang="ko">아이엠리젠트(iamregent)는 태국 10~30대의 니즈를 리서치해 수요가 높은 K-라이프스타일 제품을 엄선해 선보이는 쌍방향 온라인 쇼핑 플랫폼입니다. 직접 엄선해 판매하는 일반 판매, 공동구매를 포함해 고객이 원하는 제품을 직접 요청해 구매하는 맞춤 판매, 그리고 브랜드가 직접 입점해 판매하는 세 가지 방식으로 운영됩니다.</span>
           <span data-lang="en">iamregent is a two-way online shopping platform that curates high-demand K-Lifestyle products based on local research into Thai Gen Z and Millennial consumers. It operates through three channels: direct sales of curated items, customer-requested purchases including group buys, and brand-run storefronts.</span>
           <span data-lang="th">iamregent คือแพลตฟอร์มช้อปปิ้งออนไลน์แบบสองทางที่คัดสรรสินค้า K-Lifestyle ยอดนิยมจากผลการวิจัยความต้องการของผู้บริโภคไทยกลุ่ม Gen Z และ Millennials โดยดำเนินงาน 3 ช่องทาง ได้แก่ การขายสินค้าคัดสรรโดยตรง การสั่งซื้อตามคำขอลูกค้าพร้อมระบบซื้อร่วมกัน และการเปิดพื้นที่ให้แบรนด์เกาหลีเข้ามาขายโดยตรง</span>
@@ -2740,7 +2748,7 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           <div class="gs-logo-cap">Goeunshop · WAREHOUSE OUTLET</div>
         </div>
 
-        <p style="font-size:14.5px;line-height:1.7;color:var(--muted);margin-top:20px;">
+        <p style="font-size:var(--ts4);line-height:1.7;color:var(--muted);margin-top:20px;">
           <span data-lang="ko">고은이네(Goeunshop)는 방콕 근교 330~400㎡ 규모 한국식 창고형 아웃렛(Korean-Style Warehouse Outlet)입니다. 싸고 많이 파는 창고형 전략으로 의류(남성, 여성, 아동), 잡화(가방, 구두, 액세서리), 화장품·건강기능식품, 어린이 장난감, 한국 길거리 음식까지 한 번에 둘러보는 온 가족 쇼핑 매장입니다. www.goeunshop.com에서는 온라인 쿠폰을 발행해 매장 방문 혜택을 더합니다.</span>
           <span data-lang="en">Goeunshop is a 330–400㎡ Korean-style warehouse outlet in greater Bangkok built on a high-volume, value-pricing strategy: a one-stop destination for apparel (men, women, kids), general goods (bags, shoes, accessories), cosmetics &amp; supplements, children's toys, and <span class="ksf-nowrap">K-Street Food</span> — a whole-family shopping experience under one roof. Online coupons from www.goeunshop.com give customers another reason to visit in person.</span>
           <span data-lang="th">Goeunshop คือเอาท์เล็ตสไตล์โกดังสินค้าเกาหลีขนาด 330–400 ตร.ม. ในเขตปริมณฑลของกรุงเทพฯ ที่ดำเนินกลยุทธ์ราคาประหยัดและขายปริมาณมาก ครบทั้งเสื้อผ้า (ชาย หญิง เด็ก) สินค้าทั่วไป (กระเป๋า รองเท้า เครื่องประดับ) เครื่องสำอางและอาหารเสริมเพื่อสุขภาพ ของเล่นเด็ก และ <span class="ksf-nowrap">K-Street Food</span> ในที่เดียวสำหรับทั้งครอบครัว พร้อมคูปองออนไลน์จาก www.goeunshop.com ที่มอบสิทธิพิเศษเมื่อมาใช้บริการที่ร้าน</span>
@@ -2815,35 +2823,35 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
     <div class="about-panel active" id="about-style">
       <div class="about-subkicker">01 · REGENT STYLE</div>
       <div class="ab-slogan" style="background:#1f2b7b;color:#fff;padding:26px 28px;margin-bottom:20px;border-left:4px solid var(--gold-light);">
-        <div style="font-size:12px;font-weight:800;letter-spacing:0.14em;color:var(--gold-light);margin-bottom:6px;">SLOGAN · MISSION &amp; VISION</div>
-        <div style="font-size:19px;font-weight:900;line-height:1.5;margin-bottom:8px;">
+        <div style="font-size:var(--ts5);font-weight:800;letter-spacing:0.14em;color:var(--gold-light);margin-bottom:6px;">SLOGAN · MISSION &amp; VISION</div>
+        <div style="font-size:var(--ts3);font-weight:900;line-height:1.5;margin-bottom:8px;">
           <span data-lang="ko">“태국 시장의 막막한 순간, 혼자 넘기 힘든 현지의 벽, Regent가 길로 만듭니다.<span style="display:block;height:8px;"></span>도움이 필요한 바로 그 순간, 가장 든든한 파트너 Regent.”</span>
           <span data-lang="en">“When the Thai market feels uncertain and local barriers seem insurmountable, Regent turns obstacles into pathways.<span style="display:block;height:8px;"></span>At the exact moment you need support, your most dependable partner is Regent.”</span>
           <span data-lang="th">“เมื่อตลาดไทยดูซับซ้อนและเต็มไปด้วยอุปสรรค Regent International พร้อมเปลี่ยนทุกอุปสรรคให้เป็นเส้นทาง<span style="display:block;height:8px;"></span>ในช่วงเวลาที่คุณต้องการการสนับสนุน พันธมิตรที่คุณไว้วางใจได้ที่สุดคือ Regent International”</span>
         </div>
-        <div style="font-size:13px;color:#cbd5e1;">Beautiful &amp; Health / Bright &amp; Happy in your Life</div>
+        <div style="font-size:var(--ts5);color:#cbd5e1;">Beautiful &amp; Health / Bright &amp; Happy in your Life</div>
       </div>
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:16px;margin-bottom:22px;">
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
-          <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">MISSION</div>
+          <p style="font-size:var(--ts4);color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">건강과 아름다움을 통해 고객에게 자신감과 행복을 전달합니다.</span>
             <span data-lang="en">Delivering confidence and happiness to clients through health and beauty.</span>
             <span data-lang="th">ส่งมอบความมั่นใจและความสุขให้แก่ลูกค้าผ่านสุขภาพและความงาม</span>
           </p>
         </div>
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
-          <p style="font-size:15.5px;color:var(--navy);font-weight:600;line-height:1.65;">
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">VISION</div>
+          <p style="font-size:var(--ts4);color:var(--navy);font-weight:600;line-height:1.65;">
             <span data-lang="ko">진정한 Wellness를 통해 삶의 생동감을 깨우고, 고객의 내일을 밝은 희망으로 채웁니다.</span>
             <span data-lang="en">Awakening vitality through true wellness and filling tomorrow with bright hope.</span>
             <span data-lang="th">ปลุกพลังชีวิตผ่าน Wellness ที่แท้จริง และเติมเต็มวันพรุ่งนี้ด้วยความหวังที่สดใส</span>
           </p>
         </div>
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;">
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.12em;color:var(--navy);margin-bottom:6px;">OVERVIEW</div>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;">
             <span data-lang="ko"><strong>리젠트 인터내셔널 (REGENT INTERNATIONAL)</strong><br>한국 법인 설립: 2009. 07. 07<br>태국 법인 설립: 2023. 04. 25</span>
             <span data-lang="en"><strong>REGENT INTERNATIONAL</strong><br>Korea Corporation — Established July 7, 2009<br>Thailand Corporation — Established April 25, 2023</span>
             <span data-lang="th"><strong>REGENT INTERNATIONAL</strong><br>นิติบุคคลในเกาหลี: ก่อตั้ง 7 กรกฎาคม 2009<br>นิติบุคคลในไทย: ก่อตั้ง 25 เมษายน 2023</span>
@@ -2851,13 +2859,13 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
         </div>
       </div>
 
-      <h3 style="font-size:18px;font-weight:800;margin-bottom:12px;">
+      <h3 style="font-size:var(--ts3);font-weight:800;margin-bottom:12px;">
         <span data-lang="ko">리젠트만의 철학과 실행력, Regent Style</span>
         <span data-lang="en">The Philosophy &amp; Execution of Regent Style</span><span data-lang="th">ปรัชญาและแนวทางการดำเนินงานของ Regent Style</span>
       </h3>
-      <p style="font-size:15.5px;color:var(--muted);max-width:780px;line-height:1.75;" data-lang="ko"><strong>Regent Style</strong>은 리젠트가 지향하는 철학과 미래 비전, 그리고 한국과 태국 현장에서 다져온 독자적인 무역·사업 역량을 통틀어 일컫는 말입니다. 단순히 물건만 오가는 무역상을 넘어 고객사의 현지 지사처럼 인허가·유통·마케팅의 작은 디테일까지 챙기는 실행력이 바로 Regent Style입니다.</p>
-      <p style="font-size:15.5px;color:var(--muted);max-width:780px;line-height:1.75;" data-lang="en"><strong>Regent Style</strong> is the sum of our philosophy, our vision, and the Korea–Thailand trade capabilities we have built in the field—going beyond moving goods to act as your local office, attending to every detail of licensing, distribution, and marketing.</p>
-      <p style="font-size:15.5px;color:var(--muted);max-width:780px;line-height:1.75;" data-lang="th"><strong>Regent Style</strong> คือปรัชญา วิสัยทัศน์ และขีดความสามารถเฉพาะตัวด้านการค้าระหว่างเกาหลีและไทยที่เราสั่งสมจากหน้างานจริง—ไม่เพียงเป็นผู้ค้าที่ส่งมอบสินค้า แต่ทำหน้าที่เป็นเสมือนสำนักงานท้องถิ่นของลูกค้า ดูแลทุกรายละเอียดของการขอใบอนุญาต การจัดจำหน่าย และการตลาดอย่างใส่ใจ</p>
+      <p style="font-size:var(--ts4);color:var(--muted);max-width:780px;line-height:1.75;" data-lang="ko"><strong>Regent Style</strong>은 리젠트가 지향하는 철학과 미래 비전, 그리고 한국과 태국 현장에서 다져온 독자적인 무역·사업 역량을 통틀어 일컫는 말입니다. 단순히 물건만 오가는 무역상을 넘어 고객사의 현지 지사처럼 인허가·유통·마케팅의 작은 디테일까지 챙기는 실행력이 바로 Regent Style입니다.</p>
+      <p style="font-size:var(--ts4);color:var(--muted);max-width:780px;line-height:1.75;" data-lang="en"><strong>Regent Style</strong> is the sum of our philosophy, our vision, and the Korea–Thailand trade capabilities we have built in the field—going beyond moving goods to act as your local office, attending to every detail of licensing, distribution, and marketing.</p>
+      <p style="font-size:var(--ts4);color:var(--muted);max-width:780px;line-height:1.75;" data-lang="th"><strong>Regent Style</strong> คือปรัชญา วิสัยทัศน์ และขีดความสามารถเฉพาะตัวด้านการค้าระหว่างเกาหลีและไทยที่เราสั่งสมจากหน้างานจริง—ไม่เพียงเป็นผู้ค้าที่ส่งมอบสินค้า แต่ทำหน้าที่เป็นเสมือนสำนักงานท้องถิ่นของลูกค้า ดูแลทุกรายละเอียดของการขอใบอนุญาต การจัดจำหน่าย และการตลาดอย่างใส่ใจ</p>
     </div>
 
     <div class="about-panel" id="about-greeting">
@@ -2865,43 +2873,43 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
       <div class="greet-wrap">
         <img class="greet-photo" src="ceo-greeting-hq.jpg?v=1" alt="CEO Greeting">
         <div class="greet-body">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:12px;"><span data-lang="ko">대표 인사말</span><span data-lang="en">CEO Greeting</span><span data-lang="th">สารจากผู้บริหาร</span></h3>
+          <h3 style="font-size:var(--ts3);font-weight:800;margin-bottom:12px;"><span data-lang="ko">대표 인사말</span><span data-lang="en">CEO Greeting</span><span data-lang="th">สารจากผู้บริหาร</span></h3>
           <div data-lang="ko">
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">안녕하십니까, 리젠트 인터내셔널입니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">제가 태국에서 사업을 시작할 수 있었던 것은 유학 시절 함께 공부했던 태국인 친구들과 동문들의 도움 덕분이었습니다. 낯선 곳에서도 서로 왕래하며 우정을 이어갔고, 그 친구들이 또 다른 지인과 현지 파트너들을 소개해 주면서 조금씩 태국 안에 발을 디딜 수 있었습니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">어느덧 태국에서 일한 지 14년 남짓이 지났습니다. 물론 처음부터 쉬웠던 것은 아닙니다. 언어와 문화, 까다로운 인허가와 유통 구조 앞에서 시행착오도 많이 겪었습니다. 한국의 기준만 앞세우다 막히기도 하고, 현지 사정을 미처 다 살피지 못해 아쉬운 결과를 마주한 적도 적지 않았습니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">돌아보면 태국에서 일이 어긋날 때는 대개 현지를 충분히 이해하지 못한 채 서둘렀을 때였고, 반대로 일이 풀릴 때는 늘 같은 이유였습니다. 현지 파트너와 솔직하게 쌓은 신뢰, 태국 FDA 인허가와 기본 절차를 지키는 성실함, 그리고 문제가 생겼을 때 현장에서 끝까지 함께 풀어가려는 태도였습니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">스포츠 마케팅으로 시작해 타이어 무역, K-Beauty 화장품과 건강기능식품, 의료·환자 유치, 방콕 현지 법인(Regent International Thailand) 운영에 이르기까지, 리젠트 인터내셔널은 거창한 말보다 현장에서 부딪히며 배운 이 기본을 지키려 노력해 왔습니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">앞으로도 지난 14년간 현장에서 겪은 시행착오와 배움을 바탕으로, 태국 시장을 고민하시는 파트너분들 곁에서 묵묵히 손발을 맞추는 든든한 동반자가 되겠습니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:0;">감사합니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">안녕하십니까, 리젠트 인터내셔널입니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">제가 태국에서 사업을 시작할 수 있었던 것은 유학 시절 함께 공부했던 태국인 친구들과 동문들의 도움 덕분이었습니다. 낯선 곳에서도 서로 왕래하며 우정을 이어갔고, 그 친구들이 또 다른 지인과 현지 파트너들을 소개해 주면서 조금씩 태국 안에 발을 디딜 수 있었습니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">어느덧 태국에서 일한 지 14년 남짓이 지났습니다. 물론 처음부터 쉬웠던 것은 아닙니다. 언어와 문화, 까다로운 인허가와 유통 구조 앞에서 시행착오도 많이 겪었습니다. 한국의 기준만 앞세우다 막히기도 하고, 현지 사정을 미처 다 살피지 못해 아쉬운 결과를 마주한 적도 적지 않았습니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">돌아보면 태국에서 일이 어긋날 때는 대개 현지를 충분히 이해하지 못한 채 서둘렀을 때였고, 반대로 일이 풀릴 때는 늘 같은 이유였습니다. 현지 파트너와 솔직하게 쌓은 신뢰, 태국 FDA 인허가와 기본 절차를 지키는 성실함, 그리고 문제가 생겼을 때 현장에서 끝까지 함께 풀어가려는 태도였습니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">스포츠 마케팅으로 시작해 타이어 무역, K-Beauty 화장품과 건강기능식품, 의료·환자 유치, 방콕 현지 법인(Regent International Thailand) 운영에 이르기까지, 리젠트 인터내셔널은 거창한 말보다 현장에서 부딪히며 배운 이 기본을 지키려 노력해 왔습니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">앞으로도 지난 14년간 현장에서 겪은 시행착오와 배움을 바탕으로, 태국 시장을 고민하시는 파트너분들 곁에서 묵묵히 손발을 맞추는 든든한 동반자가 되겠습니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:0;">감사합니다.</p>
             <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:340px;">
-              <div style="font-size:13.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">리젠트 인터내셔널 대표</div>
-              <div style="font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.06em;">유영균</div>
+              <div style="font-size:var(--ts4);letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">리젠트 인터내셔널 대표</div>
+              <div style="font-size:var(--ts3);font-weight:800;color:var(--ink);letter-spacing:.06em;">유영균</div>
             </div>
           </div>
           <div data-lang="en">
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">Greetings from Regent International.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">I was able to begin my business in Thailand thanks to the Thai friends and fellow alumni I studied with while abroad. Even at a distance, we stayed in touch and kept our friendship alive, and those friends introduced me to their own contacts and local partners, which allowed me to gain a foothold in Thailand step by step.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">It has now been about 14 years since I began working in Thailand. The beginning was far from easy. We went through a great deal of trial and error—with language and culture, with demanding licensing procedures, and with distribution structures. There were times we came to a standstill because we insisted on Korean standards alone, and more than a few occasions when we met disappointing results because we had not looked closely enough at local circumstances.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">Looking back, when things went wrong in Thailand, it was usually because we had hurried ahead without understanding the market well enough. When things went well, it was always for the same reasons: trust built honestly with local partners, diligence in following Thai FDA approvals and fundamental procedures, and a commitment to stay on the ground and solve problems together until they were resolved.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">Starting with sports marketing and moving on to tire trading, K-Beauty cosmetics and health supplements, medical and patient services, and the operation of our Bangkok subsidiary (Regent International Thailand), Regent International has sought to hold to these fundamentals—lessons learned in the field rather than grand words.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">Going forward, drawing on the lessons of 14 years of trial and error in the field, we will remain a dependable partner—working quietly, hand in hand, with every partner considering the Thai market.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:0;">Thank you.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">Greetings from Regent International.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">I was able to begin my business in Thailand thanks to the Thai friends and fellow alumni I studied with while abroad. Even at a distance, we stayed in touch and kept our friendship alive, and those friends introduced me to their own contacts and local partners, which allowed me to gain a foothold in Thailand step by step.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">It has now been about 14 years since I began working in Thailand. The beginning was far from easy. We went through a great deal of trial and error—with language and culture, with demanding licensing procedures, and with distribution structures. There were times we came to a standstill because we insisted on Korean standards alone, and more than a few occasions when we met disappointing results because we had not looked closely enough at local circumstances.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">Looking back, when things went wrong in Thailand, it was usually because we had hurried ahead without understanding the market well enough. When things went well, it was always for the same reasons: trust built honestly with local partners, diligence in following Thai FDA approvals and fundamental procedures, and a commitment to stay on the ground and solve problems together until they were resolved.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">Starting with sports marketing and moving on to tire trading, K-Beauty cosmetics and health supplements, medical and patient services, and the operation of our Bangkok subsidiary (Regent International Thailand), Regent International has sought to hold to these fundamentals—lessons learned in the field rather than grand words.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">Going forward, drawing on the lessons of 14 years of trial and error in the field, we will remain a dependable partner—working quietly, hand in hand, with every partner considering the Thai market.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:0;">Thank you.</p>
             <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:360px;">
-              <div style="font-size:13.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">CEO, Regent International</div>
-              <div style="font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.03em;">Young G. YOO</div>
+              <div style="font-size:var(--ts4);letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">CEO, Regent International</div>
+              <div style="font-size:var(--ts3);font-weight:800;color:var(--ink);letter-spacing:.03em;">Young G. YOO</div>
             </div>
           </div>
-          <div data-lang="th"><p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">สวัสดีครับ ผมขอต้อนรับท่านสู่ Regent International</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">การที่ผมเริ่มต้นธุรกิจในประเทศไทยได้ ต้องขอบคุณเพื่อนชาวไทยและรุ่นพี่รุ่นน้องที่เคยเรียนด้วยกันสมัยที่ผมไปศึกษาต่อต่างประเทศ แม้อยู่ห่างไกลกัน เราก็ยังติดต่อและรักษามิตรภาพไว้เสมอ เพื่อน ๆ เหล่านั้นคอยแนะนำคนรู้จักและพันธมิตรในท้องถิ่นให้ผมเพิ่มขึ้นเรื่อย ๆ จนผมค่อย ๆ ยืนหยัดในประเทศไทยได้ทีละก้าว</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">เวลาผ่านไป ตอนนี้ผมทำงานในประเทศไทยมากว่า 14 ปีแล้ว แน่นอนว่าไม่ได้ง่ายตั้งแต่แรก เราผ่านการลองผิดลองถูกมามาก ทั้งเรื่องภาษาและวัฒนธรรม ขั้นตอนการขออนุญาตที่ยุ่งยาก และโครงสร้างการจัดจำหน่าย มีหลายครั้งที่ติดขัดเพราะยึดมาตรฐานของเกาหลีเป็นหลัก และหลายครั้งเช่นกันที่ต้องพบกับผลลัพธ์ที่น่าเสียดาย เพราะยังสำรวจสถานการณ์ในท้องถิ่นได้ไม่ครบถ้วน</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">เมื่อมองย้อนกลับไป ปัญหาที่เกิดขึ้นระหว่างทำงานในประเทศไทยมักมาจากความเร่งรีบของเราที่ยังเข้าใจพื้นที่ไม่ดีพอ และในทางกลับกัน ทุกครั้งที่ทุกอย่างคลี่คลายได้ก็มาจากเหตุผลเดิมเสมอ นั่นคือ ความไว้วางใจที่สร้างขึ้นอย่างตรงไปตรงมากับพันธมิตรในท้องถิ่น ความซื่อสัตย์และความขยันในการปฏิบัติตามการรับรองของ อย. ไทยและขั้นตอนพื้นฐาน และทัศนคติที่พร้อมอยู่หน้างานเพื่อร่วมกันแก้ไขปัญหาจนถึงที่สุด</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">เริ่มจากการตลาดกีฬาและการค้ายางรถยนต์ ไปจนถึงเครื่องสำอาง K-Beauty และอาหารเสริม งานด้านการแพทย์และการรับผู้ป่วย และการดำเนินงานของบริษัทในกรุงเทพฯ (Regent International Thailand) Regent International พยายามยึดหลักพื้นฐานที่ได้เรียนรู้จากการลงมือทำงานจริงไว้เสมอ มากกว่าคำพูดที่ยิ่งใหญ่</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:12px;">จากนี้ไป เราจะนำบทเรียนและประสบการณ์จากการลองผิดลองถูกกว่า 14 ปีในหน้างานมาเป็นรากฐาน ในการเป็นพันธมิตรที่มั่นคงซึ่งคอยอยู่เคียงข้างและร่วมลงมือแก้ไขปัญหากับทุกท่านที่กำลังพิจารณาตลาดไทย</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.78;margin-bottom:0;">ขอบคุณครับ</p>
+          <div data-lang="th"><p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">สวัสดีครับ ผมขอต้อนรับท่านสู่ Regent International</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">การที่ผมเริ่มต้นธุรกิจในประเทศไทยได้ ต้องขอบคุณเพื่อนชาวไทยและรุ่นพี่รุ่นน้องที่เคยเรียนด้วยกันสมัยที่ผมไปศึกษาต่อต่างประเทศ แม้อยู่ห่างไกลกัน เราก็ยังติดต่อและรักษามิตรภาพไว้เสมอ เพื่อน ๆ เหล่านั้นคอยแนะนำคนรู้จักและพันธมิตรในท้องถิ่นให้ผมเพิ่มขึ้นเรื่อย ๆ จนผมค่อย ๆ ยืนหยัดในประเทศไทยได้ทีละก้าว</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">เวลาผ่านไป ตอนนี้ผมทำงานในประเทศไทยมากว่า 14 ปีแล้ว แน่นอนว่าไม่ได้ง่ายตั้งแต่แรก เราผ่านการลองผิดลองถูกมามาก ทั้งเรื่องภาษาและวัฒนธรรม ขั้นตอนการขออนุญาตที่ยุ่งยาก และโครงสร้างการจัดจำหน่าย มีหลายครั้งที่ติดขัดเพราะยึดมาตรฐานของเกาหลีเป็นหลัก และหลายครั้งเช่นกันที่ต้องพบกับผลลัพธ์ที่น่าเสียดาย เพราะยังสำรวจสถานการณ์ในท้องถิ่นได้ไม่ครบถ้วน</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">เมื่อมองย้อนกลับไป ปัญหาที่เกิดขึ้นระหว่างทำงานในประเทศไทยมักมาจากความเร่งรีบของเราที่ยังเข้าใจพื้นที่ไม่ดีพอ และในทางกลับกัน ทุกครั้งที่ทุกอย่างคลี่คลายได้ก็มาจากเหตุผลเดิมเสมอ นั่นคือ ความไว้วางใจที่สร้างขึ้นอย่างตรงไปตรงมากับพันธมิตรในท้องถิ่น ความซื่อสัตย์และความขยันในการปฏิบัติตามการรับรองของ อย. ไทยและขั้นตอนพื้นฐาน และทัศนคติที่พร้อมอยู่หน้างานเพื่อร่วมกันแก้ไขปัญหาจนถึงที่สุด</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">เริ่มจากการตลาดกีฬาและการค้ายางรถยนต์ ไปจนถึงเครื่องสำอาง K-Beauty และอาหารเสริม งานด้านการแพทย์และการรับผู้ป่วย และการดำเนินงานของบริษัทในกรุงเทพฯ (Regent International Thailand) Regent International พยายามยึดหลักพื้นฐานที่ได้เรียนรู้จากการลงมือทำงานจริงไว้เสมอ มากกว่าคำพูดที่ยิ่งใหญ่</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:12px;">จากนี้ไป เราจะนำบทเรียนและประสบการณ์จากการลองผิดลองถูกกว่า 14 ปีในหน้างานมาเป็นรากฐาน ในการเป็นพันธมิตรที่มั่นคงซึ่งคอยอยู่เคียงข้างและร่วมลงมือแก้ไขปัญหากับทุกท่านที่กำลังพิจารณาตลาดไทย</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.78;margin-bottom:0;">ขอบคุณครับ</p>
             <div style="margin-top:24px;padding-top:16px;border-top:1px solid var(--line);max-width:380px;">
-              <div style="font-size:13.5px;letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">ผู้บริหาร Regent International</div>
-              <div style="font-size:19px;font-weight:800;color:var(--ink);letter-spacing:.03em;">Young G. YOO</div>
+              <div style="font-size:var(--ts4);letter-spacing:.04em;color:var(--muted);margin-bottom:3px;">ผู้บริหาร Regent International</div>
+              <div style="font-size:var(--ts3);font-weight:800;color:var(--ink);letter-spacing:.03em;">Young G. YOO</div>
             </div></div>
         </div>
       </div>
@@ -2910,15 +2918,15 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
     <div class="about-panel" id="about-advisory">
       <div class="about-subkicker">03 · MEDICAL ADVISORY</div>
       <div class="ab-doc" style="background:#fff;border:1px solid var(--line);padding:26px;margin-bottom:18px;">
-        <div style="font-size:12px;font-weight:800;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL ADVISORY</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
+        <div style="font-size:var(--ts5);font-weight:800;letter-spacing:0.12em;color:var(--navy);margin-bottom:14px;"><span data-lang="ko">THAILAND MEDICAL ADVISORY · 태국 의료자문</span><span data-lang="en">THAILAND MEDICAL ADVISORY</span><span data-lang="th">ที่ปรึกษาทางการแพทย์ · THAILAND MEDICAL ADVISORY</span></div>
         <div class="doc-split" style="grid-template-columns:220px 1fr;gap:24px;">
           <img class="doc-photo" src="dr-pop.png" alt="Dr. Kasadith Prapayasatok" style="border-radius:14px;border:1px solid #e2e8f0;">
           <div>
-            <h3 style="font-size:18px;font-weight:900;margin-bottom:4px;color:var(--navy);"><span data-lang="ko">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="th">Dr. Kasadith Prapayasatok (Dr. Pop · นพ. กษิดิศ ประภายสาธก)</span></h3>
-            <p style="font-size:13px;color:#475569;margin-bottom:12px;font-weight:700;">Medical Director · Dermatologist, Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="ko">방콕 현지 피부과 전문의 Dr. Pop(닥터 팝)은 에스테틱 및 항노화 의학 분야에서 저명한 전문의로서, “Inside Out &amp; Outside In” 통합의학 철학을 바탕으로 30년 이상 안면 리모델링과 18년 이상 항노화 임상을 이끌어 왔습니다. 리젠트 인터내셔널의 태국 의료기기·의약품·코스메슈티컬 임상 자문과 ASLS 등 태국 의료진 네트워크 학술 교류를 총괄합니다.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="en">A distinguished dermatologist and anti-aging specialist in Bangkok with over 30 years in facial aesthetic remodeling and 18+ years in integrative anti-aging medicine (“Inside Out &amp; Outside In”). Dr. Pop leads clinical advisory in Korean medical devices, pharmaceuticals, and cosmeceuticals, as well as academic exchange with Thai physician networks including ASLS.</p>
-            <p style="font-size:15.5px;color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="th">แพทย์ผู้เชี่ยวชาญด้านผิวพรรณ ความงาม และเวชศาสตร์ชะลอวัยในกรุงเทพฯ ผู้ยึดหลักการแพทย์แบบองค์รวม “Inside Out &amp; Outside In” ด้วยประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้า และกว่า 18 ปีด้านเวชศาสตร์ชะลอวัย Dr. Pop กำกับดูแลการให้คำปรึกษาทางคลินิกด้านเครื่องมือแพทย์ ยา และเวชสำอางจากเกาหลี รวมถึงการแลกเปลี่ยนวิชาการกับเครือข่ายแพทย์ไทย เช่น ASLS ร่วมกับ Regent International</p>
+            <h3 style="font-size:var(--ts3);font-weight:900;margin-bottom:4px;color:var(--navy);"><span data-lang="ko">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="en">Dr. Kasadith Prapayasatok (Dr. Pop)</span><span data-lang="th">Dr. Kasadith Prapayasatok (Dr. Pop · นพ. กษิดิศ ประภายสาธก)</span></h3>
+            <p style="font-size:var(--ts5);color:#475569;margin-bottom:12px;font-weight:700;">Medical Director · Dermatologist, Aesthetic &amp; Anti-Aging Specialist, Bangkok</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="ko">방콕 현지 피부과 전문의 Dr. Pop(닥터 팝)은 에스테틱 및 항노화 의학 분야에서 저명한 전문의로서, “Inside Out &amp; Outside In” 통합의학 철학을 바탕으로 30년 이상 안면 리모델링과 18년 이상 항노화 임상을 이끌어 왔습니다. 리젠트 인터내셔널의 태국 의료기기·의약품·코스메슈티컬 임상 자문과 ASLS 등 태국 의료진 네트워크 학술 교류를 총괄합니다.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="en">A distinguished dermatologist and anti-aging specialist in Bangkok with over 30 years in facial aesthetic remodeling and 18+ years in integrative anti-aging medicine (“Inside Out &amp; Outside In”). Dr. Pop leads clinical advisory in Korean medical devices, pharmaceuticals, and cosmeceuticals, as well as academic exchange with Thai physician networks including ASLS.</p>
+            <p style="font-size:var(--ts4);color:var(--muted);line-height:1.75;line-height:1.7;" data-lang="th">แพทย์ผู้เชี่ยวชาญด้านผิวพรรณ ความงาม และเวชศาสตร์ชะลอวัยในกรุงเทพฯ ผู้ยึดหลักการแพทย์แบบองค์รวม “Inside Out &amp; Outside In” ด้วยประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้า และกว่า 18 ปีด้านเวชศาสตร์ชะลอวัย Dr. Pop กำกับดูแลการให้คำปรึกษาทางคลินิกด้านเครื่องมือแพทย์ ยา และเวชสำอางจากเกาหลี รวมถึงการแลกเปลี่ยนวิชาการกับเครือข่ายแพทย์ไทย เช่น ASLS ร่วมกับ Regent International</p>
             <div class="doc-tags" style="margin-top:14px;">
               <span class="doc-tag">“Inside Out &amp; Outside In”</span>
               <span class="doc-tag">ASLS Thailand Faculty</span>
@@ -2931,35 +2939,35 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
 
       <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px;">
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
-          <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">임상 전문 분야 &amp; 장비 시술</span><span data-lang="en">Aesthetic &amp; Anti-Aging Practice</span><span data-lang="th">ความเชี่ยวชาญทางคลินิก</span></div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 보톡스·필러·메조테라피 기반 안면 리모델링 30년 이상<br>• Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF 등 고도 레이저·에너지 시술<br>• 킬레이션·세포치료·통합 웰니스 항노화 18년 이상<br>• Pan-Rajdhevee 그룹 의사·간호사 교육 총괄 20년 이상</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• 30+ years in facial remodeling with Botox, dermal fillers, and mesotherapy<br>• Advanced laser and energy-based treatments (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• 18+ years in chelation, cell therapy, and integrative anti-aging<br>• 20+ years leading physician and staff training at Pan-Rajdhevee Group</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• ประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้าด้วยโบท็อกซ์ ฟิลเลอร์ และเมโสเทอราพี<br>• เชี่ยวชาญเลเซอร์และเทคโนโลยีความงาม (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• เวชศาสตร์ชะลอวัย คีเลชั่น และเซลล์บำบัดกว่า 18 ปี<br>• ผู้จัดการฝึกอบรมแพทย์กลุ่ม Pan-Rajdhevee กว่า 20 ปี</p>
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">01 · CLINICAL EXPERTISE</div>
+          <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">임상 전문 분야 &amp; 장비 시술</span><span data-lang="en">Aesthetic &amp; Anti-Aging Practice</span><span data-lang="th">ความเชี่ยวชาญทางคลินิก</span></div>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="ko">• 보톡스·필러·메조테라피 기반 안면 리모델링 30년 이상<br>• Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF 등 고도 레이저·에너지 시술<br>• 킬레이션·세포치료·통합 웰니스 항노화 18년 이상<br>• Pan-Rajdhevee 그룹 의사·간호사 교육 총괄 20년 이상</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="en">• 30+ years in facial remodeling with Botox, dermal fillers, and mesotherapy<br>• Advanced laser and energy-based treatments (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• 18+ years in chelation, cell therapy, and integrative anti-aging<br>• 20+ years leading physician and staff training at Pan-Rajdhevee Group</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="th">• ประสบการณ์กว่า 30 ปีด้านการปรับรูปหน้าด้วยโบท็อกซ์ ฟิลเลอร์ และเมโสเทอราพี<br>• เชี่ยวชาญเลเซอร์และเทคโนโลยีความงาม (Ulthera/HIFU, Thermage, CO2, Q-Switched, IPL, RF)<br>• เวชศาสตร์ชะลอวัย คีเลชั่น และเซลล์บำบัดกว่า 18 ปี<br>• ผู้จัดการฝึกอบรมแพทย์กลุ่ม Pan-Rajdhevee กว่า 20 ปี</p>
         </div>
 
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
-          <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">의학 학력 · 국제 수련</span><span data-lang="en">Academic &amp; Global Training</span><span data-lang="th">ประวัติการศึกษาและการฝึกอบรมสากล</span></div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 치앙마이대학교 의과대학(MD) 및 산부인과 레지던트<br>• 방콕 Lion Supannahong 피부과 전문 수련<br>• 미국 Mount Sinai(마이애미) 피부외과·NY/FL 미용 수련<br>• 영국 Swansea Univ. 레이저 · 네덜란드 Velthius 연부조직 증대술<br>• 방콕 국제 킬레이션·줄기세포·세포치료 학회 수료</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• M.D. &amp; Obstetrics–Gynecology Residency, Faculty of Medicine, Chiang Mai University<br>• Residency in Dermatology, Lion Supannahong Institute, Bangkok<br>• Dermatologic Surgery, Mount Sinai Medical Institute (Miami) &amp; New York / Florida<br>• Laser Training, Swansea University (UK) &amp; Velthius Institute (Netherlands)<br>• Chelation &amp; Cell Therapy, Medical Councils of Bangkok</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• แพทยศาสตรบัณฑิตและแพทย์ประจำบ้านสูติศาสตร์–นรีเวชวิทยา มหาวิทยาลัยเชียงใหม่<br>• แพทย์ประจำบ้านตจวิทยา สถาบัน Lion Supannahong กรุงเทพฯ<br>• ศัลยกรรมผิวหนัง Mount Sinai (ไมอามี) และสถาบันในนิวยอร์ก–ฟลอริดา<br>• ฝึกอบรมเลเซอร์ ม. Swansea (สหราชอาณาจักร) และ Velthius (เนเธอร์แลนด์)<br>• วุฒิบัตรคีเลชั่นและเซลล์บำบัด กรุงเทพฯ</p>
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">02 · EDUCATION &amp; TRAINING</div>
+          <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">의학 학력 · 국제 수련</span><span data-lang="en">Academic &amp; Global Training</span><span data-lang="th">ประวัติการศึกษาและการฝึกอบรมสากล</span></div>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="ko">• 치앙마이대학교 의과대학(MD) 및 산부인과 레지던트<br>• 방콕 Lion Supannahong 피부과 전문 수련<br>• 미국 Mount Sinai(마이애미) 피부외과·NY/FL 미용 수련<br>• 영국 Swansea Univ. 레이저 · 네덜란드 Velthius 연부조직 증대술<br>• 방콕 국제 킬레이션·줄기세포·세포치료 학회 수료</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="en">• M.D. &amp; Obstetrics–Gynecology Residency, Faculty of Medicine, Chiang Mai University<br>• Residency in Dermatology, Lion Supannahong Institute, Bangkok<br>• Dermatologic Surgery, Mount Sinai Medical Institute (Miami) &amp; New York / Florida<br>• Laser Training, Swansea University (UK) &amp; Velthius Institute (Netherlands)<br>• Chelation &amp; Cell Therapy, Medical Councils of Bangkok</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="th">• แพทยศาสตรบัณฑิตและแพทย์ประจำบ้านสูติศาสตร์–นรีเวชวิทยา มหาวิทยาลัยเชียงใหม่<br>• แพทย์ประจำบ้านตจวิทยา สถาบัน Lion Supannahong กรุงเทพฯ<br>• ศัลยกรรมผิวหนัง Mount Sinai (ไมอามี) และสถาบันในนิวยอร์ก–ฟลอริดา<br>• ฝึกอบรมเลเซอร์ ม. Swansea (สหราชอาณาจักร) และ Velthius (เนเธอร์แลนด์)<br>• วุฒิบัตรคีเลชั่นและเซลล์บำบัด กรุงเทพฯ</p>
         </div>
 
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
-          <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">주요 경력 · 산업 리더십</span><span data-lang="en">Executive &amp; Clinical Career</span><span data-lang="th">ประสบการณ์การทำงานและความเป็นผู้นำ</span></div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 1998년 태국 최초 미용 보툴리눔 톡신 시술 도입<br>• 1997–2015 Rajdhevee · Pan Clinic 진료 및 R&amp;D 총괄<br>• 1999–2002 PanDerma(싱가포르) 총괄매니저<br>• 2014–현재 POP HEALTH 설립 · Thai Fenix Trading CEO</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• 1998: Pioneered the aesthetic use of Botulinum Toxin in Thailand<br>• 1997–2015: Dermatologist, Trainer &amp; R&amp;D, Pan-Rajdhevee Group<br>• 1999–2002: General Manager, PanDerma (Singapore)<br>• 2014–Present: Founder of POP HEALTH &amp; CEO of Thai Fenix Trading</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• พ.ศ. 2541: ผู้บุกเบิกการใช้ Botulinum Toxin เพื่อความงามรายแรกในไทย<br>• พ.ศ. 2540–2558: แพทย์ผิวหนังและหัวหน้าทีม R&amp;D กลุ่ม Pan-Rajdhevee<br>• พ.ศ. 2542–2545: ผู้จัดการทั่วไป PanDerma (สิงคโปร์)<br>• พ.ศ. 2557–ปัจจุบัน: ผู้ก่อตั้ง POP HEALTH และ CEO บริษัท Thai Fenix Trading</p>
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">03 · CAREER &amp; LEADERSHIP</div>
+          <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">주요 경력 · 산업 리더십</span><span data-lang="en">Executive &amp; Clinical Career</span><span data-lang="th">ประสบการณ์การทำงานและความเป็นผู้นำ</span></div>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="ko">• 1998년 태국 최초 미용 보툴리눔 톡신 시술 도입<br>• 1997–2015 Rajdhevee · Pan Clinic 진료 및 R&amp;D 총괄<br>• 1999–2002 PanDerma(싱가포르) 총괄매니저<br>• 2014–현재 POP HEALTH 설립 · Thai Fenix Trading CEO</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="en">• 1998: Pioneered the aesthetic use of Botulinum Toxin in Thailand<br>• 1997–2015: Dermatologist, Trainer &amp; R&amp;D, Pan-Rajdhevee Group<br>• 1999–2002: General Manager, PanDerma (Singapore)<br>• 2014–Present: Founder of POP HEALTH &amp; CEO of Thai Fenix Trading</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="th">• พ.ศ. 2541: ผู้บุกเบิกการใช้ Botulinum Toxin เพื่อความงามรายแรกในไทย<br>• พ.ศ. 2540–2558: แพทย์ผิวหนังและหัวหน้าทีม R&amp;D กลุ่ม Pan-Rajdhevee<br>• พ.ศ. 2542–2545: ผู้จัดการทั่วไป PanDerma (สิงคโปร์)<br>• พ.ศ. 2557–ปัจจุบัน: ผู้ก่อตั้ง POP HEALTH และ CEO บริษัท Thai Fenix Trading</p>
         </div>
 
         <div class="ab-card" style="background:#fff;border:1px solid var(--line);padding:20px;">
-          <div style="font-size:12px;font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
-          <div style="font-size:17px;font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">학회 회원 · 공동 연구</span><span data-lang="en">Societies &amp; Medical Research</span><span data-lang="th">สมาชิกสมาคมและงานวิจัย</span></div>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="ko">• 태국 의사협회·피부과학회, 미국 항노화의학회·피부외과학회 정회원<br>• Johns Hopkins · Mahidol 대학교 줄기세포·미토콘드리아 기능 공동 연구<br>• 치앙마이대학교 Oxyresveratrol 세포 연구 및 다층 리포좀 R&amp;D<br>• AI 디지털 헬스 및 한–태 임상 자문 협력</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="en">• Member: Medical Council of Thailand, Dermatological Society of Thailand, American Academy of Anti-Aging Medicine, and Dermatologic Surgery Council (USA)<br>• Joint Stem Cell &amp; Mitochondria Research (Johns Hopkins · Mahidol Univ.)<br>• Oxyresveratrol &amp; multi-layer liposome (Nuencap) R&amp;D (Chiang Mai Univ.)<br>• Collaboration on AI digital health and Korea–Thailand clinical advisory</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.7;" data-lang="th">• สมาชิกแพทยสภา สมาคมตจวิทยาแห่งประเทศไทย American Academy of Anti-Aging Medicine และ Dermatologic Surgery Council (สหรัฐอเมริกา)<br>• งานวิจัยร่วมด้านสเต็มเซลล์และไมโทคอนเดรีย (Johns Hopkins · ม.มหิดล)<br>• วิจัยสาร Oxyresveratrol และเทคโนโลยีไลโปโซม Nuencap (ม.เชียงใหม่)<br>• ความร่วมมือด้าน AI สุขภาพดิจิทัลและที่ปรึกษาทางคลินิกเกาหลี–ไทย</p>
+          <div style="font-size:var(--ts5);font-weight:900;letter-spacing:0.1em;color:var(--navy);margin-bottom:8px;">04 · MEMBERSHIPS &amp; RESEARCH</div>
+          <div style="font-size:var(--ts3);font-weight:800;color:var(--navy);margin-bottom:8px;"><span data-lang="ko">학회 회원 · 공동 연구</span><span data-lang="en">Societies &amp; Medical Research</span><span data-lang="th">สมาชิกสมาคมและงานวิจัย</span></div>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="ko">• 태국 의사협회·피부과학회, 미국 항노화의학회·피부외과학회 정회원<br>• Johns Hopkins · Mahidol 대학교 줄기세포·미토콘드리아 기능 공동 연구<br>• 치앙마이대학교 Oxyresveratrol 세포 연구 및 다층 리포좀 R&amp;D<br>• AI 디지털 헬스 및 한–태 임상 자문 협력</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="en">• Member: Medical Council of Thailand, Dermatological Society of Thailand, American Academy of Anti-Aging Medicine, and Dermatologic Surgery Council (USA)<br>• Joint Stem Cell &amp; Mitochondria Research (Johns Hopkins · Mahidol Univ.)<br>• Oxyresveratrol &amp; multi-layer liposome (Nuencap) R&amp;D (Chiang Mai Univ.)<br>• Collaboration on AI digital health and Korea–Thailand clinical advisory</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.7;" data-lang="th">• สมาชิกแพทยสภา สมาคมตจวิทยาแห่งประเทศไทย American Academy of Anti-Aging Medicine และ Dermatologic Surgery Council (สหรัฐอเมริกา)<br>• งานวิจัยร่วมด้านสเต็มเซลล์และไมโทคอนเดรีย (Johns Hopkins · ม.มหิดล)<br>• วิจัยสาร Oxyresveratrol และเทคโนโลยีไลโปโซม Nuencap (ม.เชียงใหม่)<br>• ความร่วมมือด้าน AI สุขภาพดิจิทัลและที่ปรึกษาทางคลินิกเกาหลี–ไทย</p>
         </div>
       </div>
     </div>
@@ -2967,7 +2975,7 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
     <div class="about-panel" id="about-history">
       <div class="about-subkicker">04 · HISTORY</div>
       <div style="border:1px solid var(--line);background:#fff;padding:28px;">
-        <h3 style="font-size:18px;font-weight:900;margin-bottom:20px;color:var(--navy);">
+        <h3 style="font-size:var(--ts3);font-weight:900;margin-bottom:20px;color:var(--navy);">
           <span data-lang="ko">리젠트 인터내셔널 연혁 (2009 — 2027)</span>
           <span data-lang="en">Regent International History (2009 — 2027)</span>
           <span data-lang="th">ประวัติความเป็นมา Regent International (2009 — 2027)</span>
@@ -3056,10 +3064,10 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
       <div class="about-subkicker">05 · CI &amp; BI</div>
       <div class="cibi-grid">
         <div class="bi-card bi-card-ci">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">CI / Regent International · 리젠트 인터내셔널</span><span data-lang="en">CI / Regent International</span><span data-lang="th">CI / Regent International · รีเจ้นท์ อินเตอร์เนชั่นแนล</span></h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 인터내셔널(Regent International) 공식 CI입니다.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official Regent International CI, featuring a minimalist elephant—a symbol of wisdom and trust—bridging Korea and Thailand.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
+          <h3 style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;"><span data-lang="ko">CI / Regent International · 리젠트 인터내셔널</span><span data-lang="en">CI / Regent International</span><span data-lang="th">CI / Regent International · รีเจ้นท์ อินเตอร์เนชั่นแนล</span></h3>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">지혜와 신뢰를 상징하는 코끼리 모티브와 한국·태국을 잇는 다리의 형상을 담은 리젠트 인터내셔널(Regent International) 공식 CI입니다.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official Regent International CI, featuring a minimalist elephant—a symbol of wisdom and trust—bridging Korea and Thailand.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">CI อย่างเป็นทางการของ Regent International ถ่ายทอดสัญลักษณ์ช้างแบบมินิมอลซึ่งหมายถึงสติปัญญาและความไว้วางใจ เชื่อมโยงเกาหลีและไทยเข้าด้วยกัน</p>
           <div class="bi-logos ci-logos">
             <img src="cibi-regent-v.png?v=12" alt="Regent International Vertical" fetchpriority="high" decoding="sync">
             <img src="cibi-regent-h.png?v=12" alt="Regent International Horizontal" fetchpriority="high" decoding="sync">
@@ -3070,10 +3078,10 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           </div>
         </div>
         <div class="bi-card bi-card-ig">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / iamregent · 아이엠리젠트</span><span data-lang="en">BI / iamregent</span><span data-lang="th">BI / iamregent · ไอแอมรีเจนท์</span></h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">아이엠리젠트(iamregent)의 브랜드 이미지로서 리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지입니다.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
+          <h3 style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / iamregent · 아이엠리젠트</span><span data-lang="en">BI / iamregent</span><span data-lang="th">BI / iamregent · ไอแอมรีเจนท์</span></h3>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">아이엠리젠트(iamregent)의 브랜드 이미지로서 리젠트의 코끼리 심볼을 젊고 경쾌한 옐로우·블루 컬러로 재해석한 K-라이프스타일 브랜드 이미지입니다.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The official K-Lifestyle Brand Identity (BI), reimagining Regent’s elephant symbol in vibrant yellow and blue.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ K-Lifestyle ที่นำสัญลักษณ์ช้างของ Regent มาถ่ายทอดด้วยโทนสีเหลือง–ฟ้าที่สดใสและทันสมัย</p>
           <div class="bi-logos bi-logos-ig">
             <img src="cibi-iamregent-v.png?v=4" alt="iamregent Vertical" fetchpriority="high" decoding="sync">
             <img src="cibi-iamregent-h.png?v=4" alt="iamregent Horizontal" fetchpriority="high" decoding="sync">
@@ -3084,10 +3092,10 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           </div>
         </div>
         <div class="bi-card bi-card-gs">
-          <h3 style="font-size:18px;font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / Goeunshop · 고은이네</span><span data-lang="en">BI / Goeunshop</span><span data-lang="th">BI / Goeunshop · โกอึนช้อป</span></h3>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The Goeunshop brand identity pairs a rainbow-and-flower symbol with its signature magenta pink, gold, and pastel palette.</p>
-          <p style="font-size:15px;color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ของ Goeunshop ถ่ายทอดสัญลักษณ์รุ้งและดอกไม้ด้วยโทนสีชมพูมาเจนตา สีทอง และสีพาสเทลอันเป็นเอกลักษณ์ของ Goeunshop</p>
+          <h3 style="font-size:var(--ts3);font-weight:800;margin-bottom:8px;"><span data-lang="ko">BI / Goeunshop · 고은이네</span><span data-lang="en">BI / Goeunshop</span><span data-lang="th">BI / Goeunshop · โกอึนช้อป</span></h3>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="ko">고은이네(Goeunshop)의 브랜드 이미지로서 무지개와 꽃 심볼에 고은이네 고유의 마젠타 핑크와 골드 파스텔 컬러를 담았습니다.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="en">The Goeunshop brand identity pairs a rainbow-and-flower symbol with its signature magenta pink, gold, and pastel palette.</p>
+          <p style="font-size:var(--ts4);color:var(--muted);line-height:1.65;margin-bottom:16px;" data-lang="th">ภาพลักษณ์แบรนด์ของ Goeunshop ถ่ายทอดสัญลักษณ์รุ้งและดอกไม้ด้วยโทนสีชมพูมาเจนตา สีทอง และสีพาสเทลอันเป็นเอกลักษณ์ของ Goeunshop</p>
           <div class="bi-logos bi-logos-gs">
             <img src="cibi-goeunshop-v.png?v=2" alt="Goeun Ibnida · Goeunshop 고은이네 세로 로고" fetchpriority="high" decoding="sync">
             <img src="cibi-goeunshop-h.png?v=4" alt="Goeun Ibnida · Goeunshop 고은이네 가로 로고" fetchpriority="high" decoding="sync">
@@ -3162,7 +3170,7 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
     </div>
 
     <div class="rc-panel active" id="rc-collab">
-      <p style="font-size:15px;color:var(--muted);margin-bottom:20px;line-height:1.7;">
+      <p style="font-size:var(--ts4);color:var(--muted);margin-bottom:20px;line-height:1.7;">
         <span data-lang="ko">한–태 수출입, K-뷰티·메디컬 유통, 태국 FDA 인허가, K-컬처 협업 문의를 남겨 주시면 담당자가 검토 후 회신드립니다.</span>
         <span data-lang="en">Submit your business partnership inquiry for Korea–Thailand trade, K-Beauty &amp; medical distribution, Thai FDA licensing, or K-Culture collaboration.</span>
         <span data-lang="th">กรอกข้อมูลความต้องการด้านความร่วมมือทางธุรกิจ ทั้งการค้าเกาหลี–ไทย การจัดจำหน่าย K-Beauty และผลิตภัณฑ์ทางการแพทย์ การขึ้นทะเบียน อย. ไทย หรือความร่วมมือด้าน K-Culture ทีมงานจะพิจารณาและติดต่อกลับโดยเร็วที่สุด</span>
@@ -3243,11 +3251,11 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
 
     <div class="rc-panel" id="rc-recruit">
       <div style="background:#f1f5f9;border-left:4px solid var(--accent);padding:14px 16px;border-radius:8px;margin-bottom:20px;">
-        <strong style="color:#1f2b7b;font-size:15px;">
+        <strong style="color:#1f2b7b;font-size:var(--ts4);">
           <span data-lang="en">Application Form — Regent International Thailand (Thailand Office Only)</span>
           <span data-lang="th">ใบสมัครงาน — Regent International Thailand (เฉพาะสำนักงานประเทศไทย)</span>
         </strong>
-        <p style="font-size:14px;color:var(--muted);margin-top:4px;line-height:1.6;">
+        <p style="font-size:var(--ts5);color:var(--muted);margin-top:4px;line-height:1.6;">
           <span data-lang="en">Openings are for our Thailand office only (382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310).</span>
           <span data-lang="th">เปิดรับสมัครเฉพาะสำนักงานประเทศไทยเท่านั้น (382 อาคารไนซ์ 1 ชั้น 4 ห้อง 4C ถ.รัชดาภิเษก แขวงสามเสนนอก เขตห้วยขวาง กรุงเทพฯ 10310)</span>
         </p>
@@ -3335,11 +3343,11 @@ html[lang="th"] .m-drawer-links .m-drawer-sub a.m-drawer-subitem{line-height:1.7
           </div>
           <div class="rc-field full"><label><span data-lang="en">Employee Name (If applicable)</span><span data-lang="th">ชื่อพนักงาน (ถ้ามี)</span></label><input name="reference_name"></div>
           <div class="rc-field full" style="background:#f8fafc;border:1px dashed #cbd5e1;border-radius:10px;padding:14px;">
-            <span style="font-size:13.5px;color:#1f2b7b;font-weight:700;">
+            <span style="font-size:var(--ts5);color:#1f2b7b;font-weight:700;">
               <span data-lang="en">Required Attachments (Please attach to your email before sending):</span>
               <span data-lang="th">เอกสารแนบ (โปรดแนบในอีเมลเมื่อกดส่ง):</span>
             </span>
-            <span style="font-size:13.5px;color:var(--muted);margin-top:4px;line-height:1.6;">
+            <span style="font-size:var(--ts5);color:var(--muted);margin-top:4px;line-height:1.6;">
               <span data-lang="en">• Current Photo (.jpg/.png, max 5MB) · Certifications (.jpg/.png/.pdf, max 5MB) · Resume (.jpg/.pdf, max 10MB) · Other Supporting Documents (optional)</span>
               <span data-lang="th">• รูปถ่ายปัจจุบัน (.jpg/.png, ไม่เกิน 5MB) · ใบรับรองต่างๆ (.jpg/.png/.pdf, ไม่เกิน 5MB) · เรซูเม่ (.jpg/.pdf, ไม่เกิน 10MB) · เอกสารอื่นๆ (ถ้ามี)</span>
             </span>
@@ -3656,7 +3664,7 @@ function renderNews() {
   const grid = document.getElementById('news-grid');
   syncNewsSearchNote(filtered.length);
   if (!list.length) {
-    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#526071;font-size:14px;">' + (currentLang === 'th' ? 'ไม่พบข่าวที่ค้นหา' : (currentLang === 'en' ? 'No matching news.' : '검색 결과가 없습니다.')) + '</div>';
+    grid.innerHTML = '<div style="grid-column:1/-1;text-align:center;padding:30px 10px;color:#526071;font-size:var(--ts5);">' + (currentLang === 'th' ? 'ไม่พบข่าวที่ค้นหา' : (currentLang === 'en' ? 'No matching news.' : '검색 결과가 없습니다.')) + '</div>';
     const b0 = document.getElementById('news-more-btn');
     if (b0) b0.style.display = 'none';
     return;
@@ -3674,7 +3682,7 @@ function renderNews() {
         <div class="news-title" style="margin-top:6px;">${t}</div>
         <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-top:4px;">
           <span class="news-more-hint">${currentLang==='th'?'อ่านรายละเอียด →':(currentLang==='en'?'Read article →':'자세히 보기 →')}</span>
-          <a href="news/${n.id}.html" onclick="event.stopPropagation()" style="font-size:12px;font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap;">${currentLang==='th'?'หน้าโพสต์ →':(currentLang==='en'?'Article page →':'개별 페이지 →')}</a>
+          <a href="news/${n.id}.html" onclick="event.stopPropagation()" style="font-size:var(--ts5);font-weight:800;color:var(--navy);text-decoration:none;white-space:nowrap;">${currentLang==='th'?'หน้าโพสต์ →':(currentLang==='en'?'Article page →':'개별 페이지 →')}</a>
         </div>
       </div>
     </div>
