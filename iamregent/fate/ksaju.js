@@ -2523,6 +2523,8 @@
     var bh = bodyHtml();
     if (isResultView(S.view)) { if (REFLECT_VIEWS.indexOf(S.view) !== -1) bh += reflectHtml(); bh += quickBarHtml(); }
     p.innerHTML = panelHead() + '<div class="ks-body" id="ksBody">' + bh + '</div>' + panelFoot();
+    /* [2027-01-01 Phase 2] 판정 레이어(FLOW/MIXED/FRICTION · 출생요일 · 공유 2줄) — window.FATE_V2_CARDS=false 면 레이어가 스스로 작동하지 않는다 */
+    try { if (window.FATE_V2_CARDS !== false && window.FateVerdictLayer && typeof window.FateVerdictLayer.enhance === 'function') window.FateVerdictLayer.enhance(p); } catch (e) { }
     if (keepScroll) { var nb = byId('ksBody'); if (nb) nb.scrollTop = st; }
     if (byId('taCanvas')) setTimeout(function () { try { drawTalisman(); } catch (e) { } }, 30);
     /* centre the current-age column of the daeun timeline on narrow screens */
@@ -2828,7 +2830,7 @@
       ny2027: ny2027, timing2027: timing2027, todayInfo: todayInfo, weekInfo: weekInfo, monthInfo: monthInfo,
       wealthInfo: wealthInfo, compatInfo: compatInfo, tarotDeck: tarotDeck, luckyNums: luckyNums,
       detectIntent: detectIntent, ganjiStr: ganjiStr, todayBkk: todayBkk, hourLabel: hourLabel,
-      monthly2027: monthly2027, daeunInfo: daeunInfo, dailyList: dailyList, goodDaysInfo: goodDaysInfo, strengthInfo: strengthInfo, tenGodKey: tenGodKey, loveScore: loveScore, sinsalOf: sinsalOf, consultCardHtml: consultCardHtml, todayAreas: todayAreas, todayTimeFlow: todayTimeFlow
+      monthly2027: monthly2027, daeunInfo: daeunInfo, dailyList: dailyList, goodDaysInfo: goodDaysInfo, strengthInfo: strengthInfo, tenGodKey: tenGodKey, loveScore: loveScore, sinsalOf: sinsalOf, consultCardHtml: consultCardHtml, todayAreas: todayAreas, todayTimeFlow: todayTimeFlow, branchRel: branchRel
     },
     _real: { roles: ROLE_IDS, effRole: effRole, periodInfo: periodInfo, realEvidence: realEvidence, realEvidence2: realEvidence2, realTiming: realTiming, reflectLoad: reflectLoad },
     _state: S,

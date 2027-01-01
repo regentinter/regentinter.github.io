@@ -1230,3 +1230,50 @@ html[lang="th"] #fStage .ks-sp, html[lang="th"] #fStage .ks-sp *{ line-height:1.
 }
 html[lang="th"] #fStage .ksr, html[lang="th"] #fStage .ksr *, html[lang="th"] #fStage .ksr-rf, html[lang="th"] #fStage .ksr-rf *{ line-height:1.75; }
 html[lang="th"] .ksr-rf-mark{ line-height:1; }
+
+/* ==========================================================================
+   PHASE 2 — VERDICT LAYER · 2027-01-01
+   ① 국면 판정 배지(FLOW·MIXED·FRICTION) + 상쇄 · ② 출생 요일 배지 + 기질 1줄
+   ③ 공유용 두 줄 카드(1탭 복사) · ④ RISK_CAP 시 '관찰 신호' 문구
+   같은 순백 에디토리얼 언어: 얇은 룰·조용한 400 본문, 라벨에만 에메랄드/슬레이트
+   ========================================================================== */
+#fStage .ksv-badges{ display:flex; flex-wrap:wrap; align-items:center; gap:6px 7px; margin-left:auto; }
+#fStage .ksv-pill{ display:inline-flex; align-items:center; gap:6px; padding:3px 11px; border-radius:999px; border:1px solid #E2E8F0; background:#F8FAFC; color:#334155; font-size:12.5px; font-weight:600; line-height:1.6; white-space:nowrap; }
+#fStage .ksv-pill .ksv-dot{ display:inline-block; width:7px; height:7px; border-radius:50%; background:#94A3B8; flex:0 0 auto; }
+#fStage .ksv-pill.ksv-v[data-verdict="FLOW"]{ background:#ECFDF5; border-color:#A7F3D0; color:#047857; }
+#fStage .ksv-pill.ksv-v[data-verdict="FLOW"] .ksv-dot{ background:#059669; }
+#fStage .ksv-pill.ksv-v[data-verdict="MIXED"]{ background:#FFFBEB; border-color:#FDE68A; color:#92400E; }
+#fStage .ksv-pill.ksv-v[data-verdict="MIXED"] .ksv-dot{ background:#D97706; }
+#fStage .ksv-pill.ksv-v[data-verdict="FRICTION"]{ background:#FEF2F2; border-color:#FECACA; color:#9F1239; }
+#fStage .ksv-pill.ksv-v[data-verdict="FRICTION"] .ksv-dot{ background:#DC2626; }
+#fStage .ksv-pill.ksv-wd{ font-weight:500; }
+
+#fStage .ksv-trait{ margin:0 0 6px; font-size:13px; color:#64748B; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+#fStage .ksv-trait-k{ display:inline-block; margin-right:8px; padding:1px 7px; border-radius:4px; background:#F1F5F9; color:#475569; font-size:12.5px; font-weight:600; line-height:1.6; vertical-align:1px; white-space:nowrap; }
+#fStage .ksv-vnote{ margin:0 0 14px; font-size:13px; color:#475569; line-height:1.7; word-break:keep-all; overflow-wrap:anywhere; }
+#fStage .ksv-vnote[data-ksv-verdict="MIXED"]{ color:#92400E; }
+#fStage .ksv-vnote[data-ksv-verdict="FRICTION"]{ color:#9F1239; }
+
+#fStage .ksv-share{ margin:20px 0 0; padding:15px 18px 13px; border:1px solid #CFE8DC; border-radius:16px; background:#F6FDF9; }
+#fStage .ksv-sh-head{ display:flex; align-items:center; justify-content:space-between; gap:10px; margin:0 0 8px; }
+#fStage .ksv-sh-k{ font-size:12.5px; font-weight:600; letter-spacing:.04em; color:#059669; line-height:1.5; }
+#fStage .ksv-sh-copy{ border:0; border-radius:999px; background:#059669; color:#FFFFFF; font-size:13px; font-weight:600; padding:8px 16px; min-height:36px; line-height:1.4; cursor:pointer; font-family:inherit; }
+#fStage .ksv-sh-copy:hover{ background:#047857; }
+#fStage .ksv-sh-copy:focus-visible{ outline:2px solid rgba(5,150,105,.4); outline-offset:2px; }
+#fStage .ksv-sh-lines{ min-width:0; }
+#fStage .ksv-sh-l1{ margin:0; font-size:15px; font-weight:600; color:#0F172A; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+#fStage .ksv-sh-l2{ margin:4px 0 0; font-size:14px; font-weight:400; color:#334155; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+#fStage .ksv-sh-url{ margin:8px 0 0; font-family:'Inter',sans-serif; font-size:12.5px; color:#64748B; line-height:1.6; overflow-wrap:anywhere; }
+#fStage .ksv-sh-hint{ margin:8px 0 0; font-size:12.5px; color:#64748B; line-height:1.6; word-break:keep-all; }
+
+@media (max-width:760px){
+  #fStage .ksv-badges{ margin-left:0; }
+  #fStage .ksv-share{ padding:14px 14px 12px; }
+  #fStage .ksv-sh-l1{ font-size:14.5px; }
+  #fStage .ksv-sh-l2{ font-size:13.5px; }
+}
+html[lang="th"] #fStage .ksv-trait, html[lang="th"] #fStage .ksv-vnote,
+html[lang="th"] #fStage .ksv-sh-l1, html[lang="th"] #fStage .ksv-sh-l2,
+html[lang="th"] #fStage .ksv-sh-url, html[lang="th"] #fStage .ksv-sh-hint{ line-height:1.75; }
+#fStage .ksv-basis{ margin:0 0 14px; font-size:12.5px; color:#94A3B8; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
+#fStage .ksv-basis:empty{ display:none; }
