@@ -912,6 +912,7 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 .pm-smp-by{font-size:12px;color:var(--text2);line-height:1.45;display:flex;align-items:center;gap:5px;flex-wrap:wrap;overflow-wrap:anywhere}
 .pm-smp-award{font-style:normal;font-family:'Inter','Pretendard',sans-serif;font-size:12px;font-weight:600;letter-spacing:.02em;color:var(--navy);background:var(--accent);border-radius:999px;padding:1px 6px;line-height:1.6;white-space:nowrap}
 .pm-smp-note{margin-top:10px;color:var(--dim);font-size:12px;line-height:1.55}
+.pm-smp-pending{font-size:12px;color:#8a6d1f;font-weight:600;line-height:1.45}
 .pm-smp-single{display:grid;grid-template-columns:minmax(0,240px);gap:10px}
 .pm-smp-teaser{display:block;border:1px solid var(--line2);border-radius:14px;overflow:hidden;background:#0F172A;text-decoration:none}
 .pm-smp-teaser img{width:100%;height:auto;display:block}
@@ -1338,6 +1339,127 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   .xm-trust .xm-ico svg{width:14px;height:14px}
 }
 </style>
+<style id="p0FixCss">
+/* ===== 2027-01-01 P0 fixes — modal top bar · FAB dock · comparison table · video checkpoint · FAQ · notify ===== */
+/* 1) modal × close button lives in its own top bar (never overlaps scrolled content) */
+.pm-topbar{flex:0 0 auto;display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:56px;padding:9px 14px 9px 22px;border-bottom:1px solid var(--line);background:#FFFFFF;border-radius:20px 20px 0 0;box-sizing:border-box}
+.pm-topbar-t{min-width:0;font-family:'Inter',sans-serif;font-size:13px;font-weight:600;color:var(--ink);line-height:1.4;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+html[data-ui-lang="ko"] .pm-topbar-t{font-family:'AmazonLatin','Pretendard Variable','Pretendard',sans-serif}
+html[data-ui-lang="th"] .pm-topbar-t{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
+#pModal .pmodal-x{position:static;flex:0 0 auto;top:auto;right:auto;width:38px;height:38px;font-size:22px}
+@media (max-width:640px){ .pm-topbar{min-height:48px;padding:6px 10px 6px 16px} #pModal .pmodal-x{width:36px;height:36px} }
+/* 2) floating action dock — one vertical rail: never overlaps itself, hidden behind overlays */
+.fab-dock{position:fixed;right:16px;bottom:22px;z-index:120;display:flex;flex-direction:column;align-items:flex-end;gap:8px}
+body.lock .fab-dock{display:none}
+.fab-dock .line-fab,.fab-dock .li-chat,.fab-dock .ev-fab{position:relative;right:auto;bottom:auto;left:auto;top:auto}
+.fab-dock .line-fab,.fab-dock .li-chat-fab,.fab-dock .ev-fab{width:48px;height:48px;padding:0;justify-content:center;gap:0;border-radius:50%}
+.fab-dock .line-fab svg{width:24px;height:24px}
+.fab-dock .li-chat-fab{position:relative}
+.fab-dock .fab-lbl,.fab-dock .ev-fab-t{display:none}
+.fab-dock .ev-fab{overflow:visible}
+.fab-dock .fab-n{position:absolute;top:-3px;right:-3px;min-width:19px;height:19px;padding:0 5px;border-radius:999px;background:#C59B27;color:#1F2B7B;font-style:normal;font-size:11.5px;font-weight:800;line-height:19px;text-align:center;box-shadow:0 2px 6px rgba(31,43,123,.25)}
+.fab-dock .li-chat-dot{top:1px;right:1px}
+.fab-dock .fab-tip{position:absolute;right:calc(100% + 10px);top:50%;transform:translateY(-50%);padding:7px 11px;border-radius:9px;background:#1F2B7B;color:#FFFFFF;font-size:12px;font-weight:600;line-height:1.4;white-space:nowrap;box-shadow:0 8px 22px rgba(31,43,123,.24);opacity:0;visibility:hidden;pointer-events:none;transition:opacity .15s ease;z-index:5}
+.fab-dock button:hover .fab-tip,.fab-dock button:focus-visible .fab-tip{opacity:1;visibility:visible}
+.fab-dock .li-chat{width:48px;height:48px}
+.fab-dock .li-chat-panel{bottom:56px;right:0}
+.line-pop{right:16px;bottom:190px}
+@media (min-width:761px) and (max-width:1339px){
+  /* tablet/small-laptop: keep a right gutter so the floating dock never covers cards */
+  .wrap{width:min(var(--maxw),calc(100% - 88px));margin-left:18px;margin-right:70px}
+}
+@media (max-width:760px){
+  /* phones: no floating buttons over the product cards — the same actions stay reachable from the product modal (1:1 · LINE),
+     the hero "2027 Launch Events" button, the FAQ "Ask 1:1" button and the footer LINE button */
+  .fab-dock{right:10px;bottom:14px;gap:8px}
+  .fab-dock .line-fab,.fab-dock .li-chat-fab,.fab-dock .ev-fab{display:none}
+  .fab-dock .li-chat{width:0;height:0}
+  .fab-dock .li-chat-panel{right:0;bottom:0}
+  .line-pop{right:10px;bottom:14px}
+}
+/* 3) verified comparison table + Video / Creator Checkpoint (catalog) */
+.cmp-block{margin-top:26px;border:1px solid var(--line);border-radius:18px;background:#FFFFFF;padding:20px 20px 18px}
+.cmp-kicker{font-family:'Inter',sans-serif;font-size:12px;font-weight:600;letter-spacing:.1em;color:var(--accent-ink);text-transform:uppercase;line-height:1.5}
+.cmp-title{font-size:20px;font-weight:600;color:var(--ink);line-height:1.3;margin:2px 0 4px}
+.cmp-sub{margin:0 0 10px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.cmp-scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border:1px solid var(--line2);border-radius:12px}
+.cmp-table{width:100%;min-width:920px;border-collapse:collapse;font-size:12.5px;line-height:1.45}
+.cmp-table th,.cmp-table td{padding:9px 10px;text-align:left;border-bottom:1px solid var(--line2);vertical-align:top}
+.cmp-table thead th{background:var(--navy);color:#FFFFFF;font-weight:600;white-space:nowrap;font-size:12px;letter-spacing:.02em}
+.cmp-table tbody tr:last-child th,.cmp-table tbody tr:last-child td{border-bottom:0}
+.cmp-table tbody th{font-weight:600;color:var(--ink);min-width:168px;background:var(--band);white-space:nowrap}
+.cmp-table td{color:var(--text2)}
+.cmp-table td small{display:block;font-size:11.5px;color:var(--dim);line-height:1.35}
+.cmp-table .cmp-a{color:var(--ink);font-weight:600}
+.cmp-table .cmp-tba{color:#8a6d1f;font-weight:600}
+.cmp-note{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.5}
+.cmp-hint{display:none;margin:6px 0 0;font-size:12px;color:var(--muted);line-height:1.5}
+@media (max-width:900px){ .cmp-block{padding:16px 12px 14px;border-radius:16px} .cmp-hint{display:block} .cmp-title{font-size:17px} }
+.vidcp{margin-top:14px;border:1px solid var(--accent-line);border-radius:14px;background:var(--accent-soft);padding:14px 16px}
+.vidcp-h{display:flex;align-items:center;gap:8px;font-size:14px;font-weight:700;color:var(--ink);line-height:1.4}
+.vidcp-sub{margin:2px 0 8px;font-size:12px;color:var(--muted);line-height:1.5}
+.vidcp ul{margin:0;padding:0;list-style:none;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px 18px}
+.vidcp li{position:relative;padding-left:14px;font-size:12.5px;color:var(--text2);line-height:1.55}
+.vidcp li::before{content:"";position:absolute;left:0;top:7px;width:6px;height:6px;border-radius:50%;background:var(--accent)}
+.vidcp .vc-tba{color:#8a6d1f;font-weight:600}
+.vidcp-note{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.5}
+@media (max-width:760px){ .vidcp ul{grid-template-columns:minmax(0,1fr)} }
+/* per-product video checkpoint (modal details tab) */
+.pm-vcgrid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.pm-vc{display:flex;flex-direction:column;gap:1px;border:1px solid var(--line);border-radius:11px;background:var(--band);padding:8px 11px;min-width:0}
+.pm-vc b{font-size:12px;font-weight:600;color:var(--muted);line-height:1.4}
+.pm-vc span{font-family:'Inter','Pretendard',sans-serif;font-size:13px;font-weight:600;color:var(--ink);line-height:1.45;overflow-wrap:anywhere}
+html[data-ui-lang="th"] .pm-vc span,html[data-ui-lang="th"] .pm-vc b{font-family:'AmazonLatin','Prompt','Noto Sans Thai',sans-serif}
+html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family:'AmazonLatin','Pretendard Variable','Pretendard',sans-serif}
+.pm-vc.is-tba span{color:#8a6d1f}
+.pm-vc-note{margin:8px 0 0;font-size:12px;color:var(--dim);line-height:1.5}
+@media (max-width:640px){ .pm-vcgrid{grid-template-columns:minmax(0,1fr)} }
+/* 4) FAQ — page section + modal Q&A tab */
+.faq-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.faq-item{border:1px solid var(--line);border-radius:14px;background:#FFFFFF;padding:14px 16px;min-width:0}
+.faq-q{display:flex;gap:8px;font-size:13.5px;font-weight:700;color:var(--ink);line-height:1.45}
+.faq-q i{font-style:normal;flex:0 0 auto;font-family:'Inter',sans-serif;font-size:12px;font-weight:700;color:var(--navy);background:var(--accent);border-radius:6px;padding:1px 6px;line-height:1.6;height:fit-content}
+.faq-a{margin:6px 0 0 0;font-size:12.5px;color:var(--text2);line-height:1.6}
+.faq-a b{font-weight:600;color:var(--ink)}
+@media (max-width:860px){ .faq-list{grid-template-columns:minmax(0,1fr)} }
+.pm-faq-lead{margin:0 0 10px;text-align:left}
+.pm-faq-list{display:grid;grid-template-columns:minmax(0,1fr);gap:8px}
+.pm-faq-list .faq-item{padding:11px 13px;border-radius:12px;background:var(--band)}
+.pm-faq-cta{display:flex;flex-wrap:wrap;align-items:center;gap:12px;margin-top:14px}
+.pm-faq-cta .btn{margin-top:0}
+.pm-faq-cta .pm-hq{font-size:12px}
+/* 5) search notice + empty state actions */
+.search-notice{margin:0 0 14px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:14px;padding:12px 14px;font-size:12.5px;color:var(--text2);line-height:1.55}
+.search-notice b{display:block;font-size:13.5px;color:var(--ink);margin-bottom:2px}
+.search-notice p{margin:0 0 4px}
+.search-notice a{font-weight:600;color:var(--navy)}
+.search-empty .se-actions{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:12px}
+.search-empty .se-actions .btn{margin-top:0}
+.search-empty .se-tip{display:block;margin-top:10px;font-size:12px;color:var(--muted);line-height:1.5}
+/* 6) Notify Me modal (in-page form) */
+#notifyModal{z-index:210}
+.nt-dialog{width:min(520px,100%);padding:24px 24px 18px;overflow-y:auto}
+.nt-title{font-size:20px;font-weight:600;color:var(--ink);line-height:1.3;margin:0 0 4px;padding-right:36px}
+.nt-sub{margin:0 0 12px;font-size:12.5px;color:var(--muted);line-height:1.55}
+.nt-prod{display:flex;align-items:baseline;gap:8px;border:1px solid var(--accent-line);background:var(--accent-soft);border-radius:11px;padding:9px 12px;margin-bottom:12px;font-size:12.5px;color:var(--muted)}
+.nt-prod b{font-family:'Inter',sans-serif;color:var(--ink);font-size:13.5px;font-weight:600}
+.nt-form{display:grid;gap:7px}
+.nt-form.is-off{display:none}
+.nt-form label{font-size:12px;font-weight:600;color:var(--text2)}
+.nt-form input,.nt-form textarea{width:100%;box-sizing:border-box;border:1px solid var(--line3);border-radius:10px;padding:10px 12px;font-size:13px;font-family:inherit;color:var(--ink);background:#FFFFFF}
+.nt-form input:focus,.nt-form textarea:focus{outline:0;border-color:var(--navy);box-shadow:0 0 0 3px rgba(31,43,123,.12)}
+.nt-err{display:none;font-size:12px;font-weight:600;color:#b91c1c;line-height:1.5}
+.nt-err.on{display:block}
+.nt-submit{margin-top:4px;border:0;border-radius:11px;background:#1F2B7B;color:#fff;padding:12px 16px;font-size:13.5px;font-weight:700;cursor:pointer}
+.nt-submit[disabled]{opacity:.6}
+.nt-priv{margin:4px 0 0;font-size:11.5px;color:var(--dim);line-height:1.45}
+.nt-done{display:none;text-align:center;padding:10px 0 2px}
+.nt-done.on{display:block}
+.nt-done b{display:block;font-size:15px;color:#166534;margin-bottom:4px}
+.nt-done p{margin:0 0 10px;font-size:12.5px;color:var(--text2);line-height:1.55}
+.nt-mail{margin:10px 0 0;font-size:12px;color:var(--muted);text-align:center}
+.nt-mail a{font-weight:600;color:var(--navy)}
+</style>
 </head>
 <body>
 
@@ -1383,7 +1505,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   <div class="search-drawer" id="searchDrawer">
     <div class="search-drawer-in">
       <form class="search" id="searchForm" role="search" onsubmit="return false">
-        <input id="q" type="search" autocomplete="off" placeholder="Search lenses…" aria-label="Search lenses" data-ph-th="ค้นหารุ่นเลนส์ เช่น 85mm, 24-70" data-ph-en="Search lenses…" data-ph-ko="렌즈 검색 — 예: 85mm, 24-70, VCM">
+        <input id="q" type="search" autocomplete="off" placeholder="Search lenses…" aria-label="Search lenses" data-ph-th="ค้นหาเลนส์ — เช่น 85mm, 82mm, Sony E, video, weather" data-ph-en="Search lenses — e.g. 85mm, 82mm, Sony E, video, weather" data-ph-ko="렌즈 검색 — 예: 85mm, 82mm, Sony E, video, 방진방적">
         <button class="search-clear" id="qClear" type="button" aria-label="Clear search">✕</button>
         <button type="submit" aria-label="Search"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"><circle cx="11" cy="11" r="7"/><path d="M20 20l-3.5-3.5"/></svg></button>
       </form>
@@ -1446,7 +1568,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   <div class="wrap">
     <div class="sec-head">
       <div class="eyebrow">01 · BESTSELLERS IN THAILAND</div>
-      <h2><span data-lang="th">รุ่นขายดีในไทย TOP 8 + สินค้าเข้าใหม่ 2 รุ่น + รุ่นที่มีจำหน่ายแล้ว 3 รุ่น</span><span data-lang="en">Thailand bestsellers Top 8 + 2 new arrivals + 3 current models</span><span data-lang="ko">태국 베스트셀러 TOP 8 + 신규 입고 2종 + 기존 모델 3종</span></h2>
+      <h2><span data-lang="th">รุ่นขายดีในไทย TOP 8 + สินค้าเข้าใหม่ 3 รุ่น + รุ่นที่มีจำหน่ายแล้ว 2 รุ่น</span><span data-lang="en">Thailand bestsellers Top 8 + 3 new arrivals + 2 current models</span><span data-lang="ko">태국 베스트셀러 TOP 8 + 신규 입고 3종 + 기존 모델 2종</span></h2>
       <p><span data-lang="th">ไลน์อัปเลนส์ Samyang สำหรับตลาดไทย — คลิกที่รุ่นเพื่อดูรายละเอียดและเพิ่มลงในรายการสอบถาม (พรีวิวก่อนเปิดตัวอย่างเป็นทางการ มกราคม 2027)</span><span data-lang="en">A Samyang lens lineup for Thailand — click a model for details and to add it to your inquiry list (pre-launch preview for the January 2027 opening).</span><span data-lang="ko">태국을 위한 삼양 렌즈 라인업 — 모델을 눌러 상세 정보를 보고 사전 문의 목록에 담아 보세요 (2027년 1월 정식 오픈 준비 중 프리뷰)</span></p>
     </div>
     <div class="range-bar">
@@ -1456,8 +1578,10 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     </div>
     <!-- [2026-12-30 v4] ZoomCamera-style mount filter bar — only real mounts in the catalog -->
     <div class="mount-bar" id="mountBar" role="group" aria-label="Mount"></div>
+    <div class="search-notice" id="searchNotice" hidden></div>
     <div class="best-grid" id="bestGrid"></div>
     <div class="search-empty" id="searchEmpty" hidden></div>
+    <div class="cmp-block" id="cmpBlock"></div>
     <p class="form-note" style="margin-top:16px">
       <span data-lang="th">※ ราคาจำหน่ายในประเทศไทยยังไม่ประกาศอย่างเป็นทางการ — ราคาจะแจ้งให้ทราบภายหลัง (รอการยืนยันราคาทางการจาก LK Samyang) · หน้านี้เป็นพรีวิวก่อนเปิดตัวอย่างเป็นทางการ (มกราคม 2027) · ภาพสินค้าทั้งหมดเป็นภาพทางการของ LK Samyang</span>
       <span data-lang="en">※ Thailand selling prices are not official yet — Price to be announced (pending official MSRP confirmation from LK Samyang) · this page is a pre-launch preview (official opening January 2027) · all product photos are official LK Samyang images.</span>
@@ -1535,7 +1659,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 <section class="sec alt" id="promotions">
   <div class="wrap">
     <div class="sec-head">
-      <div class="eyebrow">04 · PROMOTIONS &amp; EVENTS</div>
+      <div class="eyebrow">03 · PROMOTIONS &amp; EVENTS</div>
       <h2><span data-lang="th">โปรโมชั่น &amp; กิจกรรมรีวิว</span><span data-lang="en">Promotions &amp; Review Events</span><span data-lang="ko">프로모션 &amp; 리뷰 이벤트</span></h2>
       <p><span data-lang="th">แคมเปญและกิจกรรมรีวิวของ Samyang Thailand — เงื่อนไขและของรางวัลจะประกาศอย่างเป็นทางการเมื่อได้รับการยืนยัน</span><span data-lang="en">Campaigns and review events from Samyang Thailand — terms and rewards will be officially announced once confirmed.</span><span data-lang="ko">Samyang Thailand의 캠페인과 리뷰 이벤트 — 조건과 리워드는 확정 후 공식 공지합니다</span></p>
     </div>
@@ -1651,7 +1775,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   <div class="wrap">
     <div class="duo">
       <div class="duo-panel">
-        <div class="eyebrow">05 · WHERE TO BUY</div>
+        <div class="eyebrow">04 · WHERE TO BUY</div>
         <h2><span data-lang="th">ช่องทางซื้อ</span><span data-lang="en">Where to buy</span><span data-lang="ko">구매처</span></h2>
         <p><span data-lang="th">ช่องทางจำหน่ายเลนส์ Samyang ของแท้ — วิธีการชำระเงินดูได้ที่ด้านขวา</span><span data-lang="en">Where to buy genuine Samyang lenses — payment methods are on the right.</span><span data-lang="ko">정품 삼양 렌즈를 만날 수 있는 채널 (결제 방법은 오른쪽 참고)</span></p>
         <div class="buy-list">
@@ -1694,7 +1818,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       </div>
 
       <div class="duo-panel" id="payment">
-        <div class="eyebrow">06 · PAYMENT METHODS</div>
+        <div class="eyebrow">05 · PAYMENT METHODS</div>
         <h2><span data-lang="th">วิธีการชำระเงิน</span><span data-lang="en">Payment methods</span><span data-lang="ko">결제 방법</span></h2>
         <p><span data-lang="th">แยกจากช่องทางซื้อ — เลือกวิธีชำระเงินที่คุณสะดวก</span><span data-lang="en">Separate from where you buy — choose how you prefer to pay.</span><span data-lang="ko">구매처와 별개로, 편한 결제 방법을 선택하세요</span></p>
         <div class="pay-grid">
@@ -1716,6 +1840,18 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         </div>
       </div>
     </div>
+  </div>
+</section>
+
+<!-- ================= 06 · FAQ (6 honest pre-launch Q&As · rendered by JS in KO/EN/TH) ================= -->
+<section class="sec alt" id="faq">
+  <div class="wrap">
+    <div class="sec-head">
+      <div class="eyebrow">06 · FAQ</div>
+      <h2 id="faqTitleH"></h2>
+      <p id="faqSubP"></p>
+    </div>
+    <div class="faq-list" id="faqList"></div>
   </div>
 </section>
 
@@ -1793,11 +1929,6 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 
 <div class="toast" id="toast" role="status" aria-live="polite"></div>
 
-<!-- ================= FLOATING LINE 1-CLICK CONSULTATION ================= -->
-<button type="button" class="line-fab" id="lineFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="linePop">
-  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2C7 3.2 2.9 6.5 2.9 10.7c0 3.7 3.2 6.7 7.6 7.3.3.1.7.2.8.4.1.2.1.5.1.8l-.1.7c0 .2-.1.8.7.5.8-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.7 1.8-4.5 0-4.2-4.1-7.5-9.1-7.5z" fill="#fff"/><circle cx="8.2" cy="10.7" r="1.15" fill="#06C755"/><circle cx="12" cy="10.7" r="1.15" fill="#06C755"/><circle cx="15.8" cy="10.7" r="1.15" fill="#06C755"/></svg>
-  <span>LINE</span>
-</button>
 <div class="line-pop" id="linePop" role="dialog" aria-labelledby="linePopTitle">
   <button type="button" class="line-pop-x" id="linePopX" aria-label="Close">&times;</button>
   <div class="lp-top">
@@ -1818,10 +1949,86 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 <div class="pmodal" id="pModal" aria-hidden="true">
   <div class="pmodal-backdrop" data-pm-close></div>
   <div class="pmodal-dialog" role="dialog" aria-modal="true" aria-labelledby="pmTitle">
-    <button type="button" class="pmodal-x" data-pm-close aria-label="Close">&times;</button>
+    <div class="pm-topbar"><span class="pm-topbar-t" id="pmTopbarTitle"></span><button type="button" class="pmodal-x" data-pm-close aria-label="Close">&times;</button></div>
     <div id="pmBody"></div>
   </div>
 </div>
+
+<!-- ================= NOTIFY ME MODAL (in-page form · posts to the existing Supabase inquiries table) ================= -->
+<div class="pmodal" id="notifyModal" aria-hidden="true">
+  <div class="pmodal-backdrop" data-nt-close></div>
+  <div class="pmodal-dialog nt-dialog" role="dialog" aria-modal="true" aria-labelledby="ntTitle">
+    <button type="button" class="pmodal-x" data-nt-close aria-label="Close">&times;</button>
+    <h2 class="nt-title" id="ntTitle"><span data-lang="th">แจ้งเตือนเมื่อเปิดขาย</span><span data-lang="en">Notify me at launch</span><span data-lang="ko">오픈 알림 신청</span></h2>
+    <p class="nt-sub"><span data-lang="th">ร้านจะเปิดอย่างเป็นทางการมกราคม 2027 — ฝากชื่อและอีเมล (หรือ LINE ID) ไว้ แล้วเราจะแจ้งเมื่อราคาและกำหนดเปิดร้านยืนยันแล้ว</span><span data-lang="en">Official opening January 2027 — leave your name and email (or LINE ID) and we will let you know once the price and opening date are confirmed.</span><span data-lang="ko">정식 오픈은 2027년 1월 예정입니다. 이름과 이메일(또는 LINE ID)을 남겨주시면 가격과 오픈 일정이 확정되는 대로 알려드립니다.</span></p>
+    <div class="nt-prod"><span><span data-lang="th">สินค้า</span><span data-lang="en">Product</span><span data-lang="ko">제품</span></span><b id="ntProdName"></b></div>
+    <form class="nt-form" id="ntForm" novalidate>
+      <label for="ntName"><span data-lang="th">ชื่อ</span><span data-lang="en">Name</span><span data-lang="ko">이름</span></label>
+      <input id="ntName" type="text" maxlength="60" autocomplete="name">
+      <label for="ntContact"><span data-lang="th">อีเมล หรือ LINE ID</span><span data-lang="en">Email or LINE ID</span><span data-lang="ko">이메일 또는 LINE ID</span></label>
+      <input id="ntContact" type="text" maxlength="80" placeholder="name@example.com / your_line_id">
+      <label for="ntNote"><span data-lang="th">ข้อความเพิ่มเติม (ไม่บังคับ)</span><span data-lang="en">Note (optional)</span><span data-lang="ko">메모 (선택)</span></label>
+      <textarea id="ntNote" maxlength="300" rows="2"></textarea>
+      <div class="nt-err" id="ntErr" role="alert"></div>
+      <button type="submit" class="nt-submit" id="ntSend"><span data-lang="th">ส่งคำขอแจ้งเตือน</span><span data-lang="en">Send launch alert request</span><span data-lang="ko">알림 신청 보내기</span></button>
+      <p class="nt-priv"><span data-lang="th">ข้อมูลนี้ใช้เพื่อการแจ้งเตือนเปิดร้านเท่านั้น</span><span data-lang="en">Your details are used only for this launch notification.</span><span data-lang="ko">남겨주신 정보는 오픈 알림 안내에만 사용합니다.</span></p>
+    </form>
+    <div class="nt-done" id="ntDone">
+      <b><span data-lang="th">ได้รับคำขอแล้ว</span><span data-lang="en">Request received</span><span data-lang="ko">알림 신청이 접수되었습니다</span></b>
+      <p><span data-lang="th">เมื่อราคาและกำหนดการเปิดร้านยืนยันแล้ว เราจะติดต่อกลับผ่านช่องทางที่คุณให้ไว้</span><span data-lang="en">We will contact you at the details you left once the price and launch schedule are confirmed.</span><span data-lang="ko">가격과 오픈 일정이 확정되면 남겨주신 연락처로 안내드립니다.</span></p>
+      <button type="button" class="btn btn-primary btn-sm" data-nt-close><span data-lang="th">ปิด</span><span data-lang="en">Close</span><span data-lang="ko">닫기</span></button>
+    </div>
+    <p class="nt-mail"><span data-lang="th">หรือส่งอีเมลถึง</span><span data-lang="en">Or email us at</span><span data-lang="ko">또는 메일로 보내기</span> <a id="ntMailLink" href="mailto:info@regentinter.com">info@regentinter.com</a></p>
+  </div>
+</div>
+<script>
+/* [2027-01-01 P0] Notify Me — in-page form. Reuses the existing Supabase "inquiries" table
+   (brand:'samyang', name, contact, locale, message) already used by the 1:1 inquiry widget.
+   No new table, no schema change. If the request fails, the mailto link (info@regentinter.com) stays as fallback. */
+(function(){
+  var KEY='sb_publishable_BI1qxGCQrYJuJ047flZxjQ_meTriY8u', URL='https://wxmvlidpakywksdmodms.supabase.co';
+  var m=document.getElementById('notifyModal'); if(!m) return;
+  var form=document.getElementById('ntForm'), done=document.getElementById('ntDone'), err=document.getElementById('ntErr');
+  var send=document.getElementById('ntSend'), prodName=document.getElementById('ntProdName'), mail=document.getElementById('ntMailLink');
+  var curName='';
+  function L(){ return document.documentElement.getAttribute('data-ui-lang')||'th'; }
+  var MSG={ ko:{miss:'이름과 이메일(또는 LINE ID)을 입력해 주세요.', fail:'전송에 실패했습니다. 잠시 후 다시 시도하거나 info@regentinter.com 으로 메일을 보내주세요.'},
+            en:{miss:'Please enter your name and email (or LINE ID).', fail:'Could not send. Please try again, or email info@regentinter.com.'},
+            th:{miss:'กรุณากรอกชื่อและอีเมล (หรือ LINE ID)', fail:'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้งหรืออีเมลถึง info@regentinter.com'} };
+  function mailHref(name){ return 'mailto:info@regentinter.com?subject=' + encodeURIComponent('Samyang Thailand launch notification — ' + (name||'')) + '&body=' + encodeURIComponent('[Launch Alert] ' + (name||'')); }
+  window.__openNotify=function(p){
+    curName = p ? p.name : '';
+    if(prodName) prodName.textContent = curName;
+    if(mail) mail.setAttribute('href', mailHref(curName));
+    form.classList.remove('is-off'); done.classList.remove('on'); err.classList.remove('on'); err.textContent='';
+    m.classList.add('open'); m.setAttribute('aria-hidden','false');
+    document.body.classList.add('lock');
+    setTimeout(function(){ try{ document.getElementById('ntName').focus(); }catch(e){} }, 60);
+  };
+  function close(){
+    m.classList.remove('open'); m.setAttribute('aria-hidden','true');
+    var pm=document.getElementById('pModal'), cw=document.getElementById('cartWrap');
+    if(!(pm && pm.classList.contains('open')) && !(cw && cw.classList.contains('open'))) document.body.classList.remove('lock');
+  }
+  m.addEventListener('click', function(ev){ if(ev.target.closest && ev.target.closest('[data-nt-close]')) close(); });
+  document.addEventListener('keydown', function(ev){
+    if(ev.key==='Escape' && m.classList.contains('open')){ close(); ev.stopImmediatePropagation(); }
+  }, true);
+  form.addEventListener('submit', function(ev){
+    ev.preventDefault();
+    var nm=(document.getElementById('ntName').value||'').trim();
+    var ct=(document.getElementById('ntContact').value||'').trim();
+    var nt=(document.getElementById('ntNote').value||'').trim();
+    var lg=L(); var ms=MSG[lg]||MSG.en;
+    if(!nm||!ct){ err.textContent=ms.miss; err.classList.add('on'); return; }
+    err.classList.remove('on'); send.disabled=true;
+    var message='[Launch Alert] ' + curName + (nt ? ' — ' + nt : '');
+    fetch(URL+'/rest/v1/inquiries',{method:'POST',headers:{'apikey':KEY,'Authorization':'Bearer '+KEY,'Content-Type':'application/json','Prefer':'return=minimal'},body:JSON.stringify({brand:'samyang',name:nm,contact:ct,locale:lg,message:message})})
+      .then(function(r){ if(!r.ok) throw new Error('HTTP '+r.status); send.disabled=false; form.classList.add('is-off'); done.classList.add('on'); })
+      .catch(function(){ send.disabled=false; err.textContent=ms.fail; err.classList.add('on'); });
+  });
+})();
+</script>
 
 <!-- ================= CART DRAWER ================= -->
 <div class="cart-wrap" id="cartWrap" aria-hidden="true">
@@ -2283,6 +2490,234 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     }
   };
 
+  /* =====================================================================
+     [2027-01-01 P0] honest pre-launch copy · verified comparison table ·
+     Video / Creator Checkpoint · FAQ (6) · search keywords
+     Every number below is copied from the official LK Samyang spec rows in
+     PRODUCTS / official highlight text already on this page. Nothing is
+     estimated — anything not confirmed is shown as TBA.
+     ===================================================================== */
+  var P0T = {
+    ko: {
+      ov: {
+        reviewsEmptyT: '리뷰는 정식 오픈 후 공개됩니다',
+        reviewsEmptyS: '실구매자 리뷰만 게시합니다(가짜 리뷰 0%). 정식 오픈(2027년 1월) 후 구매 고객의 리뷰가 이곳에 공개됩니다 — 오픈 전에는 등록된 리뷰가 없습니다.',
+        qnaEmptyT: '자주 묻는 질문 (FAQ)',
+        qnaEmptyS: '정식 오픈 전 자주 묻는 질문 6가지를 정리했습니다. 더 궁금한 점은 1:1 문의나 이메일로 물어보세요.'
+      },
+      galleryCredit: 'LK Samyang Official Gallery',
+      exifPending: '본사 공식 갤러리 샘플 · 바디 EXIF 확인 중(TBA)',
+      topbarLabel: '제품 상세',
+      cmpKicker: 'VERIFIED SPECS · HQ DATA',
+      cmpTitle: '라인업 비교표 (본사 공식 스펙 기준)',
+      cmpSub: 'LK삼양 공식 스펙표에 있는 값만 정리했습니다. 확인되지 않은 항목은 TBA로 표시합니다.',
+      colModel: '모델', colMount: '마운트', colWeight: '무게', colFilter: '필터', colMfd: '최소 초점', colAperture: '조리개 / T값', colType: 'AF / MF', colUse: '추천 용도',
+      cmpNote: '※ TBA = LK삼양 출시 시 공식 공지 · 모든 수치는 LK삼양 공식 스펙 기준입니다.',
+      cmpHint: '← 표를 좌우로 넘기면 전체 열을 볼 수 있습니다',
+      smNoCap: '캡·후드 제외', smAfModule: 'AF 모듈', smSonyEWeight: 'Sony E · 마운트별 820–885g', smWideTele: '광각 / 망원', smMfBasis: 'MF 기준', smCells: '21 / 28 / 32mm', smNoSwitch: 'AF/MF 스위치 없음', smCineGear: '시네마 · 0.8mm 기어', smManual: '수동 초점', smNineMounts: '9개 마운트', smInclSonyE: 'Sony E 포함',
+      vcTitle: 'Video / Creator Checkpoint',
+      vcSub: '유튜버·크리에이터가 촬영 전에 확인할 항목 — 본사 공식 스펙에서 확인된 사실만 표시합니다',
+      vcBullets: [
+        '짐벌 무게: AF 35mm F1.8 P 216g, 14-24mm F2.8 445g, 35mm F1.4 P 470g, Remaster Slim AF 모듈 58.1g. 무거운 줌은 35-150mm 1,231g, 24-70mm 1,027g입니다.',
+        '필터 구경: 82mm(135 F1.8 · 24-70 · 28-135 · 35-150), 77mm(14-24 · VDSLR 135), 72mm(24-60 · 85 F1.4 II · MF 85 Z/RF), 67mm(35 F1.4 P), 62mm(35 F1.8 P), 49mm(Remaster Slim).',
+        '구동 방식: AF 라인업은 Linear STM · Linear STM II · VCM(28-135) · STM(Remaster Slim)입니다. 135mm T2.2 VDSLR은 수동 초점 시네마 렌즈로 0.8mm 포커스·조리개 기어, 비연동 조리개, 양면 거리/T 눈금을 갖췄습니다.',
+        '영상용 조작: 24-70mm는 Custom Switch for video, 35-150mm는 3모드 커스텀 스위치(Dolly Shot · Linear MF), 35mm F1.8 P는 USB-C 펌웨어 포트가 있습니다. 35mm F1.4 P에는 AF/MF 스위치가 없습니다.',
+        '가까운 초점: 14-24mm·24-60mm 0.18m, 35mm F1.8 0.27m, 35mm F1.4 0.30m, 35-150mm 0.33m(광각), 24-70mm 0.35m, 135mm F1.8 0.69m, VDSLR 0.8m, 85mm F1.4 0.85m, MF 85mm 1.1m.',
+        '아직 측정 전: 포커스 브리딩 · AF 모터 소음 → 확인 중 (TBA). 추정하지 않고, 본사 측정 자료가 확인되면 업데이트합니다.'
+      ],
+      vcNote: '※ 측정하지 않은 항목은 추정하지 않고 확인 중(TBA)으로 표시합니다.',
+      vcWeight: '무게 (짐벌 기준)', vcFilter: '필터 구경', vcMfd: '최소 초점', vcDrive: '초점 방식', vcExtra: '영상 관련 확인 사실', vcBreathing: '포커스 브리딩', vcNoise: 'AF 모터 소음', vcTba: '확인 중 (TBA)', vcNa: '해당 없음 (수동 초점)',
+      faqTitle: '자주 묻는 질문 6가지',
+      faqSub: '정식 오픈 전 구매 전에 가장 많이 묻는 내용만 정리했습니다. 확인되지 않은 가격·조건은 추정하지 않고 TBA로 표시합니다.',
+      faq: [
+        ['가격과 출시일은 언제 확정되나요?', '태국 판매가는 LK삼양이 공식 소비자가(MSRP)를 확정하면 공지합니다. 지금은 모든 모델이 <b>가격 추후 공지(Price TBA)</b> 상태입니다. 정식 오픈은 2027년 1월 예정이며, AF 28-135mm F2.8 VCM FE는 2027년 2월 출시 예정(공식 일정 확정 후 안내)입니다.'],
+        ['배송과 관세·VAT는 어떻게 되나요?', '모든 제품은 한국에서 DHL로 직배송됩니다. 배송비와 관세·VAT 부담 방식은 확정 후 공지합니다.'],
+        ['정품 등록과 3년 보증은 어떻게 적용되나요?', '보증은 LK삼양 공식 정책을 따릅니다 — 2026년 8월 1일 이후 LK삼양 공식 판매처(authorized dealers) 또는 공식 유통사(official distributors)를 통해 구매하고 정품 등록한 정품 렌즈는 구매일로부터 3년 보증(유럽 외 국가·태국 포함)입니다. LK삼양 공지 1506 기준이며, 리젠트 구매분의 보증 적용과 A/S 절차는 정식 오픈 시 확정 공지합니다.'],
+        ['어떤 마운트를 쓸 수 있나요?', '이 프리뷰 13종은 Sony FE / E마운트 11종, Nikon Z 1종(MF 85mm F1.4 Z), Canon RF 1종(MF 85mm F1.4 RF), 그리고 9개 마운트로 출시되는 시네마 렌즈 135mm T2.2 VDSLR ED UMC입니다. 위의 \'Sony FE / E\' 필터를 누르면 Sony E 마운트를 포함한 렌즈만 모아 볼 수 있습니다.'],
+        ['AF, MF, VDSLR은 어떻게 다른가요?', 'AF 렌즈는 Linear STM · Linear STM II · VCM 같은 자동 초점 모터를 씁니다. MF 85mm F1.4 Z · RF는 수동 초점 전용입니다. 135mm T2.2 VDSLR ED UMC는 시네마용 수동 초점 렌즈로, 0.8mm 모듈 포커스·조리개 기어, 비연동 조리개, 양면 거리/T 눈금을 갖췄습니다.'],
+        ['오픈 알림은 어떻게 신청하나요?', '제품 상세의 [오픈 알림 신청] 버튼을 누르면 이 페이지에서 이름과 이메일(또는 LINE ID)을 남길 수 있습니다. 또는 info@regentinter.com 으로 제품명과 함께 메일을 보내주세요. 정식 오픈(2027년 1월) 일정이 확정되면 남겨주신 연락처로 안내드립니다.']
+      ],
+      seNoneSub: '다른 검색어로 찾아보시거나 1:1 문의 또는 info@regentinter.com 으로 문의해 주세요.',
+      seCtaChat: '1:1 문의하기', seCtaMail: '이메일 문의', seTips: '검색 예: 85mm · 82mm · Sony E · video · portrait · travel · weather · lightweight',
+      mtfTitle: 'MTF 차트·광학 측정 데이터 안내',
+      mtfBody: 'MTF 차트와 광학 측정 그래프는 이 프리뷰에 게시하지 않습니다. LK삼양 공식 제품 페이지에서 확인해 주시고, 자료가 제공되면 본사 확인 후 이 페이지에 반영합니다.',
+      mtfBtn: 'LK삼양 공식 제품 페이지 보기 →'
+    },
+    en: {
+      ov: {
+        reviewsEmptyT: 'Pre-launch — verified reviews open at launch',
+        reviewsEmptyS: 'Only verified buyer reviews are published (zero fake reviews). Reviews from launch customers will appear here after the official opening (January 2027) — no reviews are registered yet before launch.',
+        qnaEmptyT: 'Frequently asked questions (FAQ)',
+        qnaEmptyS: 'Six honest answers for the pre-launch period. For anything else, message us 1:1 or email.'
+      },
+      galleryCredit: 'LK Samyang Official Gallery',
+      exifPending: 'Official LK Samyang gallery sample — body EXIF pending confirmation (TBA)',
+      topbarLabel: 'Product details',
+      cmpKicker: 'VERIFIED SPECS · HQ DATA',
+      cmpTitle: 'Lineup comparison (official LK Samyang specs)',
+      cmpSub: 'Only values from the official LK Samyang spec sheets. Anything unconfirmed is shown as TBA.',
+      colModel: 'Model', colMount: 'Mount', colWeight: 'Weight', colFilter: 'Filter', colMfd: 'Min. focus', colAperture: 'Aperture / T-stop', colType: 'AF / MF', colUse: 'Ideal use',
+      cmpNote: '※ TBA = to be announced by LK Samyang at launch · all values are from official LK Samyang specifications.',
+      cmpHint: '← Swipe the table sideways to see every column',
+      smNoCap: 'without cap & hood', smAfModule: 'AF module', smSonyEWeight: 'Sony E · 820–885g by mount', smWideTele: 'wide / tele', smMfBasis: 'in MF', smCells: '21 / 28 / 32mm', smNoSwitch: 'no AF/MF switch', smCineGear: 'cine · 0.8mm gears', smManual: 'manual focus', smNineMounts: '9 mounts', smInclSonyE: 'incl. Sony E',
+      vcTitle: 'Video / Creator Checkpoint',
+      vcSub: 'What YouTubers and creators should check before a shoot — verified facts from official specs only',
+      vcBullets: [
+        'Gimbal weight: AF 35mm F1.8 P 216g, 14-24mm F2.8 445g, 35mm F1.4 P 470g, Remaster Slim AF module 58.1g. The heavy zooms are 35-150mm at 1,231g and 24-70mm at 1,027g.',
+        'Filter size: 82mm (135 F1.8 · 24-70 · 28-135 · 35-150), 77mm (14-24 · VDSLR 135), 72mm (24-60 · 85 F1.4 II · MF 85 Z/RF), 67mm (35 F1.4 P), 62mm (35 F1.8 P), 49mm (Remaster Slim).',
+        'Focus drive: the AF lineup uses Linear STM, Linear STM II, VCM (28-135) and STM (Remaster Slim). The 135mm T2.2 VDSLR is a manual-focus cine lens with 0.8mm focus and aperture gears, an uncoupled aperture and distance/T scales on both sides.',
+        'Video controls: 24-70mm has a Custom Switch for video, 35-150mm a 3-mode custom switch (Dolly Shot · Linear MF), 35mm F1.8 P a USB-C firmware port. 35mm F1.4 P has no AF/MF switch.',
+        'Close focus: 14-24mm & 24-60mm 0.18m, 35mm F1.8 0.27m, 35mm F1.4 0.30m, 35-150mm 0.33m (wide), 24-70mm 0.35m, 135mm F1.8 0.69m, VDSLR 0.8m, 85mm F1.4 0.85m, MF 85mm 1.1m.',
+        'Not measured yet: focus breathing and AF motor noise → being measured (TBA). We do not estimate them and will update when LK Samyang measurement data is confirmed.'
+      ],
+      vcNote: '※ Items that have not been measured are shown as being measured (TBA) — never estimated.',
+      vcWeight: 'Weight (for gimbals)', vcFilter: 'Filter size', vcMfd: 'Min. focus', vcDrive: 'Focus drive', vcExtra: 'Verified video facts', vcBreathing: 'Focus breathing', vcNoise: 'AF motor noise', vcTba: 'Being measured (TBA)', vcNa: 'N/A (manual focus)',
+      faqTitle: 'Six frequently asked questions',
+      faqSub: 'The questions buyers ask most before launch. Unconfirmed prices and terms are never estimated — they stay TBA.',
+      faq: [
+        ['When will prices and the launch date be confirmed?', 'Thailand selling prices will be announced once LK Samyang confirms the official MSRP. Every model is currently <b>Price to be announced (TBA)</b>. The official opening is planned for January 2027, and the AF 28-135mm F2.8 VCM FE is expected in February 2027 (official schedule to be confirmed).'],
+        ['How are shipping, duties and VAT handled?', 'All items ship directly from Korea by DHL. Shipping fees and how duties/VAT are handled will be announced once confirmed.'],
+        ['How do genuine registration and the 3-year warranty apply?', 'Warranty follows LK Samyang official policy — genuine lenses purchased through authorized dealers or official distributors on or after 1 August 2026 and registered are covered for 3 years from purchase (outside Europe, including Thailand), per LK Samyang notice 1506. Warranty eligibility for purchases through Regent and the service procedure will be confirmed at launch.'],
+        ['Which mounts are available?', 'The 13 models in this preview are 11 Sony FE / E-mount lenses, 1 Nikon Z (MF 85mm F1.4 Z), 1 Canon RF (MF 85mm F1.4 RF) and the 135mm T2.2 VDSLR ED UMC cine lens in 9 mounts. Use the \'Sony FE / E\' filter above to see every lens that fits Sony E-mount.'],
+        ['What is the difference between AF, MF and VDSLR?', 'AF lenses use autofocus motors such as Linear STM, Linear STM II and VCM. The MF 85mm F1.4 Z and RF are manual-focus only. The 135mm T2.2 VDSLR ED UMC is a manual-focus cinema lens with 0.8mm module focus and aperture gears, an uncoupled aperture and distance/T scales on both sides.'],
+        ['How do I request a launch notification?', 'Press [Notify Me] on any product to leave your name and email (or LINE ID) right on this page. You can also email info@regentinter.com with the model name. We will contact you once the official opening (January 2027) is confirmed.']
+      ],
+      seNoneSub: 'Try another keyword, or reach us through 1:1 inquiry or info@regentinter.com.',
+      seCtaChat: 'Ask 1:1', seCtaMail: 'Email us', seTips: 'Try: 85mm · 82mm · Sony E · video · portrait · travel · weather · lightweight',
+      mtfTitle: 'About MTF charts & optical measurement data',
+      mtfBody: 'MTF charts and optical measurement graphs are not published on this preview. Please check the official LK Samyang product page — if HQ provides the data, we will add it here after confirmation.',
+      mtfBtn: 'Open LK Samyang official product pages →'
+    },
+    th: {
+      ov: {
+        reviewsEmptyT: 'พรีวิวก่อนเปิดร้าน — รีวิวจะเปิดเผยหลังเปิดร้าน',
+        reviewsEmptyS: 'เราลงเฉพาะรีวิวจากผู้ซื้อจริง (ไม่มีรีวิวปลอม) — รีวิวจากลูกค้าจะแสดงที่นี่หลังเปิดร้านอย่างเป็นทางการ (มกราคม 2027) ขณะนี้ยังไม่มีรีวิวที่ลงทะเบียนไว้',
+        qnaEmptyT: 'คำถามที่พบบ่อย (FAQ)',
+        qnaEmptyS: 'รวมคำถามที่พบบ่อย 6 ข้อสำหรับช่วงพรีวิวก่อนเปิดร้าน — หากยังมีข้อสงสัย สอบถาม 1:1 หรืออีเมลหาเราได้เลย'
+      },
+      galleryCredit: 'LK Samyang Official Gallery',
+      exifPending: 'ภาพอย่างเป็นทางการจากแกลเลอรี LK Samyang — อยู่ระหว่างยืนยัน EXIF ตัวกล้อง (TBA)',
+      topbarLabel: 'รายละเอียดสินค้า',
+      cmpKicker: 'VERIFIED SPECS · HQ DATA',
+      cmpTitle: 'ตารางเปรียบเทียบไลน์อัป (สเปกทางการ LK Samyang)',
+      cmpSub: 'รวบรวมเฉพาะค่าที่มีในสเปกทางการของ LK Samyang — รายการที่ยังไม่ยืนยันแสดงเป็น TBA',
+      colModel: 'รุ่น', colMount: 'เมาท์', colWeight: 'น้ำหนัก', colFilter: 'ฟิลเตอร์', colMfd: 'ระยะโฟกัสใกล้สุด', colAperture: 'รูรับแสง / ค่า T', colType: 'AF / MF', colUse: 'การใช้งานที่แนะนำ',
+      cmpNote: '※ TBA = LK Samyang จะประกาศอย่างเป็นทางการเมื่อวางจำหน่าย · ตัวเลขทั้งหมดอ้างอิงสเปกทางการ LK Samyang',
+      cmpHint: '← ปัดตารางไปด้านข้างเพื่อดูทุกคอลัมน์',
+      smNoCap: 'ไม่รวมฝาและฮูด', smAfModule: 'โมดูล AF', smSonyEWeight: 'Sony E · 820–885g ตามเมาท์', smWideTele: 'ไวด์ / เทเล', smMfBasis: 'โหมด MF', smCells: '21 / 28 / 32mm', smNoSwitch: 'ไม่มีสวิตช์ AF/MF', smCineGear: 'ซีนีมา · เฟือง 0.8mm', smManual: 'โฟกัสแมนนวล', smNineMounts: '9 เมาท์', smInclSonyE: 'รวม Sony E',
+      vcTitle: 'Video / Creator Checkpoint',
+      vcSub: 'สิ่งที่ยูทูบเบอร์และครีเอเตอร์ควรเช็กก่อนถ่าย — เฉพาะข้อเท็จจริงที่ยืนยันได้จากสเปกทางการ',
+      vcBullets: [
+        'น้ำหนักสำหรับกิมบอล: AF 35mm F1.8 P 216g, 14-24mm F2.8 445g, 35mm F1.4 P 470g, โมดูล AF ของ Remaster Slim 58.1g ส่วนซูมหนักคือ 35-150mm 1,231g และ 24-70mm 1,027g',
+        'ขนาดฟิลเตอร์: 82mm (135 F1.8 · 24-70 · 28-135 · 35-150), 77mm (14-24 · VDSLR 135), 72mm (24-60 · 85 F1.4 II · MF 85 Z/RF), 67mm (35 F1.4 P), 62mm (35 F1.8 P), 49mm (Remaster Slim)',
+        'ระบบขับโฟกัส: ไลน์อัป AF ใช้ Linear STM · Linear STM II · VCM (28-135) · STM (Remaster Slim) ส่วน 135mm T2.2 VDSLR เป็นเลนส์ซีนีมาโฟกัสแมนนวล พร้อมเฟืองโฟกัสและรูรับแสง 0.8mm รูรับแสงไม่เชื่อมโยง และสเกลระยะ/T ทั้งสองด้าน',
+        'การควบคุมสำหรับวิดีโอ: 24-70mm มี Custom Switch for video, 35-150mm มีสวิตช์ 3 โหมด (Dolly Shot · Linear MF), 35mm F1.8 P มีพอร์ต USB-C อัปเดตเฟิร์มแวร์ ส่วน 35mm F1.4 P ไม่มีสวิตช์ AF/MF',
+        'ระยะโฟกัสใกล้สุด: 14-24mm และ 24-60mm 0.18m, 35mm F1.8 0.27m, 35mm F1.4 0.30m, 35-150mm 0.33m (ไวด์), 24-70mm 0.35m, 135mm F1.8 0.69m, VDSLR 0.8m, 85mm F1.4 0.85m, MF 85mm 1.1m',
+        'ยังไม่ได้วัด: Focus breathing · เสียงมอเตอร์ AF → อยู่ระหว่างตรวจวัด (TBA) เราไม่คาดเดาและจะอัปเดตเมื่อได้ข้อมูลการวัดจาก LK Samyang'
+      ],
+      vcNote: '※ รายการที่ยังไม่ได้วัดจะแสดงเป็นอยู่ระหว่างตรวจวัด (TBA) โดยไม่คาดเดา',
+      vcWeight: 'น้ำหนัก (สำหรับกิมบอล)', vcFilter: 'ขนาดฟิลเตอร์', vcMfd: 'ระยะโฟกัสใกล้สุด', vcDrive: 'ระบบโฟกัส', vcExtra: 'ข้อเท็จจริงด้านวิดีโอที่ยืนยันแล้ว', vcBreathing: 'Focus breathing', vcNoise: 'เสียงมอเตอร์ AF', vcTba: 'อยู่ระหว่างตรวจวัด (TBA)', vcNa: 'ไม่มี (โฟกัสแมนนวล)',
+      faqTitle: 'คำถามที่พบบ่อย 6 ข้อ',
+      faqSub: 'รวมคำถามที่ผู้ซื้อถามมากที่สุดก่อนเปิดร้าน — ราคาและเงื่อนไขที่ยังไม่ยืนยันจะไม่คาดเดา และแสดงเป็น TBA',
+      faq: [
+        ['ราคาและวันเปิดตัวจะยืนยันเมื่อไหร่?', 'ราคาจำหน่ายในไทยจะประกาศเมื่อ LK Samyang ยืนยันราคา MSRP ทางการแล้ว — ขณะนี้ทุกรุ่นเป็นสถานะ <b>ราคาจะแจ้งให้ทราบภายหลัง (TBA)</b> · กำหนดเปิดร้านอย่างเป็นทางการคือมกราคม 2027 และ AF 28-135mm F2.8 VCM FE คาดว่าจะวางจำหน่ายกุมภาพันธ์ 2027 (รอกำหนดการทางการ)'],
+        ['การจัดส่ง ภาษีนำเข้า และ VAT เป็นอย่างไร?', 'สินค้าทุกชิ้นจัดส่งตรงจากเกาหลีด้วย DHL — ค่าจัดส่งและวิธีคิดภาษีนำเข้า/VAT จะแจ้งเมื่อยืนยันแล้ว'],
+        ['การลงทะเบียนสินค้าของแท้และการรับประกัน 3 ปี ใช้อย่างไร?', 'การรับประกันเป็นไปตามนโยบายทางการของ LK Samyang — เลนส์ของแท้ที่ซื้อผ่านตัวแทนจำหน่ายหรือผู้จัดจำหน่ายอย่างเป็นทางการตั้งแต่วันที่ 1 สิงหาคม 2026 และลงทะเบียนแล้ว ได้รับการรับประกัน 3 ปีนับจากวันซื้อ (นอกยุโรป รวมประเทศไทย) ตามประกาศ LK Samyang 1506 · สิทธิการรับประกันสำหรับสินค้าที่ซื้อผ่าน Regent และขั้นตอนบริการจะแจ้งยืนยันเมื่อเปิดจำหน่าย'],
+        ['รองรับเมาท์อะไรบ้าง?', '13 รุ่นในพรีวิวนี้คือ Sony FE / E-mount 11 รุ่น, Nikon Z 1 รุ่น (MF 85mm F1.4 Z), Canon RF 1 รุ่น (MF 85mm F1.4 RF) และเลนส์ซีนีมา 135mm T2.2 VDSLR ED UMC ที่มี 9 เมาท์ — กดตัวกรอง \'Sony FE / E\' ด้านบนเพื่อดูเลนส์ที่ใช้กับ Sony E-mount ได้ทั้งหมด'],
+        ['AF, MF และ VDSLR ต่างกันอย่างไร?', 'เลนส์ AF ใช้มอเตอร์ออโต้โฟกัส เช่น Linear STM · Linear STM II · VCM · MF 85mm F1.4 Z และ RF เป็นโฟกัสแมนนวลล้วน · 135mm T2.2 VDSLR ED UMC เป็นเลนส์ซีนีมาโฟกัสแมนนวล พร้อมเฟืองโฟกัสและรูรับแสงโมดูล 0.8mm รูรับแสงไม่เชื่อมโยง และสเกลระยะ/T ทั้งสองด้าน'],
+        ['ขอรับการแจ้งเตือนเมื่อเปิดขายได้อย่างไร?', 'กดปุ่ม [แจ้งเตือนเมื่อเปิดขาย] ในหน้ารายละเอียดสินค้า แล้วฝากชื่อกับอีเมล (หรือ LINE ID) ได้ในหน้านี้เลย หรืออีเมลถึง info@regentinter.com พร้อมชื่อรุ่น — เราจะติดต่อกลับเมื่อกำหนดเปิดร้านอย่างเป็นทางการ (มกราคม 2027) ยืนยันแล้ว']
+      ],
+      seNoneSub: 'ลองค้นหาด้วยคำอื่น หรือติดต่อเราผ่านสอบถาม 1:1 หรือ info@regentinter.com',
+      seCtaChat: 'สอบถาม 1:1', seCtaMail: 'อีเมลหาเรา', seTips: 'ลองค้นหา: 85mm · 82mm · Sony E · video · portrait · travel · weather · lightweight',
+      mtfTitle: 'เกี่ยวกับกราฟ MTF และข้อมูลการวัดทางแสง',
+      mtfBody: 'กราฟ MTF และกราฟการวัดทางแสงไม่ได้เผยแพร่ในพรีวิวนี้ — โปรดดูที่หน้าสินค้าทางการของ LK Samyang หากได้รับข้อมูลจากสำนักงานใหญ่และยืนยันแล้ว เราจะเพิ่มในหน้านี้',
+      mtfBtn: 'ดูหน้าสินค้าทางการ LK Samyang →'
+    }
+  };
+  ['ko', 'en', 'th'].forEach(function(_l){ var _o = P0T[_l] && P0T[_l].ov; if(_o){ for(var _k in _o){ if(Object.prototype.hasOwnProperty.call(_o, _k)) T[_l][_k] = _o[_k]; } } });
+  window.__samP0T = P0T;
+
+  /* ---------- verified lineup data for the comparison table + per-product Video Checkpoint ---------- */
+  var LINEUP = {
+    'af-135-f1-8-fe': { w: '772g', f: 'Ø82mm', m: '0.69m', ap: 'F1.8–F22', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '인물 · 망원', en: 'Portrait · tele', th: 'พอร์ตเทรต · เทเล' },
+      extra: { ko: '포커스 범위 리미터 · Astro-Focus 모드(LED 인덱스)', en: 'Focus Range Limiter · Astro-Focus mode (LED index)', th: 'Focus Range Limiter · โหมด Astro-Focus (ไฟ LED บอกดัชนี)' }, noise: 'tba' },
+    'af-14-24-f2-8-fe': { w: '445g', f: 'Ø77mm', m: '0.18m', ap: 'F2.8–F22', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '초광각 · 풍경 · 건축 · 별', en: 'Ultra-wide · landscape · astro', th: 'อัลตร้าไวด์ · วิว · ดาว' },
+      extra: { ko: '77mm 전면 필터 · 114.2° 화각 · 방진방적', en: '77mm front filter · 114.2° angle of view · weather-sealed', th: 'ฟิลเตอร์หน้า 77mm · มุมรับภาพ 114.2° · ซีลกันละอองน้ำ' }, noise: 'tba' },
+    'af-24-60-f2-8-fe': { w: '494g', f: 'Ø72mm', m: '0.18m / 0.32m', msub: 'wideTele', ap: 'F2.8–F22', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '경량 표준 줌 · 여행', en: 'Compact standard zoom · travel', th: 'ซูมมาตรฐานเบา · ท่องเที่ยว' },
+      extra: { ko: '상수 F2.8 · 최대 배율 0.27× · 방진방적', en: 'Constant F2.8 · 0.27× max magnification · weather-sealed', th: 'F2.8 คงที่ · ขยายสูงสุด 0.27× · ซีลกันละอองน้ำ' }, noise: 'tba' },
+    'af-24-70-f2-8-fe': { w: '1,027g', f: 'Ø82mm', m: '0.35m', ap: 'F2.8–F22', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '올인원 줌 · 행사 · 영상', en: 'All-in-one zoom · events · video', th: 'ซูมครอบคลุม · อีเวนต์ · วิดีโอ' },
+      extra: { ko: 'Custom Switch for video · 7포인트 방진방적', en: 'Custom Switch for video · 7-point weather sealing', th: 'Custom Switch สำหรับวิดีโอ · ซีลกันละอองน้ำ 7 จุด' }, noise: 'tba' },
+    'af-28-135-f2-8-vcm-fe': { w: '858g', wsub: 'noCap', f: 'Ø82mm', m: 'TBA', mtba: true, ap: 'F2.8–F22', kind: 'AF', tsub: 'VCM',
+      use: { ko: '원렌즈 올라운더 (2027.02 예정)', en: 'One-lens all-rounder (expected Feb 2027)', th: 'ออลอินวันเลนส์เดียว (คาด ก.พ. 2027)' },
+      extra: { ko: 'VCM 보이스 코일 모터 · 2027년 2월 출시 예정(공식 일정 확정 후 안내)', en: 'VCM voice coil motor · expected Feb 2027 (official schedule to be confirmed)', th: 'มอเตอร์ VCM · คาดเปิดตัว ก.พ. 2027 (รอกำหนดการทางการ)' }, noise: 'tba' },
+    'af-35-150-f2-28-fe': { w: '1,231g', f: 'Ø82mm', m: '0.33m / 0.85m', msub: 'wideTele', ap: 'F2.0–F16 (W) / F2.8–F22 (T)', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '인물 · 여행 · 행사 · 영상', en: 'Portrait · travel · events · video', th: 'พอร์ตเทรต · ท่องเที่ยว · อีเวนต์ · วิดีโอ' },
+      extra: { ko: '3모드 커스텀 스위치(Dolly Shot · Linear MF) · 방진방적', en: '3-mode custom switch incl. Dolly Shot & Linear MF · weather-sealed', th: 'สวิตช์ 3 โหมด (Dolly Shot · Linear MF) · ซีลกันละอองน้ำ' }, noise: 'tba' },
+    'af-35-f1-4-p-fe': { w: '470g', f: 'Ø67mm', m: '0.30m', ap: 'F1.4–F16', kind: 'AF', tsub: 'Linear STM', tnote: 'noSwitch',
+      use: { ko: '경량 F1.4 단렌즈 · 인물/거리', en: 'Lightweight F1.4 prime · portrait/street', th: 'ไพรม์ F1.4 เบา · พอร์ตเทรต/สตรีท' },
+      extra: { ko: 'AF/MF 스위치 없음 · 470g 최경량 AF 35mm F1.4 (LK삼양 조사, 2024-11)', en: 'No AF/MF switch on body · 470g lightest AF 35mm F1.4 (LK Samyang survey, Nov 2024)', th: 'ไม่มีสวิตช์ AF/MF บนตัวเลนส์ · 470g เบาที่สุดใน AF 35mm F1.4 (สำรวจ LK Samyang พ.ย. 2024)' }, noise: 'tba' },
+    'af-35-f1-8-fe': { w: '216g', f: 'Ø62mm', m: '0.27m', ap: 'F1.8–F22', kind: 'AF', tsub: 'Linear STM II',
+      use: { ko: '가벼운 데일리 · 여행', en: 'Light everyday · travel', th: 'ใช้ทุกวันเบา ๆ · ท่องเที่ยว' },
+      extra: { ko: 'USB-C 펌웨어 포트 · AF/MF 스위치 · Linear STM II', en: 'USB-C firmware port · AF/MF switch · Linear STM II', th: 'พอร์ต USB-C อัปเดตเฟิร์มแวร์ · สวิตช์ AF/MF · Linear STM II' }, noise: 'tba' },
+    'af-85-f1-4-fe-ii': { w: '509g', f: 'Ø72mm', m: '0.85m', ap: 'F1.4–F16', kind: 'AF', tsub: 'Linear STM',
+      use: { ko: '인물 포트레이트', en: 'Portrait', th: 'พอร์ตเทรต' },
+      extra: { ko: '9매 조리개 · 방진방적 · Linear STM', en: '9-blade diaphragm · weather-sealed · Linear STM', th: 'ม่านรูรับแสง 9 ใบ · ซีลกันละอองน้ำ · Linear STM' }, noise: 'tba' },
+    'remaster-slim-kit': { w: '58.1g', wsub: 'afModule', f: 'Ø49mm', m: '0.15–0.28m', msub: 'mfBasis', ap: 'F3.5 / F3.5 / F2.8', apsub: 'cells', kind: 'AF', tsub: 'STM',
+      use: { ko: '주머니 모듈형 · 스냅', en: 'Pocket modular · snapshots', th: 'โมดูลาร์พกพา · สแนป' },
+      extra: { ko: 'AF/MF 스위치 · USB-C 펌웨어 포트 · 21/28/32mm 마그네틱 렌즈셀', en: 'AF/MF switch · USB-C firmware port · 21/28/32mm magnetic lens cells', th: 'สวิตช์ AF/MF · พอร์ต USB-C · ชุดเลนส์แม่เหล็ก 21/28/32mm' }, noise: 'tba' },
+    'mf-85-f1-4-z': { w: '740g', f: 'Ø72mm', m: '1.1m', ap: 'F1.4–F22', kind: 'MF', tsub: 'manual', driveMf: true,
+      use: { ko: '인물 (Nikon Z · MF)', en: 'Portrait (Nikon Z · MF)', th: 'พอร์ตเทรต (Nikon Z · MF)' },
+      extra: { ko: '수동 초점(MF) · Nikon Z', en: 'Manual focus (MF) · Nikon Z', th: 'โฟกัสแมนนวล (MF) · Nikon Z' }, noise: 'na' },
+    'mf-85-f1-4-rf': { w: '730g', f: 'Ø72mm', m: '1.1m', ap: 'F1.4–F22', kind: 'MF', tsub: 'manual', driveMf: true,
+      use: { ko: '인물 (Canon RF · MF)', en: 'Portrait (Canon RF · MF)', th: 'พอร์ตเทรต (Canon RF · MF)' },
+      extra: { ko: '수동 초점(MF) · Canon RF', en: 'Manual focus (MF) · Canon RF', th: 'โฟกัสแมนนวล (MF) · Canon RF' }, noise: 'na' },
+    'vdslr-135-t2-2-ed-umc': { w: '845g', wsub: 'sonyEWeight', f: 'Ø77mm', m: '0.8m', ap: 'T2.2–T22', kind: 'MF', tsub: 'cineGear', tnote: 'nineMounts', driveMf: true, mountNote: 'inclSonyE',
+      use: { ko: '시네마 · 영상 (MF 기어드)', en: 'Cine · video (geared MF)', th: 'ซีนีมา · วิดีโอ (MF เฟือง)' },
+      extra: { ko: '0.8mm 모듈 포커스·조리개 기어 · 비연동 조리개 · 양면 거리/T 눈금 · 9개 마운트', en: '0.8mm module focus & aperture gears · uncoupled aperture · distance & T scales on both sides · 9 mounts', th: 'เฟืองโฟกัสและรูรับแสงโมดูล 0.8mm · รูรับแสงไม่เชื่อมโยง · สเกลระยะและค่า T ทั้งสองด้าน · 9 เมาท์' }, noise: 'na' }
+  };
+  /* practical search keywords (only verified facts / intended-use words) — EN + KO + TH */
+  var SEARCH_KW = {
+    'af-135-f1-8-fe': 'portrait tele telephoto bokeh astro night sky focus limiter 인물 망원 포트레이트 별 야경 พอร์ตเทรต เทเล โบเก้ ดาว',
+    'af-14-24-f2-8-fe': 'wide ultra-wide ultrawide landscape architecture astro vlog 광각 초광각 풍경 건축 별 กว้าง อัลตร้าไวด์ วิว สถาปัตยกรรม ดาว',
+    'af-24-60-f2-8-fe': 'travel standard zoom compact lightweight everyday ท่องเที่ยว มาตรฐาน ซูม เบา 여행 경량 표준',
+    'af-24-70-f2-8-fe': 'video events all-in-one zoom video custom switch วิดีโอ อีเวนต์ ซูม 영상 행사 올인원',
+    'af-28-135-f2-8-vcm-fe': 'video all-in-one zoom vcm voice coil coming soon 2027 วิดีโอ ซูม vcm 영상 올인원',
+    'af-35-150-f2-28-fe': 'portrait travel events video all-rounder zoom วิดีโอ พอร์ตเทรต ท่องเที่ยว อีเวนต์ ซูม 인물 여행 행사 영상',
+    'af-35-f1-4-p-fe': 'portrait street lightweight prime f1.4 인물 거리 경량 단렌즈 พอร์ตเทรต สตรีท เบา ไพรม์',
+    'af-35-f1-8-fe': 'travel street everyday lightweight prime vlog 입문 여행 거리 데일리 경량 ท่องเที่ยว สตรีท เบา',
+    'af-85-f1-4-fe-ii': 'portrait bokeh prime 인물 포트레이트 พอร์ตเทรต โบเก้',
+    'remaster-slim-kit': 'travel everyday modular compact pocket lightweight remaster โมดูลาร์ พกพา เบา 여행 경량 모듈',
+    'mf-85-f1-4-z': 'portrait manual focus nikon z 인물 수동초점 포트레트 니콘 พอร์ตเทรต แมนนวล',
+    'mf-85-f1-4-rf': 'portrait manual focus canon rf 인물 수동초점 포트레트 캐논 พอร์ตเทรต แมนนวล',
+    'vdslr-135-t2-2-ed-umc': 'cinema cine video filmmaker geared follow focus 0.8mm uncoupled manual cine ซีนีมา วิดีโอ ภาพยนตร์ ซีเนม่า 시네마 영상 수동'
+  };
+  function kindOf(p){ return (p && LINEUP[p.id] && LINEUP[p.id].kind) ? LINEUP[p.id].kind : (/^mf-/i.test(p && p.id ? p.id : '') ? 'MF' : 'AF'); }
+  function searchBlob(p){
+    var parts = [p.name, p.id, p.d.th, p.d.en, p.d.ko, p.lead.th, p.lead.en, p.lead.ko];
+    ['th', 'en', 'ko'].forEach(function(l){
+      (p.h[l] || []).forEach(function(x){ parts.push(x); });
+      var sp = (p.sp && p.sp[l]) || [];
+      sp.forEach(function(r){ parts.push(r[0] + ' ' + r[1]); });
+      if(p.sp3 && p.sp3.cols && p.sp3.cols[l]) parts.push(p.sp3.cols[l].join(' '));
+      if(p.sp3 && p.sp3.rows && p.sp3.rows[l]) p.sp3.rows[l].forEach(function(r){ parts.push(r.join(' ')); });
+    });
+    parts.push(p.mount, (p.mounts || []).join(' '));
+    if((p.mounts || []).indexOf('Sony FE') >= 0) parts.push('Sony E FE E-mount');
+    parts.push(kindOf(p).toLowerCase(), kindOf(p) === 'AF' ? 'autofocus' : 'manual focus');
+    if(p.id === 'vdslr-135-t2-2-ed-umc') parts.push('vdslr cine cinema video filmmaker geared follow focus 0.8mm uncoupled');
+    if(p.id === 'remaster-slim-kit') parts.push('remaster slim modular magnetic');
+    if(p.id === 'af-28-135-f2-8-vcm-fe') parts.push('vcm voice coil motor coming soon feb 2027');
+    if(p.badge === 'flagSoon') parts.push('coming soon feb 2027');
+    parts.push('warranty 3-year 보증 รับประกัน');
+    parts.push(SEARCH_KW[p.id] || '');
+    var raw = parts.filter(Boolean).join(' ').toLowerCase().replace(/\//g, ' ');
+    return raw + ' ' + raw.replace(/,/g, '');
+  }
+
   /* ---------- Samyang lens lineup for Thailand — 8 ranked + new / current models ----------
      [2027-01-01 safety edition] price / listPrice / ref / refHi = null for EVERY model.
      Thailand prices are NOT official yet and are displayed only as "Price to be announced
@@ -2608,7 +3043,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   var lang = 'th';
 
   /* ---------- official sample photos (work/samyang-samples-1226) — 10 lenses × 4 · 28-135 teaser · VDSLR none ---------- */
-  var SAMPLES = {"af-35-150-f2-28-fe":[{"f":"img/samples/af-35-150-f2-28-fe_01.webp","w":1067,"h":1600,"a":"Grzegorz Kurzejamski","ex":"35mm · 1/200s · ISO 100 · Panasonic Lumix S5II","ev":"2026-11","cap":"Fashion editorial captured in mixed daylight and tungsten light. The expressive perspective and clean color rendering of the Samyang lens turned a tight, atmospheric interior into a bold, cinematic frame.","gid":"1767"},{"f":"img/samples/af-35-150-f2-28-fe_02.webp","w":1067,"h":1600,"a":"till.groos.fotografie","ex":"69mm · f/2.8 · 1/320s · ISO 800 · Sony ILCE-7M4","ev":"2025-08","cap":"A glasswing butterfly on a flower with round bokeh highlights","gid":"1637"},{"f":"img/samples/af-35-150-f2-28-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"35mm · f/2 · 1/1000s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1364"},{"f":"img/samples/af-35-150-f2-28-fe_04.webp","w":1600,"h":1107,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"150mm · f/2.8 · 1/256s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1368"}],"af-85-f1-4-fe-ii":[{"f":"img/samples/af-85-f1-4-fe-ii_01.webp","w":1600,"h":900,"a":"Finkovyak Vitaliy","ex":"85mm · f/1.4 · 1/500s · ISO 320","ev":"2026-08","cap":"A happy blonde boy smiling brightly with playful feathers decorating his face and curly hair.","gid":"1651"},{"f":"img/samples/af-85-f1-4-fe-ii_02.webp","w":1280,"h":1600,"a":"Nazaryk Iryna","ex":"85mm · f/1.4 · 1/1000s · ISO 200 · Sony ILCE-7RM3","ev":"2025-01","cap":"A mesmerizing black-and-white portrait of a young woman with delicate freckles, glowing eyes, and soft blonde hair styled in messy buns. She gazes upwards with wonder, surrounded by an ethereal, dream","gid":"1629"},{"f":"img/samples/af-85-f1-4-fe-ii_03.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"85mm · f/1.4 · 1/1600s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1293"},{"f":"img/samples/af-85-f1-4-fe-ii_04.webp","w":1600,"h":1068,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"85mm · f/1.4 · 1/1250s · ISO 100 · Sony ILCE-7RM3A","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1290"}],"af-135-f1-8-fe":[{"f":"img/samples/af-135-f1-8-fe_01.webp","w":1600,"h":1067,"a":"9sont","ex":"135mm · f/2 · 1/160s · ISO 1600 · Sony ILCE-7CM2","ev":"2024-11","cap":"도시의 노을 아래 여유를 즐기고 있다. 따뜻한 황금빛 조명 앞에 평화로운 휴식","gid":"1628"},{"f":"img/samples/af-135-f1-8-fe_02.webp","w":1066,"h":1600,"a":"@hr_images · Hanna Saba","ex":"135mm · f/1.8 · 1/500s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1322"},{"f":"img/samples/af-135-f1-8-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"135mm · f/1.8 · 1/80s · ISO 400 · SONY ILCE-7RM3","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1356"},{"f":"img/samples/af-135-f1-8-fe_04.webp","w":1600,"h":1067,"a":"Marek Suchy","ex":"135mm · f/2 · 1/800s · ISO 100 · Sony ILCE-7CM2","ev":"2026-06","cap":"Hriňovské lazy - Slovakia","gid":"1648"}],"af-24-60-f2-8-fe":[{"f":"img/samples/af-24-60-f2-8-fe_01.webp","w":1600,"h":1067,"a":"@run_and_shot_yeti · YETI","ex":"57mm · f/3.5 · 1/200s · ISO 500 · SONY ILCE-7RM6","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1719"},{"f":"img/samples/af-24-60-f2-8-fe_02.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-60mm F2.8","gid":"1548"},{"f":"img/samples/af-24-60-f2-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/250s · ISO 200 · Sony ILCE-7RM5","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1544"},{"f":"img/samples/af-24-60-f2-8-fe_04.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/6.3 · 1/800s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1541"}],"af-14-24-f2-8-fe":[{"f":"img/samples/af-14-24-f2-8-fe_01.webp","w":1600,"h":620,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1483"},{"f":"img/samples/af-14-24-f2-8-fe_02.webp","w":1600,"h":787,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1482"},{"f":"img/samples/af-14-24-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"14mm · f/2.8 · 1/50s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1469"},{"f":"img/samples/af-14-24-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@foreststar_l · Dongkyu Lim","ex":"15mm · f/8 · 1/1600s · ISO 100 · Sony ILCE-7CM2","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1474"}],"af-24-70-f2-8-fe":[{"f":"img/samples/af-24-70-f2-8-fe_01.webp","w":1236,"h":1600,"a":"Michał Dorczyński (_dorczynsky)","ex":"","ev":"2025-06","cap":"There is geometry in the humming of the strings, there is music in the spacing of the spheres.","gid":"1635"},{"f":"img/samples/af-24-70-f2-8-fe_02.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"62mm · f/11 · 75s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1318"},{"f":"img/samples/af-24-70-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@ryadoug · Ryad Guelmaoui","ex":"70mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1167"},{"f":"img/samples/af-24-70-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"70mm · f/2.8 · 1/1600s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1172"}],"remaster-slim-kit":[{"f":"img/samples/remaster-slim-kit_01.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/4 · 1/200s · ISO 5000 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1449"},{"f":"img/samples/remaster-slim-kit_02.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/14 · 1/160s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"RS 32mm F2.8","gid":"1447"},{"f":"img/samples/remaster-slim-kit_03.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/2.8 · 15s · ISO 640 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1446"},{"f":"img/samples/remaster-slim-kit_04.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/3.2 · 1/250s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1444"}],"af-28-135-f2-8-vcm-fe":[],"af-35-f1-4-p-fe":[{"f":"img/samples/af-35-f1-4-p-fe_01.webp","w":1067,"h":1600,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/160s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1434"},{"f":"img/samples/af-35-f1-4-p-fe_02.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"35mm · f/1.4 · 1/250s · ISO 800 · Sony A9","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1437"},{"f":"img/samples/af-35-f1-4-p-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/100s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1431"},{"f":"img/samples/af-35-f1-4-p-fe_04.webp","w":1067,"h":1600,"a":null,"ex":"35mm · f/2 · 1/1250s · ISO 500 · Sony A7M3","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1430"}],"vdslr-135-t2-2-ed-umc":[],"af-35-f1-8-fe":[{"f":"img/samples/af-35-f1-8-fe_01.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/9 · 1/160s · ISO 160 · ILCE-7RM3A","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1393"},{"f":"img/samples/af-35-f1-8-fe_02.webp","w":1600,"h":1599,"a":null,"ex":"35mm · f/1.8 · 1/640s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1006"},{"f":"img/samples/af-35-f1-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/1.8 · 1/2000s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1001"},{"f":"img/samples/af-35-f1-8-fe_04.webp","w":1600,"h":1067,"a":"@fabolus_vienna · Fabian Pfeifhofer","ex":"35mm · f/7.1 · 1.3s · ISO 320 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"781"}],"mf-85-f1-4-z":[{"f":"img/samples/mf-85-f1-4-z-rf_01.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"466"},{"f":"img/samples/mf-85-f1-4-z-rf_02.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"465"},{"f":"img/samples/mf-85-f1-4-z-rf_03.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"464"},{"f":"img/samples/mf-85-f1-4-z-rf_04.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"463"}]};
+  var SAMPLES = {"af-35-150-f2-28-fe":[{"f":"img/samples/af-35-150-f2-28-fe_01.webp","w":1067,"h":1600,"a":"Grzegorz Kurzejamski","ex":"35mm · 1/200s · ISO 100","exPending":1,"ev":"2026-11","cap":"Fashion editorial captured in mixed daylight and tungsten light. The expressive perspective and clean color rendering of the Samyang lens turned a tight, atmospheric interior into a bold, cinematic frame.","gid":"1767"},{"f":"img/samples/af-35-150-f2-28-fe_02.webp","w":1067,"h":1600,"a":"till.groos.fotografie","ex":"69mm · f/2.8 · 1/320s · ISO 800 · Sony ILCE-7M4","ev":"2025-08","cap":"A glasswing butterfly on a flower with round bokeh highlights","gid":"1637"},{"f":"img/samples/af-35-150-f2-28-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"35mm · f/2 · 1/1000s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1364"},{"f":"img/samples/af-35-150-f2-28-fe_04.webp","w":1600,"h":1107,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"150mm · f/2.8 · 1/256s · ISO 100 · SONY ILCE-7M4","ev":null,"cap":"AF 35-150mm F2-2.8 FE","gid":"1368"}],"af-85-f1-4-fe-ii":[{"f":"img/samples/af-85-f1-4-fe-ii_01.webp","w":1600,"h":900,"a":"Finkovyak Vitaliy","ex":"85mm · f/1.4 · 1/500s · ISO 320","ev":"2026-08","cap":"A happy blonde boy smiling brightly with playful feathers decorating his face and curly hair.","gid":"1651"},{"f":"img/samples/af-85-f1-4-fe-ii_02.webp","w":1280,"h":1600,"a":"Nazaryk Iryna","ex":"85mm · f/1.4 · 1/1000s · ISO 200 · Sony ILCE-7RM3","ev":"2025-01","cap":"A mesmerizing black-and-white portrait of a young woman with delicate freckles, glowing eyes, and soft blonde hair styled in messy buns. She gazes upwards with wonder, surrounded by an ethereal, dream","gid":"1629"},{"f":"img/samples/af-85-f1-4-fe-ii_03.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"85mm · f/1.4 · 1/1600s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1293"},{"f":"img/samples/af-85-f1-4-fe-ii_04.webp","w":1600,"h":1068,"a":"@lightpetalphotography · Alyssa Zalabai","ex":"85mm · f/1.4 · 1/1250s · ISO 100 · Sony ILCE-7RM3A","ev":null,"cap":"AF 85mm F1.4 FE II","gid":"1290"}],"af-135-f1-8-fe":[{"f":"img/samples/af-135-f1-8-fe_01.webp","w":1600,"h":1067,"a":"9sont","ex":"135mm · f/2 · 1/160s · ISO 1600 · Sony ILCE-7CM2","ev":"2024-11","cap":"도시의 노을 아래 여유를 즐기고 있다. 따뜻한 황금빛 조명 앞에 평화로운 휴식","gid":"1628"},{"f":"img/samples/af-135-f1-8-fe_02.webp","w":1066,"h":1600,"a":"@hr_images · Hanna Saba","ex":"135mm · f/1.8 · 1/500s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1322"},{"f":"img/samples/af-135-f1-8-fe_03.webp","w":1600,"h":1107,"a":null,"ex":"135mm · f/1.8 · 1/80s · ISO 400 · SONY ILCE-7RM3","ev":null,"cap":"AF 135mm F1.8 FE","gid":"1356"},{"f":"img/samples/af-135-f1-8-fe_04.webp","w":1600,"h":1067,"a":"Marek Suchy","ex":"135mm · f/2 · 1/800s · ISO 100 · Sony ILCE-7CM2","ev":"2026-06","cap":"Hriňovské lazy - Slovakia","gid":"1648"}],"af-24-60-f2-8-fe":[{"f":"img/samples/af-24-60-f2-8-fe_01.webp","w":1600,"h":1067,"a":"@run_and_shot_yeti · YETI","ex":"57mm · f/3.5 · 1/200s · ISO 500 · SONY ILCE-7RM6","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1719"},{"f":"img/samples/af-24-60-f2-8-fe_02.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-60mm F2.8","gid":"1548"},{"f":"img/samples/af-24-60-f2-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/2.8 · 1/250s · ISO 200 · Sony ILCE-7RM5","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1544"},{"f":"img/samples/af-24-60-f2-8-fe_04.webp","w":1600,"h":1067,"a":null,"ex":"24mm · f/6.3 · 1/800s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"AF 24-60mm F2.8 FE","gid":"1541"}],"af-14-24-f2-8-fe":[{"f":"img/samples/af-14-24-f2-8-fe_01.webp","w":1600,"h":620,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1483"},{"f":"img/samples/af-14-24-f2-8-fe_02.webp","w":1600,"h":787,"a":null,"ex":"","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1482"},{"f":"img/samples/af-14-24-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"14mm · f/2.8 · 1/50s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1469"},{"f":"img/samples/af-14-24-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@foreststar_l · Dongkyu Lim","ex":"15mm · f/8 · 1/1600s · ISO 100 · Sony ILCE-7CM2","ev":null,"cap":"AF 14-24mm F2.8 FE","gid":"1474"}],"af-24-70-f2-8-fe":[{"f":"img/samples/af-24-70-f2-8-fe_01.webp","w":1236,"h":1600,"a":"Michał Dorczyński (_dorczynsky)","ex":"","ev":"2025-06","cap":"There is geometry in the humming of the strings, there is music in the spacing of the spheres.","gid":"1635"},{"f":"img/samples/af-24-70-f2-8-fe_02.webp","w":1600,"h":1067,"a":"@hr_images · Hanna Saba","ex":"62mm · f/11 · 75s · ISO 100 · Sony ILCE-1","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1318"},{"f":"img/samples/af-24-70-f2-8-fe_03.webp","w":1600,"h":1067,"a":"@ryadoug · Ryad Guelmaoui","ex":"70mm · f/2.8 · 1/400s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1167"},{"f":"img/samples/af-24-70-f2-8-fe_04.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"70mm · f/2.8 · 1/1600s · ISO 200 · Sony ILCE-7M3","ev":null,"cap":"AF 24-70mm F2.8 FE","gid":"1172"}],"remaster-slim-kit":[{"f":"img/samples/remaster-slim-kit_01.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/4 · 1/200s · ISO 5000 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1449"},{"f":"img/samples/remaster-slim-kit_02.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/14 · 1/160s · ISO 100 · Sony ILCE-7M3","ev":null,"cap":"RS 32mm F2.8","gid":"1447"},{"f":"img/samples/remaster-slim-kit_03.webp","w":1067,"h":1600,"a":null,"ex":"32mm · f/2.8 · 15s · ISO 640 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1446"},{"f":"img/samples/remaster-slim-kit_04.webp","w":1600,"h":1067,"a":null,"ex":"32mm · f/3.2 · 1/250s · ISO 200 · Sony ILCE-7M4","ev":null,"cap":"RS 32mm F2.8","gid":"1444"}],"af-28-135-f2-8-vcm-fe":[],"af-35-f1-4-p-fe":[{"f":"img/samples/af-35-f1-4-p-fe_01.webp","w":1067,"h":1600,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/160s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1434"},{"f":"img/samples/af-35-f1-4-p-fe_02.webp","w":1600,"h":1067,"a":"@tomhphoto · Tom Halliday","ex":"35mm · f/1.4 · 1/250s · ISO 800 · Sony A9","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1437"},{"f":"img/samples/af-35-f1-4-p-fe_03.webp","w":1600,"h":1067,"a":"@_rosariocuria_ · Rosario Curia","ex":"35mm · f/1.4 · 1/100s · ISO 200 · Sony A7M4","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1431"},{"f":"img/samples/af-35-f1-4-p-fe_04.webp","w":1067,"h":1600,"a":null,"ex":"35mm · f/2 · 1/1250s · ISO 500 · Sony A7M3","ev":null,"cap":"AF 35mm F1.4 P FE","gid":"1430"}],"vdslr-135-t2-2-ed-umc":[],"af-35-f1-8-fe":[{"f":"img/samples/af-35-f1-8-fe_01.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/9 · 1/160s · ISO 160 · ILCE-7RM3A","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1393"},{"f":"img/samples/af-35-f1-8-fe_02.webp","w":1600,"h":1599,"a":null,"ex":"35mm · f/1.8 · 1/640s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1006"},{"f":"img/samples/af-35-f1-8-fe_03.webp","w":1600,"h":1067,"a":null,"ex":"35mm · f/1.8 · 1/2000s · ISO 100 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"1001"},{"f":"img/samples/af-35-f1-8-fe_04.webp","w":1600,"h":1067,"a":"@fabolus_vienna · Fabian Pfeifhofer","ex":"35mm · f/7.1 · 1.3s · ISO 320 · Sony","ev":null,"cap":"AF 35mm F1.8 FE","gid":"781"}],"mf-85-f1-4-z":[{"f":"img/samples/mf-85-f1-4-z-rf_01.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"466"},{"f":"img/samples/mf-85-f1-4-z-rf_02.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"465"},{"f":"img/samples/mf-85-f1-4-z-rf_03.webp","w":1068,"h":1600,"a":null,"ex":"1/1600s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"464"},{"f":"img/samples/mf-85-f1-4-z-rf_04.webp","w":1068,"h":1600,"a":null,"ex":"1/2500s · ISO 100 · Nikon Z 6","ev":null,"cap":"MF 85mm F1.4 Z","gid":"463"}]};
   var SHOTS = [{"id": "af-35-150-f2-28-fe", "i": 0}, {"id": "af-85-f1-4-fe-ii", "i": 0}, {"id": "af-135-f1-8-fe", "i": 0}, {"id": "af-24-60-f2-8-fe", "i": 2}, {"id": "af-14-24-f2-8-fe", "i": 2}, {"id": "af-24-70-f2-8-fe", "i": 1}];
 
   /* =====================================================================
@@ -2669,6 +3104,10 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     var u = regUrlFor(l);
     $$('[data-reg-link]').forEach(function(a){ a.setAttribute('href', u); });
   }
+  /* [2027-01-01 P0] sample credit helpers — never show an empty '© —' placeholder; mismatched body EXIF is suppressed, never altered */
+  function smpExif(s){ return (s && s.ex) ? s.ex : ''; }
+  function smpBy(s, t){ return (s && s.a) ? ('© ' + s.a) : ((t && t.galleryCredit) || 'LK Samyang Official Gallery'); }
+
   /* SHOT ON SAMYANG highlight wall (6 official sample photos → lens modal) */
   function renderShots(){
     var wall = $('#shotWall');
@@ -2682,8 +3121,8 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         '<div class="shot-body">' +
           '<div class="shot-top"><span class="shot-lens">' + esc(p.name) + '</span>' + (s.ev ? '<em class="shot-award">' + esc(s.ev + ' ' + t.awardWord) + '</em>' : '') + '</div>' +
           '<div class="shot-tag">' + esc(p.d[lang] || '') + '</div>' +
-          (s.ex ? '<div class="shot-meta">' + esc(s.ex) + '</div>' : '') +
-          (s.a ? '<div class="shot-by">© ' + esc(s.a) + '</div>' : '') +
+          (smpExif(s) ? '<div class="shot-meta">' + esc(smpExif(s)) + '</div>' : '') +
+          '<div class="shot-by">' + esc(smpBy(s, t)) + (s.exPending ? ' · ' + esc((P0T[lang] || P0T.en).exifPending) : '') + '</div>' +
         '</div></article>';
     }).join('');
   }
@@ -2749,10 +3188,19 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     en: { label: 'Filter by mount', all: 'All' },
     ko: { label: '마운트별 보기', all: '전체' }
   };
+  var MOUNT_ORDER = ['Sony FE', 'Nikon Z', 'Canon RF', 'Cinema', 'AF', 'MF'];
   function mountKeysOf(p){
     var ms = (p && p.mounts) ? p.mounts : (p && p.mount ? [p.mount] : []);
-    if(ms.length > 2) return ['Cinema'];
-    return ms.slice();
+    var out = [];
+    if(ms.length > 2){
+      /* multi-mount cine lens (135mm T2.2 VDSLR ED UMC · 9 mounts incl. Sony E) → shown under Sony FE / E and Cinema */
+      if(ms.indexOf('Sony E') >= 0) out.push('Sony FE');
+      out.push('Cinema');
+    } else {
+      ms.forEach(function(m){ out.push(m); });
+    }
+    out.push(kindOf(p));   /* AF / MF — separates autofocus and manual-focus lenses */
+    return out;
   }
   function mountCounts(){
     var counts = {}, order = [];
@@ -2762,6 +3210,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         counts[k]++;
       });
     });
+    order.sort(function(a, b){ var ia = MOUNT_ORDER.indexOf(a), ib = MOUNT_ORDER.indexOf(b); if(ia < 0) ia = 99; if(ib < 0) ib = 99; return ia - ib; });
     return { counts: counts, order: order };
   }
   function renderMountBar(){
@@ -2772,7 +3221,8 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     var html = '<span class="mb-lbl">' + esc(mt.label) + '</span>';
     html += '<button type="button" class="mb-chip' + (cur === 'all' ? ' on' : '') + '" data-mount-filter="all" aria-pressed="' + (cur === 'all' ? 'true' : 'false') + '">' + esc(mt.all) + ' <i>' + PRODUCTS.length + '</i></button>';
     mc.order.forEach(function(k){
-      html += '<button type="button" class="mb-chip' + (cur === k ? ' on' : '') + '" data-mount-filter="' + esc(k) + '" aria-pressed="' + (cur === k ? 'true' : 'false') + '">' + esc(k) + ' <i>' + mc.counts[k] + '</i></button>';
+      var lab = (k === 'Sony FE') ? 'Sony FE / E' : k;
+      html += '<button type="button" class="mb-chip' + (cur === k ? ' on' : '') + '" data-mount-filter="' + esc(k) + '" aria-pressed="' + (cur === k ? 'true' : 'false') + '">' + esc(lab) + ' <i>' + mc.counts[k] + '</i></button>';
     });
     bar.innerHTML = html;
   }
@@ -2790,7 +3240,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         priceBlock = '<span class="pp-tba">' + esc(t.priceSoon) + '</span>' +
           (t.priceSoonSub ? '<span class="pp-ref">' + esc(t.priceSoonSub) + '</span>' : '');
       }
-      return '<article class="pcard' + (p.cat === 'soon' ? ' is-soon' : '') + '" data-id="' + esc(p.id) + '" data-mounts="' + esc(mountKeysOf(p).join('|')) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ' — ' + t.viewDetails) + '">' +
+      return '<article class="pcard' + (p.cat === 'soon' ? ' is-soon' : '') + '" data-id="' + esc(p.id) + '" data-mounts="' + esc(mountKeysOf(p).join('|')) + '" data-kind="' + esc(kindOf(p) === 'AF' ? 'af' : 'mf') + '" data-s="' + esc(searchBlob(p)) + '" tabindex="0" role="button" aria-label="' + esc(p.name + ' — ' + t.viewDetails) + '">' +
         '<div class="pimg"><img src="' + esc(p.img[0]) + '" alt="' + esc(p.name) + '" width="900" height="900" loading="' + (i < 4 ? 'eager' : 'lazy') + '" decoding="async">' + flag + '</div>' +
         '<div class="pbody">' +
           '<div class="pmeta"><span class="rank">' + esc(pMetaLabel(p, t)) + '</span><span class="mount">' + esc(p.mount) + '</span></div>' +
@@ -2848,6 +3298,8 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     if(!body || !pmProduct) return;
     var sc = body.scrollTop;
     var p = pmProduct, t = T[lang];
+    var p0 = P0T[lang] || P0T.en;
+    var bt = $('#pmTopbarTitle'); if(bt) bt.textContent = (p0.topbarLabel || '') + ' · ' + p.name;
     var sel = pmMount || defaultMount(p);
     var imgs = p.img || [];
     if(pmImg >= imgs.length) pmImg = 0;
@@ -2882,8 +3334,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         '<div class="pm-sellrow"><span class="pm-sellprice">฿' + fmt(p.price) + '</span></div>';
     } else {
       /* [2027-01-01 safety edition] price TBA pending HQ MSRP · only the official Global Store USD (where it exists) is shown as reference */
-      priceHtml = '<div class="pm-pricetag">' + esc(t.priceLabel) + '</div>' +
-        '<div class="pm-sellrow"><span class="pm-sellprice pm-sellprice-tba">' + esc(t.priceSoon) + '</span></div>' +
+      priceHtml = '<div class="pm-sellrow"><span class="pm-sellprice pm-sellprice-tba">' + esc(t.priceSoon) + '</span></div>' +
         '<div class="pm-launch">' + esc(t.priceSoonSub) + '</div>' +
         (p.notice ? '<div class="pm-launch">' + esc(t.launchNote) + '</div>' : '') +
         (p.global && p.usd ? '<div class="pm-usd"><span class="pm-usd-tag">' + esc(t.usdRefLabel) + '</span> <span class="pm-usd-num">USD $' + esc('' + p.usd) + '</span></div>' : '');
@@ -2925,7 +3376,7 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       '<div class="pm-buy">' +
         '<button type="button" class="pm-wish' + (wishOn ? ' on' : '') + '" id="pmWish" aria-pressed="' + (wishOn ? 'true' : 'false') + '" aria-label="' + esc(t.wishlist + ' — ' + p.name) + '" title="' + esc(t.wishlist) + '">' + PM_HEART + '</button>' +
         '<button type="button" class="pm-add" id="pmAdd">' + esc(t.addToCart) + '</button>' +
-        '<a class="pm-buynow" id="pmNotify" href="' + esc(notifyHref(p)) + '">' + esc(t.buyNow) + '</a>' +
+        '<button type="button" class="pm-buynow" id="pmNotify">' + esc(t.buyNow) + '</button>' +
       '</div>' +
       '<div class="pm-links">' + globalLink + '<a class="pm-hq" href="' + esc(hqUrl(p, sel)) + '" target="_blank" rel="noopener">' + esc(t.hqMore) + '</a>' +
         '<button type="button" class="pm-line-link" id="pmLine">' + PM_LINE + esc(t.lineAsk) + '</button></div>' +
@@ -2951,8 +3402,9 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
             '<img src="' + esc(s.f) + '" width="' + s.w + '" height="' + s.h + '" alt="' + esc(p.name + ' — ' + t.samplePhoto + ' ' + (i + 1)) + '" loading="lazy" decoding="async">' +
           '</button>' +
           '<figcaption>' +
-            (s.ex ? '<span class="pm-smp-exif">' + esc(s.ex) + '</span>' : '') +
-            '<span class="pm-smp-by">' + (s.a ? '<span>© ' + esc(s.a) + '</span>' : '') + (s.ev ? '<em class="pm-smp-award">' + esc(s.ev + ' ' + t.awardWord) + '</em>' : '') + '</span>' +
+            (smpExif(s) ? '<span class="pm-smp-exif">' + esc(smpExif(s)) + '</span>' : '') +
+            (s.exPending ? '<span class="pm-smp-pending">' + esc(p0.exifPending) + '</span>' : '') +
+            '<span class="pm-smp-by"><span>' + esc(smpBy(s, t)) + '</span>' + (s.ev ? '<em class="pm-smp-award">' + esc(s.ev + ' ' + t.awardWord) + '</em>' : '') + '</span>' +
           '</figcaption>' +
         '</figure>';
       }).join('') + '</div>' +
@@ -2969,9 +3421,9 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     /* [2026-12-27] LK Samyang 공식 4탭 바 — 상세정보 · 리뷰 0 · 구매안내 · 상품문의 0 */
     var tabBar = '<div class="pm-tabs" role="tablist" aria-label="' + esc(t.tabDetails) + '">' +
       '<button type="button" class="pm-tab" role="tab" id="pmTabDetails" data-pm-tab="details" aria-selected="' + (pmTab === 'details' ? 'true' : 'false') + '" aria-controls="pmPaneDetails">' + esc(t.tabDetails) + '</button>' +
-      '<button type="button" class="pm-tab" role="tab" id="pmTabReviews" data-pm-tab="reviews" aria-selected="' + (pmTab === 'reviews' ? 'true' : 'false') + '" aria-controls="pmPaneReviews">' + esc(t.tabReviews) + '<span class="pm-tab-n"> 0</span></button>' +
+      '<button type="button" class="pm-tab" role="tab" id="pmTabReviews" data-pm-tab="reviews" aria-selected="' + (pmTab === 'reviews' ? 'true' : 'false') + '" aria-controls="pmPaneReviews">' + esc(t.tabReviews) + '</button>' +
       '<button type="button" class="pm-tab" role="tab" id="pmTabGuide" data-pm-tab="guide" aria-selected="' + (pmTab === 'guide' ? 'true' : 'false') + '" aria-controls="pmPaneGuide">' + esc(t.tabGuide) + '</button>' +
-      '<button type="button" class="pm-tab" role="tab" id="pmTabQna" data-pm-tab="qna" aria-selected="' + (pmTab === 'qna' ? 'true' : 'false') + '" aria-controls="pmPaneQna">' + esc(t.tabQna) + '<span class="pm-tab-n"> 0</span></button>' +
+      '<button type="button" class="pm-tab" role="tab" id="pmTabQna" data-pm-tab="qna" aria-selected="' + (pmTab === 'qna' ? 'true' : 'false') + '" aria-controls="pmPaneQna">' + esc(t.tabQna) + '</button>' +
     '</div>';
     var paneDetails = '<div class="pm-tabpane" id="pmPaneDetails" role="tabpanel" aria-labelledby="pmTabDetails"' + (pmTab === 'details' ? '' : ' hidden') + '>' +
         '<section class="pm-sec pm-samples">' +
@@ -2986,6 +3438,10 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
           '<h3 class="pm-sec-h"><span class="pm-sec-n">03</span>' + esc(t.specTitle) + '</h3>' +
           specHtml +
           (hasTba ? '<p class="pm-tbanote">* ' + esc(t.specTbaNote) + '</p>' : '') +
+        '</section>' +
+        '<section class="pm-sec pm-vcsec">' +
+          '<h3 class="pm-sec-h"><span class="pm-sec-n">04</span>' + esc(p0.vcTitle) + '</h3>' +
+          videoCheckpointHtml(p, p0) +
         '</section>' +
       '</div>';
     var paneReviews = '<div class="pm-tabpane" id="pmPaneReviews" role="tabpanel" aria-labelledby="pmTabReviews"' + (pmTab === 'reviews' ? '' : ' hidden') + '>' +
@@ -3021,11 +3477,14 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
         '<section class="pm-sec"><div class="pm-guide-list">' + guideItems + '</div></section>' +
       '</div>';
     var paneQna = '<div class="pm-tabpane" id="pmPaneQna" role="tabpanel" aria-labelledby="pmTabQna"' + (pmTab === 'qna' ? '' : ' hidden') + '>' +
-        '<section class="pm-sec pm-empty-panel">' +
-          '<span class="pm-empty-ic" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round"><path d="M4 5.5h16v10.5H9.5L5 19.5V16H4z"/><path d="M8.5 9.5h7M8.5 12.5h4.5"/></svg></span>' +
-          '<p class="pm-empty-t">' + esc(t.qnaEmptyT) + '</p>' +
-          '<p class="pm-empty-s">' + esc(t.qnaEmptyS) + '</p>' +
-          '<button type="button" class="btn btn-primary btn-sm pm-qna-btn" id="pmQnaAsk">' + esc(t.qnaAskBtn) + '</button>' +
+        '<section class="pm-sec pm-faq-pane">' +
+          '<h3 class="pm-sec-h">' + esc(t.qnaEmptyT) + '</h3>' +
+          '<p class="pm-empty-s pm-faq-lead">' + esc(t.qnaEmptyS) + '</p>' +
+          '<div class="faq-list pm-faq-list">' + faqItemsHtml(p0) + '</div>' +
+          '<div class="pm-faq-cta">' +
+            '<button type="button" class="btn btn-primary btn-sm pm-qna-btn" id="pmQnaAsk">' + esc(t.qnaAskBtn) + '</button>' +
+            '<a class="pm-hq" href="mailto:info@regentinter.com?subject=' + encodeURIComponent('Samyang Thailand inquiry — ' + p.name) + '">info@regentinter.com</a>' +
+          '</div>' +
         '</section>' +
       '</div>';
 
@@ -3384,6 +3843,89 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
   /* =====================================================================
      LANGUAGE
      ===================================================================== */
+  /* =====================================================================
+     [2027-01-01 P0] comparison table · Video / Creator Checkpoint · FAQ render
+     Values come from LINEUP (copied from official LK Samyang spec rows).
+     ===================================================================== */
+  function p0sm(p0, key){
+    var map = { noCap: 'smNoCap', afModule: 'smAfModule', sonyEWeight: 'smSonyEWeight', wideTele: 'smWideTele', mfBasis: 'smMfBasis', cells: 'smCells', noSwitch: 'smNoSwitch', cineGear: 'smCineGear', manual: 'smManual', nineMounts: 'smNineMounts', inclSonyE: 'smInclSonyE' };
+    return (key && map[key] && p0[map[key]]) ? p0[map[key]] : '';
+  }
+  function vcTile(label, val, isTba, wide){
+    return '<div class="pm-vc' + (isTba ? ' is-tba' : '') + '"' + (wide ? ' style="grid-column:1 / -1"' : '') + '><b>' + esc(label) + '</b><span>' + esc(val) + '</span></div>';
+  }
+  function videoCheckpointHtml(p, p0){
+    var d = LINEUP[p.id] || {};
+    var lg = lang;
+    var drv = d.driveMf ? (lg === 'ko' ? 'MF (수동 초점)' : (lg === 'th' ? 'MF (โฟกัสแมนนวล)' : 'MF (manual focus)')) : ('AF · ' + (d.tsub || ''));
+    var wsub = d.wsub ? p0sm(p0, d.wsub) : '';
+    var msub = d.msub ? p0sm(p0, d.msub) : '';
+    var tnote = d.tnote ? p0sm(p0, d.tnote) : '';
+    var extra = (d.extra && (d.extra[lg] || d.extra.en)) || '';
+    var noise = d.noise === 'na' ? p0.vcNa : p0.vcTba;
+    return '<div class="pm-vcgrid">' +
+        vcTile(p0.vcWeight, (d.w || 'TBA') + (wsub ? ' · ' + wsub : ''), false, false) +
+        vcTile(p0.vcFilter, d.f || 'TBA', false, false) +
+        vcTile(p0.vcMfd, (d.m || 'TBA') + (msub ? ' (' + msub + ')' : ''), !!d.mtba, false) +
+        vcTile(p0.vcDrive, drv + (tnote ? ' · ' + tnote : ''), false, false) +
+        vcTile(p0.vcExtra, extra, false, true) +
+        vcTile(p0.vcBreathing, p0.vcTba, true, false) +
+        vcTile(p0.vcNoise, noise, d.noise !== 'na', false) +
+      '</div>' +
+      '<p class="pm-vc-note">' + esc(p0.vcNote) + '</p>';
+  }
+  function faqItemsHtml(p0){
+    return ((p0 && p0.faq) || []).map(function(x, i){
+      return '<div class="faq-item"><div class="faq-q"><i>Q' + (i + 1) + '</i><span>' + x[0] + '</span></div><p class="faq-a">' + x[1] + '</p></div>';
+    }).join('');
+  }
+  function renderFaq(){
+    var p0 = P0T[lang] || P0T.en;
+    var h = $('#faqTitleH'); if(h) h.textContent = p0.faqTitle;
+    var sp = $('#faqSubP'); if(sp) sp.textContent = p0.faqSub;
+    var l = $('#faqList'); if(l) l.innerHTML = faqItemsHtml(p0);
+  }
+  function renderCompare(){
+    var box = $('#cmpBlock'); if(!box) return;
+    var p0 = P0T[lang] || P0T.en;
+    var rows = PRODUCTS.map(function(p){
+      var d = LINEUP[p.id] || {};
+      var wsub = d.wsub ? p0sm(p0, d.wsub) : '';
+      var msub = d.msub ? p0sm(p0, d.msub) : '';
+      var apsub = d.apsub ? p0sm(p0, d.apsub) : '';
+      var tsub = p0sm(p0, d.tsub) || d.tsub || '';
+      var tnote = d.tnote ? p0sm(p0, d.tnote) : '';
+      var multi = (p.mounts && p.mounts.length > 2);
+      var mountCell = multi ? p0.smNineMounts : p.mount;
+      var mountSub = multi ? p0.smInclSonyE : '';
+      var use = d.use ? (d.use[lang] || d.use.en) : '';
+      return '<tr><th scope="row">' + esc(p.name) + '</th>' +
+        '<td>' + esc(mountCell) + (mountSub ? '<small>' + esc(mountSub) + '</small>' : '') + '</td>' +
+        '<td><span class="cmp-a">' + esc(d.w || 'TBA') + '</span>' + (wsub ? '<small>' + esc(wsub) + '</small>' : '') + '</td>' +
+        '<td>' + esc(d.f || 'TBA') + '</td>' +
+        '<td' + (d.mtba ? ' class="cmp-tba"' : '') + '>' + esc(d.m || 'TBA') + (msub ? '<small>' + esc(msub) + '</small>' : '') + '</td>' +
+        '<td>' + esc(d.ap || 'TBA') + (apsub ? '<small>' + esc(apsub) + '</small>' : '') + '</td>' +
+        '<td><span class="cmp-a">' + esc(d.kind || '') + '</span>' + (tsub ? '<small>' + esc(tsub) + '</small>' : '') + (tnote ? '<small>' + esc(tnote) + '</small>' : '') + '</td>' +
+        '<td>' + esc(use) + '</td></tr>';
+    }).join('');
+    var bullets = (p0.vcBullets || []).map(function(b, i, arr){
+      return '<li' + (i === arr.length - 1 ? ' class="vc-tba"' : '') + '>' + esc(b) + '</li>';
+    }).join('');
+    var vidIcon = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" style="flex:0 0 auto;color:#1F2B7B"><rect x="2.5" y="5" width="19" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="1.8"/><path d="M10 9.2v5.6l5-2.8z" fill="currentColor"/></svg>';
+    box.innerHTML = '<div class="cmp-kicker">' + esc(p0.cmpKicker) + '</div>' +
+      '<h3 class="cmp-title">' + esc(p0.cmpTitle) + '</h3>' +
+      '<p class="cmp-sub">' + esc(p0.cmpSub) + '</p>' +
+      '<div class="cmp-scroll"><table class="cmp-table"><thead><tr>' +
+        ['colModel', 'colMount', 'colWeight', 'colFilter', 'colMfd', 'colAperture', 'colType', 'colUse'].map(function(k){ return '<th scope="col">' + esc(p0[k]) + '</th>'; }).join('') +
+      '</tr></thead><tbody>' + rows + '</tbody></table></div>' +
+      '<p class="cmp-hint">' + esc(p0.cmpHint) + '</p>' +
+      '<p class="cmp-note">' + esc(p0.cmpNote) + '</p>' +
+      '<div class="vidcp"><div class="vidcp-h">' + vidIcon + '<span>' + esc(p0.vcTitle) + '</span></div>' +
+        '<p class="vidcp-sub">' + esc(p0.vcSub) + '</p>' +
+        '<ul>' + bullets + '</ul>' +
+        '<p class="vidcp-note">' + esc(p0.vcNote) + '</p></div>';
+  }
+
   function setLang(l){
     if(l === 'ko' && !krAllowed()) l = 'th';
     if(!T[l]) l = 'th';
@@ -3401,6 +3943,8 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     $$('.hs-slide').forEach(function(s){ var pp = findProduct(s.getAttribute('data-id')); if(pp) s.setAttribute('aria-label', pp.name + ' — ' + T[l].viewDetails); });
     $$('option[data-k]').forEach(function(o){ o.textContent = T[l][o.getAttribute('data-k')] || ''; });
     renderProducts();
+    renderCompare();
+    renderFaq();
     if($('#pModal').classList.contains('open')) renderModal();
     if($('#cartWrap').classList.contains('open')) renderCart();
     var fw = $('#footFwLink');
@@ -3523,6 +4067,11 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
           renderModal();
           var bd0 = $('#pmBody'), tbs = bd0 ? bd0.querySelector('.pm-tabs') : null;
           if(bd0 && tbs){ try{ bd0.scrollTop += (tbs.getBoundingClientRect().top - bd0.getBoundingClientRect().top) - 8; }catch(e){} }
+          return;
+        }
+        if(t.closest && t.closest('#pmNotify')){
+          ev.preventDefault();
+          if(pmProduct && window.__openNotify) window.__openNotify(pmProduct);
           return;
         }
         if(t.closest && t.closest('#pmQnaAsk')){
@@ -3822,8 +4371,9 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       var cap = document.getElementById('smpLbCap');
       if(cap){
         cap.innerHTML = '<b>' + esc(pname + ' · ' + t.samplePhoto + ' ' + (slbIdx + 1) + ' / ' + slbList.length) + '</b>' +
-          (s.ex ? '<span>' + esc(s.ex) + '</span>' : '') +
-          ((s.a || s.ev) ? '<span>' + esc([s.a ? '© ' + s.a : '', s.ev ? s.ev + ' ' + t.awardWord : ''].filter(Boolean).join(' · ')) + '</span>' : '');
+          (smpExif(s) ? '<span>' + esc(smpExif(s)) + '</span>' : '') +
+          (s.exPending ? '<span>' + esc((P0T[lang] || P0T.en).exifPending) + '</span>' : '') +
+          '<span>' + esc([smpBy(s, t), s.ev ? s.ev + ' ' + t.awardWord : ''].filter(Boolean).join(' · ')) + '</span>';
       }
       slb.classList.add('open');
       slb.setAttribute('aria-hidden', 'false');
@@ -4147,39 +4697,72 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
     }
     apply();
   };
+  function p0(){ return (window.__samP0T && (window.__samP0T[lang()] || window.__samP0T.en)) || {}; }
+  function escq(x){ return String(x).replace(/[<>&"]/g, ''); }
+  var notice = document.getElementById('searchNotice');
   var TXT = {
-    th: { none: 'ไม่พบรุ่นที่ตรงกับ', noneSub: 'ลองค้นหารุ่นอื่น หรือส่งคำขอสั่งซื้อพิเศษให้เราหาให้', cta: 'ส่งคำขอสั่งซื้อพิเศษ', found: 'พบ', items: 'รุ่น' },
-    en: { none: 'No lens matches', noneSub: 'Try another keyword, or send us a Special Order request and we will source it for you.', cta: 'Send a Special Order request', found: 'Found', items: 'models' },
-    ko: { none: '일치하는 렌즈가 없습니다', noneSub: '다른 검색어로 찾아보시거나, 스페셜 오더로 요청해 주세요.', cta: '스페셜 오더 요청하기', found: '검색 결과', items: '개' }
+    th: { none: 'ไม่พบรุ่นที่ตรงกับ' },
+    en: { none: 'No lens matches' },
+    ko: { none: '일치하는 렌즈가 없습니다' }
   };
-
+  function asciiWord(tok, hay){
+    try {
+      var rx = new RegExp('(^|[^a-z0-9])' + tok.replace(/[.*+?^${}()|[\]\\]/g, '\\$&') + '([^a-z0-9]|$)');
+      return rx.test(hay);
+    } catch(e){ return hay.indexOf(tok) >= 0; }
+  }
+  function matchTok(c, tok, txt){
+    var kind = (c.getAttribute('data-kind') || '').toLowerCase();
+    if(tok === 'af' || tok === 'mf') return kind === tok;         /* AF / MF are lens-type queries, not substrings */
+    if(tok.length <= 2) return asciiWord(tok, txt);
+    return txt.indexOf(tok) >= 0;
+  }
   function apply(){
-    var raw = (q.value || '').toLowerCase().trim();
-    var toks = raw ? raw.split(/\s+/) : [];
+    var rawVal = (q.value || '').trim();
+    var raw = rawVal.toLowerCase();
+    var all = raw ? raw.split(/\s+/) : [];
+    var wantMtf = false, toks = [];
+    all.forEach(function(t){
+      if(t === 'mtf' || t === 'mtf차트' || t === 'mtf-chart' || t === 'mtf chart'){ wantMtf = true; }
+      else toks.push(t);
+    });
+    if(notice){
+      if(wantMtf){
+        var pz = p0();
+        var hq = 'https://www.lksamyang.com/' + (lang() === 'ko' ? 'ko' : 'en') + '/products/';
+        notice.innerHTML = '<b>' + escq(pz.mtfTitle || 'MTF') + '</b><p>' + escq(pz.mtfBody || '') + '</p><a href="' + hq + '" target="_blank" rel="noopener">' + escq(pz.mtfBtn || '') + '</a>';
+        notice.hidden = false;
+      } else {
+        notice.hidden = true; notice.innerHTML = '';
+      }
+    }
     var cards = Array.prototype.slice.call(grid.querySelectorAll('.pcard'));
     var shown = 0;
     cards.forEach(function(c){
-      var txt = (c.textContent || '').toLowerCase();
+      var txt = (c.getAttribute('data-s') || '') + ' ' + (c.textContent || '').toLowerCase();
       var mk = '|' + (c.getAttribute('data-mounts') || '') + '|';
       var mok = ACTIVE_MOUNT === 'all' || mk.indexOf('|' + ACTIVE_MOUNT + '|') >= 0;
-      var ok = mok && toks.every(function(t){ return txt.indexOf(t) >= 0; });
+      var qok = toks.every(function(t){ return matchTok(c, t, txt); });
+      var ok = mok && qok;
       c.hidden = !ok;
       if(ok) shown++;
     });
     if(clear) clear.classList.toggle('on', raw.length > 0);
     if(empty){
-      if(raw && shown === 0){
-        var t = TXT[lang()] || TXT.th;
-        empty.innerHTML = '<b>' + t.none + ' “' + q.value.replace(/[<>&"]/g, '') + '”</b>' + t.noneSub +
-          '<br><button type="button" class="btn btn-primary btn-sm" id="seSpecial">' + t.cta + ' →</button>';
+      if(raw && shown === 0 && !(wantMtf && toks.length === 0)){
+        var t = p0();
+        var tx = TXT[lang()] || TXT.th;
+        empty.innerHTML = '<b>' + tx.none + ' “' + escq(q.value) + '”</b>' + (t.seNoneSub || '') +
+          '<div class="se-actions"><button type="button" class="btn btn-primary btn-sm" id="seChat">' + (t.seCtaChat || '1:1') + '</button>' +
+          '<a class="btn btn-ghost btn-sm" href="mailto:info@regentinter.com?subject=' + encodeURIComponent('Samyang Thailand inquiry') + '">' + (t.seCtaMail || 'Email') + '</a></div>' +
+          '<span class="se-tip">' + (t.seTips || '') + '</span>';
         empty.hidden = false;
-        var b = document.getElementById('seSpecial');
+        var b = document.getElementById('seChat');
         if(b) b.addEventListener('click', function(){
-          var m = document.getElementById('spModel');
-          if(m && !m.value) m.value = q.value.trim();
-          var sp = document.getElementById('special');
-          if(sp) sp.scrollIntoView({ behavior: 'smooth', block: 'start' });
-          setTimeout(function(){ if(m) m.focus(); }, 450);
+          var f = document.getElementById('liChatFab'), pn = document.getElementById('liChatPanel');
+          if(f && pn && pn.hidden) f.click();
+          var msg = document.getElementById('liChatMsg');
+          if(msg && !msg.value) msg.value = (TXT[lang()] ? '[Product inquiry] ' : '') + rawVal;
         });
       } else {
         empty.hidden = true;
@@ -4284,16 +4867,25 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 </script>
 
 <!-- ================= 1:1 INQUIRY WIDGET (Bangkok 09:00–18:00 · auto status dot) ================= -->
+<!-- floating action dock: one vertical rail — event chip, inquiry widget, LINE (stacked, never overlapping) -->
+<div class="fab-dock" id="fabDock">
+<button type="button" class="ev-fab" id="evFab" aria-haspopup="dialog" aria-controls="evModal">
+  <span class="ev-fab-dot" aria-hidden="true">🎉</span>
+  <span class="ev-fab-t"><span data-lang="th">กิจกรรมเปิดตัว 2027 · 8 รายการ</span><span data-lang="en">2027 Launch Events · 8</span><span data-lang="ko">2027 런칭 이벤트 · 8개</span></span>
+  <i class="fab-n" aria-hidden="true">8</i>
+  <span class="fab-tip" data-lang="th">กิจกรรมเปิดตัว 2027 · 8 รายการ</span><span class="fab-tip" data-lang="en">2027 Launch Events · 8</span><span class="fab-tip" data-lang="ko">2027 런칭 이벤트 · 8개</span>
+</button>
 <div class="li-chat" id="liChat">
   <button type="button" class="li-chat-fab" id="liChatFab" aria-expanded="false" aria-controls="liChatPanel">
-    <span aria-hidden="true">💬</span><span><span data-lang="th">แชท 1:1</span><span data-lang="en">1:1 Chat</span><span data-lang="ko">1:1 실시간 문의</span></span><i class="li-chat-dot" aria-hidden="true"></i>
+    <span aria-hidden="true">💬</span><span class="fab-lbl"><span data-lang="th">สอบถาม 1:1</span><span data-lang="en">1:1 Chat</span><span data-lang="ko">1:1 문의</span></span><i class="li-chat-dot" aria-hidden="true"></i>
+    <span class="fab-tip" data-lang="th">ส่งข้อความสอบถาม (ตอบกลับตามลำดับ)</span><span class="fab-tip" data-lang="en">Inquiry form (reply soon)</span><span class="fab-tip" data-lang="ko">비동기 문의 (순차 회신)</span>
   </button>
   <div class="li-chat-panel" id="liChatPanel" role="dialog" aria-labelledby="liChatTitle" hidden>
     <div class="li-chat-head">
       <div>
-        <b id="liChatTitle"><span data-lang="th">คุยกับทีมงาน 1:1</span><span data-lang="en">Chat with our team · 1:1</span><span data-lang="ko">1:1 실시간 문의</span></b>
+        <b id="liChatTitle"><span data-lang="th">คุยกับทีมงาน 1:1</span><span data-lang="en">Message our team · 1:1</span><span data-lang="ko">1:1 문의 · 메시지 남기기</span></b>
         <div class="li-chat-st"><i aria-hidden="true"></i>
-          <span><span class="li-open" data-lang="th">ออนไลน์พร้อมตอบ (09:00–18:00 น.)</span><span class="li-open" data-lang="en">Online now (09:00–18:00 BKK)</span><span class="li-open" data-lang="ko">실시간 상담 가능 (09:00–18:00 BKK)</span><span class="li-closed" data-lang="th">นอกเวลาทำการ — ฝากข้อความไว้ เราจะตอบกลับตั้งแต่ 09:00 น. วันถัดไป</span><span class="li-closed" data-lang="en">After hours — leave a message and we'll reply from 09:00 BKK tomorrow</span><span class="li-closed" data-lang="ko">상담 시간 외 — 남겨 주시면 내일 오전 9시부터 답변드려요</span></span>
+          <span><span class="li-open" data-lang="th">ส่งข้อความสอบถาม (ตอบกลับตามลำดับ)</span><span class="li-open" data-lang="en">Inquiry form (reply soon)</span><span class="li-open" data-lang="ko">비동기 문의 (순차 회신)</span><span class="li-closed" data-lang="th">นอกเวลาทำการ (09:00–18:00 น.) — ส่งข้อความไว้ได้ เราจะตอบกลับตามลำดับ</span><span class="li-closed" data-lang="en">Outside 09:00–18:00 (BKK) — leave a message and we will reply in order</span><span class="li-closed" data-lang="ko">상담 시간(방콕 09:00–18:00) 외 — 메시지를 남겨주시면 순차 회신드립니다</span></span>
         </div>
       </div>
       <button type="button" class="li-chat-x" id="liChatX" aria-label="Close">&times;</button>
@@ -4316,6 +4908,12 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
       <button type="button" class="li-chat-again" id="liChatAgain"><span data-lang="th">ส่งข้อความใหม่อีกครั้ง</span><span data-lang="en">Send another message</span><span data-lang="ko">새 문의 보내기</span></button>
     </div>
   </div>
+</div>
+<button type="button" class="line-fab" id="lineFab" aria-haspopup="dialog" aria-expanded="false" aria-controls="linePop">
+  <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3.2C7 3.2 2.9 6.5 2.9 10.7c0 3.7 3.2 6.7 7.6 7.3.3.1.7.2.8.4.1.2.1.5.1.8l-.1.7c0 .2-.1.8.7.5.8-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.7 1.8-4.5 0-4.2-4.1-7.5-9.1-7.5z" fill="#fff"/><circle cx="8.2" cy="10.7" r="1.15" fill="#06C755"/><circle cx="12" cy="10.7" r="1.15" fill="#06C755"/><circle cx="15.8" cy="10.7" r="1.15" fill="#06C755"/></svg>
+  <span class="fab-lbl">LINE</span>
+  <span class="fab-tip" data-lang="th">สอบถามผ่าน LINE (บัญชีจะเปิดเร็ว ๆ นี้)</span><span class="fab-tip" data-lang="en">LINE inquiry (account opening soon)</span><span class="fab-tip" data-lang="ko">LINE 상담 (계정 오픈 준비 중)</span>
+</button>
 </div>
 <script>
 (function(){
@@ -4431,10 +5029,6 @@ html[data-ui-lang="ko"] .hero h1{font-size:clamp(28px,2.6vw,32px) !important;lin
 })();
 </script>
 <script src="/visit-counter.js?v=1" data-site="samyang" defer></script>
-<button type="button" class="ev-fab" id="evFab" aria-haspopup="dialog" aria-controls="evModal">
-  <span class="ev-fab-dot" aria-hidden="true">🎉</span>
-  <span class="ev-fab-t"><span data-lang="th">กิจกรรมเปิดตัว 2027 · 8 รายการ</span><span data-lang="en">2027 Launch Events · 8</span><span data-lang="ko">2027 런칭 이벤트 · 8개</span></span>
-</button>
 <script>
 (function(){var f=document.getElementById('evFab'),m=document.getElementById('evModal');if(f&&m)f.addEventListener('click',function(){m.classList.add('open');m.setAttribute('aria-hidden','false');});})();
 </script>
