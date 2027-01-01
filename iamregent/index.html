@@ -4069,6 +4069,12 @@ html[lang="th"] .price-stack .p-unit,html[lang="th"] .pd-price .p-unit{line-heig
 html[lang="en"] .price-stack .p-unit,html[lang="en"] .pd-price .p-unit{color:#565959;font-weight:400;line-height:1.4}
 @media (max-width:760px){ .pd-price .p-unit{font-size:12px} }
 </style>
+<style id="soldout-notify-20270102">
+/* [2027-01-02 #59031] 품절 상품 시트 — 비활성 구매 버튼 대신 '입고 알림 신청' 활성 CTA (기존 알림 신청 모달 openAlertSheet 연결) */
+.pdp-buybig.pdp-notify{background:var(--blue)}
+.pdp-buybig.pdp-notify:hover{background:var(--blue-dark)}
+.pdp-mbar .pdp-mbuy.pdp-notify{font-size:14px;line-height:1.2;padding:0 4px;letter-spacing:-.01em}
+</style>
 </head>
 <body>
 
@@ -5290,7 +5296,7 @@ var STR = {
     'pdp.buyT': '구매 정보', 'pdp.payShort': 'PromptPay · 착불 (도착 확인 후 결제)',
 
     'toast.added': '장바구니에 담았어요', 'toast.removed': '삭제했습니다',
-    'soldout.badge': '품절', 'soldout.cta': 'SOLD OUT · 오픈 준비 중', 'soldout.toast': '품절된 상품입니다 — 오픈 준비 중이에요',
+    'soldout.badge': '품절', 'soldout.cta': 'SOLD OUT · 오픈 준비 중', 'soldout.notify': '🔔 입고 알림 신청',  'soldout.toast': '품절된 상품입니다 — 오픈 준비 중이에요',
     'soldout.coBlocked': '현재 모든 상품이 품절입니다 — 한국전통춤 배우기 사전예약만 접수 중이에요',
     'hs.title': '한국전통춤 배우기 · 사전예약 접수 중', 'hs.sub': '일반 클래스는 모두 마감입니다. 지금은 한사모 댄스컴퍼니의 한국전통춤 배우기 사전예약만 받습니다 — 예약금 일부 납부.',
     'hs.badge': '사전예약 접수 중 · 예약금 일부 납부', 'hs.cardT': '한국전통춤 배우기 · 사전예약',
@@ -5592,7 +5598,7 @@ var STR = {
     'pdp.buyT': 'Your purchase', 'pdp.payShort': 'PromptPay or cash on delivery (pay after you check)',
 
     'toast.added': 'Added to cart', 'toast.removed': 'Removed',
-    'soldout.badge': 'SOLD OUT', 'soldout.cta': 'SOLD OUT · Opening soon', 'soldout.toast': 'Sold out — opening soon',
+    'soldout.badge': 'SOLD OUT', 'soldout.cta': 'SOLD OUT · Opening soon', 'soldout.notify': '🔔 Notify me',  'soldout.toast': 'Sold out — opening soon',
     'soldout.coBlocked': 'Every product is SOLD OUT right now — only Korean Traditional Dance preorders are being received',
     'hs.title': 'Learn Korean Traditional Dance · preorders open', 'hs.sub': 'Every regular class is SOLD OUT. For now we are taking preorders only for the Korean traditional dance class by Hansamo Dance Company — with a partial deposit.',
     'hs.badge': 'Preorders open · partial deposit', 'hs.cardT': 'Learn Korean Traditional Dance · Preorder',
@@ -5894,7 +5900,7 @@ var STR = {
     'pdp.buyT': 'การซื้อ', 'pdp.payShort': 'พร้อมเพย์หรือเก็บเงินปลายทาง (จ่ายหลังตรวจของ)',
 
     'toast.added': 'หยิบใส่ตะกร้าแล้ว', 'toast.removed': 'เอาออกแล้ว',
-    'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'สินค้าหมด · เตรียมเปิดเร็ว ๆ นี้', 'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
+    'soldout.badge': 'สินค้าหมด', 'soldout.cta': 'สินค้าหมด · เตรียมเปิดเร็ว ๆ นี้', 'soldout.notify': '🔔 แจ้งเตือนเมื่อของเข้า',  'soldout.toast': 'สินค้าหมดแล้ว — กำลังเตรียมเปิดขาย',
     'soldout.coBlocked': 'ตอนนี้สินค้าทั้งหมดหมดแล้ว — เปิดรับจองล่วงหน้าสำหรับคลาสเรียนเต้นระบำเกาหลี',
     'hs.title': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · เปิดรับจองล่วงหน้า', 'hs.sub': 'คลาสทั่วไปเต็มหมดแล้ว ตอนนี้รับเฉพาะการจองล่วงหน้าคลาสเต้นระบำเกาหลีแบบดั้งเดิมโดย Hansamo Dance Company — ชำระเงินมัดจำบางส่วน',
     'hs.badge': 'กำลังรับจองล่วงหน้า · ชำระเงินมัดจำบางส่วน', 'hs.cardT': 'เรียนเต้นระบำเกาหลีแบบดั้งเดิม · จองล่วงหน้า',
@@ -7968,7 +7974,7 @@ function pdpBuyBlock(p, soon, where) {
     '</div>' +
     '<div class="pdp-soldout"><i></i>' + esc(t('soldout.cta')) + '</div>' +
     '<div class="pdp-buybox">' +
-      '<button class="pdp-buybig is-off" type="button" disabled aria-disabled="true">' + esc(t('soldout.cta')) + '</button>' +
+      '<button class="pdp-buybig pdp-notify" type="button" onclick="openAlertSheet()">' + esc(t('soldout.notify')) + '</button>' +
       '<div class="pdp-buy2">' +
         '<button class="pdp-wish2' + (wishHas(p.id) ? ' on' : '') + '" type="button" data-id="' + esc(p.id) + '" aria-pressed="' + (wishHas(p.id) ? 'true' : 'false') + '" onclick="toggleWish(\'' + p.id + '\',event)">' + WISH_SVG + '<span>' + esc(t('wish.btn')) + '</span></button>' +
         '<button type="button" class="is-off" disabled aria-disabled="true">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
@@ -8477,7 +8483,7 @@ function pdpMobileBar(p, soon) {
   }
   return '<div class="pdp-mbar">' + wish +
     '<button class="pdp-mcart is-off" type="button" disabled aria-disabled="true">' + CART_SVG + '<span>' + esc(t('pdp.cart')) + '</span></button>' +
-    '<button class="pdp-mbuy is-off" type="button" disabled aria-disabled="true">' + esc(t('soldout.badge')) + '</button>' +
+    '<button class="pdp-mbuy pdp-notify" type="button" onclick="openAlertSheet()">' + esc(t('soldout.notify')) + '</button>' +
   '</div>';
 }
 

@@ -3,7 +3,7 @@
 window.FATE_REMEMBER_TEXT = {
  "ko": {
   "rm.label": "내 정보 기억하기",
-  "rm.hint": "이 기기(브라우저)에만 저장 · 서버 전송 0",
+  "rm.hint": "이 기기(브라우저)에만 저장 · 서버로 안 보내요",
   "rm.clear": "저장된 정보 지우기",
   "rm.saved": "내 정보를 이 기기에 저장했어요.",
   "rm.cleared": "저장된 정보를 지웠어요.",
@@ -34,7 +34,7 @@ window.FATE_REMEMBER_TEXT = {
  },
  "en": {
   "rm.label": "Remember my info",
-  "rm.hint": "Saved on this device (browser) only · nothing sent to a server",
+  "rm.hint": "Saved on this device (browser) only · Never sent to a server",
   "rm.clear": "Delete saved info",
   "rm.saved": "Your info is saved on this device.",
   "rm.cleared": "Saved info deleted.",
@@ -65,7 +65,7 @@ window.FATE_REMEMBER_TEXT = {
  },
  "th": {
   "rm.label": "จำข้อมูลของฉัน",
-  "rm.hint": "บันทึกไว้ในเครื่องนี้ (เบราว์เซอร์) เท่านั้น · ไม่ส่งข้อมูลไปเซิร์ฟเวอร์",
+  "rm.hint": "บันทึกไว้ในเครื่องนี้ (เบราว์เซอร์) เท่านั้น · ไม่ส่งไปเซิร์ฟเวอร์",
   "rm.clear": "ลบข้อมูลที่บันทึกไว้",
   "rm.saved": "บันทึกข้อมูลของคุณไว้ในเครื่องนี้แล้ว",
   "rm.cleared": "ลบข้อมูลที่บันทึกไว้แล้ว",

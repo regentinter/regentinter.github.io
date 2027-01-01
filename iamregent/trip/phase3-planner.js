@@ -689,7 +689,9 @@
         var mk = mealCap(n);
         if (!canMealFit(day, mk)) { over.push(n); return; }
         var c = copyNode(n, prev);
-        if (kept.length >= cap.maxStops || t + c.transitMin + c.durMin > cap.budget) { over.push(n); return; }
+        /* [2027-01-02 #59031] Must-go 전일형 스팟(스키장 등 — 체류 300분+)은 빈 Day의 첫 방문지로는 하루 예산(450분)을 넘어도 담는다 */
+        var fullDayMust = !kept.length && n.must && c.durMin >= 300 && (c.transitMin + c.durMin <= 720);
+        if (kept.length >= cap.maxStops || (t + c.transitMin + c.durMin > cap.budget && !fullDayMust)) { over.push(n); return; }
         kept.push(c); t += c.transitMin + c.durMin; prev = n; markMeal(day, mk);
       });
       day.stops = kept; day.timeMin = t; day.emptyDay = !kept.length;
@@ -720,6 +722,26 @@
           fday.stops.push(cc); fday.timeMin += cc.transitMin + cc.durMin; markMeal(fday, mkF);
           overflow.splice(idxs[q], 1); fday.emptyDay = false; added = true; break;
         }
+      }
+    }
+    /* [2027-01-02 #59031] Must-go 장거리 스팟(스키장 등)이 예비(สำรอง)로 밀리며 빈 Day가 생기던 문제 —
+       Must-go가 overflow에 남아 있으면 ① 빈 Day ② 가장 한가한 날 순으로 우선 배치한다 (예비로 보내지 않음) */
+    if (overflow.length) {
+      for (var mi = 0; mi < overflow.length; ) {
+        var mn = overflow[mi];
+        if (!mn.must) { mi++; continue; }
+        var tgtDay = null;
+        for (var ei = 0; ei < days - 1; ei++) { if (!planDays[ei].stops.length) { tgtDay = planDays[ei]; break; } }
+        if (!tgtDay) {
+          var lowI = 0, lowT = Infinity;
+          for (var li = 0; li < days - 1; li++) { if (planDays[li].timeMin < lowT) { lowT = planDays[li].timeMin; lowI = li; } }
+          tgtDay = planDays[lowI];
+        }
+        var prevM = tgtDay.stops.length ? tgtDay.stops[tgtDay.stops.length - 1] : hotel;
+        var cm = copyNode(mn, prevM);
+        tgtDay.stops.push(cm); tgtDay.timeMin += cm.transitMin + cm.durMin; tgtDay.emptyDay = false;
+        markMeal(tgtDay, mealCap(mn));
+        overflow.splice(mi, 1);
       }
     }
     /* 식사 슬롯 — 하루 점심 1 · 저녁 1 최대. 이미 그 날 방문지(식당)가 점심/저녁을 맡으면 그 슬롯은 비운다 */

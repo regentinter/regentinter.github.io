@@ -3529,6 +3529,8 @@ html[lang="en"] .sgw .t-ko,html[lang="en"] .sgw .t-th{display:none}
 html[lang="en"] .sgw .t-en{display:revert}
 html[lang="th"] .sgw .t-ko,html[lang="th"] .sgw .t-en{display:none}
 html[lang="th"] .sgw .t-th{display:revert}
+/* [2027-01-02 #59031] TH #snowGuide 제목 — 'สกีรีสอร์ต' 단어 중간 줄바꿈 방지 (자연스럽게 앞에서 줄바꿈) */
+#snowGuideT .t-th b{white-space:nowrap}
 .sgw-kick{display:inline-flex;align-items:center;height:26px;padding:0 11px;border-radius:999px;background:#E0F2FE;color:#075985;font-size:12px;font-weight:800}
 .sgw h2{margin:10px 0 6px;font-size:clamp(21px,2.6vw,28px);font-weight:800;letter-spacing:-.03em;line-height:1.28}
 .sgw-lead{margin:0;font-size:14.5px;color:#475467;max-width:840px}
@@ -8952,7 +8954,7 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 <script src="spots-data.js?v=1240"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
 <script src="kakao-map-section.js?v=1238" data-naver-key="zcf7ytuta2"></script>
-<script src="phase3-planner.js?v=p10"></script>
+<script src="phase3-planner.js?v=p11"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
    [2026-12-29] I am Trip Regent — 리젠트 스타일 로컬 시안 스크립트
