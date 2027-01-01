@@ -889,9 +889,12 @@
   .gs-sec { background: rgba(242,125,125,0.07); border-top: 1px solid var(--line); }
   .gs-kicker { color: #BA414D !important; }
   .gs-chips { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; }
-  @media (max-width: 860px) { .gs-chips { grid-template-columns: 1fr; } }
+  @media (max-width: 1000px) { .gs-chips { grid-template-columns: 1fr; } }
   .gs-chip { background: #fff; border: 1px solid rgba(15,23,42,0.07); border-radius: 13px; padding: 14px 16px; box-shadow: 0 10px 24px -18px rgba(242,125,125,0.45); }
-  .gs-chip .tag { display: inline-block; font-size:var(--ts5); font-weight: 800; letter-spacing: 0.1em; text-transform: uppercase; padding: 3px 9px; border-radius: 999px; margin-bottom: 7px; }
+  /* [2027-01-01] 카테고리 알약(.tag) 전 언어·전 폭 1줄 고정 — 'COSMETICS · SUPPLEMENTS'가 2열 카드(내용폭 241px@1440 · 215px@1024)에서
+     줄바꿈 없이 들어가도록 자간(0.1em→0.04em) · 좌우 여백(9→8px) · 유동 크기(clamp 12~14px)만 조정. 색·굵기·모양·문구는 그대로. */
+  .gs-chip .tag { display: inline-block; max-width: 100%; white-space: nowrap; font-size: clamp(12px, calc(1.7vw - 6px), var(--ts5)); font-weight: 800; letter-spacing: 0.04em; text-transform: uppercase; padding: 3px 8px; border-radius: 999px; margin-bottom: 7px; line-height: 1.35; }
+  @media (max-width: 1000px) { .gs-chip .tag { font-size: var(--ts5); } }
   .gs-chip h4 { font-size:var(--ts3); font-weight: 800; color: #232a3a; margin: 0 0 4px; }
   .gs-chip p { font-size:var(--ts4); color: #5b6578; line-height: 1.62; margin: 0; }
   .ig-cta { display: inline-flex; align-items: center; gap: 8px; margin-top: 14px; padding: 12px 22px; border-radius: 999px;
