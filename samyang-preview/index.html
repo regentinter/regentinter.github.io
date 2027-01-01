@@ -1136,6 +1136,11 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 <style id="fta-footer-css">
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
+/* [2027-01-01 #57295] 푸터를 regentinter.com 루트 푸터 정본과 1:1로 맞춤 —
+   FOOTER A-SPEC LOCK v2 블록을 루트와 같은 토큰(var(--ts4)/var(--ts5))판으로 교체.
+   KO Pretendard · EN Inter · TH Prompt/Noto Sans Thai · 14px 통일(<14px 없음) · TH 행간 1.7 · 배경 #1F2B7B · 상단 골드선 3px #C59B27 */
+html{--ts4:15.5px;--ts5:14px}
+@media (max-width:768px){ html{--ts4:15px;--ts5:14px} }
 /* ==========================================================================
    FOOTER A-SPEC LOCK v2 · 2026-12-27 · 5개 사이트 공통 푸터
    (Regent International · iamregent · i am Trip Regent · Goeunshop · SAMYANG Lens Thailand)
@@ -1148,7 +1153,7 @@ html[lang="en"] footer.fta,html[lang="en"] footer.fta *{font-family:'AmazonLatin
 html[lang="th"] footer.fta,html[lang="th"] footer.fta *{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important}
 
 /* 2) 바깥 틀 — #1F2B7B · 상단 골드 3px · 52px 0 38px · 14.5px / 1.5 */
-footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:14.5px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
+footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
 footer.fta .fta-in{display:block;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 18px}
 
 /* 3) 로고 — 흰색 REGENT 64px(54/42/34) · 골드 크로스페이드 + 위로 2px */
@@ -1171,43 +1176,43 @@ footer.fta .fta-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr
 footer.fta .fta-col{margin:0;padding:0} /* min-width:0 을 주지 않음 — 390px 에서 패밀리 사이트 select(min-width:210px) 가 1열 트랙을 210px 로 잡아 기존 4개 사이트와 같은 210 / 128 컬럼이 된다 */
 
 /* 5) 타이포그래피 */
-footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:13px;font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
-footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
-footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
+footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:var(--ts5);font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
+footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
 footer.fta .fta-mail:hover{color:#DBB857}
 footer.fta .fta-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:14.5px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
-footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
+footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
+footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
 footer.fta .fta-links li a:hover,footer.fta .fta-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75);text-underline-offset:3px}
-footer.fta .fta-links li.fta-pend{font-size:12px;font-weight:500;line-height:1.4;color:#E2E8F0}
-footer.fta .fta-links li.fta-pend small{font-size:12px;font-weight:400;color:#94A3B8}
+footer.fta .fta-links li.fta-pend{font-size:var(--ts5);font-weight:500;line-height:1.4;color:#E2E8F0}
+footer.fta .fta-links li.fta-pend small{font-size:var(--ts5);font-weight:400;color:#94A3B8}
 
 /* 6) 패밀리 사이트 드롭다운 */
-footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:13px;font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
+footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
 footer.fta .fta-select:hover,footer.fta .fta-select:focus{border-color:#C59B27;outline:none}
 footer.fta .fta-select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
 footer.fta .fta-select option{background:#FFFFFF;color:#1F2B7B}
 
 /* 7) 4열 브랜드 · SNS/액션 pill */
 footer.fta .fta-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-footer.fta .fta-brand{margin:0;padding:0;font-size:15px;font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
-footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
-footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:12px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
+footer.fta .fta-brand{margin:0;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
+footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
+footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:var(--ts5);line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
 footer.fta .fta-sns{font-weight:500;transition:border-color .18s ease,color .18s ease}
 footer.fta .fta-sns:hover,footer.fta .fta-sns:focus-visible{border-color:#DBB857;color:#DBB857}
 footer.fta .fta-sns svg{display:block;flex:0 0 auto;width:15px;height:15px}
 footer.fta .fta-act{font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 footer.fta .fta-act:hover,footer.fta .fta-act:focus-visible{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
-footer.fta .fta-note{margin:0;padding:0;font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.6;color:#94A3B8}
+footer.fta .fta-note{margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;color:#94A3B8}
 
 /* 8) 하단 바 — 저작권 · 약관 · 법인 */
-footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:12px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.5;color:#CBD5E1}
-footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:12px;font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
+footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;color:#CBD5E1}
+footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
 footer.fta .fta-legallink:hover{color:#DBB857}
-footer.fta .fta-sep{color:#64748B;font-size:12px;font-weight:400;line-height:1.5}
-footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:12px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-sep{color:#64748B;font-size:var(--ts5);font-weight:400;line-height:1.5}
+footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
 footer.fta .fta-biz b{color:#E2E8F0;font-weight:600 !important;margin-right:5px}
 footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
@@ -1224,10 +1229,15 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   footer.fta{padding:36px 0 28px}
   footer.fta .fta-in{padding:0 18px}
   footer.fta .fta-logo-row{margin-bottom:20px}
-  footer.fta .fta-mail{font-size:13.5px}
-  footer.fta .fta-biz{font-size:12px;line-height:1.75}
+  footer.fta .fta-mail{font-size:var(--ts4)}
+  footer.fta .fta-biz{font-size:var(--ts5);line-height:1.75}
 }
 @media (max-width:360px){ footer.fta .fta-logo-img{height:34px} }
+
+/* [2027-01-01 #57295] 태국어 푸터 전 요소 행간 1.7 · 방문자수 14px — 14px 미만 0건 */
+html[lang="th"] footer.fta,html[lang="th"] footer.fta *{line-height:1.7 !important}
+html[lang="th"] .vc-visits{line-height:1.7 !important}
+html .vc-visits{font-size:var(--ts5) !important}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
 
 </style>
