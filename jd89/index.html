@@ -245,6 +245,27 @@ img,svg{display:block}
 .me-out{height:34px;padding:0 13px;border-radius:999px;background:rgba(255,255,255,.14);color:#fff;font-size:14px;font-weight:700}
 
 /* quick shortcut pills 2 x 4 */
+/* [2027-01-02 #58926] 홈 슬라이딩 배너 — 히어로 바로 아래, 카테고리 알약 위 (50대 큰 글씨 15px+ · 대비 4.5:1+ · 콤팩트) */
+.hbn{position:relative;margin:12px 16px 0;border-radius:18px;background:#fff;border:1.5px solid var(--line-soft);box-shadow:var(--shadow-sm);overflow:hidden}
+.hbn-vp{overflow:hidden}
+.hbn-track{display:flex;transition:transform .38s ease}
+.hbn-slide{flex:0 0 100%;min-width:0;display:flex;flex-direction:column;align-items:flex-start;gap:4px;padding:11px 14px 40px;border:0;background:none;font-family:inherit;text-align:left;cursor:pointer}
+.hbn-slide:active{background:#F6F9FC}
+.hbn-k{display:inline-flex;align-items:center;height:25px;padding:0 10px;border-radius:999px;font-size:13px;font-weight:800;letter-spacing:-.01em;line-height:1}
+.hbn-t{font-size:15.5px;font-weight:800;color:var(--navy);line-height:1.32;letter-spacing:-.02em;text-wrap:balance}
+.hbn-nw{white-space:nowrap}
+.tone-gold .hbn-k{background:#FBF1DA;color:#6E4E0C}
+.tone-navy .hbn-k{background:#E6EDF7;color:#13294B}
+.tone-terra .hbn-k{background:#FBEDE8;color:#9A3A22}
+.tone-teal .hbn-k{background:#E4F4F6;color:#0E5E6A}
+.hbn-dots{position:absolute;left:14px;bottom:10px;display:flex;align-items:center;gap:5px}
+.hbn-dot{width:8px;height:8px;padding:0;border:0;border-radius:50%;background:#C7D2E1;cursor:pointer}
+.hbn-dot.on{width:20px;border-radius:4px;background:var(--navy)}
+.hbn-arrow{position:absolute;bottom:4px;width:30px;height:30px;border-radius:50%;border:1.5px solid var(--line-soft);background:#fff;color:var(--navy);font-family:inherit;font-size:19px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;cursor:pointer}
+.hbn-arrow:active{background:#EEF3F8}
+.hbn-arrow.prev{right:42px}
+.hbn-arrow.next{right:6px}
+@media (prefers-reduced-motion: reduce){ .hbn-track{transition:none} }
 .quick-wrap{padding:14px 16px 0}
 .quick-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .quick-pill{
@@ -512,6 +533,13 @@ img,svg{display:block}
 /* [2027-01-02 #58894] 내 명함 카드 — 찍은 명함 사진 썸네일 */
 .mcard-thumb{flex:none;width:58px;height:40px;border-radius:9px;overflow:hidden;border:1.5px solid var(--gold-line);background:#FFFDF7;display:block}
 .mcard-thumb img{display:block;width:100%;height:100%;object-fit:cover}
+/* [2027-01-02 #58915] 운영자 '이름 (몇회)' 표기 — 홈 업소명 · 지도 · 동기수첩 · 제휴 카드 공통 */
+.p-aff{font-size:13.5px;font-weight:800;color:var(--ink-2);letter-spacing:-.01em;white-space:nowrap}
+.owner-badge{display:inline-flex;align-items:center;height:28px;padding:0 10px;margin-left:4px;border-radius:999px;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;vertical-align:middle}
+.owner-badge.a89{background:#E6EDF7;color:#13294B;border:1.5px solid #C9D8EC}
+.owner-badge.ams{background:#E4F4F6;color:#0E5E6A;border:1.5px solid #BEE2E7}
+.owner-badge.aguest{background:#FBEDE8;color:#9A3A22;border:1.5px solid #EFCFC4}
+.owner-badge.ext{background:#F1F4F9;color:#475569;border:1.5px solid #D9E2EE}
 .mycard-row{border:1.5px dashed #CDD8E6;background:#FBFCFE;box-shadow:none}
 
 .dir-notice{margin:14px 16px 0;padding:13px 15px;border-radius:18px;background:#F1F5FA;border:1.5px solid #DFE7F1;font-size:14.5px;font-weight:600;color:var(--ink-2);line-height:1.55}
@@ -665,6 +693,11 @@ img,svg{display:block}
 </style>
 <style>
 /* ================= EXTRA — steering features & 50s-friendly pieces ================= */
+/* [2027-01-02 #58967] 로그인 중 히어로 우상단 — 작은 원형 '나' 버튼 하나 (초록 점 = 로그인 중) */
+.me-dot{position:absolute;top:14px;right:14px;z-index:4;width:40px;height:40px;padding:0;border-radius:50%;border:2px solid rgba(255,255,255,.92);background:linear-gradient(160deg,#F3D58A,#C49A3A);color:#13294B;font-family:inherit;font-size:16px;font-weight:800;line-height:1;display:flex;align-items:center;justify-content:center;box-shadow:0 4px 12px rgba(0,0,0,.28);cursor:pointer;-webkit-tap-highlight-color:transparent}
+.me-dot:active{transform:scale(.94)}
+.me-dot-on{position:absolute;right:-1px;bottom:-1px;width:11px;height:11px;border-radius:50%;background:#22C55E;border:2px solid #13294B}
+@media (max-width:420px){ .hero-top{padding-right:46px} }
 .hero-login-hint{position:relative;z-index:2;margin-top:8px;font-size:14.5px;font-weight:600;color:rgba(255,255,255,.80);letter-spacing:-.01em}
 .quick-pill .qp-sub{margin-left:auto;font-size:14px;font-weight:700;color:var(--muted);letter-spacing:-.02em}
 .quick-pill:active .qp-sub{color:#DCE6F5}
@@ -788,6 +821,10 @@ label.btn{cursor:pointer}
 .form-photo{position:relative;margin-top:12px;border-radius:18px;overflow:hidden;border:1.5px solid var(--gold-line);background:#FFFDF7;padding:8px}
 .form-photo img,.form-photo svg{width:100%;height:auto;border-radius:12px;display:block}
 .form-photo .pill{position:absolute;left:14px;top:14px;box-shadow:0 3px 10px rgba(15,30,55,.18);height:36px;padding:0 13px;font-size:14px}
+/* [2027-01-02 #58996] 온보딩 명함 시트 — '명함이 없으신가요? 직접 입력하기' 펼침 */
+.onb-manual-link{display:block;width:100%;margin-top:12px;min-height:48px;padding:0 12px;border:1.5px solid var(--line-soft);border-radius:999px;background:#F8FAFD;color:var(--navy);font-family:inherit;font-size:15px;font-weight:800;letter-spacing:-.01em;cursor:pointer}
+.onb-manual-link:active{background:#EEF3F8}
+.onb-manual-open{margin-top:14px;padding-top:6px;border-top:1.5px dashed var(--line-soft)}
 /* [2027-01-02 #58894] 명함 등록 모달 — 명함 사진 촬영/선택 · 미리보기 (48px 알약 버튼) */
 .cardcap{margin-top:12px}
 .cardcap-acts{display:flex;flex-direction:column;gap:8px}
@@ -958,6 +995,14 @@ var AFF = {
   '게스트':{ label:'초대·게스트', short:'게스트', cls:'aguest', pin:'#A8442B' }
 };
 var CLUB_COLOR = '#177A55';
+/* [2027-01-02 #58915] 동기·동문 운영 업소 표기 — '이름 (몇회)' 형식 (89회/중동중/게스트) */
+function affShort(aff){ return (AFF[aff] || AFF['89회']).short; }
+function affOwnerCls(aff){ return aff === '중동중' ? 'ams' : (aff === '게스트' ? 'aguest' : 'a89'); }
+function personTag(name, aff){ return esc(name) + ' <span class="p-aff">(' + esc(affShort(aff)) + ')</span>'; }
+function venueOwnerBadge(){
+  if(!MEETING.venueOwner) return ' <span class="owner-badge ext">외부 업소</span>';
+  return ' <span class="owner-badge ' + affOwnerCls(MEETING.venueAff) + '">' + esc(MEETING.venueOwner) + ' (' + esc(affShort(MEETING.venueAff)) + ')</span>';
+}
 var CAT_EMOJI = { '골프':'⛳', '등산':'⛰️', '당구':'🎱', '산책':'🚶' };
 var CAT_CLS = { '골프':'golf', '등산':'hike', '당구':'billiard', '산책':'walk' };
 
@@ -1042,6 +1087,8 @@ var MEETING = {
   summary:'89회 신년 정기모임 · 15명 한정',
   summarySub:'회비 1인 35,000원 · 정원 15명 선착순',
   venue:'강남역 한우사랑',
+  venueOwner:'박성호',
+  venueAff:'89회',
   address:'서울 강남구 테헤란로 123',
   capacity:15,
   baseGoing:['김철수','이영희','박영수','최민수','정다은','한상우','신성민','배수아','강지훈','조은비','임재현','송하윤','서동현','문지호'],
@@ -1412,6 +1459,7 @@ function switchTab(name, opt){
 }
 
 /* ================= HOME ================= */
+var BANNER = { i:0, timer:null };
 var QUICK = [
   { q:'map',     emoji:'🗺️', label:'전국 지도' },
   { q:'clubs',   emoji:'⛳', label:'소모임' },
@@ -1436,24 +1484,35 @@ function heroHTML(){
   var aff = AFF[p.aff || '89회'];
   var row = '';
   if(p.loggedIn){
-    row = '<div class="me-chip"><span class="avatar">'+esc(ME.name.slice(0,1))+'</span>'+
-          '<span><b>'+esc(ME.name)+'</b> <span>· '+aff.label+'</span></span>'+
-          '<button class="me-out" data-act="logout">로그아웃</button></div>';
-    if(!state.myCard){
-      row += '<button class="kakao-btn" style="background:linear-gradient(180deg,#D5AC4E,#C49A3A);color:#1B2540" data-act="onboardCard">📷 명함 찍고 내 핀 올리기</button>';
-    }
+    /* [2027-01-02 #58967 #58983] 로그인 중 히어로에는 교표·타이틀·우상단 원형 '나' 버튼만 — 명함 등록/수정은 '나' 메뉴와 동기수첩 '명함 등록'에서 */
   } else {
     row = '<span class="pill-badge">🎓 정회원 89회</span>'+
           '<button class="kakao-btn" data-act="loginSheet">'+ICONS.kakao+' 카카오로 간편 시작</button>';
   }
   return '<header class="hero">'+
     '<div class="hero-mark"><img src="assets/joongdong_crest_hd.png" alt="" aria-hidden="true"></div>'+
+    (p.loggedIn ? '<button type="button" class="me-dot" data-act="meSheet" aria-label="내 정보 — '+esc(ME.name)+' · '+esc(aff.label)+' · 로그인 중" title="내 정보">나<span class="me-dot-on" aria-hidden="true"></span></button>' : '')+
     '<div class="hero-top"><img class="crest-img" src="assets/joongdong_crest_hd.png" alt="중동고등학교 교표 中東" width="1076" height="860"><div><h1>중동고 89회 동기회</h1><p class="hero-tag">한 번의 인연, 평생의 동기</p><p class="hero-en">JOONGDONG HIGH SCHOOL (1906)</p></div></div>'+
-    '<div class="hero-row">'+row+'</div>'+
+    (row ? '<div class="hero-row">'+row+'</div>' : '')+
     (!p.loggedIn ? '<p class="hero-login-hint">카카오톡 계정으로 3초 가입 · 89회 / 중동중 / 게스트 선택</p>' : '')+
   '</header>';
 }
 
+function meSheetHTML(){
+  var p = state.prefs; var aff = AFF[p.aff || '89회']; var mc = state.myCard;
+  return '<div class="sheet-head"><h2 class="sheet-title">내 정보</h2>'+sheetCloseBtn()+'</div>'+
+    '<div class="onb-me"><span class="avatar-lg me">'+esc(ME.name.slice(0,1))+'</span><div><b>'+esc(ME.name)+'</b><span>'+esc(aff.label)+' · 로그인 중</span></div></div>'+
+    (mc
+      ? '<div class="done-card" style="margin-top:10px">'+
+          '<span class="avatar-lg me">'+esc(ME.name.slice(0,1))+'</span>'+
+          '<div><b>'+esc(mc.company)+' · '+esc(mc.role)+'</b><span>'+esc(mc.region)+' · '+esc(mc.industry)+'</span><span class="done-pin">📍 전국 지도에 내 핀 등록됨</span></div>'+
+        '</div>'
+      : '<p class="sheet-note" style="margin-top:10px">아직 등록된 명함이 없어요. 명함을 등록하면 <b>동기수첩 내 명함</b>에 저장되고 <b>전국 지도</b>에 내 핀이 자동으로 반영돼요.</p>')+
+    '<button class="btn btn-gold btn-block onb-big" data-act="meCardManage">'+(mc ? '✎ 내 명함 관리' : '📇 명함 등록하기')+'</button>'+
+    '<button class="btn btn-soft btn-block" style="margin-top:8px" data-act="meLogout">로그아웃</button>'+
+    '<button class="btn btn-ghost btn-block" style="margin-top:8px" data-act="closeSheet">닫기</button>'+
+    '<p class="sheet-fine">내 정보는 이 브라우저에만 저장돼요. (실제 서비스에서는 카카오 로그인 계정과 Supabase에 저장)</p>';
+}
 function meetingHTML(){
   var r = effectiveGoing(state.rsvp.status, state.rsvp.plusOne);
   var cap = MEETING.capacity;
@@ -1475,7 +1534,7 @@ function meetingHTML(){
   var noBtn = st==='NOT_GOING' ? '<button class="on no" data-act="rsvp" data-status="NOT_GOING">불참석 ✓</button>' : '<button class="" data-act="rsvp" data-status="NOT_GOING">불참석</button>';
   var maybeBtn = st==='MAYBE' ? '<button class="on maybe" data-act="rsvp" data-status="MAYBE">미정 ✓</button>' : '<button class="" data-act="rsvp" data-status="MAYBE">미정</button>';
 
-  return '<article class="card meeting" aria-label="다음 정기 모임">'+
+  return '<article class="card meeting" id="meetingCard" aria-label="다음 정기 모임">'+
     '<div class="mhead"><span class="mkicker">📅 다음 정기 모임</span><span class="pill '+badgeCls+'">'+badge+'</span></div>'+
 
     '<div class="mblock">'+
@@ -1491,7 +1550,7 @@ function meetingHTML(){
     '<hr class="mdiv">'+
     '<div class="mblock">'+
       '<div class="mlabel">업소명</div>'+
-      '<div class="mval">'+MEETING.venue+'</div>'+
+      '<div class="mval">'+esc(MEETING.venue)+venueOwnerBadge()+'</div>'+
       '<span class="msub">'+MEETING.address+'</span>'+
     '</div>'+
     '<hr class="mdiv">'+
@@ -1671,9 +1730,76 @@ function heritageHTML(){
     '</div>'+
   '</div>';
 }
+function bannerSlides(){
+  var r = effectiveGoing(state.rsvp.status, state.rsvp.plusOne);
+  var cap = MEETING.capacity;
+  var freeTxt = r.count >= cap ? '정원 마감' : (cap - r.count) + '자리 남음';
+  return [
+    { k:'다음 일정', t:'2027.01.16(토) 18:30 89회 신년 정기모임 ·', tail:freeTxt, act:'bannerMeet', tone:'gold' },
+    { k:'중요 알림', t:'2027 회비 안내 ·', tail:'명함 사진 등록하면 전국 지도 자동 반영', act:'bannerNotice', tone:'navy' },
+    { k:'경조사', t:'동기 경조사 알림을 이곳에서 바로 확인하세요', act:'bannerDues', tone:'terra' },
+    { k:'기억 찾기', t:'우리 반·담임선생님·곤조가 가사 같이 완성해요', act:'bannerAlbum', tone:'teal' }
+  ];
+}
+function bannerHTML(){
+  var sl = bannerSlides();
+  var i = ((BANNER.i % sl.length) + sl.length) % sl.length;
+  return '<div class="hbn" id="homeBanner" role="region" aria-roledescription="carousel" aria-label="동기회 주요 소식">'+
+    '<div class="hbn-vp"><div class="hbn-track" id="hbnTrack" style="transform:translateX('+(-i*100)+'%)">'+
+      sl.map(function(s, n){
+        var full = s.t + (s.tail ? ' ' + s.tail : '');
+        return '<button type="button" class="hbn-slide tone-'+s.tone+'" data-act="'+s.act+'"'+(n===i?'':' tabindex="-1"')+' aria-label="'+esc(s.k+': '+full)+'">'+
+          '<span class="hbn-k">'+esc(s.k)+'</span><span class="hbn-t">'+esc(s.t)+(s.tail?' <span class="hbn-nw">'+esc(s.tail)+'</span>':'')+'</span></button>';
+      }).join('')+
+    '</div></div>'+
+    '<button type="button" class="hbn-arrow prev" data-act="bannerStep" data-d="-1" aria-label="이전 소식">‹</button>'+
+    '<button type="button" class="hbn-arrow next" data-act="bannerStep" data-d="1" aria-label="다음 소식">›</button>'+
+    '<div class="hbn-dots" role="tablist" aria-label="소식 선택">'+
+      sl.map(function(s, n){ return '<button type="button" class="hbn-dot'+(n===i?' on':'')+'" data-act="bannerDot" data-i="'+n+'" role="tab" aria-selected="'+(n===i?'true':'false')+'" aria-label="'+(n+1)+'번 소식"></button>'; }).join('')+
+    '</div>'+
+  '</div>';
+}
+function bannerSet(i){
+  var n = bannerSlides().length;
+  BANNER.i = ((i % n) + n) % n;
+  var track = document.getElementById('hbnTrack');
+  if(track) track.style.transform = 'translateX(' + (-BANNER.i * 100) + '%)';
+  var dots = document.querySelectorAll('#homeBanner .hbn-dot');
+  for(var k=0;k<dots.length;k++){ var on = (k === BANNER.i); dots[k].classList.toggle('on', on); dots[k].setAttribute('aria-selected', on ? 'true' : 'false'); }
+  var slides = document.querySelectorAll('#homeBanner .hbn-slide');
+  for(var j=0;j<slides.length;j++){ if(j === BANNER.i) slides[j].removeAttribute('tabindex'); else slides[j].setAttribute('tabindex','-1'); }
+}
+function bannerStop(){ if(BANNER.timer){ clearInterval(BANNER.timer); BANNER.timer = null; } }
+function bannerStart(){
+  bannerStop();
+  try { if(window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches) return; } catch(e){}
+  BANNER.timer = setInterval(function(){
+    if(state.tab === 'home' && document.getElementById('homeBanner')) bannerSet(BANNER.i + 1);
+    else bannerStop();
+  }, 4000);
+}
+function initBanner(){
+  bannerStop();
+  var el = document.getElementById('homeBanner');
+  if(!el) return;
+  bannerSet(BANNER.i);
+  bannerStart();
+  var sx = null, dx = 0;
+  el.addEventListener('touchstart', function(e){ if(!e.touches || !e.touches.length) return; sx = e.touches[0].clientX; dx = 0; bannerStop(); }, { passive:true });
+  el.addEventListener('touchmove', function(e){ if(sx === null || !e.touches || !e.touches.length) return; dx = e.touches[0].clientX - sx; }, { passive:true });
+  el.addEventListener('touchend', function(){ if(sx === null) return; if(Math.abs(dx) > 36) bannerSet(BANNER.i + (dx < 0 ? 1 : -1)); sx = null; bannerStart(); }, { passive:true });
+}
+function bannerNoticeSheetHTML(){
+  return '<div class="sheet-head"><h2 class="sheet-title">📣 동기회 공지</h2>'+sheetCloseBtn()+'</div>'+
+    '<p class="sheet-note"><b>2027 회비 안내</b> — 1월 정기모임 회비는 <b>1인 35,000원</b>이고, 회비 정산 현황은 <b>경조사·정산</b> 탭에서 확인할 수 있어요.</p>'+
+    '<p class="sheet-note" style="margin-top:8px"><b>명함 사진 등록</b> — 명함 사진을 등록하면 <b>동기수첩 내 명함</b>에 저장되고 <b>전국 지도</b>에 내 핀이 자동으로 반영돼요.</p>'+
+    '<button class="btn btn-gold btn-block onb-big" data-act="bannerOpenCard">📇 명함 사진 등록하기</button>'+
+    '<button class="btn btn-soft btn-block" style="margin-top:8px" data-act="closeSheet">닫기</button>'+
+    '<p class="sheet-fine">[시안용 안내] 실제 회비 납부·공지 연결은 정식 오픈 시 제공돼요.</p>';
+}
 function renderHome(){
   var el = document.getElementById('tab-home');
-  el.innerHTML = heroHTML()+
+  el.innerHTML = heroHTML() + bannerHTML() +
     '<div class="quick-wrap"><div class="quick-grid">'+
       QUICK.map(function(q){ return '<button class="quick-pill" data-act="quick" data-q="'+q.q+'"><span class="qi">'+q.emoji+'</span>'+q.label+'</button>'; }).join('')+
     '</div>'+
@@ -1684,6 +1810,7 @@ function renderHome(){
     homeClubsHTML()+
     heritageHTML()+
     proxHTML();
+  initBanner();
 }
 
 /* ================= MAP ================= */
@@ -1854,7 +1981,7 @@ function renderMap(){
       partner.map(function(p){
         return '<button class="partner-card" data-act="pin" data-id="'+p.id+'">'+
           '<span class="pc-ico">🎫</span>'+
-          '<span class="pc-txt"><b>'+esc(p.company)+' · '+esc(p.name)+'</b><span>'+esc(p.benefit)+'</span></span>'+
+          '<span class="pc-txt"><b>'+esc(p.company)+' · '+personTag(p.name, p.aff)+'</b><span>'+esc(p.benefit)+'</span></span>'+
           '<span class="pc-go">›</span></button>';
       }).join('')+
     '</div>'+
@@ -2017,7 +2144,7 @@ function memberCardHTML(c){
   return '<button class="mcard" data-act="'+(isMe?'openCard':'pin')+'" data-id="'+c.id+'">'+
     '<span class="avatar-lg '+avatarCls+'">'+esc(c.name.slice(0,1))+'</span>'+
     '<span class="mcard-main">'+
-      '<span class="mcard-name"><b>'+esc(c.name)+'</b>'+(isMe?'<span class="aff ame">나</span>':'')+'</span>'+
+      '<span class="mcard-name"><b>'+esc(c.name)+' <span class="p-aff">('+esc(affShort(c.aff))+')</span></b>'+(isMe?'<span class="aff ame">나</span>':'')+'</span>'+
       '<span class="mcard-sub">'+esc(c.company)+' · '+esc(c.role)+'</span>'+
       '<span class="mcard-tags">'+tags+'</span>'+
     '</span>'+
@@ -2417,7 +2544,7 @@ function openPinSheet(id){
   var canCall = c.aff !== '게스트';
   var html = '<div class="sheet-head">'+
       '<div class="pin-head"><span class="pin-avatar avatar-lg '+(c.isMe?'me':aff.cls)+'">'+esc(c.name.slice(0,1))+'</span>'+
-      '<div><div class="pin-name">'+esc(c.name)+'</div><div class="pin-role">'+esc(c.company)+' · '+esc(c.role)+'</div></div></div>'+
+      '<div><div class="pin-name">'+esc(c.name)+' <span class="p-aff">('+esc(affShort(c.aff))+')</span></div><div class="pin-role">'+esc(c.company)+' · '+esc(c.role)+'</div></div></div>'+
       sheetCloseBtn()+
     '</div>'+
     '<div class="pin-tags"><span class="aff '+(c.isMe?'ame':aff.cls)+'">'+(c.isMe?'내 명함':aff.label)+'</span>'+
@@ -2536,6 +2663,24 @@ function loginSheetHTML(){
 }
 
 /* ---------- onboarding: login → business card photo → OCR preview → save → pin on map ---------- */
+/* [2027-01-02 #58996] 로그인 직후 '내 명함 사진 찍기' 온보딩 시트 — 촬영/앨범 큰 버튼 + 직접 입력 펼침 + 나중에 등록하기 */
+function onboardCardSheetHTML(){
+  var manual = !!sheetState.onboardManual;
+  return '<div class="sheet-head"><h2 class="sheet-title">📷 내 명함 사진 찍기</h2>'+sheetCloseBtn()+'</div>'+
+    '<p class="sheet-note">명함을 사진으로 찍거나 앨범에서 고르면 <b>내 명함</b>에 저장되고 <b>전국 지도에 내 핀</b>이 바로 반영돼요.</p>'+
+    '<div class="cardcap-acts" style="margin-top:12px">'+
+      '<label class="cardcap-btn cardcap-btn-cam" for="cardPhotoInput">📷 내 명함 사진 찍기</label>'+
+      '<label class="cardcap-btn cardcap-btn-alb" for="cardAlbumInput">🖼️ 앨범에서 선택</label>'+
+    '</div>'+
+    '<input type="file" id="cardPhotoInput" accept="image/*" capture="environment" hidden data-file="cardPhoto">'+
+    '<input type="file" id="cardAlbumInput" accept="image/*" hidden data-file="cardPhoto">'+
+    '<p class="cardcap-note">정식 오픈 시 명함 글자 자동 인식(OCR)으로 아래 칸이 자동 채워져요 · 지금은 사진 저장 후 직접 수정 가능</p>'+
+    (manual
+      ? '<div class="onb-manual-open">'+cardFieldsHTML(cardManualD())+'<button class="btn btn-primary btn-block" style="margin-top:12px" data-act="saveCard">💾 저장하기</button></div>'
+      : '<button type="button" class="onb-manual-link" data-act="onboardManual">명함이 없으신가요? 직접 입력하기</button>')+
+    '<button type="button" class="btn btn-soft btn-block" style="margin-top:10px" data-act="onboardSkip">나중에 등록하기</button>'+
+    '<p class="sheet-fine">사진과 입력 내용은 외부 서버로 전송되지 않고 이 브라우저에만 저장돼요. (시안: 자동 인식 미리보기)</p>';
+}
 function onboardIntroHTML(){
   var aff = AFF[state.prefs.aff || '89회'];
   return '<div class="sheet-head"><h2 class="sheet-title">카카오 로그인 완료 🎉</h2>'+sheetCloseBtn()+'</div>'+
@@ -2608,21 +2753,13 @@ function cardCapHTML(photo){
     '<p class="cardcap-note">정식 오픈 시 명함 글자 자동 인식(OCR)으로 아래 칸이 자동 채워져요 · 지금은 사진 저장 후 직접 수정 가능</p>'+
   '</div>';
 }
-function cardFormHTML(mode){
-  var d;
-  if(mode==='onboard'){ d = sheetState.draft || OCR_SAMPLE; }
-  else if(state.myCard){ d = { company:state.myCard.company, role:state.myCard.role, industry:state.myCard.industry, regionId:state.myCard.regionId, phone:state.myCard.phone, benefit:state.myCard.benefit, intro:state.myCard.intro }; }
-  else { d = { company:'', role:'', industry:'기타', regionId:'r_gangnam', phone:'', benefit:'', intro:'' }; }
+function cardManualD(){
+  if(state.myCard){ return { company:state.myCard.company, role:state.myCard.role, industry:state.myCard.industry, regionId:state.myCard.regionId, phone:state.myCard.phone, benefit:state.myCard.benefit, intro:state.myCard.intro }; }
+  return { company:'', role:'', industry:'기타', regionId:'r_gangnam', phone:'', benefit:'', intro:'' };
+}
+function cardFieldsHTML(d){
   if(!d.regionId){ var rg = regionByLabel(d.region); d.regionId = rg ? rg.id : 'r_gangnam'; }
-  var photo = mode==='onboard' ? sheetState.onboardPhoto : (('cardPhoto' in sheetState) ? sheetState.cardPhoto : (state.myCard && state.myCard.photo));
-  var title = mode==='onboard' ? '자동 입력 미리보기' : (state.myCard ? '내 명함 수정' : '명함 등록');
-  var sub = mode==='onboard' ? '명함에서 읽은 내용을 확인하고 고친 뒤 저장하세요. 저장하면 <b>마이페이지</b>와 <b>전국 지도 핀</b>에 바로 반영돼요.' : '저장하면 <b>전국 지도에 내 핀</b>이 자동으로 등록·갱신돼요.';
-  return '<div class="sheet-head"><h2 class="sheet-title">'+title+'</h2>'+sheetCloseBtn()+'</div>'+
-    '<p class="sheet-note">'+sub+'</p>'+
-    (mode==='onboard'
-      ? '<div class="form-photo">'+(photo ? '<img src="'+photo+'" alt="명함 사진">' : sampleCardSVG())+'<span class="pill pill-gold">데모 자동 인식 ✓</span></div>'
-      : cardCapHTML(photo)) +
-    '<div class="field" style="margin-top:12px"><label for="cardCompany">회사 · 가게명 <b style="color:var(--terra)">*</b></label><input id="cardCompany" type="text" maxlength="24" placeholder="예: 길동경영컨설팅" value="'+esc(d.company)+'"></div>'+
+  return '<div class="field" style="margin-top:12px"><label for="cardCompany">회사 · 가게명 <b style="color:var(--terra)">*</b></label><input id="cardCompany" type="text" maxlength="24" placeholder="예: 길동경영컨설팅" value="'+esc(d.company)+'"></div>'+
     '<div class="form-row">'+
       '<div class="field"><label for="cardRole">직책</label><input id="cardRole" type="text" maxlength="14" placeholder="예: 대표" value="'+esc(d.role)+'"></div>'+
       '<div class="field"><label for="cardName">이름</label><input id="cardName" type="text" value="'+esc(ME.name)+'" readonly style="background:#F3F6FA;color:var(--muted)"></div>'+
@@ -2633,7 +2770,22 @@ function cardFormHTML(mode){
     '</div>'+
     '<div class="field"><label for="cardPhone">연락처</label><input id="cardPhone" type="tel" maxlength="16" placeholder="010-0000-0000" value="'+esc(d.phone)+'"></div>'+
     '<div class="field"><label for="cardBenefit">제휴 혜택 메모 <span style="color:var(--muted);font-weight:600">(선택)</span></label><input id="cardBenefit" type="text" maxlength="30" placeholder="예: 89회 동기 10% 할인" value="'+esc(d.benefit)+'"></div>'+
-    '<div class="field"><label for="cardIntro">한 줄 소개 <span style="color:var(--muted);font-weight:600">(선택)</span></label><textarea id="cardIntro" rows="2" maxlength="70" placeholder="어떤 일을 하는지 가볍게 소개해 주세요">'+esc(d.intro)+'</textarea></div>'+
+    '<div class="field"><label for="cardIntro">한 줄 소개 <span style="color:var(--muted);font-weight:600">(선택)</span></label><textarea id="cardIntro" rows="2" maxlength="70" placeholder="어떤 일을 하는지 가볍게 소개해 주세요">'+esc(d.intro)+'</textarea></div>';
+}
+function cardFormHTML(mode){
+  var d;
+  if(mode==='onboard'){ d = sheetState.draft || OCR_SAMPLE; }
+  else { d = cardManualD(); }
+  if(!d.regionId){ var rg = regionByLabel(d.region); d.regionId = rg ? rg.id : 'r_gangnam'; }
+  var photo = mode==='onboard' ? sheetState.onboardPhoto : (('cardPhoto' in sheetState) ? sheetState.cardPhoto : (state.myCard && state.myCard.photo));
+  var title = mode==='onboard' ? '자동 입력 미리보기' : (state.myCard ? '내 명함 수정' : '명함 등록');
+  var sub = mode==='onboard' ? '명함에서 읽은 내용을 확인하고 고친 뒤 저장하세요. 저장하면 <b>마이페이지</b>와 <b>전국 지도 핀</b>에 바로 반영돼요.' : '저장하면 <b>전국 지도에 내 핀</b>이 자동으로 등록·갱신돼요.';
+  return '<div class="sheet-head"><h2 class="sheet-title">'+title+'</h2>'+sheetCloseBtn()+'</div>'+
+    '<p class="sheet-note">'+sub+'</p>'+
+    (mode==='onboard'
+      ? '<div class="form-photo">'+(photo ? '<img src="'+photo+'" alt="명함 사진">' : sampleCardSVG())+'<span class="pill pill-gold">데모 자동 인식 ✓</span></div>'
+      : cardCapHTML(photo)) +
+    cardFieldsHTML(d)+
     (mode==='onboard'
       ? '<div class="modal-actions"><button class="btn btn-ghost" data-act="onboardRetake">📷 다시 찍기</button><button class="btn btn-gold" data-act="saveCard" data-mode="onboard">💾 저장하고 지도에 핀 찍기</button></div>'
       : '<div class="modal-actions"><button class="btn btn-ghost" data-act="closeSheet">취소</button><button class="btn btn-primary" data-act="saveCard" data-mode="manual">💾 저장하기</button></div>')+
@@ -2921,6 +3073,7 @@ function saveMyCardFromForm(){
     card:true, isMe:true, photo: (sheetState.onboardPhoto || (sheetState.cardPhotoTouched ? sheetState.cardPhoto : (prev && prev.photo)) || null)
   };
   saveCard();
+  try{ localStorage.removeItem(PREFIX + 'cardPrompt'); }catch(e){}
   state.ui.newPinId = 'me';
   var q = proj(state.myCard.lat, state.myCard.lng);
   state.mapView = inCapital(q.x, q.y) ? 'capital' : 'nation';
@@ -3011,6 +3164,35 @@ function onClick(e){
     }
     case 'albumGo': state.dir.sub = 'album'; renderActive(); scrollTopReset(); break;
 
+    /* home banner (#58926) */
+    case 'bannerMeet': {
+      var mcard = document.getElementById('meetingCard');
+      if(mcard && mcard.scrollIntoView) mcard.scrollIntoView({ behavior:'smooth', block:'start' });
+      bannerStart();
+      break;
+    }
+    case 'bannerNotice': openSheet(bannerNoticeSheetHTML()); bannerStop(); break;
+    case 'bannerOpenCard': {
+      sheetState.onboardPhoto = null; sheetState.draft = null;
+      sheetState.cardPhoto = (state.myCard && state.myCard.photo) || null;
+      sheetState.cardPhotoTouched = false;
+      refreshSheet(cardFormHTML('manual'));
+      break;
+    }
+    case 'bannerDues': bannerStop(); switchTab('dues'); break;
+    case 'bannerAlbum': bannerStop(); state.dir.sub = 'album'; switchTab('dir'); break;
+    case 'bannerStep': bannerSet(BANNER.i + (parseInt(el.getAttribute('data-d'), 10) || 1)); bannerStart(); break;
+    case 'meSheet': bannerStop(); openSheet(meSheetHTML()); break;
+    case 'meCardManage': {
+      sheetState.onboardPhoto = null; sheetState.draft = null;
+      sheetState.cardPhoto = (state.myCard && state.myCard.photo) || null;
+      sheetState.cardPhotoTouched = false;
+      refreshSheet(cardFormHTML('manual'));
+      break;
+    }
+    case 'meLogout': closeSheet(); state.prefs.loggedIn = false; savePrefs(); renderActive(); toast('로그아웃했어요.'); break;
+    case 'bannerDot': bannerSet(parseInt(el.getAttribute('data-i'), 10) || 0); bannerStart(); break;
+
     /* home */
     case 'rsvp': setRsvp(el.getAttribute('data-status')); break;
     case 'plusone': togglePlusOne(); break;
@@ -3057,13 +3239,20 @@ function onClick(e){
       var aff = sheetState.loginAff || '89회';
       state.prefs.loggedIn = true; state.prefs.aff = aff; savePrefs(); renderActive();
       toast('카카오 로그인 완료! ' + AFF[aff].label + ' ' + ME.name + '님, 환영해요 🎉');
-      if(!state.myCard){ refreshSheet(onboardIntroHTML()); } else { closeSheet(); }
+      if(!state.myCard){ sheetState.onboardPhoto = null; sheetState.onboardManual = false; sheetState.draft = null; refreshSheet(onboardCardSheetHTML()); } else { closeSheet(); }
       break;
     }
     case 'logout':
       state.prefs.loggedIn = false; savePrefs(); renderActive(); toast('로그아웃했어요.');
       break;
-    case 'onboardCard': openSheet(onboardIntroHTML()); break;
+    case 'onboardCard': sheetState.onboardPhoto = null; sheetState.onboardManual = false; openSheet(onboardCardSheetHTML()); break;
+    case 'onboardManual': sheetState.onboardManual = true; refreshSheet(onboardCardSheetHTML()); break;
+    case 'onboardSkip': {
+      try{ localStorage.setItem(PREFIX + 'cardPrompt', JSON.stringify({ skippedAt: Date.now() })); }catch(e){}
+      closeSheet();
+      toast('나중에 등록하기를 눌렀어요. 다음 로그인·방문 때 다시 안내해 드릴게요.');
+      break;
+    }
     case 'onboardShoot': sheetState.onboardPhoto = null; refreshSheet(onboardShootHTML()); break;
     case 'onboardRetake': sheetState.onboardPhoto = null; sheetState.onboardStage = null; refreshSheet(onboardShootHTML()); break;
     case 'onboardSample':
@@ -3322,6 +3511,11 @@ function boot(){
   loadAll();
   renderFoot();
   renderActive();
+  /* [2027-01-02 #58996] 로그인 상태인데 명함이 없으면 재방문 시에도 '내 명함 등록' 안내 시트를 자동으로 (저장하면 다시 안 뜸) */
+  if(state.prefs.loggedIn && !state.myCard){
+    sheetState.onboardPhoto = null; sheetState.onboardManual = false;
+    openSheet(onboardCardSheetHTML());
+  }
   var dev = document.getElementById('device');
   dev.addEventListener('click', onClick);
   dev.addEventListener('input', onInput);
