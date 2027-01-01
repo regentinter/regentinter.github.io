@@ -3995,6 +3995,30 @@ footer.fta .vc-visits .vc-n{font-weight:700}
 html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.fta .fta-links li a,html[lang="th"] footer.fta .fta-links li button,html[lang="th"] footer.fta #vc-visits,html[lang="th"] footer.fta .fta-biz span,html[lang="th"] footer.fta .fta-legal span,html[lang="th"] footer.fta .fta-copy span{line-height:1.7 !important}
 
 </style>
+<style id="iam-hdr-right-20270102">
+/* ============================================================
+   [2027-01-02 #58714 + 첨부 캡처] iamregent 태블릿·폴더블(≤1199px) 헤더 정리
+   ① 메뉴 줄(랭킹 · 오늘의 특가 · 방콕 바로배송 · 한국 합포장 · 공동구매 Prepaid · 구매요청 · 신상·출시 예정)
+      — 내용이 컨테이너보다 좁으면 오른쪽 정렬, 넘치면(390px 등) 왼쪽부터 정상 가로 스크롤.
+      (flex 의 justify-content:flex-end 는 넘칠 때 왼쪽이 잘려 스크롤 불가 → 첫 항목 margin-left:auto 로 안전 처리)
+   ② sticky 로고 줄(z-index 40)이 메뉴 띠·부제(.nav)보다 항상 위에 오도록 z-index 를 고정하고,
+      좁아질 때 로고/메뉴/부제 줄이 서로 1px 도 겹치지 않도록 각 줄 height·padding 정리.
+   ============================================================ */
+@media (max-width:1199px){
+  /* ① 오른쪽 정렬 (안전 스크롤) */
+  .hd-menu{ justify-content:flex-start !important; padding-left:14px; padding-right:14px; }
+  .hd-menu > .nav-item:first-child{ margin-left:auto; }
+  .hd-menu::after{ content:""; flex:0 0 1px; }             /* 마지막 항목 뒤 padding 유지(스크롤 끝 여백) */
+  /* ② 겹침 방지 — 각 줄은 자기 상자 안에서만 그린다 */
+  .hd-menubar{ position:relative; z-index:30; background:#fff; }
+  .hd-in{ z-index:40; }
+  .hd-menu{ min-height:40px; align-items:center; }
+  .nav{ z-index:20; }
+}
+@media (max-width:560px){
+  .hd-menu{ min-height:38px; }
+}
+</style>
 </head>
 <body>
 
@@ -4676,6 +4700,18 @@ html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.f
     </div>
   </div>
 </footer>
+
+<!-- [2027-01-02] 카테고리 펼침 — 오른쪽 아래 고정 「↑ 다시 메뉴로」 (ko/en/th) -->
+<style id="cc-back-2027-01-02">
+.cc-back{position:fixed;right:18px;bottom:24px;z-index:60;display:inline-flex;align-items:center;justify-content:center;height:46px;padding:0 18px;border:0;border-radius:999px;background:#3B6DFC;color:#fff;font-family:inherit;font-size:14px;font-weight:800;letter-spacing:-.01em;line-height:1;white-space:nowrap;cursor:pointer;-webkit-tap-highlight-color:transparent;box-shadow:0 12px 26px -10px rgba(59,109,252,.75),0 2px 6px rgba(16,24,40,.12);transition:background-color .15s ease,transform .12s ease,box-shadow .15s ease}
+.cc-back[hidden]{display:none}
+.cc-back:hover{background:#2547C9;transform:translateY(-2px)}
+.cc-back:active{transform:translateY(1px)}
+.cc-back:focus-visible{outline:2px solid #191F28;outline-offset:2px}
+@media (max-width:1000px){.cc-back{right:12px;bottom:calc(82px + env(safe-area-inset-bottom,0px));height:44px;padding:0 15px;font-size:13.5px}}
+html[lang="th"] .cc-back{line-height:1.2}
+</style>
+<button type="button" class="cc-back" id="ccBack" onclick="ccBackToMenu()" aria-label="다시 메뉴로" data-i18n-aria="cc.back" hidden><span data-i18n="cc.back">↑ 다시 메뉴로</span></button>
 
 <div class="cartbar">
   <div class="cartbar-in">
@@ -6571,6 +6607,9 @@ Object.assign(STR.th, {"gbh.kick": "08 · GROUP BUY & REQUEST", "gbh.title": "�
 Object.assign(STR.ko, {"gb.soon": "오픈 준비 중", "gb.closeSoon": "첫 회차는 2027년 1월 중 오픈 후 마감일을 안내드려요", "c.copy": "📋 문의 내용 복사", "c.copied": "문의 내용을 복사했어요 — info@regentinter.com 으로 붙여넣어 보내 주세요", "done.copiedTo": "주문서를 복사했어요 — info@regentinter.com 으로 붙여넣어 보내 주세요", "rq.copiedTo": "구매요청 내용을 복사했어요 — info@regentinter.com 으로 붙여넣어 보내 주세요"});
 Object.assign(STR.en, {"gb.soon": "Opening soon", "gb.closeSoon": "First round opens in January 2027 — the closing date will be announced then", "c.copy": "📋 Copy inquiry text", "c.copied": "Inquiry copied — paste it into an email to info@regentinter.com", "done.copiedTo": "Order copied — paste it into an email to info@regentinter.com", "rq.copiedTo": "Request copied — paste it into an email to info@regentinter.com"});
 Object.assign(STR.th, {"gb.soon": "เตรียมเปิดรับ", "gb.closeSoon": "รอบแรกเปิด ม.ค. 2027 · ประกาศวันปิดรับเมื่อเปิดรับ", "c.copy": "📋 คัดลอกข้อความสอบถาม", "c.copied": "คัดลอกข้อความแล้ว — วางในอีเมลถึง info@regentinter.com ได้เลย", "done.copiedTo": "คัดลอกใบสั่งซื้อแล้ว — วางในอีเมลถึง info@regentinter.com ได้เลย", "rq.copiedTo": "คัดลอกคำขอซื้อแล้ว — วางในอีเมลถึง info@regentinter.com ได้เลย"});
+Object.assign(STR.ko, {"cc.back": "↑ 다시 메뉴로"});
+Object.assign(STR.en, {"cc.back": "↑ Back to Menu"});
+Object.assign(STR.th, {"cc.back": "↑ กลับไปที่เมนู"});
 
 </script>
 <script>
@@ -6961,6 +7000,7 @@ function renderCCPanel() {
   if (cur) cur.classList.toggle('open', !!ccOpen);
   Array.prototype.forEach.call(document.querySelectorAll('.cat-sec.cc-active'), function (s) { s.classList.remove('cc-active'); });
   if (ccOpen) { var c = ccCat(ccOpen), sec = c && el(c.target); if (sec) sec.classList.add('cc-active'); }
+  if (typeof syncCCBack === 'function') syncCCBack();
 }
 var ccOpenedAt = 0;
 function ccToggle(k) {
@@ -7005,6 +7045,28 @@ function ccOnScroll() {
   if (r.bottom < 80) ccClose();   /* 해당 카테고리 섹션을 지나 아래로 스크롤하면 커튼 자동 접힘 */
 }
 window.addEventListener('scroll', ccOnScroll, { passive: true });
+/* [2027-01-02] 「↑ 다시 메뉴로」 — 카테고리 펼침(ccOpen) 상태에서 그 카테고리 제품 영역이 화면에 보일 때만 오른쪽 아래 고정 표시.
+   · 클릭: 펼침 닫기(ccClose) + 카테고리 메뉴(#catMenu) 상단으로 부드럽게 이동 (scrollTo2 가 고정 헤더 높이 offset 계산) */
+function syncCCBack() {
+  var b = el('ccBack'); if (!b) return;
+  var show = false;
+  if (ccOpen) {
+    var c = ccCat(ccOpen), sec = c && el(c.target);
+    if (sec) {
+      var r = sec.getBoundingClientRect();
+      show = r.bottom > 96 && r.top < window.innerHeight - 40;
+    }
+  }
+  b.hidden = !show;
+}
+function ccBackToMenu() {
+  var b = el('ccBack'); if (b) b.hidden = true;
+  ccClose();
+  scrollTo2('catMenu');
+  syncCCBack();
+}
+window.addEventListener('scroll', syncCCBack, { passive: true });
+window.addEventListener('resize', function () { clearTimeout(window.__ccBkRz); window.__ccBkRz = setTimeout(syncCCBack, 120); });
 function goCatMenu() { scrollTo2('catMenu'); }
 function ccInit() { renderCatMenu(); }
 
