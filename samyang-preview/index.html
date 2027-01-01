@@ -1136,13 +1136,8 @@ html[data-ui-lang="ko"] .pm-sec-h{font-family:'AmazonLatin','Pretendard Variable
 <style id="fta-footer-css">
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:700;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
 @font-face{font-family:'AmazonLatin';font-style:normal;font-weight:800;font-display:swap;src:url(https://fonts.gstatic.com/s/inter/v21/UcC73FwrK3iLTeHuS_nVMrMxCp50SjIa1ZL7.woff2) format('woff2');unicode-range:U+0041-005A,U+0061-007A}
-/* [2027-01-01 #57295] 푸터를 regentinter.com 루트 푸터 정본과 1:1로 맞춤 —
-   FOOTER A-SPEC LOCK v2 블록을 루트와 같은 토큰(var(--ts4)/var(--ts5))판으로 교체.
-   KO Pretendard · EN Inter · TH Prompt/Noto Sans Thai · 14px 통일(<14px 없음) · TH 행간 1.7 · 배경 #1F2B7B · 상단 골드선 3px #C59B27 */
-html{--ts4:15.5px;--ts5:14px}
-@media (max-width:768px){ html{--ts4:15px;--ts5:14px} }
 /* ==========================================================================
-   FOOTER A-SPEC LOCK v2 · 2026-12-27 · 5개 사이트 공통 푸터
+   FOOTER A-SPEC LOCK v2 · 2027-01-01 #57506 · 6개 사이트 100% 동일 정본 푸터
    (Regent International · iamregent · i am Trip Regent · Goeunshop · SAMYANG Lens Thailand)
    브랜드마다 다른 것은 이름 · 카테고리 제목/목록 · 업무 문구 · SNS/액션 버튼 내용뿐.
    색 · 크기 · 굵기 · 행간 · 자간 · 여백은 이 블록 하나로 5개 사이트 × 3개 언어 × 2뷰포트 100% 고정한다.
@@ -1152,8 +1147,8 @@ html[lang="ko"] footer.fta,html[lang="ko"] footer.fta *{font-family:'AmazonLatin
 html[lang="en"] footer.fta,html[lang="en"] footer.fta *{font-family:'AmazonLatin','Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif !important}
 html[lang="th"] footer.fta,html[lang="th"] footer.fta *{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important}
 
-/* 2) 바깥 틀 — #1F2B7B · 상단 골드 3px · 52px 0 38px · 14.5px / 1.5 */
-footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
+/* 2) 바깥 틀 — #1F2B7B · 상단 골드 3px · 52px 0 38px · 14px / 1.5 */
+footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
 footer.fta .fta-in{display:block;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 18px}
 
 /* 3) 로고 — 흰색 REGENT 64px(54/42/34) · 골드 크로스페이드 + 위로 2px */
@@ -1176,43 +1171,43 @@ footer.fta .fta-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr
 footer.fta .fta-col{margin:0;padding:0} /* min-width:0 을 주지 않음 — 390px 에서 패밀리 사이트 select(min-width:210px) 가 1열 트랙을 210px 로 잡아 기존 4개 사이트와 같은 210 / 128 컬럼이 된다 */
 
 /* 5) 타이포그래피 */
-footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:var(--ts5);font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
-footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
-footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
+footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:14px;font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
+footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
 footer.fta .fta-mail:hover{color:#DBB857}
 footer.fta .fta-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
-footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
-footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
+footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
+footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
 footer.fta .fta-links li a:hover,footer.fta .fta-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75);text-underline-offset:3px}
-footer.fta .fta-links li.fta-pend{font-size:var(--ts5);font-weight:500;line-height:1.4;color:#E2E8F0}
-footer.fta .fta-links li.fta-pend small{font-size:var(--ts5);font-weight:400;color:#94A3B8}
+footer.fta .fta-links li.fta-pend{font-size:14px;font-weight:500;line-height:1.4;color:#E2E8F0}
+footer.fta .fta-links li.fta-pend small{font-size:14px;font-weight:400;color:#94A3B8}
 
 /* 6) 패밀리 사이트 드롭다운 */
-footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:var(--ts5);font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
+footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
 footer.fta .fta-select:hover,footer.fta .fta-select:focus{border-color:#C59B27;outline:none}
 footer.fta .fta-select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
 footer.fta .fta-select option{background:#FFFFFF;color:#1F2B7B}
 
 /* 7) 4열 브랜드 · SNS/액션 pill */
 footer.fta .fta-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
-footer.fta .fta-brand{margin:0;padding:0;font-size:var(--ts4);font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
-footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
-footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:var(--ts5);line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
+footer.fta .fta-brand{margin:0;padding:0;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
+footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
+footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
 footer.fta .fta-sns{font-weight:500;transition:border-color .18s ease,color .18s ease}
 footer.fta .fta-sns:hover,footer.fta .fta-sns:focus-visible{border-color:#DBB857;color:#DBB857}
 footer.fta .fta-sns svg{display:block;flex:0 0 auto;width:15px;height:15px}
 footer.fta .fta-act{font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
 footer.fta .fta-act:hover,footer.fta .fta-act:focus-visible{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
-footer.fta .fta-note{margin:0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.6;color:#94A3B8}
+footer.fta .fta-note{margin:0;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.6;color:#94A3B8}
 
 /* 8) 하단 바 — 저작권 · 약관 · 법인 */
-footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:var(--ts5);font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
-footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.5;color:#CBD5E1}
-footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:var(--ts5);font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
+footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.5;color:#CBD5E1}
+footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:14px;font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
 footer.fta .fta-legallink:hover{color:#DBB857}
-footer.fta .fta-sep{color:#64748B;font-size:var(--ts5);font-weight:400;line-height:1.5}
-footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:var(--ts5);font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-sep{color:#64748B;font-size:14px;font-weight:400;line-height:1.5}
+footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
 footer.fta .fta-biz b{color:#E2E8F0;font-weight:600 !important;margin-right:5px}
 footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
 
@@ -1225,21 +1220,37 @@ footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
   footer.fta .fta-note{flex:1 1 100%}
 }
 @media (max-width:768px){ footer.fta .fta-logo-img{height:42px} }
+@media (max-width:768px){ footer.fta .fta-mail,footer.fta .fta-brand{font-size:15px} }
 @media (max-width:560px){
   footer.fta{padding:36px 0 28px}
   footer.fta .fta-in{padding:0 18px}
   footer.fta .fta-logo-row{margin-bottom:20px}
-  footer.fta .fta-mail{font-size:var(--ts4)}
-  footer.fta .fta-biz{font-size:var(--ts5);line-height:1.75}
+  footer.fta .fta-mail{font-size:15px}
+  footer.fta .fta-biz{font-size:14px;line-height:1.75}
 }
 @media (max-width:360px){ footer.fta .fta-logo-img{height:34px} }
-
-/* [2027-01-01 #57295] 태국어 푸터 전 요소 행간 1.7 · 방문자수 14px — 14px 미만 0건 */
-html[lang="th"] footer.fta,html[lang="th"] footer.fta *{line-height:1.7 !important}
-html[lang="th"] .vc-visits{line-height:1.7 !important}
-html .vc-visits{font-size:var(--ts5) !important}
 /* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
-
+/* ===================== [2027-01-01 #57506] 6개 사이트 공통 보강 — 정본 CSS 끝 ===================== */
+/* A) 언어 전환: html[lang] 기준으로 data-lang 스팬 표시 (KO/EN/TH) — iamregent·trip·fate 포함 6곳 공통 */
+html[lang="ko"] footer.fta [data-lang]:not([data-lang="ko"]){display:none !important}
+html[lang="en"] footer.fta [data-lang]:not([data-lang="en"]){display:none !important}
+html[lang="th"] footer.fta [data-lang]:not([data-lang="th"]){display:none !important}
+/* B) 태국어 전 요소 행간 1.7 (>=1.65) */
+html[lang="th"] footer.fta,html[lang="th"] footer.fta *{line-height:1.7 !important}
+/* C) 방문자수 라인 — 14px · TH 1.7 (visit-counter.js 인라인 12px 덮어쓰기) */
+html .vc-visits,footer.fta .vc-visits,footer.fta #vc-visits{font-size:14px !important}
+footer.fta .vc-visits,footer.fta #vc-visits{font-weight:500;line-height:1.6}
+html[lang="th"] .vc-visits,html[lang="th"] footer.fta .vc-visits,html[lang="th"] footer.fta #vc-visits{line-height:1.7 !important}
+/* D) 사이트 레거시 푸터 규칙 무력화 — 정본 그리드/간격 복원 (trip 등) */
+footer.fta .fta-grid{grid-template-columns:1.15fr .85fr .85fr .95fr !important;gap:26px !important}
+footer.fta .fta-col{min-width:auto !important}
+footer.fta .fta-right{gap:9px !important}
+footer.fta .fta-biz span,footer.fta .fta-biz b{line-height:inherit !important}
+@media (max-width:900px){
+  footer.fta .fta-grid{grid-template-columns:1fr 1fr !important;gap:16px !important}
+  footer.fta .fta-right{gap:10px !important}
+}
+/* ===================== END FOOTER A-SPEC LOCK v2 · 6 SITES ===================== */
 </style>
 <style id="font-stack-fix-1228">
 /* [2026-12-28] Y-S2 배지·가격 폰트 스택 보완 — 규정 스택(한 술 Pretendard · 태 Prompt/Noto Sans Thai · 영문 AmazonLatin/Inter)에서 빠져 있던 46개 텍스트 */
@@ -1956,14 +1967,12 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
     <div class="fta-grid">
       <div class="fta-col">
         <h4 class="fta-h"><span data-lang="ko">고객센터</span><span data-lang="en">Customer Service</span><span data-lang="th">ฝ่ายบริการลูกค้า</span></h4>
-        <p class="fta-hours"><span data-lang="ko">매일 09:00 – 18:00 (방콕 시간)</span><span data-lang="en">Daily 09:00 – 18:00 (Bangkok time)</span><span data-lang="th">ทุกวัน 09:00 – 18:00 (เวลากรุงเทพฯ)</span></p>
+        <p class="fta-hours"><span data-lang="ko">평일 09:00 – 18:00 (방콕 시간)</span><span data-lang="en">Mon–Fri 09:00 – 18:00 (Bangkok time)</span><span data-lang="th">จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)</span></p>
         <a class="fta-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
         <ul class="fta-links">
-          <li><a href="https://www.lksamyang.com/ko/support/register" data-reg-link target="_blank" rel="noopener"><span data-lang="ko">정품 등록 (본사)</span><span data-lang="en">Genuine Registration (HQ)</span><span data-lang="th">ลงทะเบียนสินค้า (สำนักงานใหญ่)</span> ↗</a></li>
-          <li><a href="#" data-sup-open="as"><span data-lang="ko">수리·서비스 지원</span><span data-lang="en">Repair &amp; After-sales Service</span><span data-lang="th">บริการหลังการขาย</span></a></li>
-          <li><a id="footFwLink" href="https://www.lksamyang.com/en/support/download" target="_blank" rel="noopener"><span data-lang="ko">펌웨어 다운로드</span><span data-lang="en">Firmware Download</span><span data-lang="th">ดาวน์โหลดเฟิร์มแวร์</span> ↗</a></li>
-          <li><a href="https://www.lksamyang.com/" target="_blank" rel="noopener">LK Samyang HQ · lksamyang.com</a></li>
-          <li class="fta-pend">@samyanglensmallth <small>· launch soon</small></li>
+          <li><a href="mailto:info@regentinter.com?subject=Samyang%20Thailand%20inquiry"><span data-lang="ko">문의하기</span><span data-lang="en">Contact</span><span data-lang="th">ติดต่อเรา</span></a></li>
+          <li><a href="mailto:info@regentinter.com?subject=Samyang%20Thailand%20Business%20collaboration%20%C2%B7%20Recruitment"><span data-lang="ko">사업 협업 · 채용 문의</span><span data-lang="en">Business collaboration &amp; recruitment</span><span data-lang="th">ความร่วมมือทางธุรกิจ · ร่วมงานกับเรา</span></a></li>
+          <li><a href="https://regentinter.com/" target="_blank" rel="noopener"><span data-lang="ko">한국 오피스 · 방콕 오피스</span><span data-lang="en">Korea Office · Bangkok Office</span><span data-lang="th">สำนักงานเกาหลี · สำนักงานกรุงเทพฯ</span></a></li>
         </ul>
       </div>
       <div class="fta-col">
@@ -1974,16 +1983,21 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
           <li><a href="#special"><span data-lang="ko">스페셜 오더</span><span data-lang="en">Special Order</span><span data-lang="th">สั่งซื้อพิเศษ</span></a></li>
           <li><a href="#buy"><span data-lang="ko">구매처</span><span data-lang="en">Where to Buy</span><span data-lang="th">ช่องทางซื้อ</span></a></li>
           <li><a href="#payment"><span data-lang="ko">결제 방법</span><span data-lang="en">Payment Methods</span><span data-lang="th">วิธีการชำระเงิน</span></a></li>
+          <li><a href="https://www.lksamyang.com/ko/support/register" data-reg-link target="_blank" rel="noopener"><span data-lang="ko">정품 등록 (본사)</span><span data-lang="en">Genuine Registration (HQ)</span><span data-lang="th">ลงทะเบียนสินค้า (สำนักงานใหญ่)</span> ↗</a></li>
+          <li><a href="#" data-sup-open="as"><span data-lang="ko">수리·서비스 지원</span><span data-lang="en">Repair &amp; After-sales Service</span><span data-lang="th">บริการหลังการขาย</span></a></li>
+          <li><a id="footFwLink" href="https://www.lksamyang.com/en/support/download" target="_blank" rel="noopener"><span data-lang="ko">펌웨어 다운로드</span><span data-lang="en">Firmware Download</span><span data-lang="th">ดาวน์โหลดเฟิร์มแวร์</span> ↗</a></li>
+          <li><a href="https://www.lksamyang.com/" target="_blank" rel="noopener">LK Samyang HQ · lksamyang.com</a></li>
+          <li class="fta-pend">@samyanglensmallth <small>· launch soon</small></li>
         </ul>
       </div>
       <div class="fta-col">
         <h4 class="fta-h" id="samFamH"><span data-lang="ko">패밀리 사이트</span><span data-lang="en">Family Sites</span><span data-lang="th">เว็บไซต์ในเครือ</span></h4>
         <select class="fta-select" id="famSel" aria-labelledby="samFamH" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
-          <option value="" data-k="famLabel">Family Site</option>
+          <option value="" selected data-k="famLabel">Family Site</option>
           <option value="https://regentinter.com/">REGENT International</option>
           <option value="https://regentinter.com/iamregent/">iamregent</option>
-          <option value="https://regentinter.com/iamregent/trip/">I am Trip Regent</option>
-          <option value="https://regentinter.com/iamregent/fate/">I am Fate Regent</option>
+          <option value="https://regentinter.com/iamregent/trip/">　└ I am Trip Regent</option>
+          <option value="https://regentinter.com/iamregent/fate/">　└ I am Fate Regent</option>
           <option value="https://www.goeunshop.com/">Goeunshop</option>
         </select>
       </div>
@@ -1991,25 +2005,24 @@ html[data-ui-lang="ko"] .pm-vc span,html[data-ui-lang="ko"] .pm-vc b{font-family
         <div class="fta-brand">SAMYANG Lens Thailand<small class="fta-tag"><span data-lang="ko">한국 정품 삼양 렌즈, 태국에서 만나다</span><span data-lang="en">Genuine Korean Samyang Lenses, Now in Thailand</span><span data-lang="th">เลนส์ Samyang ของแท้จากเกาหลี ส่งตรงถึงประเทศไทย</span></small></div>
         <a class="fta-pill fta-sns" href="https://www.instagram.com/samyanglensmallth" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.2" cy="6.8" r=".9" fill="currentColor" stroke="none"/></svg>@samyanglensmallth</a>
         <button class="fta-pill fta-sns" type="button" id="footLine"><svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor"><path d="M12 3.2C7 3.2 2.9 6.5 2.9 10.7c0 3.7 3.2 6.7 7.6 7.3.3.1.7.2.8.4.1.2.1.5.1.8l-.1.7c0 .2-.1.8.7.5.8-.4 4.9-2.9 6.7-4.9 1.2-1.3 1.8-2.7 1.8-4.5 0-4.2-4.1-7.5-9.1-7.5z"/></svg>LINE</button>
+        <div class="fta-note"><span data-lang="ko">SAMYANG은 LK삼양(주)의 상표이며, 본 사이트는 REGENT INTERNATIONAL COMPANY LIMITED가 운영합니다.</span><span data-lang="en">SAMYANG is a trademark of LK SAMYANG Co., Ltd. This website is operated by REGENT INTERNATIONAL COMPANY LIMITED.</span><span data-lang="th">SAMYANG เป็นเครื่องหมายการค้าของ LK SAMYANG Co., Ltd. และเว็บไซต์นี้ดำเนินการโดย REGENT INTERNATIONAL COMPANY LIMITED</span></div>
       </div>
     </div>
-    <div class="fta-copy"><span>© 2026 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span></div>
+    <div class="fta-copy"><span>© 2027 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span><span><span data-lang="ko">성남 · 방콕</span><span data-lang="en">SEONGNAM · BANGKOK</span><span data-lang="th">ซองนัม · กรุงเทพฯ</span></span></div>
     <div class="fta-legal">
       <a class="fta-legallink" href="#terms" data-toast-th="ข้อกำหนดการใช้งาน — ฉบับจริงจะประกาศก่อนเปิดใช้งานจริง" data-toast-en="Terms of Use — full text will be published prior to public launch" data-toast-ko="이용약관 — 전문은 공개 전에 게시됩니다"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Use</span><span data-lang="th">ข้อกำหนดการใช้งาน</span></a>
       <span class="fta-sep" aria-hidden="true">·</span>
       <a class="fta-legallink" href="#privacy" data-toast-th="นโยบายความเป็นส่วนตัว (PDPA) — ฉบับเต็มจะประกาศก่อนเปิดใช้งานจริง" data-toast-en="Privacy Policy — full text will be published prior to public launch" data-toast-ko="개인정보 처리방침 (PDPA) — 전문은 공개 전에 게시됩니다"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span><span data-lang="th">นโยบายความเป็นส่วนตัว</span></a>
     </div>
     <div class="fta-biz">
-      <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">บริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b><span data-lang="ko">대표이사</span><span data-lang="en">Managing Director</span><span data-lang="th">กรรมการผู้จัดการ</span></b> Gornrawan Khemkaw</span>
+      <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">ชื่อบริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
+      <span><b><span data-lang="ko">대표이사 (태국 법인)</span><span data-lang="en">Managing Director (Thailand entity)</span><span data-lang="th">กรรมการผู้จัดการ (นิติบุคคลไทย)</span></b> Gornrawan Khemkaw</span>
       <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
-      <span><b><span data-lang="ko">본점 주소</span><span data-lang="en">Head Office</span><span data-lang="th">ที่อยู่สำนักงานใหญ่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
+      <span><b><span data-lang="ko">주소</span><span data-lang="en">Address</span><span data-lang="th">ที่อยู่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <br>
+      <span><b><span data-lang="ko">한국 오피스</span><span data-lang="en">Korea Office</span><span data-lang="th">สำนักงานเกาหลี</span></b> #3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span>
       <span><b><span data-lang="ko">이메일</span><span data-lang="en">Email</span><span data-lang="th">อีเมล</span></b> info@regentinter.com</span>
-      <span><b><span data-lang="ko">웹사이트</span><span data-lang="en">Website</span><span data-lang="th">เว็บไซต์</span></b> www.samyanglensmallth.com</span>
-      <br>
-      <span><span data-lang="ko">SAMYANG은 LK삼양(주)의 상표이며, 본 사이트는 REGENT INTERNATIONAL COMPANY LIMITED가 운영합니다.</span><span data-lang="en">SAMYANG is a trademark of LK SAMYANG Co., Ltd. This website is operated by REGENT INTERNATIONAL COMPANY LIMITED.</span><span data-lang="th">SAMYANG เป็นเครื่องหมายการค้าของ LK SAMYANG Co., Ltd. และเว็บไซต์นี้ดำเนินการโดย REGENT INTERNATIONAL COMPANY LIMITED</span></span>
     </div>
   </div>
 </footer>

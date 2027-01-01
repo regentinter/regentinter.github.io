@@ -53,49 +53,136 @@ html[lang="th"] .fate-br .f-rb-ko,html[lang="th"] .fate-br .f-rb-en{display:none
 html[lang="th"] .fate-br .f-rb-th{display:inline}
 html[lang="th"] .fate-br-a{line-height:1.65;font-weight:600}
 
-/* ============================================================
-   [2027-01-01 #57295] 푸터 정본 정렬 — regentinter.com 루트 푸터(FOOTER A-SPEC LOCK v2 · 6af9dfb3)와 1:1
-   · 글꼴: KO AmazonLatin→Pretendard · EN AmazonLatin→Inter · TH AmazonLatin→Noto Sans Thai→Prompt
-   · 크기: 14px 통일(14px 미만 0건) · 메일/브랜드 15.5px(≤560 15px) — 루트와 동일
-   · 굵기·색·배경(#1F2B7B)·상단 골드선(3px #C59B27)·여백(52/38 · ≤560 36/28) 루트와 동일
-   · TH 행간: 푸터 전 요소 1.7 (≥1.65)
-   ============================================================ */
+/* ==========================================================================
+   FOOTER A-SPEC LOCK v2 · 2027-01-01 #57506 · 6개 사이트 100% 동일 정본 푸터
+   (Regent International · iamregent · i am Trip Regent · Goeunshop · SAMYANG Lens Thailand)
+   브랜드마다 다른 것은 이름 · 카테고리 제목/목록 · 업무 문구 · SNS/액션 버튼 내용뿐.
+   색 · 크기 · 굵기 · 행간 · 자간 · 여백은 이 블록 하나로 5개 사이트 × 3개 언어 × 2뷰포트 100% 고정한다.
+   ========================================================================== */
+/* 1) 글꼴 기준 (2026-12-27 대표 확정): ko AmazonLatin→Pretendard · en AmazonLatin→Inter · th AmazonLatin→Noto Sans Thai→Prompt */
 html[lang="ko"] footer.fta,html[lang="ko"] footer.fta *{font-family:'AmazonLatin','Pretendard',-apple-system,BlinkMacSystemFont,'Apple SD Gothic Neo','Malgun Gothic','Segoe UI',Roboto,sans-serif !important}
 html[lang="en"] footer.fta,html[lang="en"] footer.fta *{font-family:'AmazonLatin','Inter','Noto Sans','Noto Sans Thai',Arial,Helvetica,sans-serif !important}
 html[lang="th"] footer.fta,html[lang="th"] footer.fta *{font-family:'AmazonLatin','Noto Sans Thai','Prompt',-apple-system,BlinkMacSystemFont,'Segoe UI',Roboto,sans-serif !important}
-footer.fta{background:#1F2B7B !important;color:#CBD5E1;border:0 !important;border-top:3px solid #C59B27 !important;border-radius:0 !important;padding:52px 0 38px;font-size:14px !important;font-weight:400;line-height:1.5 !important;letter-spacing:normal;text-align:left}
-footer.fta .fta-h{font-size:14px !important;font-weight:600 !important;line-height:1.5 !important;letter-spacing:0.02em;color:#DBB857}
-footer.fta .fta-hours{font-size:14px !important;font-weight:400;line-height:1.6 !important;color:#CBD5E1}
-footer.fta .fta-mail{font-size:15.5px !important;font-weight:600;line-height:1.5 !important;color:#FFFFFF}
-footer.fta .fta-links li{font-size:14px !important;font-weight:400;line-height:1.5 !important;color:#E2E8F0}
-footer.fta .fta-links li a,footer.fta .fta-links li button{font-size:14px !important;font-weight:500;line-height:1.4 !important;color:#E2E8F0}
-footer.fta .fta-links li span,footer.fta .fta-links li.fta-pend,footer.fta .fta-links li.fta-pend small{font-size:14px !important}
-footer.fta .fta-brand{font-size:15.5px !important;font-weight:600;line-height:1.5 !important;letter-spacing:0.15px;color:#FFFFFF}
-footer.fta .fta-tag{font-size:14px !important;font-weight:400;line-height:1.6 !important;letter-spacing:0.15px;color:#CBD5E1}
-footer.fta .fta-pill{font-size:14px !important;line-height:1.5 !important}
-footer.fta .fta-sns{font-weight:500}
-footer.fta .fta-act{font-weight:600}
-footer.fta .fta-note,footer.fta .fta-subnote{font-size:14px !important;font-weight:400;line-height:1.6 !important;color:#94A3B8}
-footer.fta .fta-copy{font-size:14px !important;font-weight:400;line-height:1.6 !important;color:#94A3B8}
-footer.fta .fta-copy span{font-size:14px !important}
-footer.fta .fta-legal{font-size:14px !important;line-height:1.5 !important;color:#CBD5E1}
-footer.fta .fta-legal span{font-size:14px !important}
-footer.fta .fta-legallink{font-size:14px !important;font-weight:700;line-height:1.5 !important}
-footer.fta .fta-sep{font-size:14px !important;line-height:1.5 !important;color:#64748B}
-footer.fta .fta-biz{font-size:14px !important;font-weight:400;line-height:1.7 !important;color:#CBD5E1}
-footer.fta .fta-biz span,footer.fta .fta-biz b{font-size:14px !important}
-footer.fta .fta-biz b{font-weight:600 !important;color:#E2E8F0}
+
+/* 2) 바깥 틀 — #1F2B7B · 상단 골드 3px · 52px 0 38px · 14px / 1.5 */
+footer.fta{display:block;box-sizing:border-box;width:100%;max-width:100%;margin:0;padding:52px 0 38px;background:#1F2B7B !important;color:#CBD5E1;border:0;border-top:3px solid #C59B27 !important;border-radius:0;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;text-align:left;text-transform:none;box-shadow:none}
+footer.fta .fta-in{display:block;box-sizing:border-box;max-width:1200px;margin:0 auto;padding:0 18px}
+
+/* 3) 로고 — 흰색 REGENT 64px(54/42/34) · 골드 크로스페이드 + 위로 2px */
+footer.fta .fta-logo-row{margin:0 0 24px;padding:0;line-height:0;font-size:0}
+footer.fta .fta-logo{position:relative;display:inline-block;vertical-align:top;margin:0;padding:0;line-height:0;font-size:0;border:0;background:transparent;text-decoration:none;max-width:100%;transition:transform .22s ease}
+footer.fta .fta-logo-img{display:block;height:64px;width:auto;max-width:100%;margin:0;padding:0;border:0;aspect-ratio:1200/360;object-fit:contain}
+footer.fta .fta-logo-base{opacity:1;transition:opacity .22s ease}
+footer.fta .fta-logo-gold{position:absolute;left:0;top:0;width:100%;height:100%;opacity:0;pointer-events:none;transition:opacity .22s ease}
+@media (hover:hover) and (pointer:fine){
+  footer.fta .fta-logo:hover{transform:translateY(-2px)}
+  footer.fta .fta-logo:hover .fta-logo-base{opacity:0}
+  footer.fta .fta-logo:hover .fta-logo-gold{opacity:1}
+}
+footer.fta .fta-logo:focus-visible{transform:translateY(-2px)}
+footer.fta .fta-logo:focus-visible .fta-logo-base{opacity:0}
+footer.fta .fta-logo:focus-visible .fta-logo-gold{opacity:1}
+
+/* 4) 4단 그리드 */
+footer.fta .fta-grid{display:grid;grid-template-columns:1.15fr .85fr .85fr .95fr;gap:26px;align-items:start;margin:0;padding:0}
+footer.fta .fta-col{margin:0;padding:0} /* min-width:0 을 주지 않음 — 390px 에서 패밀리 사이트 select(min-width:210px) 가 1열 트랙을 210px 로 잡아 기존 4개 사이트와 같은 210 / 128 컬럼이 된다 */
+
+/* 5) 타이포그래피 */
+footer.fta .fta-h{margin:0 0 12px;padding:0;font-size:14px;font-weight:600 !important;line-height:1.5;letter-spacing:0.02em;color:#DBB857;text-transform:none;font-style:normal}
+footer.fta .fta-hours{margin:0 0 4px;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-mail{display:inline-block;margin:2px 0 12px;padding:0;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:normal;color:#FFFFFF;text-decoration:none;word-break:break-all;border:0;background:transparent}
+footer.fta .fta-mail:hover{color:#DBB857}
+footer.fta .fta-links{list-style:none;margin:0;padding:0;display:grid;gap:8px}
+footer.fta .fta-links li{min-width:0;margin:0;padding:0;font-size:14px;font-weight:400;line-height:1.5;letter-spacing:normal;color:#E2E8F0}
+footer.fta .fta-links li a,footer.fta .fta-links li button{display:inline;margin:0;padding:0;background:none;border:0;color:#E2E8F0;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:normal;text-decoration:none;text-transform:none;text-align:left;cursor:pointer}
+footer.fta .fta-links li a:hover,footer.fta .fta-links li button:hover{color:#DBB857;text-decoration:underline;text-decoration-color:rgba(219,184,87,.75);text-underline-offset:3px}
+footer.fta .fta-links li.fta-pend{font-size:14px;font-weight:500;line-height:1.4;color:#E2E8F0}
+footer.fta .fta-links li.fta-pend small{font-size:14px;font-weight:400;color:#94A3B8}
+
+/* 6) 패밀리 사이트 드롭다운 */
+footer.fta .fta-select{display:block;-webkit-appearance:none;-moz-appearance:none;appearance:none;width:100%;min-width:210px;max-width:260px;margin:0;padding:10px 36px 10px 14px;background-color:#1F2B7B;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8'%3E%3Cpath d='M1 1l5 5 5-5' fill='none' stroke='%23FFFFFF' stroke-width='1.6' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E");background-repeat:no-repeat;background-position:right 14px center;background-size:12px 8px;color:#FFFFFF;border:1px solid rgba(255,255,255,.32);border-radius:8px;font-family:inherit;font-size:14px;font-weight:500;line-height:1.4;letter-spacing:normal;cursor:pointer}
+footer.fta .fta-select:hover,footer.fta .fta-select:focus{border-color:#C59B27;outline:none}
+footer.fta .fta-select:focus-visible{outline:2px solid #C59B27;outline-offset:2px}
+footer.fta .fta-select option{background:#FFFFFF;color:#1F2B7B}
+
+/* 7) 4열 브랜드 · SNS/액션 pill */
+footer.fta .fta-right{display:flex;flex-direction:column;gap:9px;align-items:flex-start}
+footer.fta .fta-brand{margin:0;padding:0;font-size:15.5px;font-weight:600;line-height:1.5;letter-spacing:0.15px;color:#FFFFFF}
+footer.fta .fta-tag{display:block;margin:4px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:0.15px;color:#CBD5E1;word-break:keep-all;overflow-wrap:anywhere}
+footer.fta .fta-pill{display:inline-flex;align-items:center;justify-content:center;gap:7px;margin:0;padding:8px 14px;border:1px solid rgba(219,184,87,.55);border-radius:999px;background:transparent;color:#FFFFFF;font-family:inherit;font-size:14px;line-height:1.5;letter-spacing:normal;text-decoration:none;white-space:nowrap;cursor:pointer;box-shadow:none;height:auto;min-height:0}
+footer.fta .fta-sns{font-weight:500;transition:border-color .18s ease,color .18s ease}
+footer.fta .fta-sns:hover,footer.fta .fta-sns:focus-visible{border-color:#DBB857;color:#DBB857}
+footer.fta .fta-sns svg{display:block;flex:0 0 auto;width:15px;height:15px}
+footer.fta .fta-act{font-weight:600;transition:background-color .18s ease,color .18s ease,border-color .18s ease,transform .18s ease}
+footer.fta .fta-act:hover,footer.fta .fta-act:focus-visible{background:#C59B27;border-color:#C59B27;color:#1F2B7B;transform:translateY(-1px)}
+footer.fta .fta-note{margin:0;padding:0;font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-subnote{display:block;margin:1px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.6;color:#94A3B8}
+
+/* 8) 하단 바 — 저작권 · 약관 · 법인 */
+footer.fta .fta-copy{display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;margin:32px 0 0;padding:20px 0 0;border-top:1px solid rgba(255,255,255,.14);font-size:14px;font-weight:400;line-height:1.6;letter-spacing:normal;color:#94A3B8}
+footer.fta .fta-legal{display:flex;align-items:center;flex-wrap:wrap;gap:8px;margin:12px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.5;color:#CBD5E1}
+footer.fta .fta-legallink{background:none;border:0;margin:0;padding:0;color:#E2E8F0;font-family:inherit;font-size:14px;font-weight:700;line-height:1.5;letter-spacing:normal;cursor:pointer;text-decoration:underline;text-underline-offset:3px;text-decoration-color:rgba(219,184,87,.75)}
+footer.fta .fta-legallink:hover{color:#DBB857}
+footer.fta .fta-sep{color:#64748B;font-size:14px;font-weight:400;line-height:1.5}
+footer.fta .fta-biz{margin:12px 0 0;padding:0;font-size:14px;font-weight:400;line-height:1.7;letter-spacing:normal;color:#CBD5E1}
+footer.fta .fta-biz b{color:#E2E8F0;font-weight:600 !important;margin-right:5px}
 footer.fta .fta-biz > span{display:inline-block;margin-right:18px}
-footer.fta .fta-select{font-size:14px !important;font-weight:500;line-height:1.4 !important}
-footer.fta #vc-visits,footer.fta .vc-visits{font-size:14px !important;font-weight:500;line-height:1.6 !important}
-footer.fta .vc-visits .vc-n{font-weight:700}
+
+/* 9) 반응형 — 로고 64→54(≤1024)→42(≤768)→34(≤360) · ≤900 2단 · ≤560(390) 36/28 · 좌우 18 */
+@media (max-width:1024px){ footer.fta .fta-logo-img{height:54px} }
+@media (max-width:900px){
+  footer.fta .fta-grid{grid-template-columns:1fr 1fr;gap:16px}
+  footer.fta .fta-right{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;align-items:center;gap:10px}
+  footer.fta .fta-tag{display:none}
+  footer.fta .fta-note{flex:1 1 100%}
+}
+@media (max-width:768px){ footer.fta .fta-logo-img{height:42px} }
+@media (max-width:768px){ footer.fta .fta-mail,footer.fta .fta-brand{font-size:15px} }
 @media (max-width:560px){
   footer.fta{padding:36px 0 28px}
-  footer.fta .fta-mail,footer.fta .fta-brand{font-size:15px !important}
-  footer.fta .fta-biz{font-size:14px !important;line-height:1.75 !important}
+  footer.fta .fta-in{padding:0 18px}
+  footer.fta .fta-logo-row{margin-bottom:20px}
+  footer.fta .fta-mail{font-size:15px}
+  footer.fta .fta-biz{font-size:14px;line-height:1.75}
 }
-html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.fta .fta-links li a,html[lang="th"] footer.fta .fta-links li button,html[lang="th"] footer.fta #vc-visits,html[lang="th"] footer.fta .fta-biz span,html[lang="th"] footer.fta .fta-legal span,html[lang="th"] footer.fta .fta-copy span{line-height:1.7 !important}
+@media (max-width:360px){ footer.fta .fta-logo-img{height:34px} }
+/* ===================== END FOOTER A-SPEC LOCK v2 ===================== */
+/* ===================== [2027-01-01 #57506] 6개 사이트 공통 보강 — 정본 CSS 끝 ===================== */
+/* A) 언어 전환: html[lang] 기준으로 data-lang 스팬 표시 (KO/EN/TH) — iamregent·trip·fate 포함 6곳 공통 */
+html[lang="ko"] footer.fta [data-lang]:not([data-lang="ko"]){display:none !important}
+html[lang="en"] footer.fta [data-lang]:not([data-lang="en"]){display:none !important}
+html[lang="th"] footer.fta [data-lang]:not([data-lang="th"]){display:none !important}
+/* B) 태국어 전 요소 행간 1.7 (>=1.65) */
+html[lang="th"] footer.fta,html[lang="th"] footer.fta *{line-height:1.7 !important}
+/* C) 방문자수 라인 — 14px · TH 1.7 (visit-counter.js 인라인 12px 덮어쓰기) */
+html .vc-visits,footer.fta .vc-visits,footer.fta #vc-visits{font-size:14px !important}
+footer.fta .vc-visits,footer.fta #vc-visits{font-weight:500;line-height:1.6}
+html[lang="th"] .vc-visits,html[lang="th"] footer.fta .vc-visits,html[lang="th"] footer.fta #vc-visits{line-height:1.7 !important}
+/* D) 사이트 레거시 푸터 규칙 무력화 — 정본 그리드/간격 복원 (trip 등) */
+footer.fta .fta-grid{grid-template-columns:1.15fr .85fr .85fr .95fr !important;gap:26px !important}
+footer.fta .fta-col{min-width:auto !important}
+footer.fta .fta-right{gap:9px !important}
+footer.fta .fta-biz span,footer.fta .fta-biz b{line-height:inherit !important}
+@media (max-width:900px){
+  footer.fta .fta-grid{grid-template-columns:1fr 1fr !important;gap:16px !important}
+  footer.fta .fta-right{gap:10px !important}
+}
+/* ===================== END FOOTER A-SPEC LOCK v2 · 6 SITES ===================== */
 
+/* [2027-01-01 #57506] Fate 전용 정책 팝업 (이용약관·개인정보처리방침 버튼) */
+.fta-legal-ov{position:fixed;left:0;top:0;right:0;bottom:0;z-index:2147483000;display:none;align-items:center;justify-content:center;padding:18px;background:rgba(15,23,42,.55)}
+.fta-legal-ov.open{display:flex}
+.fta-legal-box{position:relative;width:100%;max-width:560px;max-height:80vh;overflow:auto;background:#FFFFFF;color:#0F172A;border-radius:16px;padding:22px 20px 20px;text-align:left;box-shadow:0 18px 50px rgba(0,0,0,.28)}
+.fta-legal-x{position:absolute;top:8px;right:10px;width:36px;height:36px;border:0;background:transparent;color:#475569;font-size:24px;line-height:1;cursor:pointer}
+.fta-legal-t{margin:0 30px 10px 0;padding:0;font-size:18px !important;font-weight:700 !important;line-height:1.5 !important;color:#1F2B7B !important}
+.fta-legal-b{margin:0;padding:0;font-size:14px !important;font-weight:400 !important;line-height:1.7 !important;color:#334155 !important;white-space:pre-line;word-break:keep-all}
+html[lang="th"] .fta-legal-b,html[lang="th"] .fta-legal-t{line-height:1.7 !important}
+/* [2027-01-01 #57506] fate-page.css(v47) 외부 !important(12px floor)를 정본 값으로 되돌림 — 6사이트 100% 동일 */
+footer.fta .fta-hours,footer.fta .fta-tag,footer.fta .fta-copy,footer.fta .fta-copy span,footer.fta .fta-legal,
+footer.fta .fta-legal span,footer.fta .fta-links li a,footer.fta .fta-links li button,footer.fta .fta-biz,
+footer.fta .fta-biz span,footer.fta .fta-biz b,footer.fta .fta-pill{font-size:14px !important}
+footer.fta .fta-legal{line-height:1.5 !important}
+@media (max-width:560px){footer.fta .fta-biz,footer.fta .fta-biz span,footer.fta .fta-biz b{font-size:14px !important}}
 </style>
 </head>
 <body class="fate-page">
@@ -240,12 +327,13 @@ html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.f
     </div>
     <div class="fta-grid">
       <div class="fta-col">
-        <h4 class="fta-h" data-fh="ft.cs">고객센터</h4>
-        <p class="fta-hours" data-fh="ft.hours">평일 09:00 – 18:00 (방콕 시간)</p>
+        <h4 class="fta-h"><span data-lang="ko">고객센터</span><span data-lang="en">Customer Service</span><span data-lang="th">ฝ่ายบริการลูกค้า</span></h4>
+        <p class="fta-hours"><span data-lang="ko">평일 09:00 – 18:00 (방콕 시간)</span><span data-lang="en">Mon–Fri 09:00 – 18:00 (Bangkok time)</span><span data-lang="th">จันทร์–ศุกร์ 09:00 – 18:00 (เวลากรุงเทพฯ)</span></p>
         <a class="fta-mail" href="mailto:info@regentinter.com">info@regentinter.com</a>
         <ul class="fta-links">
-          <li><button type="button" onclick="FatePage.start('theory')" data-fh="h.theory">K-Saju 101 · 5단계 원리</button></li>
-          <li><button type="button" onclick="FatePage.start('qa')" data-fh="h.qa">딱 1가지씩만! 1:1 질문</button></li>
+          <li><a href="mailto:info@regentinter.com?subject=%5BI%20am%20Fate%20Regent%5D%20Inquiry"><span data-lang="ko">문의하기</span><span data-lang="en">Contact</span><span data-lang="th">ติดต่อเรา</span></a></li>
+          <li><a href="mailto:info@regentinter.com?subject=%5BI%20am%20Fate%20Regent%5D%20Business%20collaboration%20%C2%B7%20Recruitment"><span data-lang="ko">사업 협업 · 채용 문의</span><span data-lang="en">Business collaboration &amp; recruitment</span><span data-lang="th">ความร่วมมือทางธุรกิจ · ร่วมงานกับเรา</span></a></li>
+          <li><a href="https://regentinter.com/" target="_blank" rel="noopener"><span data-lang="ko">한국 오피스 · 방콕 오피스</span><span data-lang="en">Korea Office · Bangkok Office</span><span data-lang="th">สำนักงานเกาหลี · สำนักงานกรุงเทพฯ</span></a></li>
         </ul>
       </div>
       <div class="fta-col">
@@ -255,15 +343,17 @@ html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.f
           <li><button type="button" onclick="FatePage.start('today')" data-fh="h.today">오늘의 운세</button></li>
           <li><button type="button" onclick="FatePage.start('month')" data-fh="h.month">월간 종합운세</button></li>
           <li><button type="button" onclick="FatePage.start('talisman')" data-fh="h.talisman">무료 맞춤 부적</button></li>
+          <li><button type="button" onclick="FatePage.start('theory')" data-fh="h.theory">K-Saju 101 · 5단계 원리</button></li>
+          <li><button type="button" onclick="FatePage.start('qa')" data-fh="h.qa">딱 1가지씩만! 1:1 질문</button></li>
         </ul>
       </div>
       <div class="fta-col">
-        <h4 class="fta-h" id="fateFamH" data-fh="ft.famH">패밀리 사이트</h4>
+        <h4 class="fta-h" id="fateFamH"><span data-lang="ko">패밀리 사이트</span><span data-lang="en">Family Sites</span><span data-lang="th">เว็บไซต์ในเครือ</span></h4>
         <select class="fta-select" id="fateFamSel" aria-labelledby="fateFamH" onchange="if(this.value){window.open(this.value,'_blank','noopener');this.selectedIndex=0}">
-          <option value="" data-fh="ft.fam">패밀리 사이트</option>
+          <option value="" selected data-fh="ft.fam">패밀리 사이트</option>
           <option value="https://regentinter.com/">REGENT International</option>
           <option value="https://regentinter.com/iamregent/">iamregent</option>
-          <option value="https://regentinter.com/iamregent/trip/">I am Trip Regent</option>
+          <option value="https://regentinter.com/iamregent/trip/">　└ I am Trip Regent</option>
           <option value="https://www.goeunshop.com/">Goeunshop</option>
           <option value="https://www.samyanglensmallth.com/">Samyang Lens Thailand</option>
         </select>
@@ -272,25 +362,54 @@ html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.f
         <div class="fta-brand"><span class="tbrand-txt" aria-label="I am Fate Regent"><span class="tb-i">I am </span><span class="tb-fate">Fate</span><span class="tb-r"> Regent</span></span><small class="fta-tag" data-fh="ft.tag">한국 전통 사주풀이</small></div>
         <a class="fta-pill fta-sns" href="https://regentinter.com/iamregent/" target="_blank" rel="noopener">iamregent ↗</a>
         <a class="fta-pill fta-sns" href="https://regentinter.com/iamregent/trip/" target="_blank" rel="noopener">I am Trip Regent ↗</a>
+        <div class="fta-note"><span data-ks="p.privacy">🔒 입력한 생년월일은 이 브라우저 안에서만 계산되며, 어디에도 저장·전송되지 않아요.</span> <span data-ks="p.disclaimer">문화·재미로 보는 참고용이며, 의학·투자·법률 조언이 아닙니다.</span></div>
       </div>
     </div>
-    <div class="fta-copy"><span>© 2027 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span></div>
+    <div class="fta-copy"><span>© 2027 REGENT INTERNATIONAL COMPANY LIMITED. All rights reserved.</span><span><span data-lang="ko">성남 · 방콕</span><span data-lang="en">SEONGNAM · BANGKOK</span><span data-lang="th">ซองนัม · กรุงเทพฯ</span></span></div>
     <div class="fta-legal">
-      <span data-ks="p.privacy">🔒 입력한 생년월일은 이 브라우저 안에서만 계산되며, 어디에도 저장·전송되지 않아요.</span>
+      <button class="fta-legallink" type="button" onclick="fateFooterLegal('terms')"><span data-lang="ko">이용약관</span><span data-lang="en">Terms of Use</span><span data-lang="th">ข้อกำหนดการใช้งาน</span></button>
       <span class="fta-sep" aria-hidden="true">·</span>
-      <span data-ks="p.disclaimer">문화·재미로 보는 참고용이며, 의학·투자·법률 조언이 아닙니다.</span>
+      <button class="fta-legallink" type="button" onclick="fateFooterLegal('privacy')"><span data-lang="ko">개인정보처리방침</span><span data-lang="en">Privacy Policy</span><span data-lang="th">นโยบายความเป็นส่วนตัว</span></button>
     </div>
     <div class="fta-biz">
-      <span><b data-fh="biz.name">상호</b> REGENT INTERNATIONAL COMPANY LIMITED</span>
-      <span><b data-fh="biz.ceo">대표이사</b> Gornrawan Khemkaw</span>
-      <span><b data-fh="biz.reg">사업자등록번호</b> 0105566099580</span>
+      <span><b><span data-lang="ko">상호</span><span data-lang="en">Company</span><span data-lang="th">ชื่อบริษัท</span></b> REGENT INTERNATIONAL COMPANY LIMITED</span>
+      <span><b><span data-lang="ko">대표이사 (태국 법인)</span><span data-lang="en">Managing Director (Thailand entity)</span><span data-lang="th">กรรมการผู้จัดการ (นิติบุคคลไทย)</span></b> Gornrawan Khemkaw</span>
+      <span><b><span data-lang="ko">사업자등록번호</span><span data-lang="en">Registration No.</span><span data-lang="th">เลขทะเบียนนิติบุคคล</span></b> 0105566099580</span>
       <br>
-      <span><b data-fh="biz.addr">본점 주소</b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
+      <span><b><span data-lang="ko">주소</span><span data-lang="en">Address</span><span data-lang="th">ที่อยู่</span></b> 382 Nice 1 Building, 4th Floor, Unit 4C, Ratchadapisek Road, Sam Sen Nok, Huai Khwang, Bangkok 10310, Thailand</span>
       <br>
-      <span><b data-fh="biz.email">이메일</b> info@regentinter.com</span>
-      <span><b data-fh="biz.web">웹사이트</b> regentinter.com/iamregent/fate</span>
+      <span><b><span data-lang="ko">한국 오피스</span><span data-lang="en">Korea Office</span><span data-lang="th">สำนักงานเกาหลี</span></b> #3307, 3F, 10-6, Seongnam-daero 343beon-gil, Bundang-gu, Seongnam-si, Gyeonggi-do, Republic of Korea (13558)</span>
+      <span><b><span data-lang="ko">이메일</span><span data-lang="en">Email</span><span data-lang="th">อีเมล</span></b> info@regentinter.com</span>
     </div>
   </div>
+
+  <div class="fta-legal-ov" id="ftaLgOv" hidden>
+    <div class="fta-legal-box" role="dialog" aria-modal="true" aria-labelledby="ftaLgT">
+      <button type="button" class="fta-legal-x" id="ftaLgX" aria-label="Close">×</button>
+      <h3 class="fta-legal-t" id="ftaLgT"></h3>
+      <div class="fta-legal-b" id="ftaLgB"></div>
+    </div>
+  </div>
+  <script>
+  /* [2027-01-01 #57506] I am Fate Regent — 이용약관·개인정보처리방침 짧은 정책 팝업 (푸터 6사이트 통일 정본 줄) */
+  (function () {
+    var T = {"terms": {"ko": ["이용약관", "1. I am Fate Regent는 REGENT INTERNATIONAL COMPANY LIMITED(사업자등록번호 0105566099580)가 운영하는 무료 한국 전통 사주·운세 콘텐츠 사이트입니다.\n2. 모든 풀이는 무료이며 회원가입이 없습니다.\n3. 풀이 결과는 문화·재미로 보는 참고용이며, 의학적·투자적·법률적 조언이 아닙니다.\n4. 사이트의 콘텐츠와 화면은 회사의 자산이며, 무단 복제·상업적 이용을 금합니다.\n5. 문의: info@regentinter.com"], "en": ["Terms of Use", "1. I am Fate Regent is a free Korean traditional saju & fortune content site operated by REGENT INTERNATIONAL COMPANY LIMITED (Registration No. 0105566099580).\n2. All readings are free and require no sign-up.\n3. Readings are for culture and entertainment reference only and are not medical, investment or legal advice.\n4. Site content and design belong to the Company. Do not copy or use them commercially without permission.\n5. Contact: info@regentinter.com"], "th": ["ข้อกำหนดการใช้งาน", "1. I am Fate Regent เป็นเว็บไซต์เนื้อหาซาจูและดูดวงเกาหลีแบบดั้งเดิมฟรี ดำเนินการโดย REGENT INTERNATIONAL COMPANY LIMITED (เลขทะเบียนนิติบุคคล 0105566099580)\n2. การดูดวงทั้งหมดฟรีและไม่ต้องสมัครสมาชิก\n3. ผลการดูดวงเป็นข้อมูลอ้างอิงเพื่อวัฒนธรรมและความบันเทิงเท่านั้น ไม่ใช่คำแนะนำทางการแพทย์ การลงทุน หรือกฎหมาย\n4. เนื้อหาและดีไซน์ของเว็บไซต์เป็นทรัพย์สินของบริษัท ห้ามคัดลอกหรือใช้เชิงพาณิชย์โดยไม่ได้รับอนุญาต\n5. ติดต่อ: info@regentinter.com"]}, "privacy": {"ko": ["개인정보처리방침", "🔒 입력한 생년월일·태어난 시진은 이 브라우저 안에서만 계산되며, 어디에도 저장·전송되지 않습니다.\ninfo@regentinter.com 으로 보내는 문의 내용은 응대 목적으로만 사용하고, 목적을 달성하면 지체 없이 파기합니다.\n운영: REGENT INTERNATIONAL COMPANY LIMITED(사업자등록번호 0105566099580) · 문의: info@regentinter.com"], "en": ["Privacy Policy", "🔒 Your birth date and time are calculated only in this browser — never saved or sent anywhere.\nInquiries sent to info@regentinter.com are used only to respond to you and are deleted once the purpose is met.\nOperator: REGENT INTERNATIONAL COMPANY LIMITED (Registration No. 0105566099580) · Contact: info@regentinter.com"], "th": ["นโยบายความเป็นส่วนตัว", "🔒 วันเกิดและเวลาที่คุณกรอกจะคำนวณในเบราว์เซอร์นี้เท่านั้น ไม่บันทึกและไม่ส่งไปที่ใด\nข้อความที่ส่งถึง info@regentinter.com ใช้เพื่อตอบคำถามของคุณเท่านั้น และจะลบเมื่อบรรลุวัตถุประสงค์\nผู้ให้บริการ: REGENT INTERNATIONAL COMPANY LIMITED (เลขทะเบียนนิติบุคคล 0105566099580) · ติดต่อ: info@regentinter.com"]}};
+    function cur() { var l = document.documentElement.getAttribute('lang') || 'ko'; return T.terms[l] ? l : 'ko'; }
+    function open(k) { var d = T[k]; if (!d) return; var l = cur();
+      document.getElementById('ftaLgT').textContent = d[l][0];
+      document.getElementById('ftaLgB').textContent = d[l][1];
+      var ov = document.getElementById('ftaLgOv'); ov.hidden = false; ov.classList.add('open');
+      document.body.style.overflow = 'hidden'; try { document.getElementById('ftaLgX').focus(); } catch (e) {} }
+    function close() { var ov = document.getElementById('ftaLgOv'); if (!ov || ov.hidden) return;
+      ov.hidden = true; ov.classList.remove('open'); document.body.style.overflow = ''; }
+    window.fateFooterLegal = function (k) { open(k); return false; };
+    window.fateFooterLegalClose = close;
+    var ov0 = document.getElementById('ftaLgOv');
+    var x0 = document.getElementById('ftaLgX'); if (x0) x0.addEventListener('click', close);
+    ov0.addEventListener('click', function (e) { if (e.target === ov0) close(); });
+    document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+  })();
+  </script>
 </footer>
 
 <!-- floating ↑ top button (v4 · shows after scrolling 280px) -->
