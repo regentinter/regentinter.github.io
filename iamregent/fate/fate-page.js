@@ -82,12 +82,24 @@
     }
   };
 
-  /* floating ↑ back-to-top button (#54761) — visible after scrolling > 280px */
+  /* floating ↑ back-to-top button (#54761) — visible after scrolling > 280px
+     [2027-01-02] 모바일(≤640px): 부적 다운로드 버튼·본문을 가리지 않도록
+       · 위로 스크롤할 때(up) 또는 문서 끝(푸터) 근접 시에만 노출하고, 아래로 내려가는 동안은 숨긴다.
+       · 함께 CSS에서 작은 원형(40px · 아이콘만)으로 축소 + 하단 여백 확보 */
   function initTopBtn() {
     var b = document.getElementById('fateTop'); if (!b) return;
+    var lastY = window.pageYOffset || 0;
     function upd() {
       var y = window.pageYOffset || document.documentElement.scrollTop || document.body.scrollTop || 0;
-      b.classList.toggle('show', y > 280);
+      var up = y < lastY - 3;                      /* 위로 스크롤 중 */
+      var down = y > lastY + 3;                    /* 아래로 스크롤 중 */
+      var docH = Math.max(document.body.scrollHeight, document.documentElement.scrollHeight);
+      var nearBottom = (y + window.innerHeight) >= (docH - 220);   /* 푸터 근접 */
+      var mobile = (window.matchMedia ? window.matchMedia('(max-width: 640px)').matches : window.innerWidth <= 640);
+      var show = y > 280;
+      if (mobile) show = show && (up || nearBottom);   /* 위로 스크롤 중이거나 푸터(문서 끝) 근접 — 아래로 내려가는 도중에도 끝에 닿으면 보인다 */
+      b.classList.toggle('show', !!show);
+      lastY = y;
     }
     window.addEventListener('scroll', upd, { passive: true });
     window.addEventListener('resize', upd);

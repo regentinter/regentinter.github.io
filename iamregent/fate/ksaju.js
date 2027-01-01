@@ -48,7 +48,7 @@
     partner: emptyForm(), compat: null,
     qa: { q: '', intent: '', done: false, draft: '' },
     ta: { wish: '', autoFor: '', from: '', showName: false, showDate: false, name: '' },
-    prevView: '', scenario: '', concern: 'all', role: '', rfOpen: false
+    prevView: '', scenario: '', concern: 'all', role: '', rfOpen: false, remember: false
   };
   function emptyForm() { return { cal: 'solar', y: '', m: '', d: '', leap: false, hour: '', gender: '', cat: '', hsub: 'self', st: '', q: '', note: '' }; }
 
@@ -234,7 +234,10 @@
 
   function monthInfo(P) {
     var td = todayBkk();
-    var cur = computePillars(td.y, td.m, td.d, 12, P.gender, 'solar', null);
+    /* [2027-01-02] 월건 기준 통일 — 달력 달(1월~12월)의 월건은 절기 월건(그 달 15일 기준)으로 계산한다.
+       monthly2027() 표·SPOTLIGHT 월별 행과 같은 기준 → 한 화면에 庚子월/辛丑월이 섞이지 않는다.
+       (예: 2027년 1월 = 辛丑월 · 小寒 1/5 이후 ~ 立春 2/4 전) */
+    var cur = computePillars(td.y, td.m, 15, 12, P.gender, 'solar', null);
     var rel = relOf(P.dmEl, BRANCH_EL[cur.mp.branch]);
     var add = { resource: 22, output: 15, wealth: 17, same: 10, pressure: -4 }[rel];
     var score = clamp(60 + add + (hash('mo' + P.dayIdx + cur.mp.stem + cur.mp.branch) % 7) - 3, 48, 95);
@@ -583,6 +586,8 @@
           h += cspScoreRow(lbl, o.score, tx, todayBarColor(o.score));
         });
       }
+      /* [2027-01-02] SPOTLIGHT 안에도 오전 / 오후 요약 두 칸 */
+      h += halfSpotHtml(P);
     } else if (view === 'newyear' || view === 'total') {
       var ny = ny2027(P);
       if (view === 'total') {
@@ -730,6 +735,7 @@
     h += wizStep1();
     h += concernPickHtml();
     h += rolePickHtml();
+    h += rememberHtml();
     h += '<div class="ks-wiznav"><button class="ks-btn-go" type="button" onclick="KS.submitForm()">' + esc(t('w.submit')) + '</button></div>';
     h += '</div>';
     return h;
@@ -1046,6 +1052,66 @@
     return { list: list, best: best.k, care: care.k };
   }
   function todayBarColor(sc) { return sc >= 78 ? '#059669' : sc >= 55 ? '#3B6DFC' : '#F59E0B'; }
+  /* [2027-01-02] 오늘의 운세 — 오전(00:00–11:59) / 오후(12:00–23:59) 두 칸.
+     사주 일진(천간·지지 오행) + 그 시간대 6시진(오전 자~사시 / 오후 오~해시) 지지 오행 + 내 일간·신강약으로 결정론 계산
+     (같은 생년월일 + 같은 날짜 → 항상 같은 값 · 랜덤 없음) */
+  function hourRangeOfBranch(b) {
+    function p2f(n) { return (n < 10 ? '0' : '') + n; }
+    var sm = ((b * 2 + 23) % 24) * 60 + 30, em = sm + 119;
+    return p2f(Math.floor(sm / 60) % 24) + ':' + p2f(sm % 60) + '–' + p2f(Math.floor(em / 60) % 24) + ':' + p2f(em % 60);
+  }
+  function todayHalfInfo(P) {
+    var td = todayBkk(), idx = dayIdxOf(td.y, td.m, td.d);
+    var se = STEM_EL[idx % 10];
+    var seed = 'tdh' + dateKey(td.y, td.m, td.d) + '|' + P.dayIdx;
+    var sBen = { resource: 2.0, output: 1.4, same: 0.8, wealth: 1.2, pressure: -1.8 }[relOf(P.dmEl, se)];
+    if (se === P.weak) sBen += 1.2;
+    if (se === P.strong) sBen -= 1.2;
+    function half(k, brs) {
+      var sum = 0, bestB = brs[0], bestV = -99;
+      brs.forEach(function (b) {
+        var el = BRANCH_EL[b], rel = relOf(P.dmEl, el);
+        var v = { resource: 1.6, output: 1.2, same: 0.7, wealth: 1.0, pressure: -1.4 }[rel];
+        if (el === P.weak) v += 1.0;
+        if (el === P.strong) v -= 0.9;
+        sum += v;
+        if (v > bestV) { bestV = v; bestB = b; }
+      });
+      var avg = sum / brs.length;
+      var sc = clamp(Math.round(62 + 7.2 * avg + 2.6 * sBen + (hash(seed + k) % 5) - 2), 25, 96);
+      var lvl = sc >= 76 ? 'hi' : sc >= 55 ? 'mid' : 'lo';
+      return { k: k, score: sc, lvl: lvl, branch: bestB, rel: relOf(P.dmEl, BRANCH_EL[bestB]), win: hourRangeOfBranch(bestB) };
+    }
+    var nowH = new Date().getHours();
+    return { am: half('am', [0, 1, 2, 3, 4, 5]), pm: half('pm', [6, 7, 8, 9, 10, 11]), now: (nowH >= 0 && nowH < 12) ? 'am' : 'pm' };
+  }
+  function halfCardHtml(x, hf) {
+    var k = x.k, on = (hf.now === k);
+    var h = '<div class="ks-hf-card' + (on ? ' now' : '') + '" data-ks-half="' + k + '" data-score="' + x.score + '" data-lvl="' + x.lvl + '">';
+    h += '<div class="ks-hf-top"><b>' + (k === 'am' ? '🌅 ' : '🌇 ') + esc(t('td.half.' + k)) + '</b><span class="ks-hf-time">' + (k === 'am' ? '00:00–11:59' : '12:00–23:59') + '</span>' + (on ? '<em class="ks-hf-now">' + esc(t('td.half.now')) + '</em>' : '') + '</div>';
+    h += '<div class="ks-hf-score"><b>' + x.score + '</b><small>' + esc(t('scoreUnit')) + '</small></div>';
+    h += '<p class="ks-hf-tone">' + esc(t('td.half.tone.' + k + '.' + x.lvl)) + '</p>';
+    h += '<p class="ks-hf-focus"><span>🎯 ' + esc(t('td.half.focusT')) + ' · ' + x.win + '</span><b>' + esc(t('td.half.focus.' + x.rel)) + '</b></p>';
+    h += '<p class="ks-hf-tip">👉 ' + esc(t('td.half.tip.' + k + '.' + x.lvl)) + '</p>';
+    h += '</div>';
+    return h;
+  }
+  function halfTodayHtml(P) {
+    var hf = todayHalfInfo(P);
+    return '<section class="ks-hf" id="ksHalfToday" data-ks-half-now="' + hf.now + '"><h3 class="ks-mt-title">' + esc(t('td.half.T')) + '</h3>'
+      + '<div class="ks-hf-grid">' + halfCardHtml(hf.am, hf) + halfCardHtml(hf.pm, hf) + '</div></section>';
+  }
+  function halfSpotHtml(P) {
+    var hf = todayHalfInfo(P);
+    function cell(x) {
+      var k = x.k, on = (hf.now === k);
+      return '<div class="ks-sp-hfc' + (on ? ' now' : '') + '"><span class="ks-sp-hfk">' + (k === 'am' ? '🌅 ' : '🌇 ') + esc(t('td.half.' + k)) + '</span>'
+        + (on ? '<em class="ks-sp-now">' + esc(t('td.half.now')) + '</em>' : '')
+        + '<b>' + x.score + '<small>' + esc(t('scoreUnit')) + '</small></b>'
+        + '<p>' + esc(t('td.half.tone.' + k + '.' + x.lvl)) + '</p></div>';
+    }
+    return '<div class="ks-sp-hf" data-ks-half-now="' + hf.now + '">' + cell(hf.am) + cell(hf.pm) + '</div>';
+  }
   function vToday() {
     var P = S.profile, td = todayInfo(P), dt = td.date, h = viewHead('m.today.t') + psum(P);
     h += concernSpot(P, 'today');
@@ -1066,6 +1132,9 @@
     h += '<p class="ks-trich">' + esc(t(elKey, elVars)) + '</p>';
     h += '<p class="ks-trich">' + esc(t('td.rich.4.' + td.rel)) + '</p>';
     h += '<p class="ks-do">👉 ' + esc(t('td.do.' + td.rel)) + '</p></div>';
+
+    /* [2027-01-02] 오전 / 오후 두 칸 카드 */
+    h += halfTodayHtml(P);
 
     /* 4 area fortune gauges */
     h += '<section class="ks-tg"><h3 class="ks-mt-title">' + esc(t('td.gaugeT')) + '</h3><div class="ks-tg-grid">';
@@ -1140,6 +1209,54 @@
   /* [2026-12-31 #55967] 실제 1909 라이더-웨이트-스미스(Rider-Waite-Smith) 메이저 아르카나 22장 공개 도메인 일러스트
      — tarot/ar00.webp … ar21.webp (360×620, WebP q80). 역방향은 CSS에서 180° 회전. */
   function tarotArtUrl(n) { return 'tarot/ar' + (n < 10 ? '0' : '') + n + '.webp'; }
+  /* [2027-01-02] 타로 결론(tr.*msg)과 '오늘의 흐름'(tr.*flow) 중복 제거 —
+     이전에는 결론 전문이 flow 맨 앞에 그대로 붙을 때(indexOf===0)만 잘랐으나,
+     첫 문장만 같거나 문장을 살짝 바꿔 쓴 경우(조사 차이 등)도 중복으로 남았다.
+     → 문장 단위로 결론(전문·문장·구절)과 유사도(문자 bigram Dice)를 비교해 앞의 중복 문장을 잘라낸다.
+     · KO/EN: 결론의 문장·구절(—, ;)과 겹치는 앞 문장들을 제거, 남는 문장이 없거나 전체가 결론의 반복이면 섹션을 숨긴다('')
+     · TH: 문장부호가 없는 대신 전체가 결론의 바꿔쓰기면 Dice>=0.70 으로 보고 숨긴다 */
+  function _tqNorm(s) { return String(s || '').toLowerCase().replace(/[\s.,!?;:·…—–\-"'“”‘’()\[\]]/g, ''); }
+  function _tqDice(a, b) {
+    a = _tqNorm(a); b = _tqNorm(b);
+    if (!a || !b) return 0;
+    var A = [], B = [], i, m = {}, inter = 0;
+    for (i = 0; i < a.length - 1; i++) A.push(a.substr(i, 2)); if (!A.length) A.push(a);
+    for (i = 0; i < b.length - 1; i++) B.push(b.substr(i, 2)); if (!B.length) B.push(b);
+    for (i = 0; i < A.length; i++) m[A[i]] = (m[A[i]] || 0) + 1;
+    for (i = 0; i < B.length; i++) { if (m[B[i]]) { inter++; m[B[i]]--; } }
+    return 2 * inter / (A.length + B.length);
+  }
+  function _tqSents(s) {
+    var out = [], re = /[\s\S]+?[.!?](?=\s|$)|[\s\S]+$/g, m;
+    while ((m = re.exec(String(s || '')))) { var x = m[0].trim(); if (x) out.push(x); }
+    return out;
+  }
+  function _tqClauses(s) {
+    return String(s || '').split(/\s*[—–;]\s*/).map(function (x) { return x.trim(); }).filter(Boolean);
+  }
+  function dedupeTarotFlow(flow, concl) {
+    flow = String(flow || '').trim(); concl = String(concl || '').trim();
+    if (!flow || !concl) return flow;
+    if (flow.indexOf(concl) === 0) flow = flow.slice(concl.length).replace(/^[\s.,;:!?·—–-]+/, '').trim();
+    if (!flow || flow === concl) return '';
+    if (lang() === 'th') return _tqDice(flow, concl) >= 0.70 ? '' : flow;
+    var T = [], seen = {};
+    function push(x) { x = String(x || '').trim(); var n = _tqNorm(x); if (n && !seen[n]) { seen[n] = 1; T.push(x); } }
+    push(concl);
+    _tqClauses(concl).forEach(push);
+    _tqSents(concl).forEach(function (s) { push(s); _tqClauses(s).forEach(push); });
+    var fs = _tqSents(flow), k = 0;
+    while (k < fs.length) {
+      var best = 0;
+      for (var i = 0; i < T.length; i++) { var d = _tqDice(fs[k], T[i]); if (d > best) best = d; }
+      if (best < 0.75) break;
+      k++;
+    }
+    var rest = fs.slice(k).join(' ').trim();
+    if (!rest) return '';
+    if (_tqDice(rest, concl) >= 0.78) return '';
+    return rest;
+  }
   function tarotFrontHtml(n, rev) {
     var nm = esc(t('tr.name.' + n));
     return '<div class="ks-tf-front' + (rev ? ' rev' : '') + '">' +
@@ -1179,9 +1296,8 @@
       var kw = t(rev ? 'tr.revkw.' + n : 'tr.upkw.' + n);
       var concl = t(rev ? 'tr.revmsg.' + n : 'tr.upmsg.' + n);
       var flow = t(rev ? 'tr.revflow.' + n : 'tr.upflow.' + n);
-      /* [2027-01-01] 21px 결론과 본문 '오늘의 흐름' 첫 문장이 같은 말을 반복하지 않게 중복 접두 제거 */
-      if (flow && concl && flow.indexOf(concl) === 0) flow = flow.slice(concl.length).replace(/^[\s.,;:!?·—–-]+/, '');
-      if (flow === concl) flow = '';
+      /* [2027-01-02] 결론과 '오늘의 흐름' 첫 문장/문장 단위 중복까지 제거 (전문 일치 + 유사 문장) */
+      flow = dedupeTarotFlow(flow, concl);
       var rel = t(rev ? 'tr.revrel.' + n : 'tr.uprel.' + n);
       var wrk = t(rev ? 'tr.revwork.' + n : 'tr.upwork.' + n);
       var mny = t(rev ? 'tr.revmoney.' + n : 'tr.upmoney.' + n);
@@ -1290,14 +1406,40 @@
   function healthCare2027(P) {
     try { return ny2027(P).areas.health.score <= 66; } catch (e) { return false; }
   }
-  function autoTalismanKey(P, from) {
-    if (from === 'wealth') return bigeopStrong(P) ? 'sonjae' : 'jaesu';
-    if (from === 'health') return 'jilbyeong';
-    if (from === 'match' || from === 'soulmate' || from === 'compat') return 'bubuhwahap';
+  /* [2027-01-02] 선택한 고민(SPOTLIGHT 고민 칩)에 맞는 부적을 1순위로.
+     영역 최저점(삼재·비겁강·건강주의) 기반 추천은 고민이 없거나 '전체'일 때의 기본값으로 내린다. */
+  function concernTalismanKey(P) {
+    var c = S.concern || 'all';
+    if (!c || c === 'all') return '';
+    var ok = (ageOfProfile(P) < 20) ? CONCERN_TEEN : CONCERN_ADULT;
+    if (ok.indexOf(c) === -1) return '';
+    if (c === 'money' || c === 'biz' || c === 'pocket') return bigeopStrong(P) ? 'sonjae' : 'jaesu';
+    if (c === 'health') return 'jilbyeong';
+    if (c === 'social' || c === 'family' || c === 'friend') return 'bubuhwahap';
+    if (c === 'study' || c === 'future' || c === 'work') return 'hapgyeok';
+    if (c === 'timing') return 'mansa';
+    return '';
+  }
+  function areaTalismanKey(P) {
     if (samjae2027(P)) return 'samjae';
     if (bigeopStrong(P)) return 'sonjae';
     if (healthCare2027(P)) return 'jilbyeong';
     return 'mansa';
+  }
+  function lowestArea2027(P) {
+    try {
+      var a = ny2027(P).areas, best = null, bestK = 'health';
+      ['wealth', 'love', 'work', 'health'].forEach(function (k) { if (!best || a[k].score < best.score) { best = a[k]; bestK = k; } });
+      return { k: bestK, score: best.score };
+    } catch (e) { return null; }
+  }
+  function autoTalismanKey(P, from) {
+    if (from === 'wealth') return bigeopStrong(P) ? 'sonjae' : 'jaesu';
+    if (from === 'health') return 'jilbyeong';
+    if (from === 'match' || from === 'soulmate' || from === 'compat') return 'bubuhwahap';
+    var ck = concernTalismanKey(P);
+    if (ck) return ck;
+    return areaTalismanKey(P);
   }
   function talismanReason(P, key) {
     var hs = '';
@@ -1318,13 +1460,25 @@
     if (!P) return viewHead('m.talisman.t') + '<p class="ks-sub">' + esc(t('ta.needProfile')) + '</p><button class="ks-primary" type="button" onclick="KS.openForm()">' + esc(t('ta.needBtn')) + '</button>';
     var wish = talismanEnsure(P);
     var auto = autoTalismanKey(P, S.ta.from || '');
+    var cKey = concernTalismanKey(P), aKey = areaTalismanKey(P);
+    var whyTx = talismanReason(P, wish), altTx = '';
+    if (cKey && wish === cKey) {
+      /* 선택한 고민 1순위 매칭 — 사유도 고민 기준으로 */
+      whyTx = t('ta.rec.concern', { concern: t((ageOfProfile(P) < 20 ? 'csp.t.' : 'csp.c.') + S.concern), name: t('ta.name.' + wish) });
+      /* 영역 최저점 부적은 보조 안내로 */
+      var la = lowestArea2027(P);
+      if (aKey && aKey !== wish && la) {
+        altTx = t('ta.areaAlt', { area: t('ny.a.' + la.k), score: la.score, name: t('ta.name.' + aKey) });
+      }
+    }
     var h = viewHead('m.talisman.t') + psum(P);
     h += '<p class="ks-sub">' + esc(t('ta.sub')) + '</p>';
     /* why this talisman — auto matched */
     h += '<div class="ks-card ks-ta-why"><span class="ks-kicker">' + esc(t('ta.whyKick')) + '</span><h3>' + esc(t('ta.whyT')) + '</h3>'
-      + '<p class="ks-ta-why-tx">' + esc(talismanReason(P, wish)) + '</p>'
+      + '<p class="ks-ta-why-tx">' + esc(whyTx) + '</p>'
       + (wish === auto ? '<span class="ks-ta-autochip">✨ ' + esc(t('ta.autoChip')) + '</span>'
         : '<span class="ks-ta-autochip">' + esc(t('ta.manualChip', { name: t('ta.name.' + auto) })) + '</span>')
+      + (altTx ? '<p class="ks-note ks-ta-alt" style="margin:8px 0 0">' + esc(altTx) + '</p>' : '')
       + '</div>';
     /* the 7 verified classic types */
     h += '<div class="ks-card"><h3>' + esc(t('ta.pickT')) + '</h3><div class="ks-wishes ks-tal7">';
@@ -2757,6 +2911,7 @@
     if (r.error) { S.formError = r.error; S.wstep = 1; renderPanel(false); pageHook('onView', 'form'); return; }
     S.profile = r.P; S.formError = '';
     saveSession();
+    if (S.remember) saveSavedProfile(); else removeSavedProfile();
     validateConcern();
     normalizeRole();
     S.qa = { q: '', intent: '', done: false, draft: '' };
@@ -2853,6 +3008,83 @@
     } catch (e) { return false; }
   }
 
+  /* ======================================================================
+     [2027-01-02] 「내 정보 기억하기」 — 기기(localStorage)에만 저장 · 서버 전송 0
+     key: fate_saved_profile_v1 · 생년월일·시간(모름 포함)·양/음력·성별·직업(선택)·고민 우선
+     · 페이지를 다시 열면 자동 채움 + S.profile 복원 → 메뉴를 누르면 바로 결과가 열린다
+     · 체크 해제 또는 「저장된 정보 지우기」 → 즉시 삭제
+     ====================================================================== */
+  var SAVED_KEY = 'fate_saved_profile_v1';
+  function readSavedProfile() {
+    try {
+      var raw = localStorage.getItem(SAVED_KEY); if (!raw) return null;
+      var o = JSON.parse(raw); if (!o || !o.y || !o.m || !o.d || !o.gender) return null;
+      return o;
+    } catch (e) { return null; }
+  }
+  function hasSavedProfile() { return !!readSavedProfile(); }
+  function removeSavedProfile() { try { localStorage.removeItem(SAVED_KEY); } catch (e) { } }
+  function saveSavedProfile() {
+    try {
+      var f = S.form;
+      if (!f || !f.y || !f.m || !f.d || !f.gender) return false;
+      localStorage.setItem(SAVED_KEY, JSON.stringify({
+        v: 1, cal: f.cal === 'lunar' ? 'lunar' : 'solar', leap: !!f.leap,
+        y: String(f.y), m: String(f.m), d: String(f.d),
+        hour: (f.hour === '' || f.hour === null || f.hour === undefined) ? '' : String(f.hour),
+        gender: f.gender,
+        role: (S.role && ROLE_IDS.indexOf(S.role) !== -1) ? S.role : '',
+        concern: S.concern || 'all',
+        savedAt: new Date().toISOString()
+      }));
+      return true;
+    } catch (e) { return false; }
+  }
+  function loadSavedProfile() {
+    var o = readSavedProfile(); if (!o) return false;
+    S.remember = true;
+    if (S.profile) return false;               /* 이번 탭에서 이미 입력한 프로필이 있으면 그대로 둔다 */
+    var f = emptyForm();
+    f.cal = o.cal === 'lunar' ? 'lunar' : 'solar'; f.leap = !!o.leap;
+    f.y = String(o.y); f.m = String(o.m); f.d = String(o.d);
+    f.hour = (o.hour === '' || o.hour === null || o.hour === undefined) ? '' : String(o.hour);
+    f.gender = o.gender;
+    var r = buildProfile(f); if (r.error) return false;
+    S.profile = r.P; S.form = f;
+    if (o.concern && o.concern !== 'all') {
+      var okc = (ageOfProfile(r.P) < 20) ? CONCERN_TEEN : CONCERN_ADULT;
+      if (okc.indexOf(o.concern) !== -1) S.concern = o.concern;
+    }
+    if (o.role && ROLE_IDS.indexOf(o.role) !== -1) S.role = o.role;
+    return true;
+  }
+  function toggleRemember() {
+    readSelects();
+    S.remember = !S.remember;
+    if (S.remember) {
+      if (saveSavedProfile()) showToast(t('rm.saved'));
+    } else {
+      removeSavedProfile();
+      showToast(t('rm.cleared'));
+    }
+    renderPanel(true);
+  }
+  function clearSavedProfile() {
+    removeSavedProfile();
+    S.remember = false;
+    showToast(t('rm.cleared'));
+    renderPanel(true);
+  }
+  function rememberHtml() {
+    var on = !!S.remember, has = hasSavedProfile();
+    var h = '<div class="ks-rm" id="ksRemember">';
+    h += '<label class="ks-rm-l" for="ksRememberCk"><input type="checkbox" id="ksRememberCk" class="ks-rm-ck"' + (on ? ' checked' : '') + ' onchange="KS.toggleRemember()"><span class="ks-rm-t">' + esc(t('rm.label')) + '</span></label>';
+    h += '<p class="ks-rm-hint">🔒 ' + esc(t('rm.hint')) + '</p>';
+    if (has) h += '<button type="button" class="ks-rm-clear" onclick="KS.clearSavedProfile()">' + esc(t('rm.clear')) + '</button>';
+    h += '</div>';
+    return h;
+  }
+
   /* init */
   function init() {
     /* overlay shell (kept light; contents rendered by renderPanel) */
@@ -2864,8 +3096,9 @@
     host.appendChild(ov);
     loadSession();
     loadConcern();
-    validateConcern();
     loadRole();
+    loadSavedProfile();
+    validateConcern();
     normalizeRole();
     applyStatic();
     var prev = window.setLang;
@@ -2883,7 +3116,7 @@
     pickCal: pickCal, toggleLeap: toggleLeap, pickGender: pickGender, onSelChange: onSelChange,
     pickCat: pickCat, pickHsub: pickHsub, pickSt: pickSt, pickQ: pickQ, noteInput: noteInput, submitForm: submitForm,
     pickConcern: pickConcern,
-    pickRole: pickRole, reflectToggle: reflectToggle, reflectMemo: reflectMemo, reflectSave: reflectSave, reflectOpen: reflectOpen, reflectClear: reflectClear,
+    pickRole: pickRole, toggleRemember: toggleRemember, clearSavedProfile: clearSavedProfile, reflectToggle: reflectToggle, reflectMemo: reflectMemo, reflectSave: reflectSave, reflectOpen: reflectOpen, reflectClear: reflectClear,
     pickTarot: pickTarot, redrawTarot: redrawTarot,
     qaDraft: qaDraft, qaAsk: qaAsk, qaSend: qaSend, qaReset: qaReset,
     copyNums: copyNums, copy: copy,

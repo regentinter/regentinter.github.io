@@ -628,7 +628,7 @@ html[lang="th"] body.fate-page, html[lang="th"] body.fate-page *{ line-height:1.
 .fate-top:hover{ background:#047857; }
 .fate-top-ar{ font-size:17px; font-weight:600; line-height:1; }
 .fate-top-tx{ font-size:13.5px; font-weight:500; line-height:1.2; letter-spacing:-.01em; white-space:nowrap; }
-@media (max-width:640px){ .fate-top{ right:14px; bottom:16px; height:42px; padding:0 15px 0 12px; } .fate-top-tx{ font-size:12.5px; } }
+@media (max-width:640px){ .fate-top{ right:10px; bottom:calc(14px + env(safe-area-inset-bottom, 0px)); height:40px; width:40px; padding:0; gap:0; box-shadow:0 10px 22px -12px rgba(4,120,87,.6), 0 1px 4px rgba(4,120,87,.22); } .fate-top-tx{ display:none; } .fate-top-ar{ font-size:18px; } }
 
 /* ---------- 8) 7 classic talisman UI (#54872 #54839 #54844 #54862) ---------- */
 .ks-ta-why{ border-color:#A7F3D0; background:linear-gradient(180deg,#F0FDF7 0%, #FFFFFF 90%); }
@@ -911,7 +911,7 @@ html[lang="en"] #fStage{ --ed-prose-lh:1.65; }
 
 /* 12 · responsive — 36px section rhythm on phones, airy 16px cells */
 @media (max-width:959px){
-  .fstage{ padding:14px 8px 48px; }
+  .fstage{ padding:14px 8px 88px; }
   #fStage .ov.ks-ov .ks-body{ padding:4px 6px 8px; }
   #fStage .ks-h2{ font-size:22px; }
   #fStage .ks-wiz .ks-h2{ font-size:21px; }
@@ -1277,3 +1277,60 @@ html[lang="th"] #fStage .ksv-sh-l1, html[lang="th"] #fStage .ksv-sh-l2,
 html[lang="th"] #fStage .ksv-sh-url, html[lang="th"] #fStage .ksv-sh-hint{ line-height:1.75; }
 #fStage .ksv-basis{ margin:0 0 14px; font-size:12.5px; color:#94A3B8; line-height:1.65; word-break:keep-all; overflow-wrap:anywhere; }
 #fStage .ksv-basis:empty{ display:none; }
+
+
+/* ==========================================================================
+   [2027-01-02] Fate — A) 「내 정보 기억하기」 · B) 오늘의 운세 오전/오후 두 칸 카드
+   ========================================================================== */
+/* A) remember toggle (wizard form) */
+.ks-rm{ display:flex; align-items:center; flex-wrap:wrap; gap:6px 12px; max-width:760px; margin:14px auto 0; padding:12px 14px; border:1px solid #CFE8DC; border-radius:14px; background:#F6FDF9; }
+.ks-rm-l{ display:inline-flex; align-items:center; gap:8px; cursor:pointer; min-height:28px; }
+.ks-rm-ck{ width:18px; height:18px; accent-color:#059669; margin:0; flex:0 0 auto; cursor:pointer; }
+.ks-rm-t{ font-size:14.5px; font-weight:600; color:#065F46; line-height:1.45; }
+.ks-rm-hint{ margin:0; flex:1 1 220px; font-size:12.5px; color:#4B6470; line-height:1.55; }
+.ks-rm-clear{ flex:0 0 auto; border:1px solid #CBD5E1; background:#FFFFFF; color:#475569; font-family:inherit; font-size:12.5px; font-weight:500; border-radius:999px; padding:6px 12px; line-height:1.4; cursor:pointer; }
+.ks-rm-clear:hover{ border-color:#94A3B8; color:#1E293B; background:#F8FAFC; }
+@media (max-width:640px){ .ks-rm{ padding:11px 12px; gap:5px 10px; } .ks-rm-t{ font-size:14px; } .ks-rm-hint{ flex:1 1 100%; font-size:12px; } .ks-rm-clear{ font-size:12px; padding:6px 11px; } }
+
+/* B) 오늘의 운세 — 오전 / 오후 두 칸 */
+.ks-hf{ margin:56px 0 0; }
+.ks-hf-grid{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; }
+.ks-hf-card{ position:relative; min-width:0; border:1px solid #CFE8DC; border-radius:16px; padding:14px 16px 13px; background:#FFFFFF; box-shadow:0 14px 30px -26px rgba(4,120,87,.42); }
+.ks-hf-card.now{ border-color:#059669; box-shadow:0 0 0 1px #059669, 0 14px 30px -24px rgba(5,150,105,.5); }
+.ks-hf-top{ display:flex; align-items:center; gap:5px 8px; flex-wrap:wrap; }
+.ks-hf-top b{ font-size:15px; font-weight:700; color:#065F46; line-height:1.4; }
+.ks-hf-time{ font-size:12.5px; font-weight:500; color:#64748B; line-height:1.4; }
+.ks-hf-now{ font-style:normal; font-size:12px; font-weight:700; color:#FFFFFF; background:#059669; border-radius:999px; padding:2px 9px; line-height:1.5; }
+.ks-hf-score{ display:flex; align-items:baseline; gap:3px; margin:7px 0 1px; }
+.ks-hf-score b{ font-size:30px; font-weight:700; color:#065F46; line-height:1.1; letter-spacing:-.02em; }
+.ks-hf-score small{ font-size:13px; font-weight:500; color:#64748B; }
+.ks-hf-tone{ margin:0; font-size:14px; font-weight:600; color:#0F172A; line-height:1.5; }
+.ks-hf-focus{ margin:8px 0 0; font-size:13px; color:#334155; line-height:1.55; }
+.ks-hf-focus span{ display:block; font-size:12.5px; font-weight:600; color:#047857; }
+.ks-hf-focus b{ font-weight:500; }
+.ks-hf-tip{ margin:8px 0 0; font-size:13px; color:#334155; line-height:1.55; }
+/* SPOTLIGHT 안 오전/오후 요약 */
+.ks-sp-hf{ display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:8px; margin:10px 0 0; }
+.ks-sp-hfc{ position:relative; min-width:0; border:1px solid #CFE8DC; border-radius:12px; padding:9px 11px; background:#FFFFFF; }
+.ks-sp-hfc.now{ border-color:#059669; box-shadow:0 0 0 1px #059669; }
+.ks-sp-hfk{ display:inline-block; font-size:12.5px; font-weight:700; color:#065F46; line-height:1.4; }
+.ks-sp-now{ font-style:normal; display:inline-block; margin-left:5px; font-size:12px; font-weight:700; color:#FFFFFF; background:#059669; border-radius:999px; padding:1px 8px; line-height:1.5; }
+.ks-sp-hfc b{ display:block; margin:2px 0 0; font-size:20px; font-weight:700; color:#065F46; line-height:1.2; }
+.ks-sp-hfc b small{ font-size:12px; font-weight:500; color:#64748B; margin-left:2px; }
+.ks-sp-hfc p{ margin:2px 0 0; font-size:12.5px; color:#334155; line-height:1.5; }
+@media (max-width:640px){
+  .ks-hf{ margin:38px 0 0; }
+  .ks-hf-grid{ gap:8px; }
+  .ks-hf-card{ padding:11px 10px 10px; border-radius:14px; }
+  .ks-hf-top b{ font-size:13.5px; }
+  .ks-hf-time{ font-size:12px; }
+  .ks-hf-score b{ font-size:24px; }
+  .ks-hf-tone{ font-size:12.5px; }
+  .ks-hf-focus{ font-size:12px; margin-top:6px; }
+  .ks-hf-focus span{ font-size:12px; }
+  .ks-hf-tip{ font-size:12px; margin-top:6px; }
+  .ks-sp-hf{ gap:6px; }
+  .ks-sp-hfc{ padding:8px 9px; }
+  .ks-sp-hfc b{ font-size:18px; }
+  .ks-sp-hfc p{ font-size:12px; }
+}
