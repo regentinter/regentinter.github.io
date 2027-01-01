@@ -64,6 +64,47 @@
       "name": "iamregent — 아이엠리젠트 K-라이프스타일 쇼핑몰",
       "publisher": { "@id": "https://regentinter.com/iamregent/#store" },
       "inLanguage": ["th", "en", "ko"]
+    },
+    {
+      "@type": "FAQPage",
+      "@id": "https://regentinter.com/iamregent/#faq",
+      "url": "https://regentinter.com/iamregent/",
+      "name": "คำถามที่พบบ่อย",
+      "inLanguage": "th",
+      "mainEntity": [
+        {
+          "@type": "Question",
+          "name": "ถ้ายอดไม่ครบเป้าหมายจะทำอย่างไร?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "รอบซื้อร่วมกันปิดรับทุกวันสิ้นเดือน เวลา 23:59 (เวลาไทย) หากไม่ครบจำนวนเป้าหมาย เราคืนเงินเต็มจำนวน 100% อัตโนมัติภายใน 3 วันทำการ และไม่มีค่าธรรมเนียมคืนเงิน (เราออกให้เอง)"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "ต้องจ่ายล่วงหน้า ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ซื้อร่วมกันเป็นการจ่ายล่วงหน้า (พรีเพด) และยืนยันหลังตรวจยอดโอน ส่วนการฝากซื้อส่งคำขอได้โดยไม่ต้องจ่ายเงิน เมื่อของถึงกรุงเทพฯ เราจะส่งรูปจริงกับยอดสุดท้ายให้ตรวจ แล้วค่อยจ่ายผ่าน PromptPay หรือเก็บเงินปลายทาง"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "รับประกันของแท้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "แน่นอน บริษัท REGENT INTERNATIONAL COMPANY LIMITED ที่กรุงเทพฯ ดูแลโดยตรง และทีม iamregent ที่เกาหลีตรวจและซื้อของแท้จากร้านทางการและผู้ผลิต หากพบว่าไม่ใช่ของแท้ เราคืนเงินเต็มจำนวน"
+          }
+        },
+        {
+          "@type": "Question",
+          "name": "สินค้าที่ฝากซื้อจะเปิดเป็นซื้อร่วมกันได้ไหม?",
+          "acceptedAnswer": {
+            "@type": "Answer",
+            "text": "ได้ หากมีคนอยากได้สินค้าเดียวกันเยอะ เราจะเปิดเป็นซื้อร่วมกันในราคาพรีเพดที่ถูกกว่า ฝากซื้อสินค้าที่อยากได้ไว้ก่อนได้เลย"
+          }
+        }
+      ]
     }
   ]
 }
@@ -4019,6 +4060,15 @@ html[lang="th"] footer.fta,html[lang="th"] footer.fta *,html[lang="th"] footer.f
   .hd-menu{ min-height:38px; }
 }
 </style>
+<style id="unit-price-20270102">
+/* [2027-01-02 일일 벤치마크 #58757] 다중팩 단위가격 — 가격·할인 배지 아래 1줄 보조 표기 (12px 하한 유지) */
+.price-stack .p-unit,.pd-price .p-unit{display:block;width:100%;flex:0 0 auto;order:4;align-self:flex-start;font-family:inherit;font-size:12px;font-weight:500;line-height:1.4;letter-spacing:0;color:#6B7280;white-space:nowrap;text-decoration:none;font-variant-numeric:tabular-nums}
+.pd-price .p-unit{font-size:13px;margin-top:1px}
+.pd-reco-c .price-stack .p-unit{font-size:12px}
+html[lang="th"] .price-stack .p-unit,html[lang="th"] .pd-price .p-unit{line-height:1.65;font-weight:500}
+html[lang="en"] .price-stack .p-unit,html[lang="en"] .pd-price .p-unit{color:#565959;font-weight:400;line-height:1.4}
+@media (max-width:760px){ .pd-price .p-unit{font-size:12px} }
+</style>
 </head>
 <body>
 
@@ -6170,7 +6220,7 @@ var PRODUCTS = [
         th: 'เก็บให้พ้นความชื้น กระดาษอาจย่นเมื่อโดนน้ำ คัดด้วยมือเบา ๆ เพื่อไม่ให้ล้นหน้า' }
     } },
 
-  { id: 'disneyscrub', cat: 'living', img: 'img/disneyscrub.webp', price: 139, was: 179, ship: 'kr', status: 'ready', rank: 7, added: 10,
+  { id: 'disneyscrub', cat: 'living', img: 'img/disneyscrub.webp', price: 139, was: 179, ship: 'kr', status: 'ready', rank: 7, added: 10, pack: 40, unit: { ko: '매', en: 'ea', th: 'แผ่น' },
     tag: { ko: '디즈니 주방', en: 'Disney kitchen', th: 'ดิสนีย์ในครัว' },
     name: { ko: '디즈니 일회용 수세미 40매입', en: 'Disney Disposable Dish Scrubber (40 sheets)', th: 'แผ่นขัดจานใช้แล้วทิ้งดิสนีย์ 40 แผ่น' },
     sub: { ko: '한 장씩 뽑아 쓰는 미키 엠보싱 수세미', en: 'Pull-one-at-a-time Mickey embossed scrubber', th: 'ดึงทีละแผ่น แผ่นขัดจานลายมิกกี้ ผิวปั๊มนูน' },
@@ -6263,7 +6313,7 @@ var PRODUCTS = [
       en: ['Launching soon', 'Requesters get first dibs on arrival'],
       th: ['กำลังเตรียมเปิดตัวเร็ว ๆ นี้', 'คนที่ฝากคำขอได้ก่อนเมื่อของถึง'] } },
 
-  { id: 'maskpack', cat: 'skincare', img: 'img/maskpack.webp', price: 99, was: 129, ship: 'kr', status: 'soon', rank: 14, added: 7,
+  { id: 'maskpack', cat: 'skincare', img: 'img/maskpack.webp', price: 99, was: 129, ship: 'kr', status: 'soon', rank: 14, added: 7, pack: 5, unit: { ko: '매', en: 'ea', th: 'แผ่น' },
     tag: { ko: '2차 라인업', en: 'Next lineup', th: 'ล็อต 2' },
     name: { ko: '시트 마스크팩 5매 세트', en: 'Sheet Mask Pack (5 sheets)', th: 'ชุดมาส์กหน้า 5 แผ่น' },
     sub: { ko: '오픈 임박 · 준비 중', en: 'Dropping soon — launching shortly', th: 'เร็ว ๆ นี้ — กำลังเตรียมเปิดตัว' },
@@ -7189,10 +7239,18 @@ function setSort(v) { curSort = v; renderGrid(); }
 function pctOff(was, now) { return was && was > now ? Math.round((1 - now / was) * 100) : 0; }
 function offTag(d) { return '<span class="p-off">' + esc(t('price.off', { d: d })) + '</span>'; }
 function amt(n) { return '<span class="cur">฿</span>' + Number(n).toLocaleString('en-US'); }
-function priceRows(now, was) {
+function unitNote(p) {
+  /* [2027-01-02 일일 벤치마크] 다중팩 단위가격 — 실제 표시 가격 ÷ 수량 (pack 필드가 있는 상품만) */
+  if (!p || !p.pack || !(p.price > 0)) return '';
+  var v = Math.round((p.price / p.pack) * 10) / 10;
+  if (!isFinite(v) || v <= 0) return '';
+  var ul = (p.unit && p.unit[lang]) || (lang === 'th' ? 'แผ่น' : lang === 'ko' ? '매' : 'ea');
+  return '<span class="p-unit">~' + amt(v) + '/' + esc(ul) + '</span>';
+}
+function priceRows(now, was, p) {
   var d = pctOff(was, now);
   return (d ? '<span class="p-was">' + amt(was) + '</span>' + offTag(d) : '') +
-    '<span class="p-now">' + amt(now) + '</span>';
+    '<span class="p-now">' + amt(now) + '</span>' + unitNote(p);
 }
 
 /* ---------- header · my page / alerts ---------- */
@@ -7427,7 +7485,7 @@ function cardHTML(p, showRank) {
     '<div class="card-body">' +
       '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
       '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\',1)"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
-      '<div class="price-stack">' + priceRows(p.price, p.was) + '</div>' +
+      '<div class="price-stack">' + priceRows(p.price, p.was, p) + '</div>' +
       '<div class="card-foot"><span class="card-ship' + (routeKey(p) === 'bkk' ? ' bkk' : '') + '">' + esc(shipNote(p)) + '</span>' + cta + '</div>' +
     '</div>' +
   '</article>';
@@ -7852,7 +7910,7 @@ function renderDetail() {
           '<div class="pd-brand">' + esc(brandOf(p)) + ' · ' + esc(catLabel(p.cat)) + (soon ? ' · ' + esc(t('chip.soon')) : '') + '</div>' +
           '<h2 class="pd-name">' + esc(pick(p.name)) + '</h2>' +
           '<div class="pd-sub">' + esc(pick(p.sub)) + '</div>' +
-          '<div class="pd-price">' + priceRows(p.price, p.was) + '</div>' +
+          '<div class="pd-price">' + priceRows(p.price, p.was, p) + '</div>' +
           '<div class="pd-acts boxed">' +
             '<button class="pd-act" type="button" onclick="giftDetail()">' + GIFT_SVG + esc(t('share.gift')) + '</button>' +
             '<button class="pd-act" type="button" onclick="shareProduct(\'' + p.id + '\',event)" aria-label="' + esc(t('share.shareT')) + '">' + SHARE_SVG + esc(t('share.bar')) + '</button>' +
@@ -8401,7 +8459,7 @@ function renderPdRecoSection(p) {
       return '<button class="pd-reco-c" type="button" onclick="openDetail(\'' + x.id + '\',1)">' +
         '<img src="' + x.img + '" alt="' + esc(pick(x.name)) + '" loading="lazy" width="300" height="300">' +
         '<div class="pd-reco-b"><div class="pd-reco-n">' + esc(pick(x.name)) + '</div>' +
-          '<div class="price-stack">' + priceRows(x.price, x.was) + '</div></div>' +
+          '<div class="price-stack">' + priceRows(x.price, x.was, x) + '</div></div>' +
       '</button>';
     }).join('') + '</div>' +
   '</section>';
@@ -9389,7 +9447,7 @@ function submitHansamoPreorder(ev){
       '<div class="card-body">' +
         '<span class="card-brand">' + esc(brandOf(p)) + '</span>' +
         '<button class="namebtn" type="button" onclick="openDetail(\'' + p.id + '\',1)"><span class="card-name">' + esc(pick(p.name)) + '</span></button>' +
-        '<div class="price-stack">' + priceRows(p.price, p.was) + '</div>' +
+        '<div class="price-stack">' + priceRows(p.price, p.was, p) + '</div>' +
         '<div class="card-foot">' + (tag ? '<span class="ms-tag">' + esc(tag) + '</span>' : '') +
           (p.status !== 'ready' ? '<button type="button" class="ms-notify" onclick="openAlertSheet()">🔔 ' + esc(t('soon.cta')) + '</button>' : '') +
         '</div>' +
