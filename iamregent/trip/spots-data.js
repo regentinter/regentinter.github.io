@@ -1,12 +1,12 @@
 /* I am Trip Regent · 네이버 지도 v3 데이터 (자동 생성: build_spots_data.py)
-   · 42곳 (핫플 37 + 운명전쟁49 권역 5 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
+   · 50곳 (핫플 45 + 운명전쟁49 권역 5 · areaOnly) · 좌표는 모두 대한민국 범위(lat 35~38, lng 126~129) 검증
    · bookingUrl / bookingLabel 은 예약·문의가 실제로 있는 곳만 들어 있음 (없으면 예약 버튼 미표시)
    · region: all / seoul / gyeonggi / gangwon / busan / jeju / gyeongju-jeonju — 기본 선택 'seoul'(서울권)
-   · 날짜: 2026-12-31 (겨울 핫플 4곳 추가 · YTN서울타워 개명) */
+   · 날짜: 2027-01-01 (눈 볼 수 있는 곳 8곳: 눈썰매장 4 + 스키장 4 추가) */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
- "version": "2026-12-31",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층) + 2026-12-31 겨울 핫플 4곳(BT21 LOVE HOUSE · 서울광장 스케이트장 · 서울빛초롱축제 · 올리브영 뷰티 맨션 성수) · YTN서울타워 개명 · 2026-12-31 #54576 지도 링크 전수 복구(네이버=검증된 장소 entry · 카카오=좌표 link/map · 구글=좌표 query)",
+ "version": "2027-01-01",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층) + 2026-12-31 겨울 핫플 4곳(BT21 LOVE HOUSE · 서울광장 스케이트장 · 서울빛초롱축제 · 올리브영 뷰티 맨션 성수) · YTN서울타워 개명 · 2026-12-31 #54576 지도 링크 전수 복구(네이버=검증된 장소 entry · 카카오=좌표 link/map · 구글=좌표 query) + 2027-01-01 겨울 눈 볼 수 있는 곳 8곳(눈썰매장 4: 뚝섬·여의도 한강공원·서울랜드·에버랜드 스노우 버스터 / 스키장 4: 비발디파크·엘리시안 강촌·곤지암·지산포레스트)",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -1730,9 +1730,273 @@
    "coordSource": "Kakao Map geocode 성수이로 108 (37.54454, 127.05738) · 2026-12-31",
    "durMin": 45,
    "actType": "shopping"
+  },
+  {
+   "id": "tukseom-sled",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 5,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "뚝섬한강공원 눈썰매장",
+    "en": "Ttukseom Hangang Park Sledding Hill",
+    "th": "ลานเลื่อนหิมะ สวนตุกซอม ริมแม่น้ำฮัน"
+   },
+   "area": {
+    "ko": "광진 · 자양동 (뚝섬한강공원)",
+    "en": "Gwangjin · Jayang-dong (Ttukseom Hangang Park)",
+    "th": "ควังจิน · จายังดง (สวนตุกซอม ริมแม่น้ำฮัน)"
+   },
+   "addr": "서울 광진구 자양동 112 뚝섬한강공원 (수영장 부지)",
+   "addrEn": "Ttukseom Hangang Park (former swimming pool site), 112 Jayang-dong, Gwangjin-gu, Seoul",
+   "lat": 37.52999,
+   "lng": 127.06694,
+   "zone": "etc",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/468812452",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5,37.52999,127.06694",
+   "mapName": "뚝섬한강공원 눈썰매장",
+   "naverUrl": "https://map.naver.com/p/search/%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5%20%EC%84%9C%EC%9A%B8%20%EA%B4%91%EC%A7%84%EA%B5%AC%20%EC%9E%90%EC%96%91%EB%8F%99%20112%20%EB%9A%9D%EC%84%AC%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%28%EC%88%98%EC%98%81%EC%9E%A5%20%EB%B6%80%EC%A7%80%29",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.52999,127.06694",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 468812452 (37.52999, 127.06694) · 2027-01-01",
+   "durMin": 120,
+   "actType": "activity"
+  },
+  {
+   "id": "yeouido-sled",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "여의도한강공원 눈썰매장",
+    "en": "Yeouido Hangang Park Sledding Hill",
+    "th": "ลานเลื่อนหิมะ สวนยออีโด ริมแม่น้ำฮัน"
+   },
+   "area": {
+    "ko": "영등포 · 여의도 (여의도한강공원)",
+    "en": "Yeongdeungpo · Yeouido (Yeouido Hangang Park)",
+    "th": "ยองดึงโป · ยออีโด (สวนยออีโด ริมแม่น้ำฮัน)"
+   },
+   "addr": "서울 영등포구 여의도동 82-3 여의도한강공원 (수영장 부지)",
+   "addrEn": "Yeouido Hangang Park (former swimming pool site), 82-3 Yeouido-dong, Yeongdeungpo-gu, Seoul",
+   "lat": 37.53363,
+   "lng": 126.91967,
+   "zone": "etc",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/27171873",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%97%AC%EC%9D%98%EB%8F%84%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5,37.53363,126.91967",
+   "mapName": "여의도한강공원 눈썰매장",
+   "naverUrl": "https://map.naver.com/p/search/%EC%97%AC%EC%9D%98%EB%8F%84%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5%20%EC%84%9C%EC%9A%B8%20%EC%98%81%EB%93%B1%ED%8F%AC%EA%B5%AC%20%EC%97%AC%EC%9D%98%EB%8F%84%EB%8F%99%2082-3%20%EC%97%AC%EC%9D%98%EB%8F%84%ED%95%9C%EA%B0%95%EA%B3%B5%EC%9B%90%20%28%EC%88%98%EC%98%81%EC%9E%A5%20%EB%B6%80%EC%A7%80%29",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.53363,126.91967",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 27171873 (37.53363, 126.91967) · 2027-01-01",
+   "durMin": 120,
+   "actType": "activity"
+  },
+  {
+   "id": "seoulland-sled",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "서울랜드 눈썰매장",
+    "en": "Seoul Land Sledding Hill (Snow Fun Land)",
+    "th": "ลานเลื่อนหิมะ Seoul Land (Snow Fun Land)"
+   },
+   "area": {
+    "ko": "과천 (서울 근교)",
+    "en": "Gwacheon (near Seoul)",
+    "th": "กวาชอน (ชานโซล)"
+   },
+   "addr": "경기 과천시 광명로 181 서울랜드 피크닉광장",
+   "addrEn": "Seoul Land picnic plaza, 181 Gwangmyeong-ro, Gwacheon-si, Gyeonggi-do",
+   "lat": 37.43535,
+   "lng": 127.01665,
+   "zone": "outskirts",
+   "region": "gyeonggi",
+   "kakaoUrl": "https://place.map.kakao.com/8360994",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%84%9C%EC%9A%B8%EB%9E%9C%EB%93%9C%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5,37.43535,127.01665",
+   "mapName": "서울랜드 눈썰매장",
+   "naverUrl": "https://map.naver.com/p/search/%EC%84%9C%EC%9A%B8%EB%9E%9C%EB%93%9C%20%EB%88%88%EC%8D%B0%EB%A7%A4%EC%9E%A5%20%EA%B2%BD%EA%B8%B0%20%EA%B3%BC%EC%B2%9C%EC%8B%9C%20%EA%B4%91%EB%AA%85%EB%A1%9C%20181%20%EC%84%9C%EC%9A%B8%EB%9E%9C%EB%93%9C%20%ED%94%BC%ED%81%AC%EB%8B%89%EA%B4%91%EC%9E%A5",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.43535,127.01665",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 8360994 (37.43535, 127.01665) · 2027-01-01",
+   "durMin": 180,
+   "actType": "activity"
+  },
+  {
+   "id": "everland-snowbuster",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 5,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "에버랜드 스노우 버스터",
+    "en": "Everland Snow Buster",
+    "th": "Everland Snow Buster"
+   },
+   "area": {
+    "ko": "용인 (에버랜드 알파인 빌리지)",
+    "en": "Yongin (Everland Alpine Village)",
+    "th": "ยงอิน (Everland Alpine Village)"
+   },
+   "addr": "경기 용인시 처인구 포곡읍 에버랜드로 199 에버랜드 알파인 빌리지",
+   "addrEn": "Everland Alpine Village, 199 Everland-ro, Pogok-eup, Cheoin-gu, Yongin-si, Gyeonggi-do",
+   "lat": 37.28983,
+   "lng": 127.20523,
+   "zone": "outskirts",
+   "region": "gyeonggi",
+   "kakaoUrl": "https://place.map.kakao.com/27190844",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C%20%EC%8A%A4%EB%85%B8%EC%9A%B0%20%EB%B2%84%EC%8A%A4%ED%84%B0,37.28983,127.20523",
+   "mapName": "에버랜드 스노우 버스터",
+   "naverUrl": "https://map.naver.com/p/search/%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C%20%EC%8A%A4%EB%85%B8%EC%9A%B0%20%EB%B2%84%EC%8A%A4%ED%84%B0%20%EA%B2%BD%EA%B8%B0%20%EC%9A%A9%EC%9D%B8%EC%8B%9C%20%EC%B2%98%EC%9D%B8%EA%B5%AC%20%ED%8F%AC%EA%B3%A1%EC%9D%8D%20%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C%EB%A1%9C%20199%20%EC%97%90%EB%B2%84%EB%9E%9C%EB%93%9C%20%EC%95%8C%ED%8C%8C%EC%9D%B8%20%EB%B9%8C%EB%A6%AC%EC%A7%80",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.28983,127.20523",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 27190844 (37.28983, 127.20523) · 2027-01-01",
+   "durMin": 240,
+   "actType": "activity"
+  },
+  {
+   "id": "vivaldi-ski",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 5,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "비발디파크 스키장 (스노위랜드)",
+    "en": "Vivaldi Park Ski & Snowboard (Snowyland)",
+    "th": "Vivaldi Park สกี & สโนว์บอร์ด (Snowyland)"
+   },
+   "area": {
+    "ko": "강원 홍천 (서울에서 셔틀버스)",
+    "en": "Hongcheon, Gangwon (shuttle from Seoul)",
+    "th": "ฮงชอน คังวอน (รถรับส่งจากโซล)"
+   },
+   "addr": "강원특별자치도 홍천군 서면 한치골길 262",
+   "addrEn": "262 Hanchigol-gil, Seo-myeon, Hongcheon-gun, Gangwon-do",
+   "lat": 37.64502,
+   "lng": 127.682,
+   "zone": "etc",
+   "region": "gangwon",
+   "kakaoUrl": "https://place.map.kakao.com/7903041",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%ED%82%A4%EC%9E%A5%20%28%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C%29,37.64502,127.682",
+   "mapName": "비발디파크 스키장 (스노위랜드)",
+   "naverUrl": "https://map.naver.com/p/search/%EB%B9%84%EB%B0%9C%EB%94%94%ED%8C%8C%ED%81%AC%20%EC%8A%A4%ED%82%A4%EC%9E%A5%20%28%EC%8A%A4%EB%85%B8%EC%9C%84%EB%9E%9C%EB%93%9C%29%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%ED%99%8D%EC%B2%9C%EA%B5%B0%20%EC%84%9C%EB%A9%B4%20%ED%95%9C%EC%B9%98%EA%B3%A8%EA%B8%B8%20262",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.64502,127.682",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 7903041 (37.64502, 127.682) · 2027-01-01",
+   "durMin": 480,
+   "actType": "activity"
+  },
+  {
+   "id": "elysian-gangchon-ski",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "엘리시안 강촌 스키장",
+    "en": "Elysian Gangchon Ski Resort",
+    "th": "สกีรีสอร์ต Elysian Gangchon"
+   },
+   "area": {
+    "ko": "강원 춘천 (경춘선 백양리역)",
+    "en": "Chuncheon, Gangwon (Baegyang-ri Stn, Gyeongchun Line)",
+    "th": "ชุนชอน คังวอน (สถานีแพกยังรี สายคยองชุน)"
+   },
+   "addr": "강원특별자치도 춘천시 남산면 북한강변길 688",
+   "addrEn": "688 Bukhangangbyeon-gil, Namsan-myeon, Chuncheon-si, Gangwon-do",
+   "lat": 37.82215,
+   "lng": 127.58992,
+   "zone": "etc",
+   "region": "gangwon",
+   "kakaoUrl": "https://place.map.kakao.com/864312023",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%20%EA%B0%95%EC%B4%8C%20%EC%8A%A4%ED%82%A4%EC%9E%A5,37.82215,127.58992",
+   "mapName": "엘리시안 강촌 스키장",
+   "naverUrl": "https://map.naver.com/p/search/%EC%97%98%EB%A6%AC%EC%8B%9C%EC%95%88%20%EA%B0%95%EC%B4%8C%20%EC%8A%A4%ED%82%A4%EC%9E%A5%20%EA%B0%95%EC%9B%90%ED%8A%B9%EB%B3%84%EC%9E%90%EC%B9%98%EB%8F%84%20%EC%B6%98%EC%B2%9C%EC%8B%9C%20%EB%82%A8%EC%82%B0%EB%A9%B4%20%EB%B6%81%ED%95%9C%EA%B0%95%EB%B3%80%EA%B8%B8%20688",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.82215,127.58992",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 864312023 (37.82215, 127.58992) · 2027-01-01",
+   "durMin": 480,
+   "actType": "activity"
+  },
+  {
+   "id": "konjiam-ski",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "곤지암리조트 스키장",
+    "en": "Konjiam Resort Ski Area",
+    "th": "ลานสกี Konjiam Resort"
+   },
+   "area": {
+    "ko": "경기 광주 (잠실에서 셔틀버스)",
+    "en": "Gwangju, Gyeonggi (shuttle from Jamsil)",
+    "th": "ควังจู คยองกี (รถรับส่งจากชัมซิล)"
+   },
+   "addr": "경기 광주시 도척면 도척윗로 278",
+   "addrEn": "278 Docheogwit-ro, Docheok-myeon, Gwangju-si, Gyeonggi-do",
+   "lat": 37.33692,
+   "lng": 127.29352,
+   "zone": "outskirts",
+   "region": "gyeonggi",
+   "kakaoUrl": "https://place.map.kakao.com/22355399",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EA%B3%A4%EC%A7%80%EC%95%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EC%8A%A4%ED%82%A4%EC%9E%A5,37.33692,127.29352",
+   "mapName": "곤지암리조트 스키장",
+   "naverUrl": "https://map.naver.com/p/search/%EA%B3%A4%EC%A7%80%EC%95%94%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EC%8A%A4%ED%82%A4%EC%9E%A5%20%EA%B2%BD%EA%B8%B0%20%EA%B4%91%EC%A3%BC%EC%8B%9C%20%EB%8F%84%EC%B2%99%EB%A9%B4%20%EB%8F%84%EC%B2%99%EC%9C%97%EB%A1%9C%20278",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.33692,127.29352",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 22355399 (37.33692, 127.29352) · 2027-01-01",
+   "durMin": 360,
+   "actType": "activity"
+  },
+  {
+   "id": "jisan-ski",
+   "cat": "experience",
+   "catColor": "#0D9488",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "지산포레스트리조트 스키장",
+    "en": "Jisan Forest Resort Ski Area",
+    "th": "ลานสกี Jisan Forest Resort"
+   },
+   "area": {
+    "ko": "경기 이천 (시청·종합운동장 셔틀)",
+    "en": "Icheon, Gyeonggi (shuttle from City Hall·Sports Complex)",
+    "th": "อีชอน คยองกี (รถรับส่งจากซีติฮอลล์·สนามกีฬา)"
+   },
+   "addr": "경기 이천시 마장면 지산로 267",
+   "addrEn": "267 Jisan-ro, Majang-myeon, Icheon-si, Gyeonggi-do",
+   "lat": 37.21678,
+   "lng": 127.34518,
+   "zone": "outskirts",
+   "region": "gyeonggi",
+   "kakaoUrl": "https://place.map.kakao.com/10774645",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%A7%80%EC%82%B0%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EC%8A%A4%ED%82%A4%EC%9E%A5,37.21678,127.34518",
+   "mapName": "지산포레스트리조트 스키장",
+   "naverUrl": "https://map.naver.com/p/search/%EC%A7%80%EC%82%B0%ED%8F%AC%EB%A0%88%EC%8A%A4%ED%8A%B8%EB%A6%AC%EC%A1%B0%ED%8A%B8%20%EC%8A%A4%ED%82%A4%EC%9E%A5%20%EA%B2%BD%EA%B8%B0%20%EC%9D%B4%EC%B2%9C%EC%8B%9C%20%EB%A7%88%EC%9E%A5%EB%A9%B4%20%EC%A7%80%EC%82%B0%EB%A1%9C%20267",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.21678,127.34518",
+   "addrSource": "trip index.html snowGuide 2027-01-01 (겨울 눈썰매장·스키장 공식 안내)",
+   "coordSource": "Kakao Map place 10774645 (37.21678, 127.34518) · 2027-01-01",
+   "durMin": 420,
+   "actType": "activity"
   }
  ],
- "count": 42,
+ "count": 50,
  "metaLegend": {
   "durMin": "추천 체류 시간(분) — 일정 플래너 하루 시간 예산 계산에 사용",
   "actType": "photo(📸 포토스팟) · activity(🎭 체험·액티비티) · shopping(🛍️ 쇼핑) · cafe(☕ 카페) · food(🍽️ 식사) · club(🎧 클럽) · fortune(🔮 방송 권역)",
