@@ -101,6 +101,20 @@
     }
   };
 
+  /* [2027-01-01 #58280 #58283] ❄️ 눈썰매장·스키장 — 겨울 시즌 한정 지도 범례 (12월 1일 ~ 3월 8일)
+     · 범례 점 색 = 지도 핀 색(#0EA5E9 아이스 블루, spots-data.js 8곳 catColor)
+     · 시즌 밖이면 _hintHtml 이 이 항목을 자동으로 그리지 않는다 (3/8 이후 수동 수정 불필요) */
+  var SNOW_LEGEND = {
+    color: '#0EA5E9',
+    ico: '❄️',
+    label: { ko: '눈썰매장 · 스키장', en: 'Sledding · Ski', th: 'ลานเลื่อนหิมะ · สกี' }
+  };
+  function snowSeasonNow(now) {
+    var d = now || new Date();
+    var m = d.getMonth() + 1, day = d.getDate();
+    return m === 12 || m <= 2 || (m === 3 && day <= 8);   /* Dec 1 – Mar 8 */
+  }
+
   /* [2026-12-30 #51841] 핫플 메타 배지 — 소요시간 · 성격 · 식사 시간대 (3언어) */
   var ACT_META = {
     photo: { ico: '📸', label: { ko: '포토스팟', en: 'Photo spot', th: 'จุดถ่ายรูป' } },
@@ -416,6 +430,10 @@
     var legend = D.cats.map(function (c) {
       return '<li><span class="ikm-dot" style="background:' + c.color + '"></span>' + c.ico + ' ' + esc(c.label[this.lang] || c.label.ko) + '</li>';
     }, this).join('');
+    /* [2027-01-01 #58280 #58283] ❄️ 눈썰매장·스키장 — 겨울 시즌(12/1~3/8)에만 범례에 표시 */
+    if (snowSeasonNow()) {
+      legend += '<li data-ikm-snow-legend><span class="ikm-dot" style="background:' + SNOW_LEGEND.color + '"></span>' + SNOW_LEGEND.ico + ' ' + esc(SNOW_LEGEND.label[this.lang] || SNOW_LEGEND.label.ko) + '</li>';
+    }
     return '<div class="ikm-hint">' +
       '<div class="ikm-hint-head"><span class="ikm-hint-ico" aria-hidden="true">🗺️</span>' +
       '<b>' + esc(T.hintT) + '</b></div>' +

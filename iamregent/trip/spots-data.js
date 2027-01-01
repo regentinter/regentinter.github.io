@@ -1734,7 +1734,7 @@
   {
    "id": "tukseom-sled",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 5,
    "ai": false,
    "best": false,
@@ -1767,7 +1767,7 @@
   {
    "id": "yeouido-sled",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 4,
    "ai": false,
    "best": false,
@@ -1800,7 +1800,7 @@
   {
    "id": "seoulland-sled",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 4,
    "ai": false,
    "best": false,
@@ -1833,7 +1833,7 @@
   {
    "id": "everland-snowbuster",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 5,
    "ai": false,
    "best": false,
@@ -1866,7 +1866,7 @@
   {
    "id": "vivaldi-ski",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 5,
    "ai": false,
    "best": false,
@@ -1899,7 +1899,7 @@
   {
    "id": "elysian-gangchon-ski",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 4,
    "ai": false,
    "best": false,
@@ -1932,7 +1932,7 @@
   {
    "id": "konjiam-ski",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 4,
    "ai": false,
    "best": false,
@@ -1965,7 +1965,7 @@
   {
    "id": "jisan-ski",
    "cat": "experience",
-   "catColor": "#0D9488",
+   "catColor": "#0EA5E9",
    "stars": 4,
    "ai": false,
    "best": false,
