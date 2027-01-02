@@ -681,6 +681,30 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .grad-ico{flex:none;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--line);background:#fff;font-size:18px;display:inline-flex;align-items:center;justify-content:center}
 .cls-row .cn{text-align:left;background:none;border:0;padding:0;cursor:pointer}
 .pf-yearwrap.confirmed{border-color:#111;box-shadow:0 0 0 2px var(--yl)}
+.grad-official-lead{margin-top:6px;font-size:15px;font-weight:600;color:#2E3034;line-height:1.6;word-break:keep-all}
+/* ---------- 우리 반 정보 저장 후 접힘 요약 ---------- */
+.cls-sum{margin-top:8px;background:var(--yl-soft);border:1.5px solid var(--yl-line);border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:700;color:#111;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.cls-sum .cls-sum-k{font-weight:900}
+/* ---------- 설정 카드 접힘 요약 (위치동의 · 앱 아이콘 · 알림 방식) ---------- */
+.set-sum{margin-top:8px;background:var(--yl-soft);border:1.5px solid var(--yl-line);border-radius:16px;padding:12px 14px;font-size:14.5px;font-weight:700;color:#111;line-height:1.55;word-break:keep-all;overflow-wrap:anywhere}
+.set-sum .set-sum-k{font-weight:800;color:#5C4A00}
+.set-sum .set-sum-v{font-weight:900}
+/* ---------- 홈 💌 동기 초대 · 공유 ---------- */
+.invite-lead{margin-top:2px;font-size:15px;font-weight:700;color:#2E3034;line-height:1.55;word-break:keep-all}
+.invite-card .invite-btns{margin-top:10px}
+/* ---------- 📲 핸드폰에 앱 설치하기 ---------- */
+.inst-btn{font-weight:800}
+.inst-lead{margin-top:2px;font-size:15.5px;font-weight:800;color:#111;line-height:1.55;word-break:keep-all}
+.inst-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.inst-item{border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;background:#fff}
+.inst-item.on{border-color:#111;background:var(--yl-soft);box-shadow:0 0 0 2px rgba(255,214,10,.55)}
+.inst-item .inst-t{display:flex;align-items:center;gap:6px;font-size:15px;font-weight:900;color:#111;letter-spacing:-.02em;flex-wrap:wrap}
+.inst-item .inst-ico{font-size:17px;line-height:1;flex:none}
+.inst-item .inst-b{margin-top:4px;font-size:14.5px;font-weight:700;color:#2E3034;line-height:1.5;word-break:keep-all}
+.inst-item .inst-b b{font-weight:900;color:#111}
+.inst-icon-line{margin-top:10px;font-size:14px;font-weight:600;color:var(--muted);line-height:1.55;word-break:keep-all}
+.inst-icon-line b{color:#111;font-weight:900}
+.grad-official-lead b{font-weight:900;color:#111}
 .grad-found{display:flex;gap:14px;align-items:center;margin-top:10px;background:var(--yl-soft);border:1.5px solid var(--yl-line);border-radius:18px;padding:14px}
 .grad-photo{flex:none;width:118px;height:134px;border-radius:14px;overflow:hidden;border:1.5px solid #111;box-shadow:0 4px 12px rgba(17,17,17,.12)}
 .grad-photo .pf-yb{width:100%;height:100%}
@@ -1109,8 +1133,8 @@ function hashCode(s){ var h=0; for(var i=0;i<s.length;i++){ h=((h<<5)-h)+s.charC
 /* ================= STATE ================= */
 var S = {
   route:'home', param:null,
-  prefs:{ loggedIn:false, proximity:false, proxArea:'분당', proxRadius:'3km', bday:{}, role:'member', notiMode:'sound', notiSound:'gather', appIcon:'lion', locConsent:'off' },
-  me:{ name:ME.name, gi:'89회', classes:{ '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} } },
+  prefs:{ loggedIn:false, proximity:false, proxArea:'분당', proxRadius:'3km', bday:{}, role:'member', notiMode:'sound', notiSound:'gather', appIcon:'lion', locConsent:'off', classFold:false, locFold:false, iconFold:false, notiFold:false, installOnboardSeen:false },
+  me:{ name:ME.name, gi:'89회', gradAlbum:{ cls:0, name:'' }, classes:{ '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} } },
   myCard:null,
   myCards:[],
   meeting:null,
@@ -3414,49 +3438,36 @@ function avatarBtn(name, size){
 function gradBtn(name, cls){
   return '<button class="grad-btn'+(cls?' '+cls:'')+'" type="button" data-act="profile" data-name="'+esc(name)+'" aria-label="'+esc(name)+' 졸업사진 보기 — 현재 사진과 나란히" title="🎓 졸업사진 보기">🎓 졸업사진 보기</button>';
 }
-/* ---------- 🎓 졸업앨범 · 내 졸업사진 ---------- */
+/* ---------- 🎓 총동문회 졸업앨범 연동 (개인 촬영·업로드 없음 · 총동문회 정식 앨범 연동 전용) ---------- */
+var GRAD_ALBUM_PENDING_MSG = '현재 중동중고총동문회 공식 졸업앨범 자료를 요청·준비 중이에요. 연동이 열리면 자동으로 연결됩니다!';
+function gradAlbumState(){
+  if(!S.me.gradAlbum || typeof S.me.gradAlbum !== 'object') S.me.gradAlbum = { cls:0, name:'' };
+  if(!S.me.gradAlbum.cls) S.me.gradAlbum.cls = 0;
+  if(!S.me.gradAlbum.name) S.me.gradAlbum.name = '';
+  return S.me.gradAlbum;
+}
+function gradAlbumStatus(){ gradAlbumState(); toast(GRAD_ALBUM_PENDING_MSG); }
 function gradClassOptions(){
-  var sel = 1;
-  if(S.me.gradPhoto && S.me.gradPhoto.cls) sel = S.me.gradPhoto.cls;
-  else if(S.me.classes && S.me.classes['3'] && S.me.classes['3'].cls){ var n = parseInt(S.me.classes['3'].cls, 10); if(n) sel = n; }
-  var out = '';
+  var g = gradAlbumState();
+  var sel = g.cls || 0;
+  if(!sel && S.me.classes && S.me.classes['3'] && S.me.classes['3'].cls){ var n = parseInt(S.me.classes['3'].cls, 10); if(n) sel = n; }
+  var out = '<option value=""'+(sel?'':' selected')+'>반 선택</option>';
   for(var i = 1; i <= CLASS_MAX; i++){ out += '<option value="'+i+'"'+(i===sel?' selected':'')+'>'+i+'반</option>'; }
   return out;
 }
 function gradCheckCardHTML(){
-  var gp = S.me.gradPhoto;
-  if(gp && gp.photo){
-    return '<div class="me-card" id="gradCheck">'+
-      '<div class="sect-title"><span class="ti">🎓</span>졸업앨범 · 내 졸업사진 <span class="badge bg-soft">등록됨</span></div>'+
-      '<div class="grad-found" style="margin-top:8px">'+
-        '<div class="grad-photo" style="overflow:hidden"><img src="'+gp.photo+'" alt="내 졸업사진" style="width:100%;height:100%;object-fit:cover;border-radius:10px"></div>'+
-        '<div class="grad-info"><b>3학년 '+esc(gp.cls)+'반</b><span>'+esc(gp.name)+', 89회</span><span class="badge bg-soft">내 프로필에 올라가 있어요</span></div>'+
-      '</div>'+
-      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="gradAdd">📷 다시 올리기</button>'+
-      '<button class="btn btn-bk btn-sm" type="button" data-act="profile" data-name="'+esc(S.me.name)+'">🎓 프로필에서 현재 사진과 나란히 보기</button></div>'+
-    '</div>';
-  }
+  var g = gradAlbumState();
+  if(!g.name && S.me.name){ g.name = S.me.name; }
   return '<div class="me-card" id="gradCheck">'+
-    '<div class="sect-title"><span class="ti">🎓</span>졸업앨범 · 내 졸업사진</div>'+
-    emptyStateHTML({ key:'grad', ico:'🎓', title:'아직 등록된 졸업사진이 없어요',
-      desc:'졸업앨범 정식 자료가 연결되기 전까지는 내 졸업사진을 직접 올려 프로필에 둘 수 있어요.',
-      act:'gradAdd', cta:'+ 내 졸업사진 올리기' })+
-  '</div>';
-}
-function openGradAdd(){
-  openSheet(sheetHead('🎓 내 졸업사진 올리기') +
-  '<div class="sheet-b">'+
-    '<p class="fine">졸업앨범 정식 자료가 연결되면 3학년 반과 이름으로 본인 졸업사진을 찾아 드려요. 지금은 내 졸업사진을 직접 올려 프로필에 둘 수 있어요.</p>'+
+    '<div class="sect-title"><span class="ti" aria-hidden="true">🎓</span> 총동문회 졸업앨범 연동 <span class="badge bg-soft">연동 준비 중</span></div>'+
+    '<p class="grad-official-lead">졸업사진은 개인이 직접 찍거나 올릴 수 없어요. 중동중고총동문회 정식 졸업앨범 사용 허락·연동이 완료되면, <b>3학년 반</b>과 <b>실명</b>으로 자동 찾아 보여 드립니다.</p>'+
     '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">'+
-      '<label class="field"><span class="lb">3학년 반</span><select class="inp" id="gdClass" aria-label="졸업앨범 3학년 반">'+gradClassOptions()+'</select></label>'+
-      '<label class="field"><span class="lb">이름</span><input class="inp" id="gdName" type="text" value="'+esc((S.me.gradPhoto && S.me.gradPhoto.name) || S.me.name || '')+'" placeholder="성함" aria-label="졸업앨범 이름"></label>'+
+      '<label class="field" style="margin-top:0"><span class="lb">3학년 반</span><select class="inp" id="gdClass" data-change="me.gradAlbum.cls" aria-label="졸업앨범 3학년 반">'+gradClassOptions()+'</select></label>'+
+      '<label class="field" style="margin-top:0"><span class="lb">실명</span><input class="inp" id="gdName" type="text" data-bind="me.gradAlbum.name" value="'+esc(g.name)+'" placeholder="졸업앨범 실명" aria-label="졸업앨범 실명"></label>'+
     '</div>'+
-    '<label class="cap-big" style="margin-top:12px">📷 졸업사진 찍기<small>카메라로 바로 촬영 (capture)</small>'+
-      '<input type="file" accept="image/*" capture="environment" data-file="gradShot" aria-label="졸업사진 찍기"></label>'+
-    '<label class="cap-album">🖼️ 앨범에서 고르기'+
-      '<input type="file" accept="image/*" data-file="gradShot" aria-label="앨범에서 졸업사진 고르기"></label>'+
-    '<p class="fine" style="margin-top:8px">올린 사진은 이 기기에만 저장되고, 공개 화면에는 이름 옆 졸업사진으로 보여요. 언제든 다시 올릴 수 있어요.</p>'+
-  '</div>');
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="gradStatus">🎓 총동문회 앨범 연동 상태 확인</button>'+
+    '<p class="fine" style="margin-top:8px">적어 둔 3학년 반·실명은 이 기기에만 저장되고, 총동문회 졸업앨범 연동이 열리면 본인 졸업사진을 자동으로 찾는 데 쓰여요.</p>'+
+  '</div>';
 }
 var RULES_ARTICLES = [
   { n:'제1조', t:'목적과 전용성', b:'본 플랫폼은 오직 중동고등학교 89회 동기들의 소통과 친목, 상부상조를 위해서만 운영됩니다.' },
@@ -3535,6 +3546,91 @@ function gradeRowHTML(g){
       '<label class="field" style="margin-top:0"><span class="lb">담당과목</span><input class="inp" type="text" data-bind="me.classes.'+g+'.subject" value="'+esc(cl.subject||'')+'" placeholder="예) 수학" aria-label="'+g+'학년 담당과목"></label>'+
     '</div></div>';
 }
+function classSummaryLine(){
+  var out = [];
+  ['1','2','3'].forEach(function(g){
+    var cl = (S.me.classes && S.me.classes[g]) || {};
+    var cls = String(cl.cls || '').trim();
+    var who = [String(cl.teacher || '').trim(), String(cl.subject || '').trim()].filter(Boolean).join('·');
+    out.push(g + '학년 ' + (cls || '○반') + (who ? '(' + who + ')' : ''));
+  });
+  return out.join(' / ');
+}
+function classCardHTML(){
+  var folded = !!S.prefs.classFold;
+  var head = '<div class="me-card" id="classCard"><div class="sect-title"><span class="ti" aria-hidden="true">🎓</span> 우리 반 정보 <span class="badge bg-soft">우리 반 찾기 연동</span></div>';
+  if(folded){
+    return head +
+      '<div class="cls-sum" id="classSummary"><b class="cls-sum-k">✅ 저장됨</b> · <span class="cls-sum-t">'+esc(classSummaryLine())+'</span></div>'+
+      '<div class="btn-row" style="margin-top:10px">'+
+        '<button class="btn btn-line btn-sm" type="button" data-act="classFoldEdit">✏️ 수정</button>'+
+        '<button class="btn btn-bk btn-sm" type="button" data-act="clsMine">우리 반 찾기에서 보기</button>'+
+      '</div>'+
+    '</div>';
+  }
+  return head +
+    '<p class="fine">1·2·3학년 반(1반~15반)·담임·담당과목을 적어 주세요. 기억나지 않으면 <b>잘 모름</b>을 고르면 동기들이 확인·제보해 줍니다.</p>'+
+    gradeRowHTML('1') + gradeRowHTML('2') + gradeRowHTML('3') +
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="saveMe">내 정보 저장</button>'+
+    '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="clsMine">우리 반 찾기에서 보기</button>'+
+  '</div>';
+}
+/* ---------- 설정 카드 3종 — 선택 후 한 줄 요약 + [변경]으로 자동 접힘 (localStorage 유지) ---------- */
+function setSumHTML(id, val){
+  return '<div class="set-sum" id="'+id+'"><span class="set-sum-k">현재 설정</span> · <b class="set-sum-v">'+esc(val)+'</b></div>';
+}
+function locCardHTML(){
+  if(S.prefs.locFold){
+    var on = S.prefs.locConsent === 'app';
+    return '<div class="me-card" id="meCardLoc">'+
+      '<div class="sect-title"><span class="ti" aria-hidden="true">📍</span> 위치정보 제공 동의</div>'+
+      setSumHTML('locSummary', on ? '앱 이용 시에만 허용' : '허용 안 함')+
+      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="locFoldEdit">변경</button></div>'+
+    '</div>';
+  }
+  return '<div class="me-card" id="meCardLoc">'+locConsentHTML()+'</div>';
+}
+function iconCardHTML(){
+  var icon = S.prefs.appIcon || 'lion';
+  var nm = icon === 'crest' ? '공식 中東 교표' : '중동 백사자 엠블럼';
+  if(S.prefs.iconFold){
+    return '<div class="me-card" id="meCardIcon">'+
+      '<div class="sect-title"><span class="ti" aria-hidden="true">📱</span> 앱 아이콘 선택</div>'+
+      setSumHTML('iconSummary', nm)+
+      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="iconFoldEdit">변경</button></div>'+
+      '<button class="btn btn-line btn-block inst-btn" style="margin-top:8px" type="button" data-act="installApp">📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가)</button>'+
+    '</div>';
+  }
+  return '<div class="me-card" id="meCardIcon"><div class="sect-title"><span class="ti" aria-hidden="true">📱</span> 앱 아이콘 선택 <span class="badge bg-soft">2종</span></div>'+
+    '<p class="fine">브라우저 탭과 홈 화면 바로가기에 보이는 앱 아이콘을 고를 수 있어요.</p>'+
+    '<div class="icon-pick">'+
+      '<button class="icon-opt'+(icon!=='lion'?' on':'')+'" type="button" data-act="appIcon" data-v="crest" aria-pressed="'+(icon!=='lion'?'true':'false')+'">'+
+        '<span class="icon-round"><img src="assets/joongdong_crest_hd.png" alt="공식 中東 교표"></span><b>공식 中東 교표</b><span class="icon-sub">joongdong_crest_hd.png</span>'+(icon!=='lion'?'<span class="badge bg-yl">사용 중 ✓</span>':'')+'</button>'+
+      '<button class="icon-opt'+(icon==='lion'?' on':'')+'" type="button" data-act="appIcon" data-v="lion" aria-pressed="'+(icon==='lion'?'true':'false')+'">'+
+        '<span class="icon-round"><img src="assets/joongdong_lion_hd.png" alt="중동 백사자 엠블럼"></span><b>중동 백사자 엠블럼</b><span class="icon-sub">joongdong_lion_hd.png</span>'+(icon==='lion'?'<span class="badge bg-yl">사용 중 ✓</span>':'')+'</button>'+
+    '</div>'+
+    '<p class="fine" style="margin-top:8px">고르신 아이콘은 브라우저 탭·홈 화면 추가(바로가기) 시 적용돼요 · 이미 추가된 아이콘은 삭제 후 다시 추가하면 바뀌어요.</p>'+
+    '<button class="btn btn-line btn-block inst-btn" style="margin-top:8px" type="button" data-act="installApp">📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가)</button>'+
+  '</div>';
+}
+function notiCardHTML(){
+  var un = unreadCount();
+  var head = '<div class="sect-title"><span class="ti" aria-hidden="true">🔔</span> 중요 알림 · 알림 방식 '+(un ? '<span class="badge bg-red" style="background:#FDECE8;color:#C9341F">미읽음 '+un+'개</span>' : '')+'</div>';
+  if(S.prefs.notiFold){
+    return '<div class="me-card" id="meCardNoti">'+head+
+      setSumHTML('notiSummary', notiSummaryText())+
+      '<div class="btn-row" style="margin-top:10px">'+
+        '<button class="btn btn-line btn-sm" type="button" data-act="notiFoldEdit">변경</button>'+
+        '<button class="btn btn-line btn-sm" type="button" data-act="notifOpen">🔔 알림함'+(un ? ' ('+un+')' : '')+'</button>'+
+      '</div>'+
+    '</div>';
+  }
+  return '<div class="me-card" id="meCardNoti">'+head+
+    '<p class="fine">경조사 · 소모임 2차/긴급 변경 · 전문가 Q&amp;A 답변 · 동문 소식이 오면 알려 드려요. 방식은 아래에서 고정할 수 있어요.</p>'+
+    '<div style="margin-top:10px">'+notiModeHTML()+'</div>'+
+    '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="notifOpen">🔔 알림함 열기'+(un ? ' (미읽음 '+un+'개)' : '')+'</button>'+
+  '</div>';
+}
 function renderMe(){
   if(!S.prefs.loggedIn){
     return topbar('내 정보', '로그인 후 내 정보를 볼 수 있어요') +
@@ -3545,7 +3641,6 @@ function renderMe(){
       '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="login">💬 카카오로 간편 시작</button></div></div>' + footerHTML();
   }
   var mail = S.me.mailAddr || '';
-  var icon = S.prefs.appIcon || 'lion';
   return topbar('내 정보', '나 · 우리 반 · 내 명함 · 우편 수령 주소') +
   '<div class="px" style="padding-top:12px">'+
     '<div class="me-card"><div class="me-top">'+avatarBtn(S.me.name, 58)+
@@ -3564,29 +3659,11 @@ function renderMe(){
         '<textarea class="inp" data-bind="me.mailAddr" placeholder="예) 경기 성남시 분당구 ○○로 00, 000동 0000호" aria-label="동기회 책자 우편 수령 주소">'+esc(mail)+'</textarea></label>'+
       '<p class="fine" style="margin-top:6px">운영진만 열람하는 비공개 칸이에요. 공개 화면에는 동까지만 표시돼요.</p>'+
     '</div>'+
-    '<div class="me-card"><div class="sect-title"><span class="ti">🎓</span>우리 반 정보 <span class="badge bg-soft">우리 반 찾기 연동</span></div>'+
-      '<p class="fine">1·2·3학년 반(1반~15반)·담임·담당과목을 적어 주세요. 기억나지 않으면 <b>잘 모름</b>을 고르면 동기들이 확인·제보해 줍니다.</p>'+
-      gradeRowHTML('1') + gradeRowHTML('2') + gradeRowHTML('3') +
-      '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="saveMe">내 정보 저장</button>'+
-      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="clsMine">우리 반 찾기에서 보기</button>'+
-    '</div>'+
+    classCardHTML()+
     gradCheckCardHTML()+
-    '<div class="me-card">'+locConsentHTML()+'</div>'+
-    '<div class="me-card"><div class="sect-title"><span class="ti">📱</span>앱 아이콘 선택 <span class="badge bg-soft">2종</span></div>'+
-      '<p class="fine">브라우저 탭과 홈 화면 바로가기에 보이는 앱 아이콘을 고를 수 있어요.</p>'+
-      '<div class="icon-pick">'+
-        '<button class="icon-opt'+(icon!=='lion'?' on':'')+'" type="button" data-act="appIcon" data-v="crest" aria-pressed="'+(icon!=='lion'?'true':'false')+'">'+
-          '<span class="icon-round"><img src="assets/joongdong_crest_hd.png" alt="공식 中東 교표"></span><b>공식 中東 교표</b><span class="icon-sub">joongdong_crest_hd.png</span>'+(icon!=='lion'?'<span class="badge bg-yl">사용 중 ✓</span>':'')+'</button>'+
-        '<button class="icon-opt'+(icon==='lion'?' on':'')+'" type="button" data-act="appIcon" data-v="lion" aria-pressed="'+(icon==='lion'?'true':'false')+'">'+
-          '<span class="icon-round"><img src="assets/joongdong_lion_hd.png" alt="중동 백사자 엠블럼"></span><b>중동 백사자 엠블럼</b><span class="icon-sub">joongdong_lion_hd.png</span>'+(icon==='lion'?'<span class="badge bg-yl">사용 중 ✓</span>':'')+'</button>'+
-      '</div>'+
-      '<p class="fine" style="margin-top:8px">고르신 아이콘은 브라우저 탭·홈 화면 추가(바로가기) 시 적용돼요 · 이미 추가된 아이콘은 삭제 후 다시 추가하면 바뀌어요.</p>'+
-    '</div>'+
-    '<div class="me-card"><div class="sect-title"><span class="ti">🔔</span>중요 알림 · 알림 방식 '+(unreadCount() ? '<span class="badge bg-red" style="background:#FDECE8;color:#C9341F">미읽음 '+unreadCount()+'개</span>' : '')+'</div>'+
-      '<p class="fine">경조사 · 소모임 2차/긴급 변경 · 전문가 Q&amp;A 답변 · 동문 소식이 오면 알려 드려요. 방식은 아래에서 고정할 수 있어요.</p>'+
-      '<div style="margin-top:10px">'+notiModeHTML()+'</div>'+
-      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="notifOpen">🔔 알림함 열기'+(unreadCount() ? ' (미읽음 '+unreadCount()+'개)' : '')+'</button>'+
-    '</div>'+
+    locCardHTML()+
+    iconCardHTML()+
+    notiCardHTML()+
     '<div class="me-card"><div class="sect-title"><span class="ti">💌</span>홈페이지 초대 · 공유하기</div>'+
       '<p class="fine">동기들에게 이 홈페이지를 알려 주세요.</p>'+
       '<div class="invite-btns" style="margin-top:10px">'+
@@ -3616,7 +3693,8 @@ function doLogin(){
   if(!S.me.name){
     openNameSheet();
   } else if(!getMyCards().length){
-    openCardOnboard();
+    if(typeof shouldShowInstallOnboard === 'function' && shouldShowInstallOnboard()) openInstallOnboard();
+    else openCardOnboard();
   } else {
     toast(S.me.name + '님, 다시 오신 걸 환영해요!');
   }
@@ -3644,7 +3722,10 @@ function actNameSave(){
   syncMyCards();
   save(); closeSheet();
   if(S.route === 'home') render(); else refresh(true);
-  if(!getMyCards().length){ openCardOnboard(); }
+  if(!getMyCards().length){
+    if(shouldShowInstallOnboard()) openInstallOnboard();
+    else openCardOnboard();
+  }
   else { toast(name + '님, 반가워요!'); }
 }
 function openCardOnboard(mode, cardId){
@@ -3655,9 +3736,9 @@ function openCardOnboard(mode, cardId){
   '<div class="sheet-b">'+
     '<div class="howto"><b>이렇게 하면 돼요</b><span>① 사진 찍기·앨범 선택 → ② 자동 입력된 내용 확인 → ③ 저장 끝!</span><span class="howto-sub">해외 주소도 그냥 적으시면 알아서 해외 동문 칸으로 가요.</span></div>'+
     '<p class="fine">명함을 찍으면 <b>동기수첩 4대 항목</b>(① 이름 ② 연락처 ③ 직장 ④ 직장주소)이 <b>자동으로 채워지고</b>, <b>동문 지도</b>(국내) 또는 <b>🌍 해외 거주 동문</b>(해외 주소)으로 올라갑니다.</p>'+
-    '<label class="cap-big" style="margin-top:12px">📷 내 명함 사진 찍기<small>카메라로 바로 촬영 (capture)</small>'+
+    '<label class="cap-big" style="margin-top:12px">📷 내 명함 사진 찍기<small>카메라로 바로 촬영</small>'+
       '<input type="file" accept="image/*" capture="environment" data-file="cardShot" aria-label="내 명함 사진 찍기"></label>'+
-    '<label class="cap-album">🖼️ 앨범에서 고르기'+
+    '<label class="cap-album">🖼️ 앨범에서 사진 고르기'+
       '<input type="file" accept="image/*" data-file="cardShot" aria-label="앨범에서 명함 사진 고르기"></label>'+
     '<button class="cap-link" type="button" data-act="openCardForm" data-mode="'+(retake?'edit':'new')+'"'+(retake && S.ui.cardShotCard ? ' data-card="'+esc(S.ui.cardShotCard)+'"' : '')+'>명함이 없으신가요? 직접 입력하기</button>'+
     '<button class="cap-skip" type="button" data-act="cardSkip">나중에 — 다음 로그인·재방문 때 다시 안내해 주세요</button>'+
@@ -3836,18 +3917,12 @@ function openProfile(name){
   var city = c ? (c.city || '') : (isMe ? (S.me.city || '') : '');
   if(isMe && !city) city = S.me.city || '';
   var digits = phone.replace(/[^0-9]/g,'');
-  var gradDone = !!(isMe && S.me.gradPhoto);
-  var gradImg = (gradDone && S.me.gradPhoto.photo) ? S.me.gradPhoto.photo : null;
   var html = sheetHead(name + ' 프로필') +
   '<div class="sheet-b">'+
     '<div class="pf-photos">'+
       '<div class="pf-ph"><span class="pf-lb">현재 사진</span>'+avatarBtn(name, 86)+'</div>'+
-      '<div class="pf-ph"><span class="pf-lb">졸업사진'+(gradImg ? ' ✓' : '')+'</span>'+(gradImg
-        ? '<div class="pf-yearwrap confirmed" style="overflow:hidden"><img src="'+gradImg+'" alt="'+esc(name)+' 졸업사진" style="width:100%;height:100%;object-fit:cover"></div>'
-        : '<div class="pf-yearwrap pf-nogap"><span>등록된 졸업사진이 없어요</span></div>')+'</div>'+
-      '<p class="fine pf-note">'+(gradImg
-        ? ('🎓 내가 올린 졸업사진 · 3학년 ' + esc(S.me.gradPhoto.cls) + '반 ' + esc(S.me.gradPhoto.name))
-        : '졸업사진은 아직 등록되지 않았어요. ‘나’ 화면에서 내 졸업사진을 올리면 여기에 현재 사진과 나란히 보여요.')+'</p>'+
+      '<div class="pf-ph"><span class="pf-lb">졸업사진</span><div class="pf-yearwrap pf-nogap"><span>연동 준비 중</span></div></div>'+
+      '<p class="fine pf-note">총동문회 졸업앨범 연동 후 여기에 표시됩니다.</p>'+
     '</div>'+
     '<h3 class="pf-name">'+esc(dispName)+', '+esc(gi)+'</h3>'+
     '<p class="fine">'+esc([role, company, subTxt].filter(Boolean).join(' · '))+'</p>'+
@@ -4285,15 +4360,15 @@ try{ window.__jd89OcrTest = { parse: parseBusinessCardText, phone: normalizeCard
 var INVITE_URL = 'https://regentinter.com/jd89/';
 var INVITE_TEXT = '[중동고 89회 동기회] 동기들 명함 지도·모임 일정·우리 반 찾기·전통 노래까지 한 곳에 모았어요! 여기서 같이 써요 👉 ' + INVITE_URL;
 function inviteHTML(){
-  return '<section class="sec"><div class="sec-head"><h2>💌 홈페이지 초대 · 공유하기</h2><span class="badge bg-soft">89회 동기에게</span></div>'+
-    '<div class="card">'+
-      '<p class="fine">89회 동기들에게 이 홈페이지를 알려 주세요. 아래 문구와 주소가 함께 전해집니다.</p>'+
-      '<div class="share-pre">'+esc(INVITE_TEXT)+'</div>'+
+  return '<section class="sec" id="homeInvite"><div class="sec-head"><h2>💌 동기 초대 · 공유</h2><span class="badge bg-soft">89회 동기에게</span></div>'+
+    '<div class="card invite-card">'+
+      '<p class="invite-lead">89회 동기에게 이 홈페이지를 알려 주세요. 버튼 한 번이면 초대 문구와 주소가 함께 전해져요.</p>'+
       '<div class="invite-btns">'+
         '<button class="btn btn-yl btn-block" type="button" data-act="inviteKakao">💬 카카오톡 공유</button>'+
         '<a class="btn btn-bk btn-block" href="sms:?body='+encodeURIComponent(INVITE_TEXT)+'" aria-label="문자(SMS)로 초대 보내기">✉️ 문자(SMS) 보내기</a>'+
         '<button class="btn btn-line btn-block" type="button" data-act="inviteCopy">🔗 링크 복사</button>'+
       '</div>'+
+      '<button class="btn btn-line btn-block inst-btn" style="margin-top:10px" type="button" data-act="installApp">📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가)</button>'+
     '</div></section>';
 }
 function inviteKakao(){
@@ -4451,6 +4526,7 @@ function actLocConsent(v){
   var was = S.prefs.locConsent === 'app';
   S.prefs.locConsent = on ? 'app' : 'off';
   S.prefs.proximity = on;
+  S.prefs.locFold = true;
   save(); refresh(true);
   toast(on ? ('위치정보 제공 동의 · 앱 이용 시에만 허용 · ' + S.prefs.proxArea + ' 반경 ' + S.prefs.proxRadius) : '위치정보 제공 허용 안 함 (OFF)');
 }
@@ -4721,6 +4797,9 @@ function onClick(e){
     case 'clubUpload': actClubUpload(id); break;
     case 'proxToggle': actProxToggle(); break;
     case 'locConsent': actLocConsent(t.getAttribute('data-v')); break;
+    case 'locFoldEdit': S.prefs.locFold = false; save(); refresh(true); break;
+    case 'iconFoldEdit': S.prefs.iconFold = false; save(); refresh(true); break;
+    case 'notiFoldEdit': S.prefs.notiFold = false; save(); refresh(true); break;
     case 'locNearby': actLocNearby(); break;
     case 'dirFilter': S.ui.dirFilter = t.getAttribute('data-f'); refresh(true); break;
     case 'showPin': actShowPin(id); break;
@@ -4735,7 +4814,8 @@ function onClick(e){
     case 'profile': openProfile(t.getAttribute('data-name')); break;
     case 'logout': openLogoutConfirm(); break;
     case 'logoutConfirm': actLogoutConfirm(); break;
-    case 'saveMe': save(); refresh(true); toast('내 정보를 저장했어요'); break;
+    case 'saveMe': S.prefs.classFold = true; save(); refresh(true); toast('내 정보를 저장했어요'); break;
+    case 'classFoldEdit': S.prefs.classFold = false; save(); refresh(true); break;
     case 'qaCompose': openQaCompose(); break;
     case 'qaFilter': S.qaFilter = t.getAttribute('data-f'); refresh(true); break;
     case 'qaHelp': S.qaHelpful[t.getAttribute('data-k')] = !S.qaHelpful[t.getAttribute('data-k')]; save(); refresh(true); break;
@@ -4767,7 +4847,7 @@ function onClick(e){
     case 'mapFilter': S.ui.mapFilter = t.getAttribute('data-f'); S.ui.mapFocus = null; if(S.ui.mapFilter === '해외 거주'){ S.ui.ovFilter = '전체'; } refresh(true); if(S.ui.mapFilter === '해외 거주'){ setTimeout(function(){ var el = document.getElementById('overseas'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }, 30); } break;
     case 'ovFilter': S.ui.ovFilter = t.getAttribute('data-f'); refresh(true); break;
     case 'obitSlot': actObitSlot(t.getAttribute('data-id'), t.getAttribute('data-h')); break;
-    case 'gradAdd': openGradAdd(); break;
+    case 'gradStatus': gradAlbumStatus(); break;
     case 'meetingNew': openMeetingForm(); break;
     case 'meetingSubmit': actMeetingSubmit(); break;
     case 'clubNew': openClubForm(); break;
@@ -4788,17 +4868,20 @@ function onClick(e){
     case 'mapZoomReset': mapReset(); break;
     case 'cluster': mapClusterClick(+t.getAttribute('data-i')); break;
     case 'mpin': S.ui.mapFocus = id; paintMap(); openPinSheet(id); break;
-    case 'appIcon': S.prefs.appIcon = (t.getAttribute('data-v') === 'crest' ? 'crest' : 'lion'); save(); applyAppIcon(); refresh(true); toast(S.prefs.appIcon === 'crest' ? '앱 아이콘 · 공식 中東 교표로 바꿨어요' : '앱 아이콘 · 중동 백사자 엠블럼으로 바꿨어요'); break;
+    case 'appIcon': S.prefs.appIcon = (t.getAttribute('data-v') === 'crest' ? 'crest' : 'lion'); S.prefs.iconFold = true; save(); applyAppIcon(); refresh(true); toast(S.prefs.appIcon === 'crest' ? '앱 아이콘 · 공식 中東 교표로 바꿨어요' : '앱 아이콘 · 중동 백사자 엠블럼으로 바꿨어요'); break;
     case 'notifOpen': openNotifSheet(); break;
     case 'notifRead': actNotifRead(id); break;
     case 'notifReadAll': actNotifReadAll(); break;
     case 'notifGo': actNotifGo(id); break;
-    case 'notiMode': actNotiMode(t.getAttribute('data-m')); if(S.ui.notifSheet){ openNotifSheet(); } if(S.route === 'me'){ refresh(true); } updateAppBadge(); break;
+    case 'notiMode': actNotiMode(t.getAttribute('data-m')); if(S.ui.notifSheet){ openNotifSheet(); } else if(S.route === 'me'){ S.prefs.notiFold = true; save(); refresh(true); } updateAppBadge(); break;
     case 'notiPreview': previewNoti(); break;
     case 'notiSound': actNotiSound(t.getAttribute('data-s')); break;
     case 'notiSoundPlay': previewNoti(t.getAttribute('data-s')); break;
     case 'inviteKakao': inviteKakao(); break;
     case 'inviteCopy': copyText(INVITE_TEXT, '초대 링크가 복사됐어요!'); break;
+    case 'installApp': actInstallApp(); break;
+    case 'installNow': actInstallNow(); break;
+    case 'installSkip': actInstallSkip(); break;
     default: break;
   }
 }
@@ -4831,6 +4914,10 @@ function onChange(e){
     if(el.value === '잘 모름') toast('잘 모름으로 표시했어요 · 동기들이 서로 확인·제보해요');
     return;
   }
+  if(ch === 'me.gradAlbum.cls'){
+    var ga = gradAlbumState(); ga.cls = parseInt(el.value, 10) || 0; save();
+    return;
+  }
   if(ch === 'clsBrowse'){
     S.ui.classCls = (el.value === 'unknown') ? 'unknown' : (parseInt(el.value, 10) || 1);
     refresh(true);
@@ -4847,19 +4934,6 @@ function onChange(e){
   if(fileKind === 'obitShot'){
     var fo = el.files && el.files[0]; if(!fo) return;
     readImage(fo, 1000, function(data){ runObitOcr(data); });
-    return;
-  }
-  if(fileKind === 'gradShot'){
-    var fg = el.files && el.files[0]; if(!fg) return;
-    var gcls = parseInt((($('#gdClass')||{}).value || '1'), 10) || 1;
-    var gname = String((($('#gdName')||{}).value || S.me.name || '')).trim();
-    if(!gname){ toast('이름을 입력해 주세요'); return; }
-    readImage(fg, 900, function(data){
-      S.me.gradPhoto = { cls:gcls, name:gname, photo:data, when:'오늘' };
-      if(!S.me.classes['3'].cls) S.me.classes['3'].cls = gcls + '반';
-      save(); closeSheet(); refresh(true);
-      toast('졸업사진을 올렸어요 · 프로필에서 현재 사진과 나란히 보여요');
-    });
     return;
   }
   if(fileKind === 'nbReceipt'){
@@ -5004,6 +5078,13 @@ var NOTI_SOUNDS = [
   { id:'jdjd',   lb:'🔔 중동, 중동!',   sub:'카톡식 얇고 얄미운 소리', file:'assets/alert_jdjd.mp3',   tb:'“중동, 중동!”' }
 ];
 function notiSoundId(){ var v = S.prefs.notiSound; return (v === 'gather' || v === 'jdjd') ? v : 'gather'; }
+/* 설정 카드 접힘 요약 — 소리 · 중동, 모여라! / 소리 · 중동, 중동! / 진동만 / 무음 */
+function notiSummaryText(){
+  var mode = S.prefs.notiMode || 'sound';
+  if(mode === 'vibe') return '진동만';
+  if(mode === 'silent') return '무음';
+  return '소리 · ' + (notiSoundId() === 'jdjd' ? '중동, 중동!' : '중동, 모여라!');
+}
 function notiSoundById(id){ var r = null; NOTI_SOUNDS.forEach(function(s){ if(s.id === id) r = s; }); return r; }
 function unreadCount(){ var n = 0; S.notifs.forEach(function(x){ if(!x.read) n++; }); return n; }
 function notifTab(nf){ return nf.kind === 'club' ? 'clubs' : 'home'; }
@@ -5120,7 +5201,7 @@ function actNotiMode(m){ S.prefs.notiMode = m; save(); }
 function actNotiSound(id){
   if(id !== 'gather' && id !== 'jdjd') return;
   S.prefs.notiSound = id; S.prefs.notiMode = 'sound'; save();
-  if(S.ui.notifSheet){ openNotifSheet(); } else if(S.route === 'me'){ refresh(true); }
+  if(S.ui.notifSheet){ openNotifSheet(); } else if(S.route === 'me'){ S.prefs.notiFold = true; save(); refresh(true); }
   previewNoti(id);
 }
 function actNotifRead(id){
@@ -5141,6 +5222,127 @@ function actNotifGo(id){
   nf.read = true; save(); closeSheet(); updateAppBadge();
   if(nf.to){ go(nf.to, nf.param); } else { refresh(true); }
 }
+
+
+/* ---- 17-install.js ---- */
+/* ================= 📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가) =================
+   · 지원 브라우저(안드로이드 크롬 등)에서 설치 안내가 오면 그 창을 그대로 띄웁니다.
+   · 지원하지 않는 브라우저(카톡 인앱 · 아이폰 Safari 등)에서는 쉬운 안내 창을 보여 줍니다.
+   · 화면 문구에는 어려운 개발 용어 없이 일상 한국어만 씁니다. */
+var JD_INSTALL_PROMPT = null;
+window.addEventListener('beforeinstallprompt', function(e){
+  try{ e.preventDefault(); }catch(_e){}
+  JD_INSTALL_PROMPT = e;
+});
+window.addEventListener('appinstalled', function(){
+  JD_INSTALL_PROMPT = null;
+  try{ toast('홈 화면에 앱이 추가됐어요!'); }catch(_e){}
+});
+function installIsStandalone(){
+  try{
+    if(window.navigator && window.navigator.standalone === true) return true;
+    if(window.matchMedia){
+      if(window.matchMedia('(display-mode: standalone)').matches) return true;
+      if(window.matchMedia('(display-mode: fullscreen)').matches) return true;
+      if(window.matchMedia('(display-mode: minimal-ui)').matches) return true;
+    }
+  }catch(e){}
+  return false;
+}
+/* 이 기기에서 어떤 안내를 맨 위에 보여 줄지: kakao · ios · galaxy · other */
+function installEnv(){
+  var ua = String((navigator && navigator.userAgent) || '');
+  var isKakao = /KAKAOTALK/i.test(ua);
+  var isAndroid = /Android/i.test(ua);
+  var isIOS = /iPhone|iPad|iPod/i.test(ua);
+  if(isKakao) return 'kakao';
+  if(isIOS && !isAndroid) return 'ios';
+  if(isAndroid) return 'galaxy';
+  return 'other';
+}
+function installIconName(){
+  return (S.prefs && S.prefs.appIcon === 'crest') ? '공식 中東 교표' : '중동 백사자 엠블럼';
+}
+function installGuideHTML(){
+  var env = installEnv();
+  var items = [
+    { k:'kakao', ico:'💬', t:'카톡에서 여신 분', b:'오른쪽 아래 <b>⋮</b> → <b>다른 브라우저로 열기</b> 후 추가하세요!' },
+    { k:'galaxy', ico:'📱', t:'갤럭시 (크롬 · 삼성인터넷)', b:'오른쪽 위/아래 메뉴 → <b>홈 화면에 추가</b> → 추가' },
+    { k:'ios', ico:'🍎', t:'아이폰 (Safari)', b:'아래 가운데 <b>공유 ↑</b> → <b>홈 화면에 추가</b> → 추가' }
+  ];
+  if(env !== 'kakao' && env !== 'galaxy' && env !== 'ios') env = '';
+  var pick = env ? items.filter(function(x){ return x.k === env; })[0] : null;
+  var rest = pick ? items.filter(function(x){ return x.k !== env; }) : items;
+  var order = pick ? [pick].concat(rest) : rest;
+  return '<div class="inst-list">' + order.map(function(x, i){
+    var on = !!(pick && i === 0);
+    return '<div class="inst-item'+(on ? ' on' : '')+'">'+
+      '<b class="inst-t"><span class="inst-ico" aria-hidden="true">'+x.ico+'</span>'+esc(x.t)+(on ? '<span class="badge bg-yl">이 휴대폰</span>' : '')+'</b>'+
+      '<p class="inst-b">'+x.b+'</p></div>';
+  }).join('') + '</div>'+
+  '<p class="inst-icon-line">바탕화면에는 지금 고른 앱 아이콘(<b>'+esc(installIconName())+'</b>)이 그대로 만들어져요 · 공식 中東 교표 / 중동 백사자 엠블럼 중에서 고를 수 있어요.</p>';
+}
+/* 홈 · 나 화면의 [📲 핸드폰에 앱 설치하기] 버튼 */
+function actInstallApp(){
+  if(installIsStandalone()){ toast('이미 홈 화면 앱으로 열고 있어요'); return; }
+  if(JD_INSTALL_PROMPT){
+    var pr = JD_INSTALL_PROMPT; JD_INSTALL_PROMPT = null;
+    try{
+      pr.prompt();
+      if(pr.userChoice && pr.userChoice.then){
+        pr.userChoice.then(function(ch){
+          if(ch && ch.outcome === 'accepted') toast('홈 화면에 앱이 추가됐어요!');
+          else toast('다음에 다시 설치할 수 있어요');
+        }, function(){});
+      }
+      return;
+    }catch(e){}
+  }
+  openInstallGuide();
+}
+function openInstallGuide(){
+  openSheet(sheetHead('📲 핸드폰에 앱 설치하기') +
+  '<div class="sheet-b">'+
+    '<p class="inst-lead">0원 · 홈 화면에 추가하면 앱처럼 한 번에 열려요.</p>'+
+    installGuideHTML()+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="closeSheet">확인했어요</button>'+
+  '</div>');
+  var sh = document.querySelector('.sheet'); if(sh) sh.classList.add('sheet-install');
+}
+/* 첫 로그인 온보딩: 실명 입력 → 📲 바탕화면에 앱으로 추가하기 → 내 명함 사진 찍기 */
+function shouldShowInstallOnboard(){
+  try{ if(S.prefs && S.prefs.installOnboardSeen) return false; }catch(e){}
+  return !installIsStandalone();
+}
+function openInstallOnboard(){
+  openSheet(sheetHead('📲 바탕화면에 앱으로 추가하기') +
+  '<div class="sheet-b">'+
+    '<p class="inst-lead">0원 · 홈 화면에 앱처럼 추가해 두면 다음부터 한 번에 열려요.</p>'+
+    installGuideHTML()+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="installNow">📲 지금 설치하기</button>'+
+    '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="installSkip">다음에 하기</button>'+
+  '</div>');
+  var sh = document.querySelector('.sheet'); if(sh) sh.classList.add('sheet-install');
+}
+function finishInstallOnboard(){
+  S.prefs.installOnboardSeen = true; save(); closeSheet();
+  if(!getMyCards().length){ openCardOnboard(); }
+  else { toast(S.me.name + '님, 반가워요!'); }
+}
+function actInstallNow(){
+  if(JD_INSTALL_PROMPT){
+    var pr = JD_INSTALL_PROMPT; JD_INSTALL_PROMPT = null;
+    var go = function(){ finishInstallOnboard(); };
+    try{
+      pr.prompt();
+      if(pr.userChoice && pr.userChoice.then){ pr.userChoice.then(function(ch){ if(ch && ch.outcome === 'accepted') toast('홈 화면에 앱이 추가됐어요!'); go(); }, go); }
+      else { go(); }
+      return;
+    }catch(e){}
+  }
+  toast('위 안내대로 브라우저 메뉴에서 「홈 화면에 추가」를 눌러 주세요');
+}
+function actInstallSkip(){ finishInstallOnboard(); }
 
 })();
 </script>
