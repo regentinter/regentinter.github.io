@@ -231,6 +231,8 @@ html[lang="th"] .hsp-chip,html[lang="th"] .hsp-gtab{letter-spacing:0}
 .hsp-art-duo{background:linear-gradient(135deg,#E2ECFF 0%,#EDF4FF 46%,#FFF3CF 100%);color:#1E3A8A}
 .hsp-art-purple{background:linear-gradient(135deg,#101828 0%,#2547C9 100%);color:#FDC121}
 .hsp-art-img{background:#0f1f45;padding:0}
+/* [2027-01-02 #59489] 👨‍👩‍👧‍👦 아이·가족 카드 아트 */
+.hsp-art-family{background:linear-gradient(135deg,#FFE4F1 0%,#FFF3E0 52%,#E6F7FF 100%);color:#BE185D}
 .hsp-art-img img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:50% 42%;display:block}
 /* [2026-12-27] 실사진/AI 콘셉트 이미지 카드 — 하단 그라데이션으로 지역명 가독성 확보 · AI 배지 좌상단/우상단 */
 .hsp-art-img::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(8,14,30,0) 46%,rgba(8,14,30,.66) 100%);pointer-events:none;z-index:0}
@@ -3207,6 +3209,7 @@ I am Trip Regent</h2>
     <!-- [2027-01-01] 겨울 눈 가이드 빠른 이동 칩 — 1클릭으로 #snowGuide -->
     <div class="trip-jump-row" role="navigation" aria-label="빠른 이동" data-i18n-aria="jump.aria">
       <button type="button" class="trip-jump-chip" onclick="tripIAJump('spots','snowGuide')"><span data-i18n="jump.snow">❄️ 눈썰매·스키장</span></button>
+      <button type="button" class="trip-jump-chip" onclick="tripIAJump('spots','familyKidsGuide')"><span data-i18n="jump.family">👨‍👩‍👧‍👦 아이·가족</span></button>
     </div>
     <div class="rs-deck" id="rsDeck">
       <article class="rs-item is-current is-core" data-rs-tab="spots">
@@ -3226,6 +3229,7 @@ I am Trip Regent</h2>
                 <button type="button" class="rs-pill" onclick="tripIAJump('spots','hspListPanel')" data-i18n="rs.m1p2">핫플 17곳 목록</button>
                 <button type="button" class="rs-pill" onclick="tripIAJump('spots','iaMwGuides')" data-i18n="rs.m1p4">여행 가이드 3종</button>
                 <button type="button" class="rs-pill" onclick="tripIAJump('spots','snowGuide')" data-i18n="jump.snow">❄️ 눈썰매·스키장</button>
+                <button type="button" class="rs-pill" onclick="tripIAJump('spots','familyKidsGuide')" data-i18n="jump.family">👨‍👩‍👧‍👦 아이·가족</button>
               </div>
             </div>
           </div>
@@ -3685,6 +3689,81 @@ html[lang="th"] .sgw,html[lang="th"] .sgw dd,html[lang="th"] .sgw p,html[lang="t
   </div>
 
   <p class="sgw-note"><span class="t-ko">※ 2026-12-31~2027-01-01 각 운영기관 공식 안내·발표 기준. 날씨에 따라 운영일·시간·요금이 바뀔 수 있으니 방문 전 공식 채널에서 꼭 확인하세요. 지도 버튼으로 길찾기까지 바로 연결됩니다.</span><span class="t-en">※ Based on each operator’s official notices (checked 31 Dec 2026 – 1 Jan 2027). Dates, hours and prices can change with the weather — confirm on the official channel before you go. The map buttons open directions right away.</span><span class="t-th">※ อ้างอิงประกาศทางการของผู้ให้บริการแต่ละแห่ง (ตรวจ 31 ธ.ค. 2026 – 1 ม.ค. 2027) วันเวลาและราคาอาจเปลี่ยนตามอากาศ — โปรดตรวจในช่องทางทางการก่อนไป ปุ่มแผนที่เปิดเส้นทางได้ทันที</span></p>
+</section>
+
+<style id="family-kids-2027-01-02">
+/* 👨‍👩‍👧‍👦 아이·가족 4곳 (2027-01-02 #59489 #59500 #59519) — snowGuide(.sgw) 스타일 재사용 + 가족 전용 포인트 */
+#familyKidsGuide{background:linear-gradient(170deg,#FFF6FB 0%,#FFFFFF 46%,#F3FBF6 100%);border-color:#F3D7E4}
+#familyKidsGuide .sgw-kick{background:#FFE4F1;color:#9D174D}
+#familyKidsGuide .sgw-tag{background:#FCE7F3;color:#9D174D}
+#familyKidsGuideT .t-th b{white-space:nowrap}
+.fam-socks{margin:0;display:flex;align-items:flex-start;gap:6px;padding:7px 9px;border:1px solid #FDE68A;border-radius:12px;background:#FFFBEB;font-size:12.5px;font-weight:700;color:#92400E;line-height:1.45}
+html[lang="th"] .fam-socks{line-height:1.7}
+.fam-ig{display:flex;align-items:center;justify-content:center;gap:7px;height:40px;margin-top:8px;border-radius:12px;border:1.5px solid #D62976;background:#FFFFFF;color:#9D174D;font-size:13px;font-weight:800;text-decoration:none;gap:5px}
+.fam-ig:hover{background:#FFF1F7}
+.fam-ig svg{width:18px;height:18px;display:block;flex:0 0 auto}
+html[lang="th"] #familyKidsGuide .sgw-note{line-height:1.7}
+</style>
+<!-- ================= 👨‍👩‍👧‍👦 아이와 함께 — 가족·키즈 4곳 (2027-01-02 추가 · #59489 #59500 #59519) ================= -->
+<section class="sgw" id="familyKidsGuide" aria-labelledby="familyKidsGuideT">
+  <span class="sgw-kick"><span class="t-ko">👨‍👩‍👧‍👦 아이와 함께 · 가족 나들이</span><span class="t-en">👨‍👩‍👧‍👦 WITH KIDS · FAMILY DAY OUT</span><span class="t-th">👨‍👩‍👧‍👦 ไปกับเด็ก ๆ · เที่ยวแบบครอบครัว</span></span>
+  <h2 id="familyKidsGuideT"><span class="t-ko">아이와 함께 서울 — <b>가족·키즈</b> 4곳</span><span class="t-en">Seoul with kids — <b>4 family &amp; kids</b> spots</span><span class="t-th">โซลกับเด็ก ๆ — <b>4</b> ที่เที่ยว<b>ครอบครัวและเด็ก</b></span></h2>
+  <p class="sgw-lead"><span class="t-ko">비 오는 날·미세먼지 날에도 걱정 없는 실내 장소만 골랐어요. 헬로키티 카페 1곳 + 실내 키즈카페 3곳 — 모두 지하철역과 바로 이어져 찾아가기 쉬워요.</span><span class="t-en">Indoor picks that work on rainy or fine-dust days: 1 Hello Kitty café + 3 indoor kids cafés — all directly linked to subway stations.</span><span class="t-th">เลือกเฉพาะที่ในร่มที่ไปได้แม้วันฝนตกหรือฝุ่นเยอะ: คาเฟ่ Hello Kitty 1 แห่ง + คาเฟ่เด็กในร่ม 3 แห่ง — ทุกแห่งเชื่อมต่อกับสถานีรถไฟใต้ดินโดยตรง ไปง่ายมาก</span></p>
+  <div class="sgw-grid">
+        <article class="sgw-card" id="fam-hellokitty">
+          <div class="sgw-top"><span class="sgw-tag"><span class="t-ko">캐릭터 카페 · 명동</span><span class="t-en">Character café · Myeongdong</span><span class="t-th">คาเฟ่ตัวการ์ตูน · เมียงดง</span></span><span class="sgw-state is-live"><span class="t-ko">매일 10:00–22:00</span><span class="t-en">Daily 10:00–22:00</span><span class="t-th">ทุกวัน 10:00–22:00</span></span></div>
+          <h4 class="sgw-name"><span class="t-ko">헬로키티 애플카페 명동</span><span class="t-en">Hello Kitty Apple Cafe Myeongdong</span><span class="t-th">Hello Kitty Apple Cafe เมียงดง</span></h4>
+          <dl class="sgw-facts">
+            <div><dt><span class="t-ko">시간</span><span class="t-en">Hours</span><span class="t-th">เวลา</span></dt><dd><span class="t-ko">매일 10:00~22:00</span><span class="t-en">Daily 10:00–22:00</span><span class="t-th">ทุกวัน 10:00–22:00</span></dd></div>
+            <div><dt><span class="t-ko">메뉴</span><span class="t-en">Menu</span><span class="t-th">เมนู</span></dt><dd><span class="t-ko">대표 메뉴 8,500원~ (셔벗 애플 티 에이드 등) · 1층 카페</span><span class="t-en">Signature menu from ₩8,500 (sherbet apple tea ade, etc.) · café on 1F</span><span class="t-th">เมนูเด่นเริ่มต้น ₩8,500 (เช่น ชเบอร์เบตแอปเปิลทีเอด) · คาเฟ่ชั้น 1</span></dd></div>
+            <div><dt><span class="t-ko">가는 법</span><span class="t-en">Getting there</span><span class="t-th">การเดินทาง</span></dt><dd><span class="t-ko">4호선 명동역 6번 출구 217m (도보 3~4분)</span><span class="t-en">Line 4 Myeongdong Stn Exit 6, 217m (3–4 min walk)</span><span class="t-th">สาย 4 สถานีเมียงดง ทางออก 6 ระยะ 217 ม. (เดิน 3–4 นาที)</span></dd></div>
+            <div><dt><span class="t-ko">전화</span><span class="t-en">Phone</span><span class="t-th">โทร</span></dt><dd><span class="t-ko">0507-1457-6502</span><span class="t-en">0507-1457-6502</span><span class="t-th">0507-1457-6502</span></dd></div>
+          </dl>
+          <p class="sgw-extra"><span class="t-ko">1~2층 카페 · 3층 산리오 굿즈 샵 &amp; 포토존</span><span class="t-en">Café on 1–2F · Sanrio goods shop &amp; photo zones on 3F</span><span class="t-th">คาเฟ่ชั้น 1–2 · ร้านสินค้า Sanrio และโซนถ่ายรูปชั้น 3</span></p>
+          <div class="sgw-links"><a class="sgw-naver" href="https://map.naver.com/p/entry/place/1295420328" target="_blank" rel="noopener" title="Naver Map" aria-label="Naver Map" data-i18n-aria="sgw.naver"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#03C75A"/></svg></span></a><a class="sgw-kakao" href="https://place.map.kakao.com/1977189535" target="_blank" rel="noopener" title="KakaoMap" aria-label="KakaoMap" data-i18n-aria="sgw.kakao"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg></span></a><a class="sgw-google" href="https://www.google.com/maps/search/?api=1&amp;query=37.562608,126.98446" target="_blank" rel="noopener" title="Google Maps" aria-label="Google Maps" data-i18n-aria="sgw.google"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="fam-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#fam-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg></span></a></div>
+          <a class="fam-ig" href="https://www.instagram.com/hkac_kr/" target="_blank" rel="noopener" aria-label="Instagram @hkac_kr"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="#D62976" stroke-width="2"/><circle cx="12" cy="12" r="4" fill="none" stroke="#D62976" stroke-width="2"/><circle cx="17.2" cy="6.8" r="1.3" fill="#D62976"/></svg><span>@hkac_kr</span><span><span class="t-ko">공식 인스타그램</span><span class="t-en">Official Instagram</span><span class="t-th">อินสตาแกรมทางการ</span></span></a>
+        </article>
+        <article class="sgw-card" id="fam-champion1250x">
+          <div class="sgw-top"><span class="sgw-tag"><span class="t-ko">실내 키즈카페 · 용산</span><span class="t-en">Indoor kids café · Yongsan</span><span class="t-th">คาเฟ่เด็กในร่ม · ยงซาน</span></span><span class="sgw-state is-live"><span class="t-ko">평일 10:30–20:20 · 금~일 10:00–20:50</span><span class="t-en">Weekdays 10:30–20:20 · Fri–Sun 10:00–20:50</span><span class="t-th">วันธรรมดา 10:30–20:20 · ศุกร์–อาทิตย์ 10:00–20:50</span></span></div>
+          <h4 class="sgw-name"><span class="t-ko">챔피언1250X 아이파크몰 용산점</span><span class="t-en">Champion 1250X IPark Mall Yongsan</span><span class="t-th">Champion 1250X ไอพาร์ค มอลล์ ยงซาน</span></h4>
+          <dl class="sgw-facts">
+            <div><dt><span class="t-ko">시간</span><span class="t-en">Hours</span><span class="t-th">เวลา</span></dt><dd><span class="t-ko">평일 10:30~20:20 · 금·토·일·공휴일 10:00~20:50</span><span class="t-en">Weekdays 10:30–20:20 · Fri–Sun &amp; holidays 10:00–20:50</span><span class="t-th">วันธรรมดา 10:30–20:20 · ศุกร์–อาทิตย์และวันหยุด 10:00–20:50</span></dd></div>
+            <div><dt><span class="t-ko">요금</span><span class="t-en">Price</span><span class="t-th">ราคา</span></dt><dd><span class="t-ko">어린이 평일 3시간 ₩26,000 · 주말 2시간 ₩29,000 · 보호자 ₩6,000</span><span class="t-en">Kids weekday 3h ₩26,000 · weekend 2h ₩29,000 · guardian ₩6,000</span><span class="t-th">เด็กวันธรรมดา 3 ชม. ₩26,000 · สุดสัปดาห์ 2 ชม. ₩29,000 · ผู้ปกครอง ₩6,000</span></dd></div>
+            <div><dt><span class="t-ko">가는 법</span><span class="t-en">Getting there</span><span class="t-th">การเดินทาง</span></dt><dd><span class="t-ko">1호선 용산역 직결 · 아이파크몰 리빙파크 6층</span><span class="t-en">Line 1 Yongsan Stn, direct link · 6F IPark Mall Living Park</span><span class="t-th">สาย 1 สถานียงซาน เชื่อมต่อโดยตรง · ชั้น 6 IPark Mall Living Park</span></dd></div>
+            <div><dt><span class="t-ko">전화</span><span class="t-en">Phone</span><span class="t-th">โทร</span></dt><dd><span class="t-ko">0507-1372-1401</span><span class="t-en">0507-1372-1401</span><span class="t-th">0507-1372-1401</span></dd></div>
+          </dl>
+          <p class="fam-socks"><span aria-hidden="true">🧦</span><span><span class="t-ko">어린이 미끄럼 방지 양말 필수 (현장 구매 가능)</span><span class="t-en">Non-slip socks required for kids (sold on site)</span><span class="t-th">ต้องใส่ถุงเท้ากันลื่นสำหรับเด็ก (ซื้อได้ที่หน้างาน)</span></span></p>
+          <p class="sgw-extra"><span class="t-ko">높이 오르고 건너고 매달리는 스포츠형 실내 놀이터 · 용산역 직결</span><span class="t-en">Sports-style indoor playground — climb, cross and hang · directly linked to Yongsan Stn</span><span class="t-th">สนามเด็กเล่นในร่มสไตล์สปอร์ต ปีน ข้าม โหน · เชื่อมต่อสถานียงซาน</span></p>
+          <div class="sgw-links"><a class="sgw-naver" href="https://map.naver.com/p/entry/place/1482067679" target="_blank" rel="noopener" title="Naver Map" aria-label="Naver Map" data-i18n-aria="sgw.naver"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#03C75A"/></svg></span></a><a class="sgw-kakao" href="https://place.map.kakao.com/1233580600" target="_blank" rel="noopener" title="KakaoMap" aria-label="KakaoMap" data-i18n-aria="sgw.kakao"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg></span></a><a class="sgw-google" href="https://www.google.com/maps/search/?api=1&amp;query=37.528865,126.964508" target="_blank" rel="noopener" title="Google Maps" aria-label="Google Maps" data-i18n-aria="sgw.google"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="fam-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#fam-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg></span></a></div>
+        </article>
+        <article class="sgw-card" id="fam-blackbelt-jamsil">
+          <div class="sgw-top"><span class="sgw-tag"><span class="t-ko">실내 키즈카페 · 잠실</span><span class="t-en">Indoor kids café · Jamsil</span><span class="t-th">คาเฟ่เด็กในร่ม · จัมซิล</span></span><span class="sgw-state is-live"><span class="t-ko">매일 10:30–21:30</span><span class="t-en">Daily 10:30–21:30</span><span class="t-th">ทุกวัน 10:30–21:30</span></span></div>
+          <h4 class="sgw-name"><span class="t-ko">챔피언 더 블랙벨트 롯데월드몰 잠실점</span><span class="t-en">Champion The Black Belt Lotte World Mall Jamsil</span><span class="t-th">Champion The Black Belt โลต์เวิลด์มอลล์ จัมซิล</span></h4>
+          <dl class="sgw-facts">
+            <div><dt><span class="t-ko">시간</span><span class="t-en">Hours</span><span class="t-th">เวลา</span></dt><dd><span class="t-ko">매일 10:30~21:30</span><span class="t-en">Daily 10:30–21:30</span><span class="t-th">ทุกวัน 10:30–21:30</span></dd></div>
+            <div><dt><span class="t-ko">요금</span><span class="t-en">Price</span><span class="t-th">ราคา</span></dt><dd><span class="t-ko">어린이 평일 2시간 ₩23,000 · 주말 2시간 ₩26,000 · 보호자 ₩7,000</span><span class="t-en">Kids weekday 2h ₩23,000 · weekend 2h ₩26,000 · guardian ₩7,000</span><span class="t-th">เด็กวันธรรมดา 2 ชม. ₩23,000 · สุดสัปดาห์ 2 ชม. ₩26,000 · ผู้ปกครอง ₩7,000</span></dd></div>
+            <div><dt><span class="t-ko">가는 법</span><span class="t-en">Getting there</span><span class="t-th">การเดินทาง</span></dt><dd><span class="t-ko">2·8호선 잠실역 직결 · 롯데월드몰 4층 (롯데월드·아쿠아리움 연계)</span><span class="t-en">Lines 2·8 Jamsil Stn, direct link · 4F Lotte World Mall (with Lotte World &amp; Aquarium)</span><span class="t-th">สาย 2·8 สถานีจัมซิล เชื่อมต่อโดยตรง · ชั้น 4 Lotte World Mall (ต่อกับ Lotte World และพิพิธภัณฑ์สัตว์น้ำ)</span></dd></div>
+            <div><dt><span class="t-ko">전화</span><span class="t-en">Phone</span><span class="t-th">โทร</span></dt><dd><span class="t-ko">02-3213-4470</span><span class="t-en">02-3213-4470</span><span class="t-th">02-3213-4470</span></dd></div>
+          </dl>
+          <p class="fam-socks"><span aria-hidden="true">🧦</span><span><span class="t-ko">어린이 미끄럼 방지 양말 필수 (현장 구매 가능)</span><span class="t-en">Non-slip socks required for kids (sold on site)</span><span class="t-th">ต้องใส่ถุงเท้ากันลื่นสำหรับเด็ก (ซื้อได้ที่หน้างาน)</span></span></p>
+          <p class="sgw-extra"><span class="t-ko">도전형 실내 놀이터 · 롯데월드·아쿠아리움과 하루 코스로</span><span class="t-en">Challenge-style indoor playground · pair with Lotte World &amp; Aquarium</span><span class="t-th">สนามเด็กเล่นในร่มแนวท้าทาย · ต่อกับ Lotte World และพิพิธภัณฑ์สัตว์น้ำ</span></p>
+          <div class="sgw-links"><a class="sgw-naver" href="https://map.naver.com/p/entry/place/1024358105" target="_blank" rel="noopener" title="Naver Map" aria-label="Naver Map" data-i18n-aria="sgw.naver"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#03C75A"/></svg></span></a><a class="sgw-kakao" href="https://place.map.kakao.com/30260730" target="_blank" rel="noopener" title="KakaoMap" aria-label="KakaoMap" data-i18n-aria="sgw.kakao"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg></span></a><a class="sgw-google" href="https://www.google.com/maps/search/?api=1&amp;query=37.51424,127.10486" target="_blank" rel="noopener" title="Google Maps" aria-label="Google Maps" data-i18n-aria="sgw.google"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="fam-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#fam-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg></span></a></div>
+        </article>
+        <article class="sgw-card" id="fam-blackbelt-coex">
+          <div class="sgw-top"><span class="sgw-tag"><span class="t-ko">실내 키즈카페 · 삼성 코엑스</span><span class="t-en">Indoor kids café · Samsung COEX</span><span class="t-th">คาเฟ่เด็กในร่ม · ซัมซอง COEX</span></span><span class="sgw-state is-live"><span class="t-ko">평일 11:00–21:00 · 주말 10:00–22:00</span><span class="t-en">Weekdays 11:00–21:00 · weekends 10:00–22:00</span><span class="t-th">วันธรรมดา 11:00–21:00 · สุดสัปดาห์ 10:00–22:00</span></span></div>
+          <h4 class="sgw-name"><span class="t-ko">챔피언 더 블랙벨트 스타필드 코엑스몰</span><span class="t-en">Champion The Black Belt Starfield COEX Mall</span><span class="t-th">Champion The Black Belt สตาร์ฟิลด์ COEX</span></h4>
+          <dl class="sgw-facts">
+            <div><dt><span class="t-ko">시간</span><span class="t-en">Hours</span><span class="t-th">เวลา</span></dt><dd><span class="t-ko">평일 11:00~21:00 · 주말 10:00~22:00</span><span class="t-en">Weekdays 11:00–21:00 · weekends 10:00–22:00</span><span class="t-th">วันธรรมดา 11:00–21:00 · สุดสัปดาห์ 10:00–22:00</span></dd></div>
+            <div><dt><span class="t-ko">요금</span><span class="t-en">Price</span><span class="t-th">ราคา</span></dt><dd><span class="t-ko">어린이 평일 3시간 ₩23,000 · 주말 2시간 ₩26,000 · 보호자 ₩6,000</span><span class="t-en">Kids weekday 3h ₩23,000 · weekend 2h ₩26,000 · guardian ₩6,000</span><span class="t-th">เด็กวันธรรมดา 3 ชม. ₩23,000 · สุดสัปดาห์ 2 ชม. ₩26,000 · ผู้ปกครอง ₩6,000</span></dd></div>
+            <div><dt><span class="t-ko">가는 법</span><span class="t-en">Getting there</span><span class="t-th">การเดินทาง</span></dt><dd><span class="t-ko">9호선 봉은사역 7번 출구 9m · 스타필드 코엑스몰 B2 (별마당도서관·아쿠아리움 연계)</span><span class="t-en">Line 9 Bongeunsa Stn Exit 7, 9m · B2 Starfield COEX Mall (with Starfield Library &amp; Aquarium)</span><span class="t-th">สาย 9 สถานีบงอึนซา ทางออก 7 ระยะ 9 ม. · B2 Starfield COEX Mall (ต่อกับStarfield Libraryและพิพิธภัณฑ์สัตว์น้ำ)</span></dd></div>
+            <div><dt><span class="t-ko">전화</span><span class="t-en">Phone</span><span class="t-th">โทร</span></dt><dd><span class="t-ko">02-6002-0970</span><span class="t-en">02-6002-0970</span><span class="t-th">02-6002-0970</span></dd></div>
+          </dl>
+          <p class="fam-socks"><span aria-hidden="true">🧦</span><span><span class="t-ko">어린이 미끄럼 방지 양말 필수 (현장 구매 가능)</span><span class="t-en">Non-slip socks required for kids (sold on site)</span><span class="t-th">ต้องใส่ถุงเท้ากันลื่นสำหรับเด็ก (ซื้อได้ที่หน้างาน)</span></span></p>
+          <p class="sgw-extra"><span class="t-ko">도전형 실내 놀이터 · 별마당도서관·아쿠아리움과 함께</span><span class="t-en">Challenge-style indoor playground · with Starfield Library &amp; Aquarium</span><span class="t-th">สนามเด็กเล่นในร่มแนวท้าทาย · ไปต่อกับStarfield Libraryและพิพิธภัณฑ์สัตว์น้ำ</span></p>
+          <div class="sgw-links"><a class="sgw-naver" href="https://map.naver.com/p/entry/place/1797385628" target="_blank" rel="noopener" title="Naver Map" aria-label="Naver Map" data-i18n-aria="sgw.naver"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M4.8 3.6h4.4l5.6 8.7V3.6h4.4v16.8h-4.4l-5.6-8.7v8.7H4.8z" fill="#03C75A"/></svg></span></a><a class="sgw-kakao" href="https://place.map.kakao.com/1730982059" target="_blank" rel="noopener" title="KakaoMap" aria-label="KakaoMap" data-i18n-aria="sgw.kakao"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z" fill="#191919"/><circle cx="12" cy="9.75" r="3.05" fill="#FEE500"/></svg></span></a><a class="sgw-google" href="https://www.google.com/maps/search/?api=1&amp;query=37.512774,127.058788" target="_blank" rel="noopener" title="Google Maps" aria-label="Google Maps" data-i18n-aria="sgw.google"><span class="sgw-mico" aria-hidden="true"><svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><defs><clipPath id="fam-gmp-clip"><path d="M12 1.9c-4.45 0-8 3.45-8 7.8 0 5.75 7.05 12.25 7.6 12.65.24.17.56.17.8 0 .55-.4 7.6-6.9 7.6-12.65 0-4.35-3.55-7.8-8-7.8z"/></clipPath></defs><g clip-path="url(#fam-gmp-clip)"><rect x="3" y="1" width="9" height="10.3" fill="#EA4335"/><rect x="12" y="1" width="9" height="10.3" fill="#FBBC04"/><rect x="3" y="11.3" width="9" height="12" fill="#34A853"/><rect x="12" y="11.3" width="9" height="12" fill="#4285F4"/></g><circle cx="12" cy="9.75" r="3.05" fill="#FFFFFF"/><circle cx="12" cy="9.75" r="1.35" fill="#4285F4"/></svg></span></a></div>
+        </article>
+  </div>
+  <p class="sgw-note"><span class="t-ko">※ 2027-01-02 각 매장 공식 안내·지도 정보 기준. 운영시간·요금은 바뀔 수 있으니 방문 전 매장으로 확인하세요. 카드 사진은 넣지 않았어요 — 지도 버튼으로 최신 사진·리뷰를 바로 확인하세요.</span><span class="t-en">※ Based on each venue’s official information and map listings as of 2 Jan 2027. Hours and prices may change — confirm with the venue before you go. No photos are embedded here; tap the map buttons for the latest photos and reviews.</span><span class="t-th">※ ข้อมูลจากประกาศทางการและแผนที่ของแต่ละร้าน ณ วันที่ 2 ม.ค. 2027 เวลาและราคาอาจเปลี่ยนได้ ควรสอบถามร้านก่อนไป หน้านี้ไม่ได้ฝังรูปภาพ — กดปุ่มแผนที่เพื่อดูรูปและรีวิวล่าสุดได้ทันที</span></p>
 </section>
 
       <!-- 고객 인증샷 · 리뷰 -->
@@ -5068,6 +5147,9 @@ Object.assign(TRIP_STR.th, {"tmb.aria": "โหมดท่องเที่ย
 Object.assign(TRIP_STR.ko, { "jump.snow": "❄️ 눈썰매·스키장", "jump.aria": "빠른 이동" });
 Object.assign(TRIP_STR.en, { "jump.snow": "❄️ Sledding & Ski", "jump.aria": "Quick jump" });
 Object.assign(TRIP_STR.th, { "jump.snow": "❄️ ลานเลื่อนหิมะ·สกีรีสอร์ต", "jump.aria": "ทางลัด" });
+Object.assign(TRIP_STR.ko, { "jump.family": "👨‍👩‍👧‍👦 아이·가족" });
+Object.assign(TRIP_STR.en, { "jump.family": "👨‍👩‍👧‍👦 Family & Kids" });
+Object.assign(TRIP_STR.th, { "jump.family": "👨‍👩‍👧‍👦 เด็กและครอบครัว" });
 function tTrip(key) {
   var d = TRIP_STR[lang] || {};
   if (d[key] !== undefined) return d[key];
@@ -5252,6 +5334,7 @@ var HSP_CATS = [
   { k: 'beauty', ico: '💄', label: { ko: 'K-뷰티 핫플', en: 'K-Beauty', th: 'K-Beauty' } },
   { k: 'food', ico: '🍽️', label: { ko: '한국 맛집', en: 'Korean Food', th: 'ร้านอร่อยเกาหลี' } },
   { k: 'experience', ico: '🎭', label: { ko: '체험', en: 'Experiences', th: 'กิจกรรม' } },
+  { k: 'family', ico: '👨‍👩‍👧‍👦', label: { ko: '아이·가족', en: 'Family & Kids', th: 'เด็กและครอบครัว' } },
   { k: 'kdrama', ico: '🎬', label: { ko: 'K-촬영지', en: 'K-Film Spots', th: 'จุดถ่ายทำ' } },
   { k: 'nightlife', ico: '🎧', label: { ko: "Club", en: "Club", th: "คลับ" } },
   { k: 'other', ico: '📍', label: { ko: '기타', en: 'Other', th: 'อื่น ๆ' } }
@@ -5768,6 +5851,43 @@ var HSP_SPOTS = [
     hours: {"ko": "2026-12-24 개장 ~ 겨울 시즌 (폐장일 미발표) · 09:00–23:00 (개장 초 기준 · 정설 17:00–18:30) · 심야는 편성일 23:00–02:00", "en": "Opened 24 Dec 2026 · season closing date not yet announced · 09:00–23:00 (early season · grooming 17:00–18:30) · late night 23:00–02:00 on scheduled days", "th": "เปิด 24 ธ.ค. 2026 · ยังไม่ประกาศวันปิดฤดูกาล · 09:00–23:00 (ต้นฤดูกาล · ปรับผิว 17:00–18:30) · รอบดึก 23:00–02:00 ในวันที่จัด"},
     tip: {"ko": "수도권에서 가까운 스키장! 26/27 시즌 12/24 개장했어요. 리프트권은 2시간 ₩67,000·₩84,000, 4시간 ₩77,000·₩94,000, 6시간 ₩81,000·₩99,000(주중·주말 정상가)이고 개장 기념 현장 50% 할인 중이에요(변동 가능). 시청역 2번 출구·종합운동장역 1번 출구에서 셔틀버스가 07:30·13:30 출발해요(편도 ₩21,000 · 왕복 ₩40,000, 예약제).", "en": "A ski area close to the capital, opened 24 Dec 2026. Lift tickets: 2h ₩67,000 · ₩84,000, 4h ₩77,000 · ₩94,000, 6h ₩81,000 · ₩99,000 (weekday · weekend list) and there is a 50% opening discount at the resort for now (may change). Shuttles leave City Hall Stn Exit 2 and Sports Complex Stn Exit 1 at 07:30 & 13:30 (₩21,000 one way · ₩40,000 return, by reservation).", "th": "ลานสกีใกล้กรุงโซล เปิด 24 ธ.ค. 2026 ลิฟต์: 2 ชม. ₩67,000 · ₩84,000, 4 ชม. ₩77,000 · ₩94,000, 6 ชม. ₩81,000 · ₩99,000 (วันธรรมดา · สุดสัปดาห์) และมีโปรเปิดฤดูกาลลด 50% ที่หน้างาน (อาจเปลี่ยน) รถรับส่งออกจากสถานีซีติฮอลล์ ทางออก 2 และสนามกีฬา ทางออก 1 เวลา 07:30 · 13:30 (เที่ยวเดียว ₩21,000 · ไป-กลับ ₩40,000 ต้องจอง)"},
     en_addr: "267 Jisan-ro, Majang-myeon, Icheon-si, Gyeonggi-do" },
+  /* ---------------- 👨‍👩‍👧‍👦 아이·가족 (2027-01-02 #59489 #59500 #59519) ---------------- */
+  { id: 'hellokitty-myeongdong', cat: 'family', art: 'family', region: 'seoul',
+    pop: 5, pose: {"ko": "1층 사과 포토존과 헬로키티 리본 장식 앞에서 정면 미소샷. 음료·디저트를 테이블 위에 나란히 두고 45° 위에서 한 장 — 다른 손님 얼굴은 피해 주세요.", "en": "Smile at the camera in front of the apple photo zone and Hello Kitty ribbon decor on 1F. Shoot your drinks and desserts side by side from a 45° angle above — avoid other guests’ faces.", "th": "ยิ้มหน้ากล้องหน้าโซนถ่ายรูปแอปเปิลและริบบิ้น Hello Kitty ชั้น 1 ถ่ายเครื่องดื่มกับขนมวางคู่กันจากมุม 45° ด้านบน — ระวังอย่าติดหน้าลูกค้าคนอื่น"},
+    metro: { lines: ["4"], station: {"ko": "명동역 6번 출구 · 217m (도보 3~4분)", "en": "Myeongdong Stn Exit 6 · 217m (3–4 min walk)", "th": "สถานีเมียงดง ทางออก 6 · 217 ม. (เดิน 3–4 นาที)"} },
+    name: {"ko": "헬로키티 애플카페 명동", "en": "Hello Kitty Apple Cafe Myeongdong", "th": "Hello Kitty Apple Cafe เมียงดง"},
+    area: {"ko": "명동 · 명동6길", "en": "Myeongdong · Myeongdong 6-gil", "th": "เมียงดง · เมียงดง 6-gil"},
+    addr: "서울 중구 명동6길 15 1, 2층",
+    hours: {"ko": "매일 10:00–22:00", "en": "Daily 10:00–22:00", "th": "ทุกวัน 10:00–22:00"},
+    tip: {"ko": "명동 한복판 3층 규모의 헬로키티 테마 카페! 1~2층은 카페, 3층은 산리오 굿즈 샵·포토존이에요. 대표 메뉴는 8,500원부터(셔벗 애플 티 에이드 등). 별도 예약 없이 입장하지만 주말·성수기에는 웨이팅이 있을 수 있어요. 전화 0507-1457-6502 · 공식 인스타그램 @hkac_kr 에서 최신 메뉴와 웨이팅을 확인하세요.", "en": "A three-floor Hello Kitty theme café in the heart of Myeongdong. 1–2F is the café and 3F is a Sanrio goods shop with photo zones. Signature menu items start from ₩8,500 (sherbet apple tea ade, etc.). No reservation needed, but expect a wait on weekends and peak days. Tel 0507-1457-6502 · check @hkac_kr on Instagram for the latest menu and wait times.", "th": "คาเฟ่ธีม Hello Kitty 3 ชั้นใจกลางเมียงดง ชั้น 1–2 เป็นคาเฟ่ ชั้น 3 เป็นร้านสินค้า Sanrio และโซนถ่ายรูป เมนูเด่นเริ่มต้นที่ ₩8,500 (เช่น ชเบอร์เบตแอปเปิลทีเอด) ไม่ต้องจองล่วงหน้า แต่วันหยุดและช่วงคนเยอะอาจมีคิว โทร 0507-1457-6502 · ดูเมนูล่าสุดและคิวที่อินสตาแกรม @hkac_kr"},
+    en_addr: "1–2F, 15 Myeongdong 6-gil, Jung-gu, Seoul" },
+  { id: 'champion1250x-yongsan', cat: 'family', art: 'family', region: 'seoul',
+    pop: 4, pose: {"ko": "높은 곳을 오르고 건너는 체험존에서 아이가 웃는 순간을 정면으로. 보호자는 매트 바깥 안전선에서 한 걸음 물러나 찍어 주세요.", "en": "Catch your child’s smile head-on at the climbing and crossing zones. Guardians, step back behind the safety line outside the mats.", "th": "เก็บโมเมนต์ยิ้มของเด็ก ๆ ตรง ๆ ที่โซนปีนป่ายและเดินข้าม ผู้ปกครองถอยไปหลังเส้นปลอดภัยนอกเบาะแล้วค่อยถ่าย"},
+    metro: { lines: ["1"], station: {"ko": "용산역 직결 · 아이파크몰 리빙파크 6층", "en": "Connected to Yongsan Stn · 6F IPark Mall Living Park", "th": "เชื่อมต่อสถานียงซาน · ชั้น 6 IPark Mall Living Park"} },
+    name: {"ko": "챔피언1250X 아이파크몰 용산점", "en": "Champion 1250X IPark Mall Yongsan", "th": "Champion 1250X สาขาไอพาร์ค มอลล์ ยงซาน"},
+    area: {"ko": "용산 · 한강로 (아이파크몰)", "en": "Yongsan · Hangangno (IPark Mall)", "th": "ยงซาน · ฮันกังโน (ไอพาร์ค มอลล์)"},
+    addr: "서울 용산구 한강대로23길 55 아이파크몰 리빙파크 6층",
+    hours: {"ko": "평일 10:30–20:20 · 금·토·일·공휴일 10:00–20:50", "en": "Weekdays 10:30–20:20 · Fri–Sun &amp; holidays 10:00–20:50", "th": "วันธรรมดา 10:30–20:20 · ศุกร์–อาทิตย์และวันหยุด 10:00–20:50"},
+    tip: {"ko": "어린이 하루 권장 칼로리 1,250kcal를 다 쓰고 나온다는 스포츠형 실내 놀이터! 요금은 어린이 평일 3시간 ₩26,000 · 주말 2시간 ₩29,000 · 보호자 ₩6,000. 🧦 어린이 미끄럼 방지 양말이 필수(현장 구매 가능)예요. 용산역과 바로 이어진 아이파크몰 리빙파크 6층이라 비 오는 날·미세먼지 날에도 좋아요. 전화 0507-1372-1401.", "en": "A sports-style indoor playground designed to burn a child’s full daily 1,250 kcal! Kids ₩26,000 for 3h on weekdays · ₩29,000 for 2h on weekends · guardians ₩6,000. 🧦 Non-slip socks are required for kids (sold on site). On 6F of IPark Mall Living Park, directly connected to Yongsan Station — great on rainy or fine-dust days. Tel 0507-1372-1401.", "th": "สนามเด็กเล่นในร่มสไตล์สปอร์ตที่ออกแบบให้เด็กใช้พลังงานครบ 1,250 กิโลแคลอรีต่อวัน! ค่าเข้าเด็กวันธรรมดา 3 ชม. ₩26,000 · สุดสัปดาห์ 2 ชม. ₩29,000 · ผู้ปกครอง ₩6,000 🧦 เด็กต้องสวมถุงเท้ากันลื่น (ซื้อได้ที่หน้างาน) อยู่ชั้น 6 ของ IPark Mall Living Park เชื่อมต่อสถานียงซาน เหมาะกับวันฝนตกหรือวันฝุ่นเยอะ โทร 0507-1372-1401"},
+    en_addr: "6F Living Park, IPark Mall, 55 Hangang-daero 23-gil, Yongsan-gu, Seoul" },
+  { id: 'blackbelt-jamsil', cat: 'family', art: 'family', region: 'seoul',
+    pop: 4, pose: {"ko": "클라이밍·매달리기 체험 중 아이의 도전 순간을 정면에서. 안전요원 안내에 따라 촬영해 주세요.", "en": "Capture your child’s challenge moment head-on during climbing and hanging activities. Follow the safety staff’s guidance when filming.", "th": "เก็บจังหวะท้าทายของเด็ก ๆ ระหว่างปีนป่ายและโหนบาร์แบบตรง ๆ ถ่ายตามคำแนะนำของเจ้าหน้าที่ปลอดภัย"},
+    metro: { lines: ["2", "8"], station: {"ko": "잠실역 직결 · 롯데월드몰 4층", "en": "Connected to Jamsil Stn · 4F Lotte World Mall", "th": "เชื่อมต่อสถานีจัมซิล · ชั้น 4 Lotte World Mall"} },
+    name: {"ko": "챔피언 더 블랙벨트 롯데월드몰 잠실점", "en": "Champion The Black Belt Lotte World Mall Jamsil", "th": "Champion The Black Belt สาขาโลต์เวิลด์มอลล์ จัมซิล"},
+    area: {"ko": "송파 · 잠실 (롯데월드몰)", "en": "Songpa · Jamsil (Lotte World Mall)", "th": "ซงพา · จัมซิล (โลต์เวิลด์มอลล์)"},
+    addr: "서울 송파구 올림픽로 300 롯데월드몰 4층",
+    hours: {"ko": "매일 10:30–21:30", "en": "Daily 10:30–21:30", "th": "ทุกวัน 10:30–21:30"},
+    tip: {"ko": "매달리고 오르고 버티는 도전형 실내 놀이터! 요금은 어린이 평일 2시간 ₩23,000 · 주말 2시간 ₩26,000 · 보호자 ₩7,000. 🧦 어린이 미끄럼 방지 양말이 필수(현장 구매 가능)예요. 잠실역과 바로 이어진 롯데월드몰 4층이라 롯데월드·아쿠아리움과 묶어 하루 코스로 좋아요. 전화 02-3213-4470.", "en": "A challenge-style indoor playground for climbing, hanging and balancing! Kids ₩23,000 for 2h on weekdays · ₩26,000 for 2h on weekends · guardians ₩7,000. 🧦 Non-slip socks are required for kids (sold on site). On 4F of Lotte World Mall, connected to Jamsil Station — easy to combine with Lotte World and the Aquarium. Tel 02-3213-4470.", "th": "สนามเด็กเล่นในร่มแนวท้าทายที่ได้ทั้งปีน โหน และทรงตัว! ค่าเข้าเด็กวันธรรมดา 2 ชม. ₩23,000 · สุดสัปดาห์ 2 ชม. ₩26,000 · ผู้ปกครอง ₩7,000 🧦 เด็กต้องสวมถุงเท้ากันลื่น (ซื้อได้ที่หน้างาน) อยู่ชั้น 4 ของ Lotte World Mall เชื่อมต่อสถานีจัมซิล เหมาะไปต่อกับ Lotte World และพิพิธภัณฑ์สัตว์น้ำในวันเดียว โทร 02-3213-4470"},
+    en_addr: "4F Lotte World Mall, 300 Olympic-ro, Songpa-gu, Seoul" },
+  { id: 'blackbelt-coex', cat: 'family', art: 'family', region: 'seoul',
+    pop: 4, pose: {"ko": "짚라인·트램펄린 체험 순간을 안전선 밖에서 정면으로. 붐비는 시간에는 대기를 확인하고 찍어 주세요.", "en": "Shoot the zipline and trampoline moments head-on from outside the safety line. At busy times, check the queue before filming.", "th": "ถ่ายจังหวะซิปไลน์และแทรมโพลีนแบบตรง ๆ จากนอกเส้นปลอดภัย ช่วงคนแน่นควรดูคิวก่อนถ่าย"},
+    metro: { lines: ["9"], station: {"ko": "봉은사역 7번 출구 · 9m (도보 1분)", "en": "Bongeunsa Stn Exit 7 · 9m (1 min walk)", "th": "สถานีบงอึนซา ทางออก 7 · 9 ม. (เดิน 1 นาที)"} },
+    name: {"ko": "챔피언 더 블랙벨트 스타필드 코엑스몰", "en": "Champion The Black Belt Starfield COEX Mall", "th": "Champion The Black Belt สตาร์ฟิลด์ COEX"},
+    area: {"ko": "강남 · 삼성동 (스타필드 코엑스몰)", "en": "Gangnam · Samseong-dong (Starfield COEX Mall)", "th": "คังนัม · ซัมซองดง (สตาร์ฟิลด์ COEX)"},
+    addr: "서울 강남구 영동대로 513 스타필드 코엑스몰 B2",
+    hours: {"ko": "평일 11:00–21:00 · 주말 10:00–22:00", "en": "Weekdays 11:00–21:00 · weekends 10:00–22:00", "th": "วันธรรมดา 11:00–21:00 · สุดสัปดาห์ 10:00–22:00"},
+    tip: {"ko": "도전형 실내 놀이터! 요금은 어린이 평일 3시간 ₩23,000 · 주말 2시간 ₩26,000 · 보호자 ₩6,000. 🧦 어린이 미끄럼 방지 양말이 필수(현장 구매 가능)예요. 9호선 봉은사역 7번 출구에서 9m, 스타필드 코엑스몰 지하 2층이라 별마당도서관·아쿠아리움과 함께 안성맞춤이에요. 전화 02-6002-0970.", "en": "A challenge-style indoor playground! Kids ₩23,000 for 3h on weekdays · ₩26,000 for 2h on weekends · guardians ₩6,000. 🧦 Non-slip socks are required for kids (sold on site). 9m from Bongeunsa Stn Exit 7 (Line 9), B2 of Starfield COEX Mall — perfect with Starfield Library and the Aquarium right next door. Tel 02-6002-0970.", "th": "สนามเด็กเล่นในร่มแนวท้าทาย! ค่าเข้าเด็กวันธรรมดา 3 ชม. ₩23,000 · สุดสัปดาห์ 2 ชม. ₩26,000 · ผู้ปกครอง ₩6,000 🧦 เด็กต้องสวมถุงเท้ากันลื่น (ซื้อได้ที่หน้างาน) อยู่ห่างจากทางออก 7 สถานีบงอึนซา (สาย 9) เพียง 9 ม. ชั้น B2 ของ Starfield COEX Mall เหมาะไปต่อกับStarfield Libraryและพิพิธภัณฑ์สัตว์น้ำ โทร 02-6002-0970"},
+    en_addr: "B2 Starfield COEX Mall, 513 Yeongdong-daero, Gangnam-gu, Seoul" },
 ];
 
 /* ==== hotspots-guides.js ==== */
@@ -6104,6 +6224,7 @@ var HSP_ART_SVG = {
   beauty: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14l12 32 32 12-32 12-12 32-12-32-32-12 32-12z" fill="currentColor"/></svg>',
   food: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M16 58h88a44 44 0 0 1-88 0z" fill="currentColor"/><path d="M38 40c0-10 12-10 12-20M62 40c0-10 12-10 12-20" stroke="currentColor" stroke-width="6" fill="none" stroke-linecap="round"/></svg>',
   experience: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 16c22 0 38 16 38 38 0 28-20 50-38 50S22 82 22 54c0-22 16-38 38-38z" fill="none" stroke="currentColor" stroke-width="9"/><circle cx="46" cy="52" r="5.5" fill="currentColor"/><circle cx="74" cy="52" r="5.5" fill="currentColor"/><path d="M44 74c9 9 23 9 32 0" stroke="currentColor" stroke-width="7" fill="none" stroke-linecap="round"/></svg>',
+  family: '<svg viewBox="0 0 120 120" aria-hidden="true"><circle cx="44" cy="40" r="14" fill="currentColor"/><circle cx="78" cy="46" r="11" fill="currentColor"/><path d="M18 96c0-17 12-28 26-28s26 11 26 28z" fill="currentColor"/><path d="M60 96c0-13 9-22 20-22s20 9 20 22z" fill="currentColor"/></svg>',
   kdrama: '<svg viewBox="0 0 120 120" aria-hidden="true"><rect x="16" y="52" width="88" height="46" rx="8" fill="currentColor"/><path d="M16 46l10-22 22 9-8 17zM54 36l22-13 14 14-18 12z" fill="currentColor" opacity=".8"/></svg>',
   other: '<svg viewBox="0 0 120 120" aria-hidden="true"><path d="M60 14a34 34 0 0 1 34 34c0 24-34 58-34 58S26 72 26 48a34 34 0 0 1 34-34z" fill="currentColor"/><circle cx="60" cy="48" r="12" fill="#fff" opacity=".85"/></svg>'
 };
@@ -8951,10 +9072,10 @@ if (document.readyState === 'loading') document.addEventListener('DOMContentLoad
 
 </script>
 <!-- [2026-12-27] 카카오 클러스터 지도 모듈 (spots-data → kakao-map-section 순서) -->
-<script src="spots-data.js?v=1240"></script>
+<script src="spots-data.js?v=1241"></script>
 <script>window.IAMREGENT_NAVER_MAP_KEY = 'zcf7ytuta2'; window.IAMREGENT_KAKAO_GEOCODE_KEY = '36105e9897b8d635c781b17520186ad8';</script>
 <script src="kakao-map-section.js?v=1238" data-naver-key="zcf7ytuta2"></script>
-<script src="phase3-planner.js?v=p11"></script>
+<script src="phase3-planner.js?v=p12"></script>
 <script id="rs-regentstyle-js">
 /* ============================================================
    [2026-12-29] I am Trip Regent — 리젠트 스타일 로컬 시안 스크립트

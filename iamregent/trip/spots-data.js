@@ -5,8 +5,8 @@
    · 날짜: 2027-01-01 (눈 볼 수 있는 곳 8곳: 눈썰매장 4 + 스키장 4 추가) */
 (function (w) {
   w.IAMREGENT_MAP_DATA = {
- "version": "2027-01-01",
- "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층) + 2026-12-31 겨울 핫플 4곳(BT21 LOVE HOUSE · 서울광장 스케이트장 · 서울빛초롱축제 · 올리브영 뷰티 맨션 성수) · YTN서울타워 개명 · 2026-12-31 #54576 지도 링크 전수 복구(네이버=검증된 장소 entry · 카카오=좌표 link/map · 구글=좌표 query) + 2027-01-01 겨울 눈 볼 수 있는 곳 8곳(눈썰매장 4: 뚝섬·여의도 한강공원·서울랜드·에버랜드 스노우 버스터 / 스키장 4: 비발디파크·엘리시안 강촌·곤지암·지산포레스트)",
+ "version": "2027-01-02",
+ "source": "work/trip-deploy-32-1229 (base 2026-12-29 26곳 + 홍대 클럽 6곳) + region 필드 (work/trip-region-map-1229) + 운명전쟁49 권역 3곳 (areaOnly · 2026-12-30) · Club 라벨 개칭 + LV 더 플레이스 서울(cafe) + 운명전쟁49 천안·대전 권역 2곳 (areaOnly · 2026-12-30 #51721 #51739) + 2026-12-30 #51841 소요시간·성격·식사 배지 메타(durMin/actType/meal) 전 38곳 · LV 카페 두 곳 이름 구분(청담 메종 서울 / 명동 신세계 본점 더 리저브 4층) + 2026-12-31 겨울 핫플 4곳(BT21 LOVE HOUSE · 서울광장 스케이트장 · 서울빛초롱축제 · 올리브영 뷰티 맨션 성수) · YTN서울타워 개명 · 2026-12-31 #54576 지도 링크 전수 복구(네이버=검증된 장소 entry · 카카오=좌표 link/map · 구글=좌표 query) + 2027-01-01 겨울 눈 볼 수 있는 곳 8곳(눈썰매장 4: 뚝섬·여의도 한강공원·서울랜드·에버랜드 스노우 버스터 / 스키장 4: 비발디파크·엘리시안 강촌·곤지암·지산포레스트) + 2027-01-02 #59489 #59500 #59519 가족·키즈 4곳(헬로키티 애플카페 명동 · 챔피언1250X 용산 · 챔피언 더 블랙벨트 잠실·코엑스)",
  "coords": "maps geocode · Kakao Map source · OSM Nominatim · Google Maps · 2026-12-29",
  "cats": [
   {
@@ -57,6 +57,16 @@
     "ko": "체험",
     "en": "Experiences",
     "th": "กิจกรรม"
+   }
+  },
+  {
+   "k": "family",
+   "ico": "👨‍👩‍👧‍👦",
+   "color": "#16A34A",
+   "label": {
+    "ko": "아이·가족",
+    "en": "Family & Kids",
+    "th": "เด็กและครอบครัว"
    }
   },
   {
@@ -1994,9 +2004,141 @@
    "coordSource": "Kakao Map place 10774645 (37.21678, 127.34518) · 2027-01-01",
    "durMin": 420,
    "actType": "activity"
+  },
+  {
+   "id": "hellokitty-myeongdong",
+   "cat": "family",
+   "catColor": "#16A34A",
+   "stars": 5,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "헬로키티 애플카페 명동",
+    "en": "Hello Kitty Apple Cafe Myeongdong",
+    "th": "Hello Kitty Apple Cafe เมียงดง"
+   },
+   "area": {
+    "ko": "명동 · 명동6길",
+    "en": "Myeongdong · Myeongdong 6-gil",
+    "th": "เมียงดง · เมียงดง 6-gil"
+   },
+   "addr": "서울 중구 명동6길 15 1, 2층",
+   "addrEn": "1–2F, 15 Myeongdong 6-gil, Jung-gu, Seoul",
+   "lat": 37.562608,
+   "lng": 126.98446,
+   "zone": "junggu",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/1977189535",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%ED%97%AC%EB%A1%9C%ED%82%A4%ED%8B%B0%20%EC%95%A0%ED%94%8C%EC%B9%B4%ED%8E%98%20%EB%AA%85%EB%8F%99,37.562608,126.98446",
+   "mapName": "헬로키티 애플카페 명동",
+   "naverUrl": "https://map.naver.com/p/entry/place/1295420328",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.562608,126.98446",
+   "addrSource": "trip index.html familyKidsGuide 2027-01-02 (#59489 #59500 #59519)",
+   "coordSource": "Kakao Map place 1977189535 (37.562608, 126.98446) · 2027-01-02",
+   "durMin": 90,
+   "actType": "cafe"
+  },
+  {
+   "id": "champion1250x-yongsan",
+   "cat": "family",
+   "catColor": "#16A34A",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "챔피언1250X 아이파크몰 용산점",
+    "en": "Champion 1250X IPark Mall Yongsan",
+    "th": "Champion 1250X สาขาไอพาร์ค มอลล์ ยงซาน"
+   },
+   "area": {
+    "ko": "용산 · 한강로 (아이파크몰)",
+    "en": "Yongsan · Hangangno (IPark Mall)",
+    "th": "ยงซาน · ฮันกังโน (ไอพาร์ค มอลล์)"
+   },
+   "addr": "서울 용산구 한강대로23길 55 아이파크몰 리빙파크 6층",
+   "addrEn": "6F Living Park, IPark Mall, 55 Hangang-daero 23-gil, Yongsan-gu, Seoul",
+   "lat": 37.528865,
+   "lng": 126.964508,
+   "zone": "etc",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/1233580600",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%B1%94%ED%94%BC%EC%96%B81250X%20%EC%95%84%EC%9D%B4%ED%8C%8C%ED%81%AC%EB%AA%B0%20%EC%9A%A9%EC%82%B0%EC%A0%90,37.528865,126.964508",
+   "mapName": "챔피언1250X 아이파크몰 용산점",
+   "naverUrl": "https://map.naver.com/p/entry/place/1482067679",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.528865,126.964508",
+   "addrSource": "trip index.html familyKidsGuide 2027-01-02 (#59489 #59500 #59519)",
+   "coordSource": "Kakao Map place 1233580600 (37.528865, 126.964508) · 2027-01-02",
+   "durMin": 180,
+   "actType": "activity"
+  },
+  {
+   "id": "blackbelt-jamsil",
+   "cat": "family",
+   "catColor": "#16A34A",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "챔피언 더 블랙벨트 롯데월드몰 잠실점",
+    "en": "Champion The Black Belt Lotte World Mall Jamsil",
+    "th": "Champion The Black Belt สาขาโลต์เวิลด์มอลล์ จัมซิล"
+   },
+   "area": {
+    "ko": "송파 · 잠실 (롯데월드몰)",
+    "en": "Songpa · Jamsil (Lotte World Mall)",
+    "th": "ซงพา · จัมซิล (โลต์เวิลด์มอลล์)"
+   },
+   "addr": "서울 송파구 올림픽로 300 롯데월드몰 4층",
+   "addrEn": "4F Lotte World Mall, 300 Olympic-ro, Songpa-gu, Seoul",
+   "lat": 37.51424,
+   "lng": 127.10486,
+   "zone": "etc",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/30260730",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%B1%94%ED%94%BC%EC%96%B8%20%EB%8D%94%20%EB%B8%94%EB%9E%99%EB%B2%A8%ED%8A%B8%20%EB%A1%AF%EB%8D%B0%EC%9B%94%EB%93%9C%EB%AA%B0%20%EC%9E%A0%EC%8B%A4%EC%A0%90,37.51424,127.10486",
+   "mapName": "챔피언 더 블랙벨트 롯데월드몰 잠실점",
+   "naverUrl": "https://map.naver.com/p/entry/place/1024358105",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.51424,127.10486",
+   "addrSource": "trip index.html familyKidsGuide 2027-01-02 (#59489 #59500 #59519)",
+   "coordSource": "Kakao Map place 30260730 (37.51424, 127.10486) · 2027-01-02",
+   "durMin": 180,
+   "actType": "activity"
+  },
+  {
+   "id": "blackbelt-coex",
+   "cat": "family",
+   "catColor": "#16A34A",
+   "stars": 4,
+   "ai": false,
+   "best": false,
+   "name": {
+    "ko": "챔피언 더 블랙벨트 스타필드 코엑스몰",
+    "en": "Champion The Black Belt Starfield COEX Mall",
+    "th": "Champion The Black Belt สตาร์ฟิลด์ COEX"
+   },
+   "area": {
+    "ko": "강남 · 삼성동 (스타필드 코엑스몰)",
+    "en": "Gangnam · Samseong-dong (Starfield COEX Mall)",
+    "th": "คังนัม · ซัมซองดง (สตาร์ฟิลด์ COEX)"
+   },
+   "addr": "서울 강남구 영동대로 513 스타필드 코엑스몰 B2",
+   "addrEn": "B2 Starfield COEX Mall, 513 Yeongdong-daero, Gangnam-gu, Seoul",
+   "lat": 37.512774,
+   "lng": 127.058788,
+   "zone": "gangnam",
+   "region": "seoul",
+   "kakaoUrl": "https://place.map.kakao.com/1730982059",
+   "kakaoToUrl": "https://map.kakao.com/link/to/%EC%B1%94%ED%94%BC%EC%96%B8%20%EB%8D%94%20%EB%B8%94%EB%9E%99%EB%B2%A8%ED%8A%B8%20%EC%8A%A4%ED%83%80%ED%95%84%EB%93%9C%20%EC%BD%94%EC%97%91%EC%8A%A4%EB%AA%B0,37.512774,127.058788",
+   "mapName": "챔피언 더 블랙벨트 스타필드 코엑스몰",
+   "naverUrl": "https://map.naver.com/p/entry/place/1797385628",
+   "googleUrl": "https://www.google.com/maps/search/?api=1&query=37.512774,127.058788",
+   "addrSource": "trip index.html familyKidsGuide 2027-01-02 (#59489 #59500 #59519)",
+   "coordSource": "Kakao Map place 1730982059 (37.512774, 127.058788) · 2027-01-02",
+   "durMin": 180,
+   "actType": "activity"
   }
  ],
- "count": 50,
+ "count": 54,
  "metaLegend": {
   "durMin": "추천 체류 시간(분) — 일정 플래너 하루 시간 예산 계산에 사용",
   "actType": "photo(📸 포토스팟) · activity(🎭 체험·액티비티) · shopping(🛍️ 쇼핑) · cafe(☕ 카페) · food(🍽️ 식사) · club(🎧 클럽) · fortune(🔮 방송 권역)",

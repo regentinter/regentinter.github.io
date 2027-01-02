@@ -515,7 +515,7 @@
   }
   function durOfNode(n) {
     var d = +n.durMin; if (d > 0) return d;
-    var fb = { bts: 45, cafe: 60, beauty: 45, food: 60, experience: 90, kdrama: 30, nightlife: 120, fortune: 60, other: 45 };
+    var fb = { bts: 45, cafe: 60, beauty: 45, food: 60, experience: 90, family: 120, kdrama: 30, nightlife: 120, fortune: 60, other: 45 };
     return fb[n.cat] || 45;
   }
   /* Day 1(도착일): 주간 06–22 → 최대 3~4곳 · 5시간 이내 / 심야 22–06 → 최대 1~2곳 · 2.5시간 이내
@@ -1030,7 +1030,7 @@
       /* [2027-01-01 #56086 #56091] 이전 장소 → 이곳 이동 추정 연결선 (🚇 약 N분 (예상) / 또는 🚕 약 N분 · N.Nkm) */
       html += tlMoveHTML(s.fromPrevM, i === 0);
       html += '<div class="pl-row2 pl-stop" data-pl-stop="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '" data-pl-t0="' + trow.a + '" data-pl-t1="' + trow.e + '" data-pl-dur="' + trow.d + '">' +
-        '<span class="pl-ic" aria-hidden="true">' + (s.cat === 'bts' ? '💜' : (s.cat === 'food' ? '🍽️' : (s.cat === 'beauty' ? '💄' : (s.cat === 'cafe' ? '☕' : (s.cat === 'experience' ? '🎭' : '📍'))))) + '</span>' +
+        '<span class="pl-ic" aria-hidden="true">' + (s.cat === 'bts' ? '💜' : (s.cat === 'food' ? '🍽️' : (s.cat === 'beauty' ? '💄' : (s.cat === 'cafe' ? '☕' : (s.cat === 'experience' ? '🎭' : (s.cat === 'family' ? '👨‍👩‍👧‍👦' : '📍')))))) + '</span>' +
         '<div class="pl-tx"><span class="pl-time" data-pl-time="1"><b>' + fmtHM(trow.a) + ' – ' + fmtHM(trow.e) + '</b><small>' + h(tf(T('tlStay'), { t: fmtDurTotal(trow.d) })) + '</small></span>' +
         '<b>' + h(hl(s.name)) + '</b><small>' + h(hl(s.area)) + ' · ' + h(distTxt) + '</small>' +
         plMetaHTML(s) +
@@ -1064,7 +1064,7 @@
   function plOptionalHTML(p) {
     var opts = p.optional || [], eats = p.extraEats || [];
     if (!opts.length && !eats.length) return '';
-    var icoOf = function (c) { return c === 'bts' ? '💜' : (c === 'food' ? '🍽️' : (c === 'beauty' ? '💄' : (c === 'cafe' ? '☕' : (c === 'experience' ? '🎭' : (c === 'nightlife' ? '🎧' : (c === 'fortune' ? '🔮' : '📍')))))); };
+    var icoOf = function (c) { return c === 'bts' ? '💜' : (c === 'food' ? '🍽️' : (c === 'beauty' ? '💄' : (c === 'cafe' ? '☕' : (c === 'experience' ? '🎭' : (c === 'nightlife' ? '🎧' : (c === 'fortune' ? '🔮' : (c === 'family' ? '👨‍👩‍👧‍👦' : '📍'))))))); };
     var rows = opts.map(function (s) {
       return '<div class="pl-row2 pl-stop pl-opt" data-pl-opt="' + h(s.id) + '" data-pl-must="' + (s.must ? '1' : '0') + '">' +
         '<span class="pl-ic" aria-hidden="true">' + icoOf(s.cat) + '</span>' +
