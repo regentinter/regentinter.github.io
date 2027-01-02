@@ -2,7 +2,7 @@
 <html lang="th">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover, interactive-widget=resizes-content">
 <meta name="theme-color" content="#F4F5F7">
 <meta name="color-scheme" content="light">
 <title>I am Trip Regent — Korea Travel Guide</title>
@@ -454,6 +454,31 @@ html[lang="ko"] .tfoot-brand b{font-weight:700}
 .hsp-done b,.hsp-login b{font-size:15px;color:var(--ink);line-height:1.45;word-break:keep-all}
 .hsp-done p,.hsp-login p{margin:0;font-size:12px;color:#4B5563;line-height:1.6}
 .hsp-done .req-submit,.hsp-login .req-submit{width:100%}
+/* [2027-01-02 #61069 #61080] post modal — 사진 최대 5장 · 지도 링크 1탭 · 키보드 하단 여백 */
+#hotspotPostOv .sheet{padding-bottom:max(28px, calc(env(safe-area-inset-bottom) + 16px))}
+#hpForm{padding-bottom:max(24px, env(safe-area-inset-bottom))}
+.hsp-photo-count{float:right;font-size:10.5px;font-weight:700;color:var(--muted);letter-spacing:0}
+.hsp-photos{display:flex;flex-wrap:wrap;gap:8px;align-items:stretch}
+.hsp-ptile{position:relative;flex:0 0 auto;width:84px;height:84px;border-radius:12px;overflow:hidden;border:1px solid var(--blue-line);background:var(--blue-soft)}
+.hsp-ptile.is-cover{border-color:var(--blue)}
+.hsp-ptile img{width:100%;height:100%;object-fit:cover;display:block}
+.hsp-pcover{position:absolute;left:4px;top:4px;z-index:2;background:var(--blue);color:#fff;font-size:10.5px;font-weight:800;padding:2px 7px;border-radius:999px;line-height:1.3}
+.hsp-px{position:absolute;right:4px;top:4px;z-index:2;border:0;background:rgba(17,24,39,.78);color:#fff;width:24px;height:24px;border-radius:50%;font-size:12px;line-height:1;cursor:pointer;display:flex;align-items:center;justify-content:center;font-family:inherit;padding:0}
+.hsp-px:hover{background:#111827}
+.hsp-padd{flex:0 0 auto;width:84px;height:84px;border-radius:12px;border:1.5px dashed var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;font-size:11px;font-weight:800;cursor:pointer;text-align:center;line-height:1.25;padding:4px}
+.hsp-padd:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hsp-photo-hint{font-size:10.5px;color:var(--muted);line-height:1.45;display:block}
+.hsp-map-tools{display:flex;flex-wrap:wrap;gap:6px}
+.hsp-map-btn{flex:1 1 auto;display:inline-flex;align-items:center;justify-content:center;gap:4px;border:1px solid var(--blue-line);background:var(--blue-soft);color:var(--blue-dark);font-size:11.5px;font-weight:800;padding:9px 8px;border-radius:10px;cursor:pointer;font-family:inherit;line-height:1.25;white-space:nowrap}
+.hsp-map-btn:hover{background:var(--blue);color:#fff;border-color:var(--blue)}
+.hsp-map-btn.hsp-map-open{background:#fff;color:#374151;border-color:var(--line)}
+.hsp-map-btn.hsp-map-open:hover{background:#111827;color:#fff;border-color:#111827}
+.hsp-map-hint{font-size:11px;font-weight:700;color:#166534;line-height:1.45;display:none}
+.hsp-map-hint.on{display:block}
+.hsp-pgal{position:absolute;inset:0;display:flex;width:100%;height:100%;overflow-x:auto;scroll-snap-type:x mandatory;-webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hsp-pgal::-webkit-scrollbar{display:none}
+.hsp-pgal img{position:static;inset:auto;flex:0 0 100%;width:100%;height:100%;object-fit:cover;scroll-snap-align:start}
+.hsp-pcount{position:absolute;right:8px;top:8px;z-index:2;background:rgba(17,24,39,.72);color:#fff;font-size:10.5px;font-weight:800;padding:3px 8px;border-radius:999px;line-height:1.2}
 
 /* toast */
 .toast{position:fixed;left:50%;bottom:calc(28px + env(safe-area-inset-bottom));transform:translate(-50%,14px);background:rgba(16,24,40,.95);color:#fff;font-size:12.5px;font-weight:800;padding:10px 16px;border-radius:999px;z-index:95;opacity:0;pointer-events:none;transition:opacity .18s ease,transform .18s ease;max-width:88vw;text-align:center}
@@ -4348,7 +4373,7 @@ html[lang="th"] .ftk .t-th{display:revert}
 <div class="toast" id="toast"></div>
 
 <script>window.REGENT_AUTH={brand:'iamregent'};</script>
-<script src="../regent-auth.js?v=3" defer></script>
+<script src="../regent-auth.js?v=4" defer></script>
 <script>
 /* ==== trip-core.js ==== */
 /* ============================================================
@@ -6087,7 +6112,8 @@ var HSP_POSTS_LOADED = false;
 var HSP_POSTS_ERR = false;
 var HSP_POST_STATE = 'form';   /* login | form | done */
 var HSP_RATING = 5;
-var HSP_PHOTO_BLOB = null, HSP_PHOTO_EXT = 'webp';
+var HSP_PHOTOS = [];            /* [2027-01-02 #61080] 최대 5장 — [{blob,ext,w,h,size,url}] · [0] = 대표 */
+var HSP_PHOTO_MAX = 5;
 var HSP_FORM = { place: '', cat: 'bts', area: '', comment: '', map: '' };
 var hspClient = null, hspClientPromise = null;
 
@@ -6119,9 +6145,14 @@ var HSP_UI = {
   loginBtn: { ko: '로그인 / 회원가입', en: 'Sign in / Join', th: 'เข้าสู่ระบบ / สมัครสมาชิก' },
   close: { ko: '닫기', en: 'Close', th: 'ปิด' },
   formLead: { ko: '다녀온 곳의 사진과 한 줄 후기를 남겨 주세요. 관리자 확인 후 곧 공개됩니다.', en: 'Add a photo and one-line review of a place you visited. It goes live after an admin check.', th: 'ใส่รูปและรีวิวสั้น ๆ ของสถานที่ที่ไปมา จะแสดงหลังผู้ดูแลตรวจสอบ' },
-  fPhoto: { ko: '사진 첨부 (선택 · 권장)', en: 'Photo (optional · recommended)', th: 'รูปภาพ (ไม่บังคับ · แนะนำ)' },
+  fPhoto: { ko: '사진 첨부 (선택 · 최대 5장)', en: 'Photo (optional · up to 5)', th: 'รูปภาพ (ไม่บังคับ · สูงสุด 5 รูป)' },
   fPick: { ko: '사진 선택', en: 'Choose photo', th: 'เลือกรูป' },
-  fPickHint: { ko: '최대 1000px · WebP 자동 압축(200KB 이하)', en: 'Auto-resized to 1000px · WebP under 200KB', th: 'ย่อขนาดไม่เกิน 1000px · บีบเป็น WebP ใต้ 200KB' },
+  fPhotoAdd: { ko: '사진 추가', en: 'Add photo', th: 'เพิ่มรูป' },
+  fPhotoCover: { ko: '대표', en: 'Cover', th: 'ปก' },
+  fPhotoDel: { ko: '사진 삭제', en: 'Remove photo', th: 'ลบรูป' },
+  fPhotoAlt: { ko: '첨부한 사진', en: 'Attached photo', th: 'รูปที่แนบ' },
+  fPhotoWork: { ko: '사진 준비 중…', en: 'Preparing photos…', th: 'กำลังเตรียมรูป…' },
+  fPickHint: { ko: '사진 최대 5장 · 한 장당 최대 1000px · WebP 자동 압축(200KB 이하)', en: 'Up to 5 photos · each auto-resized to 1000px · WebP under 200KB', th: 'สูงสุด 5 รูป · ย่อรูปไม่เกิน 1000px · บีบเป็น WebP ใต้ 200KB' },
   fPlace: { ko: '장소명 *', en: 'Place name *', th: 'ชื่อสถานที่ *' },
   fPlacePh: { ko: '예: 디올 성수 / 유정식당', en: 'e.g. Dior Seongsu / Yujeong Restaurant', th: 'เช่น Dior Seongsu / ยูจองซิกดัง' },
   fCat: { ko: '카테고리 *', en: 'Category *', th: 'หมวดหมู่ *' },
@@ -6132,6 +6163,11 @@ var HSP_UI = {
   fCommentPh: { ko: '어땠나요? 꿀팁도 좋아요 (최대 300자)', en: 'How was it? Tips welcome (max 300)', th: 'เป็นยังไงบ้าง? แชร์ทิปได้ (ไม่เกิน 300 ตัวอักษร)' },
   fMap: { ko: '지도 링크 (선택 · https://만)', en: 'Map link (optional · https:// only)', th: 'ลิงก์แผนที่ (ไม่บังคับ · เฉพาะ https://)' },
   fMapPh: { ko: 'https://map.kakao.com/...', en: 'https://map.kakao.com/...', th: 'https://map.kakao.com/...' },
+  fMapNaver: { ko: '네이버지도 찾기', en: 'Find on Naver Map', th: 'ค้นหาบน Naver Map' },
+  fMapKakao: { ko: '카카오맵 찾기', en: 'Find on KakaoMap', th: 'ค้นหาบน KakaoMap' },
+  fMapOpen: { ko: '미리 열어 확인', en: 'Open to check', th: 'เปิดตรวจสอบ' },
+  fMapToolsAria: { ko: '지도 링크 자동 만들기', en: 'Create a map link automatically', th: 'สร้างลิงก์แผนที่อัตโนมัติ' },
+  fMapFilled: { ko: '지도 링크를 채웠어요. ‘미리 열어 확인’으로 맞는 곳인지 확인해 보세요.', en: 'Map link filled in. Tap “Open to check” to make sure it is the right place.', th: 'ใส่ลิงก์แผนที่แล้ว กด “เปิดตรวจสอบ” เพื่อดูว่าใช่ที่ที่ถูกต้องไหม' },
   submit: { ko: '후기 올리기', en: 'Submit review', th: 'ส่งรีวิว' },
   working: { ko: '올리는 중…', en: 'Submitting…', th: 'กำลังส่ง…' },
   formNote: { ko: '로그인한 회원 계정으로 접수돼요. 승인 전에는 나에게만 “승인 대기 중”으로 보여요.', en: 'Submitted under your member account. Until approved, only you see it marked “Pending approval”.', th: 'ส่งด้วยบัญชีสมาชิกของคุณ ก่อนอนุมัติจะมีแค่คุณที่เห็นสถานะ “รอการอนุมัติ”' },
@@ -6143,6 +6179,9 @@ var HSP_UI = {
   errMap: { ko: '지도 링크는 https:// 로 시작해야 해요.', en: 'The map link must start with https://', th: 'ลิงก์แผนที่ต้องขึ้นต้นด้วย https://' },
   errRating: { ko: '별점(1~5)을 선택해 주세요.', en: 'Please pick a rating (1–5).', th: 'กรุณาเลือกคะแนน (1–5)' },
   errPhoto: { ko: '이미지 파일만 올릴 수 있어요.', en: 'Only image files can be uploaded.', th: 'อัปโหลดได้เฉพาะไฟล์รูปภาพ' },
+  errPhotoMax: { ko: '사진은 최대 5장까지 올릴 수 있어요.', en: 'You can add up to 5 photos.', th: 'เพิ่มรูปได้สูงสุด 5 รูป' },
+  errMapPlace: { ko: '먼저 장소명을 입력해 주세요.', en: 'Please enter the place name first.', th: 'กรุณากรอกชื่อสถานที่ก่อน' },
+  errMapEmpty: { ko: '먼저 지도 링크를 만들거나 입력해 주세요.', en: 'Create or enter a map link first.', th: 'กรุณาสร้างหรือใส่ลิงก์แผนที่ก่อน' },
   errSend: { ko: '접수에 실패했어요. 잠시 후 다시 시도해 주세요.', en: 'Could not submit. Please try again.', th: 'ส่งไม่สำเร็จ กรุณาลองใหม่อีกครั้ง' },
   errRls: { ko: '로그인 상태를 확인한 뒤 다시 시도해 주세요.', en: 'Please check your sign-in and try again.', th: 'กรุณาตรวจสอบการเข้าสู่ระบบแล้วลองใหม่' },
   essTitle: { ko: '한국 출발 전 필수 준비물', en: 'Korea Trip Essentials', th: 'ของจำเป็นก่อนบินไปเกาหลี' },
@@ -6505,19 +6544,37 @@ function hspCommunityHTML() {
 }
 function hspFmtDate(iso) { try { var d = new Date(iso); var p = function (n) { return (n < 10 ? '0' : '') + n; }; return d.getFullYear() + '.' + p(d.getMonth() + 1) + '.' + p(d.getDate()); } catch (e) { return ''; } }
 function hspStars(n) { var s = ''; for (var i = 0; i < 5; i++) s += i < n ? '★' : '☆'; return s; }
+function hspPostImgs(p) {
+  /* [2027-01-02 #61080] 사진 최대 5장 — photo_urls / photo_data_urls 배열 우선, 옛 단일 컬럼 폴백 */
+  var out = [];
+  var u = (p && Array.isArray(p.photo_urls)) ? p.photo_urls : [];
+  var d = (p && Array.isArray(p.photo_data_urls)) ? p.photo_data_urls : [];
+  var n = Math.max(u.length, d.length);
+  for (var i = 0; i < n && out.length < 5; i++) { var x = u[i] || d[i]; if (x && typeof x === 'string') out.push(x); }
+  if (!out.length) { var one = p && (p.photo_url || p.photo_data_url || ''); if (one) out.push(one); }
+  return out;
+}
 function hspPostHTML(p) {
   var u = hspUser();
   var mine = !!(u && p.user_id === u.id);
   var cat = hspCat(p.category);
-  var img = p.photo_url || p.photo_data_url || '';
-  var ph = img ? '<img src="' + esc(img) + '" alt="' + esc(p.place_name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">' : '';
+  var imgs = hspPostImgs(p);
+  var img = imgs[0] || '';
+  var ph = '';
+  if (imgs.length > 1) {
+    ph = '<div class="hsp-pgal" role="group" aria-label="' + esc(p.place_name) + '">' + imgs.map(function (src, i) {
+      return '<img src="' + esc(src) + '" alt="' + esc(p.place_name) + ' ' + (i + 1) + '/' + imgs.length + '" loading="lazy" decoding="async" onerror="this.remove()">';
+    }).join('') + '</div><span class="hsp-pcount">🖼 ' + imgs.length + '</span>';
+  } else if (img) {
+    ph = '<img src="' + esc(img) + '" alt="' + esc(p.place_name) + '" loading="lazy" decoding="async" onerror="this.parentNode.classList.add(\'noimg\');this.remove()">';
+  }
   var pending = (mine && !p.is_approved) ? '<span class="hsp-pending">⏳ ' + esc(hl(HSP_UI.pending)) + '</span>' : '';
   var meta = [p.author_name || '', p.area ? p.area : '', hspFmtDate(p.created_at)].filter(function (x) { return !!x; }).join(' · ');
   var acts = '';
   if (p.map_url && /^https:\/\//i.test(p.map_url)) acts += '<a class="hsp-pmaplink" href="' + esc(p.map_url) + '" target="_blank" rel="noopener">🗺️ ' + esc(hl(HSP_UI.viewMap)) + '</a>';
   if (mine) acts += '<button type="button" class="hsp-pdel" onclick="hspDeletePost(\'' + esc(p.id) + '\')">🗑 ' + esc(hl(HSP_UI.del)) + '</button>';
   return '<article class="hsp-post' + (mine && !p.is_approved ? ' hsp-post-pending' : '') + '">' +
-    '<div class="hsp-post-photo' + (img ? '' : ' noimg') + '">' + ph + '<span class="hsp-post-cat">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span>' + pending + '</div>' +
+    '<div class="hsp-post-photo' + (img ? '' : ' noimg') + (imgs.length > 1 ? ' hsp-multi' : '') + '">' + ph + '<span class="hsp-post-cat">' + cat.ico + ' ' + esc(hl(cat.label)) + '</span>' + pending + '</div>' +
     '<div class="hsp-post-body"><div class="hsp-post-top"><span class="hsp-post-stars" aria-label="' + p.rating + ' / 5">' + hspStars(p.rating) + '</span></div>' +
     '<b class="hsp-post-place">' + esc(p.place_name) + '</b><p class="hsp-post-comment">' + esc(p.comment) + '</p>' +
     '<div class="hsp-post-meta">' + esc(meta) + '</div>' + (acts ? '<div class="hsp-post-acts">' + acts + '</div>' : '') + '</div></article>';
@@ -6538,7 +6595,7 @@ function hspLoadPosts(force) {
   if (force) { HSP_POSTS_LOADED = false; HSP_POSTS_ERR = false; hspRenderPosts(); }
   hspSb().then(function (sb) {
     var q = sb.from('hotspot_posts')
-      .select('id,user_id,author_name,place_name,category,area,rating,comment,map_url,photo_url,photo_data_url,is_approved,created_at')
+      .select('id,user_id,author_name,place_name,category,area,rating,comment,map_url,photo_url,photo_data_url,photo_urls,photo_data_urls,is_approved,created_at')
       .eq('is_hidden', false)
       .order('created_at', { ascending: false })
       .limit(60);
@@ -6560,7 +6617,7 @@ function hspOpenPost() {
   var u = hspUser();
   HSP_POST_STATE = u ? 'form' : 'login';
   HSP_RATING = 5;
-  HSP_PHOTO_BLOB = null;
+  hspRevokePhotos();
   hspResetForm();
   hspRenderPostModal();
   openOv('hotspotPostOv');
@@ -6591,14 +6648,12 @@ function hspRenderPostModal() {
   var opts = HSP_CATS.map(function (c) { return '<option value="' + c.k + '"' + (HSP_FORM.cat === c.k ? ' selected' : '') + '>' + c.ico + ' ' + esc(hl(c.label)) + '</option>'; }).join('');
   var stars = '';
   for (var i = 1; i <= 5; i++) stars += '<button type="button" class="hsp-star' + (i <= HSP_RATING ? ' on' : '') + '" onclick="hspStar(' + i + ')" aria-label="' + i + '">★</button>';
-  var prev = HSP_PHOTO_BLOB ? '<img src="" alt="preview">' : '<span aria-hidden="true">📷</span>';
   b.innerHTML = '<p class="req-lead">' + esc(hl(HSP_UI.formLead)) + '</p>' +
     '<form class="form hsp-pform" id="hpForm" onsubmit="return hspSubmitPost(event)">' +
-      '<label class="fl" for="hpFile">' + esc(hl(HSP_UI.fPhoto)) + '</label>' +
-      '<div class="hsp-photo-row"><div class="hsp-photo-prev" id="hpPrev">' + prev + '</div>' +
-      '<div class="hsp-photo-side"><label class="hsp-file-btn" for="hpFile">📷 ' + esc(hl(HSP_UI.fPick)) + '</label>' +
-      '<input id="hpFile" type="file" accept="image/*" onchange="hspPickPhoto(this)" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
-      '<small id="hpFileMeta">' + esc(hl(HSP_UI.fPickHint)) + '</small></div></div>' +
+      '<label class="fl" for="hpFile">' + esc(hl(HSP_UI.fPhoto)) + ' <span class="hsp-photo-count" id="hpPhotoCount">' + HSP_PHOTOS.length + '/' + HSP_PHOTO_MAX + '</span></label>' +
+      '<div class="hsp-photos" id="hpPhotos">' + hspPhotoStripHtml() + '</div>' +
+      '<input id="hpFile" type="file" accept="image/*" multiple onchange="hspPickPhoto(this)" style="position:absolute;left:-9999px;width:1px;height:1px;opacity:0">' +
+      '<small class="hsp-photo-hint" id="hpFileMeta">' + esc(hl(HSP_UI.fPickHint)) + '</small>' +
       '<label class="fl" for="hpPlace">' + esc(hl(HSP_UI.fPlace)) + '</label>' +
       '<input id="hpPlace" type="text" maxlength="80" oninput="hspSnap()" placeholder="' + esc(hl(HSP_UI.fPlacePh)) + '" value="' + esc(HSP_FORM.place) + '">' +
       '<div class="row2"><div style="display:flex;flex-direction:column;gap:4px"><label class="fl" for="hpCat">' + esc(hl(HSP_UI.fCat)) + '</label>' +
@@ -6611,11 +6666,68 @@ function hspRenderPostModal() {
       '<textarea id="hpComment" maxlength="300" rows="3" oninput="hspSnap();hspCount()" placeholder="' + esc(hl(HSP_UI.fCommentPh)) + '">' + esc(HSP_FORM.comment) + '</textarea>' +
       '<label class="fl" for="hpMap">' + esc(hl(HSP_UI.fMap)) + '</label>' +
       '<input id="hpMap" type="url" maxlength="300" oninput="hspSnap()" placeholder="' + esc(hl(HSP_UI.fMapPh)) + '" value="' + esc(HSP_FORM.map) + '">' +
+      '<div class="hsp-map-tools" role="group" aria-label="' + esc(hl(HSP_UI.fMapToolsAria)) + '">' +
+        '<button type="button" class="hsp-map-btn" id="hpMapNaver" onclick="hspMapFill(\'naver\')">🗺️ ' + esc(hl(HSP_UI.fMapNaver)) + '</button>' +
+        '<button type="button" class="hsp-map-btn" id="hpMapKakao" onclick="hspMapFill(\'kakao\')">🗺️ ' + esc(hl(HSP_UI.fMapKakao)) + '</button>' +
+        '<button type="button" class="hsp-map-btn hsp-map-open" id="hpMapOpen" onclick="hspMapOpen()">↗ ' + esc(hl(HSP_UI.fMapOpen)) + '</button>' +
+      '</div>' +
+      '<small class="hsp-map-hint" id="hpMapHint" aria-live="polite"></small>' +
       '<div class="err" id="hpErr"></div>' +
       '<button class="req-submit" type="submit" id="hpSubmit">' + esc(hl(HSP_UI.submit)) + '</button>' +
       '<p class="req-note">' + esc(hl(HSP_UI.formNote)) + '</p>' +
     '</form>';
-  if (HSP_PHOTO_PREVIEW && el('hpPrev')) el('hpPrev').innerHTML = '<img src="' + HSP_PHOTO_PREVIEW + '" alt="preview">';
+}
+
+/* ---------------- [2027-01-02 #61080] 사진 최대 5장 ---------------- */
+function hspPhotoStripHtml() {
+  var t = '';
+  HSP_PHOTOS.forEach(function (p, i) {
+    t += '<div class="hsp-ptile' + (i === 0 ? ' is-cover' : '') + '">' +
+      '<img src="' + esc(p.url) + '" alt="' + esc(hl(HSP_UI.fPhotoAlt) + ' ' + (i + 1)) + '">' +
+      (i === 0 ? '<span class="hsp-pcover">' + esc(hl(HSP_UI.fPhotoCover)) + '</span>' : '') +
+      '<button type="button" class="hsp-px" onclick="hspPhotoRemove(' + i + ')" aria-label="' + esc(hl(HSP_UI.fPhotoDel) + ' ' + (i + 1)) + '">✕</button>' +
+    '</div>';
+  });
+  if (HSP_PHOTOS.length < HSP_PHOTO_MAX) {
+    t += '<label class="hsp-padd" for="hpFile" role="button"><span aria-hidden="true">' + (HSP_PHOTOS.length ? '＋' : '📷') + '</span><span>' + esc(hl(HSP_PHOTOS.length ? HSP_UI.fPhotoAdd : HSP_UI.fPick)) + '</span></label>';
+  }
+  return t;
+}
+function hspRefreshPhotoUI() {
+  var box = el('hpPhotos'); if (box) box.innerHTML = hspPhotoStripHtml();
+  var cnt = el('hpPhotoCount'); if (cnt) cnt.textContent = HSP_PHOTOS.length + '/' + HSP_PHOTO_MAX;
+}
+function hspRevokePhotos() {
+  HSP_PHOTOS.forEach(function (p) { try { if (p && p.url) URL.revokeObjectURL(p.url); } catch (e) {} });
+  HSP_PHOTOS = [];
+}
+function hspPhotoRemove(i) {
+  if (!(i >= 0 && i < HSP_PHOTOS.length)) return;
+  try { URL.revokeObjectURL(HSP_PHOTOS[i].url); } catch (e) {}
+  HSP_PHOTOS.splice(i, 1);
+  hspErr('');
+  hspRefreshPhotoUI();
+}
+
+/* ---------------- [2027-01-02 #61069] 지도 링크 1탭 자동 채우기 (무료 검색 링크 · API 과금 0) ---------------- */
+function hspMapFill(kind) {
+  hspSnap();
+  var place = clean(HSP_FORM.place), area = clean(HSP_FORM.area);
+  if (!place) { hspErr(hl(HSP_UI.errMapPlace)); var p0 = el('hpPlace'); if (p0) p0.focus(); return; }
+  var q = area ? (area + ' ' + place) : place;
+  var url = (kind === 'kakao' ? 'https://map.kakao.com/link/search/' : 'https://map.naver.com/p/search/') + encodeURIComponent(q);
+  var inp = el('hpMap'); if (inp) inp.value = url;
+  HSP_FORM.map = url;
+  hspErr('');
+  var hint = el('hpMapHint'); if (hint) { hint.textContent = hl(HSP_UI.fMapFilled); hint.classList.add('on'); }
+}
+function hspMapOpen() {
+  hspSnap();
+  var url = clean(HSP_FORM.map);
+  if (!url) { hspErr(hl(HSP_UI.errMapEmpty)); return; }
+  if (!/^https:\/\//i.test(url)) { hspErr(hl(HSP_UI.errMap)); var inp = el('hpMap'); if (inp) inp.focus(); return; }
+  hspErr('');
+  try { window.open(url, '_blank', 'noopener'); } catch (e) {}
 }
 function hspLoginClick() { try { RegentAuth.open('login'); } catch (e) {} }
 function hspAfterDone() {
@@ -6632,42 +6744,63 @@ function hspStar(n) {
 function hspCount() { var c = el('hpComment'), n = el('hpCount'); if (c && n) n.textContent = c.value.length + '/300'; }
 function hspErr(m) { var e = el('hpErr'); if (e) { e.textContent = m; if (m) e.classList.add('on'); else e.classList.remove('on'); } }
 
-var HSP_PHOTO_PREVIEW = '';
-function hspPickPhoto(inp) {
-  var f = inp.files && inp.files[0]; if (!f) return;
-  if (!/^image\//.test(f.type || '')) { hspErr(hl(HSP_UI.errPhoto)); return; }
-  hspErr('');
-  var fr = new FileReader();
-  fr.onload = function () {
-    var img = new Image();
-    img.onload = function () {
-      try {
-        var MAX = 1000, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
-        if (w >= h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
-        else if (h > w && h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
-        var c = document.createElement('canvas'); c.width = w; c.height = h;
-        c.getContext('2d').drawImage(img, 0, 0, w, h);
-        var qs = [0.82, 0.7, 0.58, 0.46, 0.36], qi = 0, mime = 'image/webp';
-        (function next() {
-          c.toBlob(function (blob) {
-            if (!blob) { if (mime === 'image/webp') { mime = 'image/jpeg'; qi = 0; return next(); } hspErr(hl(HSP_UI.errPhoto)); return; }
-            if (mime === 'image/webp' && blob.type && blob.type.indexOf('webp') === -1) { mime = 'image/jpeg'; qi = 0; return next(); }
-            if (blob.size > 200 * 1024 && qi < qs.length - 1) { qi++; return next(); }
-            if (blob.size > 300 * 1024) { hspErr(hl(HSP_UI.errPhoto)); return; }
-            HSP_PHOTO_BLOB = blob;
-            HSP_PHOTO_EXT = blob.type.indexOf('png') > -1 ? 'png' : (blob.type.indexOf('jpeg') > -1 ? 'jpg' : 'webp');
-            try { if (HSP_PHOTO_PREVIEW) URL.revokeObjectURL(HSP_PHOTO_PREVIEW); } catch (e) {}
-            HSP_PHOTO_PREVIEW = URL.createObjectURL(blob);
-            var pv = el('hpPrev'); if (pv) pv.innerHTML = '<img src="' + HSP_PHOTO_PREVIEW + '" alt="preview">';
-            var meta = el('hpFileMeta'); if (meta) meta.textContent = Math.round(blob.size / 1024) + ' KB · ' + w + '×' + h + ' · ' + (HSP_PHOTO_EXT || 'webp').toUpperCase();
-          }, mime, qs[qi]);
-        })();
-      } catch (e) { hspErr(hl(HSP_UI.errPhoto)); }
+function hspCompressFile(f) {
+  return new Promise(function (resolve) {
+    if (!/^image\//.test(f.type || '')) { resolve(null); return; }
+    var fr = new FileReader();
+    fr.onload = function () {
+      var img = new Image();
+      img.onload = function () {
+        try {
+          var MAX = 1000, w = img.naturalWidth || img.width, h = img.naturalHeight || img.height;
+          if (w >= h && w > MAX) { h = Math.round(h * MAX / w); w = MAX; }
+          else if (h > w && h > MAX) { w = Math.round(w * MAX / h); h = MAX; }
+          var c = document.createElement('canvas'); c.width = w; c.height = h;
+          c.getContext('2d').drawImage(img, 0, 0, w, h);
+          var qs = [0.82, 0.7, 0.58, 0.46, 0.36], qi = 0, mime = 'image/webp';
+          (function next() {
+            c.toBlob(function (blob) {
+              if (!blob) { if (mime === 'image/webp') { mime = 'image/jpeg'; qi = 0; return next(); } resolve(null); return; }
+              if (mime === 'image/webp' && blob.type && blob.type.indexOf('webp') === -1) { mime = 'image/jpeg'; qi = 0; return next(); }
+              if (blob.size > 200 * 1024 && qi < qs.length - 1) { qi++; return next(); }
+              if (blob.size > 300 * 1024) { resolve(null); return; }
+              var ext = blob.type.indexOf('png') > -1 ? 'png' : (blob.type.indexOf('jpeg') > -1 ? 'jpg' : 'webp');
+              resolve({ blob: blob, ext: ext, w: w, h: h });
+            }, mime, qs[qi]);
+          })();
+        } catch (e) { resolve(null); }
+      };
+      img.onerror = function () { resolve(null); };
+      img.src = fr.result;
     };
-    img.onerror = function () { hspErr(hl(HSP_UI.errPhoto)); };
-    img.src = fr.result;
-  };
-  fr.readAsDataURL(f);
+    fr.onerror = function () { resolve(null); };
+    fr.readAsDataURL(f);
+  });
+}
+function hspPickPhoto(inp) {
+  var files = Array.prototype.slice.call((inp && inp.files) || []);
+  try { if (inp) inp.value = ''; } catch (e) {}
+  if (!files.length) return;
+  hspErr('');
+  var room = HSP_PHOTO_MAX - HSP_PHOTOS.length;
+  if (room <= 0) { hspErr(hl(HSP_UI.errPhotoMax)); return; }
+  var picked = files.slice(0, room), skipped = files.length - picked.length;
+  var meta = el('hpFileMeta'); if (meta) meta.textContent = hl(HSP_UI.fPhotoWork);
+  var chain = Promise.resolve(), bad = 0;
+  picked.forEach(function (f) {
+    chain = chain.then(function () {
+      return hspCompressFile(f).then(function (r) {
+        if (!r) { bad++; return; }
+        HSP_PHOTOS.push({ blob: r.blob, ext: r.ext, w: r.w, h: r.h, size: r.blob.size, url: URL.createObjectURL(r.blob) });
+        hspRefreshPhotoUI();
+      });
+    });
+  });
+  chain.then(function () {
+    var m = el('hpFileMeta'); if (m) m.textContent = hl(HSP_UI.fPickHint);
+    if (bad) hspErr(hl(HSP_UI.errPhoto));
+    else if (skipped) hspErr(hl(HSP_UI.errPhotoMax));
+  });
 }
 function hspBlobToDataUrl(blob) {
   return new Promise(function (res, rej) { var fr = new FileReader(); fr.onload = function () { res(String(fr.result || '')); }; fr.onerror = rej; fr.readAsDataURL(blob); });
@@ -6684,31 +6817,38 @@ function hspSubmitPost(ev) {
   if (map && !/^https:\/\//i.test(map)) { hspErr(hl(HSP_UI.errMap)); if (el('hpMap')) el('hpMap').focus(); return false; }
   if (!(HSP_RATING >= 1 && HSP_RATING <= 5)) { hspErr(hl(HSP_UI.errRating)); return false; }
   var btn = el('hpSubmit'); if (btn) { btn.disabled = true; btn.textContent = hl(HSP_UI.working); }
-  var blob = HSP_PHOTO_BLOB, ext = HSP_PHOTO_EXT || 'webp';
+  var photos = HSP_PHOTOS.slice();
   hspSb().then(function (sb) {
     return sb.auth.getSession().then(function (r) {
       var sess = r && r.data && r.data.session;
       if (!sess || !sess.user) throw { hspLogin: true };
       var uid = sess.user.id;
-      var photoP = Promise.resolve({ url: null, dataUrl: null });
-      if (blob) {
-        var path = uid + '/' + Date.now() + '-' + Math.random().toString(36).slice(2, 8) + '.' + ext;
-        photoP = sb.storage.from('hotspot-photos').upload(path, blob, { contentType: blob.type || 'image/webp', upsert: false, cacheControl: '31536000' }).then(function (up) {
+      /* [2027-01-02 #61080] 사진 최대 5장 — 각각 Storage 업로드, 실패한 칸만 data URL 폴백 (배열 index 유지) */
+      var photoP = Promise.all(photos.map(function (ph, idx) {
+        if (!ph || !ph.blob) return Promise.resolve({ url: null, dataUrl: null });
+        var path = uid + '/' + Date.now() + '-' + idx + '-' + Math.random().toString(36).slice(2, 8) + '.' + (ph.ext || 'webp');
+        return sb.storage.from('hotspot-photos').upload(path, ph.blob, { contentType: ph.blob.type || 'image/webp', upsert: false, cacheControl: '31536000' }).then(function (up) {
           if (!up.error) return { url: sb.storage.from('hotspot-photos').getPublicUrl(path).data.publicUrl, dataUrl: null };
-          return hspBlobToDataUrl(blob).then(function (d) { return { url: null, dataUrl: (d.length <= 260000 ? d : null) }; }, function () { return { url: null, dataUrl: null }; });
+          return hspBlobToDataUrl(ph.blob).then(function (d) { return { url: null, dataUrl: (d.length <= 260000 ? d : null) }; }, function () { return { url: null, dataUrl: null }; });
         }, function () { return { url: null, dataUrl: null }; });
-      }
-      return photoP.then(function (ph) {
+      }));
+      return photoP.then(function (phs) {
         var nmP = sb.from('profiles').select('full_name').eq('id', uid).maybeSingle().then(function (pr) { return pr && !pr.error && pr.data ? pr.data.full_name : null; }, function () { return null; });
         return nmP.then(function (nm) {
           var email = sess.user.email || '';
           var meta = sess.user.user_metadata || {};
           var fallback = email ? (email.split('@')[0].slice(0, 3) + '***') : 'Guest';
           var author = (nm && String(nm).trim()) ? String(nm).trim() : ((meta.full_name && String(meta.full_name).trim()) || fallback);
+          var urls = phs.map(function (x) { return x.url || null; });
+          var durls = phs.map(function (x) { return x.dataUrl || null; });
+          var hasUrl = urls.some(Boolean), hasData = durls.some(Boolean);
           var row = {
             user_id: uid, author_name: author.slice(0, 40), place_name: place.slice(0, 80), category: cat,
             area: area ? area.slice(0, 40) : null, rating: HSP_RATING, comment: comment.slice(0, 300),
-            map_url: map || null, photo_url: ph.url, photo_data_url: ph.dataUrl, is_approved: false, is_hidden: false
+            map_url: map || null,
+            photo_url: urls[0] || null, photo_data_url: durls[0] || null,
+            photo_urls: hasUrl ? urls : null, photo_data_urls: hasData ? durls : null,
+            is_approved: false, is_hidden: false
           };
           return sb.from('hotspot_posts').insert(row).select('id').single();
         });
@@ -6717,9 +6857,7 @@ function hspSubmitPost(ev) {
   }).then(function (res) {
     if (res && res.error) throw res.error;
     HSP_POST_STATE = 'done';
-    HSP_PHOTO_BLOB = null;
-    try { if (HSP_PHOTO_PREVIEW) URL.revokeObjectURL(HSP_PHOTO_PREVIEW); } catch (e) {}
-    HSP_PHOTO_PREVIEW = '';
+    hspRevokePhotos();
     hspResetForm();
     hspRenderPostModal();
     hspLoadPosts(true);
@@ -6740,11 +6878,21 @@ function hspDeletePost(id) {
   hspSb().then(function (sb) {
     return sb.from('hotspot_posts').delete().eq('id', id).eq('user_id', u.id).then(function (res) {
       if (res && res.error) throw res.error;
-      var url = item && item.photo_url;
-      if (url && url.indexOf('/hotspot-photos/') > -1) {
-        var p = url.split('/hotspot-photos/')[1].split('?')[0];
-        try { var d = decodeURIComponent(p); sb.storage.from('hotspot-photos').remove([d]).then(function () {}, function () {}); } catch (e) {}
+      /* [2027-01-02 #61080] 사진 최대 5장 — photo_urls + 옛 photo_url 의 Storage 파일 전부 삭제 */
+      var urls = [];
+      if (item) {
+        if (Array.isArray(item.photo_urls)) urls = urls.concat(item.photo_urls);
+        if (item.photo_url) urls.push(item.photo_url);
       }
+      var paths = [];
+      urls.forEach(function (url) {
+        if (typeof url !== 'string' || url.indexOf('/hotspot-photos/') === -1) return;
+        var p = url.split('/hotspot-photos/')[1].split('?')[0];
+        if (!p) return;
+        try { p = decodeURIComponent(p); } catch (e) {}
+        if (paths.indexOf(p) === -1) paths.push(p);
+      });
+      if (paths.length) sb.storage.from('hotspot-photos').remove(paths).then(function () {}, function () {});
       toast(hl(HSP_UI.deleted));
       hspLoadPosts(true);
     });

@@ -111,6 +111,9 @@
   var modalView = 'login'; /* login | signup | account */
   var busy = false;
   var lastNotice = '';
+  var autoCloseTimer = null;   /* [2027-01-02 #61049] 저장 성공 → 0.75초 뒤 자동 닫힘 타이머 */
+  var savedFlash = false;      /* 프로필 저장 완료(초록 배너) 표시 중 */
+  var openerFocus = null;      /* 모달을 연 요소 — 닫을 때 포커스 복귀 */
 
   function getLang() {
     var l = '';
@@ -166,9 +169,9 @@
       '#rgaOv .rga-bd{position:fixed;inset:0;background:rgba(15,23,42,.55)}',
       '#rgaOv .rga-dlg{position:relative;width:100%;max-width:460px;max-height:calc(100dvh - 32px);display:flex;flex-direction:column;background:#fff;border-radius:18px;box-shadow:0 24px 80px rgba(15,23,42,.35);padding:22px 20px 18px;margin:auto}',
       '#rgaOv #rgaContent{overflow-y:auto;min-height:0;flex:1 1 auto;padding-right:2px}',
-      '#rgaOv .rga-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:transparent;font-size:22px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%}',
+      '#rgaOv .rga-x{position:absolute;top:10px;right:12px;width:34px;height:34px;border:0;background:transparent;font-size:22px;line-height:1;color:#64748b;cursor:pointer;border-radius:50%;z-index:5}',
       '#rgaOv .rga-x:hover{background:#f1f5f9;color:#0f172a}',
-      '#rgaOv .rga-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--rga-c1);opacity:.85;margin-bottom:4px}',
+      '#rgaOv .rga-eyebrow{font-size:10.5px;font-weight:700;letter-spacing:.14em;color:var(--rga-c1);opacity:.85;margin-bottom:4px;padding-right:40px}',
       '#rgaOv h2.rga-h{font-size:21px;font-weight:800;color:#0f172a;margin:0 0 4px;letter-spacing:-.01em}',
       '#rgaOv .rga-sub{font-size:12.5px;color:#64748b;margin:0 0 14px;line-height:1.55}',
       '#rgaOv .rga-tabs{display:flex;gap:6px;background:#f1f5f9;border-radius:12px;padding:4px;margin-bottom:14px}',
@@ -233,7 +236,7 @@
     overlay.addEventListener('click', function (ev) {
       if (ev.target && ev.target.closest && ev.target.closest('[data-rga-close]')) close();
       var tab = ev.target && ev.target.closest && ev.target.closest('[data-rga-tab]');
-      if (tab) { modalView = tab.getAttribute('data-rga-tab'); lastNotice = ''; render(); }
+      if (tab) { modalView = tab.getAttribute('data-rga-tab'); lastNotice = ''; savedFlash = false; clearAutoClose(); render(); }
       if (ev.target && ev.target.closest && ev.target.closest('[data-rga-login-open]')) { modalView = 'login'; render(); }
     });
     return overlay;
@@ -243,6 +246,9 @@
     ensureDom();
     if (view === 'account' && !currentUser) view = 'login';
     modalView = view || (currentUser ? 'account' : 'login');
+    clearAutoClose();
+    savedFlash = false;
+    try { openerFocus = (document.activeElement && !overlay.contains(document.activeElement)) ? document.activeElement : null; } catch (e) { openerFocus = null; }
     overlay.classList.add('open');
     overlay.setAttribute('aria-hidden', 'false');
     document.body.style.overflow = 'hidden';
@@ -251,11 +257,32 @@
   }
   function close() {
     if (!overlay) return;
+    clearAutoClose();
+    savedFlash = false;
     overlay.classList.remove('open');
     overlay.setAttribute('aria-hidden', 'true');
     document.body.style.overflow = '';
+    try { if (openerFocus && document.contains(openerFocus) && openerFocus.focus) openerFocus.focus({ preventScroll: true }); } catch (e) {}
+    openerFocus = null;
   }
   function isOpen() { return !!(overlay && overlay.classList.contains('open')); }
+  function clearAutoClose() { if (autoCloseTimer) { clearTimeout(autoCloseTimer); autoCloseTimer = null; } }
+  /* [2027-01-02 #61049] 저장 성공 → 초록 배너를 0.75초 보여 준 뒤 자동 닫힘 → 원래 화면(다녀온 곳 올리기 등)으로 복귀
+     · 그 사이 사용자가 X/배경/Esc 로 닫았으면 close() 가 타이머를 지워 중복 동작 없음
+     · 에러일 때는 이 함수를 부르지 않음 → 절대 닫지 않음 */
+  function scheduleAutoClose() {
+    clearAutoClose();
+    autoCloseTimer = setTimeout(function () {
+      autoCloseTimer = null;
+      if (isOpen() && modalView === 'account' && savedFlash && !busy) close();
+    }, 750);
+  }
+  /* [2027-01-02 #61049] 계정 언어가 바뀌었으면 닫힌 뒤 화면 언어에도 반영 — 사이트 자체 setLang() 우선 */
+  function applySavedLocale(loc, prevLoc) {
+    var applied = false;
+    try { if (typeof window.setLang === 'function') { window.setLang(loc, true); applied = true; } } catch (e) {}
+    try { window.dispatchEvent(new CustomEvent('regentauth:locale', { detail: { locale: loc, prev: prevLoc, applied: applied } })); } catch (e) {}
+  }
 
   /* ---------------- render ---------------- */
   function render() {
@@ -322,7 +349,7 @@
         '</div>' +
         '<label class="rga-lb" for="rgaPfLocale">' + esc(L('localeLbl')) + '</label>' +
         '<select class="rga-in" id="rgaPfLocale"><option value="th"' + (loc === 'th' ? ' selected' : '') + '>ไทย (TH)</option><option value="en"' + (loc === 'en' ? ' selected' : '') + '>English (EN)</option><option value="ko"' + (loc === 'ko' ? ' selected' : '') + '>한국어 (KR)</option></select>' +
-        '<div id="rgaPfMsg">' + noticeHtml() + '</div>' +
+        '<div id="rgaPfMsg" aria-live="polite">' + (savedFlash ? '<div class="rga-msg ok" role="status">' + esc(L('saved')) + '</div>' : noticeHtml()) + '</div>' +
         '<button class="rga-btn" type="submit" id="rgaPfSave">' + esc(L('save')) + '</button>' +
         '</form></div>' +
       (isSam ? '<div class="rga-sec"><h3>' + esc(L('warrantySec')) + '</h3><p class="rga-lead">' + esc(L('warrantyLead')) + '</p>' +
@@ -380,6 +407,7 @@
         if (res.error) throw res.error;
         setUser(res.data && res.data.user ? res.data.user : null);
         busy = false;
+        savedFlash = false; clearAutoClose();
         if (res.data && res.data.session) { modalView = 'account'; lastNotice = null; render(); } else { render(); }
       }).catch(function (e) {
         busy = false;
@@ -417,6 +445,7 @@
           busy = false;
           if (res.error) throw res.error;
           if (res.data && res.data.session) {
+            savedFlash = false; clearAutoClose();
             setUser(res.data.user); modalView = 'account'; lastNotice = null; render();
           } else {
             lastNotice = { type: 'ok', text: L('signupOkMail') };
@@ -453,21 +482,35 @@
       var nm = ((document.getElementById('rgaPfName') || {}).value || '').trim();
       var ph = ((document.getElementById('rgaPfPhone') || {}).value || '').trim();
       var loc = (document.getElementById('rgaPfLocale') || {}).value || 'th';
+      var md0 = currentUser.user_metadata || {};
+      var prevLoc = (currentProfile && currentProfile.locale) || md0.locale || getLang();
+      clearAutoClose(); savedFlash = false; clearMsg('rgaPfMsg');
       busy = true;
+      var saveBtn = document.getElementById('rgaPfSave'); if (saveBtn) saveBtn.disabled = true;
       client().then(function (c) {
         return c.from('profiles').update({ full_name: nm, phone: ph, locale: loc }).eq('id', currentUser.id);
       }).then(function (res) {
         busy = false;
+        if (saveBtn) saveBtn.disabled = false;
         if (res.error) throw res.error;
         if (currentProfile) { currentProfile.full_name = nm; currentProfile.phone = ph; currentProfile.locale = loc; }
+        else { currentProfile = { full_name: nm, phone: ph, locale: loc }; }
+        savedFlash = true;
         setMsg('rgaPfMsg', 'ok', L('saved'));
-      }).catch(function (e) { busy = false; setMsg('rgaPfMsg', 'err', errText(e)); });
+        if (loc && loc !== prevLoc) applySavedLocale(loc, prevLoc);
+        scheduleAutoClose();
+      }).catch(function (e) {
+        busy = false; savedFlash = false; clearAutoClose();
+        if (saveBtn) saveBtn.disabled = false;
+        setMsg('rgaPfMsg', 'err', errText(e));
+      });
     });
     var lo = document.getElementById('rgaLogout');
     if (lo) lo.addEventListener('click', function () {
       client().then(function (c) { return c.auth.signOut(); }).then(function () {
+        savedFlash = false; clearAutoClose();
         setUser(null); currentProfile = null; modalView = 'login'; lastNotice = { type: 'info', text: L('loggedOut') }; render();
-      }).catch(function () { setUser(null); modalView = 'login'; render(); });
+      }).catch(function () { savedFlash = false; clearAutoClose(); setUser(null); modalView = 'login'; render(); });
     });
     var rp = document.getElementById('rgaResetPw2');
     if (rp) rp.addEventListener('click', function () {
