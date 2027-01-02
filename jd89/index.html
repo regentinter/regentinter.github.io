@@ -414,12 +414,10 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .acct{display:flex;align-items:center;gap:8px;background:#FAFAF7;border:1.5px solid var(--line);border-radius:14px;padding:9px 11px;margin-top:8px}
 .acct .at{flex:1;min-width:0;font-size:15px;font-weight:700;overflow-wrap:anywhere}
 .hall-list{display:flex;flex-direction:column;gap:6px;margin-top:8px}
-.hall{display:flex;align-items:center;gap:8px;border:1.5px solid var(--line);border-radius:14px;padding:8px 10px 8px 12px;min-height:52px}
+.hall{display:flex;flex-direction:column;align-items:stretch;gap:8px;border:1.5px solid var(--line);border-radius:16px;padding:10px 12px}
 .hall .hn{flex:1;min-width:0;font-size:15px;font-weight:800;overflow-wrap:anywhere}
 .hall .hn small{display:block;font-size:14px;font-weight:600;color:var(--muted)}
-.hall .ha{flex:none;display:flex;gap:6px}
-.hall .ha a{min-height:36px;display:inline-flex;align-items:center;border-radius:999px;padding:5px 10px;font-size:14px;font-weight:800;border:1.5px solid var(--line);background:#fff;white-space:nowrap}
-.hall .ha a.k{background:var(--yl);border-color:#111}
+.hall .ha{display:flex;width:100%}
 .wreath-box{background:#FAFAF7;border:1.5px solid var(--line);border-radius:16px;padding:12px;margin-top:9px}
 .wr-head{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .wr-head b{font-size:15.5px;font-weight:900}
@@ -725,6 +723,31 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .sheet-rules .rules-close{margin-top:14px}
 .receipt-box{flex-wrap:wrap}
 .receipt-box .file-btn{white-space:nowrap;flex:none}
+
+/* ============================================================
+   #59854 카카오맵 버튼 통일 (높이 52px · 공유하기와 균등 2열 · 로고 26~28px)
+   #59838 참석 여부 응답 후 자동 접힘 한 줄 요약 + [변경]
+   ============================================================ */
+.place-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;align-items:center;gap:8px;flex:1 1 100%}
+.kmap-btn{width:100%;min-width:110px;height:52px;border-radius:14px;background:#fff;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0;gap:0}
+.kmap-btn svg{width:26px;height:26px}
+.kmap-btn:active{background:var(--yl-soft)}
+.share-btn{width:100%;min-width:110px;height:52px;padding:0 12px;border-radius:14px;font-size:15px;gap:6px}
+.share-btn svg{width:22px;height:22px}
+.place-btns.big .kmap-btn{width:100%;height:52px;border-radius:14px}
+.place-btns.big .kmap-btn svg{width:28px;height:28px}
+.place-btns.big .share-btn{width:100%;height:52px;border-radius:14px;font-size:15px;padding:0 12px}
+.rsvp-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid #111;background:var(--yl-soft);border-radius:16px;padding:9px 10px 9px 14px;margin-top:8px}
+.rsvp-fold-t{font-size:15.5px;font-weight:800;color:#111;line-height:1.35;min-width:0}
+.rsvp-fold-t b{font-weight:900}
+.rsvp-change{flex:none;min-height:40px;padding:6px 16px;font-size:14.5px;font-weight:900}
+
+/* ---------- #59865 #59880 #59894 경조사 장례식장 리스트: 컴팩트 스크롤 상자 + 시·구·동 ---------- */
+.hall-scroll-wrap{margin-top:8px}
+.hall-scroll{max-height:300px;overflow-y:auto;-webkit-overflow-scrolling:touch;padding-right:4px;scrollbar-width:thin}
+.hall-scroll::-webkit-scrollbar{width:6px}
+.hall-scroll::-webkit-scrollbar-thumb{background:#CFCFC6;border-radius:999px}
+.hall-scroll-hint{margin-top:6px;font-size:14px;font-weight:800;color:#5C4A00;text-align:center;background:var(--yl-soft);border:1.5px solid var(--yl-line);border-radius:999px;padding:5px 10px}
 
 </style>
 </head>
@@ -1063,16 +1086,17 @@ function baseObits(){
 
 /* ---------- 사전 등록 장례식장 리스트 ---------- */
 var HALLS = [
-  { id:'h_samsung', name:'삼성서울병원 장례식장', area:'서울 강남', lat:37.4883, lng:127.0645 },
-  { id:'h_asan',    name:'서울아산병원 장례식장', area:'서울 송파', lat:37.5266, lng:127.1085 },
-  { id:'h_snu',     name:'서울대병원 장례식장', area:'서울 종로', lat:37.5795, lng:126.9990 },
-  { id:'h_severance', name:'세브란스병원 장례식장', area:'서울 신촌', lat:37.5623, lng:126.9409 },
-  { id:'h_cmc',     name:'서울성모병원 장례식장', area:'서울 반포', lat:37.5013, lng:126.9960 },
-  { id:'h_snubh',   name:'분당서울대병원 장례식장', area:'성남 분당', lat:37.3514, lng:127.1233 },
-  { id:'h_anm',     name:'고대안암병원 장례식장', area:'서울 안암', lat:37.5866, lng:127.0293 },
-  { id:'h_ewha',    name:'이대목동병원 장례식장', area:'서울 목동', lat:37.5266, lng:126.8725 },
-  { id:'h_khu',     name:'경희의료원 장례식장', area:'서울 회기', lat:37.5939, lng:127.0508 },
-  { id:'h_seongnam', name:'성남 시립장례문화원', area:'성남 수정', lat:37.4200, lng:127.1370 }
+  { id:'h_samsung', name:'삼성서울병원 장례식장', area:'강남구 일원동', lat:37.4883, lng:127.0645 },
+  { id:'h_asan',    name:'서울아산병원 장례식장', area:'송파구 풍납동', lat:37.5266, lng:127.1085 },
+  { id:'h_snu',     name:'서울대병원 장례식장', area:'종로구 연건동', lat:37.5795, lng:126.9990 },
+  { id:'h_severance', name:'세브란스병원 장례식장', area:'서대문구 신촌동', lat:37.5623, lng:126.9409 },
+  { id:'h_cmc',     name:'서울성모병원 장례식장', area:'서초구 반포동', lat:37.5013, lng:126.9960 },
+  { id:'h_gangnamsev', name:'강남세브란스병원(구 영동세브란스) 장례식장', area:'강남구 도곡동', road:'서울특별시 강남구 언주로 211', phone:'02-2019-4000', lat:37.4927, lng:127.0465 },
+  { id:'h_snubh',   name:'분당서울대병원 장례식장', area:'성남시 분당구 구미동', lat:37.3514, lng:127.1233 },
+  { id:'h_anm',     name:'고대안암병원 장례식장', area:'성북구 안암동', lat:37.5866, lng:127.0293 },
+  { id:'h_ewha',    name:'이대목동병원 장례식장', area:'양천구 목동', lat:37.5266, lng:126.8725 },
+  { id:'h_khu',     name:'경희의료원 장례식장', area:'동대문구 회기동', lat:37.5939, lng:127.0508 },
+  { id:'h_seongnam', name:'성남 시립장례문화원', area:'성남시 중원구 갈현동', lat:37.4200, lng:127.1370 }
 ];
 var HALL_FALLBACK = { id:'h_custom', name:'직접 입력 장례식장', area:'', lat:37.5665, lng:126.9780 };
 
@@ -1239,7 +1263,7 @@ var S = {
   me:{ name:ME.name, gi:'89회', classes:{ '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} } },
   myCard:null,
   rsvp:{ status:'미정', date:0, plusOne:false },
-  attend:{}, rides:{},
+  attend:{}, rsvpFold:{}, rides:{},
   meetCars:{ joined:{}, offer:null },
   clubs: baseClubs(),
   alerts:[ { id:'a1', text:'1월 정기모임 참석 투표를 1월 10일(일)까지 해 주세요', when:'오늘 09:00', to:'meeting' } ],
@@ -1983,8 +2007,20 @@ function attendanceHTML(evId, opt){
         : '<p class="fine" style="margin-top:7px">참석 여부를 누르면 인원이 바로 반영돼요.</p>')+
   '</div>';
 }
-/* 참석 여부 + 합승 바 한 묶음 (모든 일정 카드 공통) */
+/* ---------- 응답 후 자동 접힘 (#59838) — 한 줄 요약 + [변경] ---------- */
+function isRsvpFolded(evId){ return !!(myAttend(evId) && S.rsvpFold && S.rsvpFold[evId]); }
+function rsvpFoldSummaryHTML(evId){
+  var me = myAttend(evId);
+  var map = { '참석': { e:'✅', t:'참석으로 응답함' }, '미정': { e:'❓', t:'미정으로 응답함' }, '불참': { e:'❌', t:'불참으로 응답함' } };
+  var x = map[me] || { e:'', t: (me || '') + '(으)로 응답함' };
+  return '<div class="rsvp-fold" data-ev="'+evId+'">'+
+    '<span class="rsvp-fold-t">'+x.e+' <b>'+esc(x.t)+'</b></span>'+
+    '<button class="btn btn-line btn-sm rsvp-change" type="button" data-act="rsvpChange" data-ev="'+evId+'" aria-label="응답 변경 — 다시 펼치기">변경</button>'+
+  '</div>';
+}
+/* 참석 여부 + 합승 바 한 묶음 (모든 일정 카드 공통 · 응답 후 접힘) */
 function eventActionsHTML(evId, opt){
+  if(isRsvpFolded(evId)) return rsvpFoldSummaryHTML(evId);
   return attendanceHTML(evId, opt) + '<div style="margin-top:10px">' + carpoolBarHTML(evId) + '</div>';
 }
 
@@ -2073,6 +2109,7 @@ function renderMeeting(){
   var c = evCounts('meeting');
   var pct = Math.min(100, Math.round(c.going / MEETING.capacity * 100));
   var me = myAttend('meeting');
+  var folded = isRsvpFolded('meeting');
   var dateIdx = S.rsvp.date || 0;
   var hostLabel = host ? displayName(host) : '';
   return topbar('모임 일정', '일정 투표 · 카풀·합승 · N빵 정산') +
@@ -2090,22 +2127,24 @@ function renderMeeting(){
 
     '<div class="sect-card" id="meetingRsvp">'+
       '<div class="sect-title"><span class="ti">🗳️</span>일정 투표 · 참석 여부</div>'+
-      '<p class="fine">참석 여부를 누르면 인원이 실시간으로 바뀌고, 아래 <b>합승</b>이 열립니다.</p>'+
+      '<p class="fine">'+(folded ? '응답을 접어 두었어요 · <b>[변경]</b>을 누르면 응답·합승·일정 투표가 다시 펼쳐져요.' : '참석 여부를 누르면 인원이 실시간으로 바뀌고, 아래 <b>합승</b>이 열립니다. 응답 후에는 요약 한 줄로 접혀요.')+'</p>'+
       eventActionsHTML('meeting')+
-      '<p class="lb" style="display:block;font-size:14.5px;font-weight:800;color:#2E3034;margin:14px 0 0">가능한 날짜 선택 <span class="muted" style="font-weight:600">(1개)</span></p>'+
-      '<div class="date-chips">' + MEETING.dates.map(function(d, i){
-        return '<button class="date-chip'+(dateIdx===i?' on':'')+'" type="button" data-act="voteDate" data-i="'+i+'">'+esc(d)+'</button>';
-      }).join('') + '</div>'+
-      '<p class="fine" style="margin-top:8px">'+(me ? '내 일정 투표 · <b>'+esc(me)+'</b>' : '아직 응답 전이에요')+' · <b>'+esc(MEETING.dates[dateIdx])+'</b></p>'+
+      (folded ? '' :
+        '<p class="lb" style="display:block;font-size:14.5px;font-weight:800;color:#2E3034;margin:14px 0 0">가능한 날짜 선택 <span class="muted" style="font-weight:600">(1개)</span></p>'+
+        '<div class="date-chips">' + MEETING.dates.map(function(d, i){
+          return '<button class="date-chip'+(dateIdx===i?' on':'')+'" type="button" data-act="voteDate" data-i="'+i+'">'+esc(d)+'</button>';
+        }).join('') + '</div>'+
+        '<p class="fine" style="margin-top:8px">'+(me ? '내 일정 투표 · <b>'+esc(me)+'</b>' : '아직 응답 전이에요')+' · <b>'+esc(MEETING.dates[dateIdx])+'</b></p>')+
     '</div>'+
 
+    (folded ? '' :
     '<div class="sect-card" id="meetingCost">'+
       '<div class="sect-title"><span class="ti">💰</span>비용 · 정산</div>'+
       '<div class="kv"><span class="k">정원</span><span class="v">'+MEETING.capacity+'명 (현재 참석 '+c.going+'명)</span></div>'+
       '<div class="kv"><span class="k">예상 회비</span><span class="v">1인당 '+esc(MEETING.fee.replace('1인 ',''))+'</span></div>'+
       '<div class="kv"><span class="k">주최자</span><span class="v">총무 '+esc(hostLabel)+' · '+esc(MEETING.venue)+'</span></div>'+
       splitPanelHTML()+
-    '</div>'+
+    '</div>')+
 
   '</div>' + footerHTML();
 }
@@ -2228,6 +2267,7 @@ function clubCardHTML(cl){
   var open = !!S.ui.clubOpen[cl.id];
   var c = evCounts('club:'+cl.id);
   var ev = 'club:'+cl.id;
+  var foldedClub = isRsvpFolded(ev);
   var isOut = cl.type === '야외';
   return '<div class="club" data-club="'+cl.id+'" data-type="'+(isOut?'야외':'실내')+'">'+
     '<button class="club-head" type="button" data-act="clubToggle" data-id="'+cl.id+'" aria-expanded="'+(open?'true':'false')+'">'+
@@ -2252,8 +2292,9 @@ function clubCardHTML(cl){
          '<div style="margin-top:8px">'+placeBtns(cl.second, cl.secondLat, cl.secondLng, cl.second + (cl.secondAddr?' '+cl.secondAddr:''), {share:'['+cl.name+'] 2차 장소 '+cl.second})+'</div>'))+
       '<p class="fine" style="margin-top:10px">'+esc(cl.desc)+'</p>'+
       '<div style="margin-top:12px">'+eventActionsHTML(ev)+'</div>'+
-      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="clubEditToggle" data-id="'+cl.id+'">📣 일정·장소·2차 장소 올리기</button></div>'+
-      (S.ui.clubEdit[cl.id] ? clubUploadForm(cl) : '')+
+      (foldedClub ? '' :
+        '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="clubEditToggle" data-id="'+cl.id+'">📣 일정·장소·2차 장소 올리기</button></div>'+
+        (S.ui.clubEdit[cl.id] ? clubUploadForm(cl) : ''))+
     '</div>' : '')+
   '</div>';
 }
@@ -2586,6 +2627,7 @@ function wreathBoxHTML(ob){
 function obitCardHTML(ob){
   var done = !!S.obitDone[ob.id];
   var ended = obitExpired(ob);
+  var folded = !ended && isRsvpFolded('obit:'+ob.id);
   var badgeCls = ob.type === '부고' ? 'bg-red' : (ob.type === '예식' ? 'bg-yl' : 'bg-soft');
   return '<div class="ob'+(ob.urgent && !ended ? ' urgent' : '')+(ended ? ' ended' : '')+'" data-obit="'+ob.id+'"'+(ended ? ' data-ended="1"' : '')+'>'+
     '<div class="ob-top"><span class="badge '+badgeCls+'">'+(ob.type==='부고'?'🕯️ ':'🎉 ')+esc(ob.type)+'</span>'+
@@ -2603,12 +2645,14 @@ function obitCardHTML(ob){
     '<p class="fine" style="margin-top:6px">'+esc(ob.note)+'</p>'+
     (ended ? '' :
       '<p class="ob-sub" style="margin-top:12px">참석 여부 <span class="badge bg-line">'+(ob.type==='부고' ? '조문 · 참석' : (ob.type==='예식' ? '예식 · 참석' : '참석'))+'</span></p>'+
-      attendanceHTML('obit:'+ob.id)+
-      obitSlotsHTML(ob)+
-      '<div style="margin-top:12px">'+carpoolBarHTML('obit:'+ob.id)+'</div>')+
-    '<div class="btn-row" style="margin-top:10px"><button class="btn btn-sm '+(done?'btn-yl':'btn-line')+'" type="button" data-act="obitDone" data-id="'+ob.id+'">'+(done?'✓ '+esc(ob.doneLabel):esc(ob.doneLabel)+' 체크')+'</button>'+
-      '<button class="btn btn-line btn-sm" type="button" data-act="copyRibbon" data-id="'+ob.id+'">축하·조의 문구 복사</button></div>'+
-    wreathBoxHTML(ob)+
+      (folded ? rsvpFoldSummaryHTML('obit:'+ob.id) :
+        attendanceHTML('obit:'+ob.id)+
+        obitSlotsHTML(ob)+
+        '<div style="margin-top:12px">'+carpoolBarHTML('obit:'+ob.id)+'</div>'))+
+    (folded ? '' :
+      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-sm '+(done?'btn-yl':'btn-line')+'" type="button" data-act="obitDone" data-id="'+ob.id+'">'+(done?'✓ '+esc(ob.doneLabel):esc(ob.doneLabel)+' 체크')+'</button>'+
+        '<button class="btn btn-line btn-sm" type="button" data-act="copyRibbon" data-id="'+ob.id+'">축하·조의 문구 복사</button></div>'+
+      wreathBoxHTML(ob))+
   '</div>';
 }
 function obitExpireLabel(ob){
@@ -2619,10 +2663,16 @@ function obitExpireLabel(ob){
   }catch(e){ return ''; }
 }
 function allHalls(){ return HALLS.concat(S.hallsCustom); }
+function hallAreaText(h){
+  var parts = [h.area || '직접 입력'];
+  if(h.road) parts.push(h.road);
+  if(h.phone) parts.push('☎ ' + h.phone);
+  return parts.join(' · ');
+}
 function hallRowHTML(h){
-  var addr = h.name + ' ' + (h.area || '');
-  return '<div class="hall"><span class="hn">'+esc(h.name)+'<small>'+esc(h.area||'직접 입력')+'</small></span><span class="ha">'+
-    placeBtns(h.name, h.lat, h.lng, addr)+'</span></div>';
+  var addr = h.name + ' ' + (h.area || '') + (h.road ? ' (' + h.road + ')' : '');
+  return '<div class="hall" data-hall="'+esc(h.id)+'"><span class="hn">'+esc(h.name)+'<small>'+esc(hallAreaText(h))+'</small></span><span class="ha">'+
+    placeBtns(h.name + (h.road ? ' ' + h.road : ''), h.lat, h.lng, addr, { share:'[' + h.name + '] ' + hallAreaText(h) })+'</span></div>';
 }
 function renderObit(){
   var admin = S.prefs.role === 'admin';
@@ -2641,8 +2691,8 @@ function renderObit(){
       '<span class="sw-state" aria-hidden="true">'+(admin?'ON':'OFF')+'</span><span class="sw" aria-hidden="true"></span></button>'+
     (S.obits.map(obitCardHTML).join(''))+
     '<section class="sect" style="padding-left:0;padding-right:0;padding-top:22px"><div class="sec-head"><h2>🏥 사전 등록 장례식장 리스트</h2><span class="badge bg-soft">'+allHalls().length+'곳</span></div>'+
-      '<div class="card"><p class="fine">장례식장 이름 옆 <b>카카오맵 로고 버튼</b>을 누르면 카카오맵으로 정확한 장소가 열리고(차량·대중교통은 카카오맵 안에서 선택), 옆의 <b>공유하기</b>는 주소를 복사·공유합니다.</p>'+
-      '<div class="hall-list">'+allHalls().map(hallRowHTML).join('')+'</div>'+
+      '<div class="card"><p class="fine">장례식장 <b>'+allHalls().length+'곳</b>을 스크롤 상자에 담았어요 (약 3.5~4곳씩 보여요). 이름 옆 <b>카카오맵 로고 버튼</b>을 누르면 정확한 장소가 열리고, 옆의 <b>공유하기</b>는 주소를 복사·공유합니다.</p>'+
+      '<div class="hall-scroll-wrap"><div class="hall-list hall-scroll" aria-label="장례식장 리스트 스크롤 상자">'+allHalls().map(hallRowHTML).join('')+'</div><div class="hall-scroll-hint">↕ 안쪽에서 스크롤 · '+allHalls().length+'곳 모두 보기</div></div>'+
       '<div class="gonjo-input" style="margin-top:10px"><input class="inp" id="hallInput" type="text" placeholder="목록에 없는 장례식장 직접 입력" aria-label="장례식장 직접 입력">'+
       '<button class="btn btn-bk btn-sm" type="button" data-act="hallAdd">추가</button></div>'+
       (S.hallsCustom.length ? '<p class="fine" style="margin-top:8px">직접 추가한 곳 · '+S.hallsCustom.map(function(h){ return esc(h.name); }).join(', ')+'</p>' : '')+
@@ -3289,11 +3339,20 @@ function readImage(file, maxW, cb){
 /* ================= attendance / rides ================= */
 function actAttend(evId, v){
   S.attend[evId] = v;
-  if(v === '참석') S.ui.openRide[evId] = true;
+  if(!S.rsvpFold) S.rsvpFold = {};
+  S.rsvpFold[evId] = true;          /* 응답 후 자동 접힘 (#59838) */
+  S.ui.openRide[evId] = false;
   save(); refresh(true);
-  toast(v === '참석' ? '참석으로 응답했어요 · 바로 아래 합승에서 차편을 신청해 보세요' : (v + '(으)로 응답했어요'));
-  var el = document.querySelector('.ride[data-ev="'+evId+'"]');
+  var t = v === '참석' ? '✅ 참석으로 응답했어요' : (v === '미정' ? '❓ 미정으로 응답했어요' : '❌ 불참으로 응답했어요');
+  toast(t + ' · [변경]을 누르면 합승·시간대를 다시 열어요');
+  var el = document.querySelector('.rsvp-fold[data-ev="'+evId+'"]');
   if(el && el.scrollIntoView){ try{ el.scrollIntoView({block:'nearest'}); }catch(e){} }
+}
+function actRsvpChange(evId){
+  if(!S.rsvpFold) S.rsvpFold = {};
+  S.rsvpFold[evId] = false;
+  save(); refresh(true);
+  toast('응답·합승·상세 영역을 다시 펼쳤어요');
 }
 function actRideToggle(evId){ S.ui.openRide[evId] = !S.ui.openRide[evId]; save(); refresh(true); }
 function actRideJoin(evId, offerId){
@@ -3619,6 +3678,7 @@ function onClick(e){
     case 'bnGo': go(t.getAttribute('data-to'), t.getAttribute('data-param')); break;
     case 'gonjoAdd': actGonjoAdd(); break;
     case 'attend': actAttend(ev, t.getAttribute('data-v')); break;
+    case 'rsvpChange': actRsvpChange(ev); break;
     case 'voteDate': actVoteDate(t.getAttribute('data-i')); break;
     case 'rideToggle': actRideToggle(ev); break;
     case 'rideJoin': actRideJoin(ev, t.getAttribute('data-offer')); break;
@@ -3789,6 +3849,7 @@ function afterRender(){
 /* 저장된 옛 상태(이전 버전 localStorage)를 새 데이터 구조로 부드럽게 이전 */
 function normalizeState(){
   if(!S.obitSlots) S.obitSlots = {};
+  if(!S.rsvpFold) S.rsvpFold = {};
   if(!S.split) S.split = { total:0, acct:'', receipt:null, extra:[], out:[], paid:{}, shareTxt:'' };
   var base = baseClubs();
   (S.clubs || []).forEach(function(c){
