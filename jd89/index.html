@@ -458,6 +458,18 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .teacher-box p{font-size:14.5px;font-weight:600;color:#4A3E00;margin-top:2px}
 .myclass-chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:9px}
 .myclass-chip{min-height:42px;padding:7px 13px;border-radius:999px;border:1.5px solid #111;background:#fff;font-size:14.5px;font-weight:800}
+/* 반 선택: 드롭다운(1~15반 + 잘 모름) + 좌우 넘기기 */
+.cls-pick-row{display:flex;align-items:stretch;gap:8px;margin-top:10px}
+.cls-step{flex:none;width:52px;min-height:52px;border-radius:16px;border:1.5px solid var(--line);background:#fff;font-size:26px;font-weight:900;line-height:1;color:#111;display:flex;align-items:center;justify-content:center}
+.cls-step:active{background:var(--yl)}
+.cls-sel{flex:1;min-width:0;min-height:52px;border-radius:16px;border:1.5px solid #111;background:#fff;padding:8px 42px 8px 16px;font-size:17px;font-weight:900;color:#111;appearance:none;
+  background-image:linear-gradient(45deg,transparent 50%,#111 50%),linear-gradient(135deg,#111 50%,transparent 50%);
+  background-position:calc(100% - 22px) 23px,calc(100% - 15px) 23px;background-size:7px 7px,7px 7px;background-repeat:no-repeat}
+.cls-sel:focus{outline:none;border-color:#111;box-shadow:0 0 0 3px rgba(255,214,10,.6)}
+.cls-empty{margin-top:10px;border:1.5px dashed var(--line);border-radius:18px;background:#fff;padding:20px 15px 16px;text-align:center}
+.cls-empty-ico{width:52px;height:52px;border-radius:50%;background:var(--yl-soft);border:1.5px solid var(--yl-line);display:flex;align-items:center;justify-content:center;font-size:26px;margin:0 auto 10px}
+.cls-empty b{display:block;font-size:17px;font-weight:900;letter-spacing:-.02em}
+.cls-empty p{font-size:15px;font-weight:600;color:var(--muted);line-height:1.55;margin-top:5px;overflow-wrap:anywhere}
 
 /* ---------- me ---------- */
 .me-card{background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:15px;margin-top:12px}
@@ -578,6 +590,17 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .noti-seg button{display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.25;padding:6px 4px;min-height:54px}
 .noti-seg .nm-lb{font-size:14.5px;font-weight:900}
 .noti-seg .nm-sub{font-size:14px;font-weight:700;opacity:.72}
+/* 실제 MP3 알림음 2종 선택 + 미리듣기 */
+.nsnd-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
+.nsnd{display:flex;align-items:stretch;gap:8px}
+.nsnd-main{flex:1;min-width:0;text-align:left;border:1.5px solid var(--line);border-radius:16px;background:#fff;padding:8px 12px;display:flex;flex-direction:column;justify-content:center;gap:1px;min-height:58px}
+.nsnd.on .nsnd-main{border-color:#111;background:var(--yl-soft);box-shadow:inset 0 0 0 1px #111}
+.nsnd-lb{font-size:16px;font-weight:900;color:#111;letter-spacing:-.02em}
+.nsnd-lb em{font-style:normal;font-size:14px;font-weight:800;color:#5C4A00;margin-left:4px;white-space:nowrap}
+.nsnd-sub{font-size:14px;font-weight:700;color:var(--muted)}
+.nsnd.on .nsnd-sub{color:#4A3E00}
+.nsnd-play{flex:none;min-height:58px;padding:0 12px;border-radius:16px;border:1.5px solid #111;background:var(--yl);font-size:14.5px;font-weight:900;color:#111;white-space:nowrap}
+.nsnd-play:active{background:#111;color:var(--yl)}
 
 @media (max-width:380px){
   .hero-txt h1{font-size:19px}
@@ -870,8 +893,12 @@ var CLASS_NAMES = [
   /* 2학년 */ '강명석','고은별','권도현','김다솜','김태윤','노현우','류하늘','문성호','박가람','박지호','서예린','송민석','신유진','양정우','오지안','유승현',
   /* 3학년 */ '윤채원','이강민','이도경','장하은','정민규','조정민','진하윤','홍지우','윤서준','백지민','하도윤','구본우','남기훈','심재원','탁영호','편도현'
 ];
+/* 반은 1반~15반까지 (샘플 명단·담임 데이터는 1~4반만 존재) */
+var CLASS_MAX = 15;
 /* 학년별 16명 → 4개 반에 4명씩 */
 function classRoster(g, c){
+  c = parseInt(c, 10);
+  if(!(c >= 1 && c <= 4)) return [];
   var start = (g-1)*16 + (c-1)*4;
   var arr = CLASS_NAMES.slice(start, start+4);
   if(g === 1 && c === 1){ arr = arr.slice(0,3).concat([ ME.name ]); }
@@ -1018,7 +1045,7 @@ function hashCode(s){ var h=0; for(var i=0;i<s.length;i++){ h=((h<<5)-h)+s.charC
 /* ================= STATE ================= */
 var S = {
   route:'home', param:null,
-  prefs:{ loggedIn:false, proximity:false, proxArea:'분당', proxRadius:'3km', bday:{}, role:'member', notiMode:'sound', appIcon:'lion', locConsent:'off' },
+  prefs:{ loggedIn:false, proximity:false, proxArea:'분당', proxRadius:'3km', bday:{}, role:'member', notiMode:'sound', notiSound:'gather', appIcon:'lion', locConsent:'off' },
   me:{ name:ME.name, gi:'89회', classes:{ '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} } },
   myCard:null,
   rsvp:{ status:'미정', date:0, plusOne:false },
@@ -2086,6 +2113,21 @@ function myClassLabel(g){
   if(v === '잘 모름') return '잘 모름';
   return v;
 }
+/* '나' 화면에 저장된 반(예: '5반' · '잘 모름' · '') → 우리 반 찾기 선택값('5' · 'unknown' · '1') */
+function myClassTarget(lb){
+  if(lb === '잘 모름') return 'unknown';
+  var n = parseInt(lb, 10);
+  return (n >= 1 && n <= CLASS_MAX) ? String(n) : '1';
+}
+function clsSelectOptions(sel){
+  var out = '';
+  for(var i = 1; i <= CLASS_MAX; i++){
+    var v = String(i);
+    out += '<option value="'+v+'"'+(sel === v ? ' selected' : '')+'>'+i+'반</option>';
+  }
+  out += '<option value="unknown"'+(sel === 'unknown' ? ' selected' : '')+'>잘 모름</option>';
+  return out;
+}
 function rosterRowHTML(g, c, name, key){
   var mine = (name === S.me.name);
   var inMyClass = (S.me.classes[g].cls === (c + '반'));
@@ -2098,16 +2140,51 @@ function rosterRowHTML(g, c, name, key){
   '</div>';
 }
 function renderClass(){
-  var g = S.ui.classGrade || 1, c = S.ui.classCls || 1;
+  var g = S.ui.classGrade || 1;
+  var c = (S.ui.classCls === 'unknown') ? 'unknown' : (parseInt(S.ui.classCls, 10) || 1);
+  var unknown = (c === 'unknown');
   var key = classKey(g, c);
   var t = classTeacher(key);
-  var names = classRoster(g, c);
+  var hasTeacher = !!(t.n || t.s || t.by);
+  var names = unknown ? [] : classRoster(g, c);
   var confs = S.classConfirms[key] || [];
   var myChips = ['1','2','3'].map(function(gg){
     var lb = myClassLabel(gg);
-    return '<button class="myclass-chip" type="button" data-act="clsJump" data-g="'+gg+'" data-c="'+(parseInt(lb,10)||1)+'">'+gg+'학년 · '+esc(lb)+' ›</button>';
+    return '<button class="myclass-chip" type="button" data-act="clsJump" data-g="'+gg+'" data-c="'+myClassTarget(lb)+'">'+gg+'학년 · '+esc(lb)+' ›</button>';
   }).join('');
-  return topbar('우리 반 찾기', '1·2·3학년 반 · 담임 · 담당과목', '<button class="btn btn-line btn-sm" type="button" data-act="go" data-to="me">내 정보</button>') +
+  var pickRow =
+    '<div class="cls-pick-row">'+
+      '<button class="cls-step" type="button" data-act="clsStep" data-d="-1" aria-label="이전 반 보기">‹</button>'+
+      '<select class="cls-sel" data-change="clsBrowse" aria-label="'+g+'학년 반 선택 (1반~15반, 잘 모름)">'+clsSelectOptions(unknown ? 'unknown' : String(c))+'</select>'+
+      '<button class="cls-step" type="button" data-act="clsStep" data-d="1" aria-label="다음 반 보기">›</button>'+
+    '</div>';
+  var body = '';
+  if(unknown){
+    body = '<div class="cls-empty">'+
+        '<div class="cls-empty-ico" aria-hidden="true">🎓</div>'+
+        '<b>'+g+'학년 반을 아직 모르시나요?</b>'+
+        '<p>‘나’ 화면에서 우리 반을 <b>잘 모름</b>으로 저장해 두면 동기들이 서로 확인·제보해요. 반을 기억하셨다면 위에서 <b>1반~15반</b> 중에 골라 주세요.</p>'+
+        '<div class="btn-row" style="margin-top:12px;justify-content:center"><button class="btn btn-line btn-sm" type="button" data-act="go" data-to="me">✏️ 내 정보에서 우리 반 입력</button></div>'+
+      '</div>';
+  } else if(!hasTeacher){
+    body = '<div class="cls-empty">'+
+        '<div class="cls-empty-ico" aria-hidden="true">🎓</div>'+
+        '<b>아직 등록된 담임 정보가 없어요</b>'+
+        '<p>'+g+'학년 '+c+'반 담임 선생님과 담당 과목을 아시면 제보해 주세요. 제보가 올라오면 이 화면에 바로 보여요.</p>'+
+        '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="clsReport" data-key="'+key+'">담임·과목 제보하기</button>'+
+      '</div>';
+  } else {
+    body = '<div class="teacher-box"><b>'+g+'학년 '+c+'반 담임 · '+esc(t.n||'미상')+' · '+esc(t.s||'과목 미상')+'</b>'+
+        '<p>'+(t.by ? ('제보 · '+esc(t.by)) : '졸업앨범 기준 기록')+' — 기억과 다르면 제보해 주세요.</p>'+
+        '<div class="btn-row" style="margin-top:8px"><button class="btn btn-line btn-sm" type="button" data-act="clsReport" data-key="'+key+'">담임·과목 제보</button></div></div>'+
+      '<div class="sec-head" style="margin-top:16px"><h2>👥 '+g+'학년 '+c+'반 명단 <span class="badge bg-soft">'+names.length+'명 등록</span></h2>'+
+        (names.length ? '<span class="badge bg-line">같은 반 확인 '+confs.length+'명</span>' : '')+'</div>'+
+      (names.length
+        ? '<div class="cls-rost">'+names.map(function(n){ return rosterRowHTML(g, c, n, key); }).join('')+'</div>'+
+          '<p class="fine" style="margin-top:10px">※ 명단은 아직 일부만 등록되어 있어요. 아는 동기가 있으면 <b>같은 반 확인</b>으로 서로를 확인해 주세요. 이름·사진을 누르면 프로필이 열립니다.</p>'
+        : '<p class="fine">아직 등록된 반 명단이 없어요. 이 반 동기를 알고 계시면 담임·과목 제보로 알려 주세요.</p>');
+  }
+  return topbar('우리 반 찾기', '1·2·3학년 · 1~15반 담임 · 담당과목', '<button class="btn btn-line btn-sm" type="button" data-act="go" data-to="me">내 정보</button>') +
   '<div class="px" style="padding-top:12px">'+
     '<div class="card">'+
       '<div class="sect-title"><span class="ti">🙋</span>내가 입력한 우리 반</div>'+
@@ -2116,28 +2193,44 @@ function renderClass(){
       '<div class="btn-row" style="margin-top:10px"><button class="btn btn-bk btn-sm" type="button" data-act="go" data-to="me">✏️ 내 정보에서 우리 반 입력·수정</button></div>'+
     '</div>'+
     '<div class="seg" style="margin-top:14px" role="tablist" aria-label="학년 선택">'+
-      [1,2,3].map(function(gg){ return '<button class="'+(g===gg?'on':'')+'" type="button" data-act="clsGrade" data-g="'+gg+'">'+gg+'학년</button>'; }).join('')+
+      [1,2,3].map(function(gg){ return '<button class="'+(g===gg?'on':'')+'" type="button" role="tab" aria-selected="'+(g===gg?'true':'false')+'" data-act="clsGrade" data-g="'+gg+'">'+gg+'학년</button>'; }).join('')+
     '</div>'+
-    '<div class="date-chips" role="tablist" aria-label="반 선택" style="margin-top:10px">'+
-      [1,2,3,4].map(function(cc){ return '<button class="date-chip'+(c===cc?' on':'')+'" type="button" data-act="clsCls" data-c="'+cc+'">'+cc+'반</button>'; }).join('')+
-    '</div>'+
-    '<div class="teacher-box"><b>'+g+'학년 '+c+'반 담임 · '+esc(t.n||'미상')+' · '+esc(t.s||'과목 미상')+'</b>'+
-      '<p>'+(t.by ? ('제보 · '+esc(t.by)) : '졸업앨범 기준 기록')+' — 기억과 다르면 제보해 주세요.</p>'+
-      '<div class="btn-row" style="margin-top:8px"><button class="btn btn-line btn-sm" type="button" data-act="clsReport" data-key="'+key+'">담임·과목 제보</button></div></div>'+
-    '<div class="sec-head" style="margin-top:16px"><h2>👥 '+g+'학년 '+c+'반 명단 <span class="badge bg-soft">'+names.length+'명 등록</span></h2><span class="badge bg-line">같은 반 확인 '+confs.length+'명</span></div>'+
-    '<div class="cls-rost">'+names.map(function(n){ return rosterRowHTML(g, c, n, key); }).join('')+'</div>'+
-    '<p class="fine" style="margin-top:10px">※ 명단은 아직 일부만 등록되어 있어요. 아는 동기가 있으면 <b>같은 반 확인</b>으로 서로를 확인해 주세요. 이름·사진을 누르면 프로필이 열립니다.</p>'+
+    pickRow +
+    body +
   '</div>' + footerHTML();
 }
 function openClassReport(key){
   var t = classTeacher(key);
-  var g = key.charAt(0), c = key.charAt(2);
+  var p = key.split('-'); var g = p[0], c = p[1];
   openSheet(sheetHead(g+'학년 '+c+'반 담임 · 과목 제보') +
   '<div class="sheet-b">'+
     '<label class="field" style="margin-top:0"><span class="lb">담임 선생님 성함</span><input class="inp" id="clsTeacher" type="text" value="'+esc(t.n||'')+'" placeholder="예) 박철수" aria-label="담임 성함"></label>'+
     '<label class="field"><span class="lb">담당 과목</span><input class="inp" id="clsSubject" type="text" value="'+esc(t.s||'')+'" placeholder="예) 수학" aria-label="담당 과목"></label>'+
     '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="clsReportSubmit" data-key="'+key+'">제보 올리기</button>'+
   '</div>');
+}
+/* 좌우 ‹ › 로 반 이동 (1반~15반 순환) */
+function actClsStep(d){
+  var cur = S.ui.classCls;
+  var list = []; for(var i = 1; i <= CLASS_MAX; i++) list.push(i);
+  var idx = (cur === 'unknown') ? (d > 0 ? -1 : list.length) : list.indexOf(+cur);
+  if(cur !== 'unknown' && idx < 0) idx = 0;
+  idx = ((idx + d) % list.length + list.length) % list.length;
+  S.ui.classCls = list[idx];
+  refresh(true);
+}
+/* '나' 화면에서 입력한 우리 반으로 바로 이동 */
+function actClsMine(){
+  var gs = ['1','2','3'];
+  for(var i = 0; i < gs.length; i++){
+    var v = S.me.classes[gs[i]].cls;
+    if(v){
+      S.ui.classGrade = +gs[i];
+      S.ui.classCls = (v === '잘 모름') ? 'unknown' : (parseInt(v, 10) || 1);
+      break;
+    }
+  }
+  go('class');
 }
 
 
@@ -2171,7 +2264,12 @@ function myCardSummaryHTML(){
 }
 function gradeRowHTML(g){
   var cl = S.me.classes[g];
-  var opts = ['', '1반','2반','3반','4반','잘 모름'].map(function(o){ return '<option value="'+esc(o)+'"'+(cl.cls===o?' selected':'')+'>'+esc(o===''?'선택 안 함':o)+'</option>'; }).join('');
+  var opts = '<option value=""'+(cl.cls?'':' selected')+'>선택 안 함</option>';
+  for(var i = 1; i <= CLASS_MAX; i++){
+    var v = i + '반';
+    opts += '<option value="'+esc(v)+'"'+(cl.cls===v?' selected':'')+'>'+esc(v)+'</option>';
+  }
+  opts += '<option value="잘 모름"'+(cl.cls==='잘 모름'?' selected':'')+'>잘 모름</option>';
   return '<div class="grade-row"><h4>'+g+'학년</h4>'+
     '<label class="field" style="margin-top:0"><span class="lb">반</span><select class="inp" data-change="me.classes.'+g+'.cls" aria-label="'+g+'학년 반">'+opts+'</select></label>'+
     '<div class="grid2">'+
@@ -2208,10 +2306,10 @@ function renderMe(){
       '<p class="fine" style="margin-top:6px">운영진만 열람하는 비공개 칸이에요. 공개 화면에는 동까지만 표시돼요.</p>'+
     '</div>'+
     '<div class="me-card"><div class="sect-title"><span class="ti">🎓</span>우리 반 정보 <span class="badge bg-soft">우리 반 찾기 연동</span></div>'+
-      '<p class="fine">1·2·3학년 반·담임·담당과목을 적어 주세요. 기억나지 않으면 <b>잘 모름</b>을 고르면 동기들이 확인·제보해 줍니다.</p>'+
+      '<p class="fine">1·2·3학년 반(1반~15반)·담임·담당과목을 적어 주세요. 기억나지 않으면 <b>잘 모름</b>을 고르면 동기들이 확인·제보해 줍니다.</p>'+
       gradeRowHTML('1') + gradeRowHTML('2') + gradeRowHTML('3') +
       '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="saveMe">내 정보 저장</button>'+
-      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="go" data-to="class">우리 반 찾기에서 보기</button>'+
+      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="clsMine">우리 반 찾기에서 보기</button>'+
     '</div>'+
     '<div class="me-card">'+locConsentHTML()+'</div>'+
     '<div class="me-card"><div class="sect-title"><span class="ti">📱</span>앱 아이콘 선택 <span class="badge bg-soft">2종</span></div>'+
@@ -2729,10 +2827,12 @@ function onClick(e){
     case 'newsSubmit': actNewsSubmit(); break;
     case 'clsGrade': S.ui.classGrade = +t.getAttribute('data-g'); refresh(true); break;
     case 'clsCls': S.ui.classCls = +t.getAttribute('data-c'); refresh(true); break;
+    case 'clsStep': actClsStep(+t.getAttribute('data-d')); break;
     case 'clsConfirm': actClsConfirm(t.getAttribute('data-key')); break;
     case 'clsReport': openClassReport(t.getAttribute('data-key')); break;
     case 'clsReportSubmit': actClsReportSubmit(t.getAttribute('data-key')); break;
-    case 'clsJump': S.ui.classGrade = +t.getAttribute('data-g'); S.ui.classCls = +t.getAttribute('data-c'); refresh(true); break;
+    case 'clsJump': S.ui.classGrade = +t.getAttribute('data-g'); var jc = t.getAttribute('data-c'); S.ui.classCls = (jc === 'unknown') ? 'unknown' : (+jc || 1); refresh(true); break;
+    case 'clsMine': actClsMine(); break;
     case 'mapFilter': S.ui.mapFilter = t.getAttribute('data-f'); S.ui.mapFocus = null; refresh(true); break;
     case 'mapZoomIn': mapZoomBy(1.6); break;
     case 'mapZoomOut': mapZoomBy(1/1.6); break;
@@ -2746,6 +2846,8 @@ function onClick(e){
     case 'notifGo': actNotifGo(id); break;
     case 'notiMode': actNotiMode(t.getAttribute('data-m')); if(S.ui.notifSheet){ openNotifSheet(); } if(S.route === 'me'){ refresh(true); } updateAppBadge(); break;
     case 'notiPreview': previewNoti(); break;
+    case 'notiSound': actNotiSound(t.getAttribute('data-s')); break;
+    case 'notiSoundPlay': previewNoti(t.getAttribute('data-s')); break;
     case 'inviteKakao': inviteKakao(); break;
     case 'inviteCopy': copyText(INVITE_TEXT, '초대 링크가 복사됐어요!'); break;
     default: break;
@@ -2772,6 +2874,11 @@ function onChange(e){
     var p = ch.split('.'); var g = p[2];
     S.me.classes[g].cls = el.value; save(); refresh(true);
     if(el.value === '잘 모름') toast('잘 모름으로 표시했어요 · 동기들이 서로 확인·제보해요');
+    return;
+  }
+  if(ch === 'clsBrowse'){
+    S.ui.classCls = (el.value === 'unknown') ? 'unknown' : (parseInt(el.value, 10) || 1);
+    refresh(true);
     return;
   }
   var fileKind = el.getAttribute('data-file');
@@ -2855,10 +2962,17 @@ var NOTI_KINDS = {
   meet:  { emoji:'📅', label:'모임' }
 };
 var NOTI_MODES = [
-  { id:'sound',  lb:'🔊 소리',  sub:'“중동중동!”' },
+  { id:'sound',  lb:'🔊 소리',  sub:'2종 알림음' },
   { id:'vibe',   lb:'📳 진동만', sub:'진동 [120,60,120]' },
   { id:'silent', lb:'🔕 무음',  sub:'알림함에만' }
 ];
+/* 실제 MP3 알림음 2종 (assets/alert_gather.mp3 · assets/alert_jdjd.mp3) */
+var NOTI_SOUNDS = [
+  { id:'gather', lb:'📣 중동, 모여라!', sub:'강인한 남자 목소리',   file:'assets/alert_gather.mp3', tb:'“중동, 모여라!”' },
+  { id:'jdjd',   lb:'🔔 중동, 중동!',   sub:'카톡식 얇고 얄미운 소리', file:'assets/alert_jdjd.mp3',   tb:'“중동, 중동!”' }
+];
+function notiSoundId(){ var v = S.prefs.notiSound; return (v === 'gather' || v === 'jdjd') ? v : 'gather'; }
+function notiSoundById(id){ var r = null; NOTI_SOUNDS.forEach(function(s){ if(s.id === id) r = s; }); return r; }
 function unreadCount(){ var n = 0; S.notifs.forEach(function(x){ if(!x.read) n++; }); return n; }
 function notifTab(nf){ return nf.kind === 'club' ? 'clubs' : 'home'; }
 function tabUnread(tabId){ var n = 0; S.notifs.forEach(function(x){ if(!x.read && notifTab(x) === tabId) n++; }); return n; }
@@ -2878,11 +2992,24 @@ function badgeHTML(n, cls){
 }
 function notiModeHTML(){
   var mode = S.prefs.notiMode || 'sound';
-  return '<div class="seg noti-seg" role="tablist" aria-label="알림 방식">' + NOTI_MODES.map(function(m){
+  var sid = notiSoundId();
+  var html = '<div class="seg noti-seg" role="tablist" aria-label="알림 방식">' + NOTI_MODES.map(function(m){
     return '<button class="'+(mode===m.id?'on':'')+'" type="button" data-act="notiMode" data-m="'+m.id+'" aria-pressed="'+(mode===m.id?'true':'false')+'"><span class="nm-lb">'+m.lb+'</span><span class="nm-sub">'+esc(m.sub)+'</span></button>';
-  }).join('') + '</div>'+
-  '<button class="btn btn-line btn-block" style="margin-top:10px" type="button" data-act="notiPreview">▶ 미리듣기 ('+ (mode==='sound' ? '“중동중동!” 소리' : (mode==='vibe' ? '진동' : '무음')) +')</button>'+
-  '<p class="fine" style="margin-top:8px">정식 앱·푸시 연결 시 커스텀 ‘중동중동!’ 음성 파일이 백그라운드에서도 울려요.</p>';
+  }).join('') + '</div>';
+  if(mode === 'sound'){
+    html += '<div class="nsnd-list" role="radiogroup" aria-label="알림 소리 선택">' + NOTI_SOUNDS.map(function(s){
+      var on = (sid === s.id);
+      return '<div class="nsnd'+(on?' on':'')+'">'+
+        '<button class="nsnd-main" type="button" role="radio" aria-checked="'+(on?'true':'false')+'" data-act="notiSound" data-s="'+s.id+'">'+
+          '<span class="nsnd-lb">'+s.lb+(on?' <em>사용 중 ✓</em>':'')+'</span><span class="nsnd-sub">'+esc(s.sub)+'</span></button>'+
+        '<button class="nsnd-play" type="button" data-act="notiSoundPlay" data-s="'+s.id+'" aria-label="'+esc(s.lb)+' 미리듣기">▶ 미리듣기</button>'+
+      '</div>';
+    }).join('') + '</div>';
+  }
+  var cur = notiSoundById(sid) || NOTI_SOUNDS[0];
+  return html +
+  '<button class="btn btn-line btn-block" style="margin-top:10px" type="button" data-act="notiPreview">▶ 미리듣기 ('+ (mode==='sound' ? (cur.tb + ' 소리') : (mode==='vibe' ? '진동' : '무음')) +')</button>'+
+  '<p class="fine" style="margin-top:8px">알림 소리는 실제 음성 파일(중동, 모여라! · 중동, 중동!)로 재생돼요. 정식 앱·푸시 연결 시 백그라운드에서도 울려요.</p>';
 }
 function notifListHTML(){
   if(!S.notifs.length) return '<p class="empty">알림이 없어요.</p>';
@@ -2909,6 +3036,18 @@ function openNotifSheet(){
   '</div>');
 }
 /* ---------- 미리듣기 ---------- */
+var notiAudio = null;
+function playNotiSound(id){
+  var s = notiSoundById(id); if(!s || typeof Audio === 'undefined') return false;
+  try{
+    if(notiAudio){ try{ notiAudio.pause(); }catch(e){} }
+    notiAudio = new Audio(s.file);
+    notiAudio.preload = 'auto';
+    var p = notiAudio.play();
+    if(p && p.catch) p.catch(function(){});
+    return true;
+  }catch(e){ return false; }
+}
 function playChime(){
   try{
     var AC = window.AudioContext || window.webkitAudioContext; if(!AC) return false;
@@ -2926,7 +3065,13 @@ function playChime(){
     return true;
   }catch(e){ return false; }
 }
-function previewNoti(){
+function previewNoti(sndId){
+  if(sndId){
+    var one = notiSoundById(sndId); if(!one) return;
+    var okOne = playNotiSound(sndId);
+    toast(okOne ? ('🔊 미리듣기 · ' + one.tb) : '이 브라우저에서는 소리를 낼 수 없어요');
+    return;
+  }
   var mode = S.prefs.notiMode || 'sound';
   if(mode === 'vibe'){
     try{ if(navigator.vibrate) navigator.vibrate([120, 60, 120]); }catch(e){}
@@ -2934,17 +3079,18 @@ function previewNoti(){
     return;
   }
   if(mode === 'silent'){ toast('🔕 무음 모드 · 소리와 진동 없이 알림함에만 쌓여요'); return; }
-  var chime = playChime();
-  var spoke = false;
-  try{
-    if(window.speechSynthesis && window.SpeechSynthesisUtterance){
-      var u = new SpeechSynthesisUtterance('중동중동!'); u.lang = 'ko-KR'; u.rate = 1.05; u.pitch = 1.1;
-      window.speechSynthesis.cancel(); window.speechSynthesis.speak(u); spoke = true;
-    }
-  }catch(e){ spoke = false; }
-  toast(spoke ? '🔊 미리듣기 · “중동중동!”' : (chime ? '🔊 미리듣기 · 경쾌한 차임' : '이 브라우저에서는 소리를 낼 수 없어요'));
+  var id = notiSoundId(); var s = notiSoundById(id) || NOTI_SOUNDS[0];
+  var ok = playNotiSound(id);
+  if(!ok) ok = playChime();
+  toast(ok ? ('🔊 미리듣기 · ' + s.tb) : '이 브라우저에서는 소리를 낼 수 없어요');
 }
 function actNotiMode(m){ S.prefs.notiMode = m; save(); }
+function actNotiSound(id){
+  if(id !== 'gather' && id !== 'jdjd') return;
+  S.prefs.notiSound = id; S.prefs.notiMode = 'sound'; save();
+  if(S.ui.notifSheet){ openNotifSheet(); } else if(S.route === 'me'){ refresh(true); }
+  previewNoti(id);
+}
 function actNotifRead(id){
   S.notifs.forEach(function(nf){ if(nf.id === id) nf.read = true; });
   save();
