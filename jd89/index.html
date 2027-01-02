@@ -723,6 +723,8 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .rule p b{color:#FFD60A;font-weight:900}
 .rules-sign{margin-top:16px;text-align:center;font-size:14.5px;font-weight:900;color:#FFD60A;border-top:1.5px dashed rgba(255,214,10,.4);padding-top:14px;letter-spacing:-.01em}
 .sheet-rules .rules-close{margin-top:14px}
+.receipt-box{flex-wrap:wrap}
+.receipt-box .file-btn{white-space:nowrap;flex:none}
 
 </style>
 </head>
@@ -2050,7 +2052,7 @@ function splitPanelHTML(){
     '<label class="field"><span class="lb">① 총액 (원)</span><input class="inp" id="nbTotal" type="number" inputmode="numeric" min="0" step="1000" data-bind="split.total" value="'+(total ? total : '')+'" placeholder="예) 490000" aria-label="N빵 총액"></label>'+
     '<div class="receipt-box">'+
       '<div class="receipt-thumb">'+(S.split.receipt ? '<img src="'+S.split.receipt+'" alt="영수증 사진">' : '🧾')+'</div>'+
-      '<label class="file-btn btn btn-line btn-sm">📷 영수증 사진 찍기<input type="file" accept="image/*" capture="environment" data-file="nbReceipt" aria-label="영수증 사진 찍기"></label>'+
+      '<label class="file-btn btn btn-line btn-sm">📷 영수증 촬영<input type="file" accept="image/*" capture="environment" data-file="nbReceipt" aria-label="영수증 사진 찍기"></label>'+
       '<label class="file-btn btn btn-line btn-sm">🖼️ 앨범<input type="file" accept="image/*" data-file="nbReceipt" aria-label="앨범에서 영수증 사진 고르기"></label>'+
     '</div>'+
     '<label class="field"><span class="lb">② 계좌번호 (송금 받을 계좌)</span><input class="inp" id="nbAcct" type="text" data-bind="split.acct" value="'+esc(acct)+'" placeholder="예) 국민은행 000-0000-0000 · 홍길동" aria-label="N빵 계좌번호"></label>'+
