@@ -6,6 +6,16 @@
 <title>중동고 89회 동기회</title>
 <meta name="description" content="중동고등학교 89회 동기회 모바일 웹앱 — 동문 지도, 모임 일정, 소모임, 동기수첩, 전문가 Q&A, 경조사, 동문 소식, 우리 반 찾기.">
 <meta name="robots" content="noindex, nofollow">
+<!-- 카카오톡·SNS 링크 미리보기 (카톡에 주소만 붙여넣어도 백사자 카드로 보이게) -->
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="중동고 89회 동기회">
+<meta property="og:title" content="중동고 89회 동기회">
+<meta property="og:description" content="한 번의 인연, 평생의 동기 — 지도·모임·소모임·경조사까지 우리끼리 한곳에서!">
+<meta property="og:image" content="https://regentinter.com/jd89/assets/icon-512.png">
+<meta property="og:image:width" content="512">
+<meta property="og:image:height" content="512">
+<meta property="og:url" content="https://regentinter.com/jd89/">
+<meta property="og:locale" content="ko_KR">
 <meta name="theme-color" content="#FFD60A">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -15,7 +25,10 @@
 <link rel="icon" type="image/png" href="assets/joongdong_lion_hd.png">
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
+<link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
+<!-- 카카오톡 공유(친구·단톡방 선택 창) — Kakao JS SDK v2. JavaScript 키는 브라우저 공개용 클라이언트 키 -->
+<script id="kakaoSdk" src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka" crossorigin="anonymous" async></script>
 <style>
 /* ============================================================
    중동고 89회 동기회 V6 — Mobile Web App
@@ -4365,6 +4378,53 @@ try{ window.__jd89OcrTest = { parse: parseBusinessCardText, phone: normalizeCard
 /* ================= 초대 · 공유 ================= */
 var INVITE_URL = 'https://regentinter.com/jd89/';
 var INVITE_TEXT = '[중동고 89회 동기회] 동기들 명함 지도·모임 일정·우리 반 찾기·전통 노래까지 한 곳에 모았어요! 여기서 같이 써요 👉 ' + INVITE_URL;
+
+/* ---- 진짜 카카오톡 공유 (Kakao JS SDK v2 · 앱 1722172 '중동고 89회 동기회') ----
+   · JavaScript 키는 브라우저에 공개되는 클라이언트 키 (REST API 키·클라이언트 시크릿은 넣지 않음)
+   · Kakao.Share.sendDefault → 카톡 친구/단톡방 선택 창이 바로 열림 (모바일에서는 카톡 앱으로 이동) */
+var KAKAO_JS_KEY = '7ef1ed41fd4529522ef7fe6eeeec217d';
+var KAKAO_SHARE_TITLE = '중동고 89회 동기회';
+var KAKAO_SHARE_DESC = '한 번의 인연, 평생의 동기 — 지도·모임·소모임·경조사까지 우리끼리 한곳에서!';
+var KAKAO_SHARE_IMG = 'https://regentinter.com/jd89/assets/icon-512.png';
+function kakaoEnsure(){
+  try{
+    /* 주의: Kakao SDK v2 는 Kakao.init() 전에는 Kakao.Share 가 아직 붙지 않는다 */
+    if(!window.Kakao || typeof window.Kakao.init !== 'function') return false;
+    if(!window.Kakao.isInitialized()) window.Kakao.init(KAKAO_JS_KEY);
+    return !!(window.Kakao.isInitialized() === true && window.Kakao.Share);
+  }catch(e){ return false; }
+}
+function kakaoLink(l){ return { mobileWebUrl:l, webUrl:l }; }
+function kakaoShareFeed(){
+  if(!kakaoEnsure()) return false;
+  try{
+    window.Kakao.Share.sendDefault({
+      objectType: 'feed',
+      content: {
+        title: KAKAO_SHARE_TITLE,
+        description: KAKAO_SHARE_DESC,
+        imageUrl: KAKAO_SHARE_IMG,
+        link: kakaoLink(INVITE_URL)
+      },
+      buttons: [{ title: '동기회 열기', link: kakaoLink(INVITE_URL) }]
+    });
+    return true;
+  }catch(e){ return false; }
+}
+function kakaoShareText(txt){
+  if(!kakaoEnsure()) return false;
+  try{
+    var t = String(txt || '');
+    if(t.length > 200) t = t.slice(0, 199) + '…';
+    window.Kakao.Share.sendDefault({
+      objectType: 'text',
+      text: t,
+      link: kakaoLink(INVITE_URL),
+      buttonTitle: '동기회 열기'
+    });
+    return true;
+  }catch(e){ return false; }
+}
 function inviteHTML(){
   return '<section class="sec" id="homeInvite"><div class="sec-head"><h2>💌 동기 초대 · 공유</h2><span class="badge bg-soft">89회 동기에게</span></div>'+
     '<div class="card invite-card">'+
@@ -4378,6 +4438,9 @@ function inviteHTML(){
     '</div></section>';
 }
 function inviteKakao(){
+  /* 1순위: 진짜 카카오톡 공유 — 친구/단톡방 선택 창 */
+  if(kakaoShareFeed()) return;
+  /* 2순위(카톡 SDK를 못 불러온 환경): 기기 공유 시트 → 클립보드 복사 안내 */
   if(navigator.share){
     navigator.share({ title:'중동고 89회 동기회', text:INVITE_TEXT, url:INVITE_URL }).then(function(){}, function(){ copyText(INVITE_TEXT, '초대 문구를 복사했어요 · 카카오톡에 붙여넣어 보내 주세요!'); });
   } else {
@@ -4501,6 +4564,8 @@ function actNbAdd(){
 }
 function actNbShare(){
   var txt = splitShareText();
+  /* 1순위: 진짜 카카오톡 공유(정산 문구 텍스트 카드) → 실패 시 기기 공유 시트 → 복사 안내 */
+  if(kakaoShareText(txt)) return;
   if(navigator.share){
     navigator.share({ title:'중동고 89회 N빵 정산', text:txt }).then(function(){}, function(){ copyText(txt, 'N빵 정산 문구를 복사했어요 · 카카오톡에 붙여넣어 보내 주세요!'); });
   } else { copyText(txt, 'N빵 정산 문구를 복사했어요 · 카카오톡에 붙여넣어 보내 주세요!'); }
@@ -5041,6 +5106,8 @@ function boot(){
   S.ui.openRide = S.ui.openRide || {};
   applyAppIcon();
   render();
+  /* 카카오톡 공유 SDK 준비 (비동기 로딩이라 이미 왔으면 바로 init, 늦게 오면 window load 에서 init) */
+  if(typeof kakaoEnsure === 'function') kakaoEnsure();
   /* 상단 접속/가입 배지 — 공용 서버(window.JD89_STATS · JD89_PRESENCE) 값이 바뀌면 자동 반영 */
   setInterval(function(){ if(typeof syncLivePill === 'function') syncLivePill(); }, 5000);
   /* 건너뛴 명함: 다음 로그인·재방문 때 1회 다시 안내 */
@@ -5062,6 +5129,7 @@ window.addEventListener('pointerup', onPointerUp);
 window.addEventListener('pointercancel', onPointerUp);
 document.addEventListener('wheel', onWheel, { passive:false });
 window.addEventListener('resize', function(){ if(S.route === 'map') paintMap(); });
+window.addEventListener('load', function(){ if(typeof kakaoEnsure === 'function') kakaoEnsure(); });
 boot();
 
 
