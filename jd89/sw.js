@@ -15,7 +15,7 @@
    =================================================================== */
 'use strict';
 
-var SW_VERSION = '1';
+var SW_VERSION = '2';
 var SCOPE_PATH = '/jd89/';
 var CACHE_NAME = 'jd89-shell-v' + SW_VERSION;
 

@@ -1908,6 +1908,7 @@ function mapClusterClick(i){
 /* ---------- drag pan + wheel zoom ---------- */
 var mapDrag = null;
 function onPointerDown(e){
+  if(mapPinch) return;
   if(e.target.closest && e.target.closest('.meet-map')) return;
   var stage = e.target.closest ? e.target.closest('#mapStage') : null;
   if(!stage) return;
@@ -1917,7 +1918,8 @@ function onPointerDown(e){
   stage.classList.add('drag');
 }
 function onPointerMove(e){
-  if(!mapDrag) return;
+  if(mapPinch || !mapDrag) return;
+  if(e.pointerId !== undefined && mapDrag.id !== undefined && e.pointerId !== mapDrag.id) return;
   var dx = e.clientX - mapDrag.x, dy = e.clientY - mapDrag.y;
   if(!mapDrag.moved && Math.sqrt(dx*dx + dy*dy) < 5) return;
   mapDrag.moved = true; S.ui.dragMoved = true;
@@ -1959,6 +1961,7 @@ function mapPinchStart(e, stage){
   };
 }
 function onTouchStart(e){
+  if(e.target.closest && e.target.closest('.meet-map')) return;
   var stage = e.target && e.target.closest ? e.target.closest('#mapStage') : null;
   if(!stage) return;
   if(e.touches && e.touches.length >= 2 && !mapPinch){
