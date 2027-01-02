@@ -512,10 +512,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 /* ---------- 카카오맵(아이콘) + 주소 복사/공유 ---------- */
 .place-btns{display:inline-flex;align-items:center;gap:8px;flex:none}
 .kmap-btn{width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;gap:1px;padding:0;flex:none}
+.gmap-btn{width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .kmap-btn .ke{font-size:16px;line-height:1}
 .kmap-btn svg{width:20px;height:20px}
+.gmap-btn svg{width:22px;height:22px}
 .share-btn{width:40px;height:40px;border-radius:12px;background:#FFFFFF;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
-.share-btn:active,.kmap-btn:active{background:var(--yl-soft)}
+.share-btn:active,.kmap-btn:active,.gmap-btn:active{background:var(--yl-soft)}
 
 /* ---------- 합승(카풀) 접힘 바 ---------- */
 .ride{border:1.5px solid var(--line);border-radius:18px;background:#FAFAF7;overflow:hidden}
@@ -615,11 +617,15 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 /* ---------- 카카오맵 단일 로고 + 공유하기(라벨) ---------- */
 .place-btns{display:inline-flex;align-items:center;gap:8px;flex:none}
 .kmap-btn{width:44px;height:44px;border-radius:12px;background:#fff;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
+.gmap-btn{width:44px;height:44px;border-radius:12px;background:#fff;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0;flex:none}
 .kmap-btn svg{width:22px;height:22px}
+.gmap-btn svg{width:24px;height:24px}
 .share-btn{width:auto;height:44px;min-width:44px;padding:0 12px;border-radius:12px;background:#fff;border:1.5px solid var(--line);display:inline-flex;align-items:center;justify-content:center;gap:5px;flex:none;font-size:14px;font-weight:800;color:#111;white-space:nowrap}
 .share-btn svg{width:18px;height:18px}
 .place-btns.big .kmap-btn{width:56px;height:56px;border-radius:16px}
+.place-btns.big .gmap-btn{width:56px;height:56px;border-radius:16px}
 .place-btns.big .kmap-btn svg{width:30px;height:30px}
+.place-btns.big .gmap-btn svg{width:32px;height:32px}
 .place-btns.big .share-btn{height:56px;border-radius:16px;font-size:15px;padding:0 16px}
 .pin-badges{display:flex;align-items:center;gap:6px;flex-wrap:wrap}
 .pin-row1{display:flex;align-items:center;gap:8px;flex-wrap:wrap;margin-top:10px}
@@ -730,12 +736,17 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
    ============================================================ */
 .place-btns{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);width:100%;align-items:center;gap:8px;flex:1 1 100%}
 .kmap-btn{width:100%;min-width:110px;height:52px;border-radius:14px;background:#fff;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0;gap:0}
+.gmap-btn{width:100%;min-width:110px;height:52px;border-radius:14px;background:#fff;border:1.5px solid #F5CE00;display:inline-flex;align-items:center;justify-content:center;padding:0}
 .kmap-btn svg{width:26px;height:26px}
+.gmap-btn svg{width:28px;height:28px}
 .kmap-btn:active{background:var(--yl-soft)}
+.gmap-btn:active{background:var(--yl-soft)}
 .share-btn{width:100%;min-width:110px;height:52px;padding:0 12px;border-radius:14px;font-size:15px;gap:6px}
 .share-btn svg{width:22px;height:22px}
 .place-btns.big .kmap-btn{width:100%;height:52px;border-radius:14px}
+.place-btns.big .gmap-btn{width:100%;height:52px;border-radius:14px}
 .place-btns.big .kmap-btn svg{width:28px;height:28px}
+.place-btns.big .gmap-btn svg{width:30px;height:30px}
 .place-btns.big .share-btn{width:100%;height:52px;border-radius:14px;font-size:15px;padding:0 12px}
 .rsvp-fold{display:flex;align-items:center;justify-content:space-between;gap:10px;border:1.5px solid #111;background:var(--yl-soft);border-radius:16px;padding:9px 10px 9px 14px;margin-top:8px}
 .rsvp-fold-t{font-size:15.5px;font-weight:800;color:#111;line-height:1.35;min-width:0}
@@ -1222,19 +1233,29 @@ function uid(p){ return (p||'id') + Math.random().toString(36).slice(2,8); }
 
 /* ---------- inline icon SVGs ---------- */
 var KMAP_SVG = '<svg viewBox="0 0 24 24" width="22" height="22" aria-hidden="true"><path d="M3 6.5 8.5 4.5 15.5 6.5 21 4.5v13l-5.5 2-7-2L3 19.5Z" fill="#FEE500" stroke="#111" stroke-width="1.8" stroke-linejoin="round"/><path d="M8.5 4.5v13M15.5 6.5v13" stroke="#111" stroke-width="1.4"/><path d="M12 15.4c-2-1.6-3.2-2.9-3.2-4.3a3.2 3.2 0 0 1 6.4 0c0 1.4-1.2 2.7-3.2 4.3Z" fill="#111"/><circle cx="12" cy="10.9" r="1.1" fill="#FEE500"/></svg>';
+/* 구글맵 핀 로고 (2020 Google Maps icon) — 🌍 해외 거주 동문 카드 전용 (#59968 #59980) */
+var GMAP_SVG = '<svg viewBox="0 0 92.3 132.3" aria-hidden="true"><path fill="#1a73e8" d="M60.2 2.2C55.8.8 51 0 46.1 0 32 0 19.3 6.4 10.8 16.5l21.8 18.3L60.2 2.2z"/><path fill="#ea4335" d="M10.8 16.5C4.1 24.5 0 34.9 0 46.1c0 8.7 1.7 15.7 4.6 22l28-33.3-21.8-18.3z"/><path fill="#4285f4" d="M46.2 28.5c9.8 0 17.7 7.9 17.7 17.7 0 4.3-1.6 8.3-4.2 11.4 0 0 13.9-16.6 27.5-32.7-5.6-10.8-15.3-19-27-22.7L32.6 34.8c3.3-3.8 8.1-6.3 13.6-6.3"/><path fill="#fbbc04" d="M46.2 63.8c-9.8 0-17.7-7.9-17.7-17.7 0-4.3 1.5-8.3 4.1-11.3l-28 33.3c4.8 10.6 12.8 19.2 21 29.9l34.1-40.5c-3.3 3.9-8.1 6.3-13.5 6.3"/><path fill="#34a853" d="M59.1 109.2c15.4-24.1 33.3-35 33.3-63 0-7.7-1.9-14.9-5.2-21.3L25.6 98c2.6 3.4 5.3 7.3 7.9 11.3 9.4 14.5 6.8 23.1 12.8 23.1s3.4-8.7 12.8-23.2"/></svg>';
 var SHARE_SVG = '<svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path d="M12 15V4M8 7.5 12 3.5l4 4" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round" stroke-linejoin="round"/><path d="M5 12v6.5A1.5 1.5 0 0 0 6.5 20h11a1.5 1.5 0 0 0 1.5-1.5V12" stroke="#111" stroke-width="2" fill="none" stroke-linecap="round"/></svg>';
 var PIN_SVG = function(col){
   return '<svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 31 C8 26 3 20.4 3 12.6 A7 7 0 1 1 17 12.6 C17 20.4 12 26 10 31 Z" fill="'+col+'" stroke="#fff" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="12.4" r="2.7" fill="#fff"/></svg>';
 };
 
-/* 카카오맵 단일 로고 버튼(아이콘만) + 바로 옆 공유하기 — 전 화면 공통 (#59579: 🚗/🚇 2버튼 분리 완전 제거) */
+/* 카카오맵 단일 로고 버튼(아이콘만) + 바로 옆 공유하기 — 전 화면 공통 (#59579: 🚗/🚇 2버튼 분리 완전 제거)
+   opt.map === 'google' 이면 구글맵 핀 로고 버튼(위치 확인용 검색) — 🌍 해외 주소 카드 전용 (#59968 #59980) */
+function gmapSearchUrl(addr){ return 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(addr || ''); }
 function placeBtns(name, lat, lng, addr, opt){
   opt = opt || {};
-  var label = opt.label || (name + ' 카카오맵 열기');
+  var isG = opt.map === 'google';
+  var label = opt.label || (isG ? '구글맵에서 위치 보기' : (name + ' 카카오맵 열기'));
   var shareTxt = opt.share || ((name ? name + ' · ' : '') + (addr || ''));
   var big = !!opt.big;
   var html = '<div class="place-btns'+(big?' big':'')+'">';
-  html += '<a class="kmap-btn" href="'+kakaoToUrl(name || addr || '', lat, lng)+'" target="_blank" rel="noopener" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+KMAP_SVG+'</a>';
+  if(isG){
+    var gq = (opt.query != null ? opt.query : (addr || name || ''));
+    html += '<a class="gmap-btn" href="'+gmapSearchUrl(gq)+'" target="_blank" rel="noopener" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+GMAP_SVG+'</a>';
+  } else {
+    html += '<a class="kmap-btn" href="'+kakaoToUrl(name || addr || '', lat, lng)+'" target="_blank" rel="noopener" aria-label="'+esc(label)+'" title="'+esc(label)+'">'+KMAP_SVG+'</a>';
+  }
   html += '<button class="share-btn" type="button" data-act="shareAddr" data-name="'+esc(name||'')+'" data-addr="'+esc(addr||'')+'" data-share="'+esc(shareTxt)+'" aria-label="공유하기" title="공유하기">'+SHARE_SVG+'<span>공유하기</span></button>';
   html += '</div>';
   return html;
@@ -1643,7 +1664,8 @@ function ovCardHTML(c){
     '<p class="fine" style="margin-top:6px">📍 '+esc(contactAddr(c))+'</p>'+
     '<div class="dactions">'+gradBtn(c.name)+
       '<button class="btn btn-line btn-sm" type="button" data-act="copyPhone" data-phone="'+esc(c.phone||'')+'">📋 번호 복사</button>'+
-      placeBtns(c.company||c.name, c.lat, c.lng, contactAddr(c))+'</div>'+
+      placeBtns(c.company||c.name, c.lat, c.lng, contactAddr(c), { map:'google' })+'</div>'+
+      /* 🌍 해외 주소 → 카카오맵 대신 구글맵 핀 로고 버튼(위치 확인용 검색) #59968 #59980 */
   '</div>';
 }
 function overseasSectionHTML(){
@@ -2359,7 +2381,7 @@ function dirCardHTML(c){
       (c.overseas ? '' : '<button class="btn btn-bk btn-sm" type="button" data-act="showPin" data-id="'+c.id+'">🗺️ 지도 핀 보기</button>')+
       '<button class="btn btn-line btn-sm" type="button" data-act="copyPhone" data-phone="'+esc(c.phone||'')+'">📋 번호 복사</button>'+
       gradBtn(c.name)+
-      placeBtns(c.company, c.lat, c.lng, contactAddr(c))+
+      placeBtns(c.company, c.lat, c.lng, contactAddr(c), c.overseas ? { map:'google' } : null)+
     '</div>'+
     (isMine ? '<div class="dactions"><button class="btn btn-line btn-sm" type="button" data-act="openCardOnboard">📷 내 명함 사진 수정</button><button class="btn btn-line btn-sm" type="button" data-act="go" data-to="me">✏️ 내 정보 수정</button></div>' : '')+
   '</div>';
