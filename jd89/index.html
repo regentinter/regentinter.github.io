@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <title>중동고 89회 동기회</title>
-<meta name="description" content="중동고등학교 89회 동기회 V6 모바일 웹앱 — 동문 지도, 모임 일정, 소모임, 동기수첩, 전문가 Q&A, 경조사, 동문 소식, 우리 반 찾기. 시안용 가상 데이터.">
+<meta name="description" content="중동고등학교 89회 동기회 모바일 웹앱 — 동문 지도, 모임 일정, 소모임, 동기수첩, 전문가 Q&A, 경조사, 동문 소식, 우리 반 찾기.">
 <meta name="robots" content="noindex, nofollow">
 <meta name="theme-color" content="#FFD60A">
 <meta name="mobile-web-app-capable" content="yes">
@@ -760,12 +760,22 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .hall-scroll::-webkit-scrollbar-thumb{background:#CFCFC6;border-radius:999px}
 .hall-scroll-hint{margin-top:6px;font-size:14px;font-weight:800;color:#5C4A00;text-align:center;background:var(--yl-soft);border:1.5px solid var(--yl-line);border-radius:999px;padding:5px 10px}
 
+/* ---------- 깔끔한 빈 상태 (Empty State) — 정식 클린 오픈 ---------- */
+.empty-state{margin:10px 0 0;padding:22px 16px;background:var(--card);border:1.5px dashed var(--line);border-radius:22px;text-align:center;display:flex;flex-direction:column;align-items:center;gap:6px}
+.empty-state .es-ico{width:48px;height:48px;display:flex;align-items:center;justify-content:center;border-radius:50%;background:var(--yl-soft);border:1px solid var(--yl-line);font-size:22px;line-height:1}
+.empty-state .es-t{font-size:16.5px;font-weight:900;color:var(--ink);letter-spacing:-.02em}
+.empty-state .es-d{font-size:14.5px;font-weight:600;color:var(--muted);line-height:1.5;max-width:320px;word-break:keep-all}
+.empty-state .es-cta{margin-top:8px}
+.me-card .empty-state{border:0;background:transparent;box-shadow:none;padding:12px 4px 4px;margin-top:0}
+.pf-yearwrap.pf-nogap{display:flex;align-items:center;justify-content:center;background:#F4F4EF;border-style:dashed;padding:6px;text-align:center;font-size:14px;font-weight:700;color:var(--muted);line-height:1.35}
+.grad-photo img{display:block}
+
 </style>
 </head>
 <body>
 <div class="wall" aria-hidden="true">
   <span class="wall-k">JOONGDONG HIGH SCHOOL · 89</span>
-  <div class="wall-t">중동고 89회 동기회<br><em>V6 모바일 웹앱</em></div>
+  <div class="wall-t">중동고 89회 동기회<br><em>모바일 웹앱</em></div>
   <div class="wall-d">중동 옐로우 &amp; 화이트 — 축구부 유니폼 아이덴티티.<br>동문 지도 · 모임 일정(일정투표·카풀·합승) · 소모임 · 동기수첩 · 전문가 Q&amp;A · 경조사 · 동문 소식 · 우리 반 찾기.</div>
   <div class="wall-tags">
     <span>🗺️ 동문 지도</span><span>📅 모임 일정</span><span>⛳ 소모임</span><span>📒 동기수첩</span><span>💼 전문가 Q&amp;A</span><span>💐 경조사</span><span>📢 동문 소식</span><span>🎓 우리 반 찾기</span>
@@ -797,12 +807,12 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 
 /* ---- 01-data.js ---- */
 /* =====================================================================
-   중동고 89회 동기회 V6 — [시안용 가상 데이터]
-   모든 이름 · 업체 · 연락처 · 계좌 · 장소는 시안을 위한 가상 데이터이며
-   실존 인물 · 업체와 아무런 관련이 없습니다.
+   중동고 89회 동기회 V6 — 정식 운영 기본값 (빈 상태에서 시작)
+   동기 명함 · 모임 · 소모임 · 경조사 · Q&A · 소식은 모두 동기들이
+   직접 등록한 내용이 이 기기(localStorage)에 쌓입니다.
    ===================================================================== */
 var PREFIX = 'jd89v6.';
-var ME = { name:'홍길동', gi:'89회' };
+var ME = { name:'', gi:'89회' };
 
 /* ---------- 업종 · 장소 구분 ---------- */
 var INDUSTRIES = ['IT·앱개발','의료·바이오','법률·세무','요식업·카페','부동산·건설','교육·학원','금융·자산관리','디자인·마케팅','제조·유통','기타'];
@@ -852,112 +862,34 @@ var QA_CATS = [
 ];
 function qaCatById(id){ for(var i=0;i<QA_CATS.length;i++){ if(QA_CATS[i].id===id) return QA_CATS[i]; } return null; }
 
-/* ---------- 지역(주소 → 좌표) ---------- */
+/* ---------- 지역(주소 → 좌표) — 이름·좌표만 두고 주소는 동기가 직접 적습니다 ---------- */
 var REGIONS = [
-  { id:'r_gangnam', label:'서울 강남',  lat:37.4979, lng:127.0276, addr:'서울 강남구 테헤란로 000 (가상)' },
-  { id:'r_seocho',  label:'서울 서초',  lat:37.4920, lng:127.0070, addr:'서울 서초구 서초대로 000 (가상)' },
-  { id:'r_songpa',  label:'서울 송파',  lat:37.5110, lng:127.0820, addr:'서울 송파구 올림픽로 000 (가상)' },
-  { id:'r_jongno',  label:'서울 종로',  lat:37.5780, lng:126.9850, addr:'서울 종로구 종로 000 (가상)' },
-  { id:'r_mapo',    label:'서울 마포',  lat:37.5560, lng:126.9230, addr:'서울 마포구 와우산로 000 (가상)' },
-  { id:'r_ydp',     label:'서울 영등포', lat:37.5210, lng:126.9100, addr:'서울 영등포구 여의대로 000 (가상)' },
-  { id:'r_pangyo',  label:'성남 판교',  lat:37.4020, lng:127.1080, addr:'경기 성남시 분당구 판교역로 000 (가상)' },
-  { id:'r_bundang', label:'성남 분당',  lat:37.3600, lng:127.1110, addr:'경기 성남시 분당구 성남대로 000 (가상)' },
-  { id:'r_ilsan',   label:'고양 일산',  lat:37.6580, lng:126.7700, addr:'경기 고양시 일산동구 중앙로 000 (가상)' },
-  { id:'r_songdo',  label:'인천 송도',  lat:37.3900, lng:126.6400, addr:'인천 연수구 컨벤시아대로 000 (가상)' },
-  { id:'r_suwon',   label:'수원',      lat:37.2630, lng:127.0290, addr:'경기 수원시 팔달구 000 (가상)' },
-  { id:'r_busan',   label:'부산 해운대', lat:35.1630, lng:129.1630, addr:'부산 해운대구 해운대로 000 (가상)' },
-  { id:'r_daegu',   label:'대구 수성',  lat:35.8580, lng:128.6260, addr:'대구 수성구 달구벌대로 000 (가상)' },
-  { id:'r_daejeon', label:'대전 유성',  lat:36.3620, lng:127.3560, addr:'대전 유성구 대학로 000 (가상)' },
-  { id:'r_gwangju', label:'광주 북구',  lat:35.1740, lng:126.9120, addr:'광주 북구 북문대로 000 (가상)' },
-  { id:'r_jeju',    label:'제주',      lat:33.4990, lng:126.5310, addr:'제주 제주시 공항로 000 (가상)' },
-  { id:'r_chuncheon', label:'강원 춘천', lat:37.8810, lng:127.7300, addr:'강원 춘천시 중앙로 000 (가상)' },
-  { id:'r_gangneung', label:'강원 강릉', lat:37.7520, lng:128.8760, addr:'강원 강릉시 경강로 000 (가상)' }
+  { id:'r_gangnam', label:'서울 강남',  lat:37.4979, lng:127.0276 },
+  { id:'r_seocho',  label:'서울 서초',  lat:37.4920, lng:127.0070 },
+  { id:'r_songpa',  label:'서울 송파',  lat:37.5110, lng:127.0820 },
+  { id:'r_jongno',  label:'서울 종로',  lat:37.5780, lng:126.9850 },
+  { id:'r_mapo',    label:'서울 마포',  lat:37.5560, lng:126.9230 },
+  { id:'r_ydp',     label:'서울 영등포', lat:37.5210, lng:126.9100 },
+  { id:'r_pangyo',  label:'성남 판교',  lat:37.4020, lng:127.1080 },
+  { id:'r_bundang', label:'성남 분당',  lat:37.3600, lng:127.1110 },
+  { id:'r_ilsan',   label:'고양 일산',  lat:37.6580, lng:126.7700 },
+  { id:'r_songdo',  label:'인천 송도',  lat:37.3900, lng:126.6400 },
+  { id:'r_suwon',   label:'수원',      lat:37.2630, lng:127.0290 },
+  { id:'r_busan',   label:'부산 해운대', lat:35.1630, lng:129.1630 },
+  { id:'r_daegu',   label:'대구 수성',  lat:35.8580, lng:128.6260 },
+  { id:'r_daejeon', label:'대전 유성',  lat:36.3620, lng:127.3560 },
+  { id:'r_gwangju', label:'광주 북구',  lat:35.1740, lng:126.9120 },
+  { id:'r_jeju',    label:'제주',      lat:33.4990, lng:126.5310 },
+  { id:'r_chuncheon', label:'강원 춘천', lat:37.8810, lng:127.7300 },
+  { id:'r_gangneung', label:'강원 강릉', lat:37.7520, lng:128.8760 }
 ];
 function regionById(id){ for(var i=0;i<REGIONS.length;i++){ if(REGIONS[i].id===id) return REGIONS[i]; } return REGIONS[0]; }
 
-/* ---------- 20명 동문 명함(가상) ---------- */
-var CONTACTS = [
-  { id:'c17', name:'오승현', gi:'89회', company:'한우사랑 강남점', role:'대표', sub:'한우 국밥·숯불구이', industry:'요식업·카페', regionId:'r_gangnam', lat:37.4979, lng:127.0276,
-    addr:'서울 강남구 테헤란로 123 (가상)', city:'서울 강남구 역삼동', phone:'010-0000-0017', benefit:'89회 동기 방문 시 10% 할인',
-    intro:'점심 특선 한우 국밥과 저녁 숯불구이를 하는 가게예요. 정기모임 단골집입니다.' },
-  { id:'c1',  name:'김철수', gi:'89회', company:'(주)서초소프트', role:'CTO', sub:'모바일·웹 앱 개발', industry:'IT·앱개발', regionId:'r_seocho', lat:37.4920, lng:127.0070,
-    addr:'서울 서초구 서초대로 101 (가상)', city:'서울 서초구 서초동', phone:'010-0000-0001', benefit:'89회 동기 앱 개발 견적 10% 할인',
-    intro:'모바일·웹 앱 개발 18년 차. 동기 창업 아이디어의 기술 검증을 도와드려요.' },
-  { id:'c2',  name:'이영희', gi:'89회', company:'송파 더편한내과', role:'원장', dept:'내과', industry:'의료·바이오', regionId:'r_songpa', lat:37.5145, lng:127.1059,
-    addr:'서울 송파구 가락로 55 (가상)', city:'서울 송파구 문정동', phone:'010-0000-0002', benefit:'89회 동기 건강검진 15% 할인',
-    intro:'내과 전문의 15년. 동기와 가족의 건강 상담은 언제든 환영해요.' },
-  { id:'c3',  name:'박영수', gi:'89회', company:'영수법무사사무소', role:'법무사', sub:'법무사·등기', industry:'법률·세무', regionId:'r_jongno', lat:37.5780, lng:126.9850,
-    addr:'서울 종로구 종로 88 (가상)', city:'서울 종로구 관철동', phone:'010-0000-0003', benefit:'동기 법무·등기 상담 무료',
-    intro:'부동산 등기, 법인 설립, 상속 정리를 담당하고 있어요.' },
-  { id:'c4',  name:'최민수', gi:'89회', company:'판교클라우드랩', role:'대표', sub:'클라우드 전환', industry:'IT·앱개발', regionId:'r_pangyo', lat:37.4020, lng:127.1080,
-    addr:'경기 성남시 분당구 판교역로 240 (가상)', city:'성남시 분당구 삼평동', phone:'010-0000-0004', benefit:'89회 동기 클라우드 구축 상담 무료',
-    intro:'스타트업·중소기업의 클라우드 전환을 전문으로 해요.' },
-  { id:'c5',  name:'정다은', gi:'89회', company:'작은정원 다이닝', role:'오너셰프', sub:'코스 요리 다이닝', industry:'요식업·카페', regionId:'r_mapo', lat:37.5560, lng:126.9230,
-    addr:'서울 마포구 와우산로 33 (가상)', city:'서울 마포구 서교동', phone:'010-0000-0005', benefit:'89회 동기 방문 시 10% 할인',
-    intro:'제철 재료로 차리는 8석 코스 요리 전문점이에요.' },
-  { id:'c6',  name:'한상우', gi:'89회', company:'송도오션로지스', role:'대표', sub:'해상운송·통관 대행', industry:'제조·유통', regionId:'r_songdo', lat:37.3900, lng:126.6400,
-    addr:'인천 연수구 컨벤시아대로 77 (가상)', city:'인천 연수구 송도동', phone:'010-0000-0006', benefit:'동기 무역·물류 상담 무료',
-    intro:'한국–동남아 해상 운송과 통관 대행을 하고 있어요.' },
-  { id:'c7',  name:'신성민', gi:'88회', company:'여의도한빛자산관리', role:'본부장', sub:'자산관리·노후 설계', industry:'금융·자산관리', regionId:'r_ydp', lat:37.5210, lng:126.9100,
-    addr:'서울 영등포구 여의대로 60 (가상)', city:'서울 영등포구 여의도동', phone:'010-0000-0007', benefit:'동기 자산관리 상담 무료',
-    intro:'노후 설계와 법인 자금 운용 상담을 담당해요.' },
-  { id:'c8',  name:'배수아', gi:'88회', company:'수원새봄약국', role:'약사', dept:'약국', sub:'조제·복약', industry:'의료·바이오', regionId:'r_suwon', lat:37.2630, lng:127.0290,
-    addr:'경기 수원시 팔달구 인계로 12 (가상)', city:'수원시 팔달구 인계동', phone:'010-0000-0008', benefit:'동기 상비약 10% 할인',
-    intro:'동네 단골 약국을 12년째 운영하고 있어요.' },
-  { id:'c9',  name:'안소희', gi:'90회', company:'강남미래입시연구소', role:'소장', sub:'입시·진로 컨설팅', industry:'교육·학원', regionId:'r_gangnam', lat:37.5045, lng:127.0490,
-    addr:'서울 강남구 역삼로 210 (가상)', city:'서울 강남구 역삼동', phone:'010-0000-0009', benefit:'동기 자녀 진로 상담 30분 무료',
-    intro:'고입·대입 진로 컨설팅을 해요. 후배 동기들의 멘토입니다.' },
-  { id:'c10', name:'강지훈', gi:'89회', company:'해운대 바다포차', role:'대표', sub:'해산물 포차', industry:'요식업·카페', regionId:'r_busan', lat:35.1630, lng:129.1630,
-    addr:'부산 해운대구 해운대로 300 (가상)', city:'부산 해운대구 중동', phone:'010-0000-0010', benefit:'89회 동기 10% 할인',
-    intro:'광안대교가 보이는 해산물 포차예요. 부산 오시면 꼭 들러요!' },
-  { id:'c11', name:'조은비', gi:'89회', company:'스튜디오 봄', role:'대표', sub:'로고·브랜드 디자인', industry:'디자인·마케팅', regionId:'r_daegu', lat:35.8580, lng:128.6260,
-    addr:'대구 수성구 달구벌대로 250 (가상)', city:'대구 수성구 범어동', phone:'010-0000-0011', benefit:'동기 로고·브랜딩 15% 할인',
-    intro:'로고와 브랜드 아이덴티티를 디자인하는 스튜디오예요.' },
-  { id:'c12', name:'임재현', gi:'89회', company:'유성바이오랩', role:'책임연구원', kl:'🔬 연구', dept:'바이오 연구', sub:'신약 후보물질 분석', industry:'의료·바이오', regionId:'r_daejeon', lat:36.3620, lng:127.3560,
-    addr:'대전 유성구 대학로 99 (가상)', city:'대전 유성구 궁동', phone:'010-0000-0012', benefit:'',
-    intro:'신약 후보물질 분석 연구를 14년째 하고 있어요.' },
-  { id:'c13', name:'송하윤', gi:'89회', company:'빛고을 코딩교실', role:'원장', sub:'초·중등 코딩 교육', industry:'교육·학원', regionId:'r_gwangju', lat:35.1740, lng:126.9120,
-    addr:'광주 북구 북문대로 44 (가상)', city:'광주 북구 용봉동', phone:'010-0000-0013', benefit:'동기 자녀 코딩 수업 20% 할인',
-    intro:'초·중등 소프트웨어와 코딩 교육을 하고 있어요.' },
-  { id:'c14', name:'서동현', gi:'89회', company:'오름커피 로스터리', role:'대표', sub:'커피 로스터리·카페', industry:'요식업·카페', regionId:'r_jeju', lat:33.4990, lng:126.5310,
-    addr:'제주 제주시 공항로 15 (가상)', city:'제주시 노형동', phone:'010-0000-0014', benefit:'동기 아메리카노 1+1',
-    intro:'제주 공항에서 10분 거리, 직접 로스팅하는 카페예요.' },
-  { id:'c15', name:'허준영', gi:'87회', company:'강릉파인식품', role:'이사', sub:'식품 가공·유통', industry:'제조·유통', regionId:'r_gangneung', lat:37.7520, lng:128.8760,
-    addr:'강원 강릉시 경강로 120 (가상)', city:'강릉시 포남동', phone:'010-0000-0015', benefit:'',
-    intro:'강원 지역 특산품 가공과 유통을 맡고 있어요.' },
-  { id:'c16', name:'문지호', gi:'91회', company:'브랜드랩 온', role:'대표', sub:'브랜드 전략·SNS 마케팅', industry:'디자인·마케팅', regionId:'r_chuncheon', lat:37.8810, lng:127.7300,
-    addr:'강원 춘천시 중앙로 18 (가상)', city:'춘천시 퇴계동', phone:'010-0000-0016', benefit:'동기 브랜드 진단 20% 할인',
-    intro:'소상공인 브랜드 전략과 SNS 마케팅을 도와드려요.' },
-  { id:'c18', name:'고동현', gi:'89회', company:'한빛공인중개사사무소', role:'대표', sub:'공인중개·부동산 임대차', industry:'부동산·건설', regionId:'r_songpa', lat:37.5050, lng:127.1010,
-    addr:'서울 송파구 백제고분로 33 (가상)', city:'서울 송파구 잠실동', phone:'010-0000-0018', benefit:'동기 부동산 상담 무료',
-    intro:'아파트·상가 매매와 임대차 계약을 전문으로 해요.' },
-  { id:'c19', name:'윤채원', gi:'89회', company:'분당채원치과의원', role:'원장', dept:'치과', industry:'의료·바이오', regionId:'r_bundang', lat:37.3600, lng:127.1110,
-    addr:'경기 성남시 분당구 성남대로 10 (가상)', city:'성남시 분당구 정자동', phone:'010-0000-0019', benefit:'동기 스케일링 30% 할인',
-    intro:'분당에서 10년째 운영 중인 치과예요.' },
-  { id:'c20', name:'홍지우', gi:'89회', company:'일산 홍지우베이커리', role:'대표', sub:'베이커리', industry:'요식업·카페', regionId:'r_ilsan', lat:37.6580, lng:126.7700,
-    addr:'경기 고양시 일산동구 중앙로 55 (가상)', city:'고양시 일산동구 장항동', phone:'010-0000-0020', benefit:'동기 방문 시 소금빵 1개 서비스',
-    intro:'매일 아침 구워 내는 동네 베이커리예요.' },
-  { id:'c21', name:'권도현', gi:'89회', company:'판교 도현스토어', role:'대표', sub:'생활용품·주방용품 매장', industry:'제조·유통', regionId:'r_pangyo', lat:37.4052, lng:127.1095,
-    addr:'경기 성남시 분당구 판교역로 150 (가상)', city:'성남시 분당구 백현동', phone:'010-0000-0021', benefit:'89회 동기 방문 시 10% 할인',
-    intro:'국내 생활용품과 주방용품을 골라 파는 오프라인 매장이에요.' },
-  /* ---------- 🌍 해외 거주 동문 (지도 바깥 전용 섹션 · 한국 지도 핀에는 표시하지 않음) ---------- */
-  { id:'c22', name:'류하늘', gi:'89회', company:'Bangkok Regent Trading', role:'대표', kl:'🌍 해외 거주', sub:'생활용품 수입·유통', industry:'제조·유통', lat:13.7563, lng:100.5018,
-    addr:'태국 방콕 스쿰빗로드 00 (가상)', city:'태국 방콕', phone:'+66 00-000-0022', benefit:'방콕에 오는 동기 환영',
-    intro:'방콕에서 한국 생활용품 수입·유통을 하고 있어요.', overseas:true, ovRegion:'태국/동남아' },
-  { id:'c23', name:'노현우', gi:'89회', company:'Pacific Cloud Inc.', role:'엔지니어링 매니저', kl:'🌍 해외 거주', sub:'클라우드 인프라 엔지니어링', industry:'IT·앱개발', lat:33.6846, lng:-117.8265,
-    addr:'미국 캘리포니아 어바인 00 (가상)', city:'미국 캘리포니아 어바인', phone:'+1 000-000-0023', benefit:'',
-    intro:'미국 서부에서 클라우드 인프라 엔지니어로 일하고 있어요.', overseas:true, ovRegion:'미국/캐나다' },
-  { id:'c24', name:'서예린', gi:'89회', company:'Tokyo Link Design', role:'대표', kl:'🌍 해외 거주', sub:'한일 브랜드 디자인', industry:'디자인·마케팅', lat:35.6762, lng:139.6503,
-    addr:'일본 도쿄 미나토구 00 (가상)', city:'일본 도쿄', phone:'+81 00-0000-0024', benefit:'도쿄 방문 동기 브랜드 상담 무료',
-    intro:'도쿄에서 한일 브랜드 디자인 스튜디오를 운영해요.', overseas:true, ovRegion:'일본/중국' },
-  { id:'c25', name:'문성호', gi:'90회', company:'Frankfurt Han Logistik', role:'지사장', kl:'🌍 해외 거주', sub:'한·유럽 물류·통관', industry:'제조·유통', lat:50.1109, lng:8.6821,
-    addr:'독일 프랑크푸르트 00 (가상)', city:'독일 프랑크푸르트', phone:'+49 00-000-0025', benefit:'유럽 수출·통관 상담',
-    intro:'프랑크푸르트에서 한·유럽 물류 거점을 맡고 있어요.', overseas:true, ovRegion:'유럽/기타' }
-];
+/* ---------- 동문 명함 — 기본 0건 (동기들이 직접 등록) ---------- */
+var CONTACTS = [];
 CONTACTS.forEach(function(c){
   c.card = true;
   c.kind = autoKind(c.industry, c.company);
-  if(c.regionId && !c.addr){ c.addr = regionById(c.regionId).addr; }
 });
 
 /* ---------- 🌍 해외 거주 자동 분류 (명함 주소에 외국 지명이 있으면 자동으로) ---------- */
@@ -975,127 +907,13 @@ function classifyOverseas(addr){
   return null;
 }
 
-/* ---------- 다음 정기 모임 ---------- */
-var MEETING = {
-  title:'2027 신년 정기 모임',
-  dateBig:'2027년 1월 16일 (토) 저녁 6:30',
-  dateShort:'1월 16일 (토) 저녁 6:30',
-  dates:[ '1월 16일 (토) 저녁 6:30', '1월 23일 (토) 저녁 6:30', '1월 30일 (토) 저녁 6:30' ],
-  venue:'한우사랑 강남점',
-  hostId:'c17',
-  address:'서울 강남구 테헤란로 123 (가상)',
-  capacity:15,
-  fee:'1인 35,000원',
-  baseGoing:['오승현','김철수','이영희','박영수','최민수','정다은','한상우','신성민','배수아','강지훈','조은비','임재현','송하윤','서동현'],
-  baseMaybe:['안소희'],
-  baseNot:['허준영']
-};
+/* ---------- 소모임 · 경조사 · Q&A · 동문 소식 — 기본 0건 ---------- */
+function baseClubs(){ return []; }
+function baseObits(){ return []; }
+function baseQA(){ return []; }
+function baseNews(){ return []; }
 
-/* ---------- 이번 주 생일자 ---------- */
-var BIRTHDAYS = [
-  { name:'박영수', gi:'89회', when:'1월 3일 (일)' },
-  { name:'정다은', gi:'89회', when:'1월 5일 (화)' }
-];
-
-/* ---------- 소모임 (4개 활성) — 🏠 실내 / ⛰️ 야외(이동형) 구분 + 정확한 집결지 1곳 (#59670) ---------- */
-function baseClubs(){
-  return [
-    { id:'hiking', cat:'등산', emoji:'⛰️', name:'주말 등산회', type:'야외', chief:'최민수', manager:'박영수',
-      course:'북한산 백운대 코스', place:'우이동 만남의 광장 입구 · CU 앞',
-      meetLat:37.6638, meetLng:127.0121, meetAddr:'서울 강북구 우이동 (가상)',
-      next:'1월 23일 (토) 오전 7:30', second:'우이동 두부집 (산행 후)',
-      secondLat:37.6655, secondLng:127.0118, secondAddr:'서울 강북구 우이동 (가상)',
-      live:{ msg:'이번 주 토요일 북한산 백운대 코스 · 우이동 만남의 광장 입구 CU 앞 7:30 집결 · 2차는 우이동 두부집입니다', when:'오늘 08:12' },
-      capacity:15, going:['최민수','박영수','신성민','김철수','배수아','정다은','한상우','임재현','문지호','조은비','이영희','강지훈'],
-      desc:'한 달에 두 번, 토요일 아침 산행. 초보 환영! 정상에서 마시는 커피 한 잔이 진짜 목적이에요.',
-      carpools:[
-        { id:'cp1', driver:'최민수', depart:'07:00', from:'분당 판교역', car:'팰리세이드 · 블랙', seats:4, taken:['박영수','신성민'] },
-        { id:'cp2', driver:'김철수', depart:'07:10', from:'서초역 3번 출구', car:'쏘렌토 · 화이트', seats:3, taken:['배수아'] }
-      ],
-      pin:{ lat:37.6638, lng:127.0121, label:'우이동' } },
-    { id:'golf', cat:'골프', emoji:'⛳', name:'수요 골프 모임', type:'야외', chief:'한상우', manager:'신성민',
-      course:'용인 베어크리크 CC 레이크 코스', place:'용인 베어크리크 CC 클럽하우스 로비',
-      meetLat:37.3300, meetLng:127.0700, meetAddr:'경기 용인시 처인구 (가상)',
-      next:'1월 13일 (수) 오전 11:30', second:'클럽하우스 한식당 (갈비탕)',
-      secondLat:37.3305, secondLng:127.0705, secondAddr:'용인 베어크리크 CC 클럽하우스 (가상)',
-      golfPlan:{
-        date:'1월 13일 (수)',
-        gather:{ time:'오전 11:30', name:'용인 베어크리크 CC 클럽하우스 로비', addr:'경기 용인시 처인구 (가상)', lat:37.3300, lng:127.0700 },
-        tee:[ { team:'1팀', time:'오후 12:30', course:'레이크 코스' }, { team:'2팀', time:'오후 12:40', course:'레이크 코스' } ],
-        after:{ time:'오후 5:30', name:'클럽하우스 한식당 (갈비탕)', addr:'용인 베어크리크 CC 클럽하우스 (가상)', lat:37.3305, lng:127.0705 }
-      },
-      live:{ msg:'1월 13일(수) 라운딩 · 11:30 클럽하우스 로비 집결 · 2차는 클럽하우스 한식당 갈비탕입니다', when:'어제 21:40' },
-      capacity:8, going:['최민수','한상우','신성민','김철수','문지호','강지훈','조은비','박영수'],
-      desc:'매주 수요일 라운딩. 초보도 함께 즐겁게, 스코어보다 웃음이 많은 모임이에요.',
-      carpools:[ { id:'gcp1', driver:'한상우', depart:'11:20', from:'인천 송도', car:'G80 · 블랙', seats:3, taken:['신성민'] } ],
-      pin:{ lat:37.330, lng:127.070, label:'용인' } },
-    { id:'billiards', cat:'당구', emoji:'🎱', name:'동네 당구 한판', type:'실내', chief:'한상우', manager:'김철수',
-      course:'', place:'인천 구월 당구클럽',
-      meetLat:37.440, meetLng:126.700, meetAddr:'인천 남동구 구월동 (가상)',
-      next:'1월 15일 (금) 저녁 7:30', second:'구월동 떡볶이집 (마무리 한 그릇)',
-      secondLat:37.442, secondLng:126.702, secondAddr:'인천 남동구 구월동 (가상)',
-      live:{ msg:'1월 15일(금) 저녁 7시 30분 · 끝나고 구월동 떡볶이집에서 2차', when:'어제 19:05' },
-      capacity:6, going:['한상우','신성민','김철수','최민수'],
-      desc:'격주 금요일 저녁, 3쿠션 4인 토너먼트. 입문자도 30분이면 첫 선을 뽑을 수 있어요.',
-      carpools:[ { id:'bcp1', driver:'한상우', depart:'18:40', from:'인천 송도', car:'그랜저 · 실버', seats:3, taken:['신성민'] } ],
-      pin:{ lat:37.440, lng:126.700, label:'인천 구월' } },
-    { id:'walk', cat:'산책', emoji:'🚶', name:'아침 산책 클럽', type:'야외', chief:'정다은', manager:'이영희',
-      course:'일산 호수공원 3km 순환 코스', place:'일산 호수공원 중앙광장 안내소 앞',
-      meetLat:37.6580, meetLng:126.7700, meetAddr:'경기 고양시 일산동구 장항동 (가상)',
-      next:'매주 화·목 오전 6:30', second:'백석동 콩나물국밥 (오전 8시)',
-      secondLat:37.6520, secondLng:126.7840, secondAddr:'경기 고양시 일산동구 백석동 (가상)',
-      live:{ msg:'화요일 아침 6시 30분 호수공원 3km · 중앙광장 안내소 앞 집결 · 걷고 나서 백석동 콩나물국밥', when:'어제 07:20' },
-      capacity:15, going:['정다은','이영희','배수아','신성민','최민수','김철수','문지호','안소희','박영수'],
-      desc:'비 온 뒤 맑은 아침에 호수 한 바퀴, 걷고 나서 함께 마시는 콩나물국밥까지가 한 세트예요.',
-      carpools:[ { id:'wcp1', driver:'정다은', depart:'06:00', from:'서울 합정역', car:'아이오닉5 · 화이트', seats:4, taken:['이영희'] } ],
-      pin:{ lat:37.658, lng:126.770, label:'일산' } }
-  ];
-}
-
-/* ---------- 경조사 (회장·총무 등록) ---------- */
-function baseObits(){
-  return [
-    { id:'f_lee', type:'부고', urgent:true,
-      title:'故 이정훈 동기(89회) 부친상',
-      date:'1월 4일 (월) 오전 7:00 발인',
-      hall:'성남 시립장례문화원 3호실', hallId:'h_seongnam', placeName:'성남 시립장례문화원',
-      lat:37.4200, lng:127.1370, addr:'경기 성남시 수정구 000 (가상)',
-      account:{ bank:'농협', num:'000-0000-0000-00', holder:'이정훈' },
-      note:'조의금은 공동 모금 없이 각자 본인 이름으로 계좌에 직접 전달합니다.',
-      ribbon:'삼가 고인의 명복을 빕니다', doneLabel:'조문·전달 완료',
-      expiresAt:'2027-01-04T07:00:00+09:00',
-      going:['박영수','김철수','이영희','정다은'],
-      slotSeed:{ '11':['박영수','김철수'], '15':['이영희'], '19':['정다은'] },
-      wreath:[ { by:'박영수', qty:1, amount:30000, ok:true }, { by:'김철수', qty:1, amount:30000, ok:true }, { by:'정다은', qty:1, amount:50000, ok:false } ],
-      rides:[ { id:'r1', driver:'박영수', depart:'09:40', slot:'11', from:'서울 종로', car:'그랜저 · 화이트', seats:3, taken:['김철수'] } ] },
-    { id:'f_park', type:'예식', urgent:false, startTime:'12:30',
-      title:'박민수 동기(89회) 장녀 결혼',
-      date:'1월 30일 (토) 오후 12:30',
-      hall:'서울 더채플 컨벤션 2층', hallId:'', placeName:'서울 더채플 컨벤션',
-      lat:37.5050, lng:127.0410, addr:'서울 강남구 000 (가상)',
-      account:{ bank:'국민은행', num:'000-0000-0000-01', holder:'박민수' },
-      note:'축의금은 각자 이름으로 신랑측 계좌에 직접 전달합니다.',
-      ribbon:'결혼을 진심으로 축하합니다', doneLabel:'축의 전달 완료',
-      expiresAt:'2027-01-30T14:30:00+09:00',
-      going:['이영희','한상우','정다은'],
-      slotSeed:{ '-30':['이영희'], '0':['한상우'], '30':['정다은'] },
-      wreath:[ { by:'이영희', qty:1, amount:50000, ok:true } ],
-      rides:[] },
-    { id:'f_jung', type:'돌잔치', urgent:false,
-      title:'정다은 동기(89회) 차녀 첫돌',
-      date:'2월 7일 (일) 오전 11:30',
-      hall:'분당 파티하우스 온', hallId:'', placeName:'분당 파티하우스 온',
-      lat:37.3590, lng:127.1050, addr:'경기 성남시 분당구 000 (가상)',
-      account:{ bank:'카카오뱅크', num:'000-0000-0000-02', holder:'정다은' },
-      note:'축하 마음은 각자 이름으로 직접 전달해 주세요.',
-      ribbon:'첫돌을 진심으로 축하합니다', doneLabel:'축하 전달 완료',
-      expiresAt:'2027-02-07T13:30:00+09:00',
-      going:['김철수','박영수'],
-      wreath:[], rides:[] }
-  ];
-}
-
-/* ---------- 사전 등록 장례식장 리스트 ---------- */
+/* ---------- 사전 등록 장례식장 리스트 (실제 장례식장 11곳) ---------- */
 var HALLS = [
   { id:'h_samsung', name:'삼성서울병원 장례식장', area:'강남구 일원동', lat:37.4883, lng:127.0645 },
   { id:'h_asan',    name:'서울아산병원 장례식장', area:'송파구 풍납동', lat:37.5266, lng:127.1085 },
@@ -1111,27 +929,17 @@ var HALLS = [
 ];
 var HALL_FALLBACK = { id:'h_custom', name:'직접 입력 장례식장', area:'', lat:37.5665, lng:126.9780 };
 
-/* ---------- 우리 반 (졸업앨범 · 담임/과목) ---------- */
-var CLASS_TEACHERS = {
-  '1-1':{ n:'이정란', s:'영어' }, '1-2':{ n:'최병규', s:'수학' }, '1-3':{ n:'신정희', s:'국어' }, '1-4':{ n:'오현석', s:'과학' },
-  '2-1':{ n:'박철수', s:'수학' }, '2-2':{ n:'정미숙', s:'국어' }, '2-3':{ n:'김상혁', s:'영어' }, '2-4':{ n:'윤정옥', s:'과학' },
-  '3-1':{ n:'강동민', s:'영어' }, '3-2':{ n:'조미경', s:'수학' }, '3-3':{ n:'이동현', s:'국어' }, '3-4':{ n:'권혁주', s:'사회' }
-};
-var CLASS_NAMES = [
-  /* 1학년 */ '김철수','이영희','박영수','최민수','정다은','한상우','신성민','배수아','안소희','강지훈','조은비','임재현','송하윤','서동현','허준영','문지호',
-  /* 2학년 */ '강명석','고은별','권도현','김다솜','김태윤','노현우','류하늘','문성호','박가람','박지호','서예린','송민석','신유진','양정우','오지안','유승현',
-  /* 3학년 */ '윤채원','이강민','이도경','장하은','정민규','조정민','진하윤','홍지우','윤서준','백지민','하도윤','구본우','남기훈','심재원','탁영호','편도현'
-];
-/* 반은 1반~15반까지 (샘플 명단·담임 데이터는 1~4반만 존재) */
+/* ---------- 우리 반 (졸업앨범 · 담임/과목) — 담임 정보는 동기 제보로만 채워집니다 ---------- */
+var CLASS_TEACHERS = {};
+var CLASS_NAMES = [];
 var CLASS_MAX = 15;
-/* 학년별 16명 → 4개 반에 4명씩 */
+/* 반 명단: 내가 '나' 화면에서 입력한 학년·반과 이름만 표시합니다 */
 function classRoster(g, c){
   c = parseInt(c, 10);
-  if(!(c >= 1 && c <= 4)) return [];
-  var start = (g-1)*16 + (c-1)*4;
-  var arr = CLASS_NAMES.slice(start, start+4);
-  if(g === 1 && c === 1){ arr = arr.slice(0,3).concat([ ME.name ]); }
-  return arr;
+  if(!(c >= 1 && c <= CLASS_MAX)) return [];
+  var mine = (S.me.classes && S.me.classes[g] && S.me.classes[g].cls === (c + '반'));
+  if(mine && S.me.name) return [ S.me.name ];
+  return [];
 }
 
 /* ---------- 중동 전통 코너 (교가·응원가·세이가·지정가·이화가·구호·곤조가) ---------- */
@@ -1166,51 +974,6 @@ var HERITAGE = [
     note:'온라인에는 첫 구절만 확인됩니다. 89회 동기들의 기억으로 직접 완성해 주세요.',
     lines:[ '"한 조각을 잃어버려 이가 빠진 우리…"' ] }
 ];
-
-/* ---------- 전문가 Q&A (가상) ---------- */
-function baseQA(){
-  return [
-    { id:'q1', cat:'법률·세무/회계', title:'법인 설립할 때 자본금은 얼마가 적당한가요?',
-      body:'직원 3명 규모의 작은 회사를 차리려고 합니다. 자본금을 100만 원으로 해도 된다는 말을 들었는데, 거래처 신용이나 세금에서 문제가 없을까요?',
-      by:'최민수', gi:'89회', mine:false, anon:false, secret:false, when:'2시간 전',
-      notified:[ { name:'박영수', gi:'89회', company:'영수법무사사무소' }, { name:'신성민', gi:'88회', company:'여의도한빛자산관리' } ],
-      answers:[ { by:'박영수', gi:'89회', company:'영수법무사사무소', phone:'010-0000-0003',
-        text:'1,000만 원 미만도 설립은 가능하지만, 거래처 신용과 정부 지원 사업 가점을 생각하면 1,000만 원 이상을 권해요. 업종별 최저 자본금은 상담 때 정리해 드릴게요.', helpful:7 } ] },
-    { id:'q2', cat:'IT/마케팅', title:'앱 출시 전에 꼭 필요한 개인정보 처리방침 항목이 궁금해요',
-      body:'동네 가게용 주문 앱을 만들고 있습니다. 개인정보 처리방침에 어떤 항목이 꼭 들어가야 하는지 알고 싶어요.',
-      by:'정다은', gi:'89회', mine:false, anon:false, secret:false, when:'어제',
-      notified:[ { name:'김철수', gi:'89회', company:'(주)서초소프트' }, { name:'최민수', gi:'89회', company:'판교클라우드랩' }, { name:'조은비', gi:'89회', company:'스튜디오 봄' } ],
-      answers:[ { by:'김철수', gi:'89회', company:'(주)서초소프트', phone:'010-0000-0001',
-        text:'수집 항목·이용 목적·보유 기간·제3자 제공 여부·이용자 권리 안내는 반드시 들어가야 해요. 작은 가게 앱이라면 표준 양식에 사업자 정보만 정확히 넣어도 충분합니다.', helpful:5 } ] },
-    { id:'q3', cat:'의료', title:'50대 남성 건강검진, 어떤 항목을 추가하면 좋을까요?',
-      body:'올해 검진을 받으려는데 기본 검진 외에 어떤 항목을 더 넣는 게 좋을지 궁금합니다.',
-      by:'한상우', gi:'89회', mine:false, anon:true, secret:false, when:'3일 전',
-      notified:[ { name:'이영희', gi:'89회', company:'송파 더편한내과' }, { name:'배수아', gi:'88회', company:'수원새봄약국' } ],
-      answers:[ { by:'이영희', gi:'89회', company:'송파 더편한내과', phone:'010-0000-0002',
-        text:'기본 검진에 위·대장내시경을 포함하고, 가족력이 있다면 심혈관 CT를 더해 보세요. 검진 전 상담 때 복용 중인 약을 꼭 알려 주셔야 해요.', helpful:9 } ] },
-    { id:'q4', cat:'부동산/인테리어', title:'상가 임대차 계약 갱신할 때 권리금 보호는 어떻게 되나요?',
-      body:'작은 가게를 5년째 운영 중인데 곧 계약 갱신 시기입니다. 권리금을 보호받으려면 미리 무엇을 준비해야 할까요?',
-      by:'서동현', gi:'89회', mine:false, anon:false, secret:true, when:'5일 전',
-      notified:[ { name:'고동현', gi:'89회', company:'한빛공인중개사사무소' } ],
-      answers:[ { by:'고동현', gi:'89회', company:'한빛공인중개사사무소', phone:'010-0000-0018',
-        text:'갱신 계약 전에 권리금 회수 기회를 방해하는 특약이 있는지 확인하시고, 계약서·사진·시설 내역을 날짜와 함께 남겨 두세요. 분쟁 조정 신청은 기간이 정해져 있어요.', helpful:4 } ] }
-  ];
-}
-
-/* ---------- 동문 소식 (가상) ---------- */
-function baseNews(){
-  return [
-    { id:'n1', type:'소식', title:'이경직 선생님 근황 — 아직 건강하게 지내고 계십니다',
-      body:'은퇴 후 분당에 사시는데, 요즘도 아침마다 산책을 다니신다고 합니다. 연락처를 아시는 동기는 운영진에게 알려 주세요.',
-      by:'박영수', gi:'89회', when:'어제' },
-    { id:'n2', type:'소식', title:'최성호 동기(89회) 가게 오픈 — 1월 10일 개업',
-      body:'성남 분당에 고기국수집을 냈습니다. 동기들 많이 찾아 달라고 전해 왔어요.',
-      by:'김철수', gi:'89회', when:'2일 전' },
-    { id:'n3', type:'제보', title:'이동규 동기(89회) 어머님 별세 제보',
-      body:'빈소와 발인 정보를 확인 중입니다. 정확한 내용을 아시는 동기는 운영진에게 알려 주세요. 확인되는 대로 경조사에 정식으로 올리겠습니다.',
-      by:'운영진', gi:'89회', when:'3일 전' }
-  ];
-}
 
 /* ---------- 좌표 투영 (SVG 지도 좌표계 400×500) ---------- */
 var GEO = { K:70.4830901524255, LON0:126.09099272684847, LAT1:38.61100860870793, XOFF:76.84193116143017, YOFF:14.0 };
@@ -1261,7 +1024,7 @@ function placeBtns(name, lat, lng, addr, opt){
   return html;
 }
 function miniThumb(id){
-  /* 명함 썸네일(가상) — 글자 없는 미니 명함 일러스트 */
+  /* 명함 썸네일 — 글자 없는 미니 명함 일러스트 */
   var cols = ['#FFD60A','#FFE94D','#FFF3A6','#FFE033'];
   var c = cols[ Math.abs(hashCode(id||'x')) % cols.length ];
   return '<svg class="thumb-svg" viewBox="0 0 88 56" aria-hidden="true">'+
@@ -1283,30 +1046,26 @@ var S = {
   prefs:{ loggedIn:false, proximity:false, proxArea:'분당', proxRadius:'3km', bday:{}, role:'member', notiMode:'sound', notiSound:'gather', appIcon:'lion', locConsent:'off' },
   me:{ name:ME.name, gi:'89회', classes:{ '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} } },
   myCard:null,
+  meeting:null,
   rsvp:{ status:'미정', date:0, plusOne:false },
   attend:{}, rsvpFold:{}, rides:{},
   meetCars:{ joined:{}, offer:null },
-  clubs: baseClubs(),
-  alerts:[ { id:'a1', text:'1월 정기모임 참석 투표를 1월 10일(일)까지 해 주세요', when:'오늘 09:00', to:'meeting' } ],
-  qa: baseQA(),
+  clubs:[],
+  alerts:[],
+  qa:[],
   qaHelpful:{}, qaFilter:'전체',
-  news: baseNews(),
-  obits: baseObits(),
+  news:[],
+  obits:[],
   obitSlots:{},
   split:{ total:0, acct:'', receipt:null, extra:[], out:[], paid:{}, shareTxt:'' },
   hallsCustom: [],
   flowersChecked:{},
   obitDone:{}, obitSeenAll:false,
-  gonjo:[ { by:'박영수', gi:'89회', text:'중동 가방에 늘 책을 한 권씩 끼워 다니던 기억이 나요.', when:'어제' } ],
+  gonjo:[],
+  bdays:[],
   classConfirms:{}, classReports:{},
-  notifs:[
-    { id:'nt1', kind:'obit', text:'故 이정훈 동기(89회) 부친상이 등록됐어요 · 발인 1월 4일', when:'오늘 09:20', read:false, to:'obit', param:null },
-    { id:'nt2', kind:'club', text:'[주말 등산회] 2차 장소가 우이동 두부집으로 바뀌었어요', when:'오늘 08:12', read:false, to:'clubs', param:'hiking' },
-    { id:'nt3', kind:'qa', text:'질문 「법인 설립 자본금」에 박영수 동기가 답변했어요', when:'어제', read:false, to:'qa', param:null },
-    { id:'nt4', kind:'news', text:'동문 소식 · 이경직 선생님 근황이 올라왔어요', when:'어제', read:false, to:'news', param:null },
-    { id:'nt5', kind:'meet', text:'2027 신년 정기 모임 참석 투표가 열렸어요', when:'2일 전', read:true, to:'meeting', param:null }
-  ],
-  ui:{ openClub:'hiking', clubOpen:{ hiking:true }, clubEdit:{}, openRide:{}, bnb:0, meetDraft:null,
+  notifs:[],
+  ui:{ openClub:'', clubOpen:{}, clubEdit:{}, openRide:{}, bnb:0, meetDraft:null,
        mapFilter:'전체', ovFilter:'전체', mapZoom:1, mapCx:200, mapCy:250, mapFocus:null, dragMoved:false,
        dirQ:'', dirFilter:'전체', qa:false, news:false, obitForm:false, classGrade:1, classCls:1, scrollMem:{} }
 };
@@ -1330,7 +1089,26 @@ function load(){
 function allContacts(){ var arr = CONTACTS.slice(); if(S.myCard) arr = [S.myCard].concat(arr); return arr; }
 function contactById(id){ var a = allContacts(); for(var i=0;i<a.length;i++){ if(a[i].id===id) return a[i]; } return null; }
 function displayName(c){ return c.name + ', ' + (c.gi || '89회'); }
-function contactAddr(c){ return c.addr || regionById(c.regionId).addr; }
+function contactAddr(c){ return (c && c.addr) || regionById(c && c.regionId).label; }
+function myName(){ return (S.me && S.me.name) || ''; }
+function personName(n){ return n || '동기'; }
+function requireName(){
+  if(S.me && S.me.name) return true;
+  if(typeof openNameSheet === 'function') openNameSheet();
+  toast('먼저 이름을 알려 주세요');
+  return false;
+}
+
+/* ================= 깔끔한 빈 상태 (Empty State) ================= */
+function emptyStateHTML(opt){
+  opt = opt || {};
+  return '<div class="empty-state" data-empty="'+esc(opt.key||'')+'">'+
+    '<span class="es-ico" aria-hidden="true">'+(opt.ico||'✨')+'</span>'+
+    '<b class="es-t">'+esc(opt.title||'')+'</b>'+
+    '<p class="es-d">'+esc(opt.desc||'')+'</p>'+
+    (opt.act ? '<button class="btn btn-yl btn-sm es-cta" type="button" data-act="'+esc(opt.act)+'"'+(opt.to?' data-to="'+esc(opt.to)+'"':'')+(opt.param?' data-param="'+esc(opt.param)+'"':'')+'>'+esc(opt.cta||'+ 등록하기')+'</button>' : '')+
+  '</div>';
+}
 
 /* ================= toast / sheet ================= */
 var toastTimer = null;
@@ -1393,7 +1171,6 @@ function footerHTML(){
     '<img class="af-lion" src="assets/joongdong_lion_hd.png" alt="중동고등학교 백사자 엠블럼" width="966" height="968">'+
     '<div class="af-en">JOONGDONG HIGH SCHOOL (1906)</div>'+
     '<p>중동고등학교 89회 동기회 · 한 번의 인연, 평생의 동기</p>'+
-    '<span class="af-badge">[시안용 가상 데이터]</span>'+
     '<button class="af-rules" type="button" data-act="rulesOpen" aria-label="중동고 89회 동기회 웹앱 운영 원칙 보기">📜 운영 원칙</button>'+
   '</footer>';
 }
@@ -1429,37 +1206,71 @@ var scrollToSel = function(sel){ var el = $(sel); if(el) el.scrollIntoView({bloc
 
 /* ---- 03-home.js ---- */
 /* ================= HOME ================= */
-function hostContact(){ return contactById(MEETING.hostId); }
 function latestLiveClub(){
   for(var i=0;i<S.clubs.length;i++){ if(S.clubs[i].live && S.clubs[i].live.when === '방금 전') return S.clubs[i]; }
-  var hid='hiking'; for(var j=0;j<S.clubs.length;j++){ if(S.clubs[j].id===hid) return S.clubs[j]; }
-  return S.clubs[0];
+  for(var j=0;j<S.clubs.length;j++){ if(S.clubs[j].live) return S.clubs[j]; }
+  return null;
+}
+function meetingDday(m){
+  if(!m || !m.startsAt) return '';
+  var t = new Date(m.startsAt).getTime(); if(!isFinite(t)) return '';
+  var now = new Date();
+  var a = new Date(now.getFullYear(), now.getMonth(), now.getDate()).getTime();
+  var b = new Date(new Date(t).getFullYear(), new Date(t).getMonth(), new Date(t).getDate()).getTime();
+  var d = Math.round((b - a) / 86400000);
+  if(d > 0) return 'D-' + d;
+  if(d === 0) return 'D-DAY';
+  return 'D+' + Math.abs(d);
+}
+function meetingFeeText(m){
+  if(!m || !m.fee) return '회비 미정';
+  return m.fee.replace('1인 ', '');
 }
 function bannerSlides(){
   var slides = [];
-  var host = hostContact();
-  slides.push({ tag:'다음 일정', bk:false, to:'meeting',
-    title: MEETING.title + ' · ' + MEETING.dateShort,
-    sub: '📍 ' + MEETING.venue + ' · ' + (host ? displayName(host) : '') });
+  var m = S.meeting;
+  if(m){
+    slides.push({ tag:'다음 일정', bk:false, to:'meeting',
+      title: m.title + ' · ' + (m.dateShort || m.dateBig || ''),
+      sub: '📍 ' + (m.venue || '') + (m.hostName ? ' · ' + m.hostName : '') });
+  } else {
+    slides.push({ tag:'모임 일정', bk:false, to:'meeting',
+      title:'첫 모임 일정을 등록해 보세요',
+      sub:'일정을 올리면 참석 투표 · 합승 · N빵 정산이 한 번에 열려요' });
+  }
   var lc = latestLiveClub();
-  slides.push({ tag:'소모임 실시간', bk:true, to:'clubs', param:lc.id,
-    title: lc.name + ' — ' + lc.live.msg,
-    sub: '📍 2차 장소 · ' + lc.second + ' · ' + lc.live.when });
+  if(lc && lc.live){
+    slides.push({ tag:'소모임 실시간', bk:true, to:'clubs', param:lc.id,
+      title: lc.name + ' — ' + lc.live.msg,
+      sub: '📍 2차 장소 · ' + (lc.second || '') + ' · ' + lc.live.when });
+  } else {
+    slides.push({ tag:'소모임', bk:true, to:'clubs',
+      title:'관심 있는 소모임을 만들어 보세요',
+      sub:'등산 · 골프 · 당구 · 산책… 2차 장소와 근접 알림이 함께 붙어요' });
+  }
   /* 경조사 자동 종료 규칙 (#59742 #59745): 발인 일시·예식 시작+2시간이 지난 건은 배너에서 자동 제외 */
   var liveObs = activeObits();
   var ob = liveObs[0];
-  slides.push({ tag:'경조사', bk:false, to:'obit',
-    title: ob ? ob.title : '진행 중인 경조사가 없어요',
-    sub: ob ? ('🕯️ ' + ob.date + ' · ' + ob.hall) : '지난 경조사는 경조사 탭에 종료됨으로 보관 중이에요' });
+  if(ob){
+    slides.push({ tag:'경조사', bk:false, to:'obit',
+      title: ob.title,
+      sub: '🕯️ ' + ob.date + ' · ' + ob.hall });
+  } else {
+    slides.push({ tag:'경조사', bk:false, to:'obit',
+      title:'동기들의 경조사를 서로 챙겨요',
+      sub:'부고 · 예식 소식과 조문 시간대, 조화 주문을 한 곳에서 정리해요' });
+  }
   var liveAlerts = S.alerts.filter(function(a){ return !(a && a.expiresAt && obitExpired({ expiresAt:a.expiresAt })); });
-  var al = liveAlerts[0] || { text:'새 알림이 없습니다', when:'', to:'home' };
-  slides.push({ tag:'중요 알림', bk:true, to: al.to || 'meeting',
-    title: al.text,
-    sub: al.when + (liveAlerts.length > 1 ? ' · 외 ' + (liveAlerts.length-1) + '건' : '') });
-  var unknown = 0; ['1','2','3'].forEach(function(g){ if(S.me.classes[g].cls === '잘 모름') unknown++; });
-  slides.push({ tag:'기억 찾기', bk:false, to:'class',
-    title: '우리 반 기억을 함께 찾아요',
-    sub: unknown ? ('내 반 ' + unknown + '개 학년이 아직 ‘잘 모름’이에요') : '학년·반·담임을 동기들이 서로 확인·제보합니다' });
+  var al = liveAlerts[0];
+  if(al){
+    slides.push({ tag:'중요 알림', bk:true, to: al.to || 'meeting',
+      title: al.text,
+      sub: al.when + (liveAlerts.length > 1 ? ' · 외 ' + (liveAlerts.length-1) + '건' : '') });
+  } else {
+    slides.push({ tag:'명함', bk:true, to:'dir',
+      title:'내 명함을 찍어 동문 지도에 올려보세요',
+      sub:'명함 사진 한 장이면 동기수첩 4대 항목과 지도 핀이 자동으로 채워져요' });
+  }
   return slides;
 }
 function bannerHTML(){
@@ -1519,7 +1330,7 @@ function heroHTML(){
   var un = unreadCount();
   return '<header class="hero"><div class="hero-top">'+ logo +
     '<div class="hero-txt"><h1>중동고 89회 동기회</h1></div>'+
-    '<button class="bell-btn" type="button" data-act="notifOpen" aria-label="알림함 (미읽음 '+un+'개)" title="알림함">🔔'+badgeHTML(un,'bell-badge')+'</button>'+
+    '<button class="bell-btn" type="button" data-act="notifOpen" aria-label="'+(un?'알림함 (미읽음 '+un+'개)':'알림함')+'" title="알림함">🔔'+badgeHTML(un,'bell-badge')+'</button>'+
     '<button class="me-btn" type="button" data-act="go" data-to="me" aria-label="내 정보 (마이페이지)" title="내 정보">나<span class="me-dot" aria-hidden="true"></span></button>'+
     '</div></header>';
 }
@@ -1545,41 +1356,81 @@ function pillsHTML(){
 
 /* ---------- home meeting card ---------- */
 function meetingCardHTML(){
-  var host = hostContact();
+  var m = S.meeting;
+  if(!m){
+    return '<section class="sec"><div class="sec-head"><h2>📅 다음 정기 모임</h2></div>'+
+      emptyStateHTML({ key:'meeting-home', ico:'📅', title:'아직 등록된 모임 일정이 없어요',
+        desc:'첫 모임 일정을 등록하면 참석 여부 · 합승 · N빵 정산이 한 번에 열려요.',
+        act:'meetingNew', cta:'+ 모임 일정 등록' })+'</section>';
+  }
   var c = evCounts('meeting');
-  var pct = Math.min(100, Math.round(c.going / MEETING.capacity * 100));
+  var pct = Math.min(100, Math.round(c.going / Math.max(1, m.capacity) * 100));
+  var dd = meetingDday(m);
   return '<section class="sec"><div class="sec-head"><h2>📅 다음 정기 모임</h2><button class="more" type="button" data-act="go" data-to="meeting">일정 전체 보기</button></div>'+
     '<div class="mcard">'+
-      '<div class="mc-top"><span class="badge bg-yl">D-14</span><span class="badge bg-line">예상 인당 회비 '+esc(MEETING.fee.replace('1인 ',''))+'</span><span class="badge bg-line">정원 '+MEETING.capacity+'명</span></div>'+
-      '<h3 class="mc-title">'+esc(MEETING.title)+'</h3>'+
-      '<p class="mc-date">'+esc(MEETING.dateBig)+'</p>'+
-      '<p class="mc-line"><span class="em">📍</span><span><b>'+esc(MEETING.venue)+'</b> · 주최자(총무) '+esc(host?displayName(host):'')+'<br><span class="muted" style="font-weight:600;font-size:14.5px">'+esc(MEETING.address)+'</span></span></p>'+
+      '<div class="mc-top"><span class="badge bg-yl">'+(dd || '모임 일정')+'</span><span class="badge bg-line">예상 인당 회비 '+esc(meetingFeeText(m))+'</span><span class="badge bg-line">정원 '+(m.capacity||0)+'명</span></div>'+
+      '<h3 class="mc-title">'+esc(m.title)+'</h3>'+
+      '<p class="mc-date">'+esc(m.dateBig)+'</p>'+
+      '<p class="mc-line"><span class="em">📍</span><span><b>'+esc(m.venue)+'</b>'+(m.hostName?' · 주최자(총무) '+esc(m.hostName):'')+'<br><span class="muted" style="font-weight:600;font-size:14.5px">'+esc(m.address||'')+'</span></span></p>'+
       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="mc-count"><span>참석 '+c.going+' / '+MEETING.capacity+'명</span><span>미정 '+c.maybe+' · 불참 '+c.not+'</span></div>'+
+      '<div class="mc-count"><span>참석 '+c.going+' / '+(m.capacity||0)+'명</span><span>미정 '+c.maybe+' · 불참 '+c.not+'</span></div>'+
       '<div class="mc-go"><button class="btn btn-bk btn-block" type="button" data-act="go" data-to="meeting">참석 여부 · 합승 신청하러 가기</button></div>'+
     '</div></section>';
 }
 
 /* ---------- birthday ---------- */
+function bdayDaysUntil(md){
+  var p = /^(\d{1,2})-(\d{1,2})$/.exec(md || ''); if(!p) return 999;
+  var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var d = new Date(now.getFullYear(), +p[1]-1, +p[2]);
+  if(d < today) d = new Date(now.getFullYear()+1, +p[1]-1, +p[2]);
+  return Math.round((d - today) / 86400000);
+}
+function bdayLabel(md){
+  var p = /^(\d{1,2})-(\d{1,2})$/.exec(md || ''); if(!p) return '';
+  var now = new Date(); var today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  var d = new Date(now.getFullYear(), +p[1]-1, +p[2]);
+  if(d < today) d = new Date(now.getFullYear()+1, +p[1]-1, +p[2]);
+  var w = ['일','월','화','수','목','금','토'][d.getDay()];
+  return (d.getMonth()+1) + '월 ' + d.getDate() + '일 (' + w + ')';
+}
+function sortedBdays(){
+  return (S.bdays || []).slice().sort(function(a,b){ return bdayDaysUntil(a.md) - bdayDaysUntil(b.md); });
+}
 function birthdayHTML(){
-  return '<section class="sec"><div class="sec-head"><h2>🎂 이번 주 생일자 안내</h2><span class="badge bg-soft">2명</span></div>'+
-    '<div class="card">' + BIRTHDAYS.map(function(b){
+  var list = sortedBdays();
+  if(!list.length){
+    return '<section class="sec"><div class="sec-head"><h2>🎂 동기 생일 안내</h2></div>'+
+      emptyStateHTML({ key:'bday-home', ico:'🎂', title:'아직 등록된 생일이 없어요',
+        desc:'동기 생일을 등록하면 다가오는 생일에 축하 메시지를 보낼 수 있어요.',
+        act:'bdayNew', cta:'+ 생일 등록' })+'</section>';
+  }
+  return '<section class="sec"><div class="sec-head"><h2>🎂 동기 생일 안내</h2><span class="badge bg-soft">'+list.length+'명</span></div>'+
+    '<div class="card">' + list.map(function(b){
       var sent = !!S.prefs.bday[b.name];
+      var d = bdayDaysUntil(b.md);
+      var when = bdayLabel(b.md) + (d === 0 ? ' · 오늘' : (d <= 6 ? ' · 이번 주' : ' · D-' + d));
       return '<div class="brow"><span class="bico" aria-hidden="true">🎂</span>'+
-        '<span class="btxt"><b>'+esc(b.name)+', '+esc(b.gi)+'</b><span>'+esc(b.when)+'</span></span>'+
+        '<span class="btxt"><b>'+esc(b.name)+', '+(esc(b.gi) || '89회')+'</b><span>'+esc(when)+'</span></span>'+
         '<button class="btn-send'+(sent?' sent':'')+'" type="button" data-act="bday" data-name="'+esc(b.name)+'">'+(sent?'축하 보냄 ✓':'축하 메시지')+'</button></div>';
     }).join('') + '</div></section>';
 }
 
 /* ---------- active clubs preview ---------- */
 function clubsPreviewHTML(){
-  return '<section class="sec"><div class="sec-head"><h2>⛳ 기존 활성 소모임</h2><button class="more" type="button" data-act="go" data-to="clubs">소모임 전체</button></div>'+
+  if(!S.clubs.length){
+    return '<section class="sec"><div class="sec-head"><h2>⛳ 활성 소모임</h2></div>'+
+      emptyStateHTML({ key:'clubs-home', ico:'⛳', title:'아직 만들어진 소모임이 없어요',
+        desc:'등산 · 골프 · 당구 · 산책… 첫 소모임을 만들면 참석과 합승, 2차 장소가 함께 붙어요.',
+        act:'clubNew', cta:'+ 소모임 만들기' })+'</section>';
+  }
+  return '<section class="sec"><div class="sec-head"><h2>⛳ 활성 소모임</h2><button class="more" type="button" data-act="go" data-to="clubs">소모임 전체</button></div>'+
     '<div class="card">' + S.clubs.map(function(cl){
       var n = evCounts('club:'+cl.id).going;
       return '<button class="club-row" type="button" data-act="go" data-to="clubs" data-param="'+cl.id+'">'+
         '<span class="bico" aria-hidden="true">'+cl.emoji+'</span>'+
-        '<span class="btxt"><b>'+esc(cl.name)+' <span class="club-type">'+(cl.type==='야외'?'⛰️ 야외':'🏠 실내')+'</span></b><span>'+esc(cl.next)+' · '+esc(clubSummaryPlace(cl))+'</span>'+
-          '<span class="cr-role"><span class="badge bg-line">소모임장 '+esc(cl.chief)+'</span><span class="badge bg-line">총무 '+esc(cl.manager)+'</span><span class="badge bg-soft">참석 '+n+'명</span></span></span>'+
+        '<span class="btxt"><b>'+esc(cl.name)+' <span class="club-type">'+(cl.type==='야외'?'⛰️ 야외':'🏠 실내')+'</span></b><span>'+esc(cl.next||'일정 미정')+' · '+esc(clubSummaryPlace(cl))+'</span>'+
+          '<span class="cr-role">'+(cl.chief?'<span class="badge bg-line">소모임장 '+esc(cl.chief)+'</span>':'')+(cl.manager?'<span class="badge bg-line">총무 '+esc(cl.manager)+'</span>':'')+'<span class="badge bg-soft">참석 '+n+'명</span></span></span>'+
         '<span class="cr-arrow" aria-hidden="true">›</span></button>';
     }).join('') + '</div></section>';
 }
@@ -1589,7 +1440,7 @@ function gonjoHTML(){
   return '<div class="her-body">'+
     '<p class="her-note">'+esc(HERITAGE[6].note)+'</p>'+
     '<div class="her-lines"><span>'+esc(HERITAGE[6].lines[0])+'</span></div>'+
-    (S.gonjo.length ? '<div class="gonjo-list">'+S.gonjo.map(function(g){ return '<div class="gonjo-item"><b>'+esc(g.by)+', '+esc(g.gi||'89회')+'</b> · '+esc(g.when)+'<br>'+esc(g.text)+'</div>'; }).join('')+'</div>' : '')+
+    (S.gonjo.length ? '<div class="gonjo-list">'+S.gonjo.map(function(g){ return '<div class="gonjo-item"><b>'+esc(g.by)+', '+esc(g.gi||'89회')+'</b> · '+esc(g.when)+'<br>'+esc(g.text)+'</div>'; }).join('')+'</div>' : '<p class="fine" style="margin-top:8px">아직 이어 쓴 기억이 없어요. 첫 구절 뒤에 기억나는 다음 구절을 남겨 주세요.</p>')+
     '<div class="gonjo-input"><input class="inp" id="gonjoInput" type="text" placeholder="기억나는 다음 구절을 적어 주세요" aria-label="곤조가 기억 이어 쓰기">'+
       '<button class="btn btn-bk btn-sm" type="button" data-act="gonjoAdd">기억 올리기</button></div>'+
     '<p class="her-note" style="margin:9px 0 0">※ 동기들이 이어 쓴 기억은 여기에 바로 쌓입니다.</p>'+
@@ -1679,7 +1530,8 @@ function overseasSectionHTML(){
     '<div class="chips ov-chips" role="tablist" aria-label="해외 지역 필터">'+OV_FILTERS.map(function(k){
       return '<button class="chip'+(f===k?' on':'')+'" type="button" data-act="ovFilter" data-f="'+k+'">'+k+' <span class="cnt">'+counts[k]+'</span></button>';
     }).join('')+'</div>'+
-    '<div class="px">'+(list.length ? list.map(ovCardHTML).join('') : '<p class="empty">이 지역에 등록된 해외 거주 동기가 아직 없어요.</p>')+'</div>'+
+    '<div class="px">'+(list.length ? list.map(ovCardHTML).join('') : (all.length ? '<p class="empty">이 지역에 등록된 해외 거주 동기가 아직 없어요. 다른 지역 필터를 눌러 보세요.</p>' :
+      emptyStateHTML({ key:'overseas', ico:'🌍', title:'아직 해외 거주 동문이 없어요', desc:'내 명함의 직장주소에 태국 방콕·미국·일본·유럽 등 해외 주소를 넣으면 여기에 자동으로 모여요.', act:'openCardOnboard', cta:'+ 내 명함 올리기' })))+'</div>'+
   '</section>';
 }
 
@@ -1712,12 +1564,12 @@ function renderMap(){
   '</div></div>'+
   '<div class="map-legend">'+legend+'</div>'+
   '<div class="map-sum"><span>표시 중인 국내 핀 <b>'+vis.length+'개</b></span><span>'+(f==='해외 거주' ? '🌍 해외 <b>'+ov.length+'명</b>은 아래 섹션' : '확대 <b id="mapZoomLabel">×'+(Math.round(S.ui.mapZoom*10)/10)+'</b>')+'</span></div>'+
-  (f==='해외 거주' ? '' : '<div class="map-sum" style="padding-top:4px"><span class="fine">🌍 해외 거주 동문 <b>'+ov.length+'명</b>은 지도 아래 전용 섹션에 모았어요</span><button class="more" type="button" data-act="mapFilter" data-f="해외 거주" style="font-size:14.5px;font-weight:800;border-bottom:2px solid #FFD60A">🌍 해외 거주 보기 ›</button></div>')+
+  (f==='해외 거주' ? '' : '<div class="map-sum" style="padding-top:4px"><span class="fine">🌍 해외 거주 동문 <b>'+ov.length+'명</b>'+(ov.length ? '은 지도 아래 전용 섹션에 모았어요' : ' · 해외 주소가 있는 명함은 지도 아래 전용 섹션에 모여요')+'</span><button class="more" type="button" data-act="mapFilter" data-f="해외 거주" style="font-size:14.5px;font-weight:800;border-bottom:2px solid #FFD60A">🌍 해외 거주 보기 ›</button></div>')+
   overseasSectionHTML()+
   (f==='해외 거주'
     ? '<div class="px" style="padding-top:6px"><div class="card"><p class="fine">🌍 <b>해외 거주 동문</b>은 위 전용 섹션에 모았어요. 지도 핀에는 국내 주소가 있는 명함만 올라갑니다. 해외 주소를 입력하면 자동으로 이 섹션에서 분류돼요.</p></div></div>'
     : '<div class="px" style="padding-top:6px"><div class="sec-head" style="margin-top:8px"><h2>📍 핀 목록 <span class="badge bg-soft">'+vis.length+'곳</span></h2></div>'+
-      vis.map(function(p){
+      (vis.length ? vis.map(function(p){
         var c = contactById(p.id) || p;
         return '<div class="dcard">'+
           '<div class="d-top"><span class="badge bg-soft">'+kindBadgeLabel(c)+'</span>'+(c.kind==='병원·약국' && c.dept ? '<span class="badge bg-line">'+esc(c.dept)+'</span>' : '')+'<span class="badge bg-line">'+esc(c.industry||'')+'</span>'+(p.isMe?'<span class="badge bg-yl">내 핀</span>':'')+'</div>'+
@@ -1727,7 +1579,9 @@ function renderMap(){
           '<div class="dactions"><button class="btn btn-bk btn-sm" type="button" data-act="showPin" data-id="'+c.id+'">🗺️ 핀으로 이동</button>'+
             avatarBtn(c.name, 40)+ gradBtn(c.name)+ placeBtns(c.company, c.lat, c.lng, contactAddr(c))+'</div>'+
         '</div>';
-      }).join('')+
+      }).join('') : (pins.length
+        ? '<p class="empty">이 카테고리에는 아직 등록된 핀이 없어요. 다른 카테고리를 눌러 보세요.</p>'
+        : emptyStateHTML({ key:'map', ico:'🗺️', title:'아직 지도에 올라온 동기 명함이 없어요', desc:'내 명함을 찍어 첫 핀을 올려보세요. 명함은 동기수첩에도 함께 정리돼요.', act:'openCardOnboard', cta:'+ 내 명함 올리기' })))+
     '</div>') +
   footerHTML();
 }
@@ -1883,7 +1737,7 @@ function offerDepart(o){
 }
 
 function evMeta(evId){
-  if(evId === 'meeting') return { title:MEETING.title, going:MEETING.baseGoing, maybe:MEETING.baseMaybe, not:MEETING.baseNot };
+  if(evId === 'meeting'){ var m = S.meeting; return m ? { title:m.title, going:m.going || [], maybe:m.maybe || [], not:m.not || [] } : { title:'', going:[], maybe:[], not:[] }; }
   if(evId.indexOf('club:') === 0){ var cl = clubById(evId.slice(5)); return { title:cl?cl.name:'', going:cl?cl.going:[], maybe:[], not:[] }; }
   if(evId.indexOf('obit:') === 0){ var ob = obitById(evId.slice(5)); return { title:ob?ob.title:'', going:(ob&&ob.going)||[], maybe:[], not:[] }; }
   return { title:'', going:[], maybe:[], not:[] };
@@ -1901,12 +1755,7 @@ function evCounts(evId){
 function ridesFor(evId){
   if(S.rides[evId]) return S.rides[evId];
   var seed = [];
-  if(evId === 'meeting'){
-    seed = [
-      { id:'m1', driver:'박영수', depart:'17:40', from:'서울 종로', car:'그랜저 · 화이트', seats:3, taken:['신성민'] },
-      { id:'m2', driver:'김철수', depart:'17:50', from:'서초역 3번 출구', car:'쏘렌토 · 화이트', seats:3, taken:['정다은'] }
-    ];
-  } else if(evId.indexOf('club:') === 0){
+  if(evId.indexOf('club:') === 0){
     var cl = clubById(evId.slice(5));
     seed = ((cl && cl.carpools) || []).map(function(o){ return { id:o.id, driver:o.driver, depart:o.depart||'', from:o.from, car:o.car, seats:o.seats, taken:(o.taken||[]).slice() }; });
   } else if(evId.indexOf('obit:') === 0){
@@ -2048,7 +1897,7 @@ function eventActionsHTML(evId, opt){
 
 /* ================= 💰 N빵 정산 (모임 일정 비용/정산 칸 아래 접힘 패널) ================= */
 function splitPeople(){
-  var names = MEETING.baseGoing.slice();
+  var names = (S.meeting && S.meeting.going ? S.meeting.going.slice() : []);
   if(myAttend('meeting') === '참석' && names.indexOf(S.me.name) < 0) names.unshift(S.me.name);
   ((S.split && S.split.extra) || []).forEach(function(n){ if(names.indexOf(n) < 0) names.push(n); });
   var out = (S.split && S.split.out) || [];
@@ -2064,7 +1913,7 @@ function splitPaidCount(){
 }
 function splitShareText(){
   var people = splitPeople(); var per = splitPer(); var total = Number(S.split.total) || 0;
-  var lines = ['[중동고 89회 · ' + MEETING.title + ' N빵 정산]'];
+  var lines = ['[중동고 89회 · ' + (S.meeting ? S.meeting.title : '모임') + ' N빵 정산]'];
   lines.push('· 1인당 ' + fmt(per) + '원 (총 ' + fmt(total) + '원 · ' + people.length + '명)');
   if(S.split.acct) lines.push('· 계좌: ' + S.split.acct);
   lines.push('· 참석자: ' + people.join(', '));
@@ -2113,12 +1962,14 @@ function splitPanelHTML(){
       '<label class="file-btn btn btn-line btn-sm">📷 영수증 촬영<input type="file" accept="image/*" capture="environment" data-file="nbReceipt" aria-label="영수증 사진 찍기"></label>'+
       '<label class="file-btn btn btn-line btn-sm">🖼️ 앨범<input type="file" accept="image/*" data-file="nbReceipt" aria-label="앨범에서 영수증 사진 고르기"></label>'+
     '</div>'+
-    '<label class="field"><span class="lb">② 계좌번호 (송금 받을 계좌)</span><input class="inp" id="nbAcct" type="text" data-bind="split.acct" value="'+esc(acct)+'" placeholder="예) 국민은행 000-0000-0000 · 홍길동" aria-label="N빵 계좌번호"></label>'+
+    '<label class="field"><span class="lb">② 계좌번호 (송금 받을 계좌)</span><input class="inp" id="nbAcct" type="text" data-bind="split.acct" value="'+esc(acct)+'" placeholder="예) 국민은행 000-0000-0000 · 예금주" aria-label="N빵 계좌번호"></label>'+
     '<div class="nb-calc"><div class="per">1인당 <span id="nbPer">'+fmt(per)+'</span>원</div><div class="sub" id="nbSub">참석자 '+people.length+'명 · 총액 '+fmt(total)+'원 · 송금 완료 '+paid+'/'+people.length+'명</div></div>'+
-    '<div class="nb-names">'+(rows || '<p class="fine">정산할 참석자가 없어요. 아래에서 인원을 추가해 보세요.</p>')+'</div>'+
+    '<div class="nb-names">'+(rows || '<p class="fine">정산할 참석자가 없어요. 참석으로 응답하거나 아래에서 인원을 추가해 보세요.</p>')+'</div>'+
     outChips+
-    '<div class="nb-add"><select class="inp" id="nbAddSel" aria-label="정산 인원 추가">'+cands.map(function(n){ return '<option value="'+esc(n)+'">'+esc(personLabel(n))+'</option>'; }).join('')+'</select>'+
-      '<button class="btn btn-line btn-sm" type="button" data-act="nbAdd">+ 인원 추가</button></div>'+
+    (cands.length
+      ? '<div class="nb-add"><select class="inp" id="nbAddSel" aria-label="정산 인원 추가">'+cands.map(function(n){ return '<option value="'+esc(n)+'">'+esc(personLabel(n))+'</option>'; }).join('')+'</select>'+
+        '<button class="btn btn-line btn-sm" type="button" data-act="nbAdd">+ 인원 추가</button></div>'
+      : '<p class="fine" style="margin-top:8px">추가할 동기가 없어요. 동기수첩에 명함이 등록되면 여기서 인원을 고를 수 있어요.</p>')+
     '<div class="btn-row" style="margin-top:10px"><button class="btn btn-yl btn-sm" type="button" data-act="nbShare">💬 참석자 일괄 카톡 공유</button>'+
       '<button class="btn btn-line btn-sm" type="button" data-act="nbCopy">정산 문구 복사</button></div>'+
     '<div class="share-pre" id="nbSharePre" aria-label="N빵 정산 공유 문구">'+esc(splitShareText())+'</div>'+
@@ -2127,24 +1978,36 @@ function splitPanelHTML(){
 
 /* ================= 모임 일정 ================= */
 function renderMeeting(){
-  var host = hostContact();
+  var m = S.meeting;
+  if(!m){
+    return topbar('모임 일정', '일정 투표 · 카풀·합승 · N빵 정산') +
+    '<div class="px" style="padding-top:12px">'+
+      emptyStateHTML({ key:'meeting', ico:'📅', title:'아직 등록된 모임 일정이 없어요',
+        desc:'다음 정기 모임을 등록하면 참석 여부 · 일정 투표 · 합승 · N빵 정산이 한 번에 열려요.',
+        act:'meetingNew', cta:'+ 모임 일정 등록' })+
+    '</div>' + footerHTML();
+  }
   var c = evCounts('meeting');
-  var pct = Math.min(100, Math.round(c.going / MEETING.capacity * 100));
+  var cap = m.capacity || 0;
+  var pct = Math.min(100, Math.round(c.going / Math.max(1, cap) * 100));
   var me = myAttend('meeting');
   var folded = isRsvpFolded('meeting');
-  var dateIdx = S.rsvp.date || 0;
-  var hostLabel = host ? displayName(host) : '';
-  return topbar('모임 일정', '일정 투표 · 카풀·합승 · N빵 정산') +
+  var dates = (m.dates && m.dates.length ? m.dates : [m.dateBig || m.dateShort || '']).filter(Boolean);
+  var dateIdx = Math.min(S.rsvp.date || 0, Math.max(0, dates.length - 1));
+  var hostLabel = m.hostName || '';
+  var dd = meetingDday(m);
+  var capNote = (cap > 0 && c.going >= cap) ? (' · 대기 ' + Math.max(0, c.going - cap) + '명') : ((cap > 0 && c.going >= cap - 1) ? ' · 마감 임박' : '');
+  return topbar('모임 일정', '일정 투표 · 카풀·합승 · N빵 정산', '<button class="btn btn-line btn-sm" type="button" data-act="meetingNew">+ 새 일정</button>') +
   '<div class="px" style="padding-top:12px">'+
     '<div class="mcard">'+
-      '<div class="mc-top"><span class="badge bg-yl">D-14</span><span class="badge bg-line">예상 인당 회비 '+esc(MEETING.fee.replace('1인 ',''))+'</span><span class="badge bg-line">정원 '+MEETING.capacity+'명</span></div>'+
-      '<h3 class="mc-title">'+esc(MEETING.title)+'</h3>'+
-      '<p class="mc-date">'+esc(MEETING.dateBig)+'</p>'+
-      '<div class="mc-line"><span class="em">📍</span><span><b>'+esc(MEETING.venue)+'</b> · 주최자(총무) '+esc(hostLabel)+'<br>'+
-        '<span class="muted" style="font-weight:600;font-size:14.5px">'+esc(MEETING.address)+'</span></span></div>'+
-      '<div style="margin-top:10px">'+placeBtns(MEETING.venue + ' ' + MEETING.address, host?host.lat:37.4979, host?host.lng:127.0276, MEETING.address)+'</div>'+
+      '<div class="mc-top"><span class="badge bg-yl">'+(dd || '모임 일정')+'</span><span class="badge bg-line">예상 인당 회비 '+esc(meetingFeeText(m))+'</span><span class="badge bg-line">정원 '+cap+'명</span></div>'+
+      '<h3 class="mc-title">'+esc(m.title)+'</h3>'+
+      '<p class="mc-date">'+esc(m.dateBig)+'</p>'+
+      '<div class="mc-line"><span class="em">📍</span><span><b>'+esc(m.venue)+'</b>'+(hostLabel?' · 주최자(총무) '+esc(hostLabel):'')+'<br>'+
+        '<span class="muted" style="font-weight:600;font-size:14.5px">'+esc(m.address||'')+'</span></span></div>'+
+      '<div style="margin-top:10px">'+placeBtns(m.venue + ' ' + (m.address||''), m.lat || 37.4979, m.lng || 127.0276, m.address || m.venue)+'</div>'+
       '<div class="bar"><i style="width:'+pct+'%"></i></div>'+
-      '<div class="mc-count"><span>참석 '+c.going+' / '+MEETING.capacity+'명'+(c.going>=MEETING.capacity?' · 대기 '+Math.max(0,c.going-MEETING.capacity)+'명':(c.going>=MEETING.capacity-1?' · 마감 임박':''))+'</span><span>미정 '+c.maybe+' · 불참 '+c.not+'</span></div>'+
+      '<div class="mc-count"><span>참석 '+c.going+' / '+cap+'명'+capNote+'</span><span>미정 '+c.maybe+' · 불참 '+c.not+'</span></div>'+
     '</div>'+
 
     '<div class="sect-card" id="meetingRsvp">'+
@@ -2153,22 +2016,72 @@ function renderMeeting(){
       eventActionsHTML('meeting')+
       (folded ? '' :
         '<p class="lb" style="display:block;font-size:14.5px;font-weight:800;color:#2E3034;margin:14px 0 0">가능한 날짜 선택 <span class="muted" style="font-weight:600">(1개)</span></p>'+
-        '<div class="date-chips">' + MEETING.dates.map(function(d, i){
+        '<div class="date-chips">' + dates.map(function(d, i){
           return '<button class="date-chip'+(dateIdx===i?' on':'')+'" type="button" data-act="voteDate" data-i="'+i+'">'+esc(d)+'</button>';
         }).join('') + '</div>'+
-        '<p class="fine" style="margin-top:8px">'+(me ? '내 일정 투표 · <b>'+esc(me)+'</b>' : '아직 응답 전이에요')+' · <b>'+esc(MEETING.dates[dateIdx])+'</b></p>')+
+        '<p class="fine" style="margin-top:8px">'+(me ? '내 일정 투표 · <b>'+esc(me)+'</b>' : '아직 응답 전이에요')+' · <b>'+esc(dates[dateIdx]||'')+'</b></p>')+
     '</div>'+
 
     (folded ? '' :
     '<div class="sect-card" id="meetingCost">'+
       '<div class="sect-title"><span class="ti">💰</span>비용 · 정산</div>'+
-      '<div class="kv"><span class="k">정원</span><span class="v">'+MEETING.capacity+'명 (현재 참석 '+c.going+'명)</span></div>'+
-      '<div class="kv"><span class="k">예상 회비</span><span class="v">1인당 '+esc(MEETING.fee.replace('1인 ',''))+'</span></div>'+
-      '<div class="kv"><span class="k">주최자</span><span class="v">총무 '+esc(hostLabel)+' · '+esc(MEETING.venue)+'</span></div>'+
+      '<div class="kv"><span class="k">정원</span><span class="v">'+cap+'명 (현재 참석 '+c.going+'명)</span></div>'+
+      '<div class="kv"><span class="k">예상 회비</span><span class="v">'+(m.fee ? '1인당 '+esc(meetingFeeText(m)) : '미정')+'</span></div>'+
+      '<div class="kv"><span class="k">주최자</span><span class="v">'+(hostLabel?'총무 '+esc(hostLabel)+' · ':'')+esc(m.venue)+'</span></div>'+
       splitPanelHTML()+
     '</div>')+
 
   '</div>' + footerHTML();
+}
+
+/* ---------- 모임 일정 등록 (빈 상태 CTA) ---------- */
+function openMeetingForm(){
+  var regOpts = REGIONS.map(function(r){ return '<option value="'+esc(r.id)+'"'+(r.id==='r_gangnam'?' selected':'')+'>'+esc(r.label)+'</option>'; }).join('');
+  openSheet(sheetHead('모임 일정 등록') +
+  '<div class="sheet-b">'+
+    '<p class="fine">총무·동기가 다음 모임 일정을 올리면 홈 [다음 정기 모임]과 슬라이딩 배너에 바로 반영돼요.</p>'+
+    '<label class="field" style="margin-top:10px"><span class="lb">① 모임 이름</span><input class="inp" id="mtTitle" type="text" placeholder="예) 2027 봄 정기 모임" aria-label="모임 이름"></label>'+
+    '<label class="field"><span class="lb">② 날짜 · 시간</span><input class="inp" id="mtDateBig" type="text" placeholder="예) 2027년 3월 20일 (토) 저녁 6:30" aria-label="날짜와 시간"></label>'+
+    '<label class="field"><span class="lb">③ 일시 (D-day 계산용 · 선택)</span><input class="inp" id="mtStarts" type="datetime-local" aria-label="일시"></label>'+
+    '<label class="field"><span class="lb">④ 장소 이름</span><input class="inp" id="mtVenue" type="text" placeholder="예) 강남 ○○식당" aria-label="장소 이름"></label>'+
+    '<label class="field"><span class="lb">⑤ 주소</span><input class="inp" id="mtAddress" type="text" placeholder="예) 서울 강남구 테헤란로 00" aria-label="주소"></label>'+
+    '<label class="field"><span class="lb">지역 (지도 핀 위치)</span><select class="inp" id="mtRegion" aria-label="지역">'+regOpts+'</select></label>'+
+    '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+      '<label class="field"><span class="lb">정원 (명)</span><input class="inp" id="mtCap" type="number" inputmode="numeric" min="0" step="1" value="20" aria-label="정원"></label>'+
+      '<label class="field"><span class="lb">예상 회비 (선택)</span><input class="inp" id="mtFee" type="text" placeholder="예) 1인 30,000원" aria-label="예상 회비"></label>'+
+    '</div>'+
+    '<label class="field"><span class="lb">후보 날짜 (선택 · 쉼표로 구분)</span><input class="inp" id="mtDates" type="text" placeholder="예) 3월 20일 (토), 3월 27일 (토)" aria-label="후보 날짜"></label>'+
+    '<label class="field"><span class="lb">주최자 · 총무 (선택)</span><input class="inp" id="mtHost" type="text" value="'+esc(S.me.name||'')+'" placeholder="예) 총무 성함" aria-label="주최자"></label>'+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="meetingSubmit">모임 일정 등록하기</button>'+
+  '</div>');
+}
+function actMeetingSubmit(){
+  if(!requireName()) return;
+  var title = (($('#mtTitle')||{}).value || '').trim();
+  var dateBig = (($('#mtDateBig')||{}).value || '').trim();
+  var starts = (($('#mtStarts')||{}).value || '').trim();
+  var venue = (($('#mtVenue')||{}).value || '').trim();
+  var address = (($('#mtAddress')||{}).value || '').trim();
+  var regionId = (($('#mtRegion')||{}).value) || 'r_gangnam';
+  var cap = +(($('#mtCap')||{}).value || 0);
+  var fee = (($('#mtFee')||{}).value || '').trim();
+  var datesRaw = (($('#mtDates')||{}).value || '').trim();
+  var host = (($('#mtHost')||{}).value || '').trim();
+  if(!title){ toast('① 모임 이름을 적어 주세요'); return; }
+  if(!dateBig){ toast('② 날짜 · 시간을 적어 주세요'); return; }
+  if(!venue){ toast('④ 장소 이름을 적어 주세요'); return; }
+  var reg = regionById(regionId);
+  var dates = datesRaw ? datesRaw.split(',').map(function(s){ return s.trim(); }).filter(Boolean) : [dateBig];
+  S.meeting = { id:uid('mt'), title:title, dateBig:dateBig, dateShort:dateBig, startsAt:starts || '', venue:venue, address:address,
+    regionId:regionId, lat:reg.lat, lng:reg.lng, capacity:cap > 0 ? cap : 20, fee:fee, dates:dates, hostName:host,
+    going:[], maybe:[], not:[] };
+  S.rsvp = { status:'미정', date:0, plusOne:false };
+  S.attend = {}; S.rsvpFold = {}; S.rides = {};
+  S.split = { total:0, acct:'', receipt:null, extra:[], out:[], paid:{}, shareTxt:'' };
+  pushNotif('meet', '모임 일정이 등록됐어요 · ' + title + ' (' + dateBig + ')', 'meeting', null);
+  S.alerts.unshift({ id:uid('a'), text:title + ' · ' + dateBig, when:'방금 전', to:'meeting', param:null });
+  save(); closeSheet(); S.ui.bnb = 0; go('meeting');
+  toast('모임 일정을 등록했어요 · 홈 [다음 정기 모임]과 배너에 반영됐어요');
 }
 
 
@@ -2184,13 +2097,14 @@ function locConsentHTML(){
       '<button class="'+(!on?'on':'')+'" type="button" data-act="locConsent" data-v="off" aria-pressed="'+(!on?'true':'false')+'">허용 안 함 (OFF)</button>'+
     '</div>'+
     (on ? '<div class="loc-demo">'+
-        '<button class="loc-demo-btn" type="button" data-act="locNearby"><b>📍 강남역 근처에 89회 동기 3명이 있어요!</b><span>동문 지도에서 그 구역 보기 ›</span></button>'+
-        '<p class="fine" style="margin-top:8px">🔥 번개 알림 예시 · 오늘 저녁 7시 강남역 근처에서 동기 3명이 모여요. (미읽음 알림 1건으로 쌓입니다)</p>'+
+        '<button class="loc-demo-btn" type="button" data-act="go" data-to="map"><b>📍 위치 알림을 켰어요</b><span>동문 지도에서 등록된 동기 명함 보기 ›</span></button>'+
+        '<p class="fine" style="margin-top:8px">공용 서버 연동 후, 동의한 동기들의 동·역 단위 위치로 주변 동기와 번개 모임이 생기면 알림으로 알려 드려요.</p>'+
       '</div>' : '')+
     '<p class="fine" style="margin-top:8px"><b>정확한 좌표는 숨기고 동/역 단위와 인원수만 알려요 · 웹앱을 열었을 때만 동작해요.</b></p>'+
   '</div>';
 }
 function clubLiveBox(cl){
+  if(!cl.live) return '';
   return '<div class="live-box"><div class="lt">📡 실시간 · 2차 장소</div><p>'+esc(cl.live.msg)+'</p><div class="lw">'+esc(cl.live.when)+' · 홈 상단 슬라이딩 배너에 바로 반영됩니다</div></div>';
 }
 function clubTypeBadge(cl){
@@ -2247,7 +2161,7 @@ function meetMapHTML(md){
       '<text x="160" y="132" font-size="11" fill="#1D4ED8" font-weight="700">역 출구</text>'+
     '</svg>'+
     '<div class="meet-pin" style="left:'+md.mapX+'%;top:'+md.mapY+'%">'+PIN_SVG('#111111')+'<span class="meet-pin-lb">'+esc(md.place)+'</span></div>'+
-    (md.picking ? '<div class="meet-pick-hint">👆 지도를 눌러서 실제 집결지를 찍어 주세요</div>' : '<div class="meet-map-tag">큰 지도로 2차 확인 · 시안용</div>')+
+    (md.picking ? '<div class="meet-pick-hint">👆 지도를 눌러서 실제 집결지를 찍어 주세요</div>' : '<div class="meet-map-tag">큰 지도로 2차 확인</div>')+
   '</div>';
 }
 function openMeetConfirm(){
@@ -2264,7 +2178,7 @@ function openMeetConfirm(){
     (md.picking
       ? '<p class="fine" style="margin-top:8px">👆 지도를 누르면 그 자리에 핀이 찍혀요. 길 건너편에서 기다리는 일이 없도록 <b>정확한 1곳</b>을 찍어 주세요.</p>'
       : '<div class="btn-row" style="margin-top:12px"><button class="btn btn-bk btn-sm" type="button" data-act="meetConfirmYes">네, 딱 맞아요!</button><button class="btn btn-line btn-sm" type="button" data-act="meetConfirmPick">다시 찍기</button></div>')+
-    '<p class="fine" style="margin-top:8px">※ 시안용 확대 지도입니다. 실제 서비스에서는 카카오맵으로 정확한 집결지 위치를 확인합니다.</p>'+
+    '<p class="fine" style="margin-top:8px">※ 큰 지도에서 집결지를 한 번 더 확인한 뒤 저장해요. 길 건너편에서 기다리는 일이 없도록 정확한 1곳을 찍어 주세요.</p>'+
   '</div>');
 }
 function applyClubDraft(){
@@ -2294,25 +2208,31 @@ function clubCardHTML(cl){
   return '<div class="club" data-club="'+cl.id+'" data-type="'+(isOut?'야외':'실내')+'">'+
     '<button class="club-head" type="button" data-act="clubToggle" data-id="'+cl.id+'" aria-expanded="'+(open?'true':'false')+'">'+
       '<span class="ci" aria-hidden="true">'+cl.emoji+'</span>'+
-      '<span class="ct"><b>'+esc(cl.name)+' <span class="club-type">'+(isOut?'⛰️ 야외':'🏠 실내')+'</span></b><span>'+esc(cl.next)+' · '+esc(clubSummaryPlace(cl))+' · 참석 '+c.going+'명</span></span>'+
+      '<span class="ct"><b>'+esc(cl.name)+' <span class="club-type">'+(isOut?'⛰️ 야외':'🏠 실내')+'</span></b><span>'+esc(cl.next||'일정 미정')+' · '+esc(clubSummaryPlace(cl))+' · 참석 '+c.going+'명</span></span>'+
       '<span class="cr-arrow" aria-hidden="true">'+(open?'▴':'▾')+'</span>'+
     '</button>'+
     (open ?
     '<div class="club-body">'+
-      '<div class="role-badges"><span class="role-badge chief">소모임장 <b>'+esc(cl.chief)+'</b></span><span class="role-badge">총무 <b>'+esc(cl.manager)+'</b></span>'+clubTypeBadge(cl)+
+      '<div class="role-badges">'+(cl.chief?'<span class="role-badge chief">소모임장 <b>'+esc(cl.chief)+'</b></span>':'')+(cl.manager?'<span class="role-badge">총무 <b>'+esc(cl.manager)+'</b></span>':'')+clubTypeBadge(cl)+
         (myAttend(ev)==='참석' ? '<span class="badge bg-yl">참석 신청함</span>' : '')+'</div>'+
       clubLiveBox(cl)+
-      (cl.golfPlan ? golfPlanHTML(cl) :
-        ('<div class="kv"><span class="k">일정</span><span class="v">'+esc(cl.next)+'</span></div>'+
-         (isOut
-           ? '<div class="kv"><span class="k">코스</span><span class="v">'+esc(cl.course||'')+'</span></div>'+
-             '<div class="kv"><span class="k">집결지</span><span class="v"><b>'+esc(cl.place)+'</b>'+(cl.meetAddr?'<br><span class="muted" style="font-size:14.5px;font-weight:600">'+esc(cl.meetAddr)+'</span>':'')+'</span></div>'+
-             '<div style="margin-top:8px">'+placeBtns(cl.place, cl.meetLat, cl.meetLng, cl.place + (cl.meetAddr?' '+cl.meetAddr:''), {share:'['+cl.name+'] '+cl.course+' · 집결지 '+cl.place})+'</div>'
-           : '<div class="kv"><span class="k">장소</span><span class="v"><b>'+esc(cl.place)+'</b>'+(cl.meetAddr?'<br><span class="muted" style="font-size:14.5px;font-weight:600">'+esc(cl.meetAddr)+'</span>':'')+'</span></div>'+
-             '<div style="margin-top:8px">'+placeBtns(cl.place, cl.meetLat, cl.meetLng, cl.place + (cl.meetAddr?' '+cl.meetAddr:''))+'</div>')+
-         '<div class="kv"><span class="k">2차 장소</span><span class="v"><b>'+esc(cl.second)+'</b></span></div>'+
-         '<div style="margin-top:8px">'+placeBtns(cl.second, cl.secondLat, cl.secondLng, cl.second + (cl.secondAddr?' '+cl.secondAddr:''), {share:'['+cl.name+'] 2차 장소 '+cl.second})+'</div>'))+
-      '<p class="fine" style="margin-top:10px">'+esc(cl.desc)+'</p>'+
+      (cl.golfPlan ? golfPlanHTML(cl) : (function(){
+        var h = '<div class="kv"><span class="k">일정</span><span class="v">'+esc(cl.next||'미정')+'</span></div>';
+        if(isOut){
+          h += '<div class="kv"><span class="k">코스</span><span class="v">'+esc(cl.course||'')+'</span></div>'+
+               '<div class="kv"><span class="k">집결지</span><span class="v"><b>'+esc(cl.place||'')+'</b>'+(cl.meetAddr?'<br><span class="muted" style="font-size:14.5px;font-weight:600">'+esc(cl.meetAddr)+'</span>':'')+'</span></div>';
+          if(cl.meetLat) h += '<div style="margin-top:8px">'+placeBtns(cl.place, cl.meetLat, cl.meetLng, cl.place + (cl.meetAddr?' '+cl.meetAddr:''), {share:'['+cl.name+'] '+(cl.course||'')+' · 집결지 '+cl.place})+'</div>';
+        } else {
+          h += '<div class="kv"><span class="k">장소</span><span class="v"><b>'+esc(cl.place||'')+'</b>'+(cl.meetAddr?'<br><span class="muted" style="font-size:14.5px;font-weight:600">'+esc(cl.meetAddr)+'</span>':'')+'</span></div>';
+          if(cl.meetLat) h += '<div style="margin-top:8px">'+placeBtns(cl.place, cl.meetLat, cl.meetLng, cl.place + (cl.meetAddr?' '+cl.meetAddr:''))+'</div>';
+        }
+        if(cl.second){
+          h += '<div class="kv"><span class="k">2차 장소</span><span class="v"><b>'+esc(cl.second)+'</b></span></div>';
+          if(cl.secondLat) h += '<div style="margin-top:8px">'+placeBtns(cl.second, cl.secondLat, cl.secondLng, cl.second + (cl.secondAddr?' '+cl.secondAddr:''), {share:'['+cl.name+'] 2차 장소 '+cl.second})+'</div>';
+        }
+        return h;
+      })())+
+      (cl.desc ? '<p class="fine" style="margin-top:10px">'+esc(cl.desc)+'</p>' : '')+
       '<div style="margin-top:12px">'+eventActionsHTML(ev)+'</div>'+
       (foldedClub ? '' :
         '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="clubEditToggle" data-id="'+cl.id+'">📣 일정·장소·2차 장소 올리기</button></div>'+
@@ -2337,8 +2257,91 @@ function renderClubs(){
       '</div><p class="fine" style="margin-top:8px">켜진 동안에만 알려 드리고, 언제든 이 스위치로 끌 수 있어요. (기본 OFF)</p></div>' : '')+
     '<div style="margin-top:12px">'+locConsentHTML()+'</div>'+
     '<p class="fine" style="margin-top:12px">소모임은 <b>🏠 실내</b>와 <b>⛰️ 야외(등산·마라톤·자전거 등 이동형)</b>으로 구분해요. 야외는 <b>코스</b>와 <b>정확한 집결지 1곳</b>을 따로 적고, 저장 전 큰 지도로 <b>“📍 여기가 딱 모이는 장소 맞습니까?”</b>를 한 번 더 확인합니다. 카드를 누르면 참석 여부와 합승(카풀)을 신청할 수 있어요.</p>'+
-    (S.clubs.map(clubCardHTML).join(''))+
+    (S.clubs.length
+      ? '<div class="btn-row" style="margin-top:12px"><button class="btn btn-bk btn-sm" type="button" data-act="clubNew">＋ 소모임 만들기</button></div>' + S.clubs.map(clubCardHTML).join('')
+      : emptyStateHTML({ key:'clubs', ico:'⛳', title:'아직 만들어진 소모임이 없어요', desc:'등산·골프·당구·산책… 첫 소모임을 만들면 일정·2차 장소·참석·합승·근접 알림이 한 번에 붙어요.', act:'clubNew', cta:'+ 소모임 만들기' }))+
   '</div>' + footerHTML();
+}
+
+/* ---------- 소모임 만들기 (빈 상태 CTA) ---------- */
+var CLUB_CATS = [
+  { cat:'등산', emoji:'⛰️' }, { cat:'골프', emoji:'⛳' }, { cat:'당구', emoji:'🎱' }, { cat:'산책', emoji:'🚶' }, { cat:'기타', emoji:'🎯' }
+];
+function openClubForm(){
+  var catOpts = CLUB_CATS.map(function(c){ return '<option value="'+esc(c.cat)+'">'+c.emoji+' '+esc(c.cat)+'</option>'; }).join('');
+  var regOpts = REGIONS.map(function(r){ return '<option value="'+esc(r.id)+'"'+(r.id==='r_gangnam'?' selected':'')+'>'+esc(r.label)+'</option>'; }).join('');
+  openSheet(sheetHead('소모임 만들기') +
+  '<div class="sheet-b">'+
+    '<p class="fine">소모임을 만들면 홈 [활성 소모임]과 [소모임] 탭에 바로 올라가요. 만든 분이 소모임장이 되어 일정·장소를 올릴 수 있어요.</p>'+
+    '<label class="field" style="margin-top:10px"><span class="lb">① 소모임 이름</span><input class="inp" id="clName" type="text" placeholder="예) 주말 등산회" aria-label="소모임 이름"></label>'+
+    '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+      '<label class="field"><span class="lb">분야</span><select class="inp" id="clCat" aria-label="분야">'+catOpts+'</select></label>'+
+      '<label class="field"><span class="lb">모임 유형</span><select class="inp" id="clType" aria-label="모임 유형"><option value="실내">🏠 실내</option><option value="야외">⛰️ 야외 (이동형)</option></select></label>'+
+    '</div>'+
+    '<label class="field"><span class="lb">② 다음 일정</span><input class="inp" id="clNext" type="text" placeholder="예) 2월 6일 (토) 오전 7:30" aria-label="다음 일정"></label>'+
+    '<label class="field"><span class="lb">③ 코스 (야외일 때)</span><input class="inp" id="clCourse" type="text" placeholder="예) 북한산 백운대 코스" aria-label="코스"></label>'+
+    '<label class="field"><span class="lb">④ 집결지 (정확한 1곳)</span><input class="inp" id="clPlace" type="text" placeholder="예) 우이동 만남의 광장 입구 · CU 앞" aria-label="집결지"></label>'+
+    '<label class="field"><span class="lb">집결지 지역 (지도 핀 위치)</span><select class="inp" id="clRegion" aria-label="집결지 지역">'+regOpts+'</select></label>'+
+    '<label class="field"><span class="lb">⑤ 2차 장소 (선택)</span><input class="inp" id="clSecond" type="text" placeholder="예) 우이동 두부집" aria-label="2차 장소"></label>'+
+    '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+      '<label class="field"><span class="lb">소모임장</span><input class="inp" id="clChief" type="text" value="'+esc(S.me.name||'')+'" placeholder="성함" aria-label="소모임장"></label>'+
+      '<label class="field"><span class="lb">총무 (선택)</span><input class="inp" id="clManager" type="text" placeholder="성함" aria-label="총무"></label>'+
+    '</div>'+
+    '<label class="field"><span class="lb">⑥ 한 줄 소개 (선택)</span><input class="inp" id="clDesc" type="text" placeholder="예) 한 달에 두 번, 토요일 아침 산행. 초보 환영!" aria-label="한 줄 소개"></label>'+
+    '<div class="card" style="margin-top:10px"><div class="sect-title"><span class="ti">⛳</span>골프 3단 시간표 (분야가 골프일 때만)</div>'+
+      '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
+        '<label class="field"><span class="lb">집결 시간</span><input class="inp" id="clGGather" type="text" value="오전 11:30" aria-label="골프 집결 시간"></label>'+
+        '<label class="field"><span class="lb">1팀 티타임</span><input class="inp" id="clGTee1" type="text" value="오후 12:30" aria-label="1팀 티타임"></label>'+
+        '<label class="field"><span class="lb">2팀 티타임</span><input class="inp" id="clGTee2" type="text" value="오후 12:40" aria-label="2팀 티타임"></label>'+
+        '<label class="field"><span class="lb">2차·뒷풀이 시간</span><input class="inp" id="clGAfter" type="text" value="오후 5:30" aria-label="골프 2차 시간"></label>'+
+      '</div>'+
+      '<p class="fine" style="margin-top:6px">집결·식사 → 티타임 → 2차·뒷풀이를 세 단계 시간표로 보여 드려요. 코스와 장소는 위 ③④⑤에 적은 내용을 그대로 쓰고, 2차 장소가 비어 있으면 집결지와 같게 잡아요.</p></div>'+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="clubCreate">소모임 만들기</button>'+
+  '</div>');
+}
+function actClubCreate(){
+  if(!requireName()) return;
+  var name = (($('#clName')||{}).value || '').trim();
+  var cat = (($('#clCat')||{}).value) || '기타';
+  var type = (($('#clType')||{}).value) || '실내';
+  var next = (($('#clNext')||{}).value || '').trim();
+  var course = (($('#clCourse')||{}).value || '').trim();
+  var place = (($('#clPlace')||{}).value || '').trim();
+  var regionId = (($('#clRegion')||{}).value) || 'r_gangnam';
+  var second = (($('#clSecond')||{}).value || '').trim();
+  var chief = (($('#clChief')||{}).value || '').trim();
+  var manager = (($('#clManager')||{}).value || '').trim();
+  var desc = (($('#clDesc')||{}).value || '').trim();
+  if(!name){ toast('① 소모임 이름을 적어 주세요'); return; }
+  if(!next){ toast('② 다음 일정을 적어 주세요'); return; }
+  if(type === '야외' && !course){ toast('③ 야외 소모임은 코스를 적어 주세요'); return; }
+  if(!place){ toast('④ 집결지를 적어 주세요'); return; }
+  var emoji = '🎯'; CLUB_CATS.forEach(function(c){ if(c.cat === cat) emoji = c.emoji; });
+  var reg = regionById(regionId);
+  var id = uid('cl');
+  var cl = { id:id, cat:cat, emoji:emoji, name:name, type:type, chief:chief, manager:manager,
+    course:course, place:place, meetLat:reg.lat, meetLng:reg.lng, meetAddr:'',
+    next:next, second:second, secondLat:second ? reg.lat : null, secondLng:second ? reg.lng : null, secondAddr:'',
+    live:null, capacity:20, going:[], desc:desc, carpools:[], pin:{ lat:reg.lat, lng:reg.lng, label:reg.label } };
+  if(cat === '골프'){
+    var gGather = (($('#clGGather')||{}).value || '').trim() || '오전 11:30';
+    var gTee1 = (($('#clGTee1')||{}).value || '').trim() || '오후 12:30';
+    var gTee2 = (($('#clGTee2')||{}).value || '').trim() || '오후 12:40';
+    var gAfter = (($('#clGAfter')||{}).value || '').trim() || '오후 5:30';
+    var gCourse = course || '골프 코스';
+    var gAfterName = second || place;
+    cl.golfPlan = {
+      date:next,
+      gather:{ time:gGather, name:place, addr:'', lat:reg.lat, lng:reg.lng },
+      tee:[ { team:'1팀', time:gTee1, course:gCourse }, { team:'2팀', time:gTee2, course:gCourse } ],
+      after:{ time:gAfter, name:gAfterName, addr:'', lat:reg.lat, lng:reg.lng }
+    };
+  }
+  S.clubs.push(cl);
+  S.ui.clubOpen[id] = true; S.ui.clubEdit[id] = false;
+  pushNotif('club', '[' + name + '] 소모임이 만들어졌어요 · ' + next, 'clubs', id);
+  save(); closeSheet(); go('clubs');
+  toast('소모임을 만들었어요 · 카드를 눌러 참석·합승을 신청할 수 있어요');
 }
 
 
@@ -2388,16 +2391,22 @@ function dirCardHTML(c){
 }
 function dirListHTML(){
   var list = dirFiltered();
-  if(!list.length) return '<p class="empty">검색 결과가 없어요. 다른 이름·직장·업종으로 찾아보세요.</p>';
+  if(!list.length){
+    if(!allContacts().length){
+      return emptyStateHTML({ key:'dir', ico:'📇', title:'아직 등록된 동기 명함이 없어요',
+        desc:'명함을 찍거나 직접 입력하면 동기수첩 4대 항목과 동문 지도 핀이 자동으로 채워져요.',
+        act:'openCardOnboard', cta:'+ 내 명함 올리기' });
+    }
+    return '<p class="empty">검색 결과가 없어요. 다른 이름·직장·업종으로 찾아보세요.</p>';
+  }
   return list.map(dirCardHTML).join('');
 }
 function renderDir(){
   var mine = S.myCard;
   return topbar('동기수첩', '명함 4대 항목 · 지도 핀 연동', '<button class="btn btn-yl btn-sm" type="button" data-act="openCardOnboard">📷 내 명함</button>') +
   '<div class="px" style="padding-top:12px">'+
-    (mine ? '' : '<div class="card" style="display:flex;align-items:center;gap:10px"><span class="bico" aria-hidden="true">📇</span><span class="btxt"><b>내 명함이 아직 없어요</b><span>명함을 찍으면 동기수첩과 동문 지도에 자동으로 올라갑니다.</span></span><button class="btn btn-yl btn-sm" type="button" data-act="openCardOnboard">올리기</button></div>')+
     '<label class="field" style="margin-top:0"><span class="lb">찾기 — 이름 · 직장 · 업종 · 지역</span>'+
-      '<input class="inp" type="search" id="dirSearch" data-act="dirSearch" value="'+esc(S.ui.dirQ||'')+'" placeholder="예) 정다은, 법무사, 약국, 음식점, 송파" aria-label="동기수첩 검색"></label>'+
+      '<input class="inp" type="search" id="dirSearch" data-act="dirSearch" value="'+esc(S.ui.dirQ||'')+'" placeholder="예) 이름, 법무사, 약국, 음식점, 송파" aria-label="동기수첩 검색"></label>'+
   '</div>'+
   '<div class="chips" role="tablist" aria-label="동기수첩 필터">' + DIR_FILTERS.map(function(f){
     var cnt = allContacts().filter(function(c){ return f==='전체' || (f==='89회' ? c.gi==='89회' : (f==='해외 거주' ? c.overseas : c.kind===f)); }).length;
@@ -2471,7 +2480,7 @@ function renderQA(){
   }).join('') + '</div>'+
   '<div class="px" style="padding-top:6px">'+
     '<p class="fine">질문을 올리면 해당 업종을 명함에 등록한 동기에게 <b>🔔 자동 알림</b>이 가고, 답변자와 <b>전화·문자</b>로 바로 이어집니다.</p>'+
-    (list.length ? list.map(qaCardHTML).join('') : '<p class="empty">이 카테고리에는 아직 질문이 없어요. 첫 질문을 올려 보세요.</p>')+
+    (list.length ? list.map(qaCardHTML).join('') : emptyStateHTML({ key:'qa', ico:'💼', title:(S.qa.length ? '이 카테고리에는 아직 질문이 없어요' : '아직 올라온 질문이 없어요'), desc:'업종을 고르면 그 분야 명함을 가진 동기에게 알림이 가요. 첫 질문을 남겨 보세요.', act:'qaCompose', cta:'+ 질문하기' }))+ 
   '</div>' + footerHTML();
 }
 function openQaCompose(){
@@ -2631,7 +2640,7 @@ function wreathBoxHTML(ob){
   var rows = (ob.wreath || []).map(function(w){ return '<tr><td>'+esc(w.by)+', 89회</td><td class="num">'+w.qty+'</td><td class="num">'+fmt(w.amount)+'원</td></tr>'; }).join('');
   return '<div class="wreath-box">'+
     '<div class="wr-head"><b>🌸 조화 · 화환 제휴 주문</b><span class="badge bg-soft">89회 제휴</span></div>'+
-    '<p class="fine" style="margin-top:4px">제휴 업체 <b>꽃길플라워</b> · ' + wreathTypes(ob).map(function(t){ return t.name+' '+fmt(t.unit)+'원'; }).join(' / ') + '</p>'+
+    '<p class="fine" style="margin-top:4px">제휴 업체 <b>동기회 제휴 꽃집</b> · ' + wreathTypes(ob).map(function(t){ return t.name+' '+fmt(t.unit)+'원'; }).join(' / ') + '</p>'+
     '<div class="btn-row" style="margin-top:8px">'+
       '<button class="btn btn-yl btn-sm" type="button" data-act="wreathOrder" data-id="'+ob.id+'">🌸 제휴 업체에서 주문하기</button>'+
       '<button class="btn btn-line btn-sm" type="button" data-act="wreathPartner" data-id="'+ob.id+'">제휴 업체 안내</button>'+
@@ -2709,9 +2718,9 @@ function renderObit(){
     '</div></div>'+
     '<p class="fine" style="margin-top:10px">⏱️ <b>자동 종료 규칙</b> · 부고는 <b>발인 일시</b>, 예식은 <b>예식 시작 + 2시간</b>이 지나면 홈 슬라이딩 배너·중요 알림 강조에서 자동으로 빠지고, 이 탭에서는 <b>종료됨</b>으로 보관돼요(조화·화환 정산 대조용).'+(endedCnt ? ' 현재 종료됨 '+endedCnt+'건.' : '')+'</p>'+
     '<button class="switch'+(admin?' on':'')+'" type="button" data-act="roleToggle" role="switch" aria-checked="'+(admin?'true':'false')+'" style="margin-top:10px">'+
-      '<span class="bico" aria-hidden="true">🔑</span><span class="sw-t"><b>회장 · 총무 권한으로 보기 (시안용)</b><span>'+(admin?'켜짐 · 위 <b>+ 등록</b>으로 경조사를 올릴 수 있어요':'꺼짐 · 일반 동기 화면 (등록 버튼 잠김)')+'</span></span>'+
+      '<span class="bico" aria-hidden="true">🔑</span><span class="sw-t"><b>회장 · 총무 권한으로 보기</b><span>'+(admin?'켜짐 · 위 <b>+ 등록</b>으로 경조사를 올릴 수 있어요':'꺼짐 · 일반 동기 화면 (등록 버튼 잠김)')+'</span></span>'+
       '<span class="sw-state" aria-hidden="true">'+(admin?'ON':'OFF')+'</span><span class="sw" aria-hidden="true"></span></button>'+
-    (S.obits.map(obitCardHTML).join(''))+
+    (S.obits.length ? S.obits.map(obitCardHTML).join('') : emptyStateHTML({ key:'obit', ico:'💐', title:'아직 등록된 경조사가 없어요', desc:'부고·예식 소식을 등록하면 조문 시간대·합승·조화 주문 정산이 한 곳에서 정리돼요. 회장·총무 권한을 켜면 위 [+ 등록]이 열려요.', act:'obitNew', cta:'+ 경조사 등록' }))+
     '<section class="sect" style="padding-left:0;padding-right:0;padding-top:22px"><div class="sec-head"><h2>🏥 사전 등록 장례식장 리스트</h2><span class="badge bg-soft">'+allHalls().length+'곳</span></div>'+
       '<div class="card"><p class="fine">장례식장 <b>'+allHalls().length+'곳</b>을 스크롤 상자에 담았어요 (약 3.5~4곳씩 보여요). 이름 옆 <b>카카오맵 로고 버튼</b>을 누르면 정확한 장소가 열리고, 옆의 <b>공유하기</b>는 주소를 복사·공유합니다.</p>'+
       '<div class="hall-scroll-wrap"><div class="hall-list hall-scroll" aria-label="장례식장 리스트 스크롤 상자">'+allHalls().map(hallRowHTML).join('')+'</div><div class="hall-scroll-hint">↕ 안쪽에서 스크롤 · '+allHalls().length+'곳 모두 보기</div></div>'+
@@ -2731,21 +2740,20 @@ function openWreathOrder(obId){
     '<label class="field" style="margin-top:10px"><span class="lb">① 상품 선택</span><select class="inp" id="wrType" aria-label="상품 선택">'+types.map(function(t,i){ return '<option value="'+i+'">'+esc(t.name)+' · '+fmt(t.unit)+'원</option>'; }).join('')+'</select></label>'+
     '<label class="field"><span class="lb">② 수량</span><select class="inp" id="wrQty" aria-label="수량"><option value="1">1개</option><option value="2">2개</option><option value="3">3개</option><option value="4">4개</option><option value="5">5개</option></select></label>'+
     '<label class="field"><span class="lb">③ 보내는 이름</span><input class="inp" id="wrBy" type="text" value="'+esc(S.me.name)+' (89회)" aria-label="보내는 이름"></label>'+
-    '<div class="acct" style="margin-top:12px"><span class="at">제휴 업체 · 꽃길플라워 (89회 동기 제휴)<br><span class="fine">주문 즉시 집계표에 기록되고, 수익금 10%는 동기회 통장으로 갑니다.</span></span></div>'+
+    '<div class="acct" style="margin-top:12px"><span class="at">제휴 업체 · 동기회 제휴 꽃집<br><span class="fine">주문 즉시 집계표에 기록되고, 수익금 10%는 동기회 통장으로 갑니다.</span></span></div>'+
     '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="wreathSubmit" data-id="'+ob.id+'">주문 기록하고 집계표에 반영</button>'+
-    '<p class="fine" style="margin-top:8px">결제·배달 확인은 제휴 업체(꽃길플라워)에서 진행합니다. 이 화면은 주문 내역 집계·대조용 기록입니다.</p>'+
+    '<p class="fine" style="margin-top:8px">결제·배달 확인은 제휴 업체에서 진행합니다. 이 화면은 주문 내역 집계·대조용 기록입니다.</p>'+
   '</div>');
 }
 function openWreathPartner(obId){
   var ob = obitById(obId); if(!ob) return;
   var types = wreathTypes(ob);
-  openSheet(sheetHead('제휴 업체 안내 · 꽃길플라워') +
+  openSheet(sheetHead('제휴 업체 안내 · 동기회 제휴 꽃집') +
   '<div class="sheet-b">'+
-    '<p class="fine"><b>꽃길플라워</b> · 89회 동기 제휴 업체<br>영업 09:00~20:00 · 당일 배달 가능<br>문의 02-000-0000 (가상)</p>'+
+    '<p class="fine"><b>동기회 제휴 꽃집</b> · 89회 동기 제휴<br>업체 상호·전화번호는 제휴 확정 후 운영진이 여기에 등록합니다.</p>'+
     '<div class="agg" style="margin-top:10px">'+types.map(function(t){ return '<div class="kv"><span class="k">'+esc(t.name)+'</span><span class="v">'+fmt(t.unit)+'원 · 리본 문구 무료</span></div>'; }).join('')+'</div>'+
     '<p class="fine" style="margin-top:10px">주문하시면 이벤트별 집계표에 자동으로 합산되고, 홈피 집계 ↔ 업체 주문 내역을 양쪽에서 대조합니다. 제휴 수익금은 동기회 통장으로 귀속됩니다.</p>'+
-    '<a class="btn btn-yl btn-block" style="margin-top:12px" href="tel:020000000">📞 제휴 업체 전화 주문</a>'+
-    '<button class="btn btn-bk btn-block" style="margin-top:8px" type="button" data-act="wreathOrder" data-id="'+obId+'">이 업체로 주문 기록하기</button>'+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="wreathOrder" data-id="'+obId+'">이 업체로 주문 기록하기</button>'+
   '</div>');
 }
 function openObitForm(){
@@ -2759,7 +2767,7 @@ function openObitForm(){
     '<p class="fine" style="margin-top:4px">부고는 이 <b>발인 일시</b>를 지나면, 예식은 <b>시작 + 2시간</b>이 지나면 홈 배너·중요 알림에서 자동으로 빠져요. 비워 두면 3일 뒤 자동 종료로 잡아요.</p>'+
     '<label class="field"><span class="lb">예식 시작 시각 (예식일 때 · 도착 시간대 기준)</span><input class="inp" id="obStart" type="time" value="12:30" aria-label="예식 시작 시각"></label>'+
     '<label class="field"><span class="lb">⑤ 장소 (장례식장 리스트에서 선택)</span><select class="inp" id="obHall" aria-label="장소">'+hallOpts+'</select></label>'+
-    '<label class="field"><span class="lb">⑥ 계좌 (은행 · 번호 · 예금주)</span><input class="inp" id="obAcct" type="text" placeholder="예) 농협 000-0000-0000-00 · 홍길동" aria-label="계좌"></label>'+
+    '<label class="field"><span class="lb">⑥ 계좌 (은행 · 번호 · 예금주)</span><input class="inp" id="obAcct" type="text" placeholder="예) 농협 000-0000-0000-00 · 예금주" aria-label="계좌"></label>'+
     '<label class="field"><span class="lb">⑦ 안내문</span><input class="inp" id="obNote" type="text" value="조의금은 각자 이름으로 계좌에 직접 전달합니다." aria-label="안내문"></label>'+
     '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="obitSubmit">경조사 등록하기</button>'+
   '</div>');
@@ -2781,7 +2789,7 @@ function renderNews(){
         '<div class="news-foot"><span class="who">작성자 · '+esc(n.by)+', '+esc(n.gi)+'</span>'+(n.by === '운영진' ? '' : gradBtn(n.by, 'sm'))+
           '<button class="del" type="button" data-act="newsDelete" data-id="'+n.id+'">운영진 삭제</button></div>'+
       '</div>';
-    }).join('') : '<p class="empty">아직 올라온 소식이 없어요. 꼭 알려야 할 소식을 남겨 주세요.</p>')+
+    }).join('') : emptyStateHTML({ key:'news', ico:'📢', title:'아직 올라온 동문 소식이 없어요', desc:'꼭 알려야 할 소식(선생님 근황, 동기 가게 오픈, 경조사 제보)을 남겨 주세요.', act:'newsCompose', cta:'+ 소식 작성' }))+
   '</div>' + footerHTML();
 }
 function openNewsCompose(pre){
@@ -2790,7 +2798,7 @@ function openNewsCompose(pre){
   '<div class="sheet-b">'+
     '<p class="fine">꼭 알려야 할 소식만 작성해 주세요. 잡담·광고는 운영진이 정리합니다.</p>'+
     '<label class="field" style="margin-top:10px"><span class="lb">① 유형</span><select class="inp" id="newsType" aria-label="유형"><option value="소식"'+(pre.type!=='제보'?' selected':'')+'>소식</option><option value="제보"'+(pre.type==='제보'?' selected':'')+'>제보 (운영진 확인 필요)</option></select></label>'+
-    '<label class="field"><span class="lb">② 제목</span><input class="inp" id="newsTitle" type="text" value="'+esc(pre.title||'')+'" placeholder="예) 이경직 선생님 근황" aria-label="제목"></label>'+
+    '<label class="field"><span class="lb">② 제목</span><input class="inp" id="newsTitle" type="text" value="'+esc(pre.title||'')+'" placeholder="예) 동기 가게 오픈 소식" aria-label="제목"></label>'+
     '<label class="field"><span class="lb">③ 내용</span><textarea class="inp" id="newsBody" placeholder="알려 주실 내용을 적어 주세요." aria-label="내용">'+esc(pre.body||'')+'</textarea></label>'+
     '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="newsSubmit">소식 올리기</button>'+
   '</div>');
@@ -2802,9 +2810,7 @@ function openNewsCompose(pre){
 function classKey(g, c){ return g + '-' + c; }
 function classTeacher(key){
   var r = S.classReports[key];
-  if(r) return { n:r.teacher, s:r.subject, by:r.by };
-  var t = CLASS_TEACHERS[key];
-  return t ? { n:t.n, s:t.s, by:null } : { n:'', s:'', by:null };
+  return r ? { n:r.teacher, s:r.subject, by:r.by } : { n:'', s:'', by:null };
 }
 function myClassLabel(g){
   var v = S.me.classes[g].cls;
@@ -2875,14 +2881,14 @@ function renderClass(){
       '</div>';
   } else {
     body = '<div class="teacher-box"><b>'+g+'학년 '+c+'반 담임 · '+esc(t.n||'미상')+' · '+esc(t.s||'과목 미상')+'</b>'+
-        '<p>'+(t.by ? ('제보 · '+esc(t.by)) : '졸업앨범 기준 기록')+' — 기억과 다르면 제보해 주세요.</p>'+
+        '<p>'+(t.by ? ('제보 · '+esc(t.by)) : '동기 제보 기록')+' — 기억과 다르면 제보해 주세요.</p>'+
         '<div class="btn-row" style="margin-top:8px"><button class="btn btn-line btn-sm" type="button" data-act="clsReport" data-key="'+key+'">담임·과목 제보</button></div></div>'+
       '<div class="sec-head" style="margin-top:16px"><h2>👥 '+g+'학년 '+c+'반 명단 <span class="badge bg-soft">'+names.length+'명 등록</span></h2>'+
         (names.length ? '<span class="badge bg-line">같은 반 확인 '+confs.length+'명</span>' : '')+'</div>'+
       (names.length
         ? '<div class="cls-rost">'+names.map(function(n){ return rosterRowHTML(g, c, n, key); }).join('')+'</div>'+
           '<p class="fine" style="margin-top:10px">※ 명단은 아직 일부만 등록되어 있어요. 아는 동기가 있으면 <b>같은 반 확인</b>으로 서로를 확인해 주세요. 이름·사진을 누르면 프로필이 열립니다.</p>'
-        : '<p class="fine">아직 등록된 반 명단이 없어요. 이 반 동기를 알고 계시면 담임·과목 제보로 알려 주세요.</p>');
+        : emptyStateHTML({ key:'class-roster', ico:'👥', title:'아직 등록된 반 명단이 없어요', desc:'‘나’ 화면에서 학년별 우리 반을 입력하면 이 반 명단에 내 이름이 올라가요.', act:'go', to:'me', cta:'+ 내 정보에서 우리 반 입력' }));
   }
   return topbar('우리 반 찾기', '1·2·3학년 · 1~15반 담임 · 담당과목', '<button class="btn btn-line btn-sm" type="button" data-act="go" data-to="me">내 정보</button>') +
   '<div class="px" style="padding-top:12px">'+
@@ -2944,39 +2950,7 @@ function avatarBtn(name, size){
 function gradBtn(name, cls){
   return '<button class="grad-btn'+(cls?' '+cls:'')+'" type="button" data-act="profile" data-name="'+esc(name)+'" aria-label="'+esc(name)+' 졸업사진 보기 — 현재 사진과 나란히" title="🎓 졸업사진 보기">🎓 졸업사진 보기</button>';
 }
-/* ---------- 🎓 졸업앨범 본인 확인 체험 흐름 (#59628) ---------- */
-function openGradSheet(cls, name){
-  var roster = classRoster(3, cls);
-  var inRoster = roster.indexOf(name) >= 0;
-  S.ui.gradCand = { cls:cls, name:name, matched:inRoster };
-  openSheet(sheetHead('🎓 졸업앨범에서 찾기') +
-  '<div class="sheet-b">'+
-    '<p class="fine">3학년 '+cls+'반 · <b>'+esc(name)+'</b> 졸업사진 후보를 찾았어요.</p>'+
-    '<div class="grad-found">'+
-      '<div class="grad-photo">'+yearbookSVG(name)+'</div>'+
-      '<div class="grad-info"><b>3학년 '+cls+'반</b><span>'+esc(name)+', 89회</span>'+
-        (inRoster ? '<span class="badge bg-soft">졸업앨범 명단에 있는 이름이에요</span>' : '<span class="badge bg-line">명단에 없는 이름 · 예시 사진으로 보여드려요</span>')+'</div>'+
-    '</div>'+
-    '<p class="grad-q">🎓 본인이 맞으신가요?</p>'+
-    '<div class="btn-row" style="margin-top:8px"><button class="btn btn-bk btn-sm" type="button" data-act="gradYes">네, 맞아요! 프로필에 올리기</button>'+
-      '<button class="btn btn-line btn-sm" type="button" data-act="gradNo">아니에요</button></div>'+
-    '<p class="fine" style="margin-top:10px">※ <b>시안용 예시 졸업사진</b>입니다. 중동총동문회 정식 자료 제공·이용 허락 전까지는 체험용 예시로만 보여 드리고, 허락 후 실제 졸업사진으로 연결됩니다.</p>'+
-  '</div>');
-}
-function actGradFind(){
-  var cls = parseInt((($('#gcClass')||{}).value || '1'), 10) || 1;
-  var name = ((($('#gcName')||{}).value) || '').trim();
-  if(!name){ toast('3학년 반과 이름을 입력해 주세요'); return; }
-  openGradSheet(cls, name);
-}
-function actGradYes(){
-  var cand = S.ui.gradCand; if(!cand){ closeSheet(); return; }
-  S.me.gradPhoto = { cls:cand.cls, name:cand.name, when:'오늘', matched:!!cand.matched };
-  if(!S.me.classes['3'].cls) S.me.classes['3'].cls = cand.cls + '반';
-  save(); closeSheet(); refresh(true);
-  toast('졸업사진을 프로필에 올렸어요 · 프로필 팝업에서 현재 사진과 나란히 보여요');
-}
-function actGradNo(){ closeSheet(); toast('아니에요 · 반과 이름을 바꿔 다시 찾아보세요'); }
+/* ---------- 🎓 졸업앨범 · 내 졸업사진 ---------- */
 function gradClassOptions(){
   var sel = 1;
   if(S.me.gradPhoto && S.me.gradPhoto.cls) sel = S.me.gradPhoto.cls;
@@ -2987,19 +2961,39 @@ function gradClassOptions(){
 }
 function gradCheckCardHTML(){
   var gp = S.me.gradPhoto;
+  if(gp && gp.photo){
+    return '<div class="me-card" id="gradCheck">'+
+      '<div class="sect-title"><span class="ti">🎓</span>졸업앨범 · 내 졸업사진 <span class="badge bg-soft">등록됨</span></div>'+
+      '<div class="grad-found" style="margin-top:8px">'+
+        '<div class="grad-photo" style="overflow:hidden"><img src="'+gp.photo+'" alt="내 졸업사진" style="width:100%;height:100%;object-fit:cover;border-radius:10px"></div>'+
+        '<div class="grad-info"><b>3학년 '+esc(gp.cls)+'반</b><span>'+esc(gp.name)+', 89회</span><span class="badge bg-soft">내 프로필에 올라가 있어요</span></div>'+
+      '</div>'+
+      '<div class="btn-row" style="margin-top:10px"><button class="btn btn-line btn-sm" type="button" data-act="gradAdd">📷 다시 올리기</button>'+
+      '<button class="btn btn-bk btn-sm" type="button" data-act="profile" data-name="'+esc(S.me.name)+'">🎓 프로필에서 현재 사진과 나란히 보기</button></div>'+
+    '</div>';
+  }
   return '<div class="me-card" id="gradCheck">'+
-    '<div class="sect-title"><span class="ti">🎓</span>졸업앨범 본인 확인 <span class="badge bg-soft">체험 시안</span></div>'+
-    '<p class="fine">3학년 반과 이름을 넣고 <b>졸업앨범에서 찾기</b>를 누르면 본인 졸업사진 후보를 띄워 드려요. “🎓 본인이 맞으신가요?”에서 <b>네, 맞아요!</b>를 누르면 프로필에 올라가고, 어느 화면에서든 <b>🎓 졸업사진 보기</b>로 현재 사진과 나란히 볼 수 있어요.</p>'+
-    '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
-      '<label class="field"><span class="lb">3학년 반</span><select class="inp" id="gcClass" aria-label="졸업앨범 3학년 반">'+gradClassOptions()+'</select></label>'+
-      '<label class="field"><span class="lb">이름</span><input class="inp" id="gcName" type="text" value="'+esc(gp ? gp.name : S.me.name)+'" placeholder="예) 홍길동" aria-label="졸업앨범 이름"></label>'+
-    '</div>'+
-    '<button class="btn btn-bk btn-block" style="margin-top:10px" type="button" data-act="gradFind">📸 졸업앨범에서 찾기</button>'+
-    (gp ? '<div class="grad-done"><b>✅ 졸업사진 등록됨</b> · 3학년 '+esc(gp.cls)+'반 '+esc(gp.name)+'<br><button class="btn btn-line btn-sm" style="margin-top:6px" type="button" data-act="profile" data-name="'+esc(S.me.name)+'">🎓 프로필에서 현재 사진과 나란히 보기</button></div>' : '')+
-    '<p class="fine" style="margin-top:8px">※ 시안용 예시 졸업사진 체험입니다. 중동총동문회 정식 이용 허락 전까지 실제 졸업앨범 사진은 쓰지 않아요.</p>'+
+    '<div class="sect-title"><span class="ti">🎓</span>졸업앨범 · 내 졸업사진</div>'+
+    emptyStateHTML({ key:'grad', ico:'🎓', title:'아직 등록된 졸업사진이 없어요',
+      desc:'졸업앨범 정식 자료가 연결되기 전까지는 내 졸업사진을 직접 올려 프로필에 둘 수 있어요.',
+      act:'gradAdd', cta:'+ 내 졸업사진 올리기' })+
   '</div>';
 }
-/* ---------- 📜 중동고 89회 동기회 웹앱 운영 원칙 (공익·공동 운영 선언) ---------- */
+function openGradAdd(){
+  openSheet(sheetHead('🎓 내 졸업사진 올리기') +
+  '<div class="sheet-b">'+
+    '<p class="fine">졸업앨범 정식 자료가 연결되면 3학년 반과 이름으로 본인 졸업사진을 찾아 드려요. 지금은 내 졸업사진을 직접 올려 프로필에 둘 수 있어요.</p>'+
+    '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-top:10px">'+
+      '<label class="field"><span class="lb">3학년 반</span><select class="inp" id="gdClass" aria-label="졸업앨범 3학년 반">'+gradClassOptions()+'</select></label>'+
+      '<label class="field"><span class="lb">이름</span><input class="inp" id="gdName" type="text" value="'+esc((S.me.gradPhoto && S.me.gradPhoto.name) || S.me.name || '')+'" placeholder="성함" aria-label="졸업앨범 이름"></label>'+
+    '</div>'+
+    '<label class="cap-big" style="margin-top:12px">📷 졸업사진 찍기<small>카메라로 바로 촬영 (capture)</small>'+
+      '<input type="file" accept="image/*" capture="environment" data-file="gradShot" aria-label="졸업사진 찍기"></label>'+
+    '<label class="cap-album">🖼️ 앨범에서 고르기'+
+      '<input type="file" accept="image/*" data-file="gradShot" aria-label="앨범에서 졸업사진 고르기"></label>'+
+    '<p class="fine" style="margin-top:8px">올린 사진은 이 기기에만 저장되고, 공개 화면에는 이름 옆 졸업사진으로 보여요. 언제든 다시 올릴 수 있어요.</p>'+
+  '</div>');
+}
 var RULES_ARTICLES = [
   { n:'제1조', t:'목적과 전용성', b:'본 플랫폼은 오직 중동고등학교 89회 동기들의 소통과 친목, 상부상조를 위해서만 운영됩니다.' },
   { n:'제2조', t:'2인 이상 공동 운영', b:'특정 개인의 독단이나 예기치 못한 공백·불상사를 예방하기 위해, 본 플랫폼의 관리·운영 주체는 반드시 <b>최소 2인 이상(회장·총무 등 공동 관리자)</b>으로 구성합니다.' },
@@ -3076,6 +3070,7 @@ function renderMe(){
     '<div class="me-card"><div class="me-top">'+avatarBtn(S.me.name, 58)+
       '<div style="flex:1;min-width:0"><h2>'+esc(S.me.name)+', '+esc(S.me.gi)+'</h2><p>로그인됨 · 카카오 간편 시작 · 정회원</p></div></div>'+
       '<p class="fine" style="margin-top:8px">프로필 사진을 누르면 다른 동기들에게 보이는 내 프로필을 미리 볼 수 있어요.</p>'+
+      '<div class="btn-row" style="margin-top:8px"><button class="btn btn-line btn-sm" type="button" data-act="nameEdit">✏️ 내 이름 바꾸기</button></div>'+
     '</div>'+
     myCardSummaryHTML()+
     '<div class="me-card"><div class="sect-title"><span class="ti">🏠</span>지금 사는 곳 <span class="badge bg-soft">공개</span></div>'+
@@ -3106,10 +3101,10 @@ function renderMe(){
       '</div>'+
       '<p class="fine" style="margin-top:8px">고르신 아이콘은 브라우저 탭·홈 화면 추가(바로가기) 시 적용돼요 · 이미 추가된 아이콘은 삭제 후 다시 추가하면 바뀌어요.</p>'+
     '</div>'+
-    '<div class="me-card"><div class="sect-title"><span class="ti">🔔</span>중요 알림 · 알림 방식 <span class="badge bg-red" style="background:#FDECE8;color:#C9341F">미읽음 '+unreadCount()+'개</span></div>'+
+    '<div class="me-card"><div class="sect-title"><span class="ti">🔔</span>중요 알림 · 알림 방식 '+(unreadCount() ? '<span class="badge bg-red" style="background:#FDECE8;color:#C9341F">미읽음 '+unreadCount()+'개</span>' : '')+'</div>'+
       '<p class="fine">경조사 · 소모임 2차/긴급 변경 · 전문가 Q&amp;A 답변 · 동문 소식이 오면 알려 드려요. 방식은 아래에서 고정할 수 있어요.</p>'+
       '<div style="margin-top:10px">'+notiModeHTML()+'</div>'+
-      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="notifOpen">🔔 알림함 열기 (미읽음 '+unreadCount()+'개)</button>'+
+      '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="notifOpen">🔔 알림함 열기'+(unreadCount() ? ' (미읽음 '+unreadCount()+'개)' : '')+'</button>'+
     '</div>'+
     '<div class="me-card"><div class="sect-title"><span class="ti">💌</span>홈페이지 초대 · 공유하기</div>'+
       '<p class="fine">동기들에게 이 홈페이지를 알려 주세요.</p>'+
@@ -3120,13 +3115,13 @@ function renderMe(){
       '</div></div>'+
     '<div class="btn-row" style="margin-top:14px"><button class="btn btn-line btn-block" type="button" data-act="logout">로그아웃</button></div>'+
     '<p class="me-rules-link"><button class="rules-link" type="button" data-act="rulesOpen">📜 중동고 89회 동기회 웹앱 운영 원칙 보기 ›</button></p>'+
+    '<p class="fine" id="storageNote" style="text-align:center;padding:10px 4px 0">현재 버전은 내 기기에 저장됩니다. 공용 서버 연동 후 동기 전체와 실시간 공유됩니다.</p>'+
   '</div>' + footerHTML();
 }
 
 
 /* ---- 13-sheets.js ---- */
 /* ================= 로그인 · 명함 온보딩 · 프로필 시트 ================= */
-var OCR_SAMPLE = { phone:'010-0000-0000', company:'길동경영컨설팅', role:'대표', industry:'기타', regionId:'r_gangnam' };
 var OV_CENTER = {
   '태국/동남아':{ lat:13.7563, lng:100.5018 },
   '미국/캐나다':{ lat:37.7749, lng:-122.4194 },
@@ -3137,11 +3132,33 @@ var OV_CENTER = {
 function doLogin(){
   S.prefs.loggedIn = true; save();
   if(S.route === 'home') render(); else refresh(true);
-  if(!S.myCard){
+  if(!S.me.name){
+    openNameSheet();
+  } else if(!S.myCard){
     openCardOnboard();
   } else {
     toast(S.me.name + '님, 다시 오신 걸 환영해요!');
   }
+}
+/* ---------- 내 이름 확인 (로그인 처음 1회 · '나' 화면에서 변경) ---------- */
+function openNameSheet(){
+  openSheet(sheetHead('이름을 알려 주세요') +
+  '<div class="sheet-b">'+
+    '<p class="fine">동기회 안에서 나를 보여 줄 <b>이름</b>이에요. 명함·참석 응답·질문에 이 이름으로 올라가요.</p>'+
+    '<label class="field" style="margin-top:10px"><span class="lb">이름</span><input class="inp" id="meNameInput" type="text" value="'+esc(S.me.name||'')+'" placeholder="성함" aria-label="내 이름"></label>'+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="nameSave">저장하고 시작하기</button>'+
+  '</div>');
+}
+function actNameSave(){
+  var el = document.getElementById('meNameInput');
+  var name = el ? String(el.value || '').trim() : '';
+  if(!name){ toast('이름을 입력해 주세요'); return; }
+  S.me.name = name;
+  if(S.myCard){ S.myCard.name = name; }
+  save(); closeSheet();
+  if(S.route === 'home') render(); else refresh(true);
+  if(!S.myCard){ openCardOnboard(); }
+  else { toast(name + '님, 반가워요!'); }
 }
 function openCardOnboard(mode){
   var retake = mode === 'retake';
@@ -3159,23 +3176,22 @@ function openCardOnboard(mode){
 function openCardForm(mode, shotData){
   var cur = (mode === 'edit' || mode === 'retake') ? S.myCard : null;
   var shot = shotData || (cur && cur.cardPhoto) || null;
-  var ocr = OCR_SAMPLE;
-  var name = cur ? cur.name : S.me.name;
-  var phone = cur ? (cur.phone||'') : (shot ? ocr.phone : '');
-  var company = cur ? cur.company : (shot ? ocr.company : '');
-  var role = cur ? (cur.role||'') : (shot ? ocr.role : '');
-  var industry = cur ? cur.industry : (shot ? ocr.industry : INDUSTRIES[0]);
-  var regionId = cur ? (cur.regionId || 'r_gangnam') : (shot ? ocr.regionId : 'r_gangnam');
-  var addr = cur ? contactAddr(cur) : (shot ? regionById(ocr.regionId).addr : '');
+  var name = cur ? cur.name : (S.me.name || '');
+  var phone = cur ? (cur.phone||'') : '';
+  var company = cur ? cur.company : '';
+  var role = cur ? (cur.role||'') : '';
+  var industry = cur ? cur.industry : INDUSTRIES[0];
+  var regionId = cur ? (cur.regionId || 'r_gangnam') : 'r_gangnam';
+  var addr = cur ? (cur.addr || '') : '';
   var intro = cur ? (cur.intro||'') : '';
   var kind = cur ? cur.kind : autoKind(industry, company);
   var sub = cur ? (cur.sub || '') : '';
   openSheet(sheetHead('내 명함 정보 입력') +
   '<div class="sheet-b">'+
-    (shot ? '<div class="card-prev"><img src="'+shot+'" alt="촬영한 내 명함 사진"></div><p class="fine">📷 명함에서 읽은 내용이에요. 다른 부분은 고쳐 주세요. <button class="btn btn-line btn-sm" type="button" data-act="openCardOnboard" data-mode="retake" style="margin-left:4px">다시 찍기</button></p>' : '<p class="fine">명함 없이도 4가지만 적으면 바로 등록됩니다.</p>')+
+    (shot ? '<div class="card-prev"><img src="'+shot+'" alt="촬영한 내 명함 사진"></div><p class="fine">📷 명함 사진을 첨부했어요. 명함을 보면서 아래 4가지를 확인해 입력해 주세요. <button class="btn btn-line btn-sm" type="button" data-act="openCardOnboard" data-mode="retake" style="margin-left:4px">다시 찍기</button></p>' : '<p class="fine">명함 없이도 4가지만 적으면 바로 등록됩니다.</p>')+
     '<label class="field" style="margin-top:10px"><span class="lb">① 이름</span><input class="inp" id="cfName" type="text" value="'+esc(name)+'" aria-label="이름"></label>'+
     '<label class="field"><span class="lb">② 연락처</span><input class="inp" id="cfPhone" type="tel" inputmode="tel" value="'+esc(phone)+'" placeholder="010-0000-0000" aria-label="연락처"></label>'+
-    '<label class="field"><span class="lb">③ 직장 (회사 · 가게 이름)</span><input class="inp" id="cfCompany" type="text" value="'+esc(company)+'" placeholder="예) 길동경영컨설팅" aria-label="직장"></label>'+
+    '<label class="field"><span class="lb">③ 직장 (회사 · 가게 이름)</span><input class="inp" id="cfCompany" type="text" value="'+esc(company)+'" placeholder="예) ○○컴퍼니" aria-label="직장"></label>'+
     '<label class="field"><span class="lb">④ 직장주소</span><input class="inp" id="cfAddr" type="text" value="'+esc(addr)+'" placeholder="예) 서울 강남구 테헤란로 000 / 해외는 태국 방콕 …" aria-label="직장주소"></label>'+
     '<p class="fine" id="cfOvHint">🌍 태국 방콕·미국·일본·유럽 등 <b>해외 주소</b>를 넣으면 <b>해외 거주 동문</b>으로 자동 분류돼요.</p>'+
     '<div class="grid2" style="display:grid;grid-template-columns:1fr 1fr;gap:8px">'+
@@ -3209,8 +3225,9 @@ function saveCardFromForm(){
   name = name.trim(); phone = phone.trim(); company = company.trim(); addr = addr.trim(); sub = sub.trim();
   if(!name){ toast('① 이름을 입력해 주세요'); return; }
   if(!company){ toast('③ 직장을 입력해 주세요'); return; }
+  if(!addr){ toast('④ 직장주소를 입력해 주세요'); return; }
   var reg = regionById(regionId);
-  if(!addr) addr = reg.addr;
+  S.me.name = name;
   var shot = S.ui.cardShotData || (S.myCard && S.myCard.cardPhoto) || null;
   var ov = classifyOverseas(addr);
   S.myCard = { id:'me', name:name, gi:'89회', company:company, role:role, sub:sub, industry:industry, kind:kind,
@@ -3228,27 +3245,6 @@ function saveCardFromForm(){
 }
 
 /* ---------- 친구 프로필 팝업 (현재 사진 + 졸업사진 나란히) ---------- */
-function yearbookSVG(name){
-  var h = Math.abs(hashCode(String(name || 'x')));
-  var skins = ['#E9D3B8','#F0DCC2','#E3C9A8','#DCBFA0'];
-  var hairs = ['#2B2118','#3A2A1E','#1F1A16','#4A3222'];
-  var bgs = ['#E9E1CF','#E4E7D6','#E7E1D2','#E2E4DC'];
-  var jacket = ['#2F3A4A','#3B3A35','#2E3E33','#3D3542'];
-  var skin = skins[h % 4], hair = hairs[(h >> 3) % 4], bg = bgs[(h >> 5) % 4], jk = jacket[(h >> 7) % 4];
-  var glasses = ((h >> 9) % 4) === 1;
-  return '<svg viewBox="0 0 84 96" class="pf-yb" aria-hidden="true">'+
-    '<rect width="84" height="96" fill="'+bg+'"/>'+
-    '<rect x="3" y="3" width="78" height="90" fill="#F5F1E6" stroke="#C9BFA6" stroke-width="1.5"/>'+
-    '<circle cx="42" cy="40" r="16" fill="'+skin+'"/>'+
-    '<path d="M24 38c0-13 8-22 18-22s18 9 18 22c-5-8-10-11-18-11s-13 3-18 11Z" fill="'+hair+'"/>'+
-    (glasses
-      ? '<rect x="31.5" y="36" width="8.5" height="6" rx="2" fill="none" stroke="#3A3A3A" stroke-width="1.4"/><rect x="44" y="36" width="8.5" height="6" rx="2" fill="none" stroke="#3A3A3A" stroke-width="1.4"/><path d="M40 39h4" stroke="#3A3A3A" stroke-width="1.2"/>'
-      : '<circle cx="36" cy="39" r="1.6" fill="#2B2118"/><circle cx="48" cy="39" r="1.6" fill="#2B2118"/>')+
-    '<path d="M37 48c3 2 7 2 10 0" stroke="#8A5A44" stroke-width="1.5" fill="none" stroke-linecap="round"/>'+
-    '<path d="M20 88c2-13 10-19 22-19s20 6 22 19Z" fill="'+jk+'"/>'+
-    '<path d="M37 69l5 8 5-8" fill="none" stroke="#F5F1E6" stroke-width="1.6"/>'+
-    '<rect x="3" y="3" width="78" height="90" fill="none" stroke="#C9BFA6" stroke-width="1.5"/></svg>';
-}
 function openProfile(name){
   var c = contactByName(name);
   var isMe = (name === S.me.name);
@@ -3262,14 +3258,17 @@ function openProfile(name){
   if(isMe && !city) city = S.me.city || '';
   var digits = phone.replace(/[^0-9]/g,'');
   var gradDone = !!(isMe && S.me.gradPhoto);
+  var gradImg = (gradDone && S.me.gradPhoto.photo) ? S.me.gradPhoto.photo : null;
   var html = sheetHead(name + ' 프로필') +
   '<div class="sheet-b">'+
     '<div class="pf-photos">'+
       '<div class="pf-ph"><span class="pf-lb">현재 사진</span>'+avatarBtn(name, 86)+'</div>'+
-      '<div class="pf-ph"><span class="pf-lb">졸업사진'+(gradDone ? ' ✓' : '')+'</span><div class="pf-yearwrap'+(gradDone ? ' confirmed' : '')+'">'+yearbookSVG(name)+'</div></div>'+
-      '<p class="fine pf-note">'+(gradDone
-        ? ('🎓 졸업앨범 본인 확인 완료 · 3학년 ' + esc(S.me.gradPhoto.cls) + '반 ' + esc(S.me.gradPhoto.name))
-        : '졸업사진은 동기회 앨범에 등록된 사진으로 자리를 잡아 둔 예시입니다.')+'</p>'+
+      '<div class="pf-ph"><span class="pf-lb">졸업사진'+(gradImg ? ' ✓' : '')+'</span>'+(gradImg
+        ? '<div class="pf-yearwrap confirmed" style="overflow:hidden"><img src="'+gradImg+'" alt="'+esc(name)+' 졸업사진" style="width:100%;height:100%;object-fit:cover"></div>'
+        : '<div class="pf-yearwrap pf-nogap"><span>등록된 졸업사진이 없어요</span></div>')+'</div>'+
+      '<p class="fine pf-note">'+(gradImg
+        ? ('🎓 내가 올린 졸업사진 · 3학년 ' + esc(S.me.gradPhoto.cls) + '반 ' + esc(S.me.gradPhoto.name))
+        : '졸업사진은 아직 등록되지 않았어요. ‘나’ 화면에서 내 졸업사진을 올리면 여기에 현재 사진과 나란히 보여요.')+'</p>'+
     '</div>'+
     '<h3 class="pf-name">'+esc(name)+', '+esc(gi)+'</h3>'+
     '<p class="fine">'+esc([role, company, subTxt].filter(Boolean).join(' · '))+'</p>'+
@@ -3280,7 +3279,6 @@ function openProfile(name){
       '<div class="drow"><span class="k">지금 사는 곳</span><span class="v">'+esc(city || (c && c.overseas ? contactAddr(c) : '아직 등록되지 않았어요'))+'</span></div>'+
     '</div>'+
     '<p class="q-lock" style="margin-top:10px">🔒 지금 사는 곳은 <b>시·구·동까지만</b> 공개돼요. 상세 주소는 절대 표시되지 않습니다.</p>'+
-    '<p class="fine" style="margin-top:8px">※ 시안용 예시 졸업사진입니다 · 중동총동문회 정식 자료 제공·이용 허락 후 실제 졸업사진으로 연결됩니다.</p>'+
     '<div class="btn-row" style="margin-top:10px">'+
       (c && !c.overseas ? '<button class="btn btn-bk btn-sm" type="button" data-act="showPin" data-id="'+c.id+'">🗺️ 동문 지도에서 보기</button>' : '')+
       (c && c.overseas ? '<button class="btn btn-bk btn-sm" type="button" data-act="go" data-to="map">🌍 해외 거주 섹션에서 보기</button>' : '')+
@@ -3410,7 +3408,7 @@ function actRideOffer(evId){
   save(); refresh(true);
   toast('🚗 태워줄 수 있어요 등록 완료 · ' + fmtTime(depart) + ' 출발 · 동기들이 신청할 수 있어요');
 }
-function actVoteDate(i){ S.rsvp.date = +i; save(); refresh(true); toast(MEETING.dates[+i] + '(으)로 표시했어요'); }
+function actVoteDate(i){ S.rsvp.date = +i; save(); refresh(true); var d = (S.meeting && S.meeting.dates && S.meeting.dates[+i]) || ''; toast(d + '(으)로 표시했어요'); }
 
 /* ================= 💰 N빵 정산 ================= */
 function updateNbCalc(){
@@ -3477,17 +3475,12 @@ function actLocConsent(v){
   var was = S.prefs.locConsent === 'app';
   S.prefs.locConsent = on ? 'app' : 'off';
   S.prefs.proximity = on;
-  if(on && !was){
-    pushNotif('meet', '📍 강남역 근처에 89회 동기 3명이 있어요! (번개 모임 알림)', 'map', 'nearby');
-  }
   save(); refresh(true);
   toast(on ? ('위치정보 제공 동의 · 앱 이용 시에만 허용 · ' + S.prefs.proxArea + ' 반경 ' + S.prefs.proxRadius) : '위치정보 제공 허용 안 함 (OFF)');
 }
 function actLocNearby(){
-  var q = proj(37.4979, 127.0276);
-  S.ui.mapFilter = '전체'; S.ui.mapZoom = 4.2; S.ui.mapCx = q.x; S.ui.mapCy = q.y; S.ui.mapFocus = null;
   go('map');
-  toast('📍 강남역 근처 동기 3명 · 정확한 좌표는 숨기고 동/역 단위로만 보여줘요');
+  toast('📍 동문 지도 · 정확한 좌표는 숨기고 동/역 단위로만 보여줘요');
 }
 
 /* ================= home ================= */
@@ -3495,7 +3488,30 @@ function actBday(name){
   S.prefs.bday[name] = !S.prefs.bday[name]; save(); refresh(true);
   toast(S.prefs.bday[name] ? (name + ' 동기에게 축하 메시지를 보냈어요 🎉') : '축하 메시지를 취소했어요');
 }
+function openBdayForm(){
+  openSheet(sheetHead('동기 생일 등록') +
+  '<div class="sheet-b">'+
+    '<p class="fine">동기 이름과 생일을 등록하면 다가오는 생일에 여기에 표시되고, 축하 메시지를 보낼 수 있어요.</p>'+
+    '<label class="field" style="margin-top:10px"><span class="lb">동기 이름</span><input class="inp" id="bdName" type="text" placeholder="성함" aria-label="동기 이름"></label>'+
+    '<label class="field"><span class="lb">생일</span><input class="inp" id="bdDate" type="date" aria-label="생일"></label>'+
+    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="bdaySubmit">생일 등록하기</button>'+
+  '</div>');
+}
+function actBdaySubmit(){
+  var name = (($('#bdName')||{}).value || '').trim();
+  var d = (($('#bdDate')||{}).value || '').trim();
+  if(!name){ toast('동기 이름을 적어 주세요'); return; }
+  if(!/^\d{4}-\d{2}-\d{2}$/.test(d)){ toast('생일 날짜를 골라 주세요'); return; }
+  var md = d.slice(5, 7) + '-' + d.slice(8, 10);
+  if(!S.bdays) S.bdays = [];
+  var found = false;
+  S.bdays.forEach(function(b){ if(b.name === name){ b.md = md; found = true; } });
+  if(!found) S.bdays.push({ name:name, gi:'89회', md:md });
+  save(); closeSheet(); refresh(true);
+  toast(name + ' 동기 생일을 등록했어요 · ' + bdayLabel(md));
+}
 function actGonjoAdd(){
+  if(!requireName()) return;
   var el = document.getElementById('gonjoInput'); if(!el){ return; }
   var t = el.value.trim(); if(!t){ toast('이어 쓸 기억을 한 줄 적어 주세요'); return; }
   S.gonjo.unshift({ by:S.me.name, gi:'89회', text:t, when:'방금 전' });
@@ -3539,6 +3555,7 @@ function openPinSheet(id){
 
 /* ================= Q&A ================= */
 function actQaSubmit(){
+  if(!requireName()) return;
   var cat = ($('#qaCat')||{}).value || '';
   var title = (($('#qaTitle')||{}).value || '').trim();
   var body = (($('#qaBody')||{}).value || '').trim();
@@ -3562,6 +3579,7 @@ function qaCatHint(){
 /* ================= 경조사 ================= */
 function actObitDone(id){ S.obitDone[id] = !S.obitDone[id]; save(); refresh(true); toast(S.obitDone[id] ? '완료로 체크했어요' : '체크를 풀었어요'); }
 function actWreathSubmit(id){
+  if(!requireName()) return;
   var ob = obitById(id); if(!ob) return;
   var types = wreathTypes(ob);
   var ti = +(($('#wrType')||{}).value || 0); var t = types[ti] || types[0];
@@ -3582,6 +3600,7 @@ function actHallAdd(){
   toast('장례식장 리스트에 추가했어요 · 카카오맵 길찾기도 바로 붙었어요');
 }
 function actObitSubmit(){
+  if(!requireName()) return;
   var type = ($('#obType')||{}).value || '부고';
   var title = (($('#obTitle')||{}).value || '').trim();
   var date = (($('#obDate')||{}).value || '').trim();
@@ -3607,7 +3626,7 @@ function actObitSubmit(){
   }catch(e){}
   if(!expiresAt){ expiresAt = new Date(Date.now() + 72 * 3600 * 1000).toISOString(); }
   var ob = { id:uid('f'), type:type, urgent:type==='부고', title:title, date:date, hall:hall.name, hallId:hall.id, placeName:hall.name,
-    lat:hall.lat, lng:hall.lng, addr:(hall.area||'') + ' (가상)', account:{ bank:bank, num:num, holder:holder }, note:note || '조의금은 각자 이름으로 계좌에 직접 전달합니다.',
+    lat:hall.lat, lng:hall.lng, addr:(hall.road || hall.area || ''), account:{ bank:bank, num:num, holder:holder }, note:note || '조의금은 각자 이름으로 계좌에 직접 전달합니다.',
     ribbon:(type==='부고' ? '삼가 고인의 명복을 빕니다' : '진심으로 축하합니다'), doneLabel:(type==='부고' ? '조문·전달 완료' : '축하 전달 완료'),
     wreath:[], rides:[], going:[], expiresAt:expiresAt, slotSeed:{} };
   if(type === '예식') ob.startTime = startRaw || '12:30';
@@ -3621,6 +3640,7 @@ function actObitSubmit(){
 
 /* ================= news ================= */
 function actNewsSubmit(){
+  if(!requireName()) return;
   var type = ($('#newsType')||{}).value || '소식';
   var title = (($('#newsTitle')||{}).value || '').trim();
   var body = (($('#newsBody')||{}).value || '').trim();
@@ -3753,9 +3773,15 @@ function onClick(e){
     case 'mapFilter': S.ui.mapFilter = t.getAttribute('data-f'); S.ui.mapFocus = null; if(S.ui.mapFilter === '해외 거주'){ S.ui.ovFilter = '전체'; } refresh(true); if(S.ui.mapFilter === '해외 거주'){ setTimeout(function(){ var el = document.getElementById('overseas'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }, 30); } break;
     case 'ovFilter': S.ui.ovFilter = t.getAttribute('data-f'); refresh(true); break;
     case 'obitSlot': actObitSlot(t.getAttribute('data-id'), t.getAttribute('data-h')); break;
-    case 'gradFind': actGradFind(); break;
-    case 'gradYes': actGradYes(); break;
-    case 'gradNo': actGradNo(); break;
+    case 'gradAdd': openGradAdd(); break;
+    case 'meetingNew': openMeetingForm(); break;
+    case 'meetingSubmit': actMeetingSubmit(); break;
+    case 'clubNew': openClubForm(); break;
+    case 'clubCreate': actClubCreate(); break;
+    case 'nameEdit': openNameSheet(); break;
+    case 'nameSave': actNameSave(); break;
+    case 'bdayNew': openBdayForm(); break;
+    case 'bdaySubmit': actBdaySubmit(); break;
     case 'meetConfirmYes': applyClubDraft(); break;
     case 'meetConfirmPick': if(S.ui.meetDraft){ S.ui.meetDraft.picking = true; openMeetConfirm(); toast('👆 지도를 눌러서 실제 집결지를 찍어 주세요'); } break;
     case 'nbPay': actNbPay(t.getAttribute('data-name')); break;
@@ -3826,6 +3852,19 @@ function onChange(e){
     readImage(f, 900, function(data){ S.ui.cardShotData = data; openCardForm('shot', data); });
     return;
   }
+  if(fileKind === 'gradShot'){
+    var fg = el.files && el.files[0]; if(!fg) return;
+    var gcls = parseInt((($('#gdClass')||{}).value || '1'), 10) || 1;
+    var gname = String((($('#gdName')||{}).value || S.me.name || '')).trim();
+    if(!gname){ toast('이름을 입력해 주세요'); return; }
+    readImage(fg, 900, function(data){
+      S.me.gradPhoto = { cls:gcls, name:gname, photo:data, when:'오늘' };
+      if(!S.me.classes['3'].cls) S.me.classes['3'].cls = gcls + '반';
+      save(); closeSheet(); refresh(true);
+      toast('졸업사진을 올렸어요 · 프로필에서 현재 사진과 나란히 보여요');
+    });
+    return;
+  }
   if(fileKind === 'nbReceipt'){
     var f2 = el.files && el.files[0]; if(!f2) return;
     readImage(f2, 900, function(data){ S.split.receipt = data; save(); refresh(true); toast('영수증 사진을 첨부했어요 · 총액을 넣으면 1인당 금액이 자동으로 계산돼요'); });
@@ -3850,6 +3889,17 @@ function onKeydown(e){
 /* ================= ROUTES · BOOT ================= */
 ROUTES = { home:renderHome, map:renderMap, meeting:renderMeeting, clubs:renderClubs, dir:renderDir, qa:renderQA, obit:renderObit, news:renderNews, class:renderClass, me:renderMe };
 
+/* 정식 클린 오픈 스키마 — 예전 버전의 브라우저 저장값이 남아 있으면 한 번 비웁니다 */
+var SCHEMA_VER = 'clean-20270102';
+function purgeLegacyState(){
+  try{
+    if(localStorage.getItem(PREFIX + 'schema') !== SCHEMA_VER){
+      localStorage.removeItem(PREFIX + 'state');
+      localStorage.setItem(PREFIX + 'schema', SCHEMA_VER);
+    }
+  }catch(e){}
+}
+
 function afterRender(){
   if(S.route === 'home' && S.param === 'banner-alert'){ S.param = null; }
   if(S.route === 'news' && S.param === 'compose'){
@@ -3868,49 +3918,43 @@ function afterRender(){
   }
 }
 
-/* 저장된 옛 상태(이전 버전 localStorage)를 새 데이터 구조로 부드럽게 이전 */
+/* 저장된 상태의 빈 칸을 정리 (모든 데이터는 동기들이 등록한 것만 유지) */
 function normalizeState(){
   if(!S.obitSlots) S.obitSlots = {};
   if(!S.rsvpFold) S.rsvpFold = {};
+  if(!S.attend) S.attend = {};
+  if(!S.rides) S.rides = {};
+  if(!S.classConfirms) S.classConfirms = {};
+  if(!S.classReports) S.classReports = {};
+  if(!S.hallsCustom) S.hallsCustom = [];
+  if(!S.bdays) S.bdays = [];
+  if(!S.gonjo) S.gonjo = [];
+  if(!S.notifs) S.notifs = [];
+  if(!S.alerts) S.alerts = [];
+  if(!S.clubs) S.clubs = [];
+  if(!S.qa) S.qa = [];
+  if(!S.news) S.news = [];
+  if(!S.obits) S.obits = [];
   if(!S.split) S.split = { total:0, acct:'', receipt:null, extra:[], out:[], paid:{}, shareTxt:'' };
-  var base = baseClubs();
-  (S.clubs || []).forEach(function(c){
-    var b = null; base.forEach(function(x){ if(x.id === c.id) b = x; });
-    if(!b) return;
-    if(!c.type) c.type = b.type;
-    var oldHikePlace = (c.id === 'hiking' && /북한산 · 관악산|도봉산/.test(c.place||''));
-    if(c.course == null || oldHikePlace) c.course = b.course;
-    if(oldHikePlace) c.place = b.place;
-    if(c.meetLat == null) c.meetLat = b.meetLat;
-    if(c.meetLng == null) c.meetLng = b.meetLng;
-    if(c.meetAddr == null) c.meetAddr = b.meetAddr;
-    if(c.secondLat == null) c.secondLat = b.secondLat;
-    if(c.secondLng == null) c.secondLng = b.secondLng;
-    if(c.secondAddr == null) c.secondAddr = b.secondAddr;
-    if(!c.golfPlan && b.golfPlan) c.golfPlan = b.golfPlan;
-    if(c.id === 'golf' && c.next === '1월 13일 (수) 저녁 6:00'){ c.next = b.next; c.live = b.live; }
-  });
-  var bo = baseObits();
-  (S.obits || []).forEach(function(o){
-    var b = null; bo.forEach(function(x){ if(x.id === o.id) b = x; });
-    if(!b) return;
-    if(o.startTime == null) o.startTime = b.startTime;
-    if(!o.slotSeed && b.slotSeed) o.slotSeed = b.slotSeed;
-    if(!o.expiresAt && b.expiresAt) o.expiresAt = b.expiresAt;
-  });
+  if(!S.me) S.me = { name:'', gi:'89회' };
+  if(!S.me.classes) S.me.classes = { '1':{cls:'',teacher:'',subject:''}, '2':{cls:'',teacher:'',subject:''}, '3':{cls:'',teacher:'',subject:''} };
+  if(!S.ui) S.ui = {};
+  if(!S.ui.clubOpen) S.ui.clubOpen = {};
+  if(!S.ui.clubEdit) S.ui.clubEdit = {};
+  if(!S.ui.openRide) S.ui.openRide = {};
+  ['1','2','3'].forEach(function(g){ if(!S.me.classes[g]) S.me.classes[g] = { cls:'', teacher:'', subject:'' }; });
 }
 function boot(){
+  purgeLegacyState();
   load();
   normalizeState();
   S.route = 'home'; S.param = null;
   S.ui.mapZoom = 1; S.ui.mapCx = 200; S.ui.mapCy = 250; S.ui.mapFocus = null;
   S.ui.openRide = S.ui.openRide || {};
-  if(!S.attend) S.attend = {};
-  if(!S.rides) S.rides = {};
   applyAppIcon();
   render();
   /* 건너뛴 명함: 다음 로그인·재방문 때 1회 다시 안내 */
-  if(S.prefs.loggedIn && !S.myCard){
+  if(S.prefs.loggedIn && !S.myCard && S.me.name){
     setTimeout(function(){
       if(!S.myCard && !document.getElementById('sheetRoot').innerHTML){ openCardOnboard(); }
     }, 450);
@@ -3991,7 +4035,7 @@ function notiModeHTML(){
   '<p class="fine" style="margin-top:8px">알림 소리는 실제 음성 파일(중동, 모여라! · 중동, 중동!)로 재생돼요. 정식 앱·푸시 연결 시 백그라운드에서도 울려요.</p>';
 }
 function notifListHTML(){
-  if(!S.notifs.length) return '<p class="empty">알림이 없어요.</p>';
+  if(!S.notifs.length) return '<p class="empty">아직 알림이 없어요. 새 소식이 생기면 여기에 모아 드릴게요.</p>';
   return S.notifs.map(function(nf){
     var k = NOTI_KINDS[nf.kind] || NOTI_KINDS.news;
     return '<div class="nf'+(nf.read?' read':'')+'" data-nf="'+nf.id+'">'+
@@ -4072,14 +4116,14 @@ function actNotiSound(id){
 }
 function actNotifRead(id){
   S.notifs.forEach(function(nf){ if(nf.id === id) nf.read = true; });
-  save();
-  if(S.ui.notifSheet) openNotifSheet(); else refresh(true);
+  save(); refresh(true);
+  if(S.ui.notifSheet) openNotifSheet();
   updateAppBadge();
 }
 function actNotifReadAll(){
   S.notifs.forEach(function(nf){ nf.read = true; });
-  save();
-  if(S.ui.notifSheet) openNotifSheet(); else refresh(true);
+  save(); refresh(true);
+  if(S.ui.notifSheet) openNotifSheet();
   updateAppBadge(); toast('알림을 모두 읽음 처리했어요');
 }
 function actNotifGo(id){
