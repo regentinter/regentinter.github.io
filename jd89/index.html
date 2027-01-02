@@ -1005,19 +1005,27 @@ function classRoster(g, c){
   return [];
 }
 
-/* ---------- 중동 전통 코너 (교가·응원가·세이가·지정가·이화가·구호·곤조가) ---------- */
+/* ---------- 중동 전통 코너 (교가·구호·세이가·곤조가·응원가·지정가·이화가) ---------- */
 var HERITAGE = [
   { id:'schoolsong', title:'교가', emoji:'🎵', kind:'audio', badge:'공식 음원', audio:'assets/schoolsong.mp3',
     note:'학교 공식 홈페이지(joongdong.hs.kr) 공식 교가 음원입니다.',
     lines:[ '중동고등학교 교가 — 공식 음원으로 감상해 주세요.' ] },
-  { id:'rooterssong', title:'응원가', emoji:'📣', kind:'audio', badge:'공식 음원', audio:'assets/rooterssong.mp3',
-    note:'학교 공식 홈페이지(joongdong.hs.kr) 공식 응원가 음원입니다.',
-    lines:[ '중동고등학교 응원가 — 공식 음원으로 감상해 주세요.' ] },
+  { id:'guho', title:'구호', emoji:'📢', kind:'lyrics', badge:'순화 안내',
+    note:'옛 운동장에서 한 줄씩 이어 외치던 구호입니다. 수위 높은 구절은 동기회 공개 범위에 맞게 순화해 소개합니다.',
+    foot:'※ 아래는 순화 예시입니다. 원문·정확한 구절은 89회 동기분들 확인 후 교체합니다.',
+    lines:[ '"만약에 중동이 ○○한테 진다면…" (한 줄씩 이어 외침)', '그건 하늘이 무너지는 날!', '그래도 우리는 하나다 — 중동!',
+      '오늘도 목청껏 외쳐 보자 — 중동! 중동! 중동!' ] },
   { id:'seiga', title:'세이가 (SAY가)', emoji:'🎤', kind:'lyrics', badge:'응원 노래',
     note:'출처: 나무위키 · 온라인 응원전 기록 — 게시 전 89회 동기분들 검수 권장',
     lines:[ '아침 일찍이 (say!)', '책가방끼고 (say!)', '종점으로 종점으로 달려갔더니 (say!)', '무교동 버스 (say!)', '갈아타려는 (say!)',
       '학생들의 눈동자는', '말똥말똥 저기 저 학생, 중동 뱃지달고,', '새치기해서, 버스를 타니,', '숙명 학생 나란히 앉아서,', '방긋방긋 윙크하더라,',
       '나도 한창 젊었을 적에는, 사랑도 했고, 연애도 했지만,', '이제는 늙었으니까는, 마음잡고 살림해야지 (say!)' ] },
+  { id:'gonjo', title:'곤조가', emoji:'🔎', kind:'gonjo', badge:'기억 찾기',
+    note:'온라인에는 첫 구절만 확인됩니다. 89회 동기들의 기억으로 직접 완성해 주세요.',
+    lines:[ '"한 조각을 잃어버려 이가 빠진 우리…"' ] },
+  { id:'rooterssong', title:'응원가', emoji:'📣', kind:'audio', badge:'공식 음원', audio:'assets/rooterssong.mp3',
+    note:'학교 공식 홈페이지(joongdong.hs.kr) 공식 응원가 음원입니다.',
+    lines:[ '중동고등학교 응원가 — 공식 음원으로 감상해 주세요.' ] },
   { id:'jijeongga', title:'지정가', emoji:'🔥', kind:'lyrics', badge:'응원 노래',
     note:'출처: 나무위키 · 온라인 응원전 기록 — 게시 전 89회 동기분들 검수 권장',
     lines:[ '주위를 둘러봐 / 불만 품었으면 / 한 번쯤 소리 질러봐', '인생은 한 번뿐 / 모든 걸 걸고 / 두려워하지 말고 맞서봐', '대중동고 중동 (×2)',
@@ -1027,15 +1035,7 @@ var HERITAGE = [
     foot:'※ 옛 응원가의 표현이 거칠어 동기회 공개 범위·톤을 확인한 뒤 게시 여부를 정합니다.',
     lines:[ '이화 이화 이화 이화여고 학생들은 얼굴이 못났고', '돈 많은 숙명학생 멋만 부리네', '숙명의 낙제생이 열두 명인데', '그 중에 내깔이도 하나 끼었네',
       '교장아 교감아 꼰대새끼야', '어쩌자고 내깔이를 낙제시켰냐?', '낙제생 내깔이야 서러워마라', '이 몸도 대중동의 낙제생이다',
-      '(끝 추임새: 딴따라딴단 딴딴 ~ 따라다라단딴 딴딴!)' ] },
-  { id:'guho', title:'구호', emoji:'📢', kind:'lyrics', badge:'순화 안내',
-    note:'옛 운동장에서 한 줄씩 이어 외치던 구호입니다. 수위 높은 구절은 동기회 공개 범위에 맞게 순화해 소개합니다.',
-    foot:'※ 아래는 순화 예시입니다. 원문·정확한 구절은 89회 동기분들 확인 후 교체합니다.',
-    lines:[ '"만약에 중동이 ○○한테 진다면…" (한 줄씩 이어 외침)', '그건 하늘이 무너지는 날!', '그래도 우리는 하나다 — 중동!',
-      '오늘도 목청껏 외쳐 보자 — 중동! 중동! 중동!' ] },
-  { id:'gonjo', title:'곤조가', emoji:'🔎', kind:'gonjo', badge:'기억 찾기',
-    note:'온라인에는 첫 구절만 확인됩니다. 89회 동기들의 기억으로 직접 완성해 주세요.',
-    lines:[ '"한 조각을 잃어버려 이가 빠진 우리…"' ] }
+      '(끝 추임새: 딴따라딴단 딴딴 ~ 따라다라단딴 딴딴!)' ] }
 ];
 
 /* ---------- 좌표 투영 (SVG 지도 좌표계 400×500) ---------- */
@@ -1608,9 +1608,10 @@ function clubsPreviewHTML(){
 
 /* ---------- 중동 전통 코너 ---------- */
 function gonjoHTML(){
+  var g = HERITAGE.filter(function(x){ return x.id === 'gonjo'; })[0] || HERITAGE[0];
   return '<div class="her-body">'+
-    '<p class="her-note">'+esc(HERITAGE[6].note)+'</p>'+
-    '<div class="her-lines"><span>'+esc(HERITAGE[6].lines[0])+'</span></div>'+
+    '<p class="her-note">'+esc(g.note)+'</p>'+
+    '<div class="her-lines"><span>'+esc(g.lines[0])+'</span></div>'+
     (S.gonjo.length ? '<div class="gonjo-list">'+S.gonjo.map(function(g){ return '<div class="gonjo-item"><b>'+esc(g.by)+', '+esc(g.gi||'89회')+'</b> · '+esc(g.when)+'<br>'+esc(g.text)+'</div>'; }).join('')+'</div>' : '<p class="fine" style="margin-top:8px">아직 이어 쓴 기억이 없어요. 첫 구절 뒤에 기억나는 다음 구절을 남겨 주세요.</p>')+
     '<div class="gonjo-input"><input class="inp" id="gonjoInput" type="text" placeholder="기억나는 다음 구절을 적어 주세요" aria-label="곤조가 기억 이어 쓰기">'+
       '<button class="btn btn-bk btn-sm" type="button" data-act="gonjoAdd">기억 올리기</button></div>'+
@@ -1619,7 +1620,7 @@ function gonjoHTML(){
 }
 function heritageHTML(){
   return '<section class="sec"><div class="sec-head"><h2>🥁 중동 전통 코너</h2><span class="badge bg-soft">7종</span></div>'+
-    '<p class="fine" style="margin:-2px 0 10px">교가 · 응원가 · 세이가 · 지정가 · 이화가 · 구호 · 곤조가 — 한 번에 모아 두었어요.</p>'+
+    '<p class="fine" style="margin:-2px 0 10px">교가 · 구호 · 세이가 · 곤조가 · 응원가 · 지정가 · 이화가 — 한 번에 모아 두었어요.</p>'+
     HERITAGE.map(function(h){
       if(h.kind === 'audio'){
         return '<div class="her"><div class="her-audio">'+
@@ -1688,6 +1689,9 @@ function ovCardHTML(c){
       '<button class="btn btn-line btn-sm" type="button" data-act="copyPhone" data-phone="'+esc(c.phone||'')+'">📋 번호 복사</button>'+
       placeBtns(c.company||c.name, c.lat, c.lng, contactAddr(c), { map:'google' })+'</div>'+
       /* 🌍 해외 주소 → 카카오맵 대신 구글맵 핀 로고 버튼(위치 확인용 검색) #59968 #59980 */
+    (isMe ? '<div class="dactions">'+
+      '<button class="btn btn-line btn-sm" type="button" data-act="openCardForm" data-mode="edit" data-card="'+esc(c.id)+'">✏️ 정보 수정</button>'+
+      '<button class="btn btn-line btn-sm" type="button" data-act="cardDeleteAsk" data-id="'+esc(c.id)+'">🗑️ 삭제</button></div>' : '')+
   '</div>';
 }
 function overseasSectionHTML(){
@@ -1749,6 +1753,9 @@ function renderMap(){
           '<p class="fine" style="margin-top:6px">'+esc(contactAddr(c))+'</p>'+
           '<div class="dactions"><button class="btn btn-bk btn-sm" type="button" data-act="showPin" data-id="'+c.id+'">🗺️ 핀으로 이동</button>'+
             avatarBtn(c.name, 40)+ gradBtn(c.name)+ placeBtns(c.company, c.lat, c.lng, contactAddr(c))+'</div>'+
+          (p.isMe ? '<div class="dactions">'+
+            '<button class="btn btn-line btn-sm" type="button" data-act="openCardForm" data-mode="edit" data-card="'+esc(c.id)+'">✏️ 정보 수정</button>'+
+            '<button class="btn btn-line btn-sm" type="button" data-act="cardDeleteAsk" data-id="'+esc(c.id)+'">🗑️ 삭제</button></div>' : '')+
         '</div>';
       }).join('') : (pins.length
         ? '<p class="empty">이 카테고리에는 아직 등록된 핀이 없어요. 다른 카테고리를 눌러 보세요.</p>'
@@ -4499,6 +4506,9 @@ function openPinSheet(id){
       '<button class="btn btn-line btn-sm" type="button" data-act="profile" data-name="'+esc(c.name)+'">🎓 프로필 보기</button>'+
       '<button class="btn btn-bk btn-sm" type="button" data-act="copyPhone" data-phone="'+esc(c.phone||'')+'">📋 번호 복사</button></div>'+
     '<div class="pin-row2">'+placeBtns(c.company, c.lat, c.lng, contactAddr(c), { big:true })+'</div>'+
+    (isMyCard(c) ? '<div class="dactions" style="margin-top:10px">'+
+      '<button class="btn btn-line btn-sm" type="button" data-act="openCardForm" data-mode="edit" data-card="'+esc(c.id)+'">✏️ 정보 수정</button>'+
+      '<button class="btn btn-line btn-sm" type="button" data-act="cardDeleteAsk" data-id="'+esc(c.id)+'">🗑️ 삭제</button></div>' : '')+
     (c.intro ? '<p class="fine" style="margin-top:10px">'+esc(c.intro)+'</p>' : '')+
   '</div>');
 }
