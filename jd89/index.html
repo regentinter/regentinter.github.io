@@ -862,14 +862,17 @@ var KINDS = ['사무실','병원·약국','음식점·카페','매장·영업장
 var KIND_EMOJI = { '사무실':'🏢', '병원·약국':'🏥', '음식점·카페':'🍽️', '매장·영업장':'🏪', '교육·학원':'🎓', '공장·물류':'🏗️' };
 var KIND_COLOR = { '사무실':'#111111', '병원·약국':'#0B7285', '음식점·카페':'#D9480F', '매장·영업장':'#7048E8', '교육·학원':'#1971C2', '공장·물류':'#5C940D' };
 var KIND_HINT = { '사무실':'기업·IT·법무/세무/금융', '병원·약국':'병원·의원·약국', '음식점·카페':'음식점·카페·베이커리', '매장·영업장':'오프라인 매장·판매장', '교육·학원':'학교·학원·입시', '공장·물류':'제조·공장·물류' };
-/* 명함 등록 시 구분 자동 지정 규칙 (6종 세분화) */
-function autoKind(ind, company){
+/* 명함 등록 시 구분 자동 지정 규칙 (6종 세분화) — #60486 제조·유통은 기본 사무실!
+   회사명·세부업종·주소에 공장·창고·물류 등이 실제로 들어 있을 때만 공장·물류로 분류 */
+var FACTORY_KIND_RE = /공장|창고|물류|물류센터|팩토리|제조소|산단|산업단지|warehouse|factory|plant|logistics/i;
+function autoKind(ind, company, sub, addr){
   if(ind === '의료·바이오') return '병원·약국';
   if(ind === '요식업·카페') return '음식점·카페';
   if(ind === '교육·학원') return '교육·학원';
   if(ind === '제조·유통'){
     if(company && /(마트|스토어|매장|샵|옵틱|편의점|판매장|아울렛)/.test(company)) return '매장·영업장';
-    return '공장·물류';
+    if(FACTORY_KIND_RE.test([company || '', sub || '', addr || ''].join(' '))) return '공장·물류';
+    return '사무실';
   }
   return '사무실';
 }
@@ -950,7 +953,7 @@ function guessRegion(addr){
 var CONTACTS = [];
 CONTACTS.forEach(function(c){
   c.card = true;
-  c.kind = autoKind(c.industry, c.company);
+  c.kind = autoKind(c.industry, c.company, c.sub, c.addr);
 });
 
 /* ---------- 🌍 해외 거주 자동 분류 (명함 주소에 외국 지명이 있으면 자동으로) ---------- */
@@ -3679,8 +3682,10 @@ function openCardForm(mode, shotData, cardId){
   var regionId = cur ? (cur.regionId || 'r_gangnam') : 'r_gangnam';
   var addr = cur ? (cur.addr || '') : '';
   var intro = cur ? (cur.intro||'') : '';
-  var kind = cur ? cur.kind : autoKind(industry, company);
   var sub = cur ? (cur.sub || '') : '';
+  var auto = autoKind(industry, company, sub, addr);
+  var kind = cur ? cur.kind : auto;
+  S.ui.cfKindManual = !!(cur && cur.kind && cur.kind !== auto);
   var title = editing ? '📇 내 명함 정보 수정' : (arr.length ? '🏢 사업장 · 해외 지사 추가' : '📇 내 명함 정보 입력');
   var initOv = classifyOverseas(addr);
   var ovHint = initOv ? ('🌍 <b>' + esc(initOv.region) + '</b> 지역으로 자동 분류돼요 · 저장하면 <b>해외 거주 동문</b> 섹션에 올라가요.')
@@ -3741,7 +3746,7 @@ function cardFormBuild(mode, cardId){
   var role = ($('#cfRole')||{}).value || '';
   var industry = ($('#cfIndustry')||{}).value || '기타';
   var sub = ($('#cfSub')||{}).value || '';
-  var kind = ($('#cfKindSel')||{}).value || autoKind(industry, company);
+  var kind = ($('#cfKindSel')||{}).value || autoKind(industry, company, sub, addr);
   var intro = ($('#cfIntro')||{}).value || '';
   name = name.trim(); phone = phone.trim(); company = company.trim(); addr = addr.trim(); sub = sub.trim(); formerName = formerName.trim();
   if(!name){ toast('① 이름을 입력해 주세요'); return null; }
@@ -4139,6 +4144,19 @@ function ocrShowRaw(text){
   if(text && text.trim()){ pre.textContent = text.trim().slice(0, 1500); wrap.hidden = false; }
   else { wrap.hidden = true; pre.textContent = ''; }
 }
+function syncAutoKind(){
+  var ind = ($('#cfIndustry')||{}).value || '';
+  if(!ind || !document.getElementById('cfKindSel')) return null;
+  var comp = ($('#cfCompany')||{}).value || '';
+  var sub = ($('#cfSub')||{}).value || '';
+  var addr = ($('#cfAddr')||{}).value || '';
+  var k = autoKind(ind, comp, sub, addr);
+  if(!S.ui.cfKindManual){
+    var ks = document.getElementById('cfKindSel'); if(ks) ks.value = k;
+    var kb = document.getElementById('cfKind'); if(kb) kb.textContent = KIND_EMOJI[k] + ' ' + k;
+  }
+  return k;
+}
 function syncCardAddrHints(){
   var el = document.getElementById('cfAddr'); if(!el) return null;
   var ov = classifyOverseas(el.value);
@@ -4166,6 +4184,7 @@ function ocrApply(text){
   put('cfCompany', p.company, '직장');
   put('cfName', p.name, '이름');
   if(p.addr && filled.indexOf('직장주소') >= 0) syncCardAddrHints();
+  if(filled.indexOf('직장주소') >= 0 || filled.indexOf('직장') >= 0) syncAutoKind();
   /* 한 장에 국내 + 해외 주소가 함께 → 🌍 해외 지사 카드 1탭 추가 안내 */
   OCR_ALT = (p.addrDomestic && p.addrOverseas)
     ? { addr:p.addrOverseas, phone:p.phoneOverseas || '', label:p.addrOverseasLabel || '해외 주소', domestic:p.addrDomestic, ovRegion:(classifyOverseas(p.addrOverseas) || {}).region || '유럽/기타' }
@@ -4791,7 +4810,8 @@ function onInput(e){
   var el = e.target; if(!el || !el.getAttribute) return;
   /* OCR 자동 채우기 — 사용자가 직접 타이핑한 칸은 덮어쓰지 않기 위해 표시 */
   if(el.id === 'cfName' || el.id === 'cfPhone' || el.id === 'cfCompany' || el.id === 'cfAddr' || el.id === 'cfRole') OCR_TOUCHED[el.id] = true;
-  if(el.id === 'cfAddr'){ syncCardAddrHints(); return; }
+  if(el.id === 'cfAddr'){ syncCardAddrHints(); syncAutoKind(); return; }
+  if(el.id === 'cfCompany' || el.id === 'cfSub'){ syncAutoKind(); return; }
   if(el.id === 'nbTotal'){ S.split.total = +el.value || 0; scheduleSave(); updateNbCalc(); return; }
   if(el.id === 'nbAcct'){ S.split.acct = el.value; scheduleSave(); updateNbCalc(); return; }
   var bind = el.getAttribute('data-bind');
@@ -4847,11 +4867,14 @@ function onChange(e){
     readImage(f2, 900, function(data){ S.split.receipt = data; save(); refresh(true); toast('영수증 사진을 첨부했어요 · 총액을 넣으면 1인당 금액이 자동으로 계산돼요'); });
     return;
   }
+  if(el.id === 'cfKindSel'){
+    S.ui.cfKindManual = true;
+    var kb3 = document.getElementById('cfKind'); if(kb3) kb3.textContent = KIND_EMOJI[el.value] + ' ' + el.value;
+    return;
+  }
   if(el.id === 'cfIndustry'){
-    var comp = ($('#cfCompany')||{}).value || '';
-    var k = autoKind(el.value, comp); var kb = document.getElementById('cfKind');
-    if(kb) kb.textContent = KIND_EMOJI[k] + ' ' + k;
-    var ks = document.getElementById('cfKindSel'); if(ks) ks.value = k;
+    S.ui.cfKindManual = false;
+    syncAutoKind();
     return;
   }
   if(el.id === 'qaCat'){ qaCatHint(); return; }
