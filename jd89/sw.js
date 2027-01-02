@@ -15,7 +15,7 @@
    =================================================================== */
 'use strict';
 
-var SW_VERSION = '2';
+var SW_VERSION = '3';
 var SCOPE_PATH = '/jd89/';
 var CACHE_NAME = 'jd89-shell-v' + SW_VERSION;
 
@@ -35,8 +35,13 @@ self.addEventListener('activate', function (event) {
   );
 });
 
+/* 카카오맵 타일·SDK 호스트 — 서비스워커가 절대 가로채지 않음(패스스루) */
+var KMAP_PASS_THROUGH = /(^|\.)(dapi\.kakao\.com|t1\.daumcdn\.net|mts\.daumcdn\.net|map[0-9]*\.daumcdn\.net|t1\.kakaocdn\.net|mts\.kakaocdn\.net|map\.kakaocdn\.net)$/i;
+
 /* 이 요청은 서비스워커가 손대지 않고 그대로 통과시킬지 판단 */
 function isBypass(url) {
+  /* 0) 카카오맵 SDK·타일(daumcdn)은 그대로 통과 */
+  if (KMAP_PASS_THROUGH.test(url.hostname)) return true;
   /* 1) 다른 도메인(Supabase · Kakao · CDN 등)은 전부 패스스루 */
   if (url.origin !== self.location.origin) return true;
   /* 2) jd89/ 범위 밖도 패스스루 */

@@ -26,6 +26,9 @@
 <link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="preconnect" href="https://t1.kakaocdn.net" crossorigin>
+<link rel="preconnect" href="https://dapi.kakao.com" crossorigin>
+<link rel="preconnect" href="https://t1.daumcdn.net" crossorigin>
+<link rel="preconnect" href="https://mts.daumcdn.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <!-- 카카오톡 공유(친구·단톡방 선택 창) — Kakao JS SDK v2. JavaScript 키는 브라우저 공개용 클라이언트 키 -->
 <script id="kakaoSdk" src="https://t1.kakaocdn.net/kakao_js_sdk/2.7.4/kakao.min.js" integrity="sha384-DKYJZ8NLiK8MN4/C5P2dtSmLQ4KwPaoqAfyA/DfmEc1VDxu4yyC7wy6K1Hs90nka" crossorigin="anonymous" async></script>
@@ -299,10 +302,18 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .map-legend{display:flex;flex-wrap:wrap;gap:6px 12px;margin:10px 16px 0;background:#fff;border:1.5px solid var(--line);border-radius:14px;padding:8px 12px;font-size:14px;font-weight:700}
 .map-legend .lg{display:inline-flex;align-items:center;gap:5px;white-space:nowrap}
 .map-legend .dot{width:11px;height:11px;border-radius:50%;display:inline-block;border:1.5px solid #fff;box-shadow:0 0 0 1px rgba(17,17,17,.25)}
-.map-hint{position:absolute;left:10px;top:10px;z-index:6;background:rgba(255,255,255,.94);border:1.5px solid var(--line);border-radius:999px;
+.map-hint{position:absolute;left:10px;top:10px;z-index:6;background:rgba(255,255,255,.94);border:1.5px solid var(--line);border-radius:999px;pointer-events:none;
   padding:5px 11px;font-size:14px;font-weight:700;color:#2E3034}
 .map-sum{display:flex;justify-content:space-between;gap:8px;padding:10px 18px 0;font-size:14.5px;font-weight:700;color:#2E3034}
 .map-sum b{font-weight:900;color:#111}
+/* ---------- 🗺️ 진짜 카카오맵 (Kakao Maps JS SDK) ---------- */
+.kmap-canvas{position:absolute;inset:0;display:none;background:#F1F3F5}
+.map-stage.kmap-on .kmap-canvas{display:block}
+.map-stage.kmap-on .map-world,.map-stage.kmap-on .map-pins{display:none}
+.map-stage.kmap-on{cursor:default}
+.kmap-ov{position:relative;width:0;height:0;overflow:visible}
+.kmap-ov .mp-pin,.kmap-ov .mp-cluster{position:absolute}
+.kmap-ov .mp-pin.on{z-index:5}
 
 /* ---------- directory / cards ---------- */
 .dcard{background:#fff;border:1.5px solid var(--line);border-radius:22px;box-shadow:var(--shadow-sm);padding:14px 15px;margin-top:10px}
@@ -1780,6 +1791,7 @@ function renderMap(){
     return '<button class="chip'+(f===k?' on':'')+'" type="button" data-act="mapFilter" data-f="'+k+'">'+esc(mapFilterLabel(k))+' <span class="cnt">'+counts[k]+'</span></button>';
   }).join('') + '</div>'+
   '<div class="map-wrap"><div class="map-stage" id="mapStage" role="application" aria-label="동문 지도 — 핀을 누르면 정보가 열리고, 숫자 묶음을 누르면 확대됩니다">'+
+    '<div class="kmap-canvas" id="kakaoMap"></div>'+
     '<div class="map-world" id="mapWorld">'+
       '<svg viewBox="0 0 400 500" aria-hidden="true"><rect x="0" y="0" width="400" height="500" fill="#DFEEF8"/>'+
       '<g class="geo-coast"><use href="#geo-lands"/></g><g class="geo-face"><use href="#geo-lands"/></g></svg>'+
@@ -1793,7 +1805,7 @@ function renderMap(){
     '</div>'+
   '</div></div>'+
   '<div class="map-legend">'+legend+'</div>'+
-  '<div class="map-sum"><span>표시 중인 국내 핀 <b>'+vis.length+'개</b></span><span>'+(f==='해외 거주' ? '🌍 해외 <b>'+ov.length+'명</b>은 아래 섹션' : '확대 <b id="mapZoomLabel">×'+(Math.round(S.ui.mapZoom*10)/10)+'</b>')+'</span></div>'+
+  '<div class="map-sum"><span>표시 중인 국내 핀 <b>'+vis.length+'개</b></span><span>'+(f==='해외 거주' ? '🌍 해외 <b>'+ov.length+'명</b>은 아래 섹션' : '확대 <b id="mapZoomLabel">'+(KMAP.on ? ('Lv.' + ((KMAP.view && KMAP.view.level) || KMAP_DEFAULT.level)) : ('×'+(Math.round(S.ui.mapZoom*10)/10)))+'</b>')+'</span></div>'+
   (f==='해외 거주' ? '' : '<div class="map-sum" style="padding-top:4px"><span class="fine">🌍 해외 거주 동문 <b>'+ov.length+'명</b>'+(ov.length ? '은 지도 아래 전용 섹션에 모았어요' : ' · 해외 주소가 있는 명함은 지도 아래 전용 섹션에 모여요')+'</span><button class="more" type="button" data-act="mapFilter" data-f="해외 거주" style="font-size:14.5px;font-weight:800;border-bottom:2px solid #FFD60A">🌍 해외 거주 보기 ›</button></div>')+
   overseasSectionHTML()+
   (f==='해외 거주'
@@ -1819,7 +1831,12 @@ function renderMap(){
   footerHTML();
 }
 
+/* 🗺️ 지도 그리기 입구 — 카카오맵 SDK 가 준비되면 실제 카카오맵, 아니면(로딩 중·실패 시) 간이 SVG 지도 */
 function paintMap(){
+  if(S.route === 'map' && !KMAP.failed && kmapPaint()) return;
+  paintMapSVG();
+}
+function paintMapSVG(){
   var stage = document.getElementById('mapStage'); if(!stage) return;
   var W = stage.clientWidth, H = stage.clientHeight; if(!W || !H) return;
   var k0 = Math.min(W/400, H/500);
@@ -1885,16 +1902,32 @@ function paintMap(){
 function sum(arr, key){ var s = 0; arr.forEach(function(o){ s += o[key]; }); return arr.length ? s/arr.length : 0; }
 
 function mapZoomBy(f){
+  if(kmapActive()){
+    var km = KMAP.map;
+    try{ km.setLevel(clamp(km.getLevel() + (f > 1 ? -1 : 1), 1, 14)); }catch(e){}
+    return;
+  }
   var stage = document.getElementById('mapStage'); if(!stage) return;
   S.ui.mapZoom = clamp((S.ui.mapZoom || 1) * f, 1, 24);
   if(S.ui.mapZoom === 1){ S.ui.mapCx = 200; S.ui.mapCy = 250; S.ui.mapFocus = null; }
   paintMap();
 }
 function mapReset(){
+  if(kmapActive()){
+    KMAP.focusReq = null; S.ui.mapFocus = null;
+    kmapPanTo(KMAP_DEFAULT.lat, KMAP_DEFAULT.lng, KMAP_DEFAULT.level);
+    return;
+  }
   S.ui.mapZoom = 1; S.ui.mapCx = 200; S.ui.mapCy = 250; S.ui.mapFocus = null;
   paintMap();
 }
 function mapClusterClick(i){
+  if(kmapActive()){
+    var kc = (KMAP.clusters || [])[i]; if(!kc) return;
+    var km = KMAP.map;
+    try{ km.setLevel(Math.max(1, km.getLevel() - 2)); km.panTo(kc.ll); }catch(e){}
+    return;
+  }
   var cl = (S.ui._clusters || [])[i]; if(!cl) return;
   var stage = document.getElementById('mapStage'); if(!stage) return;
   var Z = S.ui.mapZoom || 1;
@@ -1908,6 +1941,7 @@ function mapClusterClick(i){
 /* ---------- drag pan + wheel zoom ---------- */
 var mapDrag = null;
 function onPointerDown(e){
+  if(kmapActive()) return;   /* 카카오맵이 자체 드래그·핀치를 처리 */
   if(mapPinch) return;
   if(e.target.closest && e.target.closest('.meet-map')) return;
   var stage = e.target.closest ? e.target.closest('#mapStage') : null;
@@ -1918,6 +1952,7 @@ function onPointerDown(e){
   stage.classList.add('drag');
 }
 function onPointerMove(e){
+  if(kmapActive()) return;
   if(mapPinch || !mapDrag) return;
   if(e.pointerId !== undefined && mapDrag.id !== undefined && e.pointerId !== mapDrag.id) return;
   var dx = e.clientX - mapDrag.x, dy = e.clientY - mapDrag.y;
@@ -1928,6 +1963,7 @@ function onPointerMove(e){
   paintMap();
 }
 function onPointerUp(){
+  if(kmapActive()) return;
   if(!mapDrag) return;
   var moved = mapDrag.moved;
   mapDrag = null;
@@ -1935,6 +1971,7 @@ function onPointerUp(){
   if(moved){ setTimeout(function(){ S.ui.dragMoved = false; }, 30); }
 }
 function onWheel(e){
+  if(kmapActive()) return;   /* 카카오맵 자체 휠 확대·축소에 맡김 */
   if(e.target.closest && e.target.closest('.meet-map')) return;
   var stage = e.target.closest ? e.target.closest('#mapStage') : null;
   if(!stage) return;
@@ -1961,6 +1998,7 @@ function mapPinchStart(e, stage){
   };
 }
 function onTouchStart(e){
+  if(kmapActive()) return;
   if(e.target.closest && e.target.closest('.meet-map')) return;
   var stage = e.target && e.target.closest ? e.target.closest('#mapStage') : null;
   if(!stage) return;
@@ -1972,6 +2010,7 @@ function onTouchStart(e){
   }
 }
 function onTouchMove(e){
+  if(kmapActive()) return;
   if(!mapPinch) return;
   var stage = document.getElementById('mapStage'); if(!stage) return;
   if(!e.touches || e.touches.length < 2) return;
@@ -1988,6 +2027,7 @@ function onTouchMove(e){
   paintMap();
 }
 function onTouchEnd(e){
+  if(kmapActive()) return;
   if(!mapPinch) return;
   if(!e.touches || e.touches.length < 2){
     mapPinch = null;
@@ -1995,6 +2035,303 @@ function onTouchEnd(e){
     paintMap();
   }
 }
+
+/* =====================================================================
+   🗺️ 진짜 카카오맵 (Kakao Maps JS SDK) — /jd89/ 동문 지도
+   ---------------------------------------------------------------------
+   · 앱 키: 'iamregent Trip'(ID 1712963) JavaScript 키 — 이 계정에서 카카오맵
+     무료 쿼터(일 30만 건)를 보유하고, JavaScript SDK 도메인에
+     https://regentinter.com 이 등록돼 있습니다.
+     ('중동고 89회 동기회' 앱 1722172 는 카카오맵 무료 쿼터가 없어 활성화 시
+      월렛 연결·과금이 필요하므로 지도에는 쓰지 않습니다. 카톡 공유는 기존대로
+      1722172 키(KAKAO_JS_KEY)를 사용합니다.)
+   · 실패(네트워크·키·도메인 오류·타일 미로드)하면 기존 SVG 간이 지도로 안전 폴백.
+   · 기존 기능 그대로: 6+1 카테고리 필터 · 내 핀(노랑) · 클러스터 배지 ·
+     ＋/－/전국 버튼 · 핀 클릭 → openPinSheet · 해외 거주 섹션.
+   · 직장주소는 kakao.maps.services.Geocoder 로 실제 좌표를 찾고
+     localStorage('jd89v6.kmap.geo.v1')에 캐시, 실패 시 지역 좌표 폴백.
+   ===================================================================== */
+var KAKAO_MAP_JS_KEY = '36105e9897b8d635c781b17520186ad8';  /* iamregent Trip 앱(1712963) JS 키 · regentinter.com 도메인 등록됨 · 카카오맵 무료 쿼터 보유 */
+var KMAP_SDK_URL = 'https://dapi.kakao.com/v2/maps/sdk.js?appkey=' + KAKAO_MAP_JS_KEY + '&libraries=services,clusterer&autoload=false';
+var KMAP_DEFAULT = { lat: 36.05, lng: 127.45, level: 14 };   /* 대한민국 전국 뷰 (레벨 14 = 카카오맵 최대 축소) */
+var KMAP_GEO_KEY = 'jd89v6.kmap.geo.v1';
+var KMAP = { sdk:false, loading:false, failed:false, on:false, map:null, mapEl:null,
+             overlays:[], clusters:[], geocoder:null, places:null, pending:{}, geo:{}, geoLoaded:false,
+             geoQueue:[], geoBusy:false, view:null, focusReq:null, tilesOk:false, cbs:[] };
+
+function kmapActive(){
+  var st = document.getElementById('mapStage');
+  return !!(KMAP.on && KMAP.map && st && st.classList.contains('kmap-on'));
+}
+function kmapPanTo(lat, lng, level){
+  var map = KMAP.map; if(!map || !window.kakao || !kakao.maps) return;
+  try{
+    if(level){ map.setLevel(level); }
+    map.panTo(new kakao.maps.LatLng(lat, lng));
+  }catch(e){}
+}
+function kmapCurrentlyShown(){
+  return !!(S.route === 'map' && (KMAP.on || KMAP.sdk) && !KMAP.failed);
+}
+
+/* ---------- SDK 로딩 ---------- */
+function kmapLoadSdk(cb){
+  if(cb) KMAP.cbs.push(cb);
+  if(KMAP.sdk){ var c0 = KMAP.cbs; KMAP.cbs = []; c0.forEach(function(f){ try{ f(null); }catch(e){} }); return; }
+  if(KMAP.loading) return;
+  KMAP.loading = true;
+  var s = document.createElement('script');
+  s.src = KMAP_SDK_URL; s.async = true; s.id = 'kakaoMapsSdk';
+  s.onload = function(){
+    try{
+      if(!(window.kakao && kakao.maps && typeof kakao.maps.load === 'function')) throw new Error('kakao.maps 없음');
+      kakao.maps.load(function(){
+        KMAP.sdk = true; KMAP.loading = false;
+        var cbs = KMAP.cbs; KMAP.cbs = [];
+        cbs.forEach(function(f){ try{ f(null); }catch(e){} });
+      });
+    }catch(e){ kmapSdkFail(); }
+  };
+  s.onerror = function(){ kmapSdkFail(); };
+  document.head.appendChild(s);
+  setTimeout(function(){ if(KMAP.loading && !KMAP.sdk) kmapSdkFail(); }, 9000);
+}
+function kmapSdkFail(){
+  if(KMAP.sdk) return;
+  KMAP.loading = false; KMAP.failed = true;
+  var cbs = KMAP.cbs; KMAP.cbs = [];
+  cbs.forEach(function(f){ try{ f(new Error('카카오맵 SDK 로딩 실패')); }catch(e){} });
+  /* 간이 SVG 지도로 안전 폴백 (빈 화면 방지) */
+  var st = document.getElementById('mapStage'); if(st) st.classList.remove('kmap-on');
+  KMAP.on = false; KMAP.map = null; KMAP.mapEl = null;
+  if(S.route === 'map'){ paintMapSVG(); var hint = document.getElementById('mapHint'); if(hint) hint.textContent = '핀을 누르면 정보 · 두 손가락으로 넓히기'; }
+}
+
+/* ---------- 지도 생성 / 동기화 ---------- */
+function kmapPaint(){
+  var stage = document.getElementById('mapStage'); var el = document.getElementById('kakaoMap');
+  if(!stage || !el) return false;
+  if(KMAP.on && KMAP.map && KMAP.mapEl === el){ kmapSync(); return true; }
+  if(KMAP.failed) return false;
+  if(!KMAP.sdk){ kmapLoadSdk(function(err){ if(!err && S.route === 'map') paintMap(); }); return false; }
+  return kmapCreate(el);
+}
+function kmapCreate(el){
+  try{
+    var stage = el.parentNode;
+    var view = KMAP.view || KMAP_DEFAULT;
+    KMAP.map = null; KMAP.mapEl = null;
+    stage.classList.add('kmap-on');   /* 지도 컨테이너를 먼저 보이게 해야 카카오맵이 실제 크기(356×428)로 계산 */
+    var map = new kakao.maps.Map(el, { center: new kakao.maps.LatLng(view.lat, view.lng), level: view.level });
+    try{ map.setZoomable(true); }catch(e){}
+    try{ if(typeof map.relayout === 'function') map.relayout(); }catch(e){}
+    KMAP.map = map; KMAP.mapEl = el;
+    KMAP.geocoder = KMAP.geocoder || new kakao.maps.services.Geocoder();
+    try{ KMAP.places = KMAP.places || new kakao.maps.services.Places(); }catch(e){}
+    KMAP.tilesOk = false; KMAP.on = true;
+    kakao.maps.event.addListener(map, 'tilesloaded', function(){ KMAP.tilesOk = true; });
+    kakao.maps.event.addListener(map, 'idle', function(){ kmapOnIdle(); });
+    kakao.maps.event.addListener(map, 'zoom_changed', function(){ kmapOnIdle(); });
+    /* 타일 워치독 — 6초 안에 타일이 한 장도 안 오면 간이 지도로 폴백 */
+    setTimeout(function(){
+      if(KMAP.map === map && !KMAP.tilesOk){
+        KMAP.failed = true; KMAP.on = false; KMAP.map = null; KMAP.mapEl = null;
+        var st = document.getElementById('mapStage'); if(st){ st.classList.remove('kmap-on'); st.classList.remove('zoomed'); }
+        if(S.route === 'map') paintMapSVG();
+      }
+    }, 6000);
+    kmapSync();
+    return true;
+  }catch(e){ KMAP.failed = true; KMAP.on = false; KMAP.map = null; KMAP.mapEl = null; return false; }
+}
+function kmapSync(){
+  var map = KMAP.map; if(!map) return;
+  var st = document.getElementById('mapStage'); if(st) st.classList.add('kmap-on');
+  kmapGeoLoad();
+  kmapApplyFocus();
+  kmapDrawPins();
+  kmapUpdateSum();
+}
+function kmapApplyFocus(){
+  var map = KMAP.map; if(!map) return;
+  if(!KMAP.focusReq) return;
+  var id = KMAP.focusReq; KMAP.focusReq = null;
+  var c = contactById(id); if(!c || c.lat == null) return;
+  try{
+    var ll = kmapLatLng(c);
+    KMAP.view = { lat: (ll.getLat ? ll.getLat() : ll.lat), lng: (ll.getLng ? ll.getLng() : ll.lng), level: 4 };
+    map.setLevel(4);
+    map.panTo(ll);
+  }catch(e){}
+}
+function kmapOnIdle(){
+  var map = KMAP.map; if(!map) return;
+  try{
+    var ctr = map.getCenter();
+    KMAP.view = { lat: ctr.getLat(), lng: ctr.getLng(), level: map.getLevel() };
+  }catch(e){}
+  kmapDrawPins();
+  kmapUpdateSum();
+}
+function kmapUpdateSum(){
+  var map = KMAP.map; if(!map) return;
+  var lv = 1; try{ lv = map.getLevel(); }catch(e){}
+  var zl = document.getElementById('mapZoomLabel'); if(zl) zl.textContent = 'Lv.' + lv;
+  var hint = document.getElementById('mapHint'); if(hint) hint.textContent = '핀을 누르면 정보 · 두 손가락으로 확대·축소';
+  var st = document.getElementById('mapStage'); if(st) st.classList.toggle('zoomed', lv <= 5);
+}
+
+/* ---------- 직장주소 → 실제 좌표 (Geocoder + localStorage 캐시) ---------- */
+function kmapGeoLoad(){
+  if(KMAP.geoLoaded) return;
+  KMAP.geoLoaded = true;
+  try{ KMAP.geo = JSON.parse(localStorage.getItem(KMAP_GEO_KEY) || '{}') || {}; }catch(e){ KMAP.geo = {}; }
+}
+function kmapGeoSave(){
+  try{
+    var keys = Object.keys(KMAP.geo);
+    if(keys.length > 300){
+      keys.sort(function(a, b){ return (KMAP.geo[a].t || 0) - (KMAP.geo[b].t || 0); });
+      keys.slice(0, keys.length - 300).forEach(function(k){ delete KMAP.geo[k]; });
+    }
+    localStorage.setItem(KMAP_GEO_KEY, JSON.stringify(KMAP.geo));
+  }catch(e){}
+}
+function kmapLatLng(c){
+  var lat = c.lat, lng = c.lng;
+  var addr = String((c && c.addr) || '').trim();
+  if(addr){
+    var hit = KMAP.geo[addr];
+    if(hit && hit.lat != null && hit.lng != null){ lat = hit.lat; lng = hit.lng; }
+    else if(!(hit && hit.f)){ kmapGeocode(addr); }
+  }
+  return new kakao.maps.LatLng(lat, lng);
+}
+function kmapGeocode(addr){
+  if(KMAP.pending[addr] || KMAP.geoQueue.indexOf(addr) >= 0) return;
+  if(!KMAP.geocoder || !kakao.maps.services) return;
+  KMAP.geoQueue.push(addr);   /* 한 번에 하나씩 순서대로 (주소가 많아도 요청 폭주 없게) */
+  kmapGeoPump();
+}
+function kmapGeoPump(){
+  if(KMAP.geoBusy || !KMAP.geoQueue.length) return;
+  var addr = KMAP.geoQueue.shift();
+  var hit0 = KMAP.geo[addr];
+  if(hit0 && hit0.lat != null && hit0.lng != null){ kmapGeoPump(); return; }
+  if(hit0 && hit0.f){ kmapGeoPump(); return; }
+  KMAP.geoBusy = true; KMAP.pending[addr] = true;
+  var finish = function(hit){
+    delete KMAP.pending[addr]; KMAP.geoBusy = false;
+    if(hit){ hit.t = Date.now(); KMAP.geo[addr] = hit; }
+    else { KMAP.geo[addr] = { f: 1, t: Date.now() }; }
+    kmapGeoSave();
+    if(KMAP.on && S.route === 'map') kmapDrawPins();
+    kmapGeoPump();
+  };
+  try{
+    KMAP.geocoder.addressSearch(addr, function(result, status){
+      if(status === kakao.maps.services.Status.OK && result && result.length){
+        finish({ lat: parseFloat(result[0].y), lng: parseFloat(result[0].x) });
+        return;
+      }
+      /* 주소 형식이 아닌 키워드(예: '분당 정자동 ○○빌딩') → 장소 검색으로 한 번 더 */
+      try{
+        if(!KMAP.places) KMAP.places = new kakao.maps.services.Places();
+        KMAP.places.keywordSearch(addr, function(r2, st2){
+          if(st2 === kakao.maps.services.Status.OK && r2 && r2.length){
+            finish({ lat: parseFloat(r2[0].y), lng: parseFloat(r2[0].x) });
+          } else finish(null);
+        }, { size: 1 });
+      }catch(e){ finish(null); }
+    });
+  }catch(e){ delete KMAP.pending[addr]; KMAP.geoBusy = false; kmapGeoPump(); }
+}
+
+/* ---------- 핀·클러스터 오버레이 ---------- */
+function kmapPinHTML(p, focused){
+  var col = p.isMe ? '#FFD60A' : (KIND_COLOR[p.kind] || '#111111');
+  var stroke = p.isMe ? '#111111' : '#ffffff';
+  var on = focused || S.ui.mapFocus === p.id;
+  return '<div class="kmap-ov"><button class="mp-pin'+(on ? ' on' : '')+'" type="button" data-act="mpin" data-id="'+esc(p.id)+'" style="left:0;top:0" aria-label="'+esc(p.company+' · '+nameWithFormer(p.name, p.formerName)+', '+p.gi)+'">'+
+    '<svg viewBox="0 0 20 32" aria-hidden="true"><path d="M10 31 C8 26 3 20.4 3 12.6 A7 7 0 1 1 17 12.6 C17 20.4 12 26 10 31 Z" fill="'+col+'" stroke="'+stroke+'" stroke-width="2.2" stroke-linejoin="round"/><circle cx="10" cy="12.4" r="2.7" fill="'+(p.isMe ? '#111' : '#fff')+'"/></svg>'+
+    '<span class="mp-tag">'+esc(nameWithFormer(p.name, p.formerName))+', '+esc(p.gi)+'</span></button></div>';
+}
+function kmapClearOverlays(){
+  for(var i = 0; i < KMAP.overlays.length; i++){ try{ KMAP.overlays[i].setMap(null); }catch(e){} }
+  KMAP.overlays = [];
+}
+function kmapDrawPins(){
+  var map = KMAP.map; if(!map) return;
+  kmapClearOverlays();
+  KMAP.clusters = [];
+  var proj, level = 13;
+  try{ proj = map.getProjection(); level = map.getLevel(); }catch(e){ return; }
+  var pins = mapVisiblePins();
+  var elMap = document.getElementById('kakaoMap');
+  var W = elMap ? elMap.clientWidth : 356, H = elMap ? elMap.clientHeight : 428;
+  var items = [];
+  for(var i = 0; i < pins.length; i++){
+    var p = pins[i]; var c = contactById(p.id) || p;
+    var ll;
+    try{ ll = kmapLatLng(c); }catch(e){ continue; }
+    var pt;
+    try{ pt = proj.containerPointFromCoords(ll); }catch(e){ continue; }
+    /* 화면 밖 핀은 카카오맵이 오버레이를 그리지 않으니 클러스터 계산에서도 제외 (여유 90px) */
+    if(pt.x < -90 || pt.x > W + 90 || pt.y < -90 || pt.y > H + 90) continue;
+    items.push({ p: p, ll: ll, sx: pt.x, sy: pt.y });
+  }
+  /* 화면 픽셀 기준 그리디 클러스터 (확대하면 자연스럽게 풀림) */
+  var rad = (level <= 3) ? 36 : (level <= 5 ? 42 : 52);
+  var clusters = [];
+  items.forEach(function(o){
+    var hit = null;
+    for(var k = 0; k < clusters.length; k++){
+      var cl = clusters[k];
+      var dx = o.sx - cl.mx, dy = o.sy - cl.my;
+      if(Math.sqrt(dx * dx + dy * dy) <= rad){ hit = cl; break; }
+    }
+    if(!hit){ hit = { items: [], mx: 0, my: 0 }; clusters.push(hit); }
+    hit.items.push(o);
+    hit.mx = hit.items.reduce(function(a, b){ return a + b.sx; }, 0) / hit.items.length;
+    hit.my = hit.items.reduce(function(a, b){ return a + b.sy; }, 0) / hit.items.length;
+  });
+  clusters.forEach(function(cl){
+    if(cl.items.length === 1){
+      var o = cl.items[0];
+      var ov = new kakao.maps.CustomOverlay({ map: map, position: o.ll, content: kmapPinHTML(o.p, S.ui.mapFocus === o.p.id), xAnchor: 0, yAnchor: 0, clickable: true, zIndex: (S.ui.mapFocus === o.p.id ? 20 : 10) });
+      KMAP.overlays.push(ov);
+    } else {
+      var n = cl.items.length;
+      var lat = 0, lng = 0;
+      cl.items.forEach(function(o){ lat += (o.ll.getLat ? o.ll.getLat() : o.ll.lat); lng += (o.ll.getLng ? o.ll.getLng() : o.ll.lng); });
+      lat /= n; lng /= n;
+      var idx = KMAP.clusters.length;
+      var sz = n >= 10 ? 'l' : (n >= 5 ? 'm' : 's');
+      KMAP.clusters.push({ items: cl.items.map(function(o){ return o.p.id; }), ll: new kakao.maps.LatLng(lat, lng) });
+      var html = '<div class="kmap-ov"><button class="mp-cluster '+sz+'" type="button" data-act="cluster" data-i="'+idx+'" style="left:0;top:0" aria-label="'+n+'곳 묶음 · 눌러서 확대">'+n+'</button></div>';
+      var cov = new kakao.maps.CustomOverlay({ map: map, position: KMAP.clusters[idx].ll, content: html, xAnchor: 0, yAnchor: 0, clickable: true, zIndex: 15 });
+      KMAP.overlays.push(cov);
+    }
+  });
+  var st = document.getElementById('mapStage'); if(st) st.classList.toggle('zoomed', level <= 5);
+  /* 오버레이 버튼은 카카오맵 컨테이너 안에 있어 클릭 이벤트가 문서까지 오지 않을 수 있으므로 직접 연결 */
+  var btns = document.querySelectorAll('#kakaoMap .kmap-ov button[data-act]');
+  for(var b = 0; b < btns.length; b++){
+    btns[b].addEventListener('click', function(ev){
+      ev.stopPropagation();
+      var el = ev.currentTarget;
+      var act = el.getAttribute('data-act');
+      var id = el.getAttribute('data-id');
+      if(act === 'mpin'){ S.ui.mapFocus = id; kmapDrawPins(); openPinSheet(id); }
+      else if(act === 'cluster'){ mapClusterClick(+el.getAttribute('data-i')); }
+    });
+  }
+}
+
+/* 검증용 핸들 (읽기 전용 진단) */
+try{ window.__jd89Kmap = KMAP; }catch(e){}
+
+function kmapRelayout(){ if(KMAP.map && typeof KMAP.map.relayout === 'function'){ try{ KMAP.map.relayout(); }catch(e){} } }
 
 
 /* ---- 05-events.js ---- */
@@ -4712,6 +5049,14 @@ function actGonjoAdd(){
 function actShowPin(id){
   var c = contactById(id); if(!c){ toast('핀 정보를 찾을 수 없어요'); return; }
   if(c.overseas){ S.ui.mapFilter = '해외 거주'; S.ui.ovFilter = c.ovRegion || '전체'; go('map'); setTimeout(function(){ var el = document.getElementById('overseas'); if(el && el.scrollIntoView) el.scrollIntoView({block:'start'}); }, 30); return; }
+  if(typeof kmapActive === 'function' && KMAP.on && !KMAP.failed){
+    /* 🗺️ 진짜 카카오맵 — 해당 핀으로 중심 이동 + 확대 */
+    S.ui.mapFocus = id; S.ui.mapFilter = '전체'; KMAP.focusReq = id;
+    go('map');
+    setTimeout(function(){ openPinSheet(id); }, 60);
+    return;
+  }
+  if(typeof KMAP !== 'undefined') KMAP.focusReq = id;   /* SDK 로딩 중이면 카카오맵이 뜨는 순간 중심 이동 */
   var q = proj(c.lat, c.lng);
   S.ui.mapFocus = id; S.ui.mapFilter = '전체'; S.ui.mapZoom = 6; S.ui.mapCx = q.x; S.ui.mapCy = q.y;
   go('map');
@@ -5129,6 +5474,7 @@ function afterRender(){
     S.param = null;
     var qn = proj(37.4979, 127.0276);
     S.ui.mapFilter = '전체'; S.ui.mapZoom = 4.2; S.ui.mapCx = qn.x; S.ui.mapCy = qn.y; S.ui.mapFocus = null;
+    if(typeof kmapActive === 'function' && kmapActive()){ kmapPanTo(37.4979, 127.0276, 5); return; }
     setTimeout(paintMap, 20);
   }
   if(S.route === 'map' && S.param === 'pin'){
@@ -5206,7 +5552,7 @@ document.addEventListener('touchmove', onTouchMove, { passive:false });
 document.addEventListener('touchend', onTouchEnd, { passive:true });
 document.addEventListener('touchcancel', onTouchEnd, { passive:true });
 document.addEventListener('wheel', onWheel, { passive:false });
-window.addEventListener('resize', function(){ if(S.route === 'map') paintMap(); });
+window.addEventListener('resize', function(){ if(S.route === 'map'){ if(typeof kmapRelayout === 'function') kmapRelayout(); paintMap(); } });
 window.addEventListener('load', function(){ if(typeof kakaoEnsure === 'function') kakaoEnsure(); });
 boot();
 
