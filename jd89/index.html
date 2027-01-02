@@ -10,9 +10,10 @@
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-status-bar-style" content="default">
-<meta name="apple-mobile-web-app-title" content="중동고 89회">
+<meta name="apple-mobile-web-app-title" content="중동89">
+<link rel="manifest" href="manifest.webmanifest">
 <link rel="icon" type="image/png" href="assets/joongdong_lion_hd.png">
-<link rel="apple-touch-icon" href="assets/joongdong_lion_hd.png">
+<link rel="apple-touch-icon" sizes="180x180" href="assets/apple-touch-icon.png">
 <link rel="preconnect" href="https://cdn.jsdelivr.net" crossorigin>
 <link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/variable/pretendardvariable-dynamic-subset.min.css">
 <style>
@@ -694,6 +695,11 @@ textarea.inp{min-height:96px;resize:vertical;line-height:1.55}
 .invite-card .invite-btns{margin-top:10px}
 /* ---------- 📲 핸드폰에 앱 설치하기 ---------- */
 .inst-btn{font-weight:800}
+.inst-btn.inst-ready{background:var(--yl);color:#111;border:1.5px solid #111;flex-direction:column;gap:1px;padding:9px 16px;box-shadow:0 3px 0 #111;animation:instPulse 1.8s ease-in-out infinite}
+.inst-btn.inst-ready .inst-ready-sub{font-size:12.5px;font-weight:800;color:#3E3400;line-height:1.25}
+.inst-alt{margin-top:9px;font-size:13.5px;font-weight:700;color:var(--muted);line-height:1.45;word-break:keep-all}
+@keyframes instPulse{0%,100%{box-shadow:0 3px 0 #111,0 0 0 0 rgba(255,214,10,.55)}50%{box-shadow:0 3px 0 #111,0 0 0 7px rgba(255,214,10,0)}}
+@media (prefers-reduced-motion: reduce){.inst-btn.inst-ready{animation:none}}
 .inst-lead{margin-top:2px;font-size:15.5px;font-weight:800;color:#111;line-height:1.55;word-break:keep-all}
 .inst-list{display:flex;flex-direction:column;gap:8px;margin-top:10px}
 .inst-item{border:1.5px solid var(--line);border-radius:16px;padding:11px 13px;background:#fff}
@@ -3955,7 +3961,7 @@ function applyAppIcon(){
   var crest = S.prefs.appIcon === 'crest';
   var href = crest ? 'assets/joongdong_crest_hd.png' : 'assets/joongdong_lion_hd.png';
   var link = document.querySelector('link[rel="icon"]'); if(link) link.setAttribute('href', href);
-  var touch = document.querySelector('link[rel="apple-touch-icon"]'); if(touch) touch.setAttribute('href', href);
+  var touch = document.querySelector('link[rel="apple-touch-icon"]'); if(touch) touch.setAttribute('href', crest ? 'assets/joongdong_crest_hd.png' : 'assets/apple-touch-icon.png');
   var meta = document.querySelector('meta[name="apple-mobile-web-app-title"]');
 }
 
@@ -4880,6 +4886,7 @@ function onClick(e){
     case 'inviteKakao': inviteKakao(); break;
     case 'inviteCopy': copyText(INVITE_TEXT, '초대 링크가 복사됐어요!'); break;
     case 'installApp': actInstallApp(); break;
+    case 'installGo': actInstallGo(); break;
     case 'installNow': actInstallNow(); break;
     case 'installSkip': actInstallSkip(); break;
     default: break;
@@ -5225,19 +5232,76 @@ function actNotifGo(id){
 
 
 /* ---- 17-install.js ---- */
-/* ================= 📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가) =================
-   · 지원 브라우저(안드로이드 크롬 등)에서 설치 안내가 오면 그 창을 그대로 띄웁니다.
+/* ================= 📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가 · 정식 PWA 1탭 설치) =================
+   · 이제 이 앱은 정식 PWA(manifest.webmanifest + sw.js + 192/512 아이콘)라서
+     안드로이드 크롬 등 지원 브라우저에서는 진짜 설치 창(beforeinstallprompt)이 뜹니다.
+   · 설치 창을 받아 두면(JD_INSTALL_PROMPT) 설치 버튼이 노란색 [📲 지금 1탭으로 앱 설치하기] 로 바뀌고,
+     누르는 즉시 deferredPrompt.prompt() 를 호출합니다.
    · 지원하지 않는 브라우저(카톡 인앱 · 아이폰 Safari 등)에서는 쉬운 안내 창을 보여 줍니다.
    · 화면 문구에는 어려운 개발 용어 없이 일상 한국어만 씁니다. */
 var JD_INSTALL_PROMPT = null;
+var JD_INSTALL_BTN_DEFAULT = '📲 핸드폰에 앱 설치하기 (0원 · 홈 화면에 추가)';
+var JD_INSTALL_READY_HTML = '📲 지금 1탭으로 앱 설치하기 <span class="inst-ready-sub">누르면 바로 설치 창이 열려요</span>';
+
+/* 설치 창을 받은 상태면 [data-act="installApp"] 버튼 라벨을 더 선명한 노란 버튼으로 바꿔 줍니다 */
+function markInstallButtons(){
+  var on = !!JD_INSTALL_PROMPT;
+  var btns = document.querySelectorAll('[data-act="installApp"]');
+  for(var i=0;i<btns.length;i++){
+    var b = btns[i];
+    if(on){
+      if(b.getAttribute('data-inst-ready') !== '1'){
+        b.setAttribute('data-inst-ready','1');
+        b.classList.add('inst-ready');
+        b.innerHTML = JD_INSTALL_READY_HTML;
+      }
+    } else if(b.getAttribute('data-inst-ready') === '1'){
+      b.removeAttribute('data-inst-ready');
+      b.classList.remove('inst-ready');
+      b.textContent = JD_INSTALL_BTN_DEFAULT;
+    }
+  }
+}
+/* 설치 창(deferredPrompt)을 지금 바로 띄웁니다. 띄웠으면 true */
+function jdPromptInstall(done){
+  if(!JD_INSTALL_PROMPT){ if(done) done(false, ''); return false; }
+  var pr = JD_INSTALL_PROMPT; JD_INSTALL_PROMPT = null;
+  markInstallButtons();
+  try{
+    pr.prompt();
+    var finish = function(ch){
+      var accepted = !!(ch && ch.outcome && ch.outcome === 'accepted');
+      try{ toast(accepted ? '홈 화면에 앱이 추가됐어요!' : '설치를 멈췄어요 — 다음에 다시 설치할 수 있어요'); }catch(_e){}
+      if(done) done(true, accepted ? 'accepted' : 'dismissed');
+    };
+    if(pr.userChoice && pr.userChoice.then){ pr.userChoice.then(finish, function(){ if(done) done(true, ''); }); }
+    else if(done) done(true, '');
+    return true;
+  }catch(e){
+    if(done) done(false, '');
+    return false;
+  }
+}
 window.addEventListener('beforeinstallprompt', function(e){
   try{ e.preventDefault(); }catch(_e){}
   JD_INSTALL_PROMPT = e;
+  markInstallButtons();
+  try{ setTimeout(markInstallButtons, 60); }catch(_e){}
 });
 window.addEventListener('appinstalled', function(){
   JD_INSTALL_PROMPT = null;
+  markInstallButtons();
   try{ toast('홈 화면에 앱이 추가됐어요!'); }catch(_e){}
 });
+/* 화면이 다시 그려질 때마다 설치 버튼 라벨을 지금 상태(1탭 설치 가능 여부)에 맞춥니다 */
+function watchInstallButtons(){
+  try{
+    if(typeof MutationObserver === 'undefined') return;
+    var root = document.getElementById('view'); if(!root) return;
+    var mo = new MutationObserver(function(){ if(JD_INSTALL_PROMPT) markInstallButtons(); });
+    mo.observe(root, { childList:true, subtree:true });
+  }catch(e){}
+}
 function installIsStandalone(){
   try{
     if(window.navigator && window.navigator.standalone === true) return true;
@@ -5285,27 +5349,26 @@ function installGuideHTML(){
 /* 홈 · 나 화면의 [📲 핸드폰에 앱 설치하기] 버튼 */
 function actInstallApp(){
   if(installIsStandalone()){ toast('이미 홈 화면 앱으로 열고 있어요'); return; }
-  if(JD_INSTALL_PROMPT){
-    var pr = JD_INSTALL_PROMPT; JD_INSTALL_PROMPT = null;
-    try{
-      pr.prompt();
-      if(pr.userChoice && pr.userChoice.then){
-        pr.userChoice.then(function(ch){
-          if(ch && ch.outcome === 'accepted') toast('홈 화면에 앱이 추가됐어요!');
-          else toast('다음에 다시 설치할 수 있어요');
-        }, function(){});
-      }
-      return;
-    }catch(e){}
-  }
+  if(jdPromptInstall()) return;   /* 설치 창을 받아 둔 상태 → 누르는 즉시 진짜 설치 창 호출 */
   openInstallGuide();
 }
+/* 설치 안내 창 안의 [📲 지금 1탭으로 앱 설치하기] 버튼 */
+function actInstallGo(){
+  if(jdPromptInstall(function(shown){ if(shown){ try{ closeSheet(); }catch(_e){} } })) return;
+  try{ closeSheet(); }catch(_e){}
+  toast('위 안내대로 브라우저 메뉴에서 「홈 화면에 추가」를 눌러 주세요');
+}
 function openInstallGuide(){
+  var ready = !!JD_INSTALL_PROMPT;
   openSheet(sheetHead('📲 핸드폰에 앱 설치하기') +
   '<div class="sheet-b">'+
-    '<p class="inst-lead">0원 · 홈 화면에 추가하면 앱처럼 한 번에 열려요.</p>'+
+    (ready
+      ? '<p class="inst-lead">✅ 이 휴대폰은 지금 바로 설치할 수 있어요!</p>'+
+        '<button class="btn btn-yl btn-block inst-btn inst-ready" style="margin-top:10px" type="button" data-act="installGo">'+JD_INSTALL_READY_HTML+'</button>'+
+        '<p class="inst-alt">또는 아래 방법으로도 추가할 수 있어요.</p>'
+      : '<p class="inst-lead">0원 · 홈 화면에 추가하면 앱처럼 한 번에 열려요.</p>')+
     installGuideHTML()+
-    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="closeSheet">확인했어요</button>'+
+    '<button class="btn '+(ready ? 'btn-line' : 'btn-bk')+' btn-block" style="margin-top:12px" type="button" data-act="closeSheet">확인했어요</button>'+
   '</div>');
   var sh = document.querySelector('.sheet'); if(sh) sh.classList.add('sheet-install');
 }
@@ -5315,11 +5378,12 @@ function shouldShowInstallOnboard(){
   return !installIsStandalone();
 }
 function openInstallOnboard(){
+  var ready = !!JD_INSTALL_PROMPT;
   openSheet(sheetHead('📲 바탕화면에 앱으로 추가하기') +
   '<div class="sheet-b">'+
-    '<p class="inst-lead">0원 · 홈 화면에 앱처럼 추가해 두면 다음부터 한 번에 열려요.</p>'+
+    '<p class="inst-lead">'+(ready ? '✅ 지금 설치하기를 누르면 설치 창이 바로 열려요.' : '0원 · 홈 화면에 앱처럼 추가해 두면 다음부터 한 번에 열려요.')+'</p>'+
     installGuideHTML()+
-    '<button class="btn btn-bk btn-block" style="margin-top:12px" type="button" data-act="installNow">📲 지금 설치하기</button>'+
+    '<button class="btn '+(ready ? 'btn-yl inst-btn inst-ready' : 'btn-bk')+' btn-block" style="margin-top:12px" type="button" data-act="installNow">'+(ready ? JD_INSTALL_READY_HTML : '📲 지금 설치하기')+'</button>'+
     '<button class="btn btn-line btn-block" style="margin-top:8px" type="button" data-act="installSkip">다음에 하기</button>'+
   '</div>');
   var sh = document.querySelector('.sheet'); if(sh) sh.classList.add('sheet-install');
@@ -5331,18 +5395,25 @@ function finishInstallOnboard(){
 }
 function actInstallNow(){
   if(JD_INSTALL_PROMPT){
-    var pr = JD_INSTALL_PROMPT; JD_INSTALL_PROMPT = null;
-    var go = function(){ finishInstallOnboard(); };
-    try{
-      pr.prompt();
-      if(pr.userChoice && pr.userChoice.then){ pr.userChoice.then(function(ch){ if(ch && ch.outcome === 'accepted') toast('홈 화면에 앱이 추가됐어요!'); go(); }, go); }
-      else { go(); }
-      return;
-    }catch(e){}
+    jdPromptInstall(function(){ finishInstallOnboard(); });
+    return;
   }
   toast('위 안내대로 브라우저 메뉴에서 「홈 화면에 추가」를 눌러 주세요');
 }
 function actInstallSkip(){ finishInstallOnboard(); }
+
+/* ================= ⚙️ 서비스워커 등록 (정식 PWA · 앱 설치 조건) =================
+   · jd89/sw.js 는 jd89/ 범위 전용 · 네트워크 우선(network-first) · 로그인/OAuth 는 패스스루.
+   · 등록에 실패해도 앱 기능에는 아무 영향이 없습니다. */
+function jd89RegisterSW(){
+  try{
+    if(!('serviceWorker' in navigator)) return;
+    if(!/^https?:$/.test(location.protocol)) return;
+    navigator.serviceWorker.register('./sw.js', { scope:'./' })['catch'](function(){});
+  }catch(e){}
+}
+try{ jd89RegisterSW(); }catch(e){}
+try{ watchInstallButtons(); }catch(e){}
 
 
 /* ---- 18-supabase.js ---- */

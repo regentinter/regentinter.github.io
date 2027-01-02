@@ -1,0 +1,34 @@
+{
+  "id": "/jd89/",
+  "name": "중동고 89회 동기회",
+  "short_name": "중동89",
+  "description": "중동고등학교 89회 동기회 모바일 앱 — 동문 지도, 모임 일정, 소모임, 동기수첩, 전문가 Q&A, 경조사, 동문 소식, 우리 반 찾기.",
+  "lang": "ko",
+  "dir": "ltr",
+  "start_url": "/jd89/",
+  "scope": "/jd89/",
+  "display": "standalone",
+  "orientation": "portrait-primary",
+  "background_color": "#FFFFFF",
+  "theme_color": "#FFD60A",
+  "icons": [
+    {
+      "src": "/jd89/assets/icon-192.png",
+      "sizes": "192x192",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/jd89/assets/icon-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "any"
+    },
+    {
+      "src": "/jd89/assets/maskable-512.png",
+      "sizes": "512x512",
+      "type": "image/png",
+      "purpose": "maskable"
+    }
+  ]
+}
