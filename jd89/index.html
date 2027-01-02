@@ -5344,6 +5344,530 @@ function actInstallNow(){
 }
 function actInstallSkip(){ finishInstallOnboard(); }
 
+
+/* ---- 18-supabase.js ---- */
+/* ================= Supabase 실서버 연동 (지연 로딩 · 실시간 인원 · 카카오 로그인) =================
+ *  설정 원본: work/jd89-launch/supabase-config.json   (프로젝트 jd89-alumni · 서울 · Free)
+ *  2027-01-02 스키마 적용 완료(테이블 32 · 뷰 8 · 함수 34 · RLS 정책 113 · 비공개 버킷 5).
+ *
+ *  [안전 원칙]
+ *   · 여기에는 공개(publishable) 키만 둡니다. service_role / sb_secret_* 키는 절대 넣지 않습니다.
+ *   · 카카오 Provider 가 켜지기 전(JD89_SB_CONFIG.kakaoEnabled === false)에는
+ *       - supabase-js 를 내려받지 않고(0바이트), 네트워크 요청도 하지 않습니다.
+ *       - '카카오로 간편 시작' 버튼은 기존 로컬(이 기기 저장) 로그인 그대로 동작하고,
+ *         처음 한 번만 "지금은 이 기기에만 저장돼요" 안내를 띄웁니다.
+ *   · 로그인 세션이 생기면(카카오 로그인 후) 아래가 켜집니다.
+ *       ① #livePill  현재 접속 = Realtime Presence('jd89-online') · 가입 = profiles_public count
+ *       ② 이 기기에만 있던 내 정보(이름·거주지·주소·반/담임) + 내 명함 → 서버로 1회 이관
+ *
+ *  [연결 완료 — 2027-01-02]
+ *   1) 카카오 디벨로퍼스 앱 '중동고 89회 동기회'(ID 1722172, 개인 개발자 비즈 앱)
+ *        · 카카오 로그인 활성화 ON · REST API 키에 Redirect URI 등록
+ *          ( https://hnjgtkvpaivrxcefzxgz.supabase.co/auth/v1/callback )
+ *        · 동의항목: 닉네임(필수) · 프로필 사진(선택) · 카카오계정 이메일(선택)
+ *   2) Supabase Authentication → Sign In / Providers → Kakao Enabled
+ *        · 'Allow users without an email' ON → Save (auth/v1/settings external.kakao = true)
+ *   3) 이 파일의 JD89_SB_CONFIG.kakaoEnabled = true → 빌드·배포
+ * ============================================================================ */
+var JD89_SB_CONFIG = {
+  url: 'https://hnjgtkvpaivrxcefzxgz.supabase.co',
+  publishableKey: 'sb_publishable_ps6domfB6YCwz0qz-y8X9w_MgxTSTnk',
+  kakaoEnabled: true,                  /* 2027-01-02 카카오 Provider Enable 완료 → true */
+  presenceChannel: 'jd89-online',
+  memberRefreshMs: 60000,
+  buckets: {
+    avatars: 'jd89-avatars',
+    cards: 'jd89-card-photos',
+    receipts: 'jd89-receipts',
+    heritage: 'jd89-heritage-photos',
+    graduation: 'jd89-graduation-photos'
+  }
+};
+
+var JD89_SUPABASE = (function () {
+  var CFG = JD89_SB_CONFIG || {};
+  var LIB_URLS = [
+    'https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2/dist/umd/supabase.js',
+    'https://unpkg.com/@supabase/supabase-js@2/dist/umd/supabase.js'
+  ];
+  var sb = null;                 /* supabase-js createClient 인스턴스 */
+  var libPromise = null;         /* supabase-js 스크립트 로딩 프로미스 */
+  var clientPromise = null;      /* 클라이언트 생성 프로미스 */
+  var session = null;            /* 현재 auth 세션 */
+  var channel = null;            /* Realtime Presence 채널 */
+  var presenceCount = 0;
+  var memberTimer = null;
+  var memberCount = null;
+  var afterLoginBusy = false;
+  var NOTICE_KEY = 'jd89_sb_notice_v1';
+
+  function configured() {
+    return !!(CFG.url && CFG.publishableKey &&
+      String(CFG.url).indexOf('<') === -1 && String(CFG.publishableKey).indexOf('<') === -1);
+  }
+  function canKakao() { return configured() && CFG.kakaoEnabled === true; }
+  function projectRef() {
+    try { return String(CFG.url).replace(/^https?:\/\//, '').split('.')[0]; } catch (e) { return ''; }
+  }
+  function loc() { return (typeof window !== 'undefined' && window.location) ? window.location : { origin: '', pathname: '', search: '', hash: '' }; }
+  function authKey() { return 'sb-' + projectRef() + '-auth-token'; }
+  function verifierKey() { return 'sb-' + projectRef() + '-auth-token-code-verifier'; }
+
+  /* ── 1. supabase-js v2 지연 로딩 (실패 시 다음 CDN, 12초 타임아웃) ─────────── */
+  function loadScript(src) {
+    return new Promise(function (resolve, reject) {
+      var s = document.createElement('script');
+      var done = false;
+      var to = setTimeout(function () {
+        if (done) return; done = true;
+        try { s.parentNode && s.parentNode.removeChild(s); } catch (e) {}
+        reject(new Error('supabase-js 로딩 시간 초과'));
+      }, 12000);
+      s.src = src;
+      s.async = true;
+      s.onload = function () { if (done) return; done = true; clearTimeout(to); resolve(true); };
+      s.onerror = function () {
+        if (done) return; done = true; clearTimeout(to);
+        try { s.parentNode && s.parentNode.removeChild(s); } catch (e) {}
+        reject(new Error('supabase-js 로딩 실패'));
+      };
+      document.head.appendChild(s);
+    });
+  }
+  function ensureLib() {
+    if (window.supabase && window.supabase.createClient) return Promise.resolve(window.supabase);
+    if (!libPromise) {
+      var chain = Promise.reject(new Error('start'));
+      LIB_URLS.forEach(function (u) {
+        chain = chain.catch(function () { return loadScript(u); });
+      });
+      libPromise = chain.then(function () {
+        if (!window.supabase || !window.supabase.createClient) throw new Error('supabase-js 없음');
+        return window.supabase;
+      }).catch(function (err) { libPromise = null; throw err; });
+    }
+    return libPromise;
+  }
+
+  function getClient() {
+    if (!configured()) return Promise.reject(new Error('Supabase 설정 없음'));
+    if (sb) return Promise.resolve(sb);
+    if (!clientPromise) {
+      clientPromise = ensureLib().then(function (lib) {
+        sb = lib.createClient(CFG.url, CFG.publishableKey, {
+          auth: { persistSession: true, autoRefreshToken: true, detectSessionInUrl: true, flowType: 'pkce' }
+        });
+        try {
+          sb.auth.onAuthStateChange(function (evt, s) {
+            session = s || null;
+            if (s && s.user) {
+              if (evt === 'SIGNED_IN' || evt === 'INITIAL_SESSION' || evt === 'TOKEN_REFRESHED') {
+                afterLogin(s);
+              }
+            } else if (evt === 'SIGNED_OUT') {
+              stopServerSync();
+            }
+          });
+        } catch (e) {}
+        return sb;
+      }).catch(function (err) { clientPromise = null; throw err; });
+    }
+    return clientPromise;
+  }
+
+  /* ── 2. 실시간 인원수 (#livePill) ──────────────────────────────────────────
+   *  03-home.js liveStatsCounts() 가 읽는 전역 두 개를 채웁니다.
+   *    window.JD89_STATS.members      ← profiles_public count (승인 회원)
+   *    window.JD89_PRESENCE.online()  ← Realtime Presence('jd89-online') 동시 접속 수
+   *  값이 바뀌면 window.JD89_SYNC_LIVE() 로 배지를 즉시 갱신합니다. */
+  function syncPill() {
+    try { if (typeof window.JD89_SYNC_LIVE === 'function') window.JD89_SYNC_LIVE(); } catch (e) {}
+  }
+  function publishPresence() {
+    window.JD89_PRESENCE = window.JD89_PRESENCE || {};
+    window.JD89_PRESENCE.channel = CFG.presenceChannel;
+    window.JD89_PRESENCE.online = function () { return presenceCount; };
+    syncPill();
+  }
+  function publishMembers(n) {
+    if (typeof n !== 'number' || isNaN(n)) return;
+    memberCount = n;
+    window.JD89_STATS = window.JD89_STATS || {};
+    window.JD89_STATS.members = memberCount;
+    window.JD89_STATS.source = 'supabase';
+    syncPill();
+  }
+  function refreshMembers() {
+    if (!sb || !session) return Promise.resolve(null);
+    return sb.from('profiles_public').select('id', { count: 'exact', head: true }).then(function (res) {
+      if (res && !res.error && typeof res.count === 'number') publishMembers(res.count);
+      return memberCount;
+    }).catch(function () { return memberCount; });
+  }
+  function readPresence() {
+    if (!channel) return;
+    try {
+      var st = channel.presenceState() || {};
+      var n = 0;
+      Object.keys(st).forEach(function (k) { if (st[k] && st[k].length) n++; });   /* key = 회원 1명 */
+      presenceCount = n;
+      publishPresence();
+    } catch (e) {}
+  }
+  function startPresence(userId) {
+    if (!sb || channel) return;
+    try {
+      channel = sb.channel(CFG.presenceChannel, { config: { presence: { key: userId } } });
+      channel.on('presence', { event: 'sync' }, readPresence)
+             .on('presence', { event: 'join' }, readPresence)
+             .on('presence', { event: 'leave' }, readPresence)
+             .subscribe(function (status) {
+               if (status === 'SUBSCRIBED') {
+                 try {
+                   channel.track({
+                     online_at: new Date().toISOString(),
+                     name: (typeof S !== 'undefined' && S.me && S.me.name) || '',
+                     gi: (typeof S !== 'undefined' && S.me && S.me.gi) || '89회'
+                   });
+                 } catch (e) {}
+                 readPresence();
+               }
+             });
+      publishPresence();
+    } catch (e) { channel = null; }
+  }
+  function startServerSync(userId) {
+    startPresence(userId);
+    refreshMembers();
+    if (!memberTimer) memberTimer = setInterval(function () { refreshMembers(); }, CFG.memberRefreshMs || 60000);
+  }
+  function stopServerSync() {
+    if (memberTimer) { clearInterval(memberTimer); memberTimer = null; }
+    try { if (channel && sb) sb.removeChannel(channel); } catch (e) {}
+    channel = null; presenceCount = 0;
+    try { delete window.JD89_PRESENCE; delete window.JD89_STATS; } catch (e) { window.JD89_PRESENCE = null; window.JD89_STATS = null; }
+    memberCount = null;
+    syncPill();
+  }
+
+  /* ── 3. 카카오 로그인 (Supabase Auth OAuth · PKCE) ───────────────────────── */
+  function signInWithKakao() {
+    if (!canKakao()) return Promise.reject(new Error('카카오 로그인이 아직 켜지지 않았습니다'));
+    return getClient().then(function (c) {
+      var L = loc();
+      var back = L.origin + L.pathname;
+      return c.auth.signInWithOAuth({ provider: 'kakao', options: { redirectTo: back } });
+    });
+  }
+  function signOut() {
+    if (!configured()) return Promise.resolve();
+    return getClient().then(function (c) { return c.auth.signOut(); }).catch(function () {});
+  }
+  function getSession() {
+    if (!configured()) return Promise.resolve(null);
+    return getClient().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        session = (r && r.data && r.data.session) || null;
+        return session;
+      });
+    }).catch(function () { return null; });
+  }
+  function hasSession() { return !!(session && session.user); }
+
+  /* ── 4. 로그인 후: 내 프로필 내려받기 + 명단 자동 대조 + 로컬데이터 이관 ──── */
+  function clsNo(v) {
+    var m = String(v == null ? '' : v).match(/(\d+)/);
+    if (!m) return null;
+    var n = parseInt(m[1], 10);
+    return (n >= 1 && n <= 15) ? n : null;
+  }
+  function clsUnknown(v) { return String(v == null ? '' : v).trim() === '잘 모름'; }
+  function profileFromServer(pub, priv) {
+    var p = {};
+    [pub, priv].forEach(function (o) { if (o && typeof o === 'object') Object.keys(o).forEach(function (k) { p[k] = o[k]; }); });
+    return p;
+  }
+  function applyServerProfile(prof) {
+    if (typeof S === 'undefined' || !S) return;
+    S.prefs = S.prefs || {};
+    S.prefs.loggedIn = true;
+    S.prefs.role = (prof.role === 'admin') ? 'admin' : 'member';
+    S.prefs.approvalStatus = prof.approval_status || 'pending';
+    S.me = S.me || {};
+    S.me.id = prof.id || S.me.id || '';
+    if (prof.name) S.me.name = prof.name;
+    if (prof.gi) S.me.gi = prof.gi;
+    if (prof.dong_only != null) S.me.city = prof.dong_only || '';
+    if (prof.private_mailing_address != null) S.me.mailAddr = prof.private_mailing_address || '';
+    if (prof.avatar_url) S.me.avatarUrl = prof.avatar_url;
+    var cl = { '1': {}, '2': {}, '3': {} };
+    ['1', '2', '3'].forEach(function (g) {
+      var no = prof['class_' + g + '_no'];
+      var unk = !!prof['class_' + g + '_unknown'];
+      cl[g] = {
+        cls: no ? (no + '반') : (unk ? '잘 모름' : ''),
+        teacher: prof['class_' + g + '_teacher'] || '',
+        subject: prof['class_' + g + '_subject'] || ''
+      };
+    });
+    S.me.classes = cl;
+    save();
+  }
+  /* 서버에 반영되기 전, 이 기기에만 있던(로컬) 입력값을 떠 둔다 */
+  function captureLocal() {
+    var out = { name: '', gi: '', city: '', mailAddr: '', classes: {}, cards: [], prefs: null };
+    try {
+      if (typeof S === 'undefined' || !S || !S.prefs || !S.prefs.loggedIn) return out;
+      out.name = String((S.me && S.me.name) || '').trim();
+      out.gi = String((S.me && S.me.gi) || '').trim();
+      out.city = String((S.me && S.me.city) || '').trim();
+      out.mailAddr = String((S.me && S.me.mailAddr) || '').trim();
+      ['1', '2', '3'].forEach(function (g) {
+        var c = (S.me && S.me.classes && S.me.classes[g]) || {};
+        out.classes[g] = { cls: String(c.cls || '').trim(), teacher: String(c.teacher || '').trim(), subject: String(c.subject || '').trim() };
+      });
+      out.cards = (typeof getMyCards === 'function' ? getMyCards() : (Array.isArray(S.myCards) ? S.myCards : [])).map(function (c) {
+        return {
+          id: c.id, name: String(c.name || '').trim(), formerName: String(c.formerName || '').trim(),
+          gi: c.gi || '89회', company: String(c.company || '').trim(), role: String(c.role || '').trim(),
+          sub: String(c.sub || '').trim(), industry: c.industry || '기타', kind: c.kind || '사무실',
+          dept: c.dept || '', kl: c.kl || '', regionId: c.regionId || null,
+          lat: (c.lat != null ? c.lat : null), lng: (c.lng != null ? c.lng : null),
+          addr: String(c.addr || '').trim(), city: String(c.city || '').trim(),
+          phone: String(c.phone || '').trim(), benefit: String(c.benefit || '').trim(), intro: String(c.intro || '').trim(),
+          overseas: !!c.overseas, ovRegion: c.ovRegion || null
+        };
+      }).filter(function (c) { return c.company && c.addr; });
+      out.prefs = {
+        noti_mode: S.prefs.notiMode || 'sound', noti_sound: S.prefs.notiSound || 'gather',
+        proximity_enabled: !!S.prefs.proximity, prox_area: S.prefs.proxArea || null, prox_radius: S.prefs.proxRadius || null,
+        loc_consent: S.prefs.locConsent === 'app' ? 'app' : 'off', app_icon: S.prefs.appIcon === 'crest' ? 'crest' : 'lion',
+        card_onboard_skipped: !!S.prefs.cardSkipped
+      };
+    } catch (e) {}
+    return out;
+  }
+  var KINDS = ['사무실', '병원·약국', '음식점·카페', '매장·영업장', '교육·학원', '공장·물류'];
+  var INDUSTRIES = ['IT·앱개발', '의료·바이오', '법률·세무', '요식업·카페', '부동산·건설', '교육·학원', '금융·자산관리', '디자인·마케팅', '제조·유통', '기타'];
+  var OV_REGIONS = ['태국/동남아', '미국/캐나다', '일본/중국', '유럽/기타'];
+  function cardRow(c, uid) {
+    return {
+      profile_id: uid,
+      name: c.name || '', gi: c.gi || '89회', company: c.company, role: c.role || null,
+      kind: KINDS.indexOf(c.kind) >= 0 ? c.kind : '사무실',
+      dept: c.dept || null, sub: c.sub || null, kl: c.kl || null,
+      industry: INDUSTRIES.indexOf(c.industry) >= 0 ? c.industry : '기타',
+      region_id: c.overseas ? null : (c.regionId || null),
+      lat: c.lat, lng: c.lng, addr: c.addr, city: c.city || null, phone: c.phone || null,
+      benefit: c.benefit || null, intro: c.intro || null,
+      is_overseas: !!c.overseas, ov_region: (c.overseas && OV_REGIONS.indexOf(c.ovRegion) >= 0) ? c.ovRegion : null,
+      is_primary: true, is_visible: true
+    };
+  }
+  /* 이 기기(localStorage)에만 있던 데이터를 서버로 1회 옮긴다.
+     · 프로필: 서버 값이 빈 칸일 때만 로컬 값으로 채움 (서버 우선)
+     · 내 명함: 서버에 내 명함이 하나도 없을 때만 로컬 명함들을 insert
+     · 그 밖의 영역(일정·참석·합승·N빵·Q&A·소식 등)은 supabase-client.js.example 의 hydrate/extId 매핑을 붙이는 다음 단계에서 이관 */
+  function migrateLocalData(localSnap) {
+    if (!sb || !session || !session.user) return Promise.resolve(null);
+    var uid = session.user.id;
+    var local = localSnap || captureLocal();
+    var summary = { profile: false, prefs: false, cards: 0 };
+    var chain = Promise.resolve();
+
+    chain = chain.then(function () {
+      return sb.from('profiles_public').select('name, gi, dong_only, class_1_no, class_1_unknown, class_1_teacher, class_1_subject, class_2_no, class_2_unknown, class_2_teacher, class_2_subject, class_3_no, class_3_unknown, class_3_teacher, class_3_subject').eq('id', uid).maybeSingle()
+        .then(function (r1) {
+          return sb.from('profiles_private').select('private_mailing_address').eq('id', uid).maybeSingle().then(function (r2) {
+            return profileFromServer(r1 && r1.data, r2 && r2.data);
+          });
+        });
+    }).then(function (cur) {
+      var patch = {};
+      if (!cur.name && local.name) patch.name = local.name;
+      if ((!cur.gi || cur.gi === '89회') && local.gi && local.gi !== '89회') patch.gi = local.gi;
+      if (!cur.dong_only && local.city) patch.dong_only = local.city;
+      if (!cur.private_mailing_address && local.mailAddr) patch.private_mailing_address = local.mailAddr;
+      ['1', '2', '3'].forEach(function (g) {
+        var L = local.classes[g] || {};
+        if (!cur['class_' + g + '_no'] && !cur['class_' + g + '_unknown'] && L.cls) {
+          if (clsUnknown(L.cls)) patch['class_' + g + '_unknown'] = true;
+          else { var n = clsNo(L.cls); if (n) patch['class_' + g + '_no'] = n; }
+        }
+        if (!cur['class_' + g + '_teacher'] && L.teacher) patch['class_' + g + '_teacher'] = L.teacher;
+        if (!cur['class_' + g + '_subject'] && L.subject) patch['class_' + g + '_subject'] = L.subject;
+      });
+      if (!Object.keys(patch).length) return null;
+      summary.profile = true;
+      return sb.from('profiles').update(patch).eq('id', uid).then(function (r) { if (r && r.error) throw r.error; });
+    }).then(function () {
+      return sb.from('user_preferences').upsert(Object.assign({ profile_id: uid }, local.prefs || {}), { onConflict: 'profile_id' })
+        .then(function (r) { if (r && r.error) throw r.error; summary.prefs = true; });
+    }).then(function () {
+      if (!local.cards.length) return null;
+      return sb.from('business_cards').select('id', { count: 'exact', head: true }).eq('profile_id', uid).is('deleted_at', null).then(function (r) {
+        if (r && !r.error && r.count && r.count > 0) return null;   /* 이미 서버에 명함이 있으면 건드리지 않음 */
+        var rows = local.cards.slice(0, 5).map(function (c, i) { var row = cardRow(c, uid); row.is_primary = (i === 0); return row; });
+        return sb.from('business_cards').insert(rows).then(function (r2) {
+          if (r2 && r2.error) throw r2.error;
+          summary.cards = rows.length;
+        });
+      });
+    }).then(function () { return summary; }).catch(function (err) { summary.error = (err && err.message) || String(err); return summary; });
+
+    return chain;
+  }
+
+  /* ── 5. 로그인 직후 처리 ─────────────────────────────────────────────────── */
+  function loadMyProfileRows() {
+    var uid = session && session.user && session.user.id;
+    if (!uid) return Promise.resolve({});
+    return Promise.all([
+      sb.from('profiles_public').select('*').eq('id', uid).maybeSingle(),
+      sb.from('profiles_private').select('*').eq('id', uid).maybeSingle()
+    ]).then(function (res) {
+      var p1 = res[0] && res[0].data, p2 = res[1] && res[1].data;
+      if ((res[0] && res[0].error) || (res[1] && res[1].error)) { /* 뷰 오류는 무시하고 있는 값만 사용 */ }
+      return profileFromServer(p1, p2);
+    });
+  }
+  function claimSeedIfPending(prof) {
+    if (!prof || prof.approval_status !== 'pending' || !prof.name) return Promise.resolve(null);
+    var grad = prof.class_3_no || null;
+    return sb.rpc('claim_alumni_seed', { p_name: prof.name, p_grad_class: grad, p_phone_tail4: null })
+      .then(function (r) {
+        if (r && r.error) return null;
+        return r.data;   /* 'auto' | 'pending' | 'ambiguous' */
+      }).catch(function () { return null; });
+  }
+  function afterLogin(s) {
+    if (afterLoginBusy || !s || !s.user) return Promise.resolve();
+    afterLoginBusy = true;
+    session = s;
+    var localSnap = captureLocal();   /* 서버 값으로 덮기 전에 이 기기 입력값을 떠 둔다 */
+    var migrated = null;
+    return getClient().then(function (c) {
+      return c.auth.getSession().then(function (r) { session = (r && r.data && r.data.session) || session; return loadMyProfileRows(); });
+    }).then(function (prof) {
+      applyServerProfile(prof);
+      startServerSync(s.user.id);
+      /* 이 기기에만 있던 내 정보·명함을 먼저 서버로 옮기고(빈 칸만), 그 뒤 최신 프로필로 명단 대조 */
+      return migrateLocalData(localSnap).then(function (sum) {
+        migrated = sum;
+        return loadMyProfileRows();
+      });
+    }).then(function (fresh) {
+      if (fresh && Object.keys(fresh).length) applyServerProfile(fresh);
+      return claimSeedIfPending(fresh).then(function (res) {
+        return loadMyProfileRows().then(function (again) {
+          var p = (again && Object.keys(again).length) ? again : fresh;
+          if (p) applyServerProfile(p);
+          var st = p && p.approval_status;
+          if (res === 'auto') toast('89회 사전 명단과 일치해 가입이 바로 승인됐어요');
+          else if (res === 'ambiguous') toast('같은 이름이 여러 명 있어요 · 운영진이 확인한 뒤 승인해 드려요');
+          else if (res === 'pending' || st === 'pending') toast('가입 승인을 기다리고 있어요 · 운영진이 확인하면 들어올 수 있어요');
+          return p;
+        });
+      });
+    }).then(function () {
+      try { if (typeof refresh === 'function') refresh(true); else if (typeof render === 'function') render(); } catch (e) {}
+      if (migrated && (migrated.cards || migrated.profile || migrated.prefs)) {
+        toast(migrated.cards
+          ? ('이 기기에 있던 내 정보와 명함 ' + migrated.cards + '장을 서버로 옮겼어요')
+          : '이 기기에 있던 내 정보를 서버로 옮겼어요');
+      }
+    }).catch(function () {}).then(function () { afterLoginBusy = false; });
+  }
+
+  /* ── 6. 페이지 진입 시 자동 시작 (세션이 이미 있을 때만 supabase-js 로딩) ── */
+  function shouldAutoStart() {
+    if (!configured()) return false;
+    try {
+      if (localStorage.getItem(authKey())) return true;
+      if (localStorage.getItem(verifierKey())) return true;
+    } catch (e) {}
+    var L = loc();
+    return /[?&#](code|error_description)=/.test((L.search || '') + (L.hash || ''));
+  }
+  function warm() {
+    if (!configured()) return Promise.resolve(null);
+    return getClient().then(function (c) {
+      return c.auth.getSession().then(function (r) {
+        session = (r && r.data && r.data.session) || null;
+        if (session && session.user) return afterLogin(session).then(function () { return c; });
+        return c;
+      });
+    }).catch(function () { return null; });
+  }
+
+  /* ── 7. 기존 버튼·동작에 안전하게 끼워 넣기 (기존 함수를 덮어쓰되 로컬 동작 보존) ── */
+  function hintOnce() {
+    try {
+      if (localStorage.getItem(NOTICE_KEY)) return;
+      localStorage.setItem(NOTICE_KEY, '1');
+      setTimeout(function () { toast('지금은 이 기기에만 저장돼요 · 카카오 로그인이 열리면 서버에 이어집니다'); }, 1400);
+    } catch (e) {}
+  }
+  function patchActions() {
+    if (typeof doLogin === 'function' && !doLogin.__jd89Sb) {
+      var origDoLogin = doLogin;
+      doLogin = function () {
+        if (canKakao()) {
+          toast('카카오 로그인으로 이동할게요…');
+          signInWithKakao().then(function () {}).catch(function () { toast('카카오 로그인을 시작하지 못했어요 · 잠시 뒤 다시 시도해 주세요'); });
+          return;
+        }
+        origDoLogin();                 /* 카카오 연동 전: 기존 로컬 로그인 그대로 */
+        if (configured()) hintOnce();  /* + 한 번만 안내 */
+      };
+      doLogin.__jd89Sb = true;
+    }
+    if (typeof actLogoutConfirm === 'function' && !actLogoutConfirm.__jd89Sb) {
+      var origLogout = actLogoutConfirm;
+      actLogoutConfirm = function () {
+        var was = hasSession();
+        origLogout();
+        if (was) {
+          signOut().then(function () { session = null; stopServerSync(); }).catch(function () {});
+        }
+      };
+      actLogoutConfirm.__jd89Sb = true;
+    }
+  }
+
+  function start() {
+    patchActions();
+    if (shouldAutoStart()) warm();
+    try {
+      document.addEventListener('visibilitychange', function () {
+        if (document.visibilityState === 'visible' && hasSession()) {
+          refreshMembers();
+          try { if (channel && sb && session && session.user) channel.track({ online_at: new Date().toISOString(), name: (S.me && S.me.name) || '' }); } catch (e) {}
+        }
+      });
+    } catch (e) {}
+  }
+
+  var api = {
+    CONFIG: CFG,
+    configured: configured,
+    canKakao: canKakao,
+    load: getClient,
+    warm: warm,
+    getSession: getSession,
+    hasSession: hasSession,
+    signInWithKakao: signInWithKakao,
+    signOut: signOut,
+    syncLive: function () { refreshMembers(); readPresence(); },
+    migrateLocalData: migrateLocalData,
+    captureLocal: captureLocal,
+    buckets: CFG.buckets
+  };
+  try { window.JD89_SUPABASE = api; } catch (e) {}
+  start();
+  return api;
+})();
+
 })();
 </script>
 </body>
